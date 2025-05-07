@@ -21,7 +21,6 @@
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi/native_node_api.h"
-
 #include "nweb_c_api.h"
 
 namespace OHOS {
@@ -29,7 +28,7 @@ namespace NWeb {
 class WebDownloadItem {
 public:
     explicit WebDownloadItem(napi_env env);
-    WebDownloadItem(napi_env env, NWebDownloadItem *downloadItem);
+    WebDownloadItem(napi_env env, NWebDownloadItem* downloadItem);
     ~WebDownloadItem();
 
     long webDownloadId;
@@ -54,8 +53,8 @@ public:
     std::string receivedSlices;
 
     std::string downloadPath;
-    WebBeforeDownloadCallbackWrapper *before_download_callback;
-    WebDownloadItemCallbackWrapper *download_item_callback;
+    WebBeforeDownloadCallbackWrapper* before_download_callback;
+    WebDownloadItemCallbackWrapper* download_item_callback;
 
     int32_t nwebId;
 

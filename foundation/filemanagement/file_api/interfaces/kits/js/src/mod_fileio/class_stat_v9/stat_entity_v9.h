@@ -22,7 +22,7 @@ namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFileIO {
 struct StatEntityV9 {
-    struct stat stat_;
+  struct stat stat_;
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

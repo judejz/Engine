@@ -21,19 +21,18 @@
 namespace panda::ecmascript {
 class JSIntl : public JSObject {
 public:
-    static JSIntl *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsJSIntl());
-        return static_cast<JSIntl *>(object);
-    }
+  static JSIntl *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsJSIntl());
+    return static_cast<JSIntl *>(object);
+  }
 
-    static constexpr size_t FALLBACK_SYMBOL = JSObject::SIZE;
+  static constexpr size_t FALLBACK_SYMBOL = JSObject::SIZE;
 
-    ACCESSORS(FallbackSymbol, FALLBACK_SYMBOL, SIZE)
+  ACCESSORS(FallbackSymbol, FALLBACK_SYMBOL, SIZE)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, FALLBACK_SYMBOL, SIZE)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, FALLBACK_SYMBOL, SIZE)
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JSINTL_H
+#endif // ECMASCRIPT_JSINTL_H

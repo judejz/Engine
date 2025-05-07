@@ -18,165 +18,172 @@
 
 namespace panda::es2panda::checker {
 
-Type *Checker::CreateNumberLiteralType(double value)
-{
-    auto search = numberLiteralMap_.find(value);
-    if (search != numberLiteralMap_.end()) {
-        return search->second;
+Type *Checker::CreateNumberLiteralType(double value) {
+  auto search = numberLiteralMap_.find(value);
+  if (search != numberLiteralMap_.end()) {
+    return search->second;
+  }
+
+  auto *newNumLiteralType = allocator_->New<NumberLiteralType>(value);
+  numberLiteralMap_.insert({value, newNumLiteralType});
+  return newNumLiteralType;
+}
+
+Type *Checker::CreateBigintLiteralType(const util::StringView &str,
+                                       bool negative) {
+  auto search = bigintLiteralMap_.find(str);
+  if (search != bigintLiteralMap_.end()) {
+    return search->second;
+  }
+
+  auto *newBigiLiteralType = allocator_->New<BigintLiteralType>(str, negative);
+  bigintLiteralMap_.insert({str, newBigiLiteralType});
+  return newBigiLiteralType;
+}
+
+Type *Checker::CreateStringLiteralType(const util::StringView &str) {
+  auto search = stringLiteralMap_.find(str);
+  if (search != stringLiteralMap_.end()) {
+    return search->second;
+  }
+
+  auto *newStrLiteralType = allocator_->New<StringLiteralType>(str);
+  stringLiteralMap_.insert({str, newStrLiteralType});
+  return newStrLiteralType;
+}
+
+Type *Checker::CreateUnionType(std::initializer_list<Type *> constituentTypes) {
+  ArenaVector<Type *> newConstituentTypes(allocator_->Adapter());
+
+  for (auto *it : constituentTypes) {
+    newConstituentTypes.push_back(it);
+  }
+
+  return CreateUnionType(std::move(newConstituentTypes));
+}
+
+Type *Checker::CreateUnionType(ArenaVector<Type *> &constituentTypes) {
+  ArenaVector<Type *> newConstituentTypes(allocator_->Adapter());
+
+  for (auto *it : constituentTypes) {
+    if (it->IsUnionType()) {
+      for (auto *type : it->AsUnionType()->ConstituentTypes()) {
+        newConstituentTypes.push_back(type);
+      }
+
+      continue;
     }
 
-    auto *newNumLiteralType = allocator_->New<NumberLiteralType>(value);
-    numberLiteralMap_.insert({value, newNumLiteralType});
-    return newNumLiteralType;
+    newConstituentTypes.push_back(it);
+  }
+
+  UnionType::RemoveDuplicatedTypes(relation_, newConstituentTypes);
+
+  if (newConstituentTypes.size() == 1) {
+    return newConstituentTypes[0];
+  }
+
+  auto *newUnionType = allocator_->New<UnionType>(newConstituentTypes);
+  CHECK_NOT_NULL(newUnionType);
+
+  return UnionType::HandleUnionType(newUnionType, globalTypes_);
 }
 
-Type *Checker::CreateBigintLiteralType(const util::StringView &str, bool negative)
-{
-    auto search = bigintLiteralMap_.find(str);
-    if (search != bigintLiteralMap_.end()) {
-        return search->second;
+Type *Checker::CreateUnionType(ArenaVector<Type *> &&constituentTypes) {
+  if (constituentTypes.empty()) {
+    return nullptr;
+  }
+
+  ArenaVector<Type *> newConstituentTypes(allocator_->Adapter());
+
+  for (auto *it : constituentTypes) {
+    if (it->IsUnionType()) {
+      for (auto *type : it->AsUnionType()->ConstituentTypes()) {
+        newConstituentTypes.push_back(type);
+      }
+
+      continue;
     }
 
-    auto *newBigiLiteralType = allocator_->New<BigintLiteralType>(str, negative);
-    bigintLiteralMap_.insert({str, newBigiLiteralType});
-    return newBigiLiteralType;
+    newConstituentTypes.push_back(it);
+  }
+
+  UnionType::RemoveDuplicatedTypes(relation_, newConstituentTypes);
+
+  if (newConstituentTypes.size() == 1) {
+    return newConstituentTypes[0];
+  }
+
+  auto *newUnionType =
+      allocator_->New<UnionType>(std::move(newConstituentTypes));
+  CHECK_NOT_NULL(newUnionType);
+
+  return UnionType::HandleUnionType(newUnionType, globalTypes_);
 }
 
-Type *Checker::CreateStringLiteralType(const util::StringView &str)
-{
-    auto search = stringLiteralMap_.find(str);
-    if (search != stringLiteralMap_.end()) {
-        return search->second;
-    }
-
-    auto *newStrLiteralType = allocator_->New<StringLiteralType>(str);
-    stringLiteralMap_.insert({str, newStrLiteralType});
-    return newStrLiteralType;
+Type *Checker::CreateObjectTypeWithCallSignature(Signature *callSignature) {
+  auto *objType = allocator_->New<ObjectLiteralType>(
+      allocator_->New<ObjectDescriptor>(allocator_));
+  CHECK_NOT_NULL(objType);
+  objType->AddCallSignature(callSignature);
+  return objType;
 }
 
-Type *Checker::CreateUnionType(std::initializer_list<Type *> constituentTypes)
-{
-    ArenaVector<Type *> newConstituentTypes(allocator_->Adapter());
-
-    for (auto *it : constituentTypes) {
-        newConstituentTypes.push_back(it);
-    }
-
-    return CreateUnionType(std::move(newConstituentTypes));
+Type *
+Checker::CreateObjectTypeWithConstructSignature(Signature *constructSignature) {
+  auto *objType = allocator_->New<ObjectLiteralType>(
+      allocator_->New<ObjectDescriptor>(allocator_));
+  CHECK_NOT_NULL(objType);
+  objType->AddConstructSignature(constructSignature);
+  return objType;
 }
 
-Type *Checker::CreateUnionType(ArenaVector<Type *> &constituentTypes)
-{
-    ArenaVector<Type *> newConstituentTypes(allocator_->Adapter());
-
-    for (auto *it : constituentTypes) {
-        if (it->IsUnionType()) {
-            for (auto *type : it->AsUnionType()->ConstituentTypes()) {
-                newConstituentTypes.push_back(type);
-            }
-
-            continue;
-        }
-
-        newConstituentTypes.push_back(it);
-    }
-
-    UnionType::RemoveDuplicatedTypes(relation_, newConstituentTypes);
-
-    if (newConstituentTypes.size() == 1) {
-        return newConstituentTypes[0];
-    }
-
-    auto *newUnionType = allocator_->New<UnionType>(newConstituentTypes);
-    CHECK_NOT_NULL(newUnionType);
-
-    return UnionType::HandleUnionType(newUnionType, globalTypes_);
+Type *Checker::CreateFunctionTypeWithSignature(Signature *callSignature) {
+  auto *funcObjType = allocator_->New<FunctionType>(
+      allocator_->New<ObjectDescriptor>(allocator_));
+  CHECK_NOT_NULL(funcObjType);
+  funcObjType->AddCallSignature(callSignature);
+  return funcObjType;
 }
 
-Type *Checker::CreateUnionType(ArenaVector<Type *> &&constituentTypes)
-{
-    if (constituentTypes.empty()) {
-        return nullptr;
-    }
-
-    ArenaVector<Type *> newConstituentTypes(allocator_->Adapter());
-
-    for (auto *it : constituentTypes) {
-        if (it->IsUnionType()) {
-            for (auto *type : it->AsUnionType()->ConstituentTypes()) {
-                newConstituentTypes.push_back(type);
-            }
-
-            continue;
-        }
-
-        newConstituentTypes.push_back(it);
-    }
-
-    UnionType::RemoveDuplicatedTypes(relation_, newConstituentTypes);
-
-    if (newConstituentTypes.size() == 1) {
-        return newConstituentTypes[0];
-    }
-
-    auto *newUnionType = allocator_->New<UnionType>(std::move(newConstituentTypes));
-    CHECK_NOT_NULL(newUnionType);
-
-    return UnionType::HandleUnionType(newUnionType, globalTypes_);
+Type *
+Checker::CreateConstructorTypeWithSignature(Signature *constructSignature) {
+  auto *constructObjType = allocator_->New<ConstructorType>(
+      allocator_->New<ObjectDescriptor>(allocator_));
+  CHECK_NOT_NULL(constructObjType);
+  constructObjType->AddConstructSignature(constructSignature);
+  return constructObjType;
 }
 
-Type *Checker::CreateObjectTypeWithCallSignature(Signature *callSignature)
-{
-    auto *objType = allocator_->New<ObjectLiteralType>(allocator_->New<ObjectDescriptor>(allocator_));
-    CHECK_NOT_NULL(objType);
-    objType->AddCallSignature(callSignature);
-    return objType;
+Type *Checker::CreateTupleType(ObjectDescriptor *desc,
+                               ArenaVector<ElementFlags> &&elementFlags,
+                               ElementFlags combinedFlags, uint32_t minLength,
+                               uint32_t fixedLength, bool readonly) {
+  CHECK_NOT_NULL(desc);
+  desc->stringIndexInfo =
+      allocator_->New<IndexInfo>(GlobalAnyType(), "x", readonly);
+  return allocator_->New<TupleType>(desc, std::move(elementFlags),
+                                    combinedFlags, minLength, fixedLength,
+                                    readonly);
 }
 
-Type *Checker::CreateObjectTypeWithConstructSignature(Signature *constructSignature)
-{
-    auto *objType = allocator_->New<ObjectLiteralType>(allocator_->New<ObjectDescriptor>(allocator_));
-    CHECK_NOT_NULL(objType);
-    objType->AddConstructSignature(constructSignature);
-    return objType;
+Type *Checker::CreateTupleType(ObjectDescriptor *desc,
+                               ArenaVector<ElementFlags> &&elementFlags,
+                               ElementFlags combinedFlags, uint32_t minLength,
+                               uint32_t fixedLength, bool readonly,
+                               NamedTupleMemberPool &&namedMembers) {
+  CHECK_NOT_NULL(desc);
+  desc->stringIndexInfo =
+      allocator_->New<IndexInfo>(GlobalAnyType(), "x", readonly);
+
+  if (!namedMembers.empty()) {
+    return allocator_->New<TupleType>(desc, std::move(elementFlags),
+                                      combinedFlags, minLength, fixedLength,
+                                      readonly, std::move(namedMembers));
+  }
+
+  return allocator_->New<TupleType>(desc, std::move(elementFlags),
+                                    combinedFlags, minLength, fixedLength,
+                                    readonly);
 }
-
-Type *Checker::CreateFunctionTypeWithSignature(Signature *callSignature)
-{
-    auto *funcObjType = allocator_->New<FunctionType>(allocator_->New<ObjectDescriptor>(allocator_));
-    CHECK_NOT_NULL(funcObjType);
-    funcObjType->AddCallSignature(callSignature);
-    return funcObjType;
-}
-
-Type *Checker::CreateConstructorTypeWithSignature(Signature *constructSignature)
-{
-    auto *constructObjType = allocator_->New<ConstructorType>(allocator_->New<ObjectDescriptor>(allocator_));
-    CHECK_NOT_NULL(constructObjType);
-    constructObjType->AddConstructSignature(constructSignature);
-    return constructObjType;
-}
-
-Type *Checker::CreateTupleType(ObjectDescriptor *desc, ArenaVector<ElementFlags> &&elementFlags,
-                               ElementFlags combinedFlags, uint32_t minLength, uint32_t fixedLength, bool readonly)
-{
-    CHECK_NOT_NULL(desc);
-    desc->stringIndexInfo = allocator_->New<IndexInfo>(GlobalAnyType(), "x", readonly);
-    return allocator_->New<TupleType>(desc, std::move(elementFlags), combinedFlags, minLength, fixedLength, readonly);
-}
-
-Type *Checker::CreateTupleType(ObjectDescriptor *desc, ArenaVector<ElementFlags> &&elementFlags,
-                               ElementFlags combinedFlags, uint32_t minLength, uint32_t fixedLength, bool readonly,
-                               NamedTupleMemberPool &&namedMembers)
-{
-    CHECK_NOT_NULL(desc);
-    desc->stringIndexInfo = allocator_->New<IndexInfo>(GlobalAnyType(), "x", readonly);
-
-    if (!namedMembers.empty()) {
-        return allocator_->New<TupleType>(desc, std::move(elementFlags), combinedFlags, minLength, fixedLength,
-                                          readonly, std::move(namedMembers));
-    }
-
-    return allocator_->New<TupleType>(desc, std::move(elementFlags), combinedFlags, minLength, fixedLength, readonly);
-}
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

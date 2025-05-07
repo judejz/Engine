@@ -20,10 +20,10 @@
 #include "blob.h"
 
 typedef struct Sm2CipherTextSpec {
-    HcfBigInteger xCoordinate;
-    HcfBigInteger yCoordinate;
-    HcfBlob cipherTextData;
-    HcfBlob hashData;
+  HcfBigInteger xCoordinate;
+  HcfBigInteger yCoordinate;
+  HcfBlob cipherTextData;
+  HcfBlob hashData;
 } Sm2CipherTextSpec;
 
 #ifdef __cplusplus

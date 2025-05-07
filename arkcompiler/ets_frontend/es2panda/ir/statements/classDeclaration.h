@@ -20,53 +20,43 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class ClassDeclaration : public Statement {
 public:
-    explicit ClassDeclaration(ClassDefinition *def, ArenaVector<Decorator *> &&decorators)
-        : Statement(AstNodeType::CLASS_DECLARATION), def_(def), decorators_(std::move(decorators))
-    {
-    }
+  explicit ClassDeclaration(ClassDefinition *def,
+                            ArenaVector<Decorator *> &&decorators)
+      : Statement(AstNodeType::CLASS_DECLARATION), def_(def),
+        decorators_(std::move(decorators)) {}
 
-    const ClassDefinition *Definition() const
-    {
-        return def_;
-    }
+  const ClassDefinition *Definition() const { return def_; }
 
-    ClassDefinition *Definition()
-    {
-        return def_;
-    }
+  ClassDefinition *Definition() { return def_; }
 
-    const ArenaVector<Decorator *> &Decorators() const
-    {
-        return decorators_;
-    }
+  const ArenaVector<Decorator *> &Decorators() const { return decorators_; }
 
-    bool HasDecorators() const
-    {
-        return !decorators_.empty();
-    }
+  bool HasDecorators() const { return !decorators_.empty(); }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    ClassDefinition *def_;
-    ArenaVector<Decorator *> decorators_;
+  ClassDefinition *def_;
+  ArenaVector<Decorator *> decorators_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

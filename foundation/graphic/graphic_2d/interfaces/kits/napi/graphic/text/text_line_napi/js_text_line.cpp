@@ -13,11 +13,13 @@
  * limitations under the License.
  */
 
-#include "canvas_napi/js_canvas.h"
 #include "js_text_line.h"
+
+#include "canvas_napi/js_canvas.h"
 #include "log_wrapper.h"
 #include "recording/recording_canvas.h"
 #include "run_napi/js_run.h"
+
 #include "utils/log.h"
 
 namespace OHOS::Rosen {
@@ -32,13 +34,12 @@ napi_value JsTextLine::Constructor(napi_env env, napi_callback_info info)
         TEXT_LOGE("failed to napi_get_cb_info");
         return nullptr;
     }
-    JsTextLine *jsTextLineBase = new(std::nothrow) JsTextLine();
+    JsTextLine* jsTextLineBase = new (std::nothrow) JsTextLine();
     if (!jsTextLineBase) {
         TEXT_LOGE("failed to create JsTextLine");
         return nullptr;
     }
-    status = napi_wrap(env, jsThis, jsTextLineBase,
-                       JsTextLine::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, jsTextLineBase, JsTextLine::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsTextLineBase;
         TEXT_LOGE("JsTextLine::Constructor Failed to wrap native instance");
@@ -46,7 +47,6 @@ napi_value JsTextLine::Constructor(napi_env env, napi_callback_info info)
     }
     return jsThis;
 }
-
 
 napi_value JsTextLine::Init(napi_env env, napi_value exportObj)
 {
@@ -78,11 +78,11 @@ napi_value JsTextLine::Init(napi_env env, napi_value exportObj)
     return exportObj;
 }
 
-void JsTextLine::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsTextLine::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsTextLine *napi = reinterpret_cast<JsTextLine *>(nativeObject);
+        JsTextLine* napi = reinterpret_cast<JsTextLine*>(nativeObject);
         delete napi;
     }
 }
@@ -105,9 +105,7 @@ napi_value JsTextLine::CreateTextLine(napi_env env, napi_callback_info info)
     return result;
 }
 
-JsTextLine::JsTextLine()
-{
-}
+JsTextLine::JsTextLine() {}
 
 void JsTextLine::SetTextLine(std::unique_ptr<TextLineBase> textLine)
 {
@@ -206,7 +204,7 @@ napi_value JsTextLine::OnPaint(napi_env env, napi_callback_info info)
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_THREE;
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_THREE) {
         TEXT_LOGE("JsTextLine::OnPaint Argc is invalid: %{public}zu", argc);

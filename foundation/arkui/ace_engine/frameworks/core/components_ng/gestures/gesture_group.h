@@ -26,7 +26,7 @@
 #include "core/components_ng/gestures/pan_gesture.h"
 namespace OHOS::Ace::NG {
 
-#define MAX_BYTES_SIZE  (1024*1024*10)
+#define MAX_BYTES_SIZE (1024 * 1024 * 10)
 class ACE_FORCE_EXPORT GestureGroup : public Gesture {
     DECLARE_ACE_TYPE(GestureGroup, Gesture);
 
@@ -40,21 +40,22 @@ public:
     }
     int32_t SizeofMe() override;
     virtual int32_t Serialize(char* buff) override;
-    
+
     RefPtr<Gesture> MakeGesture(GestureType type);
 
     virtual int32_t Deserialize(const char* buff) override;
-    
+
     RefPtr<NGGestureRecognizer> CreateRecognizer() override;
 
     void RemoveChildrenByTag(const std::string& gestureTag, bool& needRecollect);
 
     void RemoveGesture(RefPtr<Gesture> gesture);
 
-    const std::vector<RefPtr<Gesture>> &GetGestures() const
+    const std::vector<RefPtr<Gesture>>& GetGestures() const
     {
         return gestures_;
     }
+
 private:
     GestureMode mode_;
     std::vector<RefPtr<Gesture>> gestures_;

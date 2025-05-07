@@ -21,8 +21,8 @@
 #include <securec.h>
 
 #include "modifier/rs_extended_modifier.h"
-#include "modifier/rs_render_modifier.h"
 #include "modifier/rs_modifier_type.h"
+#include "modifier/rs_render_modifier.h"
 #include "pipeline/rs_node_map.h"
 #include "pipeline/rs_recording_canvas.h"
 
@@ -122,4 +122,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::DoFinishDrawing(data, size);
     return 0;
 }
-

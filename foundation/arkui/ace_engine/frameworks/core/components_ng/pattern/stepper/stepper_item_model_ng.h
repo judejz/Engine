@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STEPPER_STEPPER_ITEM_MODEL_NG_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STEPPER_STEPPER_ITEM_MODEL_NG_H
 
-#include "core/components_ng/pattern/stepper/stepper_item_model.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/pattern/stepper/stepper_item_model.h"
 
 namespace OHOS::Ace::NG {
 

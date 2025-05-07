@@ -132,8 +132,7 @@ private:
     void PaintText(DrawingContext& context);
     void SetBubbleDisplayAnimation();
     void SetBubbleDisappearAnimation();
-    void CreateParagraphAndLayout(
-        const TextStyle& textStyle, const std::string& content);
+    void CreateParagraphAndLayout(const TextStyle& textStyle, const std::string& content);
     bool CreateParagraph(const TextStyle& textStyle, std::string content);
     std::pair<OffsetF, float> GetBubbleVertex();
 

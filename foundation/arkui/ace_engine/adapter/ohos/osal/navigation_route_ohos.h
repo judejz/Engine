@@ -43,7 +43,7 @@ public:
     int32_t LoadPage(const std::string& name) override;
 
     bool IsNavigationItemExits(const std::string& name) override;
- 
+
     void OnPackageChange() override;
 
 private:

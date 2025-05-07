@@ -44,11 +44,11 @@ public:
 };
 
 /**
-* @tc.name: disassembler_annotation_test_001
-* @tc.desc: get module request annotation of abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_annotation_test_001
+ * @tc.desc: get module request annotation of abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerAnnotationTest, disassembler_annotation_test_001, TestSize.Level1)
 {
     static const std::string METHOD_NAME = "module-requests-annotation-import.#*#funcD";
@@ -62,11 +62,11 @@ HWTEST_F(DisassemblerAnnotationTest, disassembler_annotation_test_001, TestSize.
 }
 
 /**
-* @tc.name: disassembler_annotation_test_002
-* @tc.desc: get solt number annotation of abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_annotation_test_002
+ * @tc.desc: get solt number annotation of abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerAnnotationTest, disassembler_annotation_test_002, TestSize.Level1)
 {
     static const std::string METHOD_NAME = "#*#funcA";
@@ -78,4 +78,4 @@ HWTEST_F(DisassemblerAnnotationTest, disassembler_annotation_test_002, TestSize.
     bool has_annotation = ValidateAnnotation(annotations, ANNOTATION_NAME);
     EXPECT_TRUE(has_annotation);
 }
-};
+};  // namespace panda::disasm

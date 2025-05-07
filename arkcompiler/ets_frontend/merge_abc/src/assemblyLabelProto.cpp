@@ -16,22 +16,22 @@
 #include "assemblyLabelProto.h"
 
 namespace panda::proto {
-void Label::Serialize(const panda::pandasm::Label &label, protoPanda::Label &protoLabel)
-{
-    protoLabel.set_name(label.name);
-    const auto &fileLocation = label.file_location;
-    if (fileLocation.has_value()) {
-        auto *protoLocation = protoLabel.mutable_filelocation();
-        FileLocation::Serialize(fileLocation.value(), *protoLocation);
-    }
+void Label::Serialize(const panda::pandasm::Label &label,
+                      protoPanda::Label &protoLabel) {
+  protoLabel.set_name(label.name);
+  const auto &fileLocation = label.file_location;
+  if (fileLocation.has_value()) {
+    auto *protoLocation = protoLabel.mutable_filelocation();
+    FileLocation::Serialize(fileLocation.value(), *protoLocation);
+  }
 }
 
-void Label::Deserialize(const protoPanda::Label &protoLabel, panda::pandasm::Label &label)
-{
-    label.name = protoLabel.name();
-    if (protoLabel.has_filelocation()) {
-        protoPanda::FileLocation protoLocation = protoLabel.filelocation();
-        FileLocation::Deserialize(protoLocation, label.file_location);
-    }
+void Label::Deserialize(const protoPanda::Label &protoLabel,
+                        panda::pandasm::Label &label) {
+  label.name = protoLabel.name();
+  if (protoLabel.has_filelocation()) {
+    protoPanda::FileLocation protoLocation = protoLabel.filelocation();
+    FileLocation::Deserialize(protoLocation, label.file_location);
+  }
 }
-} // panda::proto
+} // namespace panda::proto

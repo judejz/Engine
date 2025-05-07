@@ -21,37 +21,35 @@
 #include "netstack_log.h"
 
 namespace OHOS::NetStack::Http {
-DiskHandler::DiskHandler(std::string fileName) : fileName_(std::move(fileName)) {}
+DiskHandler::DiskHandler(std::string fileName)
+    : fileName_(std::move(fileName)) {}
 
-void DiskHandler::Write(const std::string &str)
-{
-    std::lock_guard<std::mutex> guard(mutex_);
-    std::ofstream w(fileName_);
-    if (!w.is_open()) {
-        return;
-    }
-    w << str;
-    w.close();
+void DiskHandler::Write(const std::string &str) {
+  std::lock_guard<std::mutex> guard(mutex_);
+  std::ofstream w(fileName_);
+  if (!w.is_open()) {
+    return;
+  }
+  w << str;
+  w.close();
 }
 
-std::string DiskHandler::Read()
-{
-    std::lock_guard<std::mutex> guard(mutex_);
-    std::ifstream r(fileName_);
-    if (!r.is_open()) {
-        return {};
-    }
-    std::stringstream b;
-    b << r.rdbuf();
-    r.close();
-    return b.str();
+std::string DiskHandler::Read() {
+  std::lock_guard<std::mutex> guard(mutex_);
+  std::ifstream r(fileName_);
+  if (!r.is_open()) {
+    return {};
+  }
+  std::stringstream b;
+  b << r.rdbuf();
+  r.close();
+  return b.str();
 }
 
-void DiskHandler::Delete()
-{
-    std::lock_guard<std::mutex> guard(mutex_);
-    if (remove(fileName_.c_str()) < 0) {
-        NETSTACK_LOGI("remove file error %{public}d", errno);
-    }
+void DiskHandler::Delete() {
+  std::lock_guard<std::mutex> guard(mutex_);
+  if (remove(fileName_.c_str()) < 0) {
+    NETSTACK_LOGI("remove file error %{public}d", errno);
+  }
 }
 } // namespace OHOS::NetStack::Http

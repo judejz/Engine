@@ -20,14 +20,14 @@
 #include "i_net_detection_callback.h"
 #include "i_net_monitor_callback.h"
 #include "inet_addr.h"
+#include "nat464_service.h"
 #include "net_conn_event_handler.h"
 #include "net_conn_types.h"
 #include "net_link_info.h"
 #include "net_monitor.h"
 #include "net_supplier_info.h"
-#include "route.h"
-#include "nat464_service.h"
 #include "netmanager_base_common_utils.h"
+#include "route.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -66,7 +66,7 @@ public:
     void NetDetectionForDnsHealth(bool dnsHealthSuccess);
 
     void OnHandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string &urlRedirect) override;
-    
+
     bool ResumeNetworkInfo();
 
 private:

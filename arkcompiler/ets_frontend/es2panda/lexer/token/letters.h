@@ -155,6 +155,6 @@ namespace panda::es2panda::lexer {
 #define UNICODE_CODE_POINT_MAX 0x10FFFF
 #define UNICODE_INVALID_CP UINT32_MAX
 
-}  // namespace panda::es2panda::lexer
+} // namespace panda::es2panda::lexer
 
 #endif

@@ -16,6 +16,7 @@
 #include "font_collection.h"
 
 #include "convert.h"
+
 #include "text/typeface.h"
 #include "utils/log.h"
 
@@ -97,7 +98,7 @@ bool FontCollection::RegisterTypeface(std::shared_ptr<Drawing::Typeface> typefac
 }
 
 std::shared_ptr<Drawing::Typeface> FontCollection::LoadFont(
-    const std::string &familyName, const uint8_t *data, size_t datalen)
+    const std::string& familyName, const uint8_t* data, size_t datalen)
 {
     std::shared_ptr<Drawing::Typeface> typeface(dfmanager_->LoadDynamicFont(familyName, data, datalen));
     if (!RegisterTypeface(typeface)) {
@@ -107,7 +108,7 @@ std::shared_ptr<Drawing::Typeface> FontCollection::LoadFont(
     return typeface;
 }
 
-static std::shared_ptr<Drawing::Typeface> CreateTypeFace(const uint8_t *data, size_t datalen)
+static std::shared_ptr<Drawing::Typeface> CreateTypeFace(const uint8_t* data, size_t datalen)
 {
     if (datalen != 0 && data != nullptr) {
         auto stream = std::make_unique<Drawing::MemoryStream>(data, datalen, true);
@@ -117,7 +118,7 @@ static std::shared_ptr<Drawing::Typeface> CreateTypeFace(const uint8_t *data, si
 }
 
 std::shared_ptr<Drawing::Typeface> FontCollection::LoadThemeFont(
-    const std::string &familyName, const uint8_t *data, size_t datalen)
+    const std::string& familyName, const uint8_t* data, size_t datalen)
 {
     std::shared_ptr<Drawing::Typeface> face = CreateTypeFace(data, datalen);
     if (face != nullptr) {

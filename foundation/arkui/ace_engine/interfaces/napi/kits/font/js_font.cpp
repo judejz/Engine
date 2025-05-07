@@ -38,7 +38,7 @@ constexpr int32_t FONT_INFO_INDEX_ITALIC = 7;
 constexpr int32_t FONT_INFO_INDEX_MONOSPACE = 8;
 constexpr int32_t FONT_INFO_INDEX_SYMBOLIC = 9;
 constexpr int32_t FONT_INFO_INDEX_MAX = 10;
-}
+} // namespace
 
 static bool ParseFamilyNameOrSrc(napi_env env, napi_value familyNameOrSrcNApi, std::string& familyNameOrSrc,
     napi_valuetype valueType, ResourceInfo& info)
@@ -164,12 +164,12 @@ static napi_value JSgetFontByName(napi_env env, napi_callback_info info)
 
     napi_value resultArray[FONT_INFO_INDEX_MAX] = { 0 };
     napi_create_string_utf8(env, fontInfo.path.c_str(), NAPI_AUTO_LENGTH, &resultArray[FONT_INFO_INDEX_PATH]);
-    napi_create_string_utf8(env, fontInfo.postScriptName.c_str(), NAPI_AUTO_LENGTH,
-        &resultArray[FONT_INFO_INDEX_POST_SCRIPT_NAME]);
+    napi_create_string_utf8(
+        env, fontInfo.postScriptName.c_str(), NAPI_AUTO_LENGTH, &resultArray[FONT_INFO_INDEX_POST_SCRIPT_NAME]);
     napi_create_string_utf8(env, fontInfo.fullName.c_str(), NAPI_AUTO_LENGTH, &resultArray[FONT_INFO_INDEX_FULL_NAME]);
     napi_create_string_utf8(env, fontInfo.family.c_str(), NAPI_AUTO_LENGTH, &resultArray[FONT_INFO_INDEX_FAMILY]);
-    napi_create_string_utf8(env, fontInfo.subfamily.c_str(), NAPI_AUTO_LENGTH,
-        &resultArray[FONT_INFO_INDEX_SUB_FAMILY]);
+    napi_create_string_utf8(
+        env, fontInfo.subfamily.c_str(), NAPI_AUTO_LENGTH, &resultArray[FONT_INFO_INDEX_SUB_FAMILY]);
     napi_create_int32(env, fontInfo.weight, &resultArray[FONT_INFO_INDEX_WEIGHT]);
     napi_create_int32(env, fontInfo.width, &resultArray[FONT_INFO_INDEX_WIDTH]);
     napi_get_boolean(env, fontInfo.italic, &resultArray[FONT_INFO_INDEX_ITALIC]);
@@ -197,7 +197,7 @@ static napi_value GetUIFontGenericInfo(napi_env env, const FontConfigJsonInfo& f
     napi_value genericSetResult = nullptr;
     napi_create_array(env, &genericSetResult);
     int32_t index = 0;
-    for (const FontGenericInfo& generic: fontConfigJsonInfo.genericSet) {
+    for (const FontGenericInfo& generic : fontConfigJsonInfo.genericSet) {
         napi_value genericResult = nullptr;
         napi_create_object(env, &genericResult);
         napi_value familyResult = nullptr;
@@ -205,7 +205,7 @@ static napi_value GetUIFontGenericInfo(napi_env env, const FontConfigJsonInfo& f
         napi_value aliasSetResult = nullptr;
         napi_create_array(env, &aliasSetResult);
         int32_t index2 = 0;
-        for (const AliasInfo& alias: generic.aliasSet) {
+        for (const AliasInfo& alias : generic.aliasSet) {
             napi_value aliasResult = nullptr;
             napi_create_object(env, &aliasResult);
             napi_value familyNameResult = nullptr;
@@ -219,7 +219,7 @@ static napi_value GetUIFontGenericInfo(napi_env env, const FontConfigJsonInfo& f
         index2 = 0;
         napi_value adjustSetResult = nullptr;
         napi_create_array(env, &adjustSetResult);
-        for (const AdjustInfo& adjust: generic.adjustSet) {
+        for (const AdjustInfo& adjust : generic.adjustSet) {
             napi_value adjustResult = nullptr;
             napi_create_object(env, &adjustResult);
             napi_value weightResult = nullptr;
@@ -243,16 +243,16 @@ static napi_value GetUIFontFallbackInfo(napi_env env, const FontConfigJsonInfo& 
     napi_value fallbackGroupSetResult = nullptr;
     napi_create_array(env, &fallbackGroupSetResult);
     int32_t index = 0;
-    for (const FallbackGroup& fallbackGroup: fontConfigJsonInfo.fallbackGroupSet) {
+    for (const FallbackGroup& fallbackGroup : fontConfigJsonInfo.fallbackGroupSet) {
         napi_value fallbackGroupResult = nullptr;
         napi_create_object(env, &fallbackGroupResult);
         napi_value fontSetNameResult = nullptr;
-        napi_create_string_utf8(env, fallbackGroup.groupName.c_str(),
-            fallbackGroup.groupName.length(), &fontSetNameResult);
+        napi_create_string_utf8(
+            env, fallbackGroup.groupName.c_str(), fallbackGroup.groupName.length(), &fontSetNameResult);
         napi_value fallbackListResult = nullptr;
         napi_create_array(env, &fallbackListResult);
         int32_t index2 = 0;
-        for (const FallbackInfo& fallback: fallbackGroup.fallbackInfoSet) {
+        for (const FallbackInfo& fallback : fallbackGroup.fallbackInfoSet) {
             napi_value fallbackResult = nullptr;
             napi_create_object(env, &fallbackResult);
             napi_value familyResult = nullptr;
@@ -300,12 +300,10 @@ static napi_value JsGetUIFontConfig(napi_env env, napi_callback_info info)
 
 static napi_value FontExport(napi_env env, napi_value exports)
 {
-    napi_property_descriptor fontDesc[] = {
-        DECLARE_NAPI_FUNCTION("registerFont", JSRegisterFont),
+    napi_property_descriptor fontDesc[] = { DECLARE_NAPI_FUNCTION("registerFont", JSRegisterFont),
         DECLARE_NAPI_FUNCTION("getSystemFontList", JSgetSystemFontList),
         DECLARE_NAPI_FUNCTION("getFontByName", JSgetFontByName),
-        DECLARE_NAPI_FUNCTION("getUIFontConfig", JsGetUIFontConfig)
-    };
+        DECLARE_NAPI_FUNCTION("getUIFontConfig", JsGetUIFontConfig) };
     NAPI_CALL(env, napi_define_properties(env, exports, sizeof(fontDesc) / sizeof(fontDesc[0]), fontDesc));
     return exports;
 }

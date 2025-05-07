@@ -53,7 +53,7 @@ void TabController::SetPageReady(bool ready)
 void TabController::SetIndex(int32_t index)
 {
     // There can be different tab at the same index
-    if ((index_ == index && !Container::IsCurrentUsePartialUpdate()) ||  index < 0) {
+    if ((index_ == index && !Container::IsCurrentUsePartialUpdate()) || index < 0) {
         return;
     }
     indexDefined_ = true;

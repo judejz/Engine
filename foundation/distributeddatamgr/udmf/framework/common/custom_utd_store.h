@@ -15,29 +15,31 @@
 
 #ifndef UDMF_CUSTOM_UTD_STORE_H
 #define UDMF_CUSTOM_UTD_STORE_H
+#include "custom_utd_json_parser.h"
+#include "utd_common.h"
+#include "visibility.h"
+#include <cstdint>
+#include <map>
+#include <set>
 #include <string>
 #include <vector>
-#include <set>
-#include <map>
-#include <cstdint>
-#include "visibility.h"
-#include "utd_common.h"
-#include "custom_utd_json_parser.h"
 namespace OHOS {
 namespace UDMF {
 class API_EXPORT CustomUtdStore {
 public:
-    static CustomUtdStore &GetInstance();
-    std::vector<TypeDescriptorCfg> GetTypeCfgs(const std::string &cfgFilePath);
-    int32_t SaveTypeCfgs(const std::vector<TypeDescriptorCfg> &customUtdTypes, const std::string &cfgFilePath);
+  static CustomUtdStore &GetInstance();
+  std::vector<TypeDescriptorCfg> GetTypeCfgs(const std::string &cfgFilePath);
+  int32_t SaveTypeCfgs(const std::vector<TypeDescriptorCfg> &customUtdTypes,
+                       const std::string &cfgFilePath);
 
 private:
-    CustomUtdStore();
-    ~CustomUtdStore();
-    int32_t SavaCfgFile(const std::string &jsonData, const std::string &cfgFilePath);
-    bool CreateDirectory(const std::string &path) const;
+  CustomUtdStore();
+  ~CustomUtdStore();
+  int32_t SavaCfgFile(const std::string &jsonData,
+                      const std::string &cfgFilePath);
+  bool CreateDirectory(const std::string &path) const;
 
-    CustomUtdJsonParser utdJsonParser_;
+  CustomUtdJsonParser utdJsonParser_;
 };
 } // namespace UDMF
 } // namespace OHOS

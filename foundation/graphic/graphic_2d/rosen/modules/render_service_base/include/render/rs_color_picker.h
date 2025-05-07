@@ -17,15 +17,17 @@
 #define RS_COLOR_PICKER_H
 
 #include <iostream>
-#include "image/pixmap.h"
-#include "draw/color.h"
+
 #include "rs_color_extract.h"
+
+#include "draw/color.h"
+#include "image/pixmap.h"
 
 namespace OHOS {
 namespace Rosen {
 
 struct HSV {
-    int h; // 色度取值(0-360)
+    int h;    // 色度取值(0-360)
     double s; // 饱和度取值 (0-100)
     double v; // 亮度取值 (0-100)
 };
@@ -34,13 +36,13 @@ class RSColorPicker : public RSColorExtract {
 public:
     ~RSColorPicker() {}
     NATIVEEXPORT static std::shared_ptr<RSColorPicker> CreateColorPicker(
-        const std::shared_ptr<Drawing::Pixmap>& pixmap, uint32_t &errorCode);
+        const std::shared_ptr<Drawing::Pixmap>& pixmap, uint32_t& errorCode);
     NATIVEEXPORT static std::shared_ptr<RSColorPicker> CreateColorPicker(
-        const std::shared_ptr<Drawing::Pixmap>& pixmap, double* coordinates, uint32_t &errorCode);
+        const std::shared_ptr<Drawing::Pixmap>& pixmap, double* coordinates, uint32_t& errorCode);
 
-    NATIVEEXPORT uint32_t GetLargestProportionColor(Drawing::ColorQuad &color) const;
-    NATIVEEXPORT uint32_t GetHighestSaturationColor(Drawing::ColorQuad &color) const;
-    NATIVEEXPORT uint32_t GetAverageColor(Drawing::ColorQuad &color) const;
+    NATIVEEXPORT uint32_t GetLargestProportionColor(Drawing::ColorQuad& color) const;
+    NATIVEEXPORT uint32_t GetHighestSaturationColor(Drawing::ColorQuad& color) const;
+    NATIVEEXPORT uint32_t GetAverageColor(Drawing::ColorQuad& color) const;
     NATIVEEXPORT bool IsBlackOrWhiteOrGrayColor(uint32_t color) const;
 
 private:

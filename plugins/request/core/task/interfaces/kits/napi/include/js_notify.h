@@ -30,11 +30,11 @@ class JsNotify : public TaskNotifyInterface, public std::enable_shared_from_this
 public:
     explicit JsNotify(napi_env env, napi_value cb, Version version, Action action);
     virtual ~JsNotify();
-    void OnCallback(const std::string &params) override;
+    void OnCallback(const std::string& params) override;
     napi_ref GetRef() const;
 
 protected:
-    virtual void HandleCallback(napi_env env, napi_value cb, const std::string &param) = 0;
+    virtual void HandleCallback(napi_env env, napi_value cb, const std::string& param) = 0;
 
 protected:
     napi_env env_ = nullptr;

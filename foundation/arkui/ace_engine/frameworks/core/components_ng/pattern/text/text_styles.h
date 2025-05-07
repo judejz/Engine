@@ -66,7 +66,7 @@ struct ImageSpanSize {
         if (height.has_value()) {
             tmpHeight = NG::CalcLength(height->ConvertToPx());
         }
-        return {tmpWidth, tmpHeight};
+        return { tmpWidth, tmpHeight };
     }
 
     std::string ToString() const
@@ -212,7 +212,6 @@ struct HandleInfoNG {
 
     bool operator==(const HandleInfoNG& handleInfo) const
     {
-
         return rect == handleInfo.rect && index == handleInfo.index;
     }
 
@@ -232,8 +231,8 @@ TextStyle CreateTextStyleUsingThemeWithText(const RefPtr<FrameNode> frameNode,
     const std::unique_ptr<FontStyle>& fontStyle, const std::unique_ptr<TextLineStyle>& textLineStyle,
     const RefPtr<TextTheme>& textTheme);
 
-void UseSelfStyle(const std::unique_ptr<FontStyle>& fontStyle,
-    const std::unique_ptr<TextLineStyle>& textLineStyle, TextStyle& textStyle);
+void UseSelfStyle(const std::unique_ptr<FontStyle>& fontStyle, const std::unique_ptr<TextLineStyle>& textLineStyle,
+    TextStyle& textStyle);
 
 std::string GetFontFamilyInJson(const std::optional<std::vector<std::string>>& value);
 std::string GetFontStyleInJson(const std::optional<Ace::FontStyle>& value);

@@ -28,114 +28,112 @@ namespace panda::es2panda::compiler {
 
 RegScope::RegScope(PandaGen *pg) : pg_(pg), regBase_(pg_->usedRegs_) {}
 
-RegScope::~RegScope()
-{
-    pg_->totalRegs_ = std::max(pg_->totalRegs_, pg_->usedRegs_);
-    pg_->usedRegs_ = regBase_;
+RegScope::~RegScope() {
+  pg_->totalRegs_ = std::max(pg_->totalRegs_, pg_->usedRegs_);
+  pg_->usedRegs_ = regBase_;
 }
 
-void RegScope::DebuggerCloseScope()
-{
-    if (!pg_->IsDebug()) {
-        return;
-    }
+void RegScope::DebuggerCloseScope() {
+  if (!pg_->IsDebug()) {
+    return;
+  }
 
-    if (insStartIndex_ < pg_->insns_.size()) {
-        auto it = pg_->insns_.begin();
-        std::advance(it, insStartIndex_);
-        pg_->scope_->SetScopeStart(*it);
-    } else {
-        pg_->scope_->SetScopeStart(pg_->insns_.back());
-    }
+  if (insStartIndex_ < pg_->insns_.size()) {
+    auto it = pg_->insns_.begin();
+    std::advance(it, insStartIndex_);
+    pg_->scope_->SetScopeStart(*it);
+  } else {
+    pg_->scope_->SetScopeStart(pg_->insns_.back());
+  }
 
-    pg_->scope_->SetScopeEnd(pg_->insns_.back());
+  pg_->scope_->SetScopeEnd(pg_->insns_.back());
 }
 
 // LocalRegScope
 
 LocalRegScope::LocalRegScope(PandaGen *pg) : RegScope(pg) {}
 
-LocalRegScope::LocalRegScope(PandaGen *pg, binder::Scope *scope) : RegScope(pg)
-{
-    prevScope_ = pg_->scope_;
-    pg_->scope_ = scope;
+LocalRegScope::LocalRegScope(PandaGen *pg, binder::Scope *scope)
+    : RegScope(pg) {
+  prevScope_ = pg_->scope_;
+  pg_->scope_ = scope;
 
-    for (const auto &[_, var] : scope->Bindings()) {
-        (void)_;
-        if (!var->LexicalBound() && var->IsLocalVariable()) {
-            var->AsLocalVariable()->BindVReg(pg->AllocReg());
-        }
+  for (const auto &[_, var] : scope->Bindings()) {
+    (void)_;
+    if (!var->LexicalBound() && var->IsLocalVariable()) {
+      var->AsLocalVariable()->BindVReg(pg->AllocReg());
     }
+  }
 
-    auto *debugInfo = &pg_->debugInfo_.variableDebugInfo;
-    if (pg_->IsDebug() && std::find(debugInfo->begin(), debugInfo->end(), pg_->scope_) == debugInfo->end()) {
-        debugInfo->push_back(pg_->scope_);
-    }
-    insStartIndex_ = pg_->insns_.size();
+  auto *debugInfo = &pg_->debugInfo_.variableDebugInfo;
+  if (pg_->IsDebug() && std::find(debugInfo->begin(), debugInfo->end(),
+                                  pg_->scope_) == debugInfo->end()) {
+    debugInfo->push_back(pg_->scope_);
+  }
+  insStartIndex_ = pg_->insns_.size();
 
-    Hoisting::Hoist(pg_);
+  Hoisting::Hoist(pg_);
 }
 
-LocalRegScope::~LocalRegScope() noexcept
-{
-    if (!prevScope_) {
-        return;
-    }
+LocalRegScope::~LocalRegScope() noexcept {
+  if (!prevScope_) {
+    return;
+  }
 
-    DebuggerCloseScope();
+  DebuggerCloseScope();
 
-    pg_->scope_ = prevScope_;
+  pg_->scope_ = prevScope_;
 }
 
 // FunctionRegScope
 
-FunctionRegScope::FunctionRegScope(PandaGen *pg) : RegScope(pg), envScope_(pg->Allocator()->New<EnvScope>())
-{
-    ASSERT(pg_->Scope()->IsFunctionVariableScope());
-    ASSERT(pg_->NextReg() == binder::Binder::MANDATORY_PARAM_FUNC_REG);
+FunctionRegScope::FunctionRegScope(PandaGen *pg)
+    : RegScope(pg), envScope_(pg->Allocator()->New<EnvScope>()) {
+  ASSERT(pg_->Scope()->IsFunctionVariableScope());
+  ASSERT(pg_->NextReg() == binder::Binder::MANDATORY_PARAM_FUNC_REG);
 
-    const auto *funcScope = pg_->Scope()->AsFunctionVariableScope();
+  const auto *funcScope = pg_->Scope()->AsFunctionVariableScope();
 
-    for (auto *param : funcScope->ParamScope()->Params()) {
-        VReg paramReg = pg_->AllocReg();
-        if (!param->LexicalBound()) {
-            param->BindVReg(paramReg);
-        }
+  for (auto *param : funcScope->ParamScope()->Params()) {
+    VReg paramReg = pg_->AllocReg();
+    if (!param->LexicalBound()) {
+      param->BindVReg(paramReg);
+    }
+  }
+
+  envScope_->Initialize(pg_);
+
+  for (const auto &[_, var] : funcScope->Bindings()) {
+    (void)_;
+    if (var->Declaration()->IsParameterDecl()) {
+      continue;
     }
 
-    envScope_->Initialize(pg_);
-
-    for (const auto &[_, var] : funcScope->Bindings()) {
-        (void)_;
-        if (var->Declaration()->IsParameterDecl()) {
-            continue;
-        }
-
-        if (!var->LexicalBound() && var->IsLocalVariable()) {
-            var->AsLocalVariable()->BindVReg(pg->AllocReg());
-        }
+    if (!var->LexicalBound() && var->IsLocalVariable()) {
+      var->AsLocalVariable()->BindVReg(pg->AllocReg());
     }
+  }
 
-    if (pg_->IsDebug()) {
-        pg_->debugInfo_.variableDebugInfo.push_back(funcScope);
-    }
+  if (pg_->IsDebug()) {
+    pg_->debugInfo_.variableDebugInfo.push_back(funcScope);
+  }
 
-    pg_->SetSourceLocationFlag(lexer::SourceLocationFlag::INVALID_SOURCE_LOCATION);
-    pg_->LoadAccFromArgs(pg_->rootNode_);
+  pg_->SetSourceLocationFlag(
+      lexer::SourceLocationFlag::INVALID_SOURCE_LOCATION);
+  pg_->LoadAccFromArgs(pg_->rootNode_);
 
-    Hoisting::Hoist(pg);
-    pg_->SetSourceLocationFlag(lexer::SourceLocationFlag::VALID_SOURCE_LOCATION);
+  Hoisting::Hoist(pg);
+  pg_->SetSourceLocationFlag(lexer::SourceLocationFlag::VALID_SOURCE_LOCATION);
 }
 
-FunctionRegScope::~FunctionRegScope() noexcept
-{
-    if (pg_->IsDebug()) {
-        pg_->topScope_->SetScopeStart(pg_->insns_.front());
-    }
+FunctionRegScope::~FunctionRegScope() noexcept {
+  if (pg_->IsDebug()) {
+    pg_->topScope_->SetScopeStart(pg_->insns_.front());
+  }
 
-    DebuggerCloseScope();
+  DebuggerCloseScope();
 
-    envScope_->~EnvScope();
+  envScope_->~EnvScope();
 }
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

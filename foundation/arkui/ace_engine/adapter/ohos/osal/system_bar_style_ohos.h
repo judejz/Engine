@@ -18,10 +18,10 @@
 
 #include <map>
 
-#include "base/system_bar/system_bar_style.h"
-
 #include "wm/window.h"
 #include "wm/wm_common.h"
+
+#include "base/system_bar/system_bar_style.h"
 
 namespace OHOS::Ace {
 class SystemBarStyleOhos : public SystemBarStyle {

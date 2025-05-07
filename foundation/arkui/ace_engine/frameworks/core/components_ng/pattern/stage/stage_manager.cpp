@@ -20,9 +20,9 @@
 #include "base/geometry/ng/size_t.h"
 #include "base/log/ace_checker.h"
 #include "base/log/ace_performance_check.h"
-#include "base/perfmonitor/perf_monitor.h"
-#include "base/perfmonitor/perf_constants.h"
 #include "base/memory/referenced.h"
+#include "base/perfmonitor/perf_constants.h"
+#include "base/perfmonitor/perf_monitor.h"
 #include "base/utils/time_util.h"
 #include "base/utils/utils.h"
 #include "core/animation/page_transition_common.h"
@@ -66,56 +66,54 @@ void FirePageTransition(const RefPtr<FrameNode>& page, PageTransitionType transi
     CHECK_NULL_VOID(stageManager);
     stageManager->SetStageInTrasition(true);
     if (transitionType == PageTransitionType::EXIT_PUSH || transitionType == PageTransitionType::EXIT_POP) {
-        pagePattern->TriggerPageTransition(
-            transitionType, [weak = WeakPtr<FrameNode>(page), transitionType]() {
-                auto context = PipelineContext::GetCurrentContext();
-                CHECK_NULL_VOID(context);
-                auto page = weak.Upgrade();
-                CHECK_NULL_VOID(page);
-                TAG_LOGI(AceLogTag::ACE_ANIMATION, "pageTransition exit finish, nodeId:%{public}d", page->GetId());
-                auto pattern = page->GetPattern<PagePattern>();
-                CHECK_NULL_VOID(pattern);
-                pattern->FocusViewHide();
-                if (transitionType == PageTransitionType::EXIT_POP && page->GetParent()) {
-                    auto stageNode = page->GetParent();
-                    stageNode->RemoveChild(page);
-                    stageNode->RebuildRenderContextTree();
-                    context->RequestFrame();
-                    return;
-                }
-                page->GetEventHub<EventHub>()->SetEnabled(true);
-                pattern->SetPageInTransition(false);
-                pattern->ProcessHideState();
-                context->MarkNeedFlushMouseEvent();
-                auto stageManager = context->GetStageManager();
-                CHECK_NULL_VOID(stageManager);
-                stageManager->SetStageInTrasition(false);
-                page->GetRenderContext()->RemoveClipWithRRect();
-                page->GetRenderContext()->ResetPageTransitionEffect();
-            });
-        return;
-    }
-    PerfMonitor::GetPerfMonitor()->Start(PerfConstants::ABILITY_OR_PAGE_SWITCH, PerfActionType::LAST_UP, "");
-    pagePattern->TriggerPageTransition(
-        transitionType, [weak = WeakPtr<FrameNode>(page)]() {
-            PerfMonitor::GetPerfMonitor()->End(PerfConstants::ABILITY_OR_PAGE_SWITCH, true);
-            auto page = weak.Upgrade();
-            CHECK_NULL_VOID(page);
-            TAG_LOGI(AceLogTag::ACE_ANIMATION, "pageTransition in finish, nodeId:%{public}d", page->GetId());
-            page->GetEventHub<EventHub>()->SetEnabled(true);
-            auto pattern = page->GetPattern<PagePattern>();
-            CHECK_NULL_VOID(pattern);
-            pattern->SetPageInTransition(false);
-
-            pattern->FocusViewShow();
+        pagePattern->TriggerPageTransition(transitionType, [weak = WeakPtr<FrameNode>(page), transitionType]() {
             auto context = PipelineContext::GetCurrentContext();
             CHECK_NULL_VOID(context);
+            auto page = weak.Upgrade();
+            CHECK_NULL_VOID(page);
+            TAG_LOGI(AceLogTag::ACE_ANIMATION, "pageTransition exit finish, nodeId:%{public}d", page->GetId());
+            auto pattern = page->GetPattern<PagePattern>();
+            CHECK_NULL_VOID(pattern);
+            pattern->FocusViewHide();
+            if (transitionType == PageTransitionType::EXIT_POP && page->GetParent()) {
+                auto stageNode = page->GetParent();
+                stageNode->RemoveChild(page);
+                stageNode->RebuildRenderContextTree();
+                context->RequestFrame();
+                return;
+            }
+            page->GetEventHub<EventHub>()->SetEnabled(true);
+            pattern->SetPageInTransition(false);
+            pattern->ProcessHideState();
             context->MarkNeedFlushMouseEvent();
-            page->GetRenderContext()->RemoveClipWithRRect();
             auto stageManager = context->GetStageManager();
             CHECK_NULL_VOID(stageManager);
             stageManager->SetStageInTrasition(false);
+            page->GetRenderContext()->RemoveClipWithRRect();
+            page->GetRenderContext()->ResetPageTransitionEffect();
         });
+        return;
+    }
+    PerfMonitor::GetPerfMonitor()->Start(PerfConstants::ABILITY_OR_PAGE_SWITCH, PerfActionType::LAST_UP, "");
+    pagePattern->TriggerPageTransition(transitionType, [weak = WeakPtr<FrameNode>(page)]() {
+        PerfMonitor::GetPerfMonitor()->End(PerfConstants::ABILITY_OR_PAGE_SWITCH, true);
+        auto page = weak.Upgrade();
+        CHECK_NULL_VOID(page);
+        TAG_LOGI(AceLogTag::ACE_ANIMATION, "pageTransition in finish, nodeId:%{public}d", page->GetId());
+        page->GetEventHub<EventHub>()->SetEnabled(true);
+        auto pattern = page->GetPattern<PagePattern>();
+        CHECK_NULL_VOID(pattern);
+        pattern->SetPageInTransition(false);
+
+        pattern->FocusViewShow();
+        auto context = PipelineContext::GetCurrentContext();
+        CHECK_NULL_VOID(context);
+        context->MarkNeedFlushMouseEvent();
+        page->GetRenderContext()->RemoveClipWithRRect();
+        auto stageManager = context->GetStageManager();
+        CHECK_NULL_VOID(stageManager);
+        stageManager->SetStageInTrasition(false);
+    });
 }
 } // namespace
 
@@ -164,7 +162,7 @@ void StageManager::StopPageTransition()
 void StageManager::PageChangeCloseKeyboard()
 {
     // close keyboard
-#if defined (ENABLE_STANDARD_INPUT)
+#if defined(ENABLE_STANDARD_INPUT)
     // If pushpage, close it
     if (Container::CurrentId() == CONTAINER_ID_DIVIDE_SIZE) {
         TAG_LOGI(AceLogTag::ACE_KEYBOARD, "StageManager FrameNode notNeedSoftKeyboard.");
@@ -207,8 +205,8 @@ bool StageManager::PushPage(const RefPtr<FrameNode>& node, bool needHideLast, bo
         pipeline->FlushPipelineImmediately();
     }
     RefPtr<UINode> hidePageNode;
-    auto isNewLifecycle = AceApplicationInfo::GetInstance()
-        .GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE);
+    auto isNewLifecycle =
+        AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE);
     if (!children.empty() && needHideLast) {
         hidePageNode = children.back();
         outPageNode = AceType::DynamicCast<FrameNode>(hidePageNode);

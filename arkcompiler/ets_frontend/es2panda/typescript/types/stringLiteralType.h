@@ -22,24 +22,23 @@ namespace panda::es2panda::checker {
 
 class StringLiteralType : public Type {
 public:
-    explicit StringLiteralType(util::StringView value) : Type(TypeFlag::STRING_LITERAL), value_(value) {}
+  explicit StringLiteralType(util::StringView value)
+      : Type(TypeFlag::STRING_LITERAL), value_(value) {}
 
-    const util::StringView &Value() const
-    {
-        return value_;
-    }
+  const util::StringView &Value() const { return value_; }
 
-    void ToString(std::stringstream &ss) const override;
-    void ToStringAsSrc(std::stringstream &ss) const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-    TypeFacts GetTypeFacts() const override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  void ToStringAsSrc(std::stringstream &ss) const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
+  TypeFacts GetTypeFacts() const override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 
 private:
-    util::StringView value_;
+  util::StringView value_;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_STRING_LITERAL_TYPE_H */

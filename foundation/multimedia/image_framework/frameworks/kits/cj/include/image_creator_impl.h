@@ -15,25 +15,23 @@
 #ifndef IMAGE_CREATOR_IMPL_H
 #define IMAGE_CREATOR_IMPL_H
 
-#include "ffi_remote_data.h"
 #include "cj_ffi/cj_common_ffi.h"
-#include "image_log.h"
+#include "ffi_remote_data.h"
 #include "image_creator.h"
+#include "image_log.h"
 
 namespace OHOS {
 namespace Media {
 class ImageCreatorImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(ImageCreatorImpl, OHOS::FFI::FFIData)
+  DECL_TYPE(ImageCreatorImpl, OHOS::FFI::FFIData)
 public:
-    ImageCreatorImpl(int32_t width, int32_t height, int32_t format, int32_t capacity);
-    std::shared_ptr<ImageCreator> GetImageCreator();
-    void Release()
-    {
-        real_.reset();
-    }
+  ImageCreatorImpl(int32_t width, int32_t height, int32_t format,
+                   int32_t capacity);
+  std::shared_ptr<ImageCreator> GetImageCreator();
+  void Release() { real_.reset(); }
 
 private:
-    std::shared_ptr<ImageCreator> real_ = nullptr;
+  std::shared_ptr<ImageCreator> real_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

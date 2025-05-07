@@ -16,10 +16,10 @@
 #ifndef KEYSTORE_ADAPTER_IMPL_H
 #define KEYSTORE_ADAPTER_IMPL_H
 
-#include "keystore_adapter.h"
-#include "hks_param.h"
 #include "hks_api.h"
+#include "hks_param.h"
 #include "hks_type.h"
+#include "keystore_adapter.h"
 
 namespace OHOS::NWeb {
 
@@ -31,10 +31,7 @@ public:
 
     std::string EncryptKey(const std::string alias, const std::string plainData) override;
     std::string DecryptKey(const std::string alias, const std::string encryptedData) override;
-    int32_t InitParamSet(
-        struct HksParamSet **paramSet,
-        const struct HksParam *params,
-        uint32_t paramCount);
+    int32_t InitParamSet(struct HksParamSet** paramSet, const struct HksParam* params, uint32_t paramCount);
 
 private:
     KeystoreAdapterImpl() = default;
@@ -44,6 +41,6 @@ private:
     KeystoreAdapterImpl& operator=(const KeystoreAdapterImpl&) = delete;
 };
 
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
-#endif  // KEYSTORE_ADAPTER_IMPL_H
+#endif // KEYSTORE_ADAPTER_IMPL_H

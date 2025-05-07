@@ -24,10 +24,10 @@
 extern "C" {
 #endif
 
-HcfResult HcfKeyAgreementSpiDhCreate(HcfKeyAgreementParams *params, HcfKeyAgreementSpi **returnObj);
+HcfResult HcfKeyAgreementSpiDhCreate(HcfKeyAgreementParams *params,
+                                     HcfKeyAgreementSpi **returnObj);
 
 #ifdef __cplusplus
 }
 #endif
 #endif
-

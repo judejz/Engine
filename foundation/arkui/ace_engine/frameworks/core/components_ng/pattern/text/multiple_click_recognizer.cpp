@@ -24,7 +24,7 @@ constexpr uint32_t SECONDS_TO_MILLISECONDS = 1000;
 constexpr int32_t SINGLE_CLICK_TIME = 1;
 constexpr int32_t DOUBLE_CLICK_TIME = 2;
 constexpr int32_t TRIPLE_CLICK_TIME = 3;
-}
+} // namespace
 void MultipleClickRecognizer::Start(const GestureEvent& event)
 {
     if (clickCountTask_ && IsValidClick(event)) {

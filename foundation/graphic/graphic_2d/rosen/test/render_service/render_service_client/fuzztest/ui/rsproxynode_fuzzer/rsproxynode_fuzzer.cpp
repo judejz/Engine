@@ -19,9 +19,9 @@
 #include <cstdint>
 #include <securec.h>
 
-#include "ui/rs_proxy_node.h"
-#include "ui/rs_canvas_node.h"
 #include "transaction/rs_transaction_proxy.h"
+#include "ui/rs_canvas_node.h"
+#include "ui/rs_proxy_node.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -69,12 +69,12 @@ bool DoRSProxyNode(const uint8_t* data, size_t size)
     RSProxyNode proxyNode(targetNodeId, "ProxyNode");
     RSCanvasNode::SharedPtr child1 = RSCanvasNode::Create();
     int index = GetData<int>();
-    Vector4f bounds = {GetData<float>(), GetData<float>(), GetData<float>(), GetData<float>()};
+    Vector4f bounds = { GetData<float>(), GetData<float>(), GetData<float>(), GetData<float>() };
     float positionX = GetData<float>();
     float positionY = GetData<float>();
     float width = GetData<float>();
     float height = GetData<float>();
-    Vector4f frame = {GetData<float>(), GetData<float>(), GetData<float>(), GetData<float>()};
+    Vector4f frame = { GetData<float>(), GetData<float>(), GetData<float>(), GetData<float>() };
     RSProxyNode::Create(targetNodeId);
     proxyNode.GetType();
     proxyNode.GetName();
@@ -104,4 +104,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::DoRSProxyNode(data, size);
     return 0;
 }
-

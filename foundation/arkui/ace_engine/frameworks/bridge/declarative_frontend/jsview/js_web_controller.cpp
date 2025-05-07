@@ -340,7 +340,7 @@ public:
             auto frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
             auto jsCallback = AceType::MakeRefPtr<JsWebViewFunction>(JSRef<JSFunc>::Cast(tsCallback));
             callback = [execCtx = args.GetExecutionContext(), func = std::move(jsCallback), node = frameNode](
-                            std::string result) {
+                           std::string result) {
                 JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
                 ACE_SCORING_EVENT("onMessageEvent CallBack");
                 auto pipelineContext = PipelineContext::GetCurrentContext();
@@ -683,7 +683,7 @@ void JSWebController::ExecuteTypeScript(const JSCallbackInfo& args)
         auto frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
         auto jsCallback = AceType::MakeRefPtr<JsWebViewFunction>(JSRef<JSFunc>::Cast(tsCallback));
         callback = [execCtx = args.GetExecutionContext(), func = std::move(jsCallback), node = frameNode](
-                        std::string result) {
+                       std::string result) {
             JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
             ACE_SCORING_EVENT("ExecuteTypeScript CallBack");
             auto pipelineContext = PipelineContext::GetCurrentContext();

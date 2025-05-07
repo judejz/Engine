@@ -24,8 +24,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSPathAnimationTest : public RSAnimationBaseTest {
-};
+class RSPathAnimationTest : public RSAnimationBaseTest {};
 
 /**
  * @tc.name: GetTimingCurveTest001
@@ -337,7 +336,6 @@ HWTEST_F(RSPathAnimationTest, GetEndFractionTest002, TestSize.Level1)
     NotifyStartAnimation();
     GTEST_LOG_(INFO) << "RSPathAnimationTest GetEndFractionTest002 end";
 }
-
 
 /**
  * @tc.name: StartNonNormalTest001

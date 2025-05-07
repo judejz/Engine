@@ -25,63 +25,66 @@
 namespace DistributedDB {
 class SyncAbleEngine final {
 public:
-    explicit SyncAbleEngine(ISyncInterface *store);
-    ~SyncAbleEngine();
+  explicit SyncAbleEngine(ISyncInterface *store);
+  ~SyncAbleEngine();
 
-    // Start a sync action.
-    int Sync(const ISyncer::SyncParma &parm, uint64_t connectionId);
+  // Start a sync action.
+  int Sync(const ISyncer::SyncParma &parm, uint64_t connectionId);
 
-    void WakeUpSyncer();
-    void Close();
+  void WakeUpSyncer();
+  void Close();
 
-    // Get The current virtual timestamp
-    uint64_t GetTimestamp();
+  // Get The current virtual timestamp
+  uint64_t GetTimestamp();
 
-    int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash, const std::string &tableName = "");
+  int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash,
+                           const std::string &tableName = "");
 
-    int GetLocalIdentity(std::string &outTarget);
+  int GetLocalIdentity(std::string &outTarget);
 
-    // Stop a sync action in progress
-    void StopSync(uint64_t connectionId);
+  // Stop a sync action in progress
+  void StopSync(uint64_t connectionId);
 
-    void Dump(int fd);
+  void Dump(int fd);
 
-    int RemoteQuery(const std::string &device, const RemoteCondition &condition, uint64_t timeout,
-        uint64_t connectionId, std::shared_ptr<ResultSet> &result);
+  int RemoteQuery(const std::string &device, const RemoteCondition &condition,
+                  uint64_t timeout, uint64_t connectionId,
+                  std::shared_ptr<ResultSet> &result);
 
-    int GetHashDeviceId(const std::string &clientId, std::string &hashDevId);
+  int GetHashDeviceId(const std::string &clientId, std::string &hashDevId);
+
 private:
-    // Start syncer
-    int StartSyncer(bool isCheckSyncActive = false, bool isNeedActive = true);
+  // Start syncer
+  int StartSyncer(bool isCheckSyncActive = false, bool isNeedActive = true);
 
-    int StartSyncerWithNoLock(bool isCheckSyncActive, bool isNeedActive);
+  int StartSyncerWithNoLock(bool isCheckSyncActive, bool isNeedActive);
 
-    // Stop syncer
-    void StopSyncer();
+  // Stop syncer
+  void StopSyncer();
 
-    void StopSyncerWithNoLock(bool isClosedOperation = false);
+  void StopSyncerWithNoLock(bool isClosedOperation = false);
 
-    void SetSyncModuleActive();
+  void SetSyncModuleActive();
 
-    bool GetSyncModuleActive();
+  bool GetSyncModuleActive();
 
-    void ReSetSyncModuleActive();
+  void ReSetSyncModuleActive();
 
-    void UserChangeHandle();
+  void UserChangeHandle();
 
-    void ChangeUserListener();
+  void ChangeUserListener();
 
-    bool NeedStartSyncer() const;
+  bool NeedStartSyncer() const;
 
-    SyncerProxy syncer_; // use for sync Interactive
-    std::atomic<bool> started_;
-    std::atomic<bool> closed_;
-    std::atomic<bool> isSyncModuleActiveCheck_;
-    std::atomic<bool> isSyncNeedActive_;
-    ISyncInterface *store_;
+  SyncerProxy syncer_; // use for sync Interactive
+  std::atomic<bool> started_;
+  std::atomic<bool> closed_;
+  std::atomic<bool> isSyncModuleActiveCheck_;
+  std::atomic<bool> isSyncNeedActive_;
+  ISyncInterface *store_;
 
-    mutable std::mutex syncerOperateLock_;
-    NotificationChain::Listener *userChangeListener_;
+  mutable std::mutex syncerOperateLock_;
+  NotificationChain::Listener *userChangeListener_;
 };
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif // SYNC_ABLE_ENGINE_H

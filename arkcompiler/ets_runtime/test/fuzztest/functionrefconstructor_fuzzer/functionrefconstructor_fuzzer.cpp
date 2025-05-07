@@ -22,34 +22,32 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    Local<JSValueRef> FuncRefConCallbackForTest(JsiRuntimeCallInfo* info)
-    {
-        EscapeLocalScope scope(info->GetVM());
-        return scope.Escape(ArrayRef::New(info->GetVM(), info->GetArgsNumber()));
-    }
-
-    void FunctionRefConstructorFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        FunctionCallback nativeFunc = FuncRefConCallbackForTest;
-        NativePointerCallback deleter = nullptr;
-        Local<FunctionRef> func = FunctionRef::New(vm, nativeFunc, deleter, (void *)(data + size));
-        Local<JSValueRef> argv[1];
-        argv[0] = NumberRef::New(vm, 1.3); // 1.3 : test case of input
-        func->Constructor(vm, argv, 1);
-        JSNApi::DestroyJSVM(vm);
-    }
+Local<JSValueRef> FuncRefConCallbackForTest(JsiRuntimeCallInfo *info) {
+  EscapeLocalScope scope(info->GetVM());
+  return scope.Escape(ArrayRef::New(info->GetVM(), info->GetArgsNumber()));
 }
 
+void FunctionRefConstructorFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  FunctionCallback nativeFunc = FuncRefConCallbackForTest;
+  NativePointerCallback deleter = nullptr;
+  Local<FunctionRef> func =
+      FunctionRef::New(vm, nativeFunc, deleter, (void *)(data + size));
+  Local<JSValueRef> argv[1];
+  argv[0] = NumberRef::New(vm, 1.3); // 1.3 : test case of input
+  func->Constructor(vm, argv, 1);
+  JSNApi::DestroyJSVM(vm);
+}
+} // namespace OHOS
+
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::FunctionRefConstructorFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::FunctionRefConstructorFuzzTest(data, size);
+  return 0;
 }

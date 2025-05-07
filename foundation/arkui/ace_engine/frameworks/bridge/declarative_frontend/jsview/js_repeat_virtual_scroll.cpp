@@ -109,7 +109,7 @@ void JSRepeatVirtualScroll::Create(const JSCallbackInfo& info)
         auto opts = JSRef<JSObject>::Cast(pair->GetValueAt(1));
 
         templateCachedCountMap[type] =
-            opts->GetProperty("cachedCountSpecified")->ToNumber <bool>()
+            opts->GetProperty("cachedCountSpecified")->ToNumber<bool>()
                 ? std::pair<bool, uint32_t>(true, opts->GetProperty("cachedCount")->ToNumber<uint32_t>())
                 : std::pair<bool, uint32_t>(false, UNUSED_CACHED_SIZE_PARAM);
     }
@@ -168,15 +168,14 @@ void JSRepeatVirtualScroll::Create(const JSCallbackInfo& info)
     };
 
     auto onSetActiveRange = [execCtx = info.GetExecutionContext(), func = JSFUNC(handlers, "onSetActiveRange")](
-                            int32_t from, int32_t to) -> void {
+                                int32_t from, int32_t to) -> void {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         auto params = ConvertToJSValues(from, to);
         func->Call(JSRef<JSObject>(), params.size(), params.data());
     };
 
-    RepeatVirtualScrollModel::GetInstance()->Create(
-        totalCount, templateCachedCountMap, onCreateNode, onUpdateNode, onGetKeys4Range, onGetTypes4Range,
-        onSetActiveRange);
+    RepeatVirtualScrollModel::GetInstance()->Create(totalCount, templateCachedCountMap, onCreateNode, onUpdateNode,
+        onGetKeys4Range, onGetTypes4Range, onSetActiveRange);
 }
 
 void JSRepeatVirtualScroll::UpdateRenderState(const JSCallbackInfo& info)

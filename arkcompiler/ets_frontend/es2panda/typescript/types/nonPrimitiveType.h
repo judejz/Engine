@@ -22,15 +22,16 @@ namespace panda::es2panda::checker {
 
 class NonPrimitiveType : public Type {
 public:
-    NonPrimitiveType() : Type(TypeFlag::NON_PRIMITIVE) {}
+  NonPrimitiveType() : Type(TypeFlag::NON_PRIMITIVE) {}
 
-    void ToString(std::stringstream &ss) const override;
-    TypeFacts GetTypeFacts() const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  TypeFacts GetTypeFacts() const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_NON_PRIMITIVE_TYPE_H */

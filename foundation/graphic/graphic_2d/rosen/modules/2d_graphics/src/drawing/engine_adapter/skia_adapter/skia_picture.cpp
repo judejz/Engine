@@ -14,7 +14,9 @@
  */
 
 #include "skia_picture.h"
+
 #include "skia_adapter/skia_data.h"
+
 #include "utils/data.h"
 #include "utils/log.h"
 namespace OHOS {

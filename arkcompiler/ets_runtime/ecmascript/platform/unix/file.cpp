@@ -28,186 +28,161 @@
 #include "ecmascript/platform/map.h"
 
 namespace panda::ecmascript {
-std::string GetFileDelimiter()
-{
-    return ":";
+std::string GetFileDelimiter() { return ":"; }
+
+std::string GetPathSeparator() { return "/"; }
+
+bool RealPath(const std::string &path, std::string &realPath, bool readOnly) {
+  if (path.empty() || path.size() > PATH_MAX) {
+    LOG_ECMA(WARN) << "File path is illegal";
+    return false;
+  }
+  char buffer[PATH_MAX] = {'\0'};
+  if (!realpath(path.c_str(), buffer)) {
+    // Maybe file does not exist.
+    if (!readOnly && errno == ENOENT) {
+      realPath = path;
+      return true;
+    }
+    LOG_ECMA(ERROR) << "File path: " << path
+                    << " realpath failure. errno: " << errno;
+    return false;
+  }
+  realPath = std::string(buffer);
+  return true;
 }
 
-std::string GetPathSeparator()
-{
-    return "/";
-}
-
-bool RealPath(const std::string &path, std::string &realPath, bool readOnly)
-{
-    if (path.empty() || path.size() > PATH_MAX) {
-        LOG_ECMA(WARN) << "File path is illegal";
+bool RealPathByChar(const char *path, char *realPath, int rowLength,
+                    bool readOnly) {
+  if (strlen(path) == 0 || strlen(path) > PATH_MAX) {
+    return false;
+  }
+  char buffer[PATH_MAX] = {'\0'};
+  if (!realpath(path, buffer)) {
+    // Maybe file does not exist.
+    if (!readOnly && errno == ENOENT) {
+      if (strcpy_s(realPath, rowLength, path) != 0) {
         return false;
+      }
+      return true;
     }
-    char buffer[PATH_MAX] = { '\0' };
-    if (!realpath(path.c_str(), buffer)) {
-        // Maybe file does not exist.
-        if (!readOnly && errno == ENOENT) {
-            realPath = path;
-            return true;
-        }
-        LOG_ECMA(ERROR) << "File path: " << path << " realpath failure. errno: " << errno;
-        return false;
-    }
-    realPath = std::string(buffer);
-    return true;
+    return false;
+  }
+  if (strcpy_s(realPath, rowLength, buffer) != 0) {
+    return false;
+  }
+  return true;
 }
 
-bool RealPathByChar(const char *path, char *realPath, int rowLength, bool readOnly)
-{
-    if (strlen(path) == 0 || strlen(path) > PATH_MAX) {
-        return false;
-    }
-    char buffer[PATH_MAX] = { '\0' };
-    if (!realpath(path, buffer)) {
-        // Maybe file does not exist.
-        if (!readOnly && errno == ENOENT) {
-            if (strcpy_s(realPath, rowLength, path) != 0) {
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-    if (strcpy_s(realPath, rowLength, buffer) != 0) {
-        return false;
-    }
-    return true;
+void DPrintf(fd_t fd, const std::string &buffer) {
+  int ret = dprintf(fd, "%s", buffer.c_str());
+  if (ret < 0) {
+    LOG_ECMA(DEBUG) << "dprintf fd(" << fd << ") failed";
+  }
 }
 
-void DPrintf(fd_t fd, const std::string &buffer)
-{
-    int ret = dprintf(fd, "%s", buffer.c_str());
-    if (ret < 0) {
-        LOG_ECMA(DEBUG) << "dprintf fd(" << fd << ") failed";
-    }
+void FSync(fd_t fd) {
+  int ret = fsync(fd);
+  if (ret < 0) {
+    LOG_ECMA(DEBUG) << "fsync fd(" << fd << ") failed";
+  }
 }
 
-void FSync(fd_t fd)
-{
-    int ret = fsync(fd);
-    if (ret < 0) {
-        LOG_ECMA(DEBUG) << "fsync fd(" << fd << ") failed";
-    }
-}
+void Close(fd_t fd) { close(fd); }
 
-void Close(fd_t fd)
-{
+MemMap FileMap(const char *fileName, int flag, int prot, int64_t offset) {
+  fd_t fd = open(fileName, flag);
+  if (fd == INVALID_FD) {
+    LOG_ECMA(ERROR) << fileName << " file open failed";
+    return MemMap();
+  }
+
+  off_t size = lseek(fd, 0, SEEK_END);
+  if (size <= 0) {
     close(fd);
-}
+    LOG_ECMA(ERROR) << fileName << " file is empty";
+    return MemMap();
+  }
 
-MemMap FileMap(const char *fileName, int flag, int prot, int64_t offset)
-{
-    fd_t fd = open(fileName, flag);
-    if (fd == INVALID_FD) {
-        LOG_ECMA(ERROR) << fileName << " file open failed";
-        return MemMap();
-    }
-
-    off_t size = lseek(fd, 0, SEEK_END);
-    if (size <= 0) {
-        close(fd);
-        LOG_ECMA(ERROR) << fileName << " file is empty";
-        return MemMap();
-    }
-
-    void *addr = mmap(nullptr, size, prot, MAP_PRIVATE, fd, offset);
-    close(fd);
-    return MemMap(addr, size);
+  void *addr = mmap(nullptr, size, prot, MAP_PRIVATE, fd, offset);
+  close(fd);
+  return MemMap(addr, size);
 }
 
 MemMap FileMapForAlignAddress(const char *fileName, int flag, int prot,
-                              int64_t offset, uint32_t offStart)
-{
-    fd_t fd = open(fileName, flag);
-    if (fd == INVALID_FD) {
-        LOG_ECMA(ERROR) << fileName << " file open failed";
-        return MemMap();
-    }
+                              int64_t offset, uint32_t offStart) {
+  fd_t fd = open(fileName, flag);
+  if (fd == INVALID_FD) {
+    LOG_ECMA(ERROR) << fileName << " file open failed";
+    return MemMap();
+  }
 
-    off_t size = lseek(fd, 0, SEEK_END);
-    if (size <= 0) {
-        close(fd);
-        LOG_ECMA(ERROR) << fileName << " file is empty";
-        return MemMap();
-    }
-    void *addr = mmap(nullptr, size + offset - offStart, prot, MAP_PRIVATE, fd, offStart);
+  off_t size = lseek(fd, 0, SEEK_END);
+  if (size <= 0) {
     close(fd);
-    return MemMap(addr, size);
+    LOG_ECMA(ERROR) << fileName << " file is empty";
+    return MemMap();
+  }
+  void *addr =
+      mmap(nullptr, size + offset - offStart, prot, MAP_PRIVATE, fd, offStart);
+  close(fd);
+  return MemMap(addr, size);
 }
 
-int FileUnMap(MemMap addr)
-{
-    return munmap(addr.GetOriginAddr(), addr.GetSize());
+int FileUnMap(MemMap addr) {
+  return munmap(addr.GetOriginAddr(), addr.GetSize());
 }
 
 CString ResolveFilenameFromNative(JSThread *thread, const CString &dirname,
-                                  CString request)
-{
-    std::string relativePath;
-    if (request.find("./") == 0) {
-        request = request.substr(2); // 2 : delete './'
-    }
-    int suffixEnd = static_cast<int>(request.find_last_of('.'));
-    if (request[0] == '/') { // absolute FilePath
-        relativePath = request.substr(0, suffixEnd) + ".abc";
-    } else {
-        int pos = static_cast<int>(dirname.find_last_of('/'));
-        relativePath = dirname.substr(0, pos + 1) + request.substr(0, suffixEnd) + ".abc";
-    }
+                                  CString request) {
+  std::string relativePath;
+  if (request.find("./") == 0) {
+    request = request.substr(2); // 2 : delete './'
+  }
+  int suffixEnd = static_cast<int>(request.find_last_of('.'));
+  if (request[0] == '/') { // absolute FilePath
+    relativePath = request.substr(0, suffixEnd) + ".abc";
+  } else {
+    int pos = static_cast<int>(dirname.find_last_of('/'));
+    relativePath =
+        dirname.substr(0, pos + 1) + request.substr(0, suffixEnd) + ".abc";
+  }
 
-    std::string absPath = "";
-    if (RealPath(relativePath.c_str(), absPath)) {
-        return absPath.c_str();
-    }
-    THROW_REFERENCE_ERROR_AND_RETURN(thread, "resolve absolute path fail", CString());
+  std::string absPath = "";
+  if (RealPath(relativePath.c_str(), absPath)) {
+    return absPath.c_str();
+  }
+  THROW_REFERENCE_ERROR_AND_RETURN(thread, "resolve absolute path fail",
+                                   CString());
 }
 
-bool FileExist(const char *filename)
-{
-    return (access(filename, F_OK) != -1);
+bool FileExist(const char *filename) { return (access(filename, F_OK) != -1); }
+
+int Unlink(const char *filename) { return unlink(filename); }
+
+bool TryToRemoveSO(JSThread *thread, JSHandle<SourceTextModule> module) {
+  UnloadNativeModuleCallback unloadNativeModuleCallback =
+      thread->GetEcmaVM()->GetUnloadNativeModuleCallback();
+  if (unloadNativeModuleCallback == nullptr) {
+    LOG_ECMA(ERROR) << "unloadNativeModuleCallback is nullptr";
+    return false;
+  }
+
+  CString soName = base::PathHelper::GetStrippedModuleName(
+      module->GetEcmaModuleRecordNameString());
+  return unloadNativeModuleCallback(soName.c_str());
 }
 
-int Unlink(const char *filename)
-{
-    return unlink(filename);
+void *LoadLib(const std::string &libname) {
+  return dlopen(libname.c_str(), RTLD_NOW);
 }
 
-bool TryToRemoveSO(JSThread *thread, JSHandle<SourceTextModule> module)
-{
-    UnloadNativeModuleCallback unloadNativeModuleCallback = thread->GetEcmaVM()->GetUnloadNativeModuleCallback();
-    if (unloadNativeModuleCallback == nullptr) {
-        LOG_ECMA(ERROR) << "unloadNativeModuleCallback is nullptr";
-        return false;
-    }
-
-    CString soName = base::PathHelper::GetStrippedModuleName(module->GetEcmaModuleRecordNameString());
-    return unloadNativeModuleCallback(soName.c_str());
+void *FindSymbol(void *handle, const char *symbol) {
+  return dlsym(handle, symbol);
 }
 
-void *LoadLib(const std::string &libname)
-{
-    return dlopen(libname.c_str(), RTLD_NOW);
-}
+int CloseLib(void *handle) { return dlclose(handle); }
 
-void *FindSymbol(void *handle, const char *symbol)
-{
-    return dlsym(handle, symbol);
-}
+char *LoadLibError() { return dlerror(); }
 
-int CloseLib(void *handle)
-{
-    return dlclose(handle);
-}
-
-char *LoadLibError()
-{
-    return dlerror();
-}
-
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

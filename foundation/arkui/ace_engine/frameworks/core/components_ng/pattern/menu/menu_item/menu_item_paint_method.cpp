@@ -52,7 +52,7 @@ CanvasDrawFunction MenuItemPaintMethod::GetOverlayDrawFunction(PaintWrapper* pai
             ItemDividerInfo info;
             if (selectTheme) {
                 strokeWidth = selectTheme->GetDefaultDividerWidth();
-                dividerColor =  selectTheme->GetLineColor();
+                dividerColor = selectTheme->GetLineColor();
             }
             auto itemSize = paintWrapper->GetGeometryNode()->GetFrameSize();
             info.width = itemSize.Width();
@@ -69,8 +69,7 @@ void MenuItemPaintMethod::PaintDivider(RSCanvas& canvas, PaintWrapper* paintWrap
 {
     RSPath path;
     // draw divider above content, length = content width
-    path.AddRect(info.startMargin, info.topMargin, info.width - info.endMargin,
-        info.topMargin + info.strokeWidth);
+    path.AddRect(info.startMargin, info.topMargin, info.width - info.endMargin, info.topMargin + info.strokeWidth);
     RSBrush brush;
     brush.SetColor(static_cast<int>(info.color.GetValue()));
     brush.SetAntiAlias(true);

@@ -19,8 +19,8 @@
 #include "base/geometry/ng/rect_t.h"
 #include "base/geometry/ng/size_t.h"
 #include "core/components_ng/base/geometry_node.h"
-#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
+#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 #include "core/components_ng/render/ellipse_painter.h"
 #include "core/components_ng/render/node_paint_method.h"
@@ -32,8 +32,7 @@ class ACE_EXPORT EllipsePaintMethod : public ShapePaintMethod {
 public:
     EllipsePaintMethod() = default;
     EllipsePaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
+        const RefPtr<ShapePaintProperty>& shapePaintProperty, const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
         : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
     {}
     ~EllipsePaintMethod() override = default;
@@ -64,11 +63,11 @@ public:
         float dy = paintWrapper->GetContentOffset().GetY();
         RectF rect(dx, dy, width, height);
         return [rect, shapePaintProperty, paintWrapper](RSCanvas& canvas) {
-                    EllipsePainter::DrawEllipse(canvas, rect, *shapePaintProperty);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+            EllipsePainter::DrawEllipse(canvas, rect, *shapePaintProperty);
+            if (paintWrapper) {
+                paintWrapper->FlushOverlayModifier();
+            }
+        };
     }
 
     ACE_DISALLOW_COPY_AND_MOVE(EllipsePaintMethod);

@@ -25,22 +25,25 @@
 namespace DistributedDB {
 class CloudUploadRecorder {
 public:
-    void RecordUploadRecord(const std::string &table, const Bytes &hashKey, const CloudWaterType &type,
-        int64_t modifyTime);
-    bool IsIgnoreUploadRecord(const std::string &table, const Bytes &hashKey, const CloudWaterType &type,
-        int64_t modifyTime) const;
-    void ReleaseUploadRecord(const std::string &table, const CloudWaterType &type, Timestamp localWaterMark);
-    void SetUser(const std::string &user);
+  void RecordUploadRecord(const std::string &table, const Bytes &hashKey,
+                          const CloudWaterType &type, int64_t modifyTime);
+  bool IsIgnoreUploadRecord(const std::string &table, const Bytes &hashKey,
+                            const CloudWaterType &type,
+                            int64_t modifyTime) const;
+  void ReleaseUploadRecord(const std::string &table, const CloudWaterType &type,
+                           Timestamp localWaterMark);
+  void SetUser(const std::string &user);
 
-    CloudUploadRecorder() = default;
-    ~CloudUploadRecorder() = default;
+  CloudUploadRecorder() = default;
+  ~CloudUploadRecorder() = default;
+
 private:
-    mutable std::mutex recordMutex_;
-    using TableUploadRecord = std::map<CloudWaterType, std::map<Bytes, int64_t>>;
-    using UserRecord = std::map<std::string, TableUploadRecord>;
-    std::map<std::string, UserRecord> uploadRecord_;
-    std::string currentUser_;
+  mutable std::mutex recordMutex_;
+  using TableUploadRecord = std::map<CloudWaterType, std::map<Bytes, int64_t>>;
+  using UserRecord = std::map<std::string, TableUploadRecord>;
+  std::map<std::string, UserRecord> uploadRecord_;
+  std::string currentUser_;
 };
-}
+} // namespace DistributedDB
 
 #endif // CLOUD_UPLOAD_RECORDER_H

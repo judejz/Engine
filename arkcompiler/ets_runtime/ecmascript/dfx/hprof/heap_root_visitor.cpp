@@ -20,20 +20,19 @@
 #include "ecmascript/runtime.h"
 
 namespace panda::ecmascript {
-void HeapRootVisitor::VisitHeapRoots(JSThread *thread, const RootVisitor &visitor,
-                                     const RootRangeVisitor &rangeVisitor,
-                                     const RootBaseAndDerivedVisitor &derivedVisitor)
-{
-    auto ecmaVm = GetVMInstance(thread);
-    ecmaVm->Iterate(visitor, rangeVisitor, VMRootVisitType::HEAP_SNAPSHOT);
-    thread->Iterate(visitor, rangeVisitor, derivedVisitor);
+void HeapRootVisitor::VisitHeapRoots(
+    JSThread *thread, const RootVisitor &visitor,
+    const RootRangeVisitor &rangeVisitor,
+    const RootBaseAndDerivedVisitor &derivedVisitor) {
+  auto ecmaVm = GetVMInstance(thread);
+  ecmaVm->Iterate(visitor, rangeVisitor, VMRootVisitType::HEAP_SNAPSHOT);
+  thread->Iterate(visitor, rangeVisitor, derivedVisitor);
 
-    // SerializeRoot from shared heap
-    Runtime::GetInstance()->IterateSerializeRoot(visitor);
+  // SerializeRoot from shared heap
+  Runtime::GetInstance()->IterateSerializeRoot(visitor);
 }
 
-EcmaVM *HeapRootVisitor::GetVMInstance(JSThread *thread) const
-{
-    return thread->GetEcmaVM();
+EcmaVM *HeapRootVisitor::GetVMInstance(JSThread *thread) const {
+  return thread->GetEcmaVM();
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

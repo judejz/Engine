@@ -62,7 +62,7 @@ float CalCounterWidth(const RefPtr<TextFieldPattern>& textFieldPattern)
     auto counterTextPattern = counterFrameNode->GetPattern<TextPattern>();
     CHECK_NULL_RETURN(counterTextPattern, 0.0f);
     auto counterParagraphs = counterTextPattern->GetParagraphs();
-    for (auto &&info : counterParagraphs) {
+    for (auto&& info : counterParagraphs) {
         float width = info.paragraph->GetLongestLine();
         counterWidth = std::max(counterWidth, width);
     }
@@ -527,7 +527,7 @@ void TextFieldContentModifier::ProcessErrorParagraph(DrawingContext& context, fl
         if (property && property->GetPaddingProperty()) {
             const auto& paddingProperty = property->GetPaddingProperty();
             padding = paddingProperty->left.value_or(CalcLength(0.0)).GetDimension().ConvertToPx() +
-                paddingProperty->right.value_or(CalcLength(0.0)).GetDimension().ConvertToPx();
+                      paddingProperty->right.value_or(CalcLength(0.0)).GetDimension().ConvertToPx();
         }
         float layoutWidth = textFrameRect.Width() - padding;
         // subtract border width
@@ -547,16 +547,16 @@ void TextFieldContentModifier::ProcessErrorParagraph(DrawingContext& context, fl
         if (isRTL) {
             auto responseArea = textFieldPattern->GetResponseArea();
             auto responseAreaWidth = responseArea ? responseArea->GetAreaRect().Width() : 0.0f;
-            errorParagraph->Paint(canvas, offset.GetX() - responseAreaWidth,
-                textFrameRect.Bottom() - textFrameRect.Top() + errorMargin);
+            errorParagraph->Paint(
+                canvas, offset.GetX() - responseAreaWidth, textFrameRect.Bottom() - textFrameRect.Top() + errorMargin);
         } else {
             errorParagraph->Paint(canvas, offset.GetX(), textFrameRect.Bottom() - textFrameRect.Top() + errorMargin);
         }
     }
 }
 
-void TextFieldContentModifier::SetTextDecoration(const TextDecoration& value, const Color& color,
-    const TextDecorationStyle& style)
+void TextFieldContentModifier::SetTextDecoration(
+    const TextDecoration& value, const Color& color, const TextDecorationStyle& style)
 {
     auto oldTextDecoration = textDecoration_.value_or(TextDecoration::NONE);
     auto oldTextDecorationColor = textDecorationColor_.value_or(Color::BLACK);

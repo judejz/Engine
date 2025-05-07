@@ -41,7 +41,7 @@ public:
 
     virtual void LoadEngine(const char* libName, int32_t instanceId) = 0;
 
-    virtual void SetAssetManager(const RefPtr<AssetManager> &assetManager) = 0;
+    virtual void SetAssetManager(const RefPtr<AssetManager>& assetManager) = 0;
 
     // inform the frontend that onCreate or onDestroy
     virtual void UpdateState(State) = 0;

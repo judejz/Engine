@@ -23,66 +23,53 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::kungfu;
 class CreateEmptyFileTest : public testing::Test {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-    }
+  static void SetUpTestCase() { GTEST_LOG_(INFO) << "SetUpTestCase"; }
 
-    static void TearDownTestCase()
-    {
-        GTEST_LOG_(INFO) << "TearDownCase";
-    }
+  static void TearDownTestCase() { GTEST_LOG_(INFO) << "TearDownCase"; }
 
-    void SetUp() override
-    {
-        temp_dir = filesystem::TempDirectoryPath() + "/create_empty_file_test";
-        filesystem::CreateDirectory(temp_dir);
-    }
+  void SetUp() override {
+    temp_dir = filesystem::TempDirectoryPath() + "/create_empty_file_test";
+    filesystem::CreateDirectory(temp_dir);
+  }
 
-    void TearDown() override
-    {
-        filesystem::RemoveAll(temp_dir);
-    }
+  void TearDown() override { filesystem::RemoveAll(temp_dir); }
 
 protected:
-    std::string temp_dir;
+  std::string temp_dir;
 };
 
-HWTEST_F_L0(CreateEmptyFileTest, FileDoesNotExist)
-{
-    std::string file_path = temp_dir + "/dir1/dir2/entry.an";
-    filesystem::CreateEmptyFile(file_path);
+HWTEST_F_L0(CreateEmptyFileTest, FileDoesNotExist) {
+  std::string file_path = temp_dir + "/dir1/dir2/entry.an";
+  filesystem::CreateEmptyFile(file_path);
 
-    EXPECT_TRUE(filesystem::Exists(file_path));
+  EXPECT_TRUE(filesystem::Exists(file_path));
 }
 
-HWTEST_F_L0(CreateEmptyFileTest, FileExists)
-{
-    std::string file_path = temp_dir + "/entry.an";
+HWTEST_F_L0(CreateEmptyFileTest, FileExists) {
+  std::string file_path = temp_dir + "/entry.an";
 
-    std::ofstream ofs(file_path);
-    ofs << "test data";
-    ofs.close();
+  std::ofstream ofs(file_path);
+  ofs << "test data";
+  ofs.close();
 
-    auto old_size = filesystem::FileSize(file_path);
-    EXPECT_GT(old_size, 0);
+  auto old_size = filesystem::FileSize(file_path);
+  EXPECT_GT(old_size, 0);
 
-    filesystem::CreateEmptyFile(file_path);
+  filesystem::CreateEmptyFile(file_path);
 
-    auto new_size = filesystem::FileSize(file_path);
+  auto new_size = filesystem::FileSize(file_path);
 
-    EXPECT_TRUE(filesystem::Exists(file_path));
-    EXPECT_GT(old_size, 0);
-    EXPECT_GT(new_size, 0);
+  EXPECT_TRUE(filesystem::Exists(file_path));
+  EXPECT_GT(old_size, 0);
+  EXPECT_GT(new_size, 0);
 }
 
-HWTEST_F_L0(CreateEmptyFileTest, DirectoryDoesNotExist)
-{
-    std::string dir_path = temp_dir + "/dir4/com.hm.app";
-    std::string file_path = dir_path + "/entry.an";
-    filesystem::CreateEmptyFile(file_path);
+HWTEST_F_L0(CreateEmptyFileTest, DirectoryDoesNotExist) {
+  std::string dir_path = temp_dir + "/dir4/com.hm.app";
+  std::string file_path = dir_path + "/entry.an";
+  filesystem::CreateEmptyFile(file_path);
 
-    EXPECT_TRUE(filesystem::Exists(dir_path));
-    EXPECT_TRUE(filesystem::Exists(file_path));
+  EXPECT_TRUE(filesystem::Exists(dir_path));
+  EXPECT_TRUE(filesystem::Exists(file_path));
 }
 } // namespace panda::test

@@ -17,33 +17,35 @@
 
 #ifdef CONFIG_HILOG
 #include "hilog/log.h"
-static constexpr OHOS::HiviewDFX::HiLogLabel label = { LOG_CORE, 0xD003D00, "utils_base" };
-#define UTILS_LOGF(...) printf("fatal: " fmt "\n",  __VA_ARGS__)
-#define UTILS_LOGE(...) printf("error: " fmt "\n",  __VA_ARGS__)
+static constexpr OHOS::HiviewDFX::HiLogLabel label = {LOG_CORE, 0xD003D00,
+                                                      "utils_base"};
+#define UTILS_LOGF(...) printf("fatal: " fmt "\n", __VA_ARGS__)
+#define UTILS_LOGE(...) printf("error: " fmt "\n", __VA_ARGS__)
 #define UTILS_LOGW(...) printf("warn: " fmt "\n", __VA_ARGS__)
 #define UTILS_LOGI(...) printf("info: " fmt "\n", __VA_ARGS__)
-#define UTILS_LOGD(...) printf("debug: " fmt "\n",  __VA_ARGS__)
+#define UTILS_LOGD(...) printf("debug: " fmt "\n", __VA_ARGS__)
 #else
 #define UTILS_LOGF(...)
 #define UTILS_LOGE(...)
 #define UTILS_LOGW(...)
 #define UTILS_LOGI(...)
 #define UTILS_LOGD(...)
-#endif  // CONFIG_HILOG
+#endif // CONFIG_HILOG
 
 #if (defined CONFIG_HILOG) && (defined CONFIG_PARCEL_DEBUG)
-static constexpr OHOS::HiviewDFX::HiLogLabel parcel = { LOG_CORE, 0xD003D01, "parcel" };
+static constexpr OHOS::HiviewDFX::HiLogLabel parcel = {LOG_CORE, 0xD003D01,
+                                                       "parcel"};
 #define PARCEL_LOGF(...) printf("fatal: " fmt "\n", __VA_ARGS__)
 #define PARCEL_LOGE(...) printf("error: " fmt "\n", __VA_ARGS__)
-#define PARCEL_LOGW(...) printf("warn: " fmt "\n",  __VA_ARGS__)
+#define PARCEL_LOGW(...) printf("warn: " fmt "\n", __VA_ARGS__)
 #define PARCEL_LOGI(...) printf("info: " fmt "\n", __VA_ARGS__)
-#define PARCEL_LOGD(...) printf("debug: " fmt "\n",  __VA_ARGS__)
+#define PARCEL_LOGD(...) printf("debug: " fmt "\n", __VA_ARGS__)
 #else
 #define PARCEL_LOGF(...)
 #define PARCEL_LOGE(...)
 #define PARCEL_LOGW(...)
 #define PARCEL_LOGI(...)
 #define PARCEL_LOGD(...)
-#endif  // (defined CONFIG_HILOG) && (defined CONFIG_PARCEL_DEBUG)
+#endif // (defined CONFIG_HILOG) && (defined CONFIG_PARCEL_DEBUG)
 
-#endif  // UTILS_BASE_LOG_H
+#endif // UTILS_BASE_LOG_H

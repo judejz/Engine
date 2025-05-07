@@ -20,24 +20,24 @@
 
 #include <fcntl.h>
 #include <functional>
-#include "securec.h"
 
-#include "result_set.h"
+#include "fetch_file_result_napi.h"
+#include "file_asset_napi.h"
+#include "log.h"
 #include "media_column.h"
 #include "media_file_utils.h"
 #include "medialibrary_client_errno.h"
 #include "medialibrary_db_const.h"
 #include "medialibrary_errno.h"
-#include "userfilemgr_uri.h"
-#include "log.h"
 #include "photo_album_column.h"
 #include "photo_album_napi.h"
-#include "file_asset_napi.h"
+#include "rdb_errno.h"
+#include "result_set.h"
+#include "securec.h"
 #include "string_ex.h"
 #include "userfile_client.h"
-#include "rdb_errno.h"
-#include "photo_album_column.h"
-#include "fetch_file_result_napi.h"
+#include "userfilemgr_uri.h"
+
 #include "plugins/interfaces/native/inner_api/plugin_utils_napi.h"
 
 using namespace std;
@@ -66,7 +66,7 @@ thread_local napi_ref MediaLibraryNapi::sMediaTypeEnumRef_ = nullptr;
 thread_local napi_ref MediaLibraryNapi::sFileKeyEnumRef_ = nullptr;
 thread_local napi_ref MediaLibraryNapi::sPhotoSubType_ = nullptr;
 using CompleteCallback = napi_async_complete_callback;
-using Context = MediaLibraryAsyncContext* ;
+using Context = MediaLibraryAsyncContext*;
 
 thread_local napi_ref MediaLibraryNapi::photoAccessHelperConstructor_ = nullptr;
 thread_local napi_ref MediaLibraryNapi::sPhotoKeysEnumRef_ = nullptr;
@@ -78,14 +78,13 @@ thread_local napi_ref MediaLibraryNapi::sResourceTypeEnumRef_ = nullptr;
 
 constexpr int32_t DEFAULT_REFCOUNT = 1;
 constexpr int32_t DEFAULT_ALBUM_COUNT = 1;
-MediaLibraryNapi::MediaLibraryNapi()
-    : env_(nullptr) {}
+MediaLibraryNapi::MediaLibraryNapi() : env_(nullptr) {}
 
 MediaLibraryNapi::~MediaLibraryNapi() = default;
 
-void MediaLibraryNapi::MediaLibraryNapiDestructor(napi_env env, void *nativeObject, void *finalize_hint)
+void MediaLibraryNapi::MediaLibraryNapiDestructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
-    MediaLibraryNapi *mediaLibrary = reinterpret_cast<MediaLibraryNapi*>(nativeObject);
+    MediaLibraryNapi* mediaLibrary = reinterpret_cast<MediaLibraryNapi*>(nativeObject);
     if (mediaLibrary != nullptr) {
         delete mediaLibrary;
         mediaLibrary = nullptr;
@@ -94,17 +93,14 @@ void MediaLibraryNapi::MediaLibraryNapiDestructor(napi_env env, void *nativeObje
 
 napi_value MediaLibraryNapi::PhotoAccessHelperInit(napi_env env, napi_value exports)
 {
-    NapiClassInfo info = {
-        PHOTOACCESSHELPER_NAPI_CLASS_NAME,
-        &photoAccessHelperConstructor_,
+    NapiClassInfo info = { PHOTOACCESSHELPER_NAPI_CLASS_NAME, &photoAccessHelperConstructor_,
         MediaLibraryNapiConstructor,
         {
             DECLARE_NAPI_FUNCTION("getAssets", PhotoAccessGetPhotoAssets),
             DECLARE_NAPI_FUNCTION("release", JSRelease),
             DECLARE_NAPI_FUNCTION("getAlbums", PhotoAccessGetPhotoAlbums),
             DECLARE_NAPI_FUNCTION("getPhotoIndex", PhotoAccessGetPhotoIndex),
-        }
-    };
+        } };
     MediaLibraryNapiUtils::NapiDefineClass(env, exports, info);
 
     const vector<napi_property_descriptor> staticProps = {
@@ -121,11 +117,11 @@ napi_value MediaLibraryNapi::PhotoAccessHelperInit(napi_env env, napi_value expo
     return exports;
 }
 
-static napi_status CheckWhetherAsync(napi_env env, napi_callback_info info, bool &isAsync)
+static napi_status CheckWhetherAsync(napi_env env, napi_callback_info info, bool& isAsync)
 {
     isAsync = false;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("Error while obtaining js environment information");
@@ -187,8 +183,8 @@ napi_value MediaLibraryNapi::MediaLibraryNapiConstructor(napi_env env, napi_call
         helperLock.unlock();
     }
 
-    status = napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()),
-                       MediaLibraryNapi::MediaLibraryNapiDestructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), MediaLibraryNapi::MediaLibraryNapiDestructor,
+        nullptr, nullptr);
     if (status == napi_ok) {
         obj.release();
         return thisVar;
@@ -221,12 +217,11 @@ static bool CheckWhetherInitSuccess(napi_env env, napi_value value, bool checkIs
     return true;
 }
 
-static napi_value CreateNewInstance(napi_env env, napi_callback_info info, napi_ref ref,
-    bool isAsync = false)
+static napi_value CreateNewInstance(napi_env env, napi_callback_info info, napi_ref ref, bool isAsync = false)
 {
     constexpr size_t ARG_CONTEXT = 1;
     size_t argc = ARG_CONTEXT;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
 
     napi_value thisVar = nullptr;
     napi_value ctor = nullptr;
@@ -253,8 +248,7 @@ napi_value MediaLibraryNapi::GetPhotoAccessHelper(napi_env env, napi_callback_in
     return CreateNewInstance(env, info, photoAccessHelperConstructor_);
 }
 
-static napi_status AddIntegerNamedProperty(napi_env env, napi_value object,
-    const string &name, int32_t enumValue)
+static napi_status AddIntegerNamedProperty(napi_env env, napi_value object, const string& name, int32_t enumValue)
 {
     napi_value enumNapiValue;
     napi_status status = napi_create_int32(env, enumValue, &enumNapiValue);
@@ -264,7 +258,7 @@ static napi_status AddIntegerNamedProperty(napi_env env, napi_value object,
     return status;
 }
 
-static napi_value CreateNumberEnumProperty(napi_env env, vector<string> properties, napi_ref &ref, int32_t offset = 0)
+static napi_value CreateNumberEnumProperty(napi_env env, vector<string> properties, napi_ref& ref, int32_t offset = 0)
 {
     napi_value result = nullptr;
     NAPI_CALL(env, napi_create_object(env, &result));
@@ -275,8 +269,7 @@ static napi_value CreateNumberEnumProperty(napi_env env, vector<string> properti
     return result;
 }
 
-static napi_status AddStringNamedProperty(napi_env env, napi_value object,
-    const string &name, string enumValue)
+static napi_status AddStringNamedProperty(napi_env env, napi_value object, const string& name, string enumValue)
 {
     napi_value enumNapiValue;
     napi_status status = napi_create_string_utf8(env, enumValue.c_str(), NAPI_AUTO_LENGTH, &enumNapiValue);
@@ -286,7 +279,7 @@ static napi_status AddStringNamedProperty(napi_env env, napi_value object,
     return status;
 }
 
-static napi_value CreateStringEnumProperty(napi_env env, vector<pair<string, string>> properties, napi_ref &ref)
+static napi_value CreateStringEnumProperty(napi_env env, vector<pair<string, string>> properties, napi_ref& ref)
 {
     napi_value result = nullptr;
     NAPI_CALL(env, napi_create_object(env, &result));
@@ -297,20 +290,20 @@ static napi_value CreateStringEnumProperty(napi_env env, vector<pair<string, str
     return result;
 }
 
-static void GetNapiFileResult(napi_env env, MediaLibraryAsyncContext *context,
-    unique_ptr<JSAsyncContextOutput> &jsContext)
+static void GetNapiFileResult(
+    napi_env env, MediaLibraryAsyncContext* context, unique_ptr<JSAsyncContextOutput>& jsContext)
 {
     // Create FetchResult object using the contents of resultSet
     if (context->fetchFileResult == nullptr) {
         LOGE("No fetch file result found!");
-        MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, ERR_INVALID_OUTPUT,
-            "Failed to obtain Fetch File Result");
+        MediaLibraryNapiUtils::CreateNapiErrorObject(
+            env, jsContext->error, ERR_INVALID_OUTPUT, "Failed to obtain Fetch File Result");
         return;
     }
     napi_value fileResult = FetchFileResultNapi::CreateFetchFileResult(env, move(context->fetchFileResult));
     if (fileResult == nullptr) {
-        MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, ERR_INVALID_OUTPUT,
-            "Failed to create js object for Fetch File Result");
+        MediaLibraryNapiUtils::CreateNapiErrorObject(
+            env, jsContext->error, ERR_INVALID_OUTPUT, "Failed to create js object for Fetch File Result");
     } else {
         jsContext->data = fileResult;
         jsContext->status = true;
@@ -318,9 +311,9 @@ static void GetNapiFileResult(napi_env env, MediaLibraryAsyncContext *context,
     }
 }
 
-static void GetFileAssetsAsyncCallbackComplete(napi_env env, napi_status status, void *data)
+static void GetFileAssetsAsyncCallbackComplete(napi_env env, napi_status status, void* data)
 {
-    MediaLibraryAsyncContext *context = static_cast<MediaLibraryAsyncContext*>(data);
+    MediaLibraryAsyncContext* context = static_cast<MediaLibraryAsyncContext*>(data);
     CHECK_NULL_PTR_RETURN_VOID(context, "Async context is null");
 
     unique_ptr<JSAsyncContextOutput> jsContext = make_unique<JSAsyncContextOutput>();
@@ -334,14 +327,13 @@ static void GetFileAssetsAsyncCallbackComplete(napi_env env, napi_status status,
     }
 
     if (context->work != nullptr) {
-        MediaLibraryNapiUtils::InvokeJSAsyncMethod(env, context->deferred, context->callbackRef,
-                                                   context->work, *jsContext);
+        MediaLibraryNapiUtils::InvokeJSAsyncMethod(
+            env, context->deferred, context->callbackRef, context->work, *jsContext);
     }
     delete context;
 }
 
-static void JSReleaseCompleteCallback(napi_env env, napi_status status,
-                                      MediaLibraryAsyncContext *context)
+static void JSReleaseCompleteCallback(napi_env env, napi_status status, MediaLibraryAsyncContext* context)
 {
     CHECK_NULL_PTR_RETURN_VOID(context, "Async context is null");
 
@@ -353,14 +345,14 @@ static void JSReleaseCompleteCallback(napi_env env, napi_status status,
         napi_get_undefined(env, &jsContext->error);
     } else {
         LOGE("JSReleaseCompleteCallback context->objectInfo == nullptr");
-        MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, ERR_INVALID_OUTPUT,
-            "UserFileClient is invalid");
+        MediaLibraryNapiUtils::CreateNapiErrorObject(
+            env, jsContext->error, ERR_INVALID_OUTPUT, "UserFileClient is invalid");
         napi_get_undefined(env, &jsContext->data);
     }
 
     if (context->work != nullptr) {
-        MediaLibraryNapiUtils::InvokeJSAsyncMethod(env, context->deferred, context->callbackRef,
-                                                   context->work, *jsContext);
+        MediaLibraryNapiUtils::InvokeJSAsyncMethod(
+            env, context->deferred, context->callbackRef, context->work, *jsContext);
     }
 
     delete context;
@@ -371,7 +363,7 @@ napi_value MediaLibraryNapi::JSRelease(napi_env env, napi_callback_info info)
     napi_status status;
     napi_value result = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
     napi_value resource = nullptr;
 
@@ -380,7 +372,7 @@ napi_value MediaLibraryNapi::JSRelease(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
 
     unique_ptr<MediaLibraryAsyncContext> asyncContext = make_unique<MediaLibraryAsyncContext>();
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&asyncContext->objectInfo));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     NAPI_ASSERT(env, status == napi_ok && asyncContext->objectInfo != nullptr, "Failed to get object info");
 
     if (argc == PARAM1) {
@@ -398,9 +390,9 @@ napi_value MediaLibraryNapi::JSRelease(napi_env env, napi_callback_info info)
     NAPI_CREATE_RESOURCE_NAME(env, resource, "JSRelease", asyncContext);
 
     status = napi_create_async_work(
-        env, nullptr, resource, [](napi_env env, void *data) {},
-        reinterpret_cast<CompleteCallback>(JSReleaseCompleteCallback),
-        static_cast<void *>(asyncContext.get()), &asyncContext->work);
+        env, nullptr, resource, [](napi_env env, void* data) {},
+        reinterpret_cast<CompleteCallback>(JSReleaseCompleteCallback), static_cast<void*>(asyncContext.get()),
+        &asyncContext->work);
     if (status != napi_ok) {
         napi_get_undefined(env, &result);
     } else {
@@ -411,10 +403,10 @@ napi_value MediaLibraryNapi::JSRelease(napi_env env, napi_callback_info info)
     return result;
 }
 
-static napi_value AddDefaultPhotoAlbumColumns(napi_env env, vector<string> &fetchColumn)
+static napi_value AddDefaultPhotoAlbumColumns(napi_env env, vector<string>& fetchColumn)
 {
     auto validFetchColumns = PhotoAlbumColumns::DEFAULT_FETCH_COLUMNS;
-    for (const auto &column : fetchColumn) {
+    for (const auto& column : fetchColumn) {
         if (PhotoAlbumColumns::IsPhotoAlbumColumn(column)) {
             validFetchColumns.insert(column);
         } else {
@@ -429,8 +421,8 @@ static napi_value AddDefaultPhotoAlbumColumns(napi_env env, vector<string> &fetc
     return result;
 }
 
-static napi_value ParseArgsGetAssets(napi_env env, napi_callback_info info,
-    unique_ptr<MediaLibraryAsyncContext> &context)
+static napi_value ParseArgsGetAssets(
+    napi_env env, napi_callback_info info, unique_ptr<MediaLibraryAsyncContext>& context)
 {
     constexpr size_t minArgs = ARGS_ONE;
     constexpr size_t maxArgs = ARGS_TWO;
@@ -440,11 +432,11 @@ static napi_value ParseArgsGetAssets(napi_env env, napi_callback_info info,
     /* Parse the first argument */
     CHECK_ARGS(env, MediaLibraryNapiUtils::GetFetchOption(env, context->argv[PARAM0], ASSET_FETCH_OPT, context),
         JS_INNER_FAIL);
-    auto &predicates = context->predicates;
+    auto& predicates = context->predicates;
     switch (context->assetType) {
         case TYPE_PHOTO: {
-            CHECK_NULLPTR_RET(MediaLibraryNapiUtils::AddDefaultAssetColumns(env, context->fetchColumn,
-                PhotoColumn::IsPhotoColumn));
+            CHECK_NULLPTR_RET(
+                MediaLibraryNapiUtils::AddDefaultAssetColumns(env, context->fetchColumn, PhotoColumn::IsPhotoColumn));
             break;
         }
         default: {
@@ -457,8 +449,8 @@ static napi_value ParseArgsGetAssets(napi_env env, napi_callback_info info,
     return result;
 }
 
-static napi_status ParseArgsIndexUri(napi_env env, unique_ptr<MediaLibraryAsyncContext> &context, string &uri,
-    string &albumUri)
+static napi_status ParseArgsIndexUri(
+    napi_env env, unique_ptr<MediaLibraryAsyncContext>& context, string& uri, string& albumUri)
 {
     CHECK_STATUS_RET(MediaLibraryNapiUtils::GetParamStringPathMax(env, context->argv[ARGS_ZERO], uri),
         "Failed to get first string argument");
@@ -467,8 +459,7 @@ static napi_status ParseArgsIndexUri(napi_env env, unique_ptr<MediaLibraryAsyncC
     return napi_ok;
 }
 
-static napi_value ParseArgsIndexof(napi_env env, napi_callback_info info,
-    unique_ptr<MediaLibraryAsyncContext> &context)
+static napi_value ParseArgsIndexof(napi_env env, napi_callback_info info, unique_ptr<MediaLibraryAsyncContext>& context)
 {
     if (!MediaLibraryNapiUtils::IsSystemApp()) {
         NapiError::ThrowError(env, E_CHECK_SYSTEMAPP_FAIL, "This interface can be called only by system apps");
@@ -485,7 +476,7 @@ static napi_value ParseArgsIndexof(napi_env env, napi_callback_info info,
     CHECK_ARGS(env, ParseArgsIndexUri(env, context, uri, album), JS_INNER_FAIL);
     CHECK_ARGS(env, MediaLibraryNapiUtils::GetFetchOption(env, context->argv[PARAM2], ASSET_FETCH_OPT, context),
         JS_INNER_FAIL);
-    auto &predicates = context->predicates;
+    auto& predicates = context->predicates;
     predicates.And()->EqualTo(MediaColumn::MEDIA_DATE_TRASHED, to_string(0));
     predicates.And()->EqualTo(MediaColumn::MEDIA_TIME_PENDING, to_string(0));
     predicates.And()->EqualTo(MediaColumn::MEDIA_HIDDEN, to_string(0));
@@ -496,9 +487,9 @@ static napi_value ParseArgsIndexof(napi_env env, napi_callback_info info,
     return result;
 }
 
-static void GetPhotoIndexAsyncCallbackComplete(napi_env env, napi_status status, void *data)
+static void GetPhotoIndexAsyncCallbackComplete(napi_env env, napi_status status, void* data)
 {
-    auto *context = static_cast<MediaLibraryAsyncContext*>(data);
+    auto* context = static_cast<MediaLibraryAsyncContext*>(data);
     CHECK_NULL_PTR_RETURN_VOID(context, "Async context is null");
 
     auto jsContext = make_unique<JSAsyncContextOutput>();
@@ -519,15 +510,15 @@ static void GetPhotoIndexAsyncCallbackComplete(napi_env env, napi_status status,
     }
 
     if (context->work != nullptr) {
-        MediaLibraryNapiUtils::InvokeJSAsyncMethod(env, context->deferred, context->callbackRef,
-                                                   context->work, *jsContext);
+        MediaLibraryNapiUtils::InvokeJSAsyncMethod(
+            env, context->deferred, context->callbackRef, context->work, *jsContext);
     }
     delete context;
 }
 
-static void GetPhotoIndexExec(napi_env env, void *data, ResultNapiType type)
+static void GetPhotoIndexExec(napi_env env, void* data, ResultNapiType type)
 {
-    auto *context = static_cast<MediaLibraryAsyncContext*>(data);
+    auto* context = static_cast<MediaLibraryAsyncContext*>(data);
     int errCode = 0;
     auto resultSet = UserFileClient::Query(context->predicates, context->fetchColumn, errCode);
     if (resultSet == nullptr) {
@@ -538,7 +529,7 @@ static void GetPhotoIndexExec(napi_env env, void *data, ResultNapiType type)
     context->fetchFileResult->SetResultNapiType(type);
 }
 
-static void PhotoAccessGetPhotoIndexExec(napi_env env, void *data)
+static void PhotoAccessGetPhotoIndexExec(napi_env env, void* data)
 {
     GetPhotoIndexExec(env, data, ResultNapiType::TYPE_PHOTOACCESS_HELPER);
 }
@@ -547,23 +538,20 @@ napi_value MediaLibraryNapi::PhotoAccessGetPhotoIndex(napi_env env, napi_callbac
 {
     unique_ptr<MediaLibraryAsyncContext> asyncContext = make_unique<MediaLibraryAsyncContext>();
     CHECK_NULLPTR_RET(ParseArgsIndexof(env, info, asyncContext));
-    return MediaLibraryNapiUtils::NapiCreateAsyncWork(env, asyncContext, "JSGetPhotoIndex",
-        PhotoAccessGetPhotoIndexExec, GetPhotoIndexAsyncCallbackComplete);
+    return MediaLibraryNapiUtils::NapiCreateAsyncWork(
+        env, asyncContext, "JSGetPhotoIndex", PhotoAccessGetPhotoIndexExec, GetPhotoIndexAsyncCallbackComplete);
 }
 
-static void PhotoAccessGetAssetsExecute(napi_env env, void *data)
+static void PhotoAccessGetAssetsExecute(napi_env env, void* data)
 {
-    auto *context = static_cast<MediaLibraryAsyncContext*>(data);
+    auto* context = static_cast<MediaLibraryAsyncContext*>(data);
     int errCode = 0;
-    shared_ptr<ResultSet> resultSet = UserFileClient::Query(
-        context->predicates, context->fetchColumn, errCode);
+    shared_ptr<ResultSet> resultSet = UserFileClient::Query(context->predicates, context->fetchColumn, errCode);
     if (resultSet == nullptr && errCode == E_PERMISSION_DENIED) {
-        std::vector<std::string> FETCH_COLUMNS = {
-            MEDIA_DATA_DB_TITLE, MEDIA_DATA_DB_MEDIA_TYPE, MEDIA_DATA_DB_MIME_TYPE, MEDIA_DATA_DB_DATE_ADDED,
-            MEDIA_DATA_DB_DATE_MODIFIED, MEDIA_DATA_DB_NAME, MEDIA_DATA_DB_SIZE, MEDIA_DATA_DB_DATE_TAKEN,
-            MEDIA_DATA_DB_ORIENTATION, MEDIA_DATA_DB_WIDTH, MEDIA_DATA_DB_HEIGHT, MEDIA_DATA_DB_DURATION,
-            MEDIA_DATA_DB_FILE_PATH, MEDIA_DATA_DB_ID
-        };
+        std::vector<std::string> FETCH_COLUMNS = { MEDIA_DATA_DB_TITLE, MEDIA_DATA_DB_MEDIA_TYPE,
+            MEDIA_DATA_DB_MIME_TYPE, MEDIA_DATA_DB_DATE_ADDED, MEDIA_DATA_DB_DATE_MODIFIED, MEDIA_DATA_DB_NAME,
+            MEDIA_DATA_DB_SIZE, MEDIA_DATA_DB_DATE_TAKEN, MEDIA_DATA_DB_ORIENTATION, MEDIA_DATA_DB_WIDTH,
+            MEDIA_DATA_DB_HEIGHT, MEDIA_DATA_DB_DURATION, MEDIA_DATA_DB_FILE_PATH, MEDIA_DATA_DB_ID };
         resultSet = UserFileClient::Query(context->predicates, FETCH_COLUMNS, errCode);
     }
     if (resultSet == nullptr) {
@@ -579,18 +567,18 @@ napi_value MediaLibraryNapi::PhotoAccessGetPhotoAssets(napi_env env, napi_callba
     unique_ptr<MediaLibraryAsyncContext> asyncContext = make_unique<MediaLibraryAsyncContext>();
     asyncContext->assetType = TYPE_PHOTO;
     CHECK_NULLPTR_RET(ParseArgsGetAssets(env, info, asyncContext));
-    return MediaLibraryNapiUtils::NapiCreateAsyncWork(env, asyncContext, "JSGetPhotoAssets",
-        PhotoAccessGetAssetsExecute, GetFileAssetsAsyncCallbackComplete);
+    return MediaLibraryNapiUtils::NapiCreateAsyncWork(
+        env, asyncContext, "JSGetPhotoAssets", PhotoAccessGetAssetsExecute, GetFileAssetsAsyncCallbackComplete);
 }
 
-static void GetPhotoAlbumQueryResult(napi_env env, MediaLibraryAsyncContext *context,
-    unique_ptr<JSAsyncContextOutput> &jsContext)
+static void GetPhotoAlbumQueryResult(
+    napi_env env, MediaLibraryAsyncContext* context, unique_ptr<JSAsyncContextOutput>& jsContext)
 {
     napi_value fileResult = FetchFileResultNapi::CreateFetchFileResult(env, move(context->fetchPhotoAlbumResult));
     if (fileResult == nullptr) {
         CHECK_ARGS_RET_VOID(env, napi_get_undefined(env, &jsContext->data), JS_INNER_FAIL);
-        MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, ERR_INVALID_OUTPUT,
-            "Failed to create js object for Fetch Album Result");
+        MediaLibraryNapiUtils::CreateNapiErrorObject(
+            env, jsContext->error, ERR_INVALID_OUTPUT, "Failed to create js object for Fetch Album Result");
         return;
     }
     jsContext->data = fileResult;
@@ -598,11 +586,11 @@ static void GetPhotoAlbumQueryResult(napi_env env, MediaLibraryAsyncContext *con
     CHECK_ARGS_RET_VOID(env, napi_get_undefined(env, &jsContext->error), JS_INNER_FAIL);
 }
 
-static void JSGetPhotoAlbumsExecute(napi_env env, void *data)
+static void JSGetPhotoAlbumsExecute(napi_env env, void* data)
 {
-    auto *context = static_cast<MediaLibraryAsyncContext*>(data);
+    auto* context = static_cast<MediaLibraryAsyncContext*>(data);
     int errCode = 0;
-    DataShare::DataSharePredicates &predicates = context->predicates;
+    DataShare::DataSharePredicates& predicates = context->predicates;
     std::vector<std::string> albumArray;
     albumArray.push_back("bucket_display_name");
     predicates.GroupBy(albumArray);
@@ -624,25 +612,24 @@ static void JSGetPhotoAlbumsExecute(napi_env env, void *data)
     context->fetchPhotoAlbumResult = make_unique<FetchResult<PhotoAlbum>>(move(resultSet));
     context->fetchPhotoAlbumResult->SetResultNapiType(context->resultNapiType);
     context->fetchPhotoAlbumResult->SetHiddenOnly(context->hiddenOnly);
-    context->fetchPhotoAlbumResult->SetLocationOnly(context->isLocationAlbum ==
-        PhotoAlbumSubType::GEOGRAPHY_LOCATION);
+    context->fetchPhotoAlbumResult->SetLocationOnly(context->isLocationAlbum == PhotoAlbumSubType::GEOGRAPHY_LOCATION);
 }
 
-static void JSGetPhotoAlbumsCompleteCallback(napi_env env, napi_status status, void *data)
+static void JSGetPhotoAlbumsCompleteCallback(napi_env env, napi_status status, void* data)
 {
-    auto *context = static_cast<MediaLibraryAsyncContext*>(data);
+    auto* context = static_cast<MediaLibraryAsyncContext*>(data);
     unique_ptr<JSAsyncContextOutput> jsContext = make_unique<JSAsyncContextOutput>();
     jsContext->status = false;
     CHECK_ARGS_RET_VOID(env, napi_get_undefined(env, &jsContext->error), JS_INNER_FAIL);
-    if (context->error != ERR_DEFAULT  || context->fetchPhotoAlbumResult == nullptr) {
+    if (context->error != ERR_DEFAULT || context->fetchPhotoAlbumResult == nullptr) {
         CHECK_ARGS_RET_VOID(env, napi_get_undefined(env, &jsContext->data), JS_INNER_FAIL);
         context->HandleError(env, jsContext->error);
     } else {
         GetPhotoAlbumQueryResult(env, context, jsContext);
     }
     if (context->work != nullptr) {
-        MediaLibraryNapiUtils::InvokeJSAsyncMethod(env, context->deferred, context->callbackRef,
-                                                   context->work, *jsContext);
+        MediaLibraryNapiUtils::InvokeJSAsyncMethod(
+            env, context->deferred, context->callbackRef, context->work, *jsContext);
     }
     delete context;
 }
@@ -676,17 +663,19 @@ napi_value MediaLibraryNapi::CreateAlbumSubTypeEnum(napi_env env)
     napi_value result = nullptr;
     CHECK_ARGS(env, napi_create_object(env, &result), JS_INNER_FAIL);
 
-    CHECK_ARGS(env, AddIntegerNamedProperty(env, result, "USER_GENERIC", PhotoAlbumSubType::USER_GENERIC),
-        JS_INNER_FAIL);
-    CHECK_ARGS(env, AddIntegerNamedProperty(env, result, "SOURCE_GENERIC", PhotoAlbumSubType::SOURCE_GENERIC),
-        JS_INNER_FAIL);
+    CHECK_ARGS(
+        env, AddIntegerNamedProperty(env, result, "USER_GENERIC", PhotoAlbumSubType::USER_GENERIC), JS_INNER_FAIL);
+    CHECK_ARGS(
+        env, AddIntegerNamedProperty(env, result, "SOURCE_GENERIC", PhotoAlbumSubType::SOURCE_GENERIC), JS_INNER_FAIL);
     for (size_t i = 0; i < systemAlbumSubType.size(); i++) {
-        CHECK_ARGS(env, AddIntegerNamedProperty(env, result, systemAlbumSubType[i],
-            PhotoAlbumSubType::SYSTEM_START + i), JS_INNER_FAIL);
+        CHECK_ARGS(env,
+            AddIntegerNamedProperty(env, result, systemAlbumSubType[i], PhotoAlbumSubType::SYSTEM_START + i),
+            JS_INNER_FAIL);
     }
     for (size_t i = 0; i < analysisAlbumSubType.size(); i++) {
-        CHECK_ARGS(env, AddIntegerNamedProperty(env, result, analysisAlbumSubType[i],
-            PhotoAlbumSubType::ANALYSIS_START + i), JS_INNER_FAIL);
+        CHECK_ARGS(env,
+            AddIntegerNamedProperty(env, result, analysisAlbumSubType[i], PhotoAlbumSubType::ANALYSIS_START + i),
+            JS_INNER_FAIL);
     }
     CHECK_ARGS(env, AddIntegerNamedProperty(env, result, "ANY", PhotoAlbumSubType::ANY), JS_INNER_FAIL);
 
@@ -700,7 +689,7 @@ napi_value MediaLibraryNapi::CreateResourceTypeEnum(napi_env env)
     return CreateNumberEnumProperty(env, resourceTypeEnum, sResourceTypeEnumRef_, startIdx);
 }
 
-static napi_value GetAlbumFetchOption(napi_env env, unique_ptr<MediaLibraryAsyncContext> &context, bool hasCallback)
+static napi_value GetAlbumFetchOption(napi_env env, unique_ptr<MediaLibraryAsyncContext>& context, bool hasCallback)
 {
     if (context->argc < (ARGS_ONE + hasCallback)) {
         LOGE("No arguments to parse");
@@ -720,7 +709,7 @@ static napi_value GetAlbumFetchOption(napi_env env, unique_ptr<MediaLibraryAsync
     return result;
 }
 
-static napi_value ParseAlbumTypes(napi_env env, unique_ptr<MediaLibraryAsyncContext> &context)
+static napi_value ParseAlbumTypes(napi_env env, unique_ptr<MediaLibraryAsyncContext>& context)
 {
     if (context->argc < ARGS_TWO) {
         LOGE("No arguments to parse");
@@ -754,8 +743,8 @@ static napi_value ParseAlbumTypes(napi_env env, unique_ptr<MediaLibraryAsyncCont
     return result;
 }
 
-static napi_value ParseArgsGetPhotoAlbum(napi_env env, napi_callback_info info,
-    unique_ptr<MediaLibraryAsyncContext> &context)
+static napi_value ParseArgsGetPhotoAlbum(
+    napi_env env, napi_callback_info info, unique_ptr<MediaLibraryAsyncContext>& context)
 {
     constexpr size_t minArgs = ARGS_ZERO;
     constexpr size_t maxArgs = ARGS_FOUR;
@@ -803,8 +792,8 @@ napi_value MediaLibraryNapi::PhotoAccessGetPhotoAlbums(napi_env env, napi_callba
     asyncContext->resultNapiType = ResultNapiType::TYPE_PHOTOACCESS_HELPER;
     CHECK_NULLPTR_RET(ParseArgsGetPhotoAlbum(env, info, asyncContext));
 
-    return MediaLibraryNapiUtils::NapiCreateAsyncWork(env, asyncContext, "GetPhotoAlbums",  JSGetPhotoAlbumsExecute,
-        JSGetPhotoAlbumsCompleteCallback);
+    return MediaLibraryNapiUtils::NapiCreateAsyncWork(
+        env, asyncContext, "GetPhotoAlbums", JSGetPhotoAlbumsExecute, JSGetPhotoAlbumsCompleteCallback);
 }
 
 napi_value MediaLibraryNapi::CreatePhotoSubTypeEnum(napi_env env)

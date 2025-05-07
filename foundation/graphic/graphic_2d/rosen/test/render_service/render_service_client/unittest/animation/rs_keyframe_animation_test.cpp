@@ -13,12 +13,14 @@
  * limitations under the License.
  */
 
+#include <sys/types.h>
+#include <unistd.h>
+
 #include "gtest/gtest.h"
+
 #include "animation/rs_keyframe_animation.h"
 #include "animation/rs_render_keyframe_animation.h"
 #include "modifier/rs_property.h"
-#include <sys/types.h>
-#include <unistd.h>
 #ifdef ROSEN_OHOS
 #include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
 #include "sandbox_utils.h"
@@ -84,4 +86,4 @@ HWTEST_F(RSKeyframeAnimationTest, StartUIAnimationTest, Level1)
     rsKeyframeAnimation.StartUIAnimation(animation);
     ASSERT_NE(value, nullptr);
 }
-}
+} // namespace OHOS::Rosen

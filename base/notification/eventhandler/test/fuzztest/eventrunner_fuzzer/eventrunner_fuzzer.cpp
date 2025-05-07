@@ -13,85 +13,77 @@
  * limitations under the License.
  */
 
-#include "event_runner.h"
 #include "eventrunner_fuzzer.h"
+#include "event_runner.h"
 #include "securec.h"
 
 namespace OHOS {
 namespace {
-    constexpr size_t U32_AT_SIZE = 4;
-    static auto runner = AppExecFwk::EventRunner::Create(true);
-    [[maybe_unused]] static auto runner2 = AppExecFwk::EventRunner::Create("EventRunnerFuzzTest");
-}
+constexpr size_t U32_AT_SIZE = 4;
+static auto runner = AppExecFwk::EventRunner::Create(true);
+[[maybe_unused]] static auto runner2 =
+    AppExecFwk::EventRunner::Create("EventRunnerFuzzTest");
+} // namespace
 
 class DumperTest : public AppExecFwk::Dumper {
 public:
-    DumperTest() = default;
-    virtual ~DumperTest()
-    {};
-    void Dump(const std::string &message) override
-    {}
-    std::string GetTag() override
-    {
-        return {};
-    }
+  DumperTest() = default;
+  virtual ~DumperTest(){};
+  void Dump(const std::string &message) override {}
+  std::string GetTag() override { return {}; }
 };
 
 class LoggerTest : public AppExecFwk::Logger {
 public:
-    LoggerTest() = default;
-    virtual ~LoggerTest()
-    {};
-    void Log(const std::string &line) override
-    {}
+  LoggerTest() = default;
+  virtual ~LoggerTest(){};
+  void Log(const std::string &line) override {}
 };
 
-bool DoSomethingInterestingWithMyAPI(const char* data, size_t size)
-{
-    DumperTest dumper;
-    std::string stringData(data);
-    std::shared_ptr<LoggerTest> logger = std::make_shared<LoggerTest>();
-    runner->Dump(dumper);
-    runner->DumpRunnerInfo(stringData);
-    runner->SetLogger(logger);
-    runner->GetCurrentEventQueue();
-    runner->GetThreadId();
-    runner->IsCurrentRunnerThread();
-    runner->Current();
-    runner->Run();
-    runner->Stop();
-    runner->GetEventQueue();
-    runner->GetMainEventRunner();
-    return true;
+bool DoSomethingInterestingWithMyAPI(const char *data, size_t size) {
+  DumperTest dumper;
+  std::string stringData(data);
+  std::shared_ptr<LoggerTest> logger = std::make_shared<LoggerTest>();
+  runner->Dump(dumper);
+  runner->DumpRunnerInfo(stringData);
+  runner->SetLogger(logger);
+  runner->GetCurrentEventQueue();
+  runner->GetThreadId();
+  runner->IsCurrentRunnerThread();
+  runner->Current();
+  runner->Run();
+  runner->Stop();
+  runner->GetEventQueue();
+  runner->GetMainEventRunner();
+  return true;
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    if (data == nullptr) {
-        return 0;
-    }
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  if (data == nullptr) {
+    return 0;
+  }
 
-    if (size < OHOS::U32_AT_SIZE) {
-        return 0;
-    }
+  if (size < OHOS::U32_AT_SIZE) {
+    return 0;
+  }
 
-    char* ch = (char *)malloc(size + 1);
-    if (ch == nullptr) {
-        return 0;
-    }
+  char *ch = (char *)malloc(size + 1);
+  if (ch == nullptr) {
+    return 0;
+  }
 
-    (void)memset_s(ch, size + 1, 0x00, size + 1);
-    if (memcpy_s(ch, size, data, size) != EOK) {
-        free(ch);
-        ch = nullptr;
-        return 0;
-    }
-
-    OHOS::DoSomethingInterestingWithMyAPI(ch, size);
+  (void)memset_s(ch, size + 1, 0x00, size + 1);
+  if (memcpy_s(ch, size, data, size) != EOK) {
     free(ch);
     ch = nullptr;
     return 0;
+  }
+
+  OHOS::DoSomethingInterestingWithMyAPI(ch, size);
+  free(ch);
+  ch = nullptr;
+  return 0;
 }

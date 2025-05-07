@@ -22,13 +22,13 @@
 namespace panda::ecmascript {
 class CjsExports final : public JSObject {
 public:
-    CAST_CHECK(CjsExports, IsCjsExports);
+  CAST_CHECK(CjsExports, IsCjsExports);
 
-    static constexpr size_t JS_CJS_EXPORTS_OFFSET = JSObject::SIZE;
-    ACCESSORS(Exports, JS_CJS_EXPORTS_OFFSET, SIZE)
+  static constexpr size_t JS_CJS_EXPORTS_OFFSET = JSObject::SIZE;
+  ACCESSORS(Exports, JS_CJS_EXPORTS_OFFSET, SIZE)
 
-    DECL_DUMP()
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, JS_CJS_EXPORTS_OFFSET, SIZE)
+  DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, JS_CJS_EXPORTS_OFFSET, SIZE)
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_REQUIRE_JS_CJS_EXPORTS_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_REQUIRE_JS_CJS_EXPORTS_H

@@ -39,7 +39,8 @@ RSRenderNodeDrawableAdapter* RSRenderNodeDrawableAdapter::curDrawingCacheRoot_ =
 #endif
 
 RSRenderNodeDrawableAdapter::RSRenderNodeDrawableAdapter(std::shared_ptr<const RSRenderNode>&& node)
-    : nodeType_(node ? node->GetType() : RSRenderNodeType::UNKNOW), renderNode_(std::move(node)) {}
+    : nodeType_(node ? node->GetType() : RSRenderNodeType::UNKNOW), renderNode_(std::move(node))
+{}
 
 RSRenderNodeDrawableAdapter::~RSRenderNodeDrawableAdapter() = default;
 
@@ -99,8 +100,8 @@ RSRenderNodeDrawableAdapter::SharedPtr RSRenderNodeDrawableAdapter::OnGenerate(
     return sharedPtr;
 }
 
-void RSRenderNodeDrawableAdapter::InitRenderParams(const std::shared_ptr<const RSRenderNode>& node,
-                                            std::shared_ptr<RSRenderNodeDrawableAdapter>& sharedPtr)
+void RSRenderNodeDrawableAdapter::InitRenderParams(
+    const std::shared_ptr<const RSRenderNode>& node, std::shared_ptr<RSRenderNodeDrawableAdapter>& sharedPtr)
 {
     switch (node->GetType()) {
         case RSRenderNodeType::SURFACE_NODE:
@@ -208,7 +209,7 @@ void RSRenderNodeDrawableAdapter::DrawImpl(Drawing::Canvas& canvas, const Drawin
             return;
         }
     }
-    
+
     drawCmdList_[index](&canvas, &rect);
 }
 
@@ -287,10 +288,10 @@ bool RSRenderNodeDrawableAdapter::QuickReject(Drawing::Canvas& canvas, const Rec
     auto deviceClipRegion = paintFilterCanvas->GetCurDirtyRegion();
     Drawing::Region dstRegion;
     if (!dstRegion.SetRect(dst.RoundOut()) && !dst.IsEmpty()) {
-        RS_LOGW("invalid dstDrawRect: %{public}s, RoundOut: %{public}s",
-            dst.ToString().c_str(), dst.RoundOut().ToString().c_str());
-        RS_OPTIONAL_TRACE_NAME_FMT("invalid dstDrawRect: %s, RoundOut: %s",
-            dst.ToString().c_str(), dst.RoundOut().ToString().c_str());
+        RS_LOGW("invalid dstDrawRect: %{public}s, RoundOut: %{public}s", dst.ToString().c_str(),
+            dst.RoundOut().ToString().c_str());
+        RS_OPTIONAL_TRACE_NAME_FMT(
+            "invalid dstDrawRect: %s, RoundOut: %s", dst.ToString().c_str(), dst.RoundOut().ToString().c_str());
         return false;
     }
     return !(deviceClipRegion.IsIntersects(dstRegion));
@@ -348,9 +349,9 @@ void RSRenderNodeDrawableAdapter::DrawBackgroundWithoutFilterAndEffect(
 void RSRenderNodeDrawableAdapter::UpdateFilterInfoForNodeGroup(RSPaintFilterCanvas* curCanvas)
 {
     if (curDrawingCacheRoot_ != nullptr) {
-        auto iter = std::find_if(curDrawingCacheRoot_->filterInfoVec_.begin(),
-            curDrawingCacheRoot_->filterInfoVec_.end(),
-            [nodeId = GetId()](const auto& item) -> bool { return item.nodeId_ == nodeId; });
+        auto iter =
+            std::find_if(curDrawingCacheRoot_->filterInfoVec_.begin(), curDrawingCacheRoot_->filterInfoVec_.end(),
+                [nodeId = GetId()](const auto& item) -> bool { return item.nodeId_ == nodeId; });
         if (iter != curDrawingCacheRoot_->filterInfoVec_.end()) {
             iter->rectVec_.emplace_back(curCanvas->GetDeviceClipBounds());
         } else {
@@ -372,30 +373,27 @@ void RSRenderNodeDrawableAdapter::CheckShadowRectAndDrawBackground(
     }
 }
 
-void RSRenderNodeDrawableAdapter::DrawBeforeCacheWithForegroundFilter(Drawing::Canvas& canvas,
-    const Drawing::Rect& rect) const
+void RSRenderNodeDrawableAdapter::DrawBeforeCacheWithForegroundFilter(
+    Drawing::Canvas& canvas, const Drawing::Rect& rect) const
 {
     DrawRangeImpl(canvas, rect, 0, static_cast<int8_t>(drawCmdIndex_.foregroundFilterBeginIndex_));
 }
 
-void RSRenderNodeDrawableAdapter::DrawCacheWithForegroundFilter(Drawing::Canvas& canvas,
-    const Drawing::Rect& rect) const
+void RSRenderNodeDrawableAdapter::DrawCacheWithForegroundFilter(
+    Drawing::Canvas& canvas, const Drawing::Rect& rect) const
 {
-    DrawRangeImpl(canvas, rect, drawCmdIndex_.foregroundFilterBeginIndex_,
-        drawCmdIndex_.foregroundFilterEndIndex_);
+    DrawRangeImpl(canvas, rect, drawCmdIndex_.foregroundFilterBeginIndex_, drawCmdIndex_.foregroundFilterEndIndex_);
 }
 
-void RSRenderNodeDrawableAdapter::DrawAfterCacheWithForegroundFilter(Drawing::Canvas& canvas,
-    const Drawing::Rect& rect) const
+void RSRenderNodeDrawableAdapter::DrawAfterCacheWithForegroundFilter(
+    Drawing::Canvas& canvas, const Drawing::Rect& rect) const
 {
-    DrawRangeImpl(canvas, rect, drawCmdIndex_.foregroundFilterEndIndex_,
-        drawCmdIndex_.endIndex_);
+    DrawRangeImpl(canvas, rect, drawCmdIndex_.foregroundFilterEndIndex_, drawCmdIndex_.endIndex_);
 }
 
 void RSRenderNodeDrawableAdapter::DrawCacheWithProperty(Drawing::Canvas& canvas, const Drawing::Rect& rect) const
 {
-    DrawRangeImpl(canvas, rect, drawCmdIndex_.renderGroupBeginIndex_,
-        drawCmdIndex_.renderGroupEndIndex_);
+    DrawRangeImpl(canvas, rect, drawCmdIndex_.renderGroupBeginIndex_, drawCmdIndex_.renderGroupEndIndex_);
 }
 
 void RSRenderNodeDrawableAdapter::DrawBeforeCacheWithProperty(Drawing::Canvas& canvas, const Drawing::Rect& rect) const
@@ -405,8 +403,7 @@ void RSRenderNodeDrawableAdapter::DrawBeforeCacheWithProperty(Drawing::Canvas& c
 
 void RSRenderNodeDrawableAdapter::DrawAfterCacheWithProperty(Drawing::Canvas& canvas, const Drawing::Rect& rect) const
 {
-    DrawRangeImpl(canvas, rect, drawCmdIndex_.renderGroupEndIndex_,
-        drawCmdIndex_.endIndex_);
+    DrawRangeImpl(canvas, rect, drawCmdIndex_.renderGroupEndIndex_, drawCmdIndex_.endIndex_);
 }
 
 bool RSRenderNodeDrawableAdapter::HasFilterOrEffect() const

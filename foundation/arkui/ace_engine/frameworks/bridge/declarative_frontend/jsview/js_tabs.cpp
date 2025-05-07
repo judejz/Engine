@@ -18,7 +18,6 @@
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 #endif
 
-
 #include "base/log/ace_scoring_log.h"
 #include "bridge/declarative_frontend/engine/functions/js_swiper_function.h"
 #include "bridge/declarative_frontend/engine/functions/js_tabs_function.h"
@@ -29,8 +28,8 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/decoration.h"
 #include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_ng/pattern/tabs/tabs_model_ng.h"
 #include "core/components_ng/pattern/tabs/tab_content_transition_proxy.h"
+#include "core/components_ng/pattern/tabs/tabs_model_ng.h"
 
 namespace OHOS::Ace {
 
@@ -148,8 +147,7 @@ void JSTabs::SetOnAnimationStart(const JSCallbackInfo& info)
     }
 
     auto animationStartHandler = AceType::MakeRefPtr<JsSwiperFunction>(JSRef<JSFunc>::Cast(info[0]));
-    auto onAnimationStart = [executionContext = info.GetExecutionContext(),
-                                func = std::move(animationStartHandler)](
+    auto onAnimationStart = [executionContext = info.GetExecutionContext(), func = std::move(animationStartHandler)](
                                 int32_t index, int32_t targetIndex, const AnimationCallbackInfo& info) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(executionContext);
         ACE_SCORING_EVENT("Tabs.onAnimationStart");
@@ -632,8 +630,8 @@ void JSTabs::SetOnContentWillChange(const JSCallbackInfo& info)
     }
 
     auto handler = AceType::MakeRefPtr<JsTabsFunction>(JSRef<JSFunc>::Cast(info[0]));
-    auto callback = [execCtx = info.GetExecutionContext(), func = std::move(handler)]
-        (int32_t currentIndex, int32_t comingIndex) -> bool {
+    auto callback = [execCtx = info.GetExecutionContext(), func = std::move(handler)](
+                        int32_t currentIndex, int32_t comingIndex) -> bool {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx, true);
         ACE_SCORING_EVENT("Tabs.onContentWillChange");
         auto ret = func->Execute(currentIndex, comingIndex);

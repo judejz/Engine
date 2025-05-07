@@ -19,13 +19,13 @@
 
 #include "cf_api.h"
 #include "cf_param.h"
-#include "cf_type.h"
 #include "cf_result.h"
+#include "cf_type.h"
 
 #include "cf_test_data.h"
 
-#include "cf_object_extension.h"
 #include "cf_extension_adapter_ability_define.h"
+#include "cf_object_extension.h"
 
 using namespace testing::ext;
 using namespace CertframeworkTestData;
@@ -33,39 +33,31 @@ using namespace CertframeworkTestData;
 namespace {
 class CfObjectExtensionTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 };
 
-void CfObjectExtensionTest::SetUpTestCase(void)
-{
-}
+void CfObjectExtensionTest::SetUpTestCase(void) {}
 
-void CfObjectExtensionTest::TearDownTestCase(void)
-{
-}
+void CfObjectExtensionTest::TearDownTestCase(void) {}
 
-void CfObjectExtensionTest::SetUp()
-{
-}
+void CfObjectExtensionTest::SetUp() {}
 
-void CfObjectExtensionTest::TearDown()
-{
-}
+void CfObjectExtensionTest::TearDown() {}
 
 const static CfEncodingBlob g_extension = {
-    const_cast<uint8_t *>(g_extensionData03), sizeof(g_extensionData03), CF_FORMAT_DER
-};
+    const_cast<uint8_t *>(g_extensionData03), sizeof(g_extensionData03),
+    CF_FORMAT_DER};
 
 struct CfExtensionObjStruct_ {
-    CfBase base;
-    CfExtensionAdapterAbilityFunc func;
-    CfBase *adapterRes;
+  CfBase base;
+  CfExtensionAdapterAbilityFunc func;
+  CfBase *adapterRes;
 };
 
 using CfExtensionObjStruct = CfExtensionObjStruct_;
@@ -76,11 +68,10 @@ using CfExtensionObjStruct = CfExtensionObjStruct_;
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest001, TestSize.Level0)
-{
-    CfBase *obj = nullptr;
-    int32_t ret = CfExtensionCreate(nullptr, &obj); /* in is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest001, TestSize.Level0) {
+  CfBase *obj = nullptr;
+  int32_t ret = CfExtensionCreate(nullptr, &obj); /* in is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -89,10 +80,9 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest001, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest002, TestSize.Level0)
-{
-    int32_t ret = CfExtensionCreate(&g_extension, nullptr); /* obj is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest002, TestSize.Level0) {
+  int32_t ret = CfExtensionCreate(&g_extension, nullptr); /* obj is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -101,9 +91,8 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest002, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest003, TestSize.Level0)
-{
-    CfExtensionDestroy(nullptr); /* obj is nullptr coverage */
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest003, TestSize.Level0) {
+  CfExtensionDestroy(nullptr); /* obj is nullptr coverage */
 }
 
 /**
@@ -112,10 +101,9 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest003, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest004, TestSize.Level0)
-{
-    CfBase *obj = nullptr;
-    CfExtensionDestroy(&obj); /* *obj is nullptr coverage */
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest004, TestSize.Level0) {
+  CfBase *obj = nullptr;
+  CfExtensionDestroy(&obj); /* *obj is nullptr coverage */
 }
 
 /**
@@ -124,15 +112,14 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest004, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest005, TestSize.Level0)
-{
-    CfExtensionObjStruct extObj;
-    (void)memset_s(&extObj, sizeof(extObj), 0, sizeof(extObj));
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest005, TestSize.Level0) {
+  CfExtensionObjStruct extObj;
+  (void)memset_s(&extObj, sizeof(extObj), 0, sizeof(extObj));
 
-    extObj.base.type = 0xff; /* baseType magicid invalid */
-    CfBase *base = &extObj.base;
+  extObj.base.type = 0xff; /* baseType magicid invalid */
+  CfBase *base = &extObj.base;
 
-    CfExtensionDestroy(&base);
+  CfExtensionDestroy(&base);
 }
 
 /**
@@ -141,13 +128,12 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest005, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest006, TestSize.Level0)
-{
-    CfParamSet in;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    CfParamSet *out = nullptr;
-    int32_t ret = CfExtensionCheck(nullptr, &in, &out); /* obj is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest006, TestSize.Level0) {
+  CfParamSet in;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  CfParamSet *out = nullptr;
+  int32_t ret = CfExtensionCheck(nullptr, &in, &out); /* obj is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -156,13 +142,12 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest006, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest007, TestSize.Level0)
-{
-    CfBase base;
-    (void)memset_s(&base, sizeof(base), 0, sizeof(base));
-    CfParamSet *out = nullptr;
-    int32_t ret = CfExtensionCheck(&base, nullptr, &out); /* in is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest007, TestSize.Level0) {
+  CfBase base;
+  (void)memset_s(&base, sizeof(base), 0, sizeof(base));
+  CfParamSet *out = nullptr;
+  int32_t ret = CfExtensionCheck(&base, nullptr, &out); /* in is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -171,14 +156,13 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest007, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest008, TestSize.Level0)
-{
-    CfParamSet in;
-    CfBase base;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    (void)memset_s(&base, sizeof(base), 0, sizeof(base));
-    int32_t ret = CfExtensionCheck(&base, &in, nullptr); /* out is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest008, TestSize.Level0) {
+  CfParamSet in;
+  CfBase base;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  (void)memset_s(&base, sizeof(base), 0, sizeof(base));
+  int32_t ret = CfExtensionCheck(&base, &in, nullptr); /* out is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -187,18 +171,17 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest008, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest009, TestSize.Level0)
-{
-    CfParamSet in;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    CfParamSet *out = nullptr;
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest009, TestSize.Level0) {
+  CfParamSet in;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  CfParamSet *out = nullptr;
 
-    CfExtensionObjStruct extObj;
-    (void)memset_s(&extObj, sizeof(extObj), 0, sizeof(extObj));
-    extObj.base.type = 0xff; /* baseType magicid invalid */
+  CfExtensionObjStruct extObj;
+  (void)memset_s(&extObj, sizeof(extObj), 0, sizeof(extObj));
+  extObj.base.type = 0xff; /* baseType magicid invalid */
 
-    int32_t ret = CfExtensionCheck(&extObj.base, &in, &out);
-    EXPECT_NE(ret, CF_SUCCESS);
+  int32_t ret = CfExtensionCheck(&extObj.base, &in, &out);
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -207,13 +190,12 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest009, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest010, TestSize.Level0)
-{
-    CfParamSet in;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    CfParamSet *out = nullptr;
-    int32_t ret = CfExtensionGet(nullptr, &in, &out); /* obj is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest010, TestSize.Level0) {
+  CfParamSet in;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  CfParamSet *out = nullptr;
+  int32_t ret = CfExtensionGet(nullptr, &in, &out); /* obj is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -222,13 +204,12 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest010, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest011, TestSize.Level0)
-{
-    CfBase base;
-    (void)memset_s(&base, sizeof(base), 0, sizeof(base));
-    CfParamSet *out = nullptr;
-    int32_t ret = CfExtensionGet(&base, nullptr, &out); /* in is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest011, TestSize.Level0) {
+  CfBase base;
+  (void)memset_s(&base, sizeof(base), 0, sizeof(base));
+  CfParamSet *out = nullptr;
+  int32_t ret = CfExtensionGet(&base, nullptr, &out); /* in is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -237,14 +218,13 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest011, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest012, TestSize.Level0)
-{
-    CfParamSet in;
-    CfBase base;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    (void)memset_s(&base, sizeof(base), 0, sizeof(base));
-    int32_t ret = CfExtensionGet(&base, &in, nullptr); /* out is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest012, TestSize.Level0) {
+  CfParamSet in;
+  CfBase base;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  (void)memset_s(&base, sizeof(base), 0, sizeof(base));
+  int32_t ret = CfExtensionGet(&base, &in, nullptr); /* out is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -253,17 +233,16 @@ HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest012, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest013, TestSize.Level0)
-{
-    CfParamSet in;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    CfParamSet *out = nullptr;
+HWTEST_F(CfObjectExtensionTest, CfObjectExtensionTest013, TestSize.Level0) {
+  CfParamSet in;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  CfParamSet *out = nullptr;
 
-    CfExtensionObjStruct extObj;
-    (void)memset_s(&extObj, sizeof(extObj), 0, sizeof(extObj));
-    extObj.base.type = 0xff; /* baseType magicid invalid */
+  CfExtensionObjStruct extObj;
+  (void)memset_s(&extObj, sizeof(extObj), 0, sizeof(extObj));
+  extObj.base.type = 0xff; /* baseType magicid invalid */
 
-    int32_t ret = CfExtensionGet(&extObj.base, &in, &out);
-    EXPECT_NE(ret, CF_SUCCESS);
+  int32_t ret = CfExtensionGet(&extObj.base, &in, &out);
+  EXPECT_NE(ret, CF_SUCCESS);
 }
-}
+} // namespace

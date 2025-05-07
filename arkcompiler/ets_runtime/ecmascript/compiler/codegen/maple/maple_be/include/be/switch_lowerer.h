@@ -15,52 +15,57 @@
 
 #ifndef MAPLEBE_INCLUDE_BE_SWITCH_LOWERER_H
 #define MAPLEBE_INCLUDE_BE_SWITCH_LOWERER_H
-#include "mir_nodes.h"
 #include "mir_module.h"
+#include "mir_nodes.h"
 
 namespace maplebe {
 class BELowerer;
 
 class SwitchLowerer {
 public:
-    SwitchLowerer(maple::MIRModule &mod, maple::SwitchNode &stmt, maple::MapleAllocator &allocator)
-        : mirModule(mod), stmt(&stmt), switchItems(allocator.Adapter()), ownAllocator(&allocator)
-    {
-    }
+  SwitchLowerer(maple::MIRModule &mod, maple::SwitchNode &stmt,
+                maple::MapleAllocator &allocator)
+      : mirModule(mod), stmt(&stmt), switchItems(allocator.Adapter()),
+        ownAllocator(&allocator) {}
 
-    ~SwitchLowerer() = default;
+  ~SwitchLowerer() = default;
 
-    maple::BlockNode *LowerSwitch();
+  maple::BlockNode *LowerSwitch();
 
 private:
-    using Cluster = std::pair<maple::int32, maple::int32>;
-    using SwitchItem = std::pair<maple::int32, maple::int32>;
+  using Cluster = std::pair<maple::int32, maple::int32>;
+  using SwitchItem = std::pair<maple::int32, maple::int32>;
 
-    maple::MIRModule &mirModule;
-    maple::SwitchNode *stmt;
-    /*
-     * the original switch table is sorted and then each dense (in terms of the
-     * case tags) region is condensed into 1 switch item; in the switchItems
-     * table, each item either corresponds to an original entry in the original
-     * switch table (pair's second is 0), or to a dense region (pair's second
-     * gives the upper limit of the dense range)
-     */
-    maple::MapleVector<SwitchItem> switchItems; /* uint32 is index in switchTable */
-    maple::MapleAllocator *ownAllocator;
-    const maple::int32 kClusterSwitchCutoff = 5;
-    const float kClusterSwitchDensityHigh = 0.4;
-    const float kClusterSwitchDensityLow = 0.2;
-    const maple::int32 kMaxRangeGotoTableSize = 127;
-    bool jumpToDefaultBlockGenerated = false;
+  maple::MIRModule &mirModule;
+  maple::SwitchNode *stmt;
+  /*
+   * the original switch table is sorted and then each dense (in terms of the
+   * case tags) region is condensed into 1 switch item; in the switchItems
+   * table, each item either corresponds to an original entry in the original
+   * switch table (pair's second is 0), or to a dense region (pair's second
+   * gives the upper limit of the dense range)
+   */
+  maple::MapleVector<SwitchItem>
+      switchItems; /* uint32 is index in switchTable */
+  maple::MapleAllocator *ownAllocator;
+  const maple::int32 kClusterSwitchCutoff = 5;
+  const float kClusterSwitchDensityHigh = 0.4;
+  const float kClusterSwitchDensityLow = 0.2;
+  const maple::int32 kMaxRangeGotoTableSize = 127;
+  bool jumpToDefaultBlockGenerated = false;
 
-    void FindClusters(maple::MapleVector<Cluster> &clusters) const;
-    void InitSwitchItems(maple::MapleVector<Cluster> &clusters);
-    maple::RangeGotoNode *BuildRangeGotoNode(maple::int32 startIdx, maple::int32 endIdx);
-    maple::CompareNode *BuildCmpNode(maple::Opcode opCode, maple::uint32 idx);
-    maple::GotoNode *BuildGotoNode(maple::int32 idx);
-    maple::CondGotoNode *BuildCondGotoNode(maple::int32 idx, maple::Opcode opCode, maple::BaseNode &cond);
-    maple::BlockNode *BuildCodeForSwitchItems(maple::int32 start, maple::int32 end, bool lowBNdChecked,
-                                              bool highBNdChecked);
+  void FindClusters(maple::MapleVector<Cluster> &clusters) const;
+  void InitSwitchItems(maple::MapleVector<Cluster> &clusters);
+  maple::RangeGotoNode *BuildRangeGotoNode(maple::int32 startIdx,
+                                           maple::int32 endIdx);
+  maple::CompareNode *BuildCmpNode(maple::Opcode opCode, maple::uint32 idx);
+  maple::GotoNode *BuildGotoNode(maple::int32 idx);
+  maple::CondGotoNode *BuildCondGotoNode(maple::int32 idx, maple::Opcode opCode,
+                                         maple::BaseNode &cond);
+  maple::BlockNode *BuildCodeForSwitchItems(maple::int32 start,
+                                            maple::int32 end,
+                                            bool lowBNdChecked,
+                                            bool highBNdChecked);
 };
 } /* namespace maplebe */
 

@@ -21,22 +21,21 @@
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi/native_node_api.h"
-
 #include "web_download_item.h"
 
 namespace OHOS {
 namespace NWeb {
 class WebDownloadDelegate {
 public:
-    static WebDownloadDelegate *FromNWebID(int32_t nwebId);
+    static WebDownloadDelegate* FromNWebID(int32_t nwebId);
 
     explicit WebDownloadDelegate(napi_env env);
     ~WebDownloadDelegate();
 
-    void DownloadBeforeStart(WebDownloadItem *webDownloadItem);
-    void DownloadDidUpdate(WebDownloadItem *webDownloadItem);
-    void DownloadDidFail(WebDownloadItem *webDownloadItem);
-    void DownloadDidFinish(WebDownloadItem *webDownloadItem);
+    void DownloadBeforeStart(WebDownloadItem* webDownloadItem);
+    void DownloadDidUpdate(WebDownloadItem* webDownloadItem);
+    void DownloadDidFail(WebDownloadItem* webDownloadItem);
+    void DownloadDidFinish(WebDownloadItem* webDownloadItem);
 
     void PutDownloadBeforeStart(napi_env, napi_value callback);
     void PutDownloadDidUpdate(napi_env, napi_value callback);

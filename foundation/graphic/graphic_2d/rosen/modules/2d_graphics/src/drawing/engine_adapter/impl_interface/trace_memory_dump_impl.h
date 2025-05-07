@@ -41,7 +41,7 @@ public:
 
     virtual float GetGLMemorySize() = 0;
 };
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 #endif // TRACE_MEMORY_DUMP_IMPL_H

@@ -16,43 +16,46 @@
 #ifndef OHOS_DRM_MEDIA_KEY_SYSTEMP_FACTORY_IMPL_H
 #define OHOS_DRM_MEDIA_KEY_SYSTEMP_FACTORY_IMPL_H
 
-#include "media_key_system_impl.h"
-#include "system_ability_definition.h"
-#include "ipc_skeleton.h"
-#include "iservice_registry.h"
-#include "nocopyable.h"
-#include "i_mediakeysystemfactory_service.h"
 #include "drm_death_recipient.h"
 #include "drm_log.h"
 #include "hitrace/tracechain.h"
+#include "i_mediakeysystemfactory_service.h"
+#include "ipc_skeleton.h"
+#include "iservice_registry.h"
+#include "media_key_system_impl.h"
+#include "nocopyable.h"
+#include "system_ability_definition.h"
 
 namespace OHOS {
 namespace DrmStandard {
 class MediaKeySystemFactoryImpl : public RefBase {
 public:
-    MediaKeySystemFactoryImpl();
-    ~MediaKeySystemFactoryImpl();
-    void Init();
-    static sptr<MediaKeySystemFactoryImpl> &GetInstance();
-    bool IsMediaKeySystemSupported(std::string &name);
-    bool IsMediaKeySystemSupported(std::string &name, std::string &mimeType);
-    bool IsMediaKeySystemSupported(std::string &name, std::string &mimeType,
-        IMediaKeySessionService::ContentProtectionLevel securityLevel);
-    int32_t GetMediaKeySystems(std::map<std::string, std::string> &keySystemNames);
-    int32_t GetMediaKeySystemUuid(std::string &name, std::string &uuid);
-    int32_t CreateMediaKeySystem(std::string &name, sptr<MediaKeySystemImpl> *mediaKeySystemImpl);
+  MediaKeySystemFactoryImpl();
+  ~MediaKeySystemFactoryImpl();
+  void Init();
+  static sptr<MediaKeySystemFactoryImpl> &GetInstance();
+  bool IsMediaKeySystemSupported(std::string &name);
+  bool IsMediaKeySystemSupported(std::string &name, std::string &mimeType);
+  bool IsMediaKeySystemSupported(
+      std::string &name, std::string &mimeType,
+      IMediaKeySessionService::ContentProtectionLevel securityLevel);
+  int32_t
+  GetMediaKeySystems(std::map<std::string, std::string> &keySystemNames);
+  int32_t GetMediaKeySystemUuid(std::string &name, std::string &uuid);
+  int32_t CreateMediaKeySystem(std::string &name,
+                               sptr<MediaKeySystemImpl> *mediaKeySystemImpl);
 
 private:
-    void MediaKeySystemFactoryServerDied(pid_t pid);
-    const sptr<IMediaKeySystemFactoryService> GetServiceProxy();
-    std::mutex serviceProxyMutex_;
-    sptr<OHOS::DrmStandard::IMediaKeySystemFactoryService> privateServiceProxy_;
-    std::mutex mutex_;
-    static sptr<MediaKeySystemFactoryImpl> mediaKeySystemFactoryImpl_;
-    sptr<DrmDeathRecipient> deathRecipient_ = nullptr;
-    sptr<DrmListenerStub> listenerStub_ = nullptr;
-    HiviewDFX::HiTraceId traceId_;
+  void MediaKeySystemFactoryServerDied(pid_t pid);
+  const sptr<IMediaKeySystemFactoryService> GetServiceProxy();
+  std::mutex serviceProxyMutex_;
+  sptr<OHOS::DrmStandard::IMediaKeySystemFactoryService> privateServiceProxy_;
+  std::mutex mutex_;
+  static sptr<MediaKeySystemFactoryImpl> mediaKeySystemFactoryImpl_;
+  sptr<DrmDeathRecipient> deathRecipient_ = nullptr;
+  sptr<DrmListenerStub> listenerStub_ = nullptr;
+  HiviewDFX::HiTraceId traceId_;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 #endif // OHOS_DRM_MEDIA_KEY_SYSTEMP_FACTORY_IMPL_H

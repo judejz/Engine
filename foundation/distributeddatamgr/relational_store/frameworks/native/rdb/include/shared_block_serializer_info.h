@@ -27,65 +27,59 @@ extern "C" {
 #endif
 class SharedBlockSerializerInfo {
 public:
-    SharedBlockSerializerInfo(AppDataFwk::SharedBlock *sharedBlock, sqlite3_stmt *stat, int numColumns, int startPos);
-    ~SharedBlockSerializerInfo();
-    int AddRow(int addedRows);
-    int Reset(int startPos);
-    int Finish(int addedRows, int totalRows);
-    int PutLong(int row, int column, sqlite3_int64 value);
-    int PutDouble(int row, int column, double value);
-    int PutBlob(int row, int column, const void *blob, int len);
-    int PutNull(int row, int column);
-    int PutOther(int row, int column);
-    int PutString(int row, int column, const char *text, int sizeIncludingNull)
-    {
-        int status = sharedBlock_->PutString(row, column, text, sizeIncludingNull);
-        if (status == AppDataFwk::SharedBlock::SHARED_BLOCK_OK) {
-            return SQLITE_OK;
-        }
-        sharedBlock_->FreeLastRow();
-        return SQLITE_FULL;
+  SharedBlockSerializerInfo(AppDataFwk::SharedBlock *sharedBlock,
+                            sqlite3_stmt *stat, int numColumns, int startPos);
+  ~SharedBlockSerializerInfo();
+  int AddRow(int addedRows);
+  int Reset(int startPos);
+  int Finish(int addedRows, int totalRows);
+  int PutLong(int row, int column, sqlite3_int64 value);
+  int PutDouble(int row, int column, double value);
+  int PutBlob(int row, int column, const void *blob, int len);
+  int PutNull(int row, int column);
+  int PutOther(int row, int column);
+  int PutString(int row, int column, const char *text, int sizeIncludingNull) {
+    int status = sharedBlock_->PutString(row, column, text, sizeIncludingNull);
+    if (status == AppDataFwk::SharedBlock::SHARED_BLOCK_OK) {
+      return SQLITE_OK;
     }
+    sharedBlock_->FreeLastRow();
+    return SQLITE_FULL;
+  }
 
-    int GetTotalRows() const
-    {
-        return atotalRows;
-    }
+  int GetTotalRows() const { return atotalRows; }
 
-    int GetAddedRows() const
-    {
-        return raddedRows;
-    }
+  int GetAddedRows() const { return raddedRows; }
 
-    int GetStartPos() const
-    {
-        return astartPos;
-    }
+  int GetStartPos() const { return astartPos; }
+
 private:
-    AppDataFwk::SharedBlock *sharedBlock_;
-    sqlite3_stmt *statement_ = nullptr;
-    int anumColumns;
-    int atotalRows;
-    int astartPos;
-    int raddedRows;
+  AppDataFwk::SharedBlock *sharedBlock_;
+  sqlite3_stmt *statement_ = nullptr;
+  int anumColumns;
+  int atotalRows;
+  int astartPos;
+  int raddedRows;
 };
 
 struct Sqlite3SharedBlockMethods {
-    int iVersion;
-    void *pContext;
-    int countAllRows;
-    int startPos;
-    int requiredPos;
-    int (*xAddRow)(void *pCtx, int addedRows);
-    int (*xReset)(void *pCtx, int startPos);
-    int (*xFinish)(void *pCtx, int addedRows, int totalRows);
-    int (*xPutString)(void *pCtx, int addedRows, int column, const char *text, int len);
-    int (*xPutLong)(void *pCtx, int addedRows, int column, sqlite3_int64 value);
-    int (*xPutDouble)(void *pCtx, int addedRows, int column, double value);
-    int (*xPutBlob)(void *pCtx, int addedRows, int column, const void *blob, int len);
-    int (*xPutNull)(void *pCtx, int addedRows, int column);
-    int (*xPutOther)(void *pCtx, int addedRows, int column);
-    // Additional methods may be added in future releases
+  int iVersion;
+  void *pContext;
+  int countAllRows;
+  int startPos;
+  int requiredPos;
+  int (*xAddRow)(void *pCtx, int addedRows);
+  int (*xReset)(void *pCtx, int startPos);
+  int (*xFinish)(void *pCtx, int addedRows, int totalRows);
+  int (*xPutString)(void *pCtx, int addedRows, int column, const char *text,
+                    int len);
+  int (*xPutLong)(void *pCtx, int addedRows, int column, sqlite3_int64 value);
+  int (*xPutDouble)(void *pCtx, int addedRows, int column, double value);
+  int (*xPutBlob)(void *pCtx, int addedRows, int column, const void *blob,
+                  int len);
+  int (*xPutNull)(void *pCtx, int addedRows, int column);
+  int (*xPutOther)(void *pCtx, int addedRows, int column);
+  // Additional methods may be added in future releases
 };
 
 static const int SQLITE_DBCONFIG_SET_SHAREDBLOCK = 2004;

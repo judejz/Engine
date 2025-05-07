@@ -16,8 +16,8 @@
 #ifndef ECMASCRIPT_SNAPSHOT_MEM_SNAPSHOT_H
 #define ECMASCRIPT_SNAPSHOT_MEM_SNAPSHOT_H
 
-#include "ecmascript/compiler/aot_file/aot_version.h"
 #include "ecmascript/common.h"
+#include "ecmascript/compiler/aot_file/aot_version.h"
 #include "ecmascript/mem/c_string.h"
 #include "ecmascript/snapshot/mem/encode_bit.h"
 #include "ecmascript/snapshot/mem/snapshot_processor.h"
@@ -31,54 +31,61 @@ class JSPandaFile;
 
 class PUBLIC_API Snapshot {
 public:
-    explicit Snapshot(EcmaVM *vm) : vm_(vm) {}
-    ~Snapshot() = default;
+  explicit Snapshot(EcmaVM *vm) : vm_(vm) {}
+  ~Snapshot() = default;
 
-    void Serialize(const CString &fileName = "./snapshot");
-    void Serialize(TaggedObject *objectHeader, const JSPandaFile *jsPandaFile, const CString &fileName = "./snapshot");
-    void Serialize(uintptr_t startAddr, size_t size, const CString &fileName = "./snapshot");
-    void SerializeBuiltins(const CString &fileName = "./snapshot");
-    bool DeserializeInternal(SnapshotType type, const CString &snapshotFile, SnapshotProcessor &processor,
-                             MemMap &fileMap);
-    bool Deserialize(SnapshotType type, const CString &snapshotFile, bool isBuiltins = false);
+  void Serialize(const CString &fileName = "./snapshot");
+  void Serialize(TaggedObject *objectHeader, const JSPandaFile *jsPandaFile,
+                 const CString &fileName = "./snapshot");
+  void Serialize(uintptr_t startAddr, size_t size,
+                 const CString &fileName = "./snapshot");
+  void SerializeBuiltins(const CString &fileName = "./snapshot");
+  bool DeserializeInternal(SnapshotType type, const CString &snapshotFile,
+                           SnapshotProcessor &processor, MemMap &fileMap);
+  bool Deserialize(SnapshotType type, const CString &snapshotFile,
+                   bool isBuiltins = false);
 #if defined(CROSS_PLATFORM) && defined(ANDROID_PLATFORM)
-    bool Deserialize(SnapshotType type, const CString &snapshotFile, [[maybe_unused]] std::function<bool
-        (std::string fileName, uint8_t **buff, size_t *buffSize)> ReadAOTCallBack, bool isBuiltins = false);
+  bool Deserialize(SnapshotType type, const CString &snapshotFile,
+                   [[maybe_unused]] std::function<bool(
+                       std::string fileName, uint8_t **buff, size_t *buffSize)>
+                       ReadAOTCallBack,
+                   bool isBuiltins = false);
 #endif
 
 protected:
-    struct SnapShotHeader : public base::FileHeaderBase {
-    public:
-        explicit SnapShotHeader(const VersionType &lastVersion) : base::FileHeaderBase(lastVersion) {}
+  struct SnapShotHeader : public base::FileHeaderBase {
+  public:
+    explicit SnapShotHeader(const VersionType &lastVersion)
+        : base::FileHeaderBase(lastVersion) {}
 
-        bool Verify(const VersionType &lastVersion) const
-        {
-            return VerifyVersion("snapshot file", lastVersion, AOTFileVersion::AI_STRICT_MATCH);
-        }
-
-        uint32_t oldSpaceObjSize {0};
-        uint32_t nonMovableObjSize {0};
-        uint32_t machineCodeObjSize {0};
-        uint32_t snapshotObjSize {0};
-        uint32_t hugeObjSize {0};
-        uint32_t stringSize {0};
-        uint32_t pandaFileBegin {0};
-        uint32_t rootObjectSize {0};
-    };
-
-    virtual const base::FileHeaderBase::VersionType &GetLastVersion() const
-    {
-        return AOTFileVersion::AI_VERSION;
+    bool Verify(const VersionType &lastVersion) const {
+      return VerifyVersion("snapshot file", lastVersion,
+                           AOTFileVersion::AI_STRICT_MATCH);
     }
 
+    uint32_t oldSpaceObjSize{0};
+    uint32_t nonMovableObjSize{0};
+    uint32_t machineCodeObjSize{0};
+    uint32_t snapshotObjSize{0};
+    uint32_t hugeObjSize{0};
+    uint32_t stringSize{0};
+    uint32_t pandaFileBegin{0};
+    uint32_t rootObjectSize{0};
+  };
+
+  virtual const base::FileHeaderBase::VersionType &GetLastVersion() const {
+    return AOTFileVersion::AI_VERSION;
+  }
+
 private:
-    size_t AlignUpPageSize(size_t spaceSize);
-    void WriteToFile(std::fstream &writer, const JSPandaFile *jsPandaFile, size_t size, SnapshotProcessor &processor);
+  size_t AlignUpPageSize(size_t spaceSize);
+  void WriteToFile(std::fstream &writer, const JSPandaFile *jsPandaFile,
+                   size_t size, SnapshotProcessor &processor);
 
-    NO_MOVE_SEMANTIC(Snapshot);
-    NO_COPY_SEMANTIC(Snapshot);
+  NO_MOVE_SEMANTIC(Snapshot);
+  NO_COPY_SEMANTIC(Snapshot);
 
-    EcmaVM *vm_;
+  EcmaVM *vm_;
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_SNAPSHOT_MEM_SNAPSHOT_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_SNAPSHOT_MEM_SNAPSHOT_H

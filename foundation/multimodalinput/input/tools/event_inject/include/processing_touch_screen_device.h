@@ -22,54 +22,66 @@
 namespace OHOS {
 namespace MMI {
 class ProcessingTouchScreenDevice : public DeviceBase {
-    struct TouchSingleEventData {
-        int32_t trackingId { 0 };
-        int32_t xPos { 0 };
-        int32_t yPos { 0 };
-        int64_t blockTime { 0 };
-        std::string eventType;
-        std::string reportType;
-    };
+  struct TouchSingleEventData {
+    int32_t trackingId{0};
+    int32_t xPos{0};
+    int32_t yPos{0};
+    int64_t blockTime{0};
+    std::string eventType;
+    std::string reportType;
+  };
 
-    struct TouchScreenCoordinates {
-        int32_t xPos { 0 };
-        int32_t yPos { 0 };
-    };
+  struct TouchScreenCoordinates {
+    int32_t xPos{0};
+    int32_t yPos{0};
+  };
 
-    struct TouchScreenInputEvent {
-        uint32_t groupNumber { 0 };
-        std::vector<TouchScreenCoordinates> events;
-    };
+  struct TouchScreenInputEvent {
+    uint32_t groupNumber{0};
+    std::vector<TouchScreenCoordinates> events;
+  };
 
-    struct TouchScreenInputEvents {
-        uint32_t eventNumber { 0 };
-        std::vector<TouchScreenInputEvent> eventArray;
-    };
+  struct TouchScreenInputEvents {
+    uint32_t eventNumber{0};
+    std::vector<TouchScreenInputEvent> eventArray;
+  };
+
 public:
-    ProcessingTouchScreenDevice() = default;
-    ~ProcessingTouchScreenDevice() = default;
-    DISALLOW_COPY_AND_MOVE(ProcessingTouchScreenDevice);
-    int32_t TransformJsonDataSingleTouchScreen(const DeviceItem &inputEventArrays, InputEventArray &inputEventArray);
-    int32_t TransformJsonDataToInputData(const DeviceItem &inputEventArrays, InputEventArray &inputEventArray);
+  ProcessingTouchScreenDevice() = default;
+  ~ProcessingTouchScreenDevice() = default;
+  DISALLOW_COPY_AND_MOVE(ProcessingTouchScreenDevice);
+  int32_t TransformJsonDataSingleTouchScreen(const DeviceItem &inputEventArrays,
+                                             InputEventArray &inputEventArray);
+  int32_t TransformJsonDataToInputData(const DeviceItem &inputEventArrays,
+                                       InputEventArray &inputEventArray);
+
 private:
-    void AnalysisTouchScreenDate(const std::vector<DeviceEvent> &inputData,
-        TouchScreenInputEvents &touchScreenInputEvents);
-    void AnalysisSingleTouchScreenDate(const std::vector<DeviceEvent> &inputData,
-                                       std::vector<TouchSingleEventData> &touchSingleEventDatas);
-    void AnalysisTouchScreenPressData(InputEventArray &inputEventArray,
-        const TouchScreenInputEvent &touchScreenInputEvent);
-    void AnalysisTouchScreenMoveData(InputEventArray &inputEventArray,
-        const TouchScreenInputEvent &touchScreenInputEvent);
-    void AnalysisTouchScreenReleaseData(InputEventArray &inputEventArray,
-        const TouchScreenInputEvent &touchScreenInputEvent);
-    void AnalysisTouchScreenPressData(InputEventArray &inputEventArray,
-        const TouchSingleEventData &touchSingleEventData);
-    void AnalysisTouchScreenMoveData(InputEventArray &inputEventArray,
-        const TouchSingleEventData &touchSingleEventData);
-    void AnalysisTouchScreenReleaseData(InputEventArray &inputEventArray,
-        const TouchSingleEventData &touchSingleEventData);
-    void AnalysisTouchScreenToInputData(InputEventArray &inputEventArray,
-                                        const TouchSingleEventData &touchSingleEventData);
+  void AnalysisTouchScreenDate(const std::vector<DeviceEvent> &inputData,
+                               TouchScreenInputEvents &touchScreenInputEvents);
+  void AnalysisSingleTouchScreenDate(
+      const std::vector<DeviceEvent> &inputData,
+      std::vector<TouchSingleEventData> &touchSingleEventDatas);
+  void AnalysisTouchScreenPressData(
+      InputEventArray &inputEventArray,
+      const TouchScreenInputEvent &touchScreenInputEvent);
+  void AnalysisTouchScreenMoveData(
+      InputEventArray &inputEventArray,
+      const TouchScreenInputEvent &touchScreenInputEvent);
+  void AnalysisTouchScreenReleaseData(
+      InputEventArray &inputEventArray,
+      const TouchScreenInputEvent &touchScreenInputEvent);
+  void AnalysisTouchScreenPressData(
+      InputEventArray &inputEventArray,
+      const TouchSingleEventData &touchSingleEventData);
+  void
+  AnalysisTouchScreenMoveData(InputEventArray &inputEventArray,
+                              const TouchSingleEventData &touchSingleEventData);
+  void AnalysisTouchScreenReleaseData(
+      InputEventArray &inputEventArray,
+      const TouchSingleEventData &touchSingleEventData);
+  void AnalysisTouchScreenToInputData(
+      InputEventArray &inputEventArray,
+      const TouchSingleEventData &touchSingleEventData);
 };
 } // namespace MMI
 } // namespace OHOS

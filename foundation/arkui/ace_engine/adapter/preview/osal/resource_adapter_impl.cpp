@@ -198,10 +198,8 @@ private:
 
 void RawThemeStyle::ParseContent()
 {
-    static const std::set<std::string> stringAttrs = {
-        "attr_text_font_family_regular",
-        "attr_text_font_family_medium"
-    };
+    static const std::set<std::string> stringAttrs = { "attr_text_font_family_regular",
+        "attr_text_font_family_medium" };
     for (auto& [attrName, attrValue] : rawAttrs_) {
         if (!attrValue) {
             continue;
@@ -460,8 +458,8 @@ std::string ResourceAdapterImpl::GetMediaPath(uint32_t resId)
         LOGW("GetMediaPath error, id=%{public}u", resId);
         return "";
     }
-    return "resource://" + mediaPath.substr(0, mediaPath.find_last_of("/")) + "/" +
-            std::to_string(resId) + mediaPath.substr(mediaPath.find_last_of("."));
+    return "resource://" + mediaPath.substr(0, mediaPath.find_last_of("/")) + "/" + std::to_string(resId) +
+           mediaPath.substr(mediaPath.find_last_of("."));
 }
 
 std::string ResourceAdapterImpl::GetRawfile(const std::string& fileName)

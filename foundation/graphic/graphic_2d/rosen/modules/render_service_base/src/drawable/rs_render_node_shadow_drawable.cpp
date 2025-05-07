@@ -51,7 +51,7 @@ void RSRenderNodeShadowDrawable::Draw(Drawing::Canvas& canvas)
     auto paintFilterCanvas = static_cast<RSPaintFilterCanvas*>(&canvas);
     RSAutoCanvasRestore acr(paintFilterCanvas, RSPaintFilterCanvas::SaveType::kCanvasAndAlpha);
     params->ApplyAlphaAndMatrixToCanvas(*paintFilterCanvas);
-    
+
     // PLANNING: add support for op drop
 
     for (auto i = 0; i <= shadowIndex; i++) {

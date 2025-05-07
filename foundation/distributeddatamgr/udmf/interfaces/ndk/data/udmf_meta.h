@@ -17,9 +17,10 @@
  * @addtogroup UDMF
  * @{
  *
- * @brief The Unified Data Management Framework(UDMF) aims to define various standards
- * for data across applications, devices, and platforms, providing a unified OpenHarmony
- * data language and standardized data access and reading paths.
+ * @brief The Unified Data Management Framework(UDMF) aims to define various
+ * standards for data across applications, devices, and platforms, providing a
+ * unified OpenHarmony data language and standardized data access and reading
+ * paths.
  *
  * @syscap SystemCapability.DistributedDataManager.UDMF.Core
  *
@@ -813,7 +814,8 @@ extern "C" {
  *
  * @since 12
  */
-#define UDMF_META_WORDPROCESSINGML_DOCUMENT "org.openxmlformats.wordprocessingml.document"
+#define UDMF_META_WORDPROCESSINGML_DOCUMENT                                    \
+  "org.openxmlformats.wordprocessingml.document"
 
 /**
  * @brief A specific type of uniform data type.
@@ -827,7 +829,8 @@ extern "C" {
  *
  * @since 12
  */
-#define UDMF_META_PRESENTATIONML_PRESENTATION "org.openxmlformats.presentationml.presentation"
+#define UDMF_META_PRESENTATIONML_PRESENTATION                                  \
+  "org.openxmlformats.presentationml.presentation"
 
 /**
  * @brief A specific type of uniform data type.
@@ -855,7 +858,8 @@ extern "C" {
  *
  * @since 12
  */
-#define UDMF_META_OPENDOCUMENT_PRESENTATION "org.oasis.opendocument.presentation"
+#define UDMF_META_OPENDOCUMENT_PRESENTATION                                    \
+  "org.oasis.opendocument.presentation"
 
 /**
  * @brief A specific type of uniform data type.

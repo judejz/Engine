@@ -13,11 +13,10 @@
  * limitations under the License.
  */
 
-
 #include "rs_frame_report.h"
 
-#include <dlfcn.h>
 #include <cstdio>
+#include <dlfcn.h>
 #include <unistd.h>
 
 #include "hilog/log.h"
@@ -67,7 +66,8 @@ bool RsFrameReport::LoadLibrary()
         frameSchedHandle_ = dlopen(FRAME_AWARE_SO_PATH.c_str(), RTLD_LAZY);
         if (frameSchedHandle_ == nullptr) {
             LOGE("RsFrameReport:[LoadLibrary]dlopen libframe_ui_intf.so failed!"
-                " error = %{public}s\n", dlerror());
+                 " error = %{public}s\n",
+                dlerror());
             return false;
         }
         frameSchedSoLoaded_ = true;
@@ -87,14 +87,14 @@ void RsFrameReport::CloseLibrary()
     LOGI("RsFrameReport:[CloseLibrary]libframe_ui_intf.so close success!\n");
 }
 
-void *RsFrameReport::LoadSymbol(const char *symName)
+void* RsFrameReport::LoadSymbol(const char* symName)
 {
     if (!frameSchedSoLoaded_) {
         LOGE("RsFrameReport:[loadSymbol]libframe_ui_intf.so not loaded.\n");
         return nullptr;
     }
 
-    void *funcSym = dlsym(frameSchedHandle_, symName);
+    void* funcSym = dlsym(frameSchedHandle_, symName);
     if (funcSym == nullptr) {
         LOGE("RsFrameReport:[loadSymbol]Get %{public}s symbol failed: %{public}s\n", symName, dlerror());
         return nullptr;

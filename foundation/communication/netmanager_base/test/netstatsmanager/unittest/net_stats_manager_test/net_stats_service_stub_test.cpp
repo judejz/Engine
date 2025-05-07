@@ -150,7 +150,7 @@ public:
     }
 
     int32_t UpdateIfacesStats(const std::string &iface, uint64_t start, uint64_t end,
-                                      const NetStatsInfo &stats) override
+                              const NetStatsInfo &stats) override
     {
         return 0;
     }
@@ -649,8 +649,8 @@ HWTEST_F(TestNetStatsServiceStub, GetAllSimStatsInfoTest001, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(
-        static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_SIM_STATS_INFO), data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_SIM_STATS_INFO),
+                                             data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 

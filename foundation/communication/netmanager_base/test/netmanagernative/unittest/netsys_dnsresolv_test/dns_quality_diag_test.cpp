@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <fstream>
+#include <gtest/gtest.h>
 #include <sstream>
 
 #ifdef GTEST_API_
@@ -23,16 +23,16 @@
 #endif
 
 #include "dns_quality_diag.h"
-#include "third_party/musl/include/netdb.h"
-#include "net_handle.h"
 #include "net_conn_client.h"
+#include "net_handle.h"
+#include "third_party/musl/include/netdb.h"
 
 namespace OHOS {
 namespace nmd {
 namespace {
 using namespace testing::ext;
 const uint32_t MAX_RESULT_SIZE = 32;
-}  // namespace
+} // namespace
 
 class DnsQualityDiagTest : public testing::Test {
 public:
@@ -79,7 +79,7 @@ HWTEST_F(DnsQualityDiagTest, ParseReportAddr_ShouldAddIPv4AndIPv6_WhenCalledWith
     uint32_t size = 2;
     addrinfoIpv4.aiFamily = AF_INET;
     addrinfoIpv6.aiFamily = AF_INET6;
-    struct AddrInfo addrinfo[2] = { addrinfoIpv4, addrinfoIpv6 };
+    struct AddrInfo addrinfo[2] = {addrinfoIpv4, addrinfoIpv6};
 
     int32_t returnCode = dnsQualityDiag.ParseReportAddr(size, addrinfo, report);
 
@@ -91,7 +91,7 @@ HWTEST_F(DnsQualityDiagTest, ParseReportAddr_ShouldNotAddMoreThanMaxSize_WhenCal
 {
     uint32_t size = MAX_RESULT_SIZE + 1;
     addrinfoIpv4.aiFamily = AF_INET;
-    struct AddrInfo addrinfo[MAX_RESULT_SIZE + 1] = { addrinfoIpv4 };
+    struct AddrInfo addrinfo[MAX_RESULT_SIZE + 1] = {addrinfoIpv4};
 
     int32_t returnCode = dnsQualityDiag.ParseReportAddr(size, addrinfo, report);
 
@@ -184,5 +184,5 @@ HWTEST_F(DnsQualityDiagTest, HandleEvent_ShouldReturnZero_WhenCalled, TestSize.L
     EXPECT_EQ(dnsQualityDiag.HandleEvent(event), 0);
 }
 
-}  // namespace nmd
-}  // namespace OHOS
+} // namespace nmd
+} // namespace OHOS

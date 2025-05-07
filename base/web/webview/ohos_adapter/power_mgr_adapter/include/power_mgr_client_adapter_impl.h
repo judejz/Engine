@@ -28,6 +28,7 @@ public:
     bool IsUsed() override;
     int32_t Lock(uint32_t timeOutMs = 0) override;
     int32_t UnLock() override;
+
 private:
     std::shared_ptr<OHOS::PowerMgr::RunningLock> lock_;
 };
@@ -39,6 +40,6 @@ public:
     std::shared_ptr<RunningLockAdapter> CreateRunningLock(
         const std::string& name, RunningLockAdapterType type) override;
 };
-}
+} // namespace OHOS::NWeb
 
 #endif

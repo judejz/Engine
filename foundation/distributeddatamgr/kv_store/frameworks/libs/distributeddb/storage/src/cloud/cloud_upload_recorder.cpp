@@ -16,50 +16,51 @@
 #include "cloud/cloud_upload_recorder.h"
 
 namespace DistributedDB {
-void CloudUploadRecorder::RecordUploadRecord(const std::string &table, const Bytes &hashKey, const CloudWaterType &type,
-    int64_t modifyTime)
-{
-    std::lock_guard<std::mutex> autoLock(recordMutex_);
-    uploadRecord_[currentUser_][table][type][hashKey] = modifyTime;
+void CloudUploadRecorder::RecordUploadRecord(const std::string &table,
+                                             const Bytes &hashKey,
+                                             const CloudWaterType &type,
+                                             int64_t modifyTime) {
+  std::lock_guard<std::mutex> autoLock(recordMutex_);
+  uploadRecord_[currentUser_][table][type][hashKey] = modifyTime;
 }
 
-bool CloudUploadRecorder::IsIgnoreUploadRecord(const std::string &table, const Bytes &hashKey,
-    const CloudWaterType &type, int64_t modifyTime) const
-{
-    std::lock_guard<std::mutex> autoLock(recordMutex_);
-    auto userRecord = uploadRecord_.find(currentUser_);
-    if (userRecord == uploadRecord_.end()) {
-        return false;
-    }
-    auto tableRecord = userRecord->second.find(table);
-    if (tableRecord == userRecord->second.end()) {
-        return false;
-    }
-    auto typeRecord = tableRecord->second.find(type);
-    if (typeRecord == tableRecord->second.end()) {
-        return false;
-    }
-    auto it = typeRecord->second.find(hashKey);
-    return it != typeRecord->second.end() && it->second == modifyTime;
+bool CloudUploadRecorder::IsIgnoreUploadRecord(const std::string &table,
+                                               const Bytes &hashKey,
+                                               const CloudWaterType &type,
+                                               int64_t modifyTime) const {
+  std::lock_guard<std::mutex> autoLock(recordMutex_);
+  auto userRecord = uploadRecord_.find(currentUser_);
+  if (userRecord == uploadRecord_.end()) {
+    return false;
+  }
+  auto tableRecord = userRecord->second.find(table);
+  if (tableRecord == userRecord->second.end()) {
+    return false;
+  }
+  auto typeRecord = tableRecord->second.find(type);
+  if (typeRecord == tableRecord->second.end()) {
+    return false;
+  }
+  auto it = typeRecord->second.find(hashKey);
+  return it != typeRecord->second.end() && it->second == modifyTime;
 }
 
-void CloudUploadRecorder::ReleaseUploadRecord(const std::string &table, const CloudWaterType &type,
-    Timestamp localWaterMark)
-{
-    std::lock_guard<std::mutex> autoLock(recordMutex_);
-    auto &records = uploadRecord_[currentUser_][table][type];
-    for (auto it = records.begin(); it != records.end();) {
-        if (it->second <= static_cast<int64_t>(localWaterMark)) {
-            it = records.erase(it);
-        } else {
-            it++;
-        }
+void CloudUploadRecorder::ReleaseUploadRecord(const std::string &table,
+                                              const CloudWaterType &type,
+                                              Timestamp localWaterMark) {
+  std::lock_guard<std::mutex> autoLock(recordMutex_);
+  auto &records = uploadRecord_[currentUser_][table][type];
+  for (auto it = records.begin(); it != records.end();) {
+    if (it->second <= static_cast<int64_t>(localWaterMark)) {
+      it = records.erase(it);
+    } else {
+      it++;
     }
+  }
 }
 
-void CloudUploadRecorder::SetUser(const std::string &user)
-{
-    std::lock_guard<std::mutex> autoLock(recordMutex_);
-    currentUser_ = user;
+void CloudUploadRecorder::SetUser(const std::string &user) {
+  std::lock_guard<std::mutex> autoLock(recordMutex_);
+  currentUser_ = user;
 }
-}
+} // namespace DistributedDB

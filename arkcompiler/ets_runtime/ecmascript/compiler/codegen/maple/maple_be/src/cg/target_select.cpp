@@ -18,4 +18,4 @@
 namespace maplebe {
 using namespace maple;
 
-}  /* namespace maplebe */
+} /* namespace maplebe */

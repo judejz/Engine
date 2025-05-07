@@ -16,25 +16,25 @@
 #define KEY_IMPL_H
 
 #include "ffi_remote_data.h"
-#include "result.h"
 #include "key.h"
+#include "result.h"
 
 namespace OHOS {
 namespace CryptoFramework {
 class KeyImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(KeyImpl, OHOS::FFI::FFIData)
+  DECL_TYPE(KeyImpl, OHOS::FFI::FFIData)
 public:
-    explicit KeyImpl(HcfKey *hcfKey);
-    virtual ~KeyImpl();
-    HcfKey *GetHcfKey() const;
-    const char *GetFormat(int32_t* errCode);
-    const char *GetAlgorithm(int32_t* errCode);
-    HcfResult GetEncoded(HcfBlob *returnBlob);
+  explicit KeyImpl(HcfKey *hcfKey);
+  virtual ~KeyImpl();
+  HcfKey *GetHcfKey() const;
+  const char *GetFormat(int32_t *errCode);
+  const char *GetAlgorithm(int32_t *errCode);
+  HcfResult GetEncoded(HcfBlob *returnBlob);
 
 protected:
-        HcfKey *hcfKey_;
+  HcfKey *hcfKey_;
 };
-}
-}
+} // namespace CryptoFramework
+} // namespace OHOS
 
 #endif

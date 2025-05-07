@@ -17,4 +17,4 @@
 
 namespace maple {
 ThreadEnv ThreadEnv::threadEnv;
-}  // namespace maple
+} // namespace maple

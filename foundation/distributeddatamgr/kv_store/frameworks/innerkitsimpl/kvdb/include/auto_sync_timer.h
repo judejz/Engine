@@ -23,27 +23,27 @@
 namespace OHOS::DistributedKv {
 class AutoSyncTimer {
 public:
-    static constexpr uint32_t FORCE_SYNC_INTERVAL = 200;
-    static constexpr uint32_t AUTO_SYNC_INTERVAL = 50;
-    static AutoSyncTimer &GetInstance();
-    void DoAutoSync(const std::string &appId, std::set<StoreId> storeIds);
+  static constexpr uint32_t FORCE_SYNC_INTERVAL = 200;
+  static constexpr uint32_t AUTO_SYNC_INTERVAL = 50;
+  static AutoSyncTimer &GetInstance();
+  void DoAutoSync(const std::string &appId, std::set<StoreId> storeIds);
 
 private:
-    static constexpr size_t TIME_TASK_NUM = 5;
-    static constexpr size_t SYNC_STORE_NUM = 10;
-    AutoSyncTimer() = default;
-    ~AutoSyncTimer() = default;
-    std::map<std::string, std::vector<StoreId>> GetStoreIds();
-    std::function<void()> ProcessTask() __attribute__((no_sanitize("cfi")));
-    void StartTimer();
-    void StopTimer();
-    void AddSyncStores(const std::string &appId, std::set<StoreId> storeIds);
-    bool HasSyncStores();
-    std::pair<bool, std::string> HasCollaboration(const std::string &appId);
-    ConcurrentMap<std::string, std::vector<StoreId>> stores_;
-    TaskExecutor::TaskId delaySyncTaskId_;
-    TaskExecutor::TaskId forceSyncTaskId_;
-    std::mutex mutex_;
+  static constexpr size_t TIME_TASK_NUM = 5;
+  static constexpr size_t SYNC_STORE_NUM = 10;
+  AutoSyncTimer() = default;
+  ~AutoSyncTimer() = default;
+  std::map<std::string, std::vector<StoreId>> GetStoreIds();
+  std::function<void()> ProcessTask() __attribute__((no_sanitize("cfi")));
+  void StartTimer();
+  void StopTimer();
+  void AddSyncStores(const std::string &appId, std::set<StoreId> storeIds);
+  bool HasSyncStores();
+  std::pair<bool, std::string> HasCollaboration(const std::string &appId);
+  ConcurrentMap<std::string, std::vector<StoreId>> stores_;
+  TaskExecutor::TaskId delaySyncTaskId_;
+  TaskExecutor::TaskId forceSyncTaskId_;
+  std::mutex mutex_;
 };
 } // namespace OHOS::DistributedKv
 #endif // SDB_AUTO_SYNC_TIMER_H

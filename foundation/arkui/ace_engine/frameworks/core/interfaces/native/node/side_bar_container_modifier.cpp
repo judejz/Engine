@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "core/interfaces/native/node/side_bar_container_modifier.h"
+
 #include "core/components/common/properties/alignment.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_abstract.h"
@@ -78,8 +79,8 @@ void ResetMinSideBarWidth(ArkUINodeHandle node)
     SideBarContainerModelNG::SetMinSideBarWidth(frameNode, DEFAULT_MIN_SIDE_BAR_WIDTH);
 }
 
-void SetControlButton(ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valueLength,
-    const struct ArkUIIconsStruct* iconsStruct)
+void SetControlButton(
+    ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valueLength, const struct ArkUIIconsStruct* iconsStruct)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -206,8 +207,8 @@ void ResetShowSideBar(ArkUINodeHandle node)
     SideBarContainerModelNG::SetShowSideBar(frameNode, DEFAULT_SHOW_SIDE_BAR);
 }
 
-void SetSideBarContainerDivider(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units,
-    ArkUI_Int32 length, ArkUI_Uint32 color)
+void SetSideBarContainerDivider(
+    ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -257,5 +258,5 @@ const CJUISideBarContainerModifier* GetCJUISideBarContainerModifier()
         ResetSideBarContainerDivider };
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

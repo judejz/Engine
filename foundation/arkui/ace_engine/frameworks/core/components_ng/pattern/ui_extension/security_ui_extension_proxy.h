@@ -27,11 +27,10 @@ class SecurityUIExtensionProxy : public AceType {
     DECLARE_ACE_TYPE(SecurityUIExtensionProxy, AceType);
 
 public:
-    SecurityUIExtensionProxy(const RefPtr<SessionWrapper>& sessionWrapper,
-        const RefPtr<SecurityUIExtensionPattern>& pattern);
+    SecurityUIExtensionProxy(
+        const RefPtr<SessionWrapper>& sessionWrapper, const RefPtr<SecurityUIExtensionPattern>& pattern);
     void SendData(const RefPtr<WantParamsWrap>& params);
-    int32_t SendDataSync(
-        const RefPtr<WantParamsWrap>& wantParams, AAFwk::WantParams& reWantParams);
+    int32_t SendDataSync(const RefPtr<WantParamsWrap>& wantParams, AAFwk::WantParams& reWantParams);
     RefPtr<SecurityUIExtensionPattern> GetPattern() const;
 
 private:

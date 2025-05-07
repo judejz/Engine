@@ -86,10 +86,10 @@ const ArkUIQRCodeModifier* GetQRCodeModifier()
 
 const CJUIQRCodeModifier* GetCJUIQRCodeModifier()
 {
-    static const CJUIQRCodeModifier modifier = { SetQRColor, ResetQRColor, SetQRBackgroundColor,
-        ResetQRBackgroundColor, SetContentOpacity, ResetContentOpacity };
+    static const CJUIQRCodeModifier modifier = { SetQRColor, ResetQRColor, SetQRBackgroundColor, ResetQRBackgroundColor,
+        SetContentOpacity, ResetContentOpacity };
 
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

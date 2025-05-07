@@ -52,7 +52,7 @@ bool InspectorClient::AssembleJSONTreeStr(std::string& jsonTreeStr)
     }
 }
 
-bool InspectorClient::AssembleDefaultJSONTreeStr(std::string &jsonTreeStr)
+bool InspectorClient::AssembleDefaultJSONTreeStr(std::string& jsonTreeStr)
 {
     if (assembleDefaultJSONTreeCallback_) {
         return assembleDefaultJSONTreeCallback_(jsonTreeStr);
@@ -61,7 +61,7 @@ bool InspectorClient::AssembleDefaultJSONTreeStr(std::string &jsonTreeStr)
     }
 }
 
-bool InspectorClient::OperateComponent(const std::string &attrsJson)
+bool InspectorClient::OperateComponent(const std::string& attrsJson)
 {
     if (operateComponentCallback_) {
         return operateComponentCallback_(attrsJson);

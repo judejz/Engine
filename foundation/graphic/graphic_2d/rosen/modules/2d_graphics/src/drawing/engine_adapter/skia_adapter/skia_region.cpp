@@ -15,15 +15,15 @@
 
 #include "skia_region.h"
 
-#include "include/core/SkRegion.h"
 #include "include/core/SkRect.h"
+#include "include/core/SkRegion.h"
+#include "skia_path.h"
 #include "src/core/SkReadBuffer.h"
 #include "src/core/SkWriteBuffer.h"
 
 #include "utils/data.h"
-#include "utils/region.h"
 #include "utils/log.h"
-#include "skia_path.h"
+#include "utils/region.h"
 
 namespace OHOS {
 namespace Rosen {

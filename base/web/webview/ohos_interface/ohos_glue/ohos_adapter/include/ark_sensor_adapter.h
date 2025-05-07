@@ -26,8 +26,7 @@ namespace OHOS::ArkWeb {
 class ArkSensorCallbackAdapter : public virtual ArkWebBaseRefCounted {
 public:
     /*--ark web()--*/
-    virtual void UpdateOhosSensorData(double timestamp,
-        double value1, double value2, double value3, double value4) = 0;
+    virtual void UpdateOhosSensorData(double timestamp, double value1, double value2, double value3, double value4) = 0;
 };
 
 /*--ark web(source=webview)--*/
@@ -38,10 +37,10 @@ public:
 
     /*--ark web()--*/
     virtual int32_t GetOhosSensorReportingMode(int32_t type) = 0;
-    
+
     /*--ark web()--*/
     virtual double GetOhosSensorDefaultSupportedFrequency(int32_t sensorTypeId) = 0;
-    
+
     /*--ark web()--*/
     virtual double GetOhosSensorMinSupportedFrequency(int32_t sensorTypeId) = 0;
 
@@ -52,8 +51,8 @@ public:
     virtual int32_t SubscribeOhosSensor(int32_t sensorTypeId, int64_t samplingInterval) = 0;
 
     /*--ark web()--*/
-    virtual int32_t RegistOhosSensorCallback(int32_t sensorTypeId,
-        ArkWebRefPtr<ArkSensorCallbackAdapter> callbackAdapter) = 0;
+    virtual int32_t RegistOhosSensorCallback(
+        int32_t sensorTypeId, ArkWebRefPtr<ArkSensorCallbackAdapter> callbackAdapter) = 0;
 
     /*--ark web()--*/
     virtual int32_t UnsubscribeOhosSensor(int32_t sensorTypeId) = 0;

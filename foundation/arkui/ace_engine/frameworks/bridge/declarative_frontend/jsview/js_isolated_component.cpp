@@ -55,8 +55,7 @@ static Worker* ParseWorker(const JSRef<JSVal>& jsWorker)
     JSValueWrapper valueWrapper = value;
     napi_value nativeValue = hostNativeEngine->ValueToNapiValue(valueWrapper);
     Worker* worker = nullptr;
-    napi_unwrap(reinterpret_cast<napi_env>(hostNativeEngine),
-        nativeValue, reinterpret_cast<void**>(&worker));
+    napi_unwrap(reinterpret_cast<napi_env>(hostNativeEngine), nativeValue, reinterpret_cast<void**>(&worker));
     return worker;
 }
 
@@ -109,8 +108,7 @@ void JSIsolatedComponent::Create(const JSCallbackInfo& info)
             [weak, want, env]() {
                 auto frameNode = weak.Upgrade();
                 CHECK_NULL_VOID(frameNode);
-                UIExtensionModel::GetInstance()->InitializeIsolatedComponent(
-                    frameNode, want, env);
+                UIExtensionModel::GetInstance()->InitializeIsolatedComponent(frameNode, want, env);
             },
             TaskExecutor::TaskType::UI, "ArkUIIsolatedComponentInitialize");
     });
@@ -123,26 +121,25 @@ void JSIsolatedComponent::JsOnError(const JSCallbackInfo& info)
         return;
     }
 
-    WeakPtr<NG::FrameNode> frameNode =
-        AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto execCtx = info.GetExecutionContext();
     auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(info[0]));
     auto instanceId = Container::CurrentId();
-    auto onError = [execCtx, func = std::move(jsFunc), instanceId, node = frameNode]
-        (int32_t code, const std::string& name, const std::string& message) {
-            ContainerScope scope(instanceId);
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            ACE_SCORING_EVENT("IsolatedComponent.onError");
-            auto pipelineContext = PipelineContext::GetCurrentContext();
-            CHECK_NULL_VOID(pipelineContext);
-            pipelineContext->UpdateCurrentActiveNode(node);
-            JSRef<JSObject> obj = JSRef<JSObject>::New();
-            obj->SetProperty<int32_t>("code", code);
-            obj->SetProperty<std::string>("name", name);
-            obj->SetProperty<std::string>("message", message);
-            auto returnValue = JSRef<JSVal>::Cast(obj);
-            func->ExecuteJS(1, &returnValue);
-        };
+    auto onError = [execCtx, func = std::move(jsFunc), instanceId, node = frameNode](
+                       int32_t code, const std::string& name, const std::string& message) {
+        ContainerScope scope(instanceId);
+        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+        ACE_SCORING_EVENT("IsolatedComponent.onError");
+        auto pipelineContext = PipelineContext::GetCurrentContext();
+        CHECK_NULL_VOID(pipelineContext);
+        pipelineContext->UpdateCurrentActiveNode(node);
+        JSRef<JSObject> obj = JSRef<JSObject>::New();
+        obj->SetProperty<int32_t>("code", code);
+        obj->SetProperty<std::string>("name", name);
+        obj->SetProperty<std::string>("message", message);
+        auto returnValue = JSRef<JSVal>::Cast(obj);
+        func->ExecuteJS(1, &returnValue);
+    };
     UIExtensionModel::GetInstance()->SetPlatformOnError(std::move(onError));
 }
 

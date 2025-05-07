@@ -74,10 +74,7 @@ public:
 
     bool operator==(const MotionPathOption& other) const
     {
-        return (path_ == other.path_ &&
-                begin_ == other.begin_ &&
-                end_ == other.end_ &&
-                rotate_ == other.rotate_);
+        return (path_ == other.path_ && begin_ == other.begin_ && end_ == other.end_ && rotate_ == other.rotate_);
     }
 
 private:

@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DIALOG_RENDER_DIALOG_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DIALOG_RENDER_DIALOG_H
 
-#include "core/pipeline/base/render_node.h"
 #include "core/components/dialog/dialog_component.h"
+#include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace {
 
@@ -32,6 +32,7 @@ public:
     {
         return properties_;
     }
+
 private:
     DialogProperties properties_;
 };

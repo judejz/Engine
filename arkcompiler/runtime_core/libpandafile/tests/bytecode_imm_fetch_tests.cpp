@@ -31,8 +31,7 @@ TEST(BytecodeInstruction, Signed)
         BytecodeInstruction inst(bytecode);
         EXPECT_EQ(static_cast<uint8_t>(inst.GetOpcode()), 0x4f);
         EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8_V8_V8_V8, 0>()), static_cast<int8_t>(0x17));
-        EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8_V8_V8_V8, 0, true>()),
-                   static_cast<int8_t>(0x17));
+        EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8_V8_V8_V8, 0, true>()), static_cast<int8_t>(0x17));
     }
 
     {
@@ -72,8 +71,7 @@ TEST(BytecodeInstruction, UnsignedOneImm)
         EXPECT_EQ(static_cast<uint8_t>(inst.GetOpcode()), 0x2f);
         EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8_V8_V8_V8, 0>()), static_cast<int8_t>(0x8e));
         EXPECT_NE((inst.GetImm<BytecodeInstruction::Format::IMM8_V8_V8_V8, 0>()), static_cast<uint8_t>(0x8e));
-        EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8_V8_V8_V8, 0, false>()),
-                   static_cast<uint8_t>(0x8e));
+        EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8_V8_V8_V8, 0, false>()), static_cast<uint8_t>(0x8e));
     }
 
     {
@@ -82,8 +80,7 @@ TEST(BytecodeInstruction, UnsignedOneImm)
         BytecodeInstruction inst(bytecode);
         EXPECT_EQ(static_cast<uint8_t>(inst.GetOpcode()), 0x1f);
         EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8, 0>()), static_cast<int8_t>(0x0d));
-        EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8, 0, false>()),
-                   static_cast<uint8_t>(0x0d));
+        EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8, 0, false>()), static_cast<uint8_t>(0x0d));
     }
 
     {
@@ -92,8 +89,7 @@ TEST(BytecodeInstruction, UnsignedOneImm)
         BytecodeInstruction inst(bytecode);
         EXPECT_EQ(static_cast<uint8_t>(inst.GetOpcode()), 0x8c);
         EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM16_ID16, 0>()), static_cast<int16_t>(0x80));
-        EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM16_ID16, 0, false>()),
-                   static_cast<uint16_t>(0x80));
+        EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM16_ID16, 0, false>()), static_cast<uint16_t>(0x80));
     }
 }
 
@@ -132,9 +128,9 @@ TEST(BytecodeInstruction, UnsignedTwoImm)
         EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8_ID16_ID16_IMM16_V8, 0>()), static_cast<int8_t>(2));
         EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8_ID16_ID16_IMM16_V8, 1>()), static_cast<int16_t>(2));
         EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8_ID16_ID16_IMM16_V8, 0, false>()),
-                   static_cast<uint8_t>(2));
+                  static_cast<uint8_t>(2));
         EXPECT_EQ((inst.GetImm<BytecodeInstruction::Format::IMM8_ID16_ID16_IMM16_V8, 1, false>()),
-                   static_cast<uint16_t>(2));
+                  static_cast<uint16_t>(2));
     }
 }
 

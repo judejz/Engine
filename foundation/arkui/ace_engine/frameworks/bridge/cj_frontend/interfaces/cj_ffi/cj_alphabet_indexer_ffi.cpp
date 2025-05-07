@@ -16,12 +16,13 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_alphabet_indexer_ffi.h"
 
 #include "cj_lambda.h"
+
 #include "bridge/common/utils/utils.h"
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/indexer/indexer_event_hub.h"
-#include "core/components_ng/pattern/indexer/indexer_theme.h"
 #include "core/components_ng/pattern/indexer/indexer_model.h"
+#include "core/components_ng/pattern/indexer/indexer_theme.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
@@ -68,7 +69,7 @@ void FfiOHOSAceFrameworkAlphabetIndexerSelectedFont(
     std::optional<Dimension> fontSize = Dimension(size, DimensionUnit(unit));
     std::string weightVal = weight;
     std::optional<FontWeight> fontWeight = ConvertStrToFontWeight(weightVal);
-    std::optional<std::vector<std::string>> fontFamily = std::vector<std::string>{family};
+    std::optional<std::vector<std::string>> fontFamily = std::vector<std::string> { family };
     std::optional<FontStyle> fontStyle = static_cast<FontStyle>(style);
     IndexerModel::GetInstance()->SetSelectedFont(fontSize, fontWeight, fontFamily, fontStyle);
 }
@@ -78,17 +79,17 @@ void FfiOHOSAceFrameworkAlphabetIndexerPopupFont(
     std::optional<Dimension> fontSize = Dimension(size, DimensionUnit(unit));
     std::string weightVal = weight;
     std::optional<FontWeight> fontWeight = ConvertStrToFontWeight(weightVal);
-    std::optional<std::vector<std::string>> fontFamily = std::vector<std::string>{family};
+    std::optional<std::vector<std::string>> fontFamily = std::vector<std::string> { family };
     std::optional<FontStyle> fontStyle = static_cast<FontStyle>(style);
     IndexerModel::GetInstance()->SetPopupFont(fontSize, fontWeight, fontFamily, fontStyle);
 }
-void FfiOHOSAceFrameworkAlphabetIndexerFont(double size, int32_t unit, const char* weight,
-                                            const char* family, int32_t style)
+void FfiOHOSAceFrameworkAlphabetIndexerFont(
+    double size, int32_t unit, const char* weight, const char* family, int32_t style)
 {
     std::optional<Dimension> fontSize = Dimension(size, DimensionUnit(unit));
     std::string weightVal = weight;
     std::optional<FontWeight> fontWeight = ConvertStrToFontWeight(weightVal);
-    std::optional<std::vector<std::string>> fontFamily = std::vector<std::string>{family};
+    std::optional<std::vector<std::string>> fontFamily = std::vector<std::string> { family };
     std::optional<FontStyle> fontStyle = static_cast<FontStyle>(style);
     IndexerModel::GetInstance()->SetFont(fontSize, fontWeight, fontFamily, fontStyle);
 }

@@ -189,7 +189,7 @@ void FfiOHOSAceFrameworkTabContentSetTabBarWithComponent(void (*callback)())
         std::nullopt, std::nullopt, std::nullopt, CJLambda::Create(callback), false);
 }
 
-void FfiOHOSAceFrameworkTabContentPUCreate(void(*callback)())
+void FfiOHOSAceFrameworkTabContentPUCreate(void (*callback)())
 {
     auto childBuild = CJLambda::Create(callback);
     TabContentModel::GetInstance()->Create(std::move(childBuild));

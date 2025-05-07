@@ -55,7 +55,7 @@ private:
     void DumpFunctionIns4EcmaScript(std::ostream &os, const pandasm::Function &function);
     void DumpFunctionDebugInfo(std::ostream &os, const pandasm::Function &function);
     void UpdateLocalVarMap(const pandasm::Function &function,
-        std::map<int32_t, panda::pandasm::debuginfo::LocalVariable>& local_variable_table);
+                           std::map<int32_t, panda::pandasm::debuginfo::LocalVariable> &local_variable_table);
     void DumpAnnotationData(std::ostream &os, const pandasm::AnnotationData &anno) const;
     void DumpArrayValue(std::ostream &os, const pandasm::ArrayValue &array) const;
     void DumpScalarValue(std::ostream &os, const pandasm::ScalarValue &scalar) const;
@@ -65,8 +65,8 @@ private:
     void HandleInvalidopInsLabel(size_t invalid_op_idx, pandasm::Ins &invalid_op_ins);
     pandasm::Ins *GetNearestValidopIns4InvalidopIns(size_t invalid_op_ins_idx);
     void GetFinalLabelMap();
-    void UpdateLabels4DumpIns(std::vector<pandasm::Ins*> &dump_ins, const LabelMap &label_map) const;
-    void UpdateLabels4DumpInsAtIndex(size_t idx, std::vector<pandasm::Ins*> &dump_ins,
+    void UpdateLabels4DumpIns(std::vector<pandasm::Ins *> &dump_ins, const LabelMap &label_map) const;
+    void UpdateLabels4DumpInsAtIndex(size_t idx, std::vector<pandasm::Ins *> &dump_ins,
                                      const LabelMap &label_map) const;
     std::string GetMappedLabel(const std::string &label, const LabelMap &label_map) const;
     void HandleFinalLabelAtIndex(size_t idx);
@@ -115,14 +115,14 @@ private:
     PandasmDumperSource dumper_source_ = PandasmDumperSource::PANDA_ASSEMBLY;
     std::string abc_file_path_;
     std::vector<pandasm::Ins> original_dump_ins_;
-    std::vector<pandasm::Ins*> original_dump_ins_ptrs_;
-    std::vector<pandasm::Ins*> final_dump_ins_ptrs_;
+    std::vector<pandasm::Ins *> original_dump_ins_ptrs_;
+    std::vector<pandasm::Ins *> final_dump_ins_ptrs_;
     LabelMap invalid_op_label_map_;
     LabelMap final_label_map_;
     const pandasm::Program *program_ = nullptr;
     size_t regs_num_ = 0;
-    std::unordered_map<pandasm::Ins*, uint32_t> original_ins_index_map_;
-    std::unordered_map<pandasm::Ins*, uint32_t> final_ins_index_map_;
+    std::unordered_map<pandasm::Ins *, uint32_t> original_ins_index_map_;
+    std::unordered_map<pandasm::Ins *, uint32_t> final_ins_index_map_;
     mutable std::unordered_set<uint32_t> processing_literal_array_id_set_;
 };
 

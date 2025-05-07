@@ -20,13 +20,12 @@
 
 #include "audio_info.h"
 
-
 namespace OHOS {
 namespace Media {
 
 enum ToneCustomizedType {
-    PRE_INSTALLED = 0,
-    CUSTOMISED = 1,
+  PRE_INSTALLED = 0,
+  CUSTOMISED = 1,
 };
 constexpr int32_t TONE_CATEGORY_INVALID = -1;
 constexpr int32_t TONE_CATEGORY_RINGTONE = 1;
@@ -36,67 +35,42 @@ constexpr int32_t TONE_CATEGORY_ALARM = 8;
 
 class ToneAttrs {
 public:
-    ToneAttrs(std::string title, std::string fileName, std::string uri, ToneCustomizedType custType,
-        int32_t category) : title_(title), fileName_(fileName), uri_(uri), custType_(custType), category_(category) {}
-    ~ToneAttrs() = default;
-    /**
-     * @brief Returns the title of the tone attrs.
-     *
-     * @return Returns title as string if the title is obtained successfully.
-     * returns an empty string otherwise.
-     * @since 12
-     */
-    std::string GetTitle() const
-    {
-        return title_;
-    }
+  ToneAttrs(std::string title, std::string fileName, std::string uri,
+            ToneCustomizedType custType, int32_t category)
+      : title_(title), fileName_(fileName), uri_(uri), custType_(custType),
+        category_(category) {}
+  ~ToneAttrs() = default;
+  /**
+   * @brief Returns the title of the tone attrs.
+   *
+   * @return Returns title as string if the title is obtained successfully.
+   * returns an empty string otherwise.
+   * @since 12
+   */
+  std::string GetTitle() const { return title_; }
 
-    void SetTitle(const std::string title)
-    {
-        title_ = title;
-    }
+  void SetTitle(const std::string title) { title_ = title; }
 
-    std::string GetFileName() const
-    {
-        return fileName_;
-    }
+  std::string GetFileName() const { return fileName_; }
 
-    void SetFileName(const std::string fileName)
-    {
-        fileName_ = fileName;
-    }
+  void SetFileName(const std::string fileName) { fileName_ = fileName; }
 
-    std::string GetUri() const
-    {
-        return uri_;
-    }
+  std::string GetUri() const { return uri_; }
 
-    void SetUri(const std::string uri)
-    {
-        uri_ = uri;
-    }
+  void SetUri(const std::string uri) { uri_ = uri; }
 
-    ToneCustomizedType GetCustomizedType() const
-    {
-        return custType_;
-    }
+  ToneCustomizedType GetCustomizedType() const { return custType_; }
 
-    void SetCategory(const int32_t category)
-    {
-        category_ = category;
-    }
+  void SetCategory(const int32_t category) { category_ = category; }
 
-    int32_t GetCategory() const
-    {
-        return category_;
-    }
+  int32_t GetCategory() const { return category_; }
 
 private:
-    std::string title_ = "title_test";
-    std::string fileName_ = "fileName_test";
-    std::string uri_ = "uri_test";
-    ToneCustomizedType custType_ = CUSTOMISED;
-    int32_t category_ = 0;
+  std::string title_ = "title_test";
+  std::string fileName_ = "fileName_test";
+  std::string uri_ = "uri_test";
+  ToneCustomizedType custType_ = CUSTOMISED;
+  int32_t category_ = 0;
 };
 } // namespace Media
 } // namespace OHOS

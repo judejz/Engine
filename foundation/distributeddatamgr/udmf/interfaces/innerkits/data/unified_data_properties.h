@@ -15,17 +15,17 @@
 #ifndef UDMF_UNIFIED_DATA_PROPERTIES_H
 #define UDMF_UNIFIED_DATA_PROPERTIES_H
 
-#include "want_params.h"
 #include "unified_meta.h"
 #include "visibility.h"
+#include "want_params.h"
 namespace OHOS {
 namespace UDMF {
 class API_EXPORT UnifiedDataProperties {
 public:
-    std::string tag;
-    AAFwk::WantParams extras;
-    ShareOptions shareOptions = CROSS_APP;
-    std::int64_t timestamp;
+  std::string tag;
+  AAFwk::WantParams extras;
+  ShareOptions shareOptions = CROSS_APP;
+  std::int64_t timestamp;
 };
 } // namespace UDMF
 } // namespace OHOS

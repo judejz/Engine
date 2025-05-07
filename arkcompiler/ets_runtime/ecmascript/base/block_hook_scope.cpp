@@ -21,17 +21,15 @@
 
 namespace panda::ecmascript::base {
 
-BlockHookScope::BlockHookScope()
-{
+BlockHookScope::BlockHookScope() {
 #ifdef HOOK_ENABLE
-   previousState_ = __set_hook_flag(false);
+  previousState_ = __set_hook_flag(false);
 #endif
 }
 
-BlockHookScope::~BlockHookScope()
-{
+BlockHookScope::~BlockHookScope() {
 #ifdef HOOK_ENABLE
-    __set_hook_flag(previousState_);
+  __set_hook_flag(previousState_);
 #endif
 }
-}  // namespace panda::ecmascript::base
+} // namespace panda::ecmascript::base

@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualTrackball : public VirtualDevice {
 public:
-    VirtualTrackball();
-    DISALLOW_COPY_AND_MOVE(VirtualTrackball);
-    ~VirtualTrackball() = default;
+  VirtualTrackball();
+  DISALLOW_COPY_AND_MOVE(VirtualTrackball);
+  ~VirtualTrackball() = default;
 };
 } // namespace MMI
 } // namespace OHOS

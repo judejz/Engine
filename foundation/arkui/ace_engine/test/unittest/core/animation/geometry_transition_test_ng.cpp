@@ -21,12 +21,13 @@
 
 #define private public
 #define protected public
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "base/geometry/dimension.h"
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "core/components_ng/animation/geometry_transition.h"
 #include "core/components_ng/base/view_stack_processor.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -52,8 +53,8 @@ public:
     void SetUp() override;
     void TearDown() override;
 
-    void Create(const WeakPtr<FrameNode>& frameNode,
-        bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
+    void Create(const WeakPtr<FrameNode>& frameNode, bool followWithoutTransition = false,
+        bool doRegisterSharedTransition = true);
 
     RefPtr<FrameNode> CreateHolderNode(const RefPtr<FrameNode>& node);
     RefPtr<GeometryTransition> gt_;
@@ -77,8 +78,8 @@ void GeometryTransitionTestNg::TearDown()
     gt_ = nullptr;
 }
 
-void GeometryTransitionTestNg::Create(const WeakPtr<FrameNode>& node,
-    bool followWithoutTransition, bool doRegisterSharedTransition)
+void GeometryTransitionTestNg::Create(
+    const WeakPtr<FrameNode>& node, bool followWithoutTransition, bool doRegisterSharedTransition)
 {
     gt_ = AceType::MakeRefPtr<GeometryTransition>("test", followWithoutTransition, doRegisterSharedTransition);
     // The constructor has been modified and requires additional assignments
@@ -696,7 +697,6 @@ HWTEST_F(GeometryTransitionTestNg, GeometryTransitionTest011, TestSize.Level1)
     EXPECT_FALSE(gt_->GetFollowWithoutTransition());
     gt_->followWithoutTransition_ = true;
     EXPECT_TRUE(gt_->GetFollowWithoutTransition());
-
 }
 
 /**

@@ -16,15 +16,17 @@
 #ifndef MERGE_ABC_ASSEMBLY_INS_H
 #define MERGE_ABC_ASSEMBLY_INS_H
 
+#include "assembly-program.h"
 #include "assemblyDebugProto.h"
 #include "assemblyIns.pb.h"
-#include "assembly-program.h"
 
 namespace panda::proto {
 class Ins {
 public:
-    static void Serialize(const panda::pandasm::Ins &insn, protoPanda::Ins &protoInsn);
-    static void Deserialize(const protoPanda::Ins &protoInsn, panda::pandasm::Ins &insn);
+  static void Serialize(const panda::pandasm::Ins &insn,
+                        protoPanda::Ins &protoInsn);
+  static void Deserialize(const protoPanda::Ins &protoInsn,
+                          panda::pandasm::Ins &insn);
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

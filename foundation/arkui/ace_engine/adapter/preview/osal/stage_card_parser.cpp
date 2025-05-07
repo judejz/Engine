@@ -14,12 +14,12 @@
  */
 
 #include "adapter/preview/osal/stage_card_parser.h"
+
 #include "base/log/log_wrapper.h"
 
 namespace OHOS::Ace {
 
-StageCardParser::StageCardParser() : manifestWindow_(Referenced::MakeRefPtr<Framework::ManifestWindow>())
-{}
+StageCardParser::StageCardParser() : manifestWindow_(Referenced::MakeRefPtr<Framework::ManifestWindow>()) {}
 
 void StageCardParser::Parse(const std::string& contents, const std::string& selectUrl)
 {

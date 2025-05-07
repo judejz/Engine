@@ -164,64 +164,64 @@ enum ExceptionErrorCode : int32_t {
 };
 
 struct Progress {
-    State state {State::ANY};
-    uint32_t index {0};
-    int64_t processed {0};
-    int64_t totalProcessed {0};
+    State state { State::ANY };
+    uint32_t index { 0 };
+    int64_t processed { 0 };
+    int64_t totalProcessed { 0 };
     std::vector<int64_t> sizes {};
     std::map<std::string, std::string> extras {};
     std::vector<uint8_t> bodyBytes {};
 };
 
 struct TaskState {
-    std::string path {""};
-    uint32_t responseCode {REASON_OK};
-    std::string message {""};
+    std::string path { "" };
+    uint32_t responseCode { REASON_OK };
+    std::string message { "" };
 };
 
 struct UploadResponse {
-    int32_t code {0};
-    std::string data {""};
-    std::string headers {""};
+    int32_t code { 0 };
+    std::string data { "" };
+    std::string headers { "" };
 };
 
 struct FormItem {
-    std::string name {""};
-    std::string value {""};
+    std::string name { "" };
+    std::string value { "" };
 };
 
 struct FileSpec {
-    std::string name {""};
-    std::string uri {""};
-    std::string filename {""};
-    std::string type {""};
-    int32_t fd {-1};
+    std::string name { "" };
+    std::string uri { "" };
+    std::string filename { "" };
+    std::string type { "" };
+    int32_t fd { -1 };
 };
 
 struct Config {
-    Action action {Action::ANY};
-    std::string url {""};
-    Version version {Version::UNKNOWN};
-    Mode mode {Mode::ANY};
-    Network network {Network::ANY};
-    uint32_t index {0};
-    int64_t begins {0};
-    int64_t ends {-1};
-    uint32_t priority {0};
-    bool overwrite {false};
-    bool metered {false};
-    bool roaming {false};
-    bool retry {true};
-    bool redirect {true};
-    bool gauge {false};
-    bool precise {false};
-    bool background {false};
-    std::string title {""};
-    std::string saveas {""};
-    std::string method {""};
-    std::string token {"null"};
-    std::string description {""};
-    std::string data {""};
+    Action action { Action::ANY };
+    std::string url { "" };
+    Version version { Version::UNKNOWN };
+    Mode mode { Mode::ANY };
+    Network network { Network::ANY };
+    uint32_t index { 0 };
+    int64_t begins { 0 };
+    int64_t ends { -1 };
+    uint32_t priority { 0 };
+    bool overwrite { false };
+    bool metered { false };
+    bool roaming { false };
+    bool retry { true };
+    bool redirect { true };
+    bool gauge { false };
+    bool precise { false };
+    bool background { false };
+    std::string title { "" };
+    std::string saveas { "" };
+    std::string method { "" };
+    std::string token { "null" };
+    std::string description { "" };
+    std::string data { "" };
     std::map<std::string, std::string> headers {};
     std::vector<FormItem> forms {};
     std::vector<FileSpec> files {};
@@ -231,57 +231,57 @@ struct Config {
 };
 
 struct TaskInfo {
-    Version version {Version::UNKNOWN};
-    std::string url {""};
-    std::string data {""};
+    Version version { Version::UNKNOWN };
+    std::string url { "" };
+    std::string data { "" };
     std::vector<FileSpec> files {};
     std::vector<FormItem> forms {};
-    std::string tid {""};
-    std::string title {""};
-    std::string description {""};
-    Action action {Action::ANY};
-    Mode mode {Mode::ANY};
-    std::string mimeType {""};
+    std::string tid { "" };
+    std::string title { "" };
+    std::string description { "" };
+    Action action { Action::ANY };
+    Mode mode { Mode::ANY };
+    std::string mimeType { "" };
     Progress progress {};
-    bool gauge {false};
-    uint64_t ctime {0};
-    uint64_t mtime {0};
-    bool retry {false};
-    uint32_t tries {0};
-    Faults faults {Faults::OTHERS};
-    Reason code {Reason::REASON_OK};
-    std::string reason {""};
-    bool withSystem {false};
-    uint32_t priority {0};
+    bool gauge { false };
+    uint64_t ctime { 0 };
+    uint64_t mtime { 0 };
+    bool retry { false };
+    uint32_t tries { 0 };
+    Faults faults { Faults::OTHERS };
+    Reason code { Reason::REASON_OK };
+    std::string reason { "" };
+    bool withSystem { false };
+    uint32_t priority { 0 };
     std::map<std::string, std::string> extras {};
     std::vector<TaskState> taskStates {};
 };
 
 struct Filter {
-    int64_t before {0};
-    int64_t after {0};
-    State state {State::ANY};
-    Action action {Action::ANY};
-    Mode mode {Mode::ANY};
+    int64_t before { 0 };
+    int64_t after { 0 };
+    State state { State::ANY };
+    Action action { Action::ANY };
+    Mode mode { Mode::ANY };
 };
 
 struct ExceptionError {
-    ExceptionErrorCode code {ExceptionErrorCode::E_OK};
-    std::string errInfo {""};
+    ExceptionErrorCode code { ExceptionErrorCode::E_OK };
+    std::string errInfo { "" };
 };
 
 struct DownloadInfo {
-    uint32_t downloadId {0};
-    DownloadErrorCode failedReason {DownloadErrorCode::ERROR_CANNOT_RESUME};
-    std::string fileName {""};
-    std::string filePath {""};
-    PausedReason pausedReason {PausedReason::PAUSED_QUEUED_FOR_WIFI};
-    DownloadStatus status {DownloadStatus::SESSION_UNKNOWN};
-    std::string url {""};
-    std::string downloadTitle {""};
-    int64_t downloadTotalBytes {0};
-    std::string description {""};
-    int64_t downloadedBytes {0};
+    uint32_t downloadId { 0 };
+    DownloadErrorCode failedReason { DownloadErrorCode::ERROR_CANNOT_RESUME };
+    std::string fileName { "" };
+    std::string filePath { "" };
+    PausedReason pausedReason { PausedReason::PAUSED_QUEUED_FOR_WIFI };
+    DownloadStatus status { DownloadStatus::SESSION_UNKNOWN };
+    std::string url { "" };
+    std::string downloadTitle { "" };
+    int64_t downloadTotalBytes { 0 };
+    std::string description { "" };
+    int64_t downloadedBytes { 0 };
 };
 
 const uint32_t DEFAULT_READ_TIMEOUT = 60;
@@ -289,50 +289,50 @@ const uint32_t DEFAULT_CONNECT_TIMEOUT = 60;
 const uint32_t HTTP_FORCE_STOP = 1;
 const uint32_t DEFAULT_LOW_SPEED_LIMIT = 30;
 
-static constexpr const char *HTTP_METHOD_GET = "GET";
-static constexpr const char *HTTP_URL_PARAM_START = "?";
-static constexpr const char *HTTP_URL_PARAM_SEPARATOR = "&";
-static constexpr const char *HTTP_URL_NAME_VALUE_SEPARATOR = "=";
-static constexpr const char *HTTP_HEADER_SEPARATOR = ":";
-static constexpr const char *HTTP_LINE_SEPARATOR = "\r\n";
+static constexpr const char* HTTP_METHOD_GET = "GET";
+static constexpr const char* HTTP_URL_PARAM_START = "?";
+static constexpr const char* HTTP_URL_PARAM_SEPARATOR = "&";
+static constexpr const char* HTTP_URL_NAME_VALUE_SEPARATOR = "=";
+static constexpr const char* HTTP_HEADER_SEPARATOR = ":";
+static constexpr const char* HTTP_LINE_SEPARATOR = "\r\n";
 
-static constexpr const char *HTTP_DEFAULT_USER_AGENT = "libcurl-agent/1.0";
-static constexpr const char *HTTP_DEFAULT_CA_PATH = "cacert.pem";
+static constexpr const char* HTTP_DEFAULT_USER_AGENT = "libcurl-agent/1.0";
+static constexpr const char* HTTP_DEFAULT_CA_PATH = "cacert.pem";
 
-static constexpr const char *HTTP_CONTENT_TYPE = "content-type";
-static constexpr const char *HTTP_CONTENT_TYPE_TEXT = "text/plain";
-static constexpr const char *HTTP_CONTENT_TYPE_URL_ENCODE = "application/x-www-form-urlencoded";
-static constexpr const char *HTTP_CONTENT_TYPE_JSON = "application/json";
+static constexpr const char* HTTP_CONTENT_TYPE = "content-type";
+static constexpr const char* HTTP_CONTENT_TYPE_TEXT = "text/plain";
+static constexpr const char* HTTP_CONTENT_TYPE_URL_ENCODE = "application/x-www-form-urlencoded";
+static constexpr const char* HTTP_CONTENT_TYPE_JSON = "application/json";
 
-static constexpr const char *E_OK_INFO = "check succeeded";
-static constexpr const char *E_PERMISSION_INFO = "the permissions check fails";
-static constexpr const char *E_PARAMETER_CHECK_INFO = "the parameters check fails";
-static constexpr const char *E_UNSUPPORTED_INFO = "call unsupported api";
-static constexpr const char *E_FILE_IO_INFO = " file operation error";
-static constexpr const char *E_FILE_PATH_INFO = "bad file path";
-static constexpr const char *E_SERVICE_ERROR_INFO = "task service ability error";
-static constexpr const char *E_OTHER_INFO = "other error";
-static constexpr const char *E_TASK_QUEUE_INFO = "application task queue full error";
-static constexpr const char *E_TASK_MODE_INFO = "task mode error";
-static constexpr const char *E_TASK_NOT_FOUND_INFO = "task not found error";
-static constexpr const char *E_TASK_STATE_INFO = "task state error";
+static constexpr const char* E_OK_INFO = "check succeeded";
+static constexpr const char* E_PERMISSION_INFO = "the permissions check fails";
+static constexpr const char* E_PARAMETER_CHECK_INFO = "the parameters check fails";
+static constexpr const char* E_UNSUPPORTED_INFO = "call unsupported api";
+static constexpr const char* E_FILE_IO_INFO = " file operation error";
+static constexpr const char* E_FILE_PATH_INFO = "bad file path";
+static constexpr const char* E_SERVICE_ERROR_INFO = "task service ability error";
+static constexpr const char* E_OTHER_INFO = "other error";
+static constexpr const char* E_TASK_QUEUE_INFO = "application task queue full error";
+static constexpr const char* E_TASK_MODE_INFO = "task mode error";
+static constexpr const char* E_TASK_NOT_FOUND_INFO = "task not found error";
+static constexpr const char* E_TASK_STATE_INFO = "task state error";
 
-static constexpr const char *FUNCTION_ON = "on";
-static constexpr const char *FUNCTION_OFF = "off";
-static constexpr const char *FUNCTION_START = "start";
-static constexpr const char *FUNCTION_STOP = "stop";
-static constexpr const char *FUNCTION_PAUSE = "pause";
-static constexpr const char *FUNCTION_RESUME = "resume";
-static constexpr const char *FUNCTION_QUERY = "query";
-static constexpr const char *FUNCTION_SUSPEND = "suspend";
-static constexpr const char *FUNCTION_GET_TASK_INFO = "getTaskInfo";
-static constexpr const char *FUNCTION_GET_TASK_MIME_TYPE = "getTaskMimeType";
-static constexpr const char *FUNCTION_DELETE = "delete";
-static constexpr const char *FUNCTION_RESTORE = "restore";
+static constexpr const char* FUNCTION_ON = "on";
+static constexpr const char* FUNCTION_OFF = "off";
+static constexpr const char* FUNCTION_START = "start";
+static constexpr const char* FUNCTION_STOP = "stop";
+static constexpr const char* FUNCTION_PAUSE = "pause";
+static constexpr const char* FUNCTION_RESUME = "resume";
+static constexpr const char* FUNCTION_QUERY = "query";
+static constexpr const char* FUNCTION_SUSPEND = "suspend";
+static constexpr const char* FUNCTION_GET_TASK_INFO = "getTaskInfo";
+static constexpr const char* FUNCTION_GET_TASK_MIME_TYPE = "getTaskMimeType";
+static constexpr const char* FUNCTION_DELETE = "delete";
+static constexpr const char* FUNCTION_RESTORE = "restore";
 
-static constexpr const char *PARAM_KEY_METHOD = "method";
-static constexpr const char *PARAM_KEY_FILES = "files";
-static constexpr const char *PARAM_KEY_DATA = "data";
+static constexpr const char* PARAM_KEY_METHOD = "method";
+static constexpr const char* PARAM_KEY_FILES = "files";
+static constexpr const char* PARAM_KEY_DATA = "data";
 
 static const std::string tlsVersion = "X-TLS-Version";
 static const std::string cipherList = "X-Cipher-List";
@@ -375,19 +375,19 @@ constexpr size_t MIN_HEADER_LENGTH = sizeof(std::string) * 2;
 static constexpr int64_t INVALID_TASK_ID = -1;
 static constexpr int32_t REPORT_INFO_INTERVAL = 1000;
 
-static constexpr const char *EVENT_COMPLETED = "completed";
-static constexpr const char *EVENT_FAILED = "failed";
-static constexpr const char *EVENT_PAUSE = "pause";
-static constexpr const char *EVENT_RESUME = "resume";
-static constexpr const char *EVENT_REMOVE = "remove";
-static constexpr const char *EVENT_HEADERRECEIVE = "headerReceive";
-static constexpr const char *EVENT_PROGRESS = "progress";
-static constexpr const char *EVENT_COMPLETE = "complete";
-static constexpr const char *EVENT_FAIL = "fail";
+static constexpr const char* EVENT_COMPLETED = "completed";
+static constexpr const char* EVENT_FAILED = "failed";
+static constexpr const char* EVENT_PAUSE = "pause";
+static constexpr const char* EVENT_RESUME = "resume";
+static constexpr const char* EVENT_REMOVE = "remove";
+static constexpr const char* EVENT_HEADERRECEIVE = "headerReceive";
+static constexpr const char* EVENT_PROGRESS = "progress";
+static constexpr const char* EVENT_COMPLETE = "complete";
+static constexpr const char* EVENT_FAIL = "fail";
 
-static constexpr const char *METHOD_GET = "GET";
-static constexpr const char *METHOD_PUT = "PUT";
-static constexpr const char *METHOD_POST = "POST";
+static constexpr const char* METHOD_GET = "GET";
+static constexpr const char* METHOD_PUT = "PUT";
+static constexpr const char* METHOD_POST = "POST";
 
 static const std::string SANDBOX_CACHE_PATH = "internal://cache";
 } // namespace OHOS::Plugin::Request

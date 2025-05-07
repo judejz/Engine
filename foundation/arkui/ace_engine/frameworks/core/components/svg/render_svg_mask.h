@@ -17,7 +17,6 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SVG_RENDER_SVG_MASK_H
 
 #include "base/memory/ace_type.h"
-
 #include "frameworks/core/animation/animator.h"
 #include "frameworks/core/components/common/properties/svg_paint_state.h"
 #include "frameworks/core/components/svg/render_svg_base.h"
@@ -61,10 +60,10 @@ public:
 protected:
     double ParseUnitsAttr(const Dimension& attr, double value);
 
-    Dimension x_ = Dimension(-0.1, DimensionUnit::PERCENT); // x-axis default value
-    Dimension y_ = Dimension(-0.1, DimensionUnit::PERCENT); // y-axis default value
+    Dimension x_ = Dimension(-0.1, DimensionUnit::PERCENT);     // x-axis default value
+    Dimension y_ = Dimension(-0.1, DimensionUnit::PERCENT);     // y-axis default value
     Dimension height_ = Dimension(1.2, DimensionUnit::PERCENT); // masking area width default value
-    Dimension width_ = Dimension(1.2, DimensionUnit::PERCENT); // masking area height default  value
+    Dimension width_ = Dimension(1.2, DimensionUnit::PERCENT);  // masking area height default  value
     std::string maskUnits_ = "objectBoundingBox";
     std::string maskContentUnits_ = "userSpaceOnUse";
     Rect elementBounds_;

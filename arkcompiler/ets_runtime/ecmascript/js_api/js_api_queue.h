@@ -22,67 +22,67 @@
 namespace panda::ecmascript {
 class JSAPIQueue : public JSObject {
 public:
-    static constexpr uint32_t DEFAULT_CAPACITY_LENGTH = 8;
-    static JSAPIQueue *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsJSAPIQueue());
-        return static_cast<JSAPIQueue *>(object);
-    }
+  static constexpr uint32_t DEFAULT_CAPACITY_LENGTH = 8;
+  static JSAPIQueue *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsJSAPIQueue());
+    return static_cast<JSAPIQueue *>(object);
+  }
 
-    static void Add(JSThread *thread, const JSHandle<JSAPIQueue> &queue, const JSHandle<JSTaggedValue> &value);
-    static JSTaggedValue GetFirst(JSThread *thread, const JSHandle<JSAPIQueue> &queue);
-    static JSTaggedValue Pop(JSThread *thread, const JSHandle<JSAPIQueue> &queue);
-    static void ForEach(JSThread *thread, const JSHandle<JSAPIQueue> &queue, const JSHandle<JSTaggedValue> &value);
-    JSTaggedValue Get(JSThread *thread, const uint32_t index);
+  static void Add(JSThread *thread, const JSHandle<JSAPIQueue> &queue,
+                  const JSHandle<JSTaggedValue> &value);
+  static JSTaggedValue GetFirst(JSThread *thread,
+                                const JSHandle<JSAPIQueue> &queue);
+  static JSTaggedValue Pop(JSThread *thread, const JSHandle<JSAPIQueue> &queue);
+  static void ForEach(JSThread *thread, const JSHandle<JSAPIQueue> &queue,
+                      const JSHandle<JSTaggedValue> &value);
+  JSTaggedValue Get(JSThread *thread, const uint32_t index);
 
-    JSTaggedValue PUBLIC_API Set(JSThread *thread, const uint32_t index, JSTaggedValue value);
-    bool Has(JSTaggedValue value) const;
+  JSTaggedValue PUBLIC_API Set(JSThread *thread, const uint32_t index,
+                               JSTaggedValue value);
+  bool Has(JSTaggedValue value) const;
 
-    static JSHandle<TaggedArray> OwnKeys(JSThread *thread, const JSHandle<JSAPIQueue> &obj);
-    static JSHandle<TaggedArray> OwnEnumKeys(JSThread *thread, const JSHandle<JSAPIQueue> &obj);
-    static bool GetOwnProperty(JSThread *thread, const JSHandle<JSAPIQueue> &obj, const JSHandle<JSTaggedValue> &key);
-    static OperationResult GetProperty(JSThread *thread, const JSHandle<JSAPIQueue> &obj,
-                                       const JSHandle<JSTaggedValue> &key);
-    static bool SetProperty(JSThread *thread, const JSHandle<JSAPIQueue> &obj,
-                            const JSHandle<JSTaggedValue> &key,
-                            const JSHandle<JSTaggedValue> &value);
+  static JSHandle<TaggedArray> OwnKeys(JSThread *thread,
+                                       const JSHandle<JSAPIQueue> &obj);
+  static JSHandle<TaggedArray> OwnEnumKeys(JSThread *thread,
+                                           const JSHandle<JSAPIQueue> &obj);
+  static bool GetOwnProperty(JSThread *thread, const JSHandle<JSAPIQueue> &obj,
+                             const JSHandle<JSTaggedValue> &key);
+  static OperationResult GetProperty(JSThread *thread,
+                                     const JSHandle<JSAPIQueue> &obj,
+                                     const JSHandle<JSTaggedValue> &key);
+  static bool SetProperty(JSThread *thread, const JSHandle<JSAPIQueue> &obj,
+                          const JSHandle<JSTaggedValue> &key,
+                          const JSHandle<JSTaggedValue> &value);
 
-    inline uint32_t GetSize() const
-    {
-        return GetLength().GetArrayLength();
-    }
+  inline uint32_t GetSize() const { return GetLength().GetArrayLength(); }
 
-    inline uint32_t GetCurrentFront() const
-    {
-        return GetFront();
-    }
+  inline uint32_t GetCurrentFront() const { return GetFront(); }
 
-    inline uint32_t GetCurrentTail() const
-    {
-        return GetTail();
-    }
+  inline uint32_t GetCurrentTail() const { return GetTail(); }
 
-    static constexpr size_t LENGTH_OFFSET = JSObject::SIZE;
-    ACCESSORS(Length, LENGTH_OFFSET, FRONT_OFFSET);
-    ACCESSORS_PRIMITIVE_FIELD(Front, uint32_t, FRONT_OFFSET, TAIL_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(Tail, uint32_t, TAIL_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t LENGTH_OFFSET = JSObject::SIZE;
+  ACCESSORS(Length, LENGTH_OFFSET, FRONT_OFFSET);
+  ACCESSORS_PRIMITIVE_FIELD(Front, uint32_t, FRONT_OFFSET, TAIL_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(Tail, uint32_t, TAIL_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LENGTH_OFFSET, FRONT_OFFSET)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LENGTH_OFFSET, FRONT_OFFSET)
+  DECL_DUMP()
 
-    static uint32_t GetArrayLength(JSThread *thread, const JSHandle<JSAPIQueue> &queue);
+  static uint32_t GetArrayLength(JSThread *thread,
+                                 const JSHandle<JSAPIQueue> &queue);
 
-    uint32_t GetNextPosition(uint32_t currentPosition);
+  uint32_t GetNextPosition(uint32_t currentPosition);
 
 private:
-    inline static uint32_t ComputeCapacity(uint32_t oldCapacity)
-    {
-        uint32_t newCapacity = oldCapacity + (oldCapacity >> 1U);
-        return newCapacity > DEFAULT_CAPACITY_LENGTH ? newCapacity : DEFAULT_CAPACITY_LENGTH;
-    }
-    static JSHandle<TaggedArray> GrowCapacity(const JSThread *thread, const JSHandle<JSAPIQueue> &obj,
-                                              uint32_t capacity);
+  inline static uint32_t ComputeCapacity(uint32_t oldCapacity) {
+    uint32_t newCapacity = oldCapacity + (oldCapacity >> 1U);
+    return newCapacity > DEFAULT_CAPACITY_LENGTH ? newCapacity
+                                                 : DEFAULT_CAPACITY_LENGTH;
+  }
+  static JSHandle<TaggedArray> GrowCapacity(const JSThread *thread,
+                                            const JSHandle<JSAPIQueue> &obj,
+                                            uint32_t capacity);
 };
 } // namespace panda::ecmascript
 

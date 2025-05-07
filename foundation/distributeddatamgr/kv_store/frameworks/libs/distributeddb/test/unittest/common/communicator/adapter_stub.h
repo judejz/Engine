@@ -16,126 +16,134 @@
 #ifndef ADAPTER_STUB_H
 #define ADAPTER_STUB_H
 
-#include <set>
+#include "iadapter.h"
+#include <atomic>
+#include <cstdint>
 #include <map>
 #include <mutex>
-#include <atomic>
+#include <set>
 #include <string>
-#include <cstdint>
-#include "iadapter.h"
 
 namespace DistributedDB {
-using OnSendBytes = std::function<int (void)>;
+using OnSendBytes = std::function<int(void)>;
 class AdapterStub : public IAdapter {
 public:
-    /*
-     * Override Part
-     */
-    ~AdapterStub() override;
+  /*
+   * Override Part
+   */
+  ~AdapterStub() override;
 
-    int StartAdapter() override;
-    void StopAdapter() override;
-    uint32_t GetMtuSize() override;
-    uint32_t GetMtuSize(const std::string &target) override;
-    uint32_t GetTimeout() override;
-    uint32_t GetTimeout(const std::string &target) override;
-    int GetLocalIdentity(std::string &outTarget) override;
+  int StartAdapter() override;
+  void StopAdapter() override;
+  uint32_t GetMtuSize() override;
+  uint32_t GetMtuSize(const std::string &target) override;
+  uint32_t GetTimeout() override;
+  uint32_t GetTimeout(const std::string &target) override;
+  int GetLocalIdentity(std::string &outTarget) override;
 
-    int SendBytes(const std::string &dstTarget, const uint8_t *bytes, uint32_t length, uint32_t totalLength) override;
+  int SendBytes(const std::string &dstTarget, const uint8_t *bytes,
+                uint32_t length, uint32_t totalLength) override;
 
-    int RegBytesReceiveCallback(const BytesReceiveCallback &onReceive, const Finalizer &inOper) override;
-    int RegTargetChangeCallback(const TargetChangeCallback &onChange, const Finalizer &inOper) override;
-    int RegSendableCallback(const SendableCallback &onSendable, const Finalizer &inOper) override;
+  int RegBytesReceiveCallback(const BytesReceiveCallback &onReceive,
+                              const Finalizer &inOper) override;
+  int RegTargetChangeCallback(const TargetChangeCallback &onChange,
+                              const Finalizer &inOper) override;
+  int RegSendableCallback(const SendableCallback &onSendable,
+                          const Finalizer &inOper) override;
 
-    bool IsDeviceOnline(const std::string &device) override;
+  bool IsDeviceOnline(const std::string &device) override;
 
-    std::shared_ptr<ExtendHeaderHandle> GetExtendHeaderHandle(const ExtendInfo &paramInfo) override;
+  std::shared_ptr<ExtendHeaderHandle>
+  GetExtendHeaderHandle(const ExtendInfo &paramInfo) override;
 
-    void CheckAndGetDataHeadInfo(const uint8_t *data, uint32_t totalLen, uint32_t &headLength,
-        std::string &userId);
+  void CheckAndGetDataHeadInfo(const uint8_t *data, uint32_t totalLen,
+                               uint32_t &headLength, std::string &userId);
 
-    /*
-     * Extended Part
-     */
-    static void ConnectAdapterStub(AdapterStub *thisStub, AdapterStub *thatStub);
-    static void DisconnectAdapterStub(AdapterStub *thisStub, AdapterStub *thatStub);
+  /*
+   * Extended Part
+   */
+  static void ConnectAdapterStub(AdapterStub *thisStub, AdapterStub *thatStub);
+  static void DisconnectAdapterStub(AdapterStub *thisStub,
+                                    AdapterStub *thatStub);
 
-    explicit AdapterStub(const std::string &inLocalTarget);
-    const std::string &GetLocalTarget();
+  explicit AdapterStub(const std::string &inLocalTarget);
+  const std::string &GetLocalTarget();
 
-    void SimulateSendBlock();
-    void SimulateSendBlockClear();
+  void SimulateSendBlock();
+  void SimulateSendBlockClear();
 
-    void SimulateSendRetry(const std::string &dstTarget);
-    void SimulateSendRetryClear(const std::string &dstTarget);
+  void SimulateSendRetry(const std::string &dstTarget);
+  void SimulateSendRetryClear(const std::string &dstTarget);
 
-    void SimulateSendPartialLoss();
-    void SimulateSendPartialLossClear();
+  void SimulateSendPartialLoss();
+  void SimulateSendPartialLossClear();
 
-    void SimulateSendTotalLoss();
-    void SimulateSendTotalLossClear();
+  void SimulateSendTotalLoss();
+  void SimulateSendTotalLossClear();
 
-    void SimulateSendBitErrorInMagicField(bool doFlag, uint16_t inMagic);
-    void SimulateSendBitErrorInVersionField(bool doFlag, uint16_t inVersion);
-    void SimulateSendBitErrorInCheckSumField(bool doFlag, uint64_t inCheckSum);
-    void SimulateSendBitErrorInPacketLenField(bool doFlag, uint32_t inPacketLen);
-    void SimulateSendBitErrorInPacketTypeField(bool doFlag, uint8_t inPacketType);
-    void SimulateSendBitErrorInPaddingLenField(bool doFlag, uint8_t inPaddingLen);
-    void SimulateSendBitErrorInMessageIdField(bool doFlag, uint32_t inMessageId);
-    void ForkSendBytes(const OnSendBytes &onSendBytes);
+  void SimulateSendBitErrorInMagicField(bool doFlag, uint16_t inMagic);
+  void SimulateSendBitErrorInVersionField(bool doFlag, uint16_t inVersion);
+  void SimulateSendBitErrorInCheckSumField(bool doFlag, uint64_t inCheckSum);
+  void SimulateSendBitErrorInPacketLenField(bool doFlag, uint32_t inPacketLen);
+  void SimulateSendBitErrorInPacketTypeField(bool doFlag, uint8_t inPacketType);
+  void SimulateSendBitErrorInPaddingLenField(bool doFlag, uint8_t inPaddingLen);
+  void SimulateSendBitErrorInMessageIdField(bool doFlag, uint32_t inMessageId);
+  void ForkSendBytes(const OnSendBytes &onSendBytes);
+
 private:
-    void Connect(AdapterStub *inStub);
-    void Disconnect(AdapterStub *inStub);
-    void DeliverBytes(const std::string &srcTarget, const uint8_t *bytes, uint32_t length);
+  void Connect(AdapterStub *inStub);
+  void Disconnect(AdapterStub *inStub);
+  void DeliverBytes(const std::string &srcTarget, const uint8_t *bytes,
+                    uint32_t length);
 
-    void ApplySendBlock();
-    bool QuerySendRetry(const std::string &dstTarget);
-    bool QuerySendPartialLoss();
-    bool QuerySendTotalLoss();
-    void ApplySendBitError(const uint8_t *bytes, uint32_t length);
+  void ApplySendBlock();
+  bool QuerySendRetry(const std::string &dstTarget);
+  bool QuerySendPartialLoss();
+  bool QuerySendTotalLoss();
+  void ApplySendBitError(const uint8_t *bytes, uint32_t length);
 
-    std::string localTarget_;
-    std::map<std::string, AdapterStub *> targetMapAdapter_;
+  std::string localTarget_;
+  std::map<std::string, AdapterStub *> targetMapAdapter_;
 
-    BytesReceiveCallback onReceiveHandle_;
-    TargetChangeCallback onChangeHandle_;
-    SendableCallback onSendableHandle_;
-    Finalizer onReceiveFinalizer_;
-    Finalizer onChangeFinalizer_;
-    Finalizer onSendableFinalizer_;
-    std::mutex onReceiveMutex_;
-    std::mutex onChangeMutex_;
-    std::mutex onSendableMutex_;
+  BytesReceiveCallback onReceiveHandle_;
+  TargetChangeCallback onChangeHandle_;
+  SendableCallback onSendableHandle_;
+  Finalizer onReceiveFinalizer_;
+  Finalizer onChangeFinalizer_;
+  Finalizer onSendableFinalizer_;
+  std::mutex onReceiveMutex_;
+  std::mutex onChangeMutex_;
+  std::mutex onSendableMutex_;
 
-    // Member for simulation
-    std::mutex block_;
+  // Member for simulation
+  std::mutex block_;
 
-    std::mutex retryMutex_;
-    std::set<std::string> targetRetrySet_;
+  std::mutex retryMutex_;
+  std::set<std::string> targetRetrySet_;
 
-    std::atomic<bool> isPartialLossSimulated_{false};
-    std::atomic<uint64_t> countForPartialLoss_{0};
+  std::atomic<bool> isPartialLossSimulated_{false};
+  std::atomic<uint64_t> countForPartialLoss_{0};
 
-    std::atomic<bool> isTotalLossSimulated_{false};
+  std::atomic<bool> isTotalLossSimulated_{false};
 
-    bool doChangeMagicFlag_ = false;
-    bool doChangeVersionFlag_ = false;
-    bool doChangeCheckSumFlag_ = false;
-    bool doChangePacketLenFlag_ = false;
-    bool doChangePacketTypeFlag_ = false;
-    bool doChangePaddingLenFlag_ = false;
-    bool doChangeMessageIdFlag_ = false;
-    uint16_t magicField_ = 0;
-    uint16_t versionField_ = 0;
-    uint64_t checkSumField_ = 0;
-    uint32_t packetLenField_ = 0;
-    uint8_t packetTypeField_ = 0;
-    uint8_t paddingLenField_ = 0;
-    uint32_t messageIdField_ = 0;
+  bool doChangeMagicFlag_ = false;
+  bool doChangeVersionFlag_ = false;
+  bool doChangeCheckSumFlag_ = false;
+  bool doChangePacketLenFlag_ = false;
+  bool doChangePacketTypeFlag_ = false;
+  bool doChangePaddingLenFlag_ = false;
+  bool doChangeMessageIdFlag_ = false;
+  uint16_t magicField_ = 0;
+  uint16_t versionField_ = 0;
+  uint64_t checkSumField_ = 0;
+  uint32_t packetLenField_ = 0;
+  uint8_t packetTypeField_ = 0;
+  uint8_t paddingLenField_ = 0;
+  uint32_t messageIdField_ = 0;
 
-    std::mutex sendBytesMutex_;
-    OnSendBytes onSendBytes_;
+  std::mutex sendBytesMutex_;
+  OnSendBytes onSendBytes_;
 };
-}
+} // namespace DistributedDB
 
 #endif // ADAPTER_STUB_H

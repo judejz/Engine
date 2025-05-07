@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
+#include "file_utils.h"
+#include "mpl_logging.h"
+#include "string_utils.h"
+#include <climits>
 #include <cstdio>
 #include <cstring>
-#include <climits>
 #include <fstream>
 #include <unistd.h>
-#include "file_utils.h"
-#include "string_utils.h"
-#include "mpl_logging.h"
 
 #ifdef _WIN32
 #include <shlwapi.h>
@@ -29,9 +29,11 @@
 namespace {
 const char kFileSeperatorLinuxStyleChar = '/';
 const char kFileSeperatorWindowsStyleChar = '\\';
-const std::string kFileSeperatorLinuxStyleStr = std::string(1, kFileSeperatorLinuxStyleChar);
-const std::string kFileSeperatorWindowsStyleStr = std::string(1, kFileSeperatorWindowsStyleChar);
-}  // namespace
+const std::string kFileSeperatorLinuxStyleStr =
+    std::string(1, kFileSeperatorLinuxStyleChar);
+const std::string kFileSeperatorWindowsStyleStr =
+    std::string(1, kFileSeperatorWindowsStyleChar);
+} // namespace
 
 namespace maple {
 #if __WIN32
@@ -46,85 +48,84 @@ const std::string kFileSeperatorStr = kFileSeperatorWindowsStyleStr;
 const std::string kFileSeperatorStr = kFileSeperatorLinuxStyleStr;
 #endif
 
-std::string FileUtils::SafeGetenv(const char *envVar)
-{
-    const char *tmpEnvPtr = std::getenv(envVar);
-    CHECK_FATAL((tmpEnvPtr != nullptr), "Failed! Unable to find environment variable %s \n", envVar);
+std::string FileUtils::SafeGetenv(const char *envVar) {
+  const char *tmpEnvPtr = std::getenv(envVar);
+  CHECK_FATAL((tmpEnvPtr != nullptr),
+              "Failed! Unable to find environment variable %s \n", envVar);
 
-    std::string tmpStr(tmpEnvPtr);
-    return tmpStr;
+  std::string tmpStr(tmpEnvPtr);
+  return tmpStr;
 }
 
-std::string FileUtils::GetRealPath(const std::string &filePath)
-{
+std::string FileUtils::GetRealPath(const std::string &filePath) {
 #ifdef _WIN32
-    char *path = nullptr;
-    if (filePath.size() > PATH_MAX || !PathCanonicalize(path, filePath.c_str())) {
-        CHECK_FATAL(false, "invalid file path");
-    }
+  char *path = nullptr;
+  if (filePath.size() > PATH_MAX || !PathCanonicalize(path, filePath.c_str())) {
+    CHECK_FATAL(false, "invalid file path");
+  }
 #else
-    char path[PATH_MAX] = {0};
-    if (filePath.size() > PATH_MAX || realpath(filePath.c_str(), path) == nullptr) {
-        CHECK_FATAL(false, "invalid file path");
-    }
+  char path[PATH_MAX] = {0};
+  if (filePath.size() > PATH_MAX ||
+      realpath(filePath.c_str(), path) == nullptr) {
+    CHECK_FATAL(false, "invalid file path");
+  }
 #endif
-    std::string result(path, path + strlen(path));
-    return result;
+  std::string result(path, path + strlen(path));
+  return result;
 }
 
-std::string FileUtils::GetFileName(const std::string &filePath, bool isWithExtension)
-{
-    std::string fullFileName = StringUtils::GetStrAfterLast(filePath, kFileSeperatorStr);
+std::string FileUtils::GetFileName(const std::string &filePath,
+                                   bool isWithExtension) {
+  std::string fullFileName =
+      StringUtils::GetStrAfterLast(filePath, kFileSeperatorStr);
 #ifdef _WIN32
-    fullFileName = StringUtils::GetStrAfterLast(fullFileName, kFileSeperatorLinuxStyleStr);
+  fullFileName =
+      StringUtils::GetStrAfterLast(fullFileName, kFileSeperatorLinuxStyleStr);
 #endif
-    if (isWithExtension) {
-        return fullFileName;
-    }
-    return StringUtils::GetStrBeforeLast(fullFileName, ".");
+  if (isWithExtension) {
+    return fullFileName;
+  }
+  return StringUtils::GetStrBeforeLast(fullFileName, ".");
 }
 
-std::string FileUtils::GetFileExtension(const std::string &filePath)
-{
-    return StringUtils::GetStrAfterLast(filePath, ".", true);
+std::string FileUtils::GetFileExtension(const std::string &filePath) {
+  return StringUtils::GetStrAfterLast(filePath, ".", true);
 }
 
-std::string FileUtils::GetFileFolder(const std::string &filePath)
-{
-    std::string folder = StringUtils::GetStrBeforeLast(filePath, kFileSeperatorStr, true);
-    std::string curSlashType = kFileSeperatorStr;
+std::string FileUtils::GetFileFolder(const std::string &filePath) {
+  std::string folder =
+      StringUtils::GetStrBeforeLast(filePath, kFileSeperatorStr, true);
+  std::string curSlashType = kFileSeperatorStr;
 #ifdef _WIN32
-    if (folder.empty()) {
-        curSlashType = kFileSeperatorLinuxStyleStr;
-        folder = StringUtils::GetStrBeforeLast(filePath, curSlashType, true);
-    }
+  if (folder.empty()) {
+    curSlashType = kFileSeperatorLinuxStyleStr;
+    folder = StringUtils::GetStrBeforeLast(filePath, curSlashType, true);
+  }
 #endif
-    return folder.empty() ? ("." + curSlashType) : (folder + curSlashType);
+  return folder.empty() ? ("." + curSlashType) : (folder + curSlashType);
 }
 
-int FileUtils::Remove(const std::string &filePath)
-{
-    return remove(filePath.c_str());
+int FileUtils::Remove(const std::string &filePath) {
+  return remove(filePath.c_str());
 }
 
-bool FileUtils::IsFileExists(const std::string &filePath)
-{
-    std::ifstream f(filePath);
-    return f.good();
+bool FileUtils::IsFileExists(const std::string &filePath) {
+  std::ifstream f(filePath);
+  return f.good();
 }
 
-std::string FileUtils::AppendMapleRootIfNeeded(bool needRootPath, const std::string &path,
-                                               const std::string &defaultRoot)
-{
-    if (!needRootPath) {
-        return path;
-    }
-    std::ostringstream ostrStream;
-    if (getenv(kMapleRoot) == nullptr) {
-        ostrStream << defaultRoot << path;
-    } else {
-        ostrStream << getenv(kMapleRoot) << kFileSeperatorStr << path;
-    }
-    return ostrStream.str();
+std::string FileUtils::AppendMapleRootIfNeeded(bool needRootPath,
+                                               const std::string &path,
+                                               const std::string &defaultRoot) {
+  if (!needRootPath) {
+    return path;
+  }
+  std::ostringstream ostrStream;
+  if (getenv(kMapleRoot) == nullptr) {
+    ostrStream << defaultRoot << path;
+  } else {
+    ostrStream << getenv(kMapleRoot) << kFileSeperatorStr << path;
+  }
+  return ostrStream.str();
 }
-}  // namespace maple
+} // namespace maple

@@ -14,12 +14,12 @@
  */
 
 #define private public
-#include <gtest/gtest.h>
 #include "buffer_source_stream.h"
+#include "mock_abs_image_decoder.h"
+#include "mock_data_stream.h"
 #include "raw_decoder.h"
 #include "raw_stream.h"
-#include "mock_data_stream.h"
-#include "mock_abs_image_decoder.h"
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS::Media;
@@ -28,8 +28,8 @@ namespace OHOS {
 namespace Multimedia {
 class RawDecoderTest : public testing::Test {
 public:
-    RawDecoderTest() {}
-    ~RawDecoderTest() {}
+  RawDecoderTest() {}
+  ~RawDecoderTest() {}
 };
 
 /**
@@ -37,19 +37,18 @@ public:
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, GetImageSizeTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest001 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    ImagePlugin::Size plSize;
-    rawDecoder->SetSource(*streamPtr.release());
-    rawDecoder->GetImageSize(2, plSize);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest001 end";
+HWTEST_F(RawDecoderTest, GetImageSizeTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest001 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  ImagePlugin::Size plSize;
+  rawDecoder->SetSource(*streamPtr.release());
+  rawDecoder->GetImageSize(2, plSize);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest001 end";
 }
 
 /**
@@ -57,19 +56,18 @@ HWTEST_F(RawDecoderTest, GetImageSizeTest001, TestSize.Level3)
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, GetImageSizeTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest002 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    ImagePlugin::Size plSize;
-    rawDecoder->GetImageSize(0, plSize);
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    rawDecoder->SetSource(*streamPtr.release());
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest002 end";
+HWTEST_F(RawDecoderTest, GetImageSizeTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest002 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  ImagePlugin::Size plSize;
+  rawDecoder->GetImageSize(0, plSize);
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  rawDecoder->SetSource(*streamPtr.release());
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest002 end";
 }
 
 /**
@@ -77,17 +75,16 @@ HWTEST_F(RawDecoderTest, GetImageSizeTest002, TestSize.Level3)
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, GetImageSizeTest003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest003 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    rawDecoder->SetSource(*mock.get());
-    ImagePlugin::Size plSize;
-    rawDecoder->GetImageSize(0, plSize);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest003 end";
+HWTEST_F(RawDecoderTest, GetImageSizeTest003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest003 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  rawDecoder->SetSource(*mock.get());
+  ImagePlugin::Size plSize;
+  rawDecoder->GetImageSize(0, plSize);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest003 end";
 }
 
 /**
@@ -95,18 +92,17 @@ HWTEST_F(RawDecoderTest, GetImageSizeTest003, TestSize.Level3)
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, GetImageSizeTest004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest004 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetReturn(true);
-    rawDecoder->SetSource(*mock.get());
-    ImagePlugin::Size plSize;
-    rawDecoder->GetImageSize(0, plSize);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest004 end";
+HWTEST_F(RawDecoderTest, GetImageSizeTest004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest004 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetReturn(true);
+  rawDecoder->SetSource(*mock.get());
+  ImagePlugin::Size plSize;
+  rawDecoder->GetImageSize(0, plSize);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest004 end";
 }
 
 /**
@@ -114,19 +110,18 @@ HWTEST_F(RawDecoderTest, GetImageSizeTest004, TestSize.Level3)
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, GetImageSizeTest005, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest005 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetStreamSize(1);
-    mock->SetReturn(true);
-    rawDecoder->SetSource(*mock.get());
-    ImagePlugin::Size plSize;
-    rawDecoder->GetImageSize(0, plSize);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest005 end";
+HWTEST_F(RawDecoderTest, GetImageSizeTest005, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest005 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetStreamSize(1);
+  mock->SetReturn(true);
+  rawDecoder->SetSource(*mock.get());
+  ImagePlugin::Size plSize;
+  rawDecoder->GetImageSize(0, plSize);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest005 end";
 }
 
 /**
@@ -134,19 +129,18 @@ HWTEST_F(RawDecoderTest, GetImageSizeTest005, TestSize.Level3)
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, GetImageSizeTest006, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest006 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetStreamSize(2);
-    mock->SetReturn(true);
-    rawDecoder->SetSource(*mock.get());
-    ImagePlugin::Size plSize;
-    rawDecoder->GetImageSize(0, plSize);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest006 end";
+HWTEST_F(RawDecoderTest, GetImageSizeTest006, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest006 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetStreamSize(2);
+  mock->SetReturn(true);
+  rawDecoder->SetSource(*mock.get());
+  ImagePlugin::Size plSize;
+  rawDecoder->GetImageSize(0, plSize);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: GetImageSizeTest006 end";
 }
 
 /**
@@ -154,14 +148,13 @@ HWTEST_F(RawDecoderTest, GetImageSizeTest006, TestSize.Level3)
  * @tc.desc: HasProperty
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, RawDecoderTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest001 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    string key = "1";
-    bool res = rawDecoder->HasProperty(key);
-    ASSERT_EQ(res, false);
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest001 end";
+HWTEST_F(RawDecoderTest, RawDecoderTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest001 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  string key = "1";
+  bool res = rawDecoder->HasProperty(key);
+  ASSERT_EQ(res, false);
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest001 end";
 }
 
 /**
@@ -169,15 +162,14 @@ HWTEST_F(RawDecoderTest, RawDecoderTest001, TestSize.Level3)
  * @tc.desc: PromoteIncrementalDecode
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, RawDecoderTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest002 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    ProgDecodeContext progContext;
-    uint32_t index = 1;
-    uint32_t res = rawDecoder->PromoteIncrementalDecode(index, progContext);
-    ASSERT_EQ(res, ERR_IMAGE_DATA_UNSUPPORT);
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest002 end";
+HWTEST_F(RawDecoderTest, RawDecoderTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest002 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  ProgDecodeContext progContext;
+  uint32_t index = 1;
+  uint32_t res = rawDecoder->PromoteIncrementalDecode(index, progContext);
+  ASSERT_EQ(res, ERR_IMAGE_DATA_UNSUPPORT);
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest002 end";
 }
 
 /**
@@ -185,14 +177,13 @@ HWTEST_F(RawDecoderTest, RawDecoderTest002, TestSize.Level3)
  * @tc.desc: GetTopLevelImageNum
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, RawDecoderTest003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest003 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 1;
-    uint32_t res = rawDecoder->GetTopLevelImageNum(index);
-    ASSERT_EQ(res, SUCCESS);
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest003 end";
+HWTEST_F(RawDecoderTest, RawDecoderTest003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest003 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 1;
+  uint32_t res = rawDecoder->GetTopLevelImageNum(index);
+  ASSERT_EQ(res, SUCCESS);
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest003 end";
 }
 
 /**
@@ -200,16 +191,15 @@ HWTEST_F(RawDecoderTest, RawDecoderTest003, TestSize.Level3)
  * @tc.desc: SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, RawDecoderTest004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest004 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 1;
-    const PixelDecodeOptions opts;
-    PlImageInfo info;
-    uint32_t res = rawDecoder->SetDecodeOptions(index, opts, info);
-    ASSERT_EQ(res, ERR_IMAGE_INVALID_PARAMETER);
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest004 end";
+HWTEST_F(RawDecoderTest, RawDecoderTest004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest004 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 1;
+  const PixelDecodeOptions opts;
+  PlImageInfo info;
+  uint32_t res = rawDecoder->SetDecodeOptions(index, opts, info);
+  ASSERT_EQ(res, ERR_IMAGE_INVALID_PARAMETER);
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest004 end";
 }
 
 /**
@@ -217,16 +207,15 @@ HWTEST_F(RawDecoderTest, RawDecoderTest004, TestSize.Level3)
  * @tc.desc: SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, RawDecoderTest005, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest005 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 0;
-    const PixelDecodeOptions opts;
-    PlImageInfo info;
-    uint32_t res = rawDecoder->SetDecodeOptions(index, opts, info);
-    ASSERT_EQ(res, ERR_MEDIA_INVALID_OPERATION);
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest005 end";
+HWTEST_F(RawDecoderTest, RawDecoderTest005, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest005 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 0;
+  const PixelDecodeOptions opts;
+  PlImageInfo info;
+  uint32_t res = rawDecoder->SetDecodeOptions(index, opts, info);
+  ASSERT_EQ(res, ERR_MEDIA_INVALID_OPERATION);
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest005 end";
 }
 
 /**
@@ -234,17 +223,16 @@ HWTEST_F(RawDecoderTest, RawDecoderTest005, TestSize.Level3)
  * @tc.desc: GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, RawDecoderTest006, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest006 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 0;
-    Size size;
-    size.width = 3;
-    size.height = 4;
-    uint32_t res = rawDecoder->GetImageSize(index, size);
-    ASSERT_EQ(res, ERR_MEDIA_INVALID_OPERATION);
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest006 end";
+HWTEST_F(RawDecoderTest, RawDecoderTest006, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest006 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 0;
+  Size size;
+  size.width = 3;
+  size.height = 4;
+  uint32_t res = rawDecoder->GetImageSize(index, size);
+  ASSERT_EQ(res, ERR_MEDIA_INVALID_OPERATION);
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest006 end";
 }
 
 /**
@@ -252,15 +240,14 @@ HWTEST_F(RawDecoderTest, RawDecoderTest006, TestSize.Level3)
  * @tc.desc: Decode
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, RawDecoderTest007, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest007 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 0;
-    DecodeContext context;
-    uint32_t res = rawDecoder->Decode(index, context);
-    ASSERT_EQ(res, ERR_MEDIA_INVALID_OPERATION);
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest007 end";
+HWTEST_F(RawDecoderTest, RawDecoderTest007, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest007 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 0;
+  DecodeContext context;
+  uint32_t res = rawDecoder->Decode(index, context);
+  ASSERT_EQ(res, ERR_MEDIA_INVALID_OPERATION);
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest007 end";
 }
 
 /**
@@ -268,15 +255,14 @@ HWTEST_F(RawDecoderTest, RawDecoderTest007, TestSize.Level3)
  * @tc.desc: Decode
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, RawDecoderTest008, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest008 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 1;
-    DecodeContext context;
-    uint32_t res = rawDecoder->Decode(index, context);
-    ASSERT_EQ(res, ERR_IMAGE_INVALID_PARAMETER);
-    GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest008 end";
+HWTEST_F(RawDecoderTest, RawDecoderTest008, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest008 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 1;
+  DecodeContext context;
+  uint32_t res = rawDecoder->Decode(index, context);
+  ASSERT_EQ(res, ERR_IMAGE_INVALID_PARAMETER);
+  GTEST_LOG_(INFO) << "RawDecoderTest: RawDecoderTest008 end";
 }
 
 /**
@@ -284,20 +270,19 @@ HWTEST_F(RawDecoderTest, RawDecoderTest008, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, SetDecodeOptionsTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest001 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    rawDecoder->SetSource(*streamPtr.release());
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    rawDecoder->SetDecodeOptions(2, opts, info);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest001 end";
+HWTEST_F(RawDecoderTest, SetDecodeOptionsTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest001 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  rawDecoder->SetSource(*streamPtr.release());
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  rawDecoder->SetDecodeOptions(2, opts, info);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest001 end";
 }
 
 /**
@@ -305,20 +290,19 @@ HWTEST_F(RawDecoderTest, SetDecodeOptionsTest001, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, SetDecodeOptionsTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest002 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    rawDecoder->SetDecodeOptions(0, opts, info);
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    rawDecoder->SetSource(*streamPtr.release());
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest002 end";
+HWTEST_F(RawDecoderTest, SetDecodeOptionsTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest002 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  rawDecoder->SetDecodeOptions(0, opts, info);
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  rawDecoder->SetSource(*streamPtr.release());
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest002 end";
 }
 
 /**
@@ -326,21 +310,20 @@ HWTEST_F(RawDecoderTest, SetDecodeOptionsTest002, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, SetDecodeOptionsTest003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest003 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    rawDecoder->SetSource(*streamPtr.release());
-    PixelDecodeOptions opts;
-    opts.desiredPixelFormat = PixelFormat::RGB_565;
-    PlImageInfo info;
-    rawDecoder->SetDecodeOptions(0, opts, info);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest003 end";
+HWTEST_F(RawDecoderTest, SetDecodeOptionsTest003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest003 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  rawDecoder->SetSource(*streamPtr.release());
+  PixelDecodeOptions opts;
+  opts.desiredPixelFormat = PixelFormat::RGB_565;
+  PlImageInfo info;
+  rawDecoder->SetDecodeOptions(0, opts, info);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest003 end";
 }
 
 /**
@@ -348,19 +331,18 @@ HWTEST_F(RawDecoderTest, SetDecodeOptionsTest003, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, SetDecodeOptionsTest004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest004 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetReturn(false);
-    rawDecoder->SetSource(*mock.get());
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    rawDecoder->SetDecodeOptions(0, opts, info);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest004 end";
+HWTEST_F(RawDecoderTest, SetDecodeOptionsTest004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest004 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetReturn(false);
+  rawDecoder->SetSource(*mock.get());
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  rawDecoder->SetDecodeOptions(0, opts, info);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest004 end";
 }
 
 /**
@@ -368,20 +350,19 @@ HWTEST_F(RawDecoderTest, SetDecodeOptionsTest004, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, SetDecodeOptionsTest005, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest005 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetStreamSize(1);
-    mock->SetReturn(true);
-    rawDecoder->SetSource(*mock.get());
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    rawDecoder->SetDecodeOptions(0, opts, info);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest005 end";
+HWTEST_F(RawDecoderTest, SetDecodeOptionsTest005, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest005 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetStreamSize(1);
+  mock->SetReturn(true);
+  rawDecoder->SetSource(*mock.get());
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  rawDecoder->SetDecodeOptions(0, opts, info);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest005 end";
 }
 
 /**
@@ -389,20 +370,19 @@ HWTEST_F(RawDecoderTest, SetDecodeOptionsTest005, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, SetDecodeOptionsTest006, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest006 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetStreamSize(2);
-    mock->SetReturn(true);
-    rawDecoder->SetSource(*mock.get());
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    rawDecoder->SetDecodeOptions(0, opts, info);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest006 end";
+HWTEST_F(RawDecoderTest, SetDecodeOptionsTest006, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest006 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetStreamSize(2);
+  mock->SetReturn(true);
+  rawDecoder->SetSource(*mock.get());
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  rawDecoder->SetDecodeOptions(0, opts, info);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest006 end";
 }
 
 /**
@@ -410,20 +390,19 @@ HWTEST_F(RawDecoderTest, SetDecodeOptionsTest006, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, SetDecodeOptionsTest007, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest007 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    rawDecoder->SetDecodeOptions(5, opts, info);
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    rawDecoder->SetSource(*streamPtr.release());
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest002 end";
+HWTEST_F(RawDecoderTest, SetDecodeOptionsTest007, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest007 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  rawDecoder->SetDecodeOptions(5, opts, info);
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  rawDecoder->SetSource(*streamPtr.release());
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest002 end";
 }
 
 /**
@@ -431,20 +410,19 @@ HWTEST_F(RawDecoderTest, SetDecodeOptionsTest007, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, SetDecodeOptionsTest008, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest008 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    auto mock = std::make_shared<MockInputDataStream>();
-    mock->SetStreamSize(0);
-    mock->SetReturn(true);
-    rawDecoder->SetSource(*mock.get());
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    rawDecoder->SetDecodeOptions(2, opts, info);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest008 end";
+HWTEST_F(RawDecoderTest, SetDecodeOptionsTest008, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest008 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  auto mock = std::make_shared<MockInputDataStream>();
+  mock->SetStreamSize(0);
+  mock->SetReturn(true);
+  rawDecoder->SetSource(*mock.get());
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  rawDecoder->SetDecodeOptions(2, opts, info);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptionsTest008 end";
 }
 
 /**
@@ -452,19 +430,18 @@ HWTEST_F(RawDecoderTest, SetDecodeOptionsTest008, TestSize.Level3)
  * @tc.desc: Test of Decode
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DecodeTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest001 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    rawDecoder->SetSource(*streamPtr.release());
-    DecodeContext context;
-    rawDecoder->Decode(2, context);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest001 end";
+HWTEST_F(RawDecoderTest, DecodeTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest001 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  rawDecoder->SetSource(*streamPtr.release());
+  DecodeContext context;
+  rawDecoder->Decode(2, context);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest001 end";
 }
 
 /**
@@ -472,19 +449,18 @@ HWTEST_F(RawDecoderTest, DecodeTest001, TestSize.Level3)
  * @tc.desc: Test of Decode
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DecodeTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest002 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    DecodeContext context;
-    rawDecoder->Decode(0, context);
-    int size = 1000;
-    std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
-    auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
-    rawDecoder->SetSource(*streamPtr.release());
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest002 end";
+HWTEST_F(RawDecoderTest, DecodeTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest002 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  DecodeContext context;
+  rawDecoder->Decode(0, context);
+  int size = 1000;
+  std::unique_ptr<uint8_t[]> data = std::make_unique<uint8_t[]>(size);
+  auto streamPtr = BufferSourceStream::CreateSourceStream(data.get(), size);
+  rawDecoder->SetSource(*streamPtr.release());
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest002 end";
 }
 
 /**
@@ -492,20 +468,19 @@ HWTEST_F(RawDecoderTest, DecodeTest002, TestSize.Level3)
  * @tc.desc: Test of DoDecodeHeaderByPiex
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex001 start";
-    std::unique_ptr<RawStream> rawStream_;
-    piex::PreviewImageData imageData;
-    piex::Error error = piex::GetPreviewImageData(rawStream_.get(), &imageData);
-    error = piex::Error::kFail;
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    rawDecoder->DoDecodeHeaderByPiex();
-    imageData.preview.format = piex::Image::kJpegCompressed;
-    imageData.preview.length = 1;
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex001 end";
+HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex001 start";
+  std::unique_ptr<RawStream> rawStream_;
+  piex::PreviewImageData imageData;
+  piex::Error error = piex::GetPreviewImageData(rawStream_.get(), &imageData);
+  error = piex::Error::kFail;
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  rawDecoder->DoDecodeHeaderByPiex();
+  imageData.preview.format = piex::Image::kJpegCompressed;
+  imageData.preview.length = 1;
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex001 end";
 }
 
 /**
@@ -513,20 +488,19 @@ HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex001, TestSize.Level3)
  * @tc.desc: Test of DoDecodeHeaderByPiex
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex002 start";
-    std::unique_ptr<RawStream> rawStream_;
-    piex::PreviewImageData imageData;
-    piex::Error error = piex::GetPreviewImageData(rawStream_.get(), &imageData);
-    error = piex::Error::kOk;
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    imageData.preview.format = piex::Image::kJpegCompressed;
-    imageData.preview.length = 1;
-    rawDecoder->DoDecodeHeaderByPiex();
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex002 end";
+HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex002 start";
+  std::unique_ptr<RawStream> rawStream_;
+  piex::PreviewImageData imageData;
+  piex::Error error = piex::GetPreviewImageData(rawStream_.get(), &imageData);
+  error = piex::Error::kOk;
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  imageData.preview.format = piex::Image::kJpegCompressed;
+  imageData.preview.length = 1;
+  rawDecoder->DoDecodeHeaderByPiex();
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex002 end";
 }
 
 /**
@@ -534,14 +508,13 @@ HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex002, TestSize.Level3)
  * @tc.desc: Test of DoDecodeHeaderByPiex
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex003 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    rawDecoder->DoDecodeHeaderByPiex();
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex003 end";
+HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex003 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  rawDecoder->DoDecodeHeaderByPiex();
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex003 end";
 }
 
 /**
@@ -549,17 +522,16 @@ HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex003, TestSize.Level3)
  * @tc.desc: Test of DoSetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoSetDecodeOptions, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptions001 start";
-    uint32_t index = 1;
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    rawDecoder->DoSetDecodeOptions(index, opts, info);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptions001 end";
+HWTEST_F(RawDecoderTest, DoSetDecodeOptions, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptions001 start";
+  uint32_t index = 1;
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  rawDecoder->DoSetDecodeOptions(index, opts, info);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptions001 end";
 }
 
 /**
@@ -567,17 +539,16 @@ HWTEST_F(RawDecoderTest, DoSetDecodeOptions, TestSize.Level3)
  * @tc.desc: Test of DoGetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoGetImageSize, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSize start";
-    uint32_t index = 1;
-    Size size;
-    std::unique_ptr<AbsImageDecoder> jpegDecoder_;
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    rawDecoder->DoGetImageSize(index, size);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSize end";
+HWTEST_F(RawDecoderTest, DoGetImageSize, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSize start";
+  uint32_t index = 1;
+  Size size;
+  std::unique_ptr<AbsImageDecoder> jpegDecoder_;
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  rawDecoder->DoGetImageSize(index, size);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSize end";
 }
 
 /**
@@ -585,16 +556,15 @@ HWTEST_F(RawDecoderTest, DoGetImageSize, TestSize.Level3)
  * @tc.desc: Test of DoDecode
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoDecode, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecode start";
-    uint32_t index = 1;
-    DecodeContext context;
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    rawDecoder->DoDecode(index, context);
-    bool result = (rawDecoder != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecode end";
+HWTEST_F(RawDecoderTest, DoDecode, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecode start";
+  uint32_t index = 1;
+  DecodeContext context;
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  rawDecoder->DoDecode(index, context);
+  bool result = (rawDecoder != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecode end";
 }
 
 /**
@@ -602,16 +572,16 @@ HWTEST_F(RawDecoderTest, DoDecode, TestSize.Level3)
  * @tc.desc: Test of DoDecode
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DecodeTest003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest003 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 0;
-    DecodeContext context;
-    rawDecoder->state_ = ImagePlugin::RawDecoder::RawDecodingState::IMAGE_DECODING;
-    uint32_t result = rawDecoder->DoDecode(index, context);
-    ASSERT_EQ(result, ERR_IMAGE_DATA_UNSUPPORT);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest003 end";
+HWTEST_F(RawDecoderTest, DecodeTest003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest003 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 0;
+  DecodeContext context;
+  rawDecoder->state_ =
+      ImagePlugin::RawDecoder::RawDecodingState::IMAGE_DECODING;
+  uint32_t result = rawDecoder->DoDecode(index, context);
+  ASSERT_EQ(result, ERR_IMAGE_DATA_UNSUPPORT);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DecodeTest003 end";
 }
 
 /**
@@ -619,18 +589,18 @@ HWTEST_F(RawDecoderTest, DecodeTest003, TestSize.Level3)
  * @tc.desc: Test of SetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, SetDecodeOptions007, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptions007 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 0;
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    rawDecoder->state_ = ImagePlugin::RawDecoder::RawDecodingState::IMAGE_DECODING;
-    rawDecoder->jpegDecoder_ = nullptr;
-    uint32_t result = rawDecoder->SetDecodeOptions(index, opts, info);
-    ASSERT_EQ(result, ERR_IMAGE_DATA_UNSUPPORT);
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptions007 end";
+HWTEST_F(RawDecoderTest, SetDecodeOptions007, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptions007 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 0;
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  rawDecoder->state_ =
+      ImagePlugin::RawDecoder::RawDecodingState::IMAGE_DECODING;
+  rawDecoder->jpegDecoder_ = nullptr;
+  uint32_t result = rawDecoder->SetDecodeOptions(index, opts, info);
+  ASSERT_EQ(result, ERR_IMAGE_DATA_UNSUPPORT);
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptions007 end";
 }
 
 /**
@@ -638,17 +608,17 @@ HWTEST_F(RawDecoderTest, SetDecodeOptions007, TestSize.Level3)
  * @tc.desc: Test of GetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, GetImageSize007, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptions007 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 0;
-    Size size;
-    rawDecoder->state_ = ImagePlugin::RawDecoder::RawDecodingState::BASE_INFO_PARSED;
-    rawDecoder->jpegDecoder_ = nullptr;
-    uint32_t result = rawDecoder->GetImageSize(index, size);
-    ASSERT_EQ(result, 0);
-    GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptions007 end";
+HWTEST_F(RawDecoderTest, GetImageSize007, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptions007 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 0;
+  Size size;
+  rawDecoder->state_ =
+      ImagePlugin::RawDecoder::RawDecodingState::BASE_INFO_PARSED;
+  rawDecoder->jpegDecoder_ = nullptr;
+  uint32_t result = rawDecoder->GetImageSize(index, size);
+  ASSERT_EQ(result, 0);
+  GTEST_LOG_(INFO) << "RawDecoderTest: SetDecodeOptions007 end";
 }
 
 /**
@@ -656,17 +626,16 @@ HWTEST_F(RawDecoderTest, GetImageSize007, TestSize.Level3)
  * @tc.desc: Test of DoSetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoSetDecodeOptions001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptions001 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 0;
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    rawDecoder->jpegDecoder_ = nullptr;
-    uint32_t result = rawDecoder->DoSetDecodeOptions(index, opts, info);
-    ASSERT_EQ(result, ERR_IMAGE_DATA_UNSUPPORT);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptions001 end";
+HWTEST_F(RawDecoderTest, DoSetDecodeOptions001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptions001 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 0;
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  rawDecoder->jpegDecoder_ = nullptr;
+  uint32_t result = rawDecoder->DoSetDecodeOptions(index, opts, info);
+  ASSERT_EQ(result, ERR_IMAGE_DATA_UNSUPPORT);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptions001 end";
 }
 
 /**
@@ -674,16 +643,15 @@ HWTEST_F(RawDecoderTest, DoSetDecodeOptions001, TestSize.Level3)
  * @tc.desc: Test of DoGetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoGetImageSize001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSize001 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 0;
-    Size size;
-    rawDecoder->jpegDecoder_ = nullptr;
-    uint32_t result = rawDecoder->DoGetImageSize(index, size);
-    ASSERT_EQ(result, ERR_IMAGE_DATA_UNSUPPORT);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSize001 end";
+HWTEST_F(RawDecoderTest, DoGetImageSize001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSize001 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 0;
+  Size size;
+  rawDecoder->jpegDecoder_ = nullptr;
+  uint32_t result = rawDecoder->DoGetImageSize(index, size);
+  ASSERT_EQ(result, ERR_IMAGE_DATA_UNSUPPORT);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSize001 end";
 }
 
 /**
@@ -691,14 +659,13 @@ HWTEST_F(RawDecoderTest, DoGetImageSize001, TestSize.Level3)
  * @tc.desc: Test of DoDecodeHeaderByPiex
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex004 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    rawDecoder->rawStream_ = nullptr;
-    uint32_t result = rawDecoder->DoDecodeHeaderByPiex();
-    ASSERT_EQ(result, Media::ERR_IMAGE_DATA_ABNORMAL);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex004 end";
+HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex004 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  rawDecoder->rawStream_ = nullptr;
+  uint32_t result = rawDecoder->DoDecodeHeaderByPiex();
+  ASSERT_EQ(result, Media::ERR_IMAGE_DATA_ABNORMAL);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeHeaderByPiex004 end";
 }
 
 /**
@@ -706,18 +673,17 @@ HWTEST_F(RawDecoderTest, DoDecodeHeaderByPiex004, TestSize.Level3)
  * @tc.desc: Test of DoSetDecodeOptions
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoSetDecodeOptionsTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptionsTest002 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 0;
-    PixelDecodeOptions opts;
-    PlImageInfo info;
-    rawDecoder->jpegDecoder_ = std::make_unique<MockAbsImageDecoder>();
-    ASSERT_NE(rawDecoder->jpegDecoder_, nullptr);
-    uint32_t result = rawDecoder->DoSetDecodeOptions(index, opts, info);
-    ASSERT_EQ(result, Media::SUCCESS);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptionsTest002 end";
+HWTEST_F(RawDecoderTest, DoSetDecodeOptionsTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptionsTest002 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 0;
+  PixelDecodeOptions opts;
+  PlImageInfo info;
+  rawDecoder->jpegDecoder_ = std::make_unique<MockAbsImageDecoder>();
+  ASSERT_NE(rawDecoder->jpegDecoder_, nullptr);
+  uint32_t result = rawDecoder->DoSetDecodeOptions(index, opts, info);
+  ASSERT_EQ(result, Media::SUCCESS);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoSetDecodeOptionsTest002 end";
 }
 
 /**
@@ -725,17 +691,16 @@ HWTEST_F(RawDecoderTest, DoSetDecodeOptionsTest002, TestSize.Level3)
  * @tc.desc: Test of DoGetImageSize
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoGetImageSizeTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSizeTest002 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 0;
-    Size size;
-    rawDecoder->jpegDecoder_ = std::make_unique<MockAbsImageDecoder>();
-    ASSERT_NE(rawDecoder->jpegDecoder_, nullptr);
-    uint32_t result = rawDecoder->DoGetImageSize(index, size);
-    ASSERT_EQ(result, Media::SUCCESS);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSizeTest002 end";
+HWTEST_F(RawDecoderTest, DoGetImageSizeTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSizeTest002 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 0;
+  Size size;
+  rawDecoder->jpegDecoder_ = std::make_unique<MockAbsImageDecoder>();
+  ASSERT_NE(rawDecoder->jpegDecoder_, nullptr);
+  uint32_t result = rawDecoder->DoGetImageSize(index, size);
+  ASSERT_EQ(result, Media::SUCCESS);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoGetImageSizeTest002 end";
 }
 
 /**
@@ -743,17 +708,16 @@ HWTEST_F(RawDecoderTest, DoGetImageSizeTest002, TestSize.Level3)
  * @tc.desc: Test of DoDecode
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, DoDecodeTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeTest002 start";
-    auto rawDecoder = std::make_shared<RawDecoder>();
-    uint32_t index = 0;
-    DecodeContext context;
-    rawDecoder->jpegDecoder_ = std::make_unique<MockAbsImageDecoder>();
-    ASSERT_NE(rawDecoder->jpegDecoder_, nullptr);
-    uint32_t result = rawDecoder->DoDecode(index, context);
-    ASSERT_EQ(result, Media::SUCCESS);
-    GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeTest002 end";
+HWTEST_F(RawDecoderTest, DoDecodeTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeTest002 start";
+  auto rawDecoder = std::make_shared<RawDecoder>();
+  uint32_t index = 0;
+  DecodeContext context;
+  rawDecoder->jpegDecoder_ = std::make_unique<MockAbsImageDecoder>();
+  ASSERT_NE(rawDecoder->jpegDecoder_, nullptr);
+  uint32_t result = rawDecoder->DoDecode(index, context);
+  ASSERT_EQ(result, Media::SUCCESS);
+  GTEST_LOG_(INFO) << "RawDecoderTest: DoDecodeTest002 end";
 }
 
 /**
@@ -761,26 +725,25 @@ HWTEST_F(RawDecoderTest, DoDecodeTest002, TestSize.Level3)
  * @tc.desc: Test of GetData
  * @tc.type: FUNC
  */
-HWTEST_F(RawDecoderTest, GetDataTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "RawStreamTest: GetDataTest001 start";
-    MockInputDataStream sourceStream;
-    auto rawStream = std::make_shared<RawStream>(sourceStream);
-    const size_t offset = 1;
-    const size_t length = 0;
-    uint8_t *data = nullptr;
-    rawStream->inputStream_ = nullptr;
-    auto result = rawStream->GetData(offset, length, data);
-    ASSERT_EQ(result, piex::kUnsupported);
-    MockInputDataStream mockInputDataStream;
-    rawStream->inputStream_ = &mockInputDataStream;
-    ASSERT_NE(rawStream->inputStream_, nullptr);
-    result = rawStream->GetData(offset, length, data);
-    ASSERT_EQ(result, piex::kFail);
-    mockInputDataStream.returnValue_ = true;
-    result = rawStream->GetData(offset, length, data);
-    ASSERT_EQ(result, piex::kFail);
-    GTEST_LOG_(INFO) << "RawStreamTest: GetDataTest001 end";
+HWTEST_F(RawDecoderTest, GetDataTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "RawStreamTest: GetDataTest001 start";
+  MockInputDataStream sourceStream;
+  auto rawStream = std::make_shared<RawStream>(sourceStream);
+  const size_t offset = 1;
+  const size_t length = 0;
+  uint8_t *data = nullptr;
+  rawStream->inputStream_ = nullptr;
+  auto result = rawStream->GetData(offset, length, data);
+  ASSERT_EQ(result, piex::kUnsupported);
+  MockInputDataStream mockInputDataStream;
+  rawStream->inputStream_ = &mockInputDataStream;
+  ASSERT_NE(rawStream->inputStream_, nullptr);
+  result = rawStream->GetData(offset, length, data);
+  ASSERT_EQ(result, piex::kFail);
+  mockInputDataStream.returnValue_ = true;
+  result = rawStream->GetData(offset, length, data);
+  ASSERT_EQ(result, piex::kFail);
+  GTEST_LOG_(INFO) << "RawStreamTest: GetDataTest001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

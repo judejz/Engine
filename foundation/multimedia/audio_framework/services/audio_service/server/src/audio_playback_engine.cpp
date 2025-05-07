@@ -12,9 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <algorithm>
 #include "audio_playback_engine.h"
 #include "audio_errors.h"
+#include <algorithm>
 namespace OHOS {
 namespace AudioStandard {
 AudioPlaybackEngine::AudioPlaybackEngine()
@@ -22,51 +22,37 @@ AudioPlaybackEngine::AudioPlaybackEngine()
 
 AudioPlaybackEngine::~AudioPlaybackEngine() {}
 
-int32_t AudioPlaybackEngine::Init(const DeviceInfo &type, bool isVoip)
-{
-    return SUCCESS;
+int32_t AudioPlaybackEngine::Init(const DeviceInfo &type, bool isVoip) {
+  return SUCCESS;
 }
 
-int32_t AudioPlaybackEngine::AddRenderer(const std::shared_ptr<IRendererStream> &stream)
-{
-    auto it = std::find(streams_.begin(), streams_.end(), stream);
-    if (it == streams_.end()) {
-        streams_.emplace_back(stream);
-    }
-    return SUCCESS;
+int32_t AudioPlaybackEngine::AddRenderer(
+    const std::shared_ptr<IRendererStream> &stream) {
+  auto it = std::find(streams_.begin(), streams_.end(), stream);
+  if (it == streams_.end()) {
+    streams_.emplace_back(stream);
+  }
+  return SUCCESS;
 }
 
-void AudioPlaybackEngine::RemoveRenderer(const std::shared_ptr<IRendererStream> &stream)
-{
-    auto it = std::find(streams_.begin(), streams_.end(), stream);
-    if (it != streams_.end()) {
-        streams_.erase(it);
-    }
+void AudioPlaybackEngine::RemoveRenderer(
+    const std::shared_ptr<IRendererStream> &stream) {
+  auto it = std::find(streams_.begin(), streams_.end(), stream);
+  if (it != streams_.end()) {
+    streams_.erase(it);
+  }
 }
 
-int32_t AudioPlaybackEngine::Start()
-{
-    return SUCCESS;
-}
+int32_t AudioPlaybackEngine::Start() { return SUCCESS; }
 
-int32_t AudioPlaybackEngine::Stop()
-{
-    return SUCCESS;
-}
+int32_t AudioPlaybackEngine::Stop() { return SUCCESS; }
 
-int32_t AudioPlaybackEngine::Pause()
-{
-    return SUCCESS;
-}
+int32_t AudioPlaybackEngine::Pause() { return SUCCESS; }
 
-int32_t AudioPlaybackEngine::Flush()
-{
-    return SUCCESS;
-}
+int32_t AudioPlaybackEngine::Flush() { return SUCCESS; }
 
-bool AudioPlaybackEngine::IsPlaybackEngineRunning() const noexcept
-{
-    return false;
+bool AudioPlaybackEngine::IsPlaybackEngineRunning() const noexcept {
+  return false;
 }
 } // namespace AudioStandard
 } // namespace OHOS

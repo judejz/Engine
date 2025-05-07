@@ -20,21 +20,21 @@
 
 namespace OHOS {
 namespace MultimediaPlugin {
-template<class K>
-struct PointerComparator {
-    bool operator()(K *lhs, K *rhs) const
-    {
-        if (lhs == nullptr || rhs == nullptr) {
-            return false;
-        }
-
-        return *lhs < *rhs;
+template <class K> struct PointerComparator {
+  bool operator()(K *lhs, K *rhs) const {
+    if (lhs == nullptr || rhs == nullptr) {
+      return false;
     }
+
+    return *lhs < *rhs;
+  }
 };
 
-template<class K, class T> using PointerKeyMap = std::map<K *, T, PointerComparator<K>>;
+template <class K, class T>
+using PointerKeyMap = std::map<K *, T, PointerComparator<K>>;
 
-template<class K, class T> using PointerKeyMultimap = std::multimap<K *, T, PointerComparator<K>>;
+template <class K, class T>
+using PointerKeyMultimap = std::multimap<K *, T, PointerComparator<K>>;
 } // namespace MultimediaPlugin
 } // namespace OHOS
 

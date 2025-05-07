@@ -22,31 +22,27 @@ namespace maplebe {
 
 class LocalSchedule : public BaseSchedule {
 public:
-    LocalSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cdAna, DataDepAnalysis &dda)
-        : BaseSchedule(mp, f, cdAna), intraDDA(dda)
-    {
-    }
-    ~LocalSchedule() override = default;
+  LocalSchedule(MemPool &mp, CGFunc &f, ControlDepAnalysis &cdAna,
+                DataDepAnalysis &dda)
+      : BaseSchedule(mp, f, cdAna), intraDDA(dda) {}
+  ~LocalSchedule() override = default;
 
-    std::string PhaseName() const
-    {
-        return "localschedule";
-    }
-    void Run() override;
-    bool CheckCondition(CDGRegion &region) const;
-    void DoLocalScheduleForRegion(CDGRegion &region);
-    using BaseSchedule::DoLocalSchedule;
-    void DoLocalSchedule(CDGNode &cdgNode);
+  std::string PhaseName() const { return "localschedule"; }
+  void Run() override;
+  bool CheckCondition(CDGRegion &region) const;
+  void DoLocalScheduleForRegion(CDGRegion &region);
+  using BaseSchedule::DoLocalSchedule;
+  void DoLocalSchedule(CDGNode &cdgNode);
 
 protected:
-    void InitInCDGNode(CDGNode &cdgNode);
-    virtual void FinishScheduling(CDGNode &cdgNode) = 0;
+  void InitInCDGNode(CDGNode &cdgNode);
+  virtual void FinishScheduling(CDGNode &cdgNode) = 0;
 
-    DataDepAnalysis &intraDDA;
+  DataDepAnalysis &intraDDA;
 };
 
 MAPLE_FUNC_PHASE_DECLARE_BEGIN(CgLocalSchedule, maplebe::CGFunc)
 MAPLE_FUNC_PHASE_DECLARE_END
-}  // namespace maplebe
+} // namespace maplebe
 
-#endif  // MAPLEBE_INCLUDE_CG_LOCAL_SCHEDULE_H
+#endif // MAPLEBE_INCLUDE_CG_LOCAL_SCHEDULE_H

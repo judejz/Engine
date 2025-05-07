@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
+#include "convert.h"
 #include "gtest/gtest.h"
 #include "rosen_text/text_style.h"
-#include "convert.h"
 
 using namespace testing;
 using namespace testing::ext;

@@ -16,8 +16,9 @@
 #ifndef GRAPHIC_RS_MATRIX_MOCK_H
 #define GRAPHIC_RS_MATRIX_MOCK_H
 
-#include "utils/matrix.h"
 #include <gmock/gmock.h>
+
+#include "utils/matrix.h"
 
 namespace OHOS {
 namespace Rosen {

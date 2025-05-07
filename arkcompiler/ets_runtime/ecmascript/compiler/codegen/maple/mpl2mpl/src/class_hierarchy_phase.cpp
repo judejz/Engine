@@ -15,15 +15,14 @@
 
 #include "class_hierarchy_phase.h"
 namespace maple {
-bool M2MKlassHierarchy::PhaseRun(maple::MIRModule &m)
-{
-    kh = GetPhaseMemPool()->New<KlassHierarchy>(&m, GetPhaseMemPool());
-    KlassHierarchy::traceFlag = Options::dumpPhase.compare(PhaseName()) == 0;
-    kh->BuildHierarchy();
-    kh->CountVirtualMethods();
-    if (KlassHierarchy::traceFlag) {
-        kh->Dump();
-    }
-    return true;
+bool M2MKlassHierarchy::PhaseRun(maple::MIRModule &m) {
+  kh = GetPhaseMemPool()->New<KlassHierarchy>(&m, GetPhaseMemPool());
+  KlassHierarchy::traceFlag = Options::dumpPhase.compare(PhaseName()) == 0;
+  kh->BuildHierarchy();
+  kh->CountVirtualMethods();
+  if (KlassHierarchy::traceFlag) {
+    kh->Dump();
+  }
+  return true;
 }
-}  // namespace maple
+} // namespace maple

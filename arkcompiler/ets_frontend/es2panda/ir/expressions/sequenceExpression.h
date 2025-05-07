@@ -20,41 +20,35 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class SequenceExpression : public Expression {
 public:
-    explicit SequenceExpression(ArenaVector<Expression *> &&sequence)
-        : Expression(AstNodeType::SEQUENCE_EXPRESSION), sequence_(std::move(sequence))
-    {
-    }
+  explicit SequenceExpression(ArenaVector<Expression *> &&sequence)
+      : Expression(AstNodeType::SEQUENCE_EXPRESSION),
+        sequence_(std::move(sequence)) {}
 
-    const ArenaVector<Expression *> &Sequence() const
-    {
-        return sequence_;
-    }
+  const ArenaVector<Expression *> &Sequence() const { return sequence_; }
 
-    ArenaVector<Expression *> &Sequence()
-    {
-        return sequence_;
-    }
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  ArenaVector<Expression *> &Sequence() { return sequence_; }
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    ArenaVector<Expression *> sequence_;
+  ArenaVector<Expression *> sequence_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

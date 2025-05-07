@@ -44,8 +44,7 @@ class ModuleConstantAnalyzer : public compiler::Analysis, public compiler::Graph
 public:
     explicit ModuleConstantAnalyzer(compiler::Graph *graph,
                                     const std::unordered_set<uint32_t> &const_local_export_slots,
-                                    ModuleConstantAnalysisResult &analysis_result,
-                                    const BytecodeOptIrInterface *iface);
+                                    ModuleConstantAnalysisResult &analysis_result, const BytecodeOptIrInterface *iface);
 
     NO_MOVE_SEMANTIC(ModuleConstantAnalyzer);
     NO_COPY_SEMANTIC(ModuleConstantAnalyzer);

@@ -17,6 +17,7 @@
 #define PICTUREIMPL_H
 
 #include "base_impl.h"
+
 #include "utils/data.h"
 
 namespace OHOS {

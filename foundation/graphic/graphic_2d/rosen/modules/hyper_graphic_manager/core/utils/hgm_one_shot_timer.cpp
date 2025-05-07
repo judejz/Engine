@@ -14,12 +14,14 @@
  */
 
 #include "hgm_one_shot_timer.h"
+
 #include <sstream>
+
 #include "hgm_log.h"
 namespace OHOS::Rosen {
 namespace {
 using namespace std::chrono_literals;
-using nsecs_t =  int64_t;
+using nsecs_t = int64_t;
 
 constexpr int64_t NS_TO_SECONDS = std::chrono::duration_cast<std::chrono::nanoseconds>(1s).count();
 constexpr auto ZERO = std::chrono::steady_clock::duration::zero();
@@ -40,15 +42,10 @@ void CalculateTimeoutTime(std::chrono::nanoseconds timestamp, timespec* spec)
 }
 } // namespace
 
-HgmOneShotTimer::HgmOneShotTimer(std::string name, const Interval& interval,
-    const ResetCallback& resetCallback, const ExpiredCallback& expiredCallback,
-    std::unique_ptr<ChronoSteadyClock> clock)
-    : clock_(std::move(clock)),
-      runner_(AppExecFwk::EventRunner::Create(name)),
-      name_(std::move(name)),
-      interval_(interval),
-      resetCallback_(resetCallback),
-      expiredCallback_(expiredCallback)
+HgmOneShotTimer::HgmOneShotTimer(std::string name, const Interval& interval, const ResetCallback& resetCallback,
+    const ExpiredCallback& expiredCallback, std::unique_ptr<ChronoSteadyClock> clock)
+    : clock_(std::move(clock)), runner_(AppExecFwk::EventRunner::Create(name)), name_(std::move(name)),
+      interval_(interval), resetCallback_(resetCallback), expiredCallback_(expiredCallback)
 {
     int result = sem_init(&semaphone_, 0, 0);
     HGM_LOGD("HgmOneShotTimer::sem_init result: %{public}d", result);
@@ -69,7 +66,7 @@ void HgmOneShotTimer::Start()
 {
     std::lock_guard<std::mutex> lock(startMutex_);
     if (handler_ != nullptr && handler_->IsIdle()) {
-        handler_->PostTask([this] () { Loop(); });
+        handler_->PostTask([this]() { Loop(); });
     }
 }
 

@@ -21,8 +21,8 @@
 #include "ecmascript/ecma_runtime_call_info.h"
 #include "ecmascript/frames.h"
 #include "ecmascript/js_function.h"
-#include "ecmascript/js_thread.h"
 #include "ecmascript/js_generator_object.h"
+#include "ecmascript/js_thread.h"
 #include "ecmascript/message_string.h"
 #include "ecmascript/method.h"
 #include "ecmascript/runtime_call_id.h"
@@ -36,93 +36,105 @@ namespace panda::ecmascript::x64 {
 //        method         - %rdx
 //        callField      - %rcx
 //        argc           - %r8
-//        argv           - %r9(<callTarget, newTarget, this> are at the beginning of argv)
-void AsmInterpreterCall::AsmInterpreterEntry(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(AsmInterpreterEntry));
-    Label target;
-    // push asm interpreter entry frame
-    size_t begin = __ GetCurrentPosition();
-    PushAsmInterpEntryFrame(assembler);
-    __ Callq(&target);
-    PopAsmInterpEntryFrame(assembler);
-    size_t end = __ GetCurrentPosition();
-    if ((end - begin) != FrameCompletionPos::X64EntryFrameDuration) {
-        LOG_COMPILER(FATAL) << (end - begin) << " != " << FrameCompletionPos::X64EntryFrameDuration
-                            << "This frame has been modified, and the offset EntryFrameDuration should be updated too.";
-    }
-    __ Ret();
+//        argv           - %r9(<callTarget, newTarget, this> are at the
+//        beginning of argv)
+void AsmInterpreterCall::AsmInterpreterEntry(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(AsmInterpreterEntry));
+  Label target;
+  // push asm interpreter entry frame
+  size_t begin = __ GetCurrentPosition();
+  PushAsmInterpEntryFrame(assembler);
+  __ Callq(&target);
+  PopAsmInterpEntryFrame(assembler);
+  size_t end = __ GetCurrentPosition();
+  if ((end - begin) != FrameCompletionPos::X64EntryFrameDuration) {
+    LOG_COMPILER(FATAL) << (end - begin)
+                        << " != " << FrameCompletionPos::X64EntryFrameDuration
+                        << "This frame has been modified, and the offset "
+                           "EntryFrameDuration should be updated too.";
+  }
+  __ Ret();
 
-    __ Bind(&target);
-    AsmInterpEntryDispatch(assembler);
+  __ Bind(&target);
+  AsmInterpEntryDispatch(assembler);
 }
 
 // Generate code for generator re-enter asm interpreter
 // c++ calling convention
 // Input: %rdi - glue
 //        %rsi - context(GeneratorContext)
-void AsmInterpreterCall::GeneratorReEnterAsmInterp(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(GeneratorReEnterAsmInterp));
-    Label target;
-    size_t begin = __ GetCurrentPosition();
-    PushAsmInterpEntryFrame(assembler);
-    __ Callq(&target);
-    PopAsmInterpEntryFrame(assembler);
-    size_t end = __ GetCurrentPosition();
-    if ((end - begin) != FrameCompletionPos::X64EntryFrameDuration) {
-        LOG_COMPILER(FATAL) << (end - begin) << " != " << FrameCompletionPos::X64EntryFrameDuration
-                            << "This frame has been modified, and the offset EntryFrameDuration should be updated too.";
-    }
-    __ Ret();
+void AsmInterpreterCall::GeneratorReEnterAsmInterp(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(GeneratorReEnterAsmInterp));
+  Label target;
+  size_t begin = __ GetCurrentPosition();
+  PushAsmInterpEntryFrame(assembler);
+  __ Callq(&target);
+  PopAsmInterpEntryFrame(assembler);
+  size_t end = __ GetCurrentPosition();
+  if ((end - begin) != FrameCompletionPos::X64EntryFrameDuration) {
+    LOG_COMPILER(FATAL) << (end - begin)
+                        << " != " << FrameCompletionPos::X64EntryFrameDuration
+                        << "This frame has been modified, and the offset "
+                           "EntryFrameDuration should be updated too.";
+  }
+  __ Ret();
 
-    __ Bind(&target);
-    GeneratorReEnterAsmInterpDispatch(assembler);
+  __ Bind(&target);
+  GeneratorReEnterAsmInterpDispatch(assembler);
 }
 
-void AsmInterpreterCall::GeneratorReEnterAsmInterpDispatch(ExtendedAssembler *assembler)
-{
-    Register glueRegister = __ GlueRegister();
-    Register contextRegister = rsi;
-    Register prevSpRegister = rbp;
+void AsmInterpreterCall::GeneratorReEnterAsmInterpDispatch(
+    ExtendedAssembler *assembler) {
+  Register glueRegister = __ GlueRegister();
+  Register contextRegister = rsi;
+  Register prevSpRegister = rbp;
 
-    Register callTargetRegister = r9;
-    Register methodRegister = rcx;
-    Register tempRegister = r11;  // can not be used to store any variable
-    Register opRegister = r8;  // can not be used to store any variable
-    __ Movq(Operand(rsi, GeneratorContext::GENERATOR_METHOD_OFFSET), callTargetRegister);
-    __ Movq(Operand(callTargetRegister, JSFunctionBase::METHOD_OFFSET), methodRegister);
+  Register callTargetRegister = r9;
+  Register methodRegister = rcx;
+  Register tempRegister = r11; // can not be used to store any variable
+  Register opRegister = r8;    // can not be used to store any variable
+  __ Movq(Operand(rsi, GeneratorContext::GENERATOR_METHOD_OFFSET),
+          callTargetRegister);
+  __ Movq(Operand(callTargetRegister, JSFunctionBase::METHOD_OFFSET),
+          methodRegister);
 
-    Label stackOverflow;
+  Label stackOverflow;
 
-    Register fpRegister = r10;
-    __ Movq(rsp, fpRegister);
-    Register nRegsRegister = rdx;
-    Register regsArrayRegister = r12;
-    Register thisRegister = r15;
-    // push context regs
-    __ Movl(Operand(rsi, GeneratorContext::GENERATOR_NREGS_OFFSET), nRegsRegister);
-    __ Movq(Operand(rsi, GeneratorContext::GENERATOR_THIS_OFFSET), thisRegister);
-    __ Movq(Operand(rsi, GeneratorContext::GENERATOR_REGS_ARRAY_OFFSET), regsArrayRegister);
-    __ Addq(TaggedArray::DATA_OFFSET, regsArrayRegister);
-    PushArgsWithArgvAndCheckStack(assembler, glueRegister, nRegsRegister, regsArrayRegister, tempRegister, opRegister,
-        &stackOverflow);
+  Register fpRegister = r10;
+  __ Movq(rsp, fpRegister);
+  Register nRegsRegister = rdx;
+  Register regsArrayRegister = r12;
+  Register thisRegister = r15;
+  // push context regs
+  __ Movl(Operand(rsi, GeneratorContext::GENERATOR_NREGS_OFFSET),
+          nRegsRegister);
+  __ Movq(Operand(rsi, GeneratorContext::GENERATOR_THIS_OFFSET), thisRegister);
+  __ Movq(Operand(rsi, GeneratorContext::GENERATOR_REGS_ARRAY_OFFSET),
+          regsArrayRegister);
+  __ Addq(TaggedArray::DATA_OFFSET, regsArrayRegister);
+  PushArgsWithArgvAndCheckStack(assembler, glueRegister, nRegsRegister,
+                                regsArrayRegister, tempRegister, opRegister,
+                                &stackOverflow);
 
-    // newSp
-    Register newSpRegister = r8;
-    __ Movq(rsp, newSpRegister);
+  // newSp
+  Register newSpRegister = r8;
+  __ Movq(rsp, newSpRegister);
 
-    // resume asm interp frame
-    Register pcRegister = r12;
-    PushGeneratorFrameState(assembler, prevSpRegister, fpRegister, callTargetRegister, thisRegister, methodRegister,
-        contextRegister, pcRegister, tempRegister);
+  // resume asm interp frame
+  Register pcRegister = r12;
+  PushGeneratorFrameState(assembler, prevSpRegister, fpRegister,
+                          callTargetRegister, thisRegister, methodRegister,
+                          contextRegister, pcRegister, tempRegister);
 
-    // call bc stub
-    DispatchCall(assembler, pcRegister, newSpRegister, callTargetRegister, methodRegister);
-    __ Bind(&stackOverflow);
-    {
-        ThrowStackOverflowExceptionAndReturn(assembler, glueRegister, fpRegister, tempRegister);
-    }
+  // call bc stub
+  DispatchCall(assembler, pcRegister, newSpRegister, callTargetRegister,
+               methodRegister);
+  __ Bind(&stackOverflow);
+  {
+    ThrowStackOverflowExceptionAndReturn(assembler, glueRegister, fpRegister,
+                                         tempRegister);
+  }
 }
 
 // Input: glue           - %rdi
@@ -130,222 +142,264 @@ void AsmInterpreterCall::GeneratorReEnterAsmInterpDispatch(ExtendedAssembler *as
 //        method         - %rdx
 //        callField      - %rcx
 //        argc           - %r8
-//        argv           - %r9(<callTarget, newTarget, this> are at the beginning of argv)
-//        prevSp         - %rbp
-void AsmInterpreterCall::AsmInterpEntryDispatch(ExtendedAssembler *assembler)
-{
-    Label notJSFunction;
-    Label callNativeEntry;
-    Label callJSFunctionEntry;
-    Label notCallable;
-    Register glueRegister = rdi;
-    Register callTargetRegister = rsi;
-    Register argvRegister = r9;
-    Register bitFieldRegister = r12;
-    Register tempRegister = r11;  // can not be used to store any variable
-    __ Movq(Operand(callTargetRegister, TaggedObject::HCLASS_OFFSET), tempRegister);  // hclass
-    __ Movq(Operand(tempRegister, JSHClass::BIT_FIELD_OFFSET), bitFieldRegister);
-    __ Cmpb(static_cast<int32_t>(JSType::JS_FUNCTION_FIRST), bitFieldRegister);
-    __ Jb(&notJSFunction);
-    __ Cmpb(static_cast<int32_t>(JSType::JS_FUNCTION_LAST), bitFieldRegister);
-    __ Jbe(&callJSFunctionEntry);
-    __ Bind(&notJSFunction);
-    {
-        __ Testq(static_cast<int64_t>(1ULL << JSHClass::CallableBit::START_BIT), bitFieldRegister);
-        __ Jz(&notCallable);
-        // fall through
-    }
-    __ Bind(&callNativeEntry);
-    CallNativeEntry(assembler);
-    __ Bind(&callJSFunctionEntry);
-    {
-        Register callFieldRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_FIELD);
-        __ Btq(MethodLiteral::IsNativeBit::START_BIT, callFieldRegister);
-        __ Jb(&callNativeEntry);
+//        argv           - %r9(<callTarget, newTarget, this> are at the
+//        beginning of argv) prevSp         - %rbp
+void AsmInterpreterCall::AsmInterpEntryDispatch(ExtendedAssembler *assembler) {
+  Label notJSFunction;
+  Label callNativeEntry;
+  Label callJSFunctionEntry;
+  Label notCallable;
+  Register glueRegister = rdi;
+  Register callTargetRegister = rsi;
+  Register argvRegister = r9;
+  Register bitFieldRegister = r12;
+  Register tempRegister = r11; // can not be used to store any variable
+  __ Movq(Operand(callTargetRegister, TaggedObject::HCLASS_OFFSET),
+          tempRegister); // hclass
+  __ Movq(Operand(tempRegister, JSHClass::BIT_FIELD_OFFSET), bitFieldRegister);
+  __ Cmpb(static_cast<int32_t>(JSType::JS_FUNCTION_FIRST), bitFieldRegister);
+  __ Jb(&notJSFunction);
+  __ Cmpb(static_cast<int32_t>(JSType::JS_FUNCTION_LAST), bitFieldRegister);
+  __ Jbe(&callJSFunctionEntry);
+  __ Bind(&notJSFunction);
+  {
+    __ Testq(static_cast<int64_t>(1ULL << JSHClass::CallableBit::START_BIT),
+             bitFieldRegister);
+    __ Jz(&notCallable);
+    // fall through
+  }
+  __ Bind(&callNativeEntry);
+  CallNativeEntry(assembler);
+  __ Bind(&callJSFunctionEntry);
+  {
+    Register callFieldRegister =
+        __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_FIELD);
+    __ Btq(MethodLiteral::IsNativeBit::START_BIT, callFieldRegister);
+    __ Jb(&callNativeEntry);
 
-        __ Leaq(Operand(argvRegister, NUM_MANDATORY_JSFUNC_ARGS * JSTaggedValue::TaggedTypeSize()),
+    __ Leaq(Operand(argvRegister, NUM_MANDATORY_JSFUNC_ARGS *
+                                      JSTaggedValue::TaggedTypeSize()),
             argvRegister);
-        JSCallCommonEntry(assembler, JSCallMode::CALL_ENTRY, FrameTransitionType::OTHER_TO_BASELINE_CHECK);
-    }
-    __ Bind(&notCallable);
-    {
-        __ Movq(glueRegister, rax);  // glue
-        __ Pushq(0);                 // argc
-        Register runtimeIdRegister = r12;
-        __ Movq(kungfu::RuntimeStubCSigns::ID_ThrowNotCallableException, runtimeIdRegister);
-        __ Pushq(runtimeIdRegister);  // runtimeId
-        Register trampolineIdRegister = r12;
-        Register trampolineRegister = r10;
-        __ Movq(kungfu::RuntimeStubCSigns::ID_CallRuntime, trampolineIdRegister);
-        __ Movq(Operand(rax, trampolineIdRegister, Times8, JSThread::GlueData::GetRTStubEntriesOffset(false)),
+    JSCallCommonEntry(assembler, JSCallMode::CALL_ENTRY,
+                      FrameTransitionType::OTHER_TO_BASELINE_CHECK);
+  }
+  __ Bind(&notCallable);
+  {
+    __ Movq(glueRegister, rax); // glue
+    __ Pushq(0);                // argc
+    Register runtimeIdRegister = r12;
+    __ Movq(kungfu::RuntimeStubCSigns::ID_ThrowNotCallableException,
+            runtimeIdRegister);
+    __ Pushq(runtimeIdRegister); // runtimeId
+    Register trampolineIdRegister = r12;
+    Register trampolineRegister = r10;
+    __ Movq(kungfu::RuntimeStubCSigns::ID_CallRuntime, trampolineIdRegister);
+    __ Movq(Operand(rax, trampolineIdRegister, Times8,
+                    JSThread::GlueData::GetRTStubEntriesOffset(false)),
             trampolineRegister);
-        __ Callq(trampolineRegister);
-        __ Addq(16, rsp);  // 16: skip argc and runtime_id
-        __ Ret();
+    __ Callq(trampolineRegister);
+    __ Addq(16, rsp); // 16: skip argc and runtime_id
+    __ Ret();
+  }
+}
+
+void AsmInterpreterCall::PushFrameState(
+    ExtendedAssembler *assembler, Register prevSpRegister, Register fpRegister,
+    Register callTargetRegister, Register thisRegister, Register methodRegister,
+    Register pcRegister, Register operatorRegister) {
+  __ Pushq(
+      static_cast<int32_t>(FrameType::ASM_INTERPRETER_FRAME)); // frame type
+  __ Pushq(prevSpRegister);                                    // prevSp
+  __ Movq(
+      Operand(methodRegister, Method::NATIVE_POINTER_OR_BYTECODE_ARRAY_OFFSET),
+      pcRegister);
+  __ Pushq(pcRegister); // pc
+  __ Pushq(fpRegister); // fp
+  __ Pushq(0);          // jumpSizeAfterCall
+  __ Movq(Operand(callTargetRegister, JSFunction::LEXICAL_ENV_OFFSET),
+          operatorRegister);
+  __ Pushq(operatorRegister);                   // env
+  __ Pushq(JSTaggedValue::Hole().GetRawData()); // acc
+  __ Pushq(thisRegister);                       // thisObj
+  __ Pushq(callTargetRegister);                 // callTarget
+}
+
+void AsmInterpreterCall::PushGeneratorFrameState(
+    ExtendedAssembler *assembler, Register prevSpRegister, Register fpRegister,
+    Register callTargetRegister, Register thisRegister, Register methodRegister,
+    Register contextRegister, Register pcRegister, Register operatorRegister) {
+  __ Pushq(
+      static_cast<int32_t>(FrameType::ASM_INTERPRETER_FRAME)); // frame type
+  __ Pushq(prevSpRegister);                                    // prevSp
+  __ Movq(
+      Operand(methodRegister, Method::NATIVE_POINTER_OR_BYTECODE_ARRAY_OFFSET),
+      pcRegister);
+  __ Movl(
+      Operand(contextRegister, GeneratorContext::GENERATOR_BC_OFFSET_OFFSET),
+      operatorRegister);
+  __ Addq(operatorRegister, pcRegister);
+  __ Pushq(pcRegister); // pc
+  __ Pushq(fpRegister); // fp
+  __ Pushq(0);          // jumpSizeAfterCall
+  __ Movq(
+      Operand(contextRegister, GeneratorContext::GENERATOR_LEXICALENV_OFFSET),
+      operatorRegister);
+  __ Pushq(operatorRegister); // env
+  __ Movq(Operand(contextRegister, GeneratorContext::GENERATOR_ACC_OFFSET),
+          operatorRegister);
+  __ Pushq(operatorRegister);   // acc
+  __ Pushq(thisRegister);       // thisObj
+  __ Pushq(callTargetRegister); // callTarget
+}
+
+void AsmInterpreterCall::PushAsmInterpEntryFrame(ExtendedAssembler *assembler) {
+  size_t begin = __ GetCurrentPosition();
+  if (!assembler->FromInterpreterHandler()) {
+    __ PushCppCalleeSaveRegisters();
+  }
+  Register fpRegister = r10;
+  __ Pushq(rdi);
+  __ PushAlignBytes();
+  __ Movq(Operand(rdi, JSThread::GlueData::GetLeaveFrameOffset(false)),
+          fpRegister);
+  // construct asm interpreter entry frame
+  __ Pushq(rbp);
+  __ Pushq(static_cast<int64_t>(FrameType::ASM_INTERPRETER_ENTRY_FRAME));
+  __ Pushq(fpRegister);
+  __ Pushq(0); // pc
+  if (!assembler->FromInterpreterHandler()) {
+    size_t end = __ GetCurrentPosition();
+    if ((end - begin) != FrameCompletionPos::X64CppToAsmInterp) {
+      LOG_COMPILER(FATAL) << (end - begin)
+                          << " != " << FrameCompletionPos::X64CppToAsmInterp
+                          << "This frame has been modified, and the offset "
+                             "CppToAsmInterp should be updated too.";
     }
+  }
+  __ Leaq(Operand(rsp, 3 * FRAME_SLOT_SIZE),
+          rbp); // 3: 24 means skip frame type, prevSp and pc
 }
 
-void AsmInterpreterCall::PushFrameState(ExtendedAssembler *assembler, Register prevSpRegister, Register fpRegister,
-    Register callTargetRegister, Register thisRegister, Register methodRegister, Register pcRegister,
-    Register operatorRegister)
-{
-    __ Pushq(static_cast<int32_t>(FrameType::ASM_INTERPRETER_FRAME));  // frame type
-    __ Pushq(prevSpRegister);                                          // prevSp
-    __ Movq(Operand(methodRegister, Method::NATIVE_POINTER_OR_BYTECODE_ARRAY_OFFSET), pcRegister);
-    __ Pushq(pcRegister);                                              // pc
-    __ Pushq(fpRegister);                                              // fp
-    __ Pushq(0);                                                       // jumpSizeAfterCall
-    __ Movq(Operand(callTargetRegister, JSFunction::LEXICAL_ENV_OFFSET), operatorRegister);
-    __ Pushq(operatorRegister);                                        // env
-    __ Pushq(JSTaggedValue::Hole().GetRawData());                      // acc
-    __ Pushq(thisRegister);                                            // thisObj
-    __ Pushq(callTargetRegister);                                      // callTarget
-}
-
-void AsmInterpreterCall::PushGeneratorFrameState(ExtendedAssembler *assembler, Register prevSpRegister,
-    Register fpRegister, Register callTargetRegister, Register thisRegister, Register methodRegister,
-    Register contextRegister, Register pcRegister, Register operatorRegister)
-{
-    __ Pushq(static_cast<int32_t>(FrameType::ASM_INTERPRETER_FRAME));  // frame type
-    __ Pushq(prevSpRegister);                                          // prevSp
-    __ Movq(Operand(methodRegister, Method::NATIVE_POINTER_OR_BYTECODE_ARRAY_OFFSET), pcRegister);
-    __ Movl(Operand(contextRegister, GeneratorContext::GENERATOR_BC_OFFSET_OFFSET), operatorRegister);
-    __ Addq(operatorRegister, pcRegister);
-    __ Pushq(pcRegister);                                              // pc
-    __ Pushq(fpRegister);                                              // fp
-    __ Pushq(0);                                                       // jumpSizeAfterCall
-    __ Movq(Operand(contextRegister, GeneratorContext::GENERATOR_LEXICALENV_OFFSET), operatorRegister);
-    __ Pushq(operatorRegister);                                        // env
-    __ Movq(Operand(contextRegister, GeneratorContext::GENERATOR_ACC_OFFSET), operatorRegister);
-    __ Pushq(operatorRegister);                                        // acc
-    __ Pushq(thisRegister);                                            // thisObj
-    __ Pushq(callTargetRegister);                                      // callTarget
-}
-
-void AsmInterpreterCall::PushAsmInterpEntryFrame(ExtendedAssembler *assembler)
-{
-    size_t begin = __ GetCurrentPosition();
-    if (!assembler->FromInterpreterHandler()) {
-        __ PushCppCalleeSaveRegisters();
+void AsmInterpreterCall::PopAsmInterpEntryFrame(ExtendedAssembler *assembler) {
+  __ Addq(8, rsp); // 8: skip pc
+  Register fpRegister = r10;
+  __ Popq(fpRegister);
+  __ Addq(FRAME_SLOT_SIZE, rsp); // 8: skip frame type
+  __ Popq(rbp);
+  __ PopAlignBytes();
+  __ Popq(rdi);
+  __ Movq(fpRegister,
+          Operand(rdi, JSThread::GlueData::GetLeaveFrameOffset(false)));
+  size_t begin = __ GetCurrentPosition();
+  if (!assembler->FromInterpreterHandler()) {
+    __ PopCppCalleeSaveRegisters();
+    size_t end = __ GetCurrentPosition();
+    if ((end - begin) != FrameCompletionPos::X64AsmInterpToCpp) {
+      LOG_COMPILER(FATAL) << (end - begin)
+                          << " != " << FrameCompletionPos::X64AsmInterpToCpp
+                          << "This frame has been modified, and the offset "
+                             "AsmInterpToCp should be updated too.";
     }
-    Register fpRegister = r10;
-    __ Pushq(rdi);
-    __ PushAlignBytes();
-    __ Movq(Operand(rdi, JSThread::GlueData::GetLeaveFrameOffset(false)), fpRegister);
-    // construct asm interpreter entry frame
-    __ Pushq(rbp);
-    __ Pushq(static_cast<int64_t>(FrameType::ASM_INTERPRETER_ENTRY_FRAME));
-    __ Pushq(fpRegister);
-    __ Pushq(0);    // pc
-    if (!assembler->FromInterpreterHandler()) {
-        size_t end = __ GetCurrentPosition();
-        if ((end - begin) != FrameCompletionPos::X64CppToAsmInterp) {
-            LOG_COMPILER(FATAL) << (end - begin) << " != " << FrameCompletionPos::X64CppToAsmInterp
-                                << "This frame has been modified, and the offset CppToAsmInterp should be updated too.";
-        }
-    }
-    __ Leaq(Operand(rsp, 3 * FRAME_SLOT_SIZE), rbp);  // 3: 24 means skip frame type, prevSp and pc
+  }
 }
 
-void AsmInterpreterCall::PopAsmInterpEntryFrame(ExtendedAssembler *assembler)
-{
-    __ Addq(8, rsp);   // 8: skip pc
-    Register fpRegister = r10;
-    __ Popq(fpRegister);
-    __ Addq(FRAME_SLOT_SIZE, rsp);  // 8: skip frame type
-    __ Popq(rbp);
-    __ PopAlignBytes();
-    __ Popq(rdi);
-    __ Movq(fpRegister, Operand(rdi, JSThread::GlueData::GetLeaveFrameOffset(false)));
-    size_t begin = __ GetCurrentPosition();
-    if (!assembler->FromInterpreterHandler()) {
-        __ PopCppCalleeSaveRegisters();
-        size_t end = __ GetCurrentPosition();
-        if ((end - begin) != FrameCompletionPos::X64AsmInterpToCpp) {
-            LOG_COMPILER(FATAL) << (end - begin) << " != " << FrameCompletionPos::X64AsmInterpToCpp
-                                << "This frame has been modified, and the offset AsmInterpToCp should be updated too.";
-        }
-    }
+void AsmInterpreterCall::GetDeclaredNumArgsFromCallField(
+    ExtendedAssembler *assembler, Register callFieldRegister,
+    Register declaredNumArgsRegister) {
+  __ Movq(callFieldRegister, declaredNumArgsRegister);
+  __ Shrq(MethodLiteral::NumArgsBits::START_BIT, declaredNumArgsRegister);
+  __ Andq(MethodLiteral::NumArgsBits::Mask() >>
+              MethodLiteral::NumArgsBits::START_BIT,
+          declaredNumArgsRegister);
 }
 
-void AsmInterpreterCall::GetDeclaredNumArgsFromCallField(ExtendedAssembler *assembler, Register callFieldRegister,
-    Register declaredNumArgsRegister)
-{
-    __ Movq(callFieldRegister, declaredNumArgsRegister);
-    __ Shrq(MethodLiteral::NumArgsBits::START_BIT, declaredNumArgsRegister);
-    __ Andq(MethodLiteral::NumArgsBits::Mask() >> MethodLiteral::NumArgsBits::START_BIT, declaredNumArgsRegister);
-}
-
-void AsmInterpreterCall::GetNumVregsFromCallField(ExtendedAssembler *assembler, Register callFieldRegister,
-    Register numVregsRegister)
-{
-    __ Movq(callFieldRegister, numVregsRegister);
-    __ Shrq(MethodLiteral::NumVregsBits::START_BIT, numVregsRegister);
-    __ Andq(MethodLiteral::NumVregsBits::Mask() >> MethodLiteral::NumVregsBits::START_BIT, numVregsRegister);
+void AsmInterpreterCall::GetNumVregsFromCallField(ExtendedAssembler *assembler,
+                                                  Register callFieldRegister,
+                                                  Register numVregsRegister) {
+  __ Movq(callFieldRegister, numVregsRegister);
+  __ Shrq(MethodLiteral::NumVregsBits::START_BIT, numVregsRegister);
+  __ Andq(MethodLiteral::NumVregsBits::Mask() >>
+              MethodLiteral::NumVregsBits::START_BIT,
+          numVregsRegister);
 }
 
 void AsmInterpreterCall::JSCallCommonEntry(ExtendedAssembler *assembler,
-    JSCallMode mode, FrameTransitionType type)
-{
-    Label stackOverflow;
-    Register glueRegister = __ GlueRegister();
-    Register fpRegister = __ AvailableRegister1();
-    Register callFieldRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_FIELD);
-    Register argcRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG0);
-    // save fp
-    __ Movq(rsp, fpRegister);
-    Register declaredNumArgsRegister = __ AvailableRegister2();
-    GetDeclaredNumArgsFromCallField(assembler, callFieldRegister, declaredNumArgsRegister);
+                                           JSCallMode mode,
+                                           FrameTransitionType type) {
+  Label stackOverflow;
+  Register glueRegister = __ GlueRegister();
+  Register fpRegister = __ AvailableRegister1();
+  Register callFieldRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_FIELD);
+  Register argcRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG0);
+  // save fp
+  __ Movq(rsp, fpRegister);
+  Register declaredNumArgsRegister = __ AvailableRegister2();
+  GetDeclaredNumArgsFromCallField(assembler, callFieldRegister,
+                                  declaredNumArgsRegister);
 
-    Label slowPathEntry;
-    Label fastPathEntry;
-    Label pushCallThis;
-    auto argc = kungfu::AssemblerModule::GetArgcFromJSCallMode(mode);
-    if (argc >= 0) {
-        __ Cmpq(argc, declaredNumArgsRegister);
-    } else {
-        __ Cmpq(argcRegister, declaredNumArgsRegister);
+  Label slowPathEntry;
+  Label fastPathEntry;
+  Label pushCallThis;
+  auto argc = kungfu::AssemblerModule::GetArgcFromJSCallMode(mode);
+  if (argc >= 0) {
+    __ Cmpq(argc, declaredNumArgsRegister);
+  } else {
+    __ Cmpq(argcRegister, declaredNumArgsRegister);
+  }
+  __ Jne(&slowPathEntry);
+  __ Bind(&fastPathEntry);
+  JSCallCommonFastPath(assembler, mode, &stackOverflow);
+  __ Bind(&pushCallThis);
+  PushCallThis(assembler, mode, &stackOverflow, type);
+  __ Bind(&slowPathEntry);
+  JSCallCommonSlowPath(assembler, mode, &fastPathEntry, &pushCallThis,
+                       &stackOverflow);
+
+  __ Bind(&stackOverflow);
+  if (kungfu::AssemblerModule::IsJumpToCallCommonEntry(mode)) {
+    __ Movq(fpRegister, rsp);
+    Register tempRegister = __ AvailableRegister1();
+    // only glue and acc are useful in exception handler
+    if (glueRegister != r13) {
+      __ Movq(glueRegister, r13);
     }
-    __ Jne(&slowPathEntry);
-    __ Bind(&fastPathEntry);
-    JSCallCommonFastPath(assembler, mode, &stackOverflow);
-    __ Bind(&pushCallThis);
-    PushCallThis(assembler, mode, &stackOverflow, type);
-    __ Bind(&slowPathEntry);
-    JSCallCommonSlowPath(assembler, mode, &fastPathEntry, &pushCallThis, &stackOverflow);
+    Register acc = rsi;
+    __ Movq(JSTaggedValue::VALUE_EXCEPTION, acc);
+    Register methodRegister =
+        __ CallDispatcherArgument(kungfu::CallDispatchInputs::METHOD);
+    Register callTargetRegister =
+        __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_TARGET);
+    // Reload pc to make sure stack trace is right
+    __ Movq(callTargetRegister, tempRegister);
+    __ Movq(Operand(methodRegister,
+                    Method::NATIVE_POINTER_OR_BYTECODE_ARRAY_OFFSET),
+            r12); // pc: r12
+    // Reload constpool and profileInfo to make sure gc map work normally
+    __ Movq(Operand(tempRegister, JSFunction::RAW_PROFILE_TYPE_INFO_OFFSET),
+            r14);
+    __ Movq(Operand(r14, ProfileTypeInfoCell::VALUE_OFFSET),
+            r14); // profileTypeInfo: r14
+    __ Movq(Operand(methodRegister, Method::CONSTANT_POOL_OFFSET),
+            rbx); // constantPool: rbx
 
-    __ Bind(&stackOverflow);
-    if (kungfu::AssemblerModule::IsJumpToCallCommonEntry(mode)) {
-        __ Movq(fpRegister, rsp);
-        Register tempRegister = __ AvailableRegister1();
-        // only glue and acc are useful in exception handler
-        if (glueRegister != r13) {
-            __ Movq(glueRegister, r13);
-        }
-        Register acc = rsi;
-        __ Movq(JSTaggedValue::VALUE_EXCEPTION, acc);
-        Register methodRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::METHOD);
-        Register callTargetRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_TARGET);
-        // Reload pc to make sure stack trace is right
-        __ Movq(callTargetRegister, tempRegister);
-        __ Movq(Operand(methodRegister, Method::NATIVE_POINTER_OR_BYTECODE_ARRAY_OFFSET), r12);  // pc: r12
-        // Reload constpool and profileInfo to make sure gc map work normally
-        __ Movq(Operand(tempRegister, JSFunction::RAW_PROFILE_TYPE_INFO_OFFSET), r14);
-        __ Movq(Operand(r14, ProfileTypeInfoCell::VALUE_OFFSET), r14);                 // profileTypeInfo: r14
-        __ Movq(Operand(methodRegister, Method::CONSTANT_POOL_OFFSET), rbx);           // constantPool: rbx
-
-        __ Movq(kungfu::BytecodeStubCSigns::ID_ThrowStackOverflowException, tempRegister);
-        __ Movq(Operand(glueRegister, tempRegister, Times8, JSThread::GlueData::GetBCStubEntriesOffset(false)),
+    __ Movq(kungfu::BytecodeStubCSigns::ID_ThrowStackOverflowException,
             tempRegister);
-        __ Jmp(tempRegister);
-    } else {
-        [[maybe_unused]] TempRegisterScope scope(assembler);
-        Register temp = __ TempRegister();
-        ThrowStackOverflowExceptionAndReturn(assembler, glueRegister, fpRegister, temp);
-    }
+    __ Movq(Operand(glueRegister, tempRegister, Times8,
+                    JSThread::GlueData::GetBCStubEntriesOffset(false)),
+            tempRegister);
+    __ Jmp(tempRegister);
+  } else {
+    [[maybe_unused]] TempRegisterScope scope(assembler);
+    Register temp = __ TempRegister();
+    ThrowStackOverflowExceptionAndReturn(assembler, glueRegister, fpRegister,
+                                         temp);
+  }
 }
 
-// void PushCallArgsxAndDispatch(uintptr_t glue, uintptr_t sp, uint64_t callTarget, uintptr_t method,
+// void PushCallArgsxAndDispatch(uintptr_t glue, uintptr_t sp, uint64_t
+// callTarget, uintptr_t method,
 //     uint64_t callField, ...)
 // GHC calling convention
 // Input1: for callarg0/1/2/3         Input2: for callrange
@@ -357,321 +411,346 @@ void AsmInterpreterCall::JSCallCommonEntry(ExtendedAssembler *assembler,
 // %rsi - arg0                        // %rsi - actualArgc
 // %rdi - arg1                        // %rdi - argv
 // %r8  - arg2
-void AsmInterpreterCall::PushCallThisRangeAndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallThisRangeAndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_WITH_ARGV, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::PushCallThisRangeAndDispatch(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallThisRangeAndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_WITH_ARGV,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::PushCallRangeAndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallRangeAndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::CALL_WITH_ARGV, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::PushCallRangeAndDispatch(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallRangeAndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::CALL_WITH_ARGV,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::PushCallNewAndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallNewAndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::CALL_CONSTRUCTOR_WITH_ARGV, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::PushCallNewAndDispatch(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallNewAndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::CALL_CONSTRUCTOR_WITH_ARGV,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::PushSuperCallAndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushSuperCallAndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::SUPER_CALL_WITH_ARGV, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::PushSuperCallAndDispatch(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushSuperCallAndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::SUPER_CALL_WITH_ARGV,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::PushCallArgs3AndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallArgs3AndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::CALL_ARG3, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::PushCallArgs3AndDispatch(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallArgs3AndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::CALL_ARG3,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::PushCallArgs2AndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallArgs2AndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::CALL_ARG2, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::PushCallArgs2AndDispatch(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallArgs2AndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::CALL_ARG2,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::PushCallArg1AndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallArg1AndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::CALL_ARG1, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::PushCallArg1AndDispatch(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallArg1AndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::CALL_ARG1,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::PushCallArg0AndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallArg0AndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::CALL_ARG0, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::PushCallArg0AndDispatch(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallArg0AndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::CALL_ARG0,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
-void AsmInterpreterCall::PushCallThisArg0AndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallThisArg0AndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG0, FrameTransitionType::OTHER_TO_OTHER);
-}
-
-void AsmInterpreterCall::PushCallThisArg1AndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallThisArg1AndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG1, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::PushCallThisArg0AndDispatch(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallThisArg0AndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG0,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::PushCallThisArgs2AndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallThisArgs2AndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG2, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::PushCallThisArg1AndDispatch(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallThisArg1AndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG1,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::PushCallThisArgs3AndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallThisArgs3AndDispatch));
-    JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG3, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::PushCallThisArgs2AndDispatch(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallThisArgs2AndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG2,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::JSCallCommonFastPath(ExtendedAssembler *assembler, JSCallMode mode, Label *stackOverflow)
-{
-    Register glueRegister = __ GlueRegister();
-    Register arg0 = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG0);
-    Register arg1 = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
-
-    Label pushCallThis;
-    auto argc = kungfu::AssemblerModule::GetArgcFromJSCallMode(mode);
-    // call range
-    if (argc < 0) {
-        Register argcRegister = arg0;
-        Register argvRegister = arg1;
-        __ Cmpq(0, argcRegister);
-        __ Jbe(&pushCallThis);
-        // fall through
-        {
-            [[maybe_unused]] TempRegisterScope scope(assembler);
-            Register opRegister = __ TempRegister();
-            Register op2Register = __ AvailableRegister2();
-            PushArgsWithArgvAndCheckStack(assembler, glueRegister, argcRegister, argvRegister, opRegister, op2Register,
-                stackOverflow);
-        }
-        __ Bind(&pushCallThis);
-    } else if (argc > 0) {
-        if (argc > 2) { // 2: call arg2
-            if (mode == JSCallMode::CALL_THIS_ARG3_WITH_RETURN) {
-                Register arg2 = __ CppJSCallAvailableRegister1();
-                __ Pushq(arg2);
-            } else {
-                Register arg2 = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG2);
-                __ Pushq(arg2);
-            }
-        }
-        if (argc > 1) {
-            __ Pushq(arg1);
-        }
-        if (argc > 0) {
-            __ Pushq(arg0);
-        }
-    }
+void AsmInterpreterCall::PushCallThisArgs3AndDispatch(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallThisArgs3AndDispatch));
+  JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG3,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::JSCallCommonSlowPath(ExtendedAssembler *assembler, JSCallMode mode,
-                                              Label *fastPathEntry, Label *pushCallThis, Label *stackOverflow)
-{
-    Register glueRegister = __ GlueRegister();
-    Register callFieldRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_FIELD);
-    Register argcRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG0);
-    Register arg0 = argcRegister;
-    Register arg1 = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
-    Label noExtraEntry;
-    Label pushArgsEntry;
+void AsmInterpreterCall::JSCallCommonFastPath(ExtendedAssembler *assembler,
+                                              JSCallMode mode,
+                                              Label *stackOverflow) {
+  Register glueRegister = __ GlueRegister();
+  Register arg0 = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG0);
+  Register arg1 = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
 
-    auto argc = kungfu::AssemblerModule::GetArgcFromJSCallMode(mode);
-    Register declaredNumArgsRegister = __ AvailableRegister2();
-    __ Testq(MethodLiteral::HaveExtraBit::Mask(), callFieldRegister);
-    __ Jz(&noExtraEntry);
-    // extra entry
+  Label pushCallThis;
+  auto argc = kungfu::AssemblerModule::GetArgcFromJSCallMode(mode);
+  // call range
+  if (argc < 0) {
+    Register argcRegister = arg0;
+    Register argvRegister = arg1;
+    __ Cmpq(0, argcRegister);
+    __ Jbe(&pushCallThis);
+    // fall through
     {
-        [[maybe_unused]] TempRegisterScope scope(assembler);
-        Register tempArgcRegister = __ TempRegister();
-        if (argc >= 0) {
-            __ PushArgc(argc, tempArgcRegister);
-        } else {
-            __ PushArgc(argcRegister, tempArgcRegister);
-        }
+      [[maybe_unused]] TempRegisterScope scope(assembler);
+      Register opRegister = __ TempRegister();
+      Register op2Register = __ AvailableRegister2();
+      PushArgsWithArgvAndCheckStack(assembler, glueRegister, argcRegister,
+                                    argvRegister, opRegister, op2Register,
+                                    stackOverflow);
     }
-    __ Bind(&noExtraEntry);
-    {
-        if (argc == 0) {
-            Register op1 = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
-            [[maybe_unused]] TempRegisterScope scope(assembler);
-            Register op2 = __ TempRegister();
-            PushUndefinedWithArgcAndCheckStack(assembler, glueRegister, declaredNumArgsRegister, op1, op2,
-                stackOverflow);
-            __ Jmp(fastPathEntry);
-            return;
-        }
-        [[maybe_unused]] TempRegisterScope scope(assembler);
-        Register diffRegister = __ TempRegister();
-        __ Movq(declaredNumArgsRegister, diffRegister);
-        if (argc >= 0) {
-            __ Subq(argc, diffRegister);
-        } else {
-            __ Subq(argcRegister, diffRegister);
-        }
-        __ Cmpq(0, diffRegister);
-        __ Jle(&pushArgsEntry);
-        PushUndefinedWithArgc(assembler, diffRegister);
-        __ Jmp(fastPathEntry);
+    __ Bind(&pushCallThis);
+  } else if (argc > 0) {
+    if (argc > 2) { // 2: call arg2
+      if (mode == JSCallMode::CALL_THIS_ARG3_WITH_RETURN) {
+        Register arg2 = __ CppJSCallAvailableRegister1();
+        __ Pushq(arg2);
+      } else {
+        Register arg2 =
+            __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG2);
+        __ Pushq(arg2);
+      }
     }
-    __ Bind(&pushArgsEntry);
-    __ Testq(MethodLiteral::HaveExtraBit::Mask(), callFieldRegister);
-    __ Jnz(fastPathEntry);
-    // arg1, declare must be 0
-    if (argc == 1) {
-        __ Jmp(pushCallThis);
-        return;
+    if (argc > 1) {
+      __ Pushq(arg1);
     }
-    // decalare < actual
-    __ Cmpq(0, declaredNumArgsRegister);
-    __ Je(pushCallThis);
-    if (argc < 0) {
-        Register argvRegister = arg1;
-        [[maybe_unused]] TempRegisterScope scope(assembler);
-        Register opRegister = __ TempRegister();
-        PushArgsWithArgvAndCheckStack(assembler, glueRegister, declaredNumArgsRegister, argvRegister, opRegister,
-            opRegister, stackOverflow);
-    } else if (argc > 0) {
-        Label pushArgs0;
-        if (argc > 2) { // 2: call arg2
-            // decalare is 2 or 1 now
-            __ Cmpq(1, declaredNumArgsRegister);
-            __ Je(&pushArgs0);
-            __ Pushq(arg1);
-        }
-        if (argc > 1) {
-            __ Bind(&pushArgs0);
-            // decalare is is 1 now
-            __ Pushq(arg0);
-        }
+    if (argc > 0) {
+      __ Pushq(arg0);
     }
+  }
+}
+
+void AsmInterpreterCall::JSCallCommonSlowPath(ExtendedAssembler *assembler,
+                                              JSCallMode mode,
+                                              Label *fastPathEntry,
+                                              Label *pushCallThis,
+                                              Label *stackOverflow) {
+  Register glueRegister = __ GlueRegister();
+  Register callFieldRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_FIELD);
+  Register argcRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG0);
+  Register arg0 = argcRegister;
+  Register arg1 = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
+  Label noExtraEntry;
+  Label pushArgsEntry;
+
+  auto argc = kungfu::AssemblerModule::GetArgcFromJSCallMode(mode);
+  Register declaredNumArgsRegister = __ AvailableRegister2();
+  __ Testq(MethodLiteral::HaveExtraBit::Mask(), callFieldRegister);
+  __ Jz(&noExtraEntry);
+  // extra entry
+  {
+    [[maybe_unused]] TempRegisterScope scope(assembler);
+    Register tempArgcRegister = __ TempRegister();
+    if (argc >= 0) {
+      __ PushArgc(argc, tempArgcRegister);
+    } else {
+      __ PushArgc(argcRegister, tempArgcRegister);
+    }
+  }
+  __ Bind(&noExtraEntry);
+  {
+    if (argc == 0) {
+      Register op1 =
+          __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
+      [[maybe_unused]] TempRegisterScope scope(assembler);
+      Register op2 = __ TempRegister();
+      PushUndefinedWithArgcAndCheckStack(assembler, glueRegister,
+                                         declaredNumArgsRegister, op1, op2,
+                                         stackOverflow);
+      __ Jmp(fastPathEntry);
+      return;
+    }
+    [[maybe_unused]] TempRegisterScope scope(assembler);
+    Register diffRegister = __ TempRegister();
+    __ Movq(declaredNumArgsRegister, diffRegister);
+    if (argc >= 0) {
+      __ Subq(argc, diffRegister);
+    } else {
+      __ Subq(argcRegister, diffRegister);
+    }
+    __ Cmpq(0, diffRegister);
+    __ Jle(&pushArgsEntry);
+    PushUndefinedWithArgc(assembler, diffRegister);
+    __ Jmp(fastPathEntry);
+  }
+  __ Bind(&pushArgsEntry);
+  __ Testq(MethodLiteral::HaveExtraBit::Mask(), callFieldRegister);
+  __ Jnz(fastPathEntry);
+  // arg1, declare must be 0
+  if (argc == 1) {
     __ Jmp(pushCallThis);
+    return;
+  }
+  // decalare < actual
+  __ Cmpq(0, declaredNumArgsRegister);
+  __ Je(pushCallThis);
+  if (argc < 0) {
+    Register argvRegister = arg1;
+    [[maybe_unused]] TempRegisterScope scope(assembler);
+    Register opRegister = __ TempRegister();
+    PushArgsWithArgvAndCheckStack(assembler, glueRegister,
+                                  declaredNumArgsRegister, argvRegister,
+                                  opRegister, opRegister, stackOverflow);
+  } else if (argc > 0) {
+    Label pushArgs0;
+    if (argc > 2) { // 2: call arg2
+      // decalare is 2 or 1 now
+      __ Cmpq(1, declaredNumArgsRegister);
+      __ Je(&pushArgs0);
+      __ Pushq(arg1);
+    }
+    if (argc > 1) {
+      __ Bind(&pushArgs0);
+      // decalare is is 1 now
+      __ Pushq(arg0);
+    }
+  }
+  __ Jmp(pushCallThis);
 }
 
-Register AsmInterpreterCall::GetThisRegsiter(ExtendedAssembler *assembler, JSCallMode mode, Register defaultRegister)
-{
-    switch (mode) {
-        case JSCallMode::CALL_GETTER:
-        case JSCallMode::CALL_THIS_ARG0:
-            return __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG0);
-        case JSCallMode::CALL_SETTER:
-        case JSCallMode::CALL_THIS_ARG1:
-            return __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
-        case JSCallMode::CALL_THIS_ARG2:
-        case JSCallMode::CALL_CONSTRUCTOR_WITH_ARGV:
-        case JSCallMode::CALL_THIS_WITH_ARGV:
-        case JSCallMode::SUPER_CALL_WITH_ARGV:
-        case JSCallMode::SUPER_CALL_SPREAD_WITH_ARGV:
-            return __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG2);
-        case JSCallMode::CALL_THIS_ARG3:
-            return __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG3);
-        case JSCallMode::CALL_ENTRY:
-        case JSCallMode::CALL_FROM_AOT: {
-            Register argvRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
-            __ Movq(Operand(argvRegister, -FRAME_SLOT_SIZE), defaultRegister);  // 8: this is just before the argv list
-            return defaultRegister;
-        }
-        case JSCallMode::CALL_THIS_ARG3_WITH_RETURN:
-            return __ CppJSCallAvailableRegister2();
-        case JSCallMode::CALL_THIS_ARG2_WITH_RETURN:
-        case JSCallMode::CALL_THIS_ARGV_WITH_RETURN: {
-            return __ CppJSCallAvailableRegister1();
-        }
-        default:
-            LOG_ECMA(FATAL) << "this branch is unreachable";
-            UNREACHABLE();
-    }
-    return rInvalid;
+Register AsmInterpreterCall::GetThisRegsiter(ExtendedAssembler *assembler,
+                                             JSCallMode mode,
+                                             Register defaultRegister) {
+  switch (mode) {
+  case JSCallMode::CALL_GETTER:
+  case JSCallMode::CALL_THIS_ARG0:
+    return __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG0);
+  case JSCallMode::CALL_SETTER:
+  case JSCallMode::CALL_THIS_ARG1:
+    return __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
+  case JSCallMode::CALL_THIS_ARG2:
+  case JSCallMode::CALL_CONSTRUCTOR_WITH_ARGV:
+  case JSCallMode::CALL_THIS_WITH_ARGV:
+  case JSCallMode::SUPER_CALL_WITH_ARGV:
+  case JSCallMode::SUPER_CALL_SPREAD_WITH_ARGV:
+    return __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG2);
+  case JSCallMode::CALL_THIS_ARG3:
+    return __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG3);
+  case JSCallMode::CALL_ENTRY:
+  case JSCallMode::CALL_FROM_AOT: {
+    Register argvRegister =
+        __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
+    __ Movq(Operand(argvRegister, -FRAME_SLOT_SIZE),
+            defaultRegister); // 8: this is just before the argv list
+    return defaultRegister;
+  }
+  case JSCallMode::CALL_THIS_ARG3_WITH_RETURN:
+    return __ CppJSCallAvailableRegister2();
+  case JSCallMode::CALL_THIS_ARG2_WITH_RETURN:
+  case JSCallMode::CALL_THIS_ARGV_WITH_RETURN: {
+    return __ CppJSCallAvailableRegister1();
+  }
+  default:
+    LOG_ECMA(FATAL) << "this branch is unreachable";
+    UNREACHABLE();
+  }
+  return rInvalid;
 }
 
-Register AsmInterpreterCall::GetNewTargetRegsiter(ExtendedAssembler *assembler, JSCallMode mode,
-                                                  Register defaultRegister)
-{
-    switch (mode) {
-        case JSCallMode::CALL_CONSTRUCTOR_WITH_ARGV:
-        case JSCallMode::CALL_THIS_WITH_ARGV:
-            return __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_TARGET);
-        case JSCallMode::SUPER_CALL_WITH_ARGV:
-        case JSCallMode::SUPER_CALL_SPREAD_WITH_ARGV:
-            return __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG3);
-        case JSCallMode::CALL_FROM_AOT:
-        case JSCallMode::CALL_ENTRY: {
-            Register argvRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
-            // -2: new Target offset
-            __ Movq(Operand(argvRegister, -2 * FRAME_SLOT_SIZE), defaultRegister);
-            return defaultRegister;
-        }
-        default:
-            LOG_ECMA(FATAL) << "this branch is unreachable";
-            UNREACHABLE();
-    }
-    return rInvalid;
+Register AsmInterpreterCall::GetNewTargetRegsiter(ExtendedAssembler *assembler,
+                                                  JSCallMode mode,
+                                                  Register defaultRegister) {
+  switch (mode) {
+  case JSCallMode::CALL_CONSTRUCTOR_WITH_ARGV:
+  case JSCallMode::CALL_THIS_WITH_ARGV:
+    return __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_TARGET);
+  case JSCallMode::SUPER_CALL_WITH_ARGV:
+  case JSCallMode::SUPER_CALL_SPREAD_WITH_ARGV:
+    return __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG3);
+  case JSCallMode::CALL_FROM_AOT:
+  case JSCallMode::CALL_ENTRY: {
+    Register argvRegister =
+        __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
+    // -2: new Target offset
+    __ Movq(Operand(argvRegister, -2 * FRAME_SLOT_SIZE), defaultRegister);
+    return defaultRegister;
+  }
+  default:
+    LOG_ECMA(FATAL) << "this branch is unreachable";
+    UNREACHABLE();
+  }
+  return rInvalid;
 }
 
 // Input: %r14 - callField
 //        %rdi - argv
 void AsmInterpreterCall::PushCallThis(ExtendedAssembler *assembler,
-    JSCallMode mode, Label *stackOverflow, FrameTransitionType type)
-{
-    Register callFieldRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_FIELD);
-    Register callTargetRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_TARGET);
-    Register thisRegister = __ AvailableRegister2();
+                                      JSCallMode mode, Label *stackOverflow,
+                                      FrameTransitionType type) {
+  Register callFieldRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_FIELD);
+  Register callTargetRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_TARGET);
+  Register thisRegister = __ AvailableRegister2();
 
-    Label pushVregs;
-    Label pushNewTarget;
-    Label pushCallTarget;
-    bool haveThis = kungfu::AssemblerModule::JSModeHaveThisArg(mode);
-    bool haveNewTarget = kungfu::AssemblerModule::JSModeHaveNewTargetArg(mode);
-    if (!haveThis) {
-        __ Movq(JSTaggedValue::VALUE_UNDEFINED, thisRegister);  // default this: undefined
-    } else {
-        Register thisArgRegister = GetThisRegsiter(assembler, mode, thisRegister);
-        if (thisRegister != thisArgRegister) {
-            __ Movq(thisArgRegister, thisRegister);
-        }
+  Label pushVregs;
+  Label pushNewTarget;
+  Label pushCallTarget;
+  bool haveThis = kungfu::AssemblerModule::JSModeHaveThisArg(mode);
+  bool haveNewTarget = kungfu::AssemblerModule::JSModeHaveNewTargetArg(mode);
+  if (!haveThis) {
+    __ Movq(JSTaggedValue::VALUE_UNDEFINED,
+            thisRegister); // default this: undefined
+  } else {
+    Register thisArgRegister = GetThisRegsiter(assembler, mode, thisRegister);
+    if (thisRegister != thisArgRegister) {
+      __ Movq(thisArgRegister, thisRegister);
     }
-    __ Testb(CALL_TYPE_MASK, callFieldRegister);
+  }
+  __ Testb(CALL_TYPE_MASK, callFieldRegister);
+  __ Jz(&pushVregs);
+  // fall through
+  __ Testq(MethodLiteral::HaveThisBit::Mask(), callFieldRegister);
+  __ Jz(&pushNewTarget);
+  // push this
+  if (!haveThis) {
+    __ Pushq(JSTaggedValue::Undefined().GetRawData());
+  } else {
+    __ Pushq(thisRegister);
+  }
+  // fall through
+  __ Bind(&pushNewTarget);
+  {
+    __ Testq(MethodLiteral::HaveNewTargetBit::Mask(), callFieldRegister);
+    __ Jz(&pushCallTarget);
+    if (!haveNewTarget) {
+      __ Pushq(JSTaggedValue::Undefined().GetRawData());
+    } else {
+      [[maybe_unused]] TempRegisterScope scope(assembler);
+      Register defaultRegister = __ TempRegister();
+      Register newTargetRegister =
+          GetNewTargetRegsiter(assembler, mode, defaultRegister);
+      __ Pushq(newTargetRegister);
+    }
+  }
+  // fall through
+  __ Bind(&pushCallTarget);
+  {
+    __ Testq(MethodLiteral::HaveFuncBit::Mask(), callFieldRegister);
     __ Jz(&pushVregs);
-    // fall through
-    __ Testq(MethodLiteral::HaveThisBit::Mask(), callFieldRegister);
-    __ Jz(&pushNewTarget);
-    // push this
-    if (!haveThis) {
-        __ Pushq(JSTaggedValue::Undefined().GetRawData());
-    } else {
-        __ Pushq(thisRegister);
-    }
-    // fall through
-    __ Bind(&pushNewTarget);
-    {
-        __ Testq(MethodLiteral::HaveNewTargetBit::Mask(), callFieldRegister);
-        __ Jz(&pushCallTarget);
-        if (!haveNewTarget) {
-            __ Pushq(JSTaggedValue::Undefined().GetRawData());
-        } else {
-            [[maybe_unused]] TempRegisterScope scope(assembler);
-            Register defaultRegister = __ TempRegister();
-            Register newTargetRegister = GetNewTargetRegsiter(assembler, mode, defaultRegister);
-            __ Pushq(newTargetRegister);
-        }
-    }
-    // fall through
-    __ Bind(&pushCallTarget);
-    {
-        __ Testq(MethodLiteral::HaveFuncBit::Mask(), callFieldRegister);
-        __ Jz(&pushVregs);
-        __ Pushq(callTargetRegister);
-    }
-    // fall through
-    __ Bind(&pushVregs);
-    {
-        PushVregs(assembler, stackOverflow, type);
-    }
+    __ Pushq(callTargetRegister);
+  }
+  // fall through
+  __ Bind(&pushVregs);
+  { PushVregs(assembler, stackOverflow, type); }
 }
 
 // Input: %rbp - sp
@@ -681,281 +760,306 @@ void AsmInterpreterCall::PushCallThis(ExtendedAssembler *assembler,
 //        %rdx - jumpSizeAfterCall
 //        %r10 - fp
 void AsmInterpreterCall::PushVregs(ExtendedAssembler *assembler,
-    Label *stackOverflow, FrameTransitionType type)
-{
-    Register glueRegister = __ GlueRegister();
-    Register prevSpRegister = rbp;
-    Register callTargetRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_TARGET);
-    Register methodRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::METHOD);
-    Register callFieldRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_FIELD);
-    Register fpRegister = __ AvailableRegister1();
-    Register thisRegister = __ AvailableRegister2();
+                                   Label *stackOverflow,
+                                   FrameTransitionType type) {
+  Register glueRegister = __ GlueRegister();
+  Register prevSpRegister = rbp;
+  Register callTargetRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_TARGET);
+  Register methodRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::METHOD);
+  Register callFieldRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_FIELD);
+  Register fpRegister = __ AvailableRegister1();
+  Register thisRegister = __ AvailableRegister2();
 
-    Label pushFrameState;
+  Label pushFrameState;
 
-    [[maybe_unused]] TempRegisterScope scope(assembler);
-    Register tempRegister = __ TempRegister();
-    // args register can reused now.
-    Register pcRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG0);
-    Register numVregsRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
-    GetNumVregsFromCallField(assembler, callFieldRegister, numVregsRegister);
-    __ Cmpq(0, numVregsRegister);
-    __ Jz(&pushFrameState);
-    Register temp2Register = __ CallDispatcherArgument(kungfu::CallDispatchInputs::CALL_FIELD);  // reuse
-    PushUndefinedWithArgcAndCheckStack(assembler, glueRegister, numVregsRegister, tempRegister, temp2Register,
-        stackOverflow);
-    // fall through
-    Register newSpRegister = __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
-    __ Bind(&pushFrameState);
-    {
-        StackOverflowCheck(assembler, glueRegister, numVregsRegister, tempRegister, temp2Register, stackOverflow);
-        __ Movq(rsp, newSpRegister);
+  [[maybe_unused]] TempRegisterScope scope(assembler);
+  Register tempRegister = __ TempRegister();
+  // args register can reused now.
+  Register pcRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG0);
+  Register numVregsRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
+  GetNumVregsFromCallField(assembler, callFieldRegister, numVregsRegister);
+  __ Cmpq(0, numVregsRegister);
+  __ Jz(&pushFrameState);
+  Register temp2Register = __ CallDispatcherArgument(
+      kungfu::CallDispatchInputs::CALL_FIELD); // reuse
+  PushUndefinedWithArgcAndCheckStack(assembler, glueRegister, numVregsRegister,
+                                     tempRegister, temp2Register,
+                                     stackOverflow);
+  // fall through
+  Register newSpRegister =
+      __ CallDispatcherArgument(kungfu::CallDispatchInputs::ARG1);
+  __ Bind(&pushFrameState);
+  {
+    StackOverflowCheck(assembler, glueRegister, numVregsRegister, tempRegister,
+                       temp2Register, stackOverflow);
+    __ Movq(rsp, newSpRegister);
 
-        PushFrameState(assembler, prevSpRegister, fpRegister,
-            callTargetRegister, thisRegister, methodRegister, pcRegister, tempRegister);
+    PushFrameState(assembler, prevSpRegister, fpRegister, callTargetRegister,
+                   thisRegister, methodRegister, pcRegister, tempRegister);
+  }
+  if (type == FrameTransitionType::OTHER_TO_BASELINE_CHECK ||
+      type == FrameTransitionType::BASELINE_TO_BASELINE_CHECK) {
+    __ Movq(Operand(callTargetRegister, JSFunction::BASELINECODE_OFFSET),
+            tempRegister);
+    Label baselineCodeUndefined;
+    __ Cmpq(JSTaggedValue::Undefined().GetRawData(), tempRegister);
+    __ Je(&baselineCodeUndefined);
+
+    // check is compiling
+    __ Cmpq(JSTaggedValue::Hole().GetRawData(), tempRegister);
+    __ Je(&baselineCodeUndefined);
+
+    Label stackAligned;
+    // align 16 bytes
+    __ Testq(15, rsp); // 15: low 4 bits must be 0b0000
+    __ Jz(&stackAligned);
+    __ PushAlignBytes();
+    __ Bind(&stackAligned);
+
+    __ Movq(Operand(tempRegister, MachineCode::FUNCADDR_OFFSET), tempRegister);
+    if (glueRegister != r13) {
+      __ Movq(glueRegister, r13);
     }
-    if (type == FrameTransitionType::OTHER_TO_BASELINE_CHECK ||
-        type == FrameTransitionType::BASELINE_TO_BASELINE_CHECK) {
-        __ Movq(Operand(callTargetRegister, JSFunction::BASELINECODE_OFFSET), tempRegister);
-        Label baselineCodeUndefined;
-        __ Cmpq(JSTaggedValue::Undefined().GetRawData(), tempRegister);
-        __ Je(&baselineCodeUndefined);
-
-        // check is compiling
-        __ Cmpq(JSTaggedValue::Hole().GetRawData(), tempRegister);
-        __ Je(&baselineCodeUndefined);
-
-        Label stackAligned;
-        // align 16 bytes
-        __ Testq(15, rsp);  // 15: low 4 bits must be 0b0000
-        __ Jz(&stackAligned);
-        __ PushAlignBytes();
-        __ Bind(&stackAligned);
-
-        __ Movq(Operand(tempRegister, MachineCode::FUNCADDR_OFFSET), tempRegister);
-        if (glueRegister != r13) {
-            __ Movq(glueRegister, r13);
-        }
-        if (methodRegister != rbx) {
-            __ Movq(methodRegister, rbx);
-        }
-        const int32_t pcOffsetFromSP = -24; // -24: 3 slots, frameType, prevFrame, pc
-        Register temp3Register = r10;
-        __ Movabs(std::numeric_limits<uint64_t>::max(), temp3Register);
-        __ Movq(temp3Register, Operand(newSpRegister, pcOffsetFromSP));
-        __ Movq(newSpRegister, rbp);
-        __ Jmp(tempRegister);
-
-        __ Bind(&baselineCodeUndefined);
+    if (methodRegister != rbx) {
+      __ Movq(methodRegister, rbx);
     }
-    DispatchCall(assembler, pcRegister, newSpRegister, callTargetRegister, methodRegister);
+    const int32_t pcOffsetFromSP =
+        -24; // -24: 3 slots, frameType, prevFrame, pc
+    Register temp3Register = r10;
+    __ Movabs(std::numeric_limits<uint64_t>::max(), temp3Register);
+    __ Movq(temp3Register, Operand(newSpRegister, pcOffsetFromSP));
+    __ Movq(newSpRegister, rbp);
+    __ Jmp(tempRegister);
+
+    __ Bind(&baselineCodeUndefined);
+  }
+  DispatchCall(assembler, pcRegister, newSpRegister, callTargetRegister,
+               methodRegister);
 }
 
 // Input: %r13 - glue
 //        %rbp - sp
 //        %r12 - callTarget
 //        %rbx - method
-void AsmInterpreterCall::DispatchCall(ExtendedAssembler *assembler, Register pcRegister,
-    Register newSpRegister, Register callTargetRegister, Register methodRegister, Register accRegister)
-{
-    Register glueRegister = __ GlueRegister();
-    Label dispatchCall;
-    // align 16 bytes
-    __ Testq(15, rsp);  // 15: low 4 bits must be 0b0000
-    __ Jnz(&dispatchCall);
-    __ PushAlignBytes();
-    __ Bind(&dispatchCall);
-    // profileTypeInfo: r14
-    __ Movq(Operand(callTargetRegister, JSFunction::RAW_PROFILE_TYPE_INFO_OFFSET), r14);
-    __ Movq(Operand(r14, ProfileTypeInfoCell::VALUE_OFFSET), r14);
-    // glue may rdi
-    if (glueRegister != r13) {
-        __ Movq(glueRegister, r13);
-    }
-    // sp: rbp
-    __ Movq(newSpRegister, rbp);
-    // hotnessCounter: rdi
-    __ Movzwq(Operand(methodRegister, Method::LITERAL_INFO_OFFSET), rdi);
-    // constantPool: rbx
-    __ Movq(Operand(methodRegister, Method::CONSTANT_POOL_OFFSET), rbx);
-    // pc: r12
-    if (pcRegister != r12) {
-        __ Movq(pcRegister, r12);
-    }
+void AsmInterpreterCall::DispatchCall(ExtendedAssembler *assembler,
+                                      Register pcRegister,
+                                      Register newSpRegister,
+                                      Register callTargetRegister,
+                                      Register methodRegister,
+                                      Register accRegister) {
+  Register glueRegister = __ GlueRegister();
+  Label dispatchCall;
+  // align 16 bytes
+  __ Testq(15, rsp); // 15: low 4 bits must be 0b0000
+  __ Jnz(&dispatchCall);
+  __ PushAlignBytes();
+  __ Bind(&dispatchCall);
+  // profileTypeInfo: r14
+  __ Movq(Operand(callTargetRegister, JSFunction::RAW_PROFILE_TYPE_INFO_OFFSET),
+          r14);
+  __ Movq(Operand(r14, ProfileTypeInfoCell::VALUE_OFFSET), r14);
+  // glue may rdi
+  if (glueRegister != r13) {
+    __ Movq(glueRegister, r13);
+  }
+  // sp: rbp
+  __ Movq(newSpRegister, rbp);
+  // hotnessCounter: rdi
+  __ Movzwq(Operand(methodRegister, Method::LITERAL_INFO_OFFSET), rdi);
+  // constantPool: rbx
+  __ Movq(Operand(methodRegister, Method::CONSTANT_POOL_OFFSET), rbx);
+  // pc: r12
+  if (pcRegister != r12) {
+    __ Movq(pcRegister, r12);
+  }
 
-    Register bcIndexRegister = rax;
-    Register tempRegister = __ AvailableRegister1();
-    __ Movzbq(Operand(pcRegister, 0), bcIndexRegister);
-    // acc: rsi
-    if (accRegister != rInvalid) {
-        ASSERT(accRegister == rsi);
-    } else {
-        __ Movq(JSTaggedValue::Hole().GetRawData(), rsi);
-    }
-    __ Movq(Operand(r13, bcIndexRegister, Times8, JSThread::GlueData::GetBCStubEntriesOffset(false)), tempRegister);
-    __ Jmp(tempRegister);
+  Register bcIndexRegister = rax;
+  Register tempRegister = __ AvailableRegister1();
+  __ Movzbq(Operand(pcRegister, 0), bcIndexRegister);
+  // acc: rsi
+  if (accRegister != rInvalid) {
+    ASSERT(accRegister == rsi);
+  } else {
+    __ Movq(JSTaggedValue::Hole().GetRawData(), rsi);
+  }
+  __ Movq(Operand(r13, bcIndexRegister, Times8,
+                  JSThread::GlueData::GetBCStubEntriesOffset(false)),
+          tempRegister);
+  __ Jmp(tempRegister);
 }
 
-// uint64_t PushCallRangeAndDispatchNative(uintptr_t glue, uint32_t argc, JSTaggedType calltarget, uintptr_t argv[])
-// c++ calling convention call js function
-// Input: %rdi - glue
+// uint64_t PushCallRangeAndDispatchNative(uintptr_t glue, uint32_t argc,
+// JSTaggedType calltarget, uintptr_t argv[]) c++ calling convention call js
+// function Input: %rdi - glue
 //        %rsi - nativeCode
 //        %rdx - func
 //        %rcx - thisValue
 //        %r8  - argc
 //        %r9  - argV (...)
-void AsmInterpreterCall::PushCallRangeAndDispatchNative(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallRangeAndDispatchNative));
-    CallNativeWithArgv(assembler, false);
+void AsmInterpreterCall::PushCallRangeAndDispatchNative(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallRangeAndDispatchNative));
+  CallNativeWithArgv(assembler, false);
 }
 
-void AsmInterpreterCall::PushCallNewAndDispatchNative(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallNewAndDispatchNative));
-    CallNativeWithArgv(assembler, true);
+void AsmInterpreterCall::PushCallNewAndDispatchNative(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallNewAndDispatchNative));
+  CallNativeWithArgv(assembler, true);
 }
 
-void AsmInterpreterCall::PushNewTargetAndDispatchNative(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushNewTargetAndDispatchNative));
-    CallNativeWithArgv(assembler, true, true);
+void AsmInterpreterCall::PushNewTargetAndDispatchNative(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushNewTargetAndDispatchNative));
+  CallNativeWithArgv(assembler, true, true);
 }
 
-void AsmInterpreterCall::CallNativeWithArgv(ExtendedAssembler *assembler, bool callNew, bool hasNewTarget)
-{
-    Register glue = rdi;
-    Register nativeCode = rsi;
-    Register func = rdx;
-    Register thisValue = rcx;
-    Register numArgs = r8;
-    Register stackArgs = r9;
-    Register temporary = rax;
-    Register temporary2 = r11;
-    Register opNumArgs = r10;
-    Label aligned;
-    Label pushThis;
-    Label stackOverflow;
+void AsmInterpreterCall::CallNativeWithArgv(ExtendedAssembler *assembler,
+                                            bool callNew, bool hasNewTarget) {
+  Register glue = rdi;
+  Register nativeCode = rsi;
+  Register func = rdx;
+  Register thisValue = rcx;
+  Register numArgs = r8;
+  Register stackArgs = r9;
+  Register temporary = rax;
+  Register temporary2 = r11;
+  Register opNumArgs = r10;
+  Label aligned;
+  Label pushThis;
+  Label stackOverflow;
 
-    bool isFrameComplete = PushBuiltinFrame(assembler, glue, FrameType::BUILTIN_FRAME_WITH_ARGV);
+  bool isFrameComplete =
+      PushBuiltinFrame(assembler, glue, FrameType::BUILTIN_FRAME_WITH_ARGV);
 
-    __ Push(numArgs);
-    __ Cmpq(0, numArgs);
-    __ Jz(&pushThis);
-    __ Movq(numArgs, opNumArgs);
-    PushArgsWithArgvAndCheckStack(assembler, glue, opNumArgs, stackArgs, temporary, temporary2, &stackOverflow);
+  __ Push(numArgs);
+  __ Cmpq(0, numArgs);
+  __ Jz(&pushThis);
+  __ Movq(numArgs, opNumArgs);
+  PushArgsWithArgvAndCheckStack(assembler, glue, opNumArgs, stackArgs,
+                                temporary, temporary2, &stackOverflow);
 
-    __ Bind(&pushThis);
-    __ Push(thisValue);
-    // new.target
-    if (callNew) {
-        if (hasNewTarget) {
-            Register newTarget = r12;
-            // 5: skip frame type, numArgs, func, newTarget and this
-            __ Movq(Operand(rsp, numArgs, Times8, 5 * FRAME_SLOT_SIZE), newTarget);
-            __ Pushq(newTarget);
-        } else {
-            __ Pushq(func);
-        }
+  __ Bind(&pushThis);
+  __ Push(thisValue);
+  // new.target
+  if (callNew) {
+    if (hasNewTarget) {
+      Register newTarget = r12;
+      // 5: skip frame type, numArgs, func, newTarget and this
+      __ Movq(Operand(rsp, numArgs, Times8, 5 * FRAME_SLOT_SIZE), newTarget);
+      __ Pushq(newTarget);
     } else {
-        __ Pushq(JSTaggedValue::Undefined().GetRawData());
+      __ Pushq(func);
     }
-    __ Pushq(func);
-    if (!isFrameComplete) {
-        // 5: skip frame type, numArgs, func, newTarget and this
-        __ Leaq(Operand(rsp, numArgs, Times8, 5 * FRAME_SLOT_SIZE), rbp);
-    }
-    __ Movq(rsp, stackArgs);
+  } else {
+    __ Pushq(JSTaggedValue::Undefined().GetRawData());
+  }
+  __ Pushq(func);
+  if (!isFrameComplete) {
+    // 5: skip frame type, numArgs, func, newTarget and this
+    __ Leaq(Operand(rsp, numArgs, Times8, 5 * FRAME_SLOT_SIZE), rbp);
+  }
+  __ Movq(rsp, stackArgs);
 
-    // push argc
-    __ Addl(NUM_MANDATORY_JSFUNC_ARGS, numArgs);
-    __ Pushq(numArgs);
-    // push thread
-    __ Pushq(glue);
-    // EcmaRuntimeCallInfo
-    __ Movq(rsp, rdi);
+  // push argc
+  __ Addl(NUM_MANDATORY_JSFUNC_ARGS, numArgs);
+  __ Pushq(numArgs);
+  // push thread
+  __ Pushq(glue);
+  // EcmaRuntimeCallInfo
+  __ Movq(rsp, rdi);
 
-    __ Testq(0xf, rsp);  // 0xf: 0x1111
-    __ Jz(&aligned, Distance::Near);
+  __ Testq(0xf, rsp); // 0xf: 0x1111
+  __ Jz(&aligned, Distance::Near);
+  __ PushAlignBytes();
+
+  __ Bind(&aligned);
+  CallNativeInternal(assembler, nativeCode);
+  __ Ret();
+
+  __ Bind(&stackOverflow);
+  {
+    Label aligneThrow;
+    __ Movq(Operand(glue, JSThread::GlueData::GetLeaveFrameOffset(false)), rsp);
+    __ Pushq(static_cast<int32_t>(
+        FrameType::BUILTIN_FRAME_WITH_ARGV_STACK_OVER_FLOW_FRAME)); // frame
+                                                                    // type
+    __ Pushq(0);                                                    // argc
+    __ Pushq(JSTaggedValue::VALUE_UNDEFINED);                       // this
+    __ Pushq(JSTaggedValue::VALUE_UNDEFINED);                       // newTarget
+    __ Pushq(JSTaggedValue::VALUE_UNDEFINED); // callTarget
+    // 5: skip frame type, argc, this, newTarget and callTarget
+    // +----------------------------------------------------------------+ <----
+    // rbp = rsp + 5 * frame_slot_size |     FrameType =
+    // BUILTIN_FRAME_WITH_ARGV_STACK_OVER_FLOW_FRAME |
+    // |----------------------------------------------------------------|
+    // |                               argc = 0                         |
+    // |----------------------------------------------------------------|
+    // |                           this = undefine                      |
+    // |----------------------------------------------------------------|
+    // |                        newTarget = undefined                   |
+    // |----------------------------------------------------------------|
+    // |                        callTarget = undefined                  |
+    // +----------------------------------------------------------------+  <----
+    // rsp
+    __ Leaq(Operand(rsp, 5 * FRAME_SLOT_SIZE), rbp);
+
+    __ Testq(0xf, rsp); // 0xf: 0x1111
+    __ Jz(&aligneThrow, Distance::Near);
     __ PushAlignBytes();
 
-    __ Bind(&aligned);
-    CallNativeInternal(assembler, nativeCode);
-    __ Ret();
-
-    __ Bind(&stackOverflow);
-    {
-        Label aligneThrow;
-        __ Movq(Operand(glue, JSThread::GlueData::GetLeaveFrameOffset(false)), rsp);
-        __ Pushq(static_cast<int32_t>(FrameType::BUILTIN_FRAME_WITH_ARGV_STACK_OVER_FLOW_FRAME));  // frame type
-        __ Pushq(0);  // argc
-        __ Pushq(JSTaggedValue::VALUE_UNDEFINED);  // this
-        __ Pushq(JSTaggedValue::VALUE_UNDEFINED);  // newTarget
-        __ Pushq(JSTaggedValue::VALUE_UNDEFINED);  // callTarget
-        // 5: skip frame type, argc, this, newTarget and callTarget
-        // +----------------------------------------------------------------+ <---- rbp = rsp + 5 * frame_slot_size
-        // |     FrameType =  BUILTIN_FRAME_WITH_ARGV_STACK_OVER_FLOW_FRAME |
-        // |----------------------------------------------------------------|
-        // |                               argc = 0                         |
-        // |----------------------------------------------------------------|
-        // |                           this = undefine                      |
-        // |----------------------------------------------------------------|
-        // |                        newTarget = undefined                   |
-        // |----------------------------------------------------------------|
-        // |                        callTarget = undefined                  |
-        // +----------------------------------------------------------------+  <---- rsp
-        __ Leaq(Operand(rsp, 5 * FRAME_SLOT_SIZE), rbp);
-
-        __ Testq(0xf, rsp);  // 0xf: 0x1111
-        __ Jz(&aligneThrow, Distance::Near);
-        __ PushAlignBytes();
-
-        __ Bind(&aligneThrow);
-        Register trampolineIdRegister = r9;
-        Register trampolineRegister = r10;
-        __ Movq(kungfu::RuntimeStubCSigns::ID_ThrowStackOverflowException, trampolineIdRegister);
-        __ Movq(Operand(glue, trampolineIdRegister, Times8, JSThread::GlueData::GetRTStubEntriesOffset(false)),
+    __ Bind(&aligneThrow);
+    Register trampolineIdRegister = r9;
+    Register trampolineRegister = r10;
+    __ Movq(kungfu::RuntimeStubCSigns::ID_ThrowStackOverflowException,
+            trampolineIdRegister);
+    __ Movq(Operand(glue, trampolineIdRegister, Times8,
+                    JSThread::GlueData::GetRTStubEntriesOffset(false)),
             trampolineRegister);
-        __ Callq(trampolineRegister);
+    __ Callq(trampolineRegister);
 
-        // resume rsp
-        __ Movq(rbp, rsp);
-        __ Pop(rbp);
-        __ Ret();
-    }
-}
-
-void AsmInterpreterCall::CallNativeEntry(ExtendedAssembler *assembler)
-{
-    Register glue = rdi;
-    Register argv = r9;
-    Register method = rdx;
-    Register function = rsi;
-    Register nativeCode = r10;
-
-    __ PushAlignBytes();
-    __ Push(function);
-    // 3: 24 means skip thread & argc & returnAddr
-    __ Subq(3 * FRAME_SLOT_SIZE, rsp);
-    PushBuiltinFrame(assembler, glue, FrameType::BUILTIN_ENTRY_FRAME);
-    __ Movq(Operand(method, Method::NATIVE_POINTER_OR_BYTECODE_ARRAY_OFFSET), nativeCode); // get native pointer
-    __ Movq(argv, r11);
-    // 2: 16 means skip numArgs & thread
-    __ Subq(2 * FRAME_SLOT_SIZE, r11);
-    // EcmaRuntimeCallInfo
-    __ Movq(r11, rdi);
-
-    CallNativeInternal(assembler, nativeCode);
-
-    // 5: 40 means skip function
-    __ Addq(5 * FRAME_SLOT_SIZE, rsp);
+    // resume rsp
+    __ Movq(rbp, rsp);
+    __ Pop(rbp);
     __ Ret();
+  }
 }
 
-// uint64_t PushCallArgsAndDispatchNative(uintptr_t codeAddress, uintptr_t glue, uint32_t argc, ...)
-// webkit_jscc calling convention call runtime_id's runtion function(c-abi)
-// Input:        %rax - codeAddress
-// stack layout: sp + N*8 argvN
+void AsmInterpreterCall::CallNativeEntry(ExtendedAssembler *assembler) {
+  Register glue = rdi;
+  Register argv = r9;
+  Register method = rdx;
+  Register function = rsi;
+  Register nativeCode = r10;
+
+  __ PushAlignBytes();
+  __ Push(function);
+  // 3: 24 means skip thread & argc & returnAddr
+  __ Subq(3 * FRAME_SLOT_SIZE, rsp);
+  PushBuiltinFrame(assembler, glue, FrameType::BUILTIN_ENTRY_FRAME);
+  __ Movq(Operand(method, Method::NATIVE_POINTER_OR_BYTECODE_ARRAY_OFFSET),
+          nativeCode); // get native pointer
+  __ Movq(argv, r11);
+  // 2: 16 means skip numArgs & thread
+  __ Subq(2 * FRAME_SLOT_SIZE, r11);
+  // EcmaRuntimeCallInfo
+  __ Movq(r11, rdi);
+
+  CallNativeInternal(assembler, nativeCode);
+
+  // 5: 40 means skip function
+  __ Addq(5 * FRAME_SLOT_SIZE, rsp);
+  __ Ret();
+}
+
+// uint64_t PushCallArgsAndDispatchNative(uintptr_t codeAddress, uintptr_t glue,
+// uint32_t argc, ...) webkit_jscc calling convention call runtime_id's runtion
+// function(c-abi) Input:        %rax - codeAddress stack layout: sp + N*8 argvN
 //               ........
 //               sp + 24: argv1
 //               sp + 16: argv0
@@ -984,49 +1088,51 @@ void AsmInterpreterCall::CallNativeEntry(ExtendedAssembler *assembler)
 //               |       frameType          |         v
 //               +--------------------------+ ---------
 
-void AsmInterpreterCall::PushCallArgsAndDispatchNative(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(PushCallArgsAndDispatchNative));
-    Register nativeCode = rax;
-    Register glue = rdi;
+void AsmInterpreterCall::PushCallArgsAndDispatchNative(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(PushCallArgsAndDispatchNative));
+  Register nativeCode = rax;
+  Register glue = rdi;
 
-    __ Movq(Operand(rsp, FRAME_SLOT_SIZE), glue); // 8: glue
-    PushBuiltinFrame(assembler, glue, FrameType::BUILTIN_FRAME);
-    __ Leaq(Operand(rbp, 2 * FRAME_SLOT_SIZE), rdi); // 2: skip argc & thread
-    __ PushAlignBytes();
-    CallNativeInternal(assembler, nativeCode);
-    __ Ret();
+  __ Movq(Operand(rsp, FRAME_SLOT_SIZE), glue); // 8: glue
+  PushBuiltinFrame(assembler, glue, FrameType::BUILTIN_FRAME);
+  __ Leaq(Operand(rbp, 2 * FRAME_SLOT_SIZE), rdi); // 2: skip argc & thread
+  __ PushAlignBytes();
+  CallNativeInternal(assembler, nativeCode);
+  __ Ret();
 }
 
 bool AsmInterpreterCall::PushBuiltinFrame(ExtendedAssembler *assembler,
-                                          Register glue, FrameType type)
-{
-    __ Pushq(rbp);
-    __ Movq(rsp, Operand(glue, JSThread::GlueData::GetLeaveFrameOffset(false)));
-    __ Pushq(static_cast<int32_t>(type));
-    if (type != FrameType::BUILTIN_FRAME_WITH_ARGV) {
-        __ Leaq(Operand(rsp, FRAME_SLOT_SIZE), rbp);  // 8: skip frame type
-        return true;
-    } else if (type == FrameType::BUILTIN_FRAME_WITH_ARGV) {
-        // this frame push stack args must before update rbp, otherwise cpu profiler maybe visit incomplete stack
-        // BuiltinWithArgvFrame layout please see frames.h
-        return false;
-    } else {
-        LOG_ECMA(FATAL) << "this branch is unreachable";
-        UNREACHABLE();
-    }
+                                          Register glue, FrameType type) {
+  __ Pushq(rbp);
+  __ Movq(rsp, Operand(glue, JSThread::GlueData::GetLeaveFrameOffset(false)));
+  __ Pushq(static_cast<int32_t>(type));
+  if (type != FrameType::BUILTIN_FRAME_WITH_ARGV) {
+    __ Leaq(Operand(rsp, FRAME_SLOT_SIZE), rbp); // 8: skip frame type
+    return true;
+  } else if (type == FrameType::BUILTIN_FRAME_WITH_ARGV) {
+    // this frame push stack args must before update rbp, otherwise cpu profiler
+    // maybe visit incomplete stack BuiltinWithArgvFrame layout please see
+    // frames.h
+    return false;
+  } else {
+    LOG_ECMA(FATAL) << "this branch is unreachable";
+    UNREACHABLE();
+  }
 }
 
-void AsmInterpreterCall::CallNativeInternal(ExtendedAssembler *assembler, Register nativeCode)
-{
-    __ Callq(nativeCode);
-    // resume rsp
-    __ Movq(rbp, rsp);
-    __ Pop(rbp);
+void AsmInterpreterCall::CallNativeInternal(ExtendedAssembler *assembler,
+                                            Register nativeCode) {
+  __ Callq(nativeCode);
+  // resume rsp
+  __ Movq(rbp, rsp);
+  __ Pop(rbp);
 }
 
-// ResumeRspAndDispatch(uintptr_t glue, uintptr_t sp, uintptr_t pc, uintptr_t constantPool,
-//     uint64_t profileTypeInfo, uint64_t acc, uint32_t hotnessCounter, size_t jumpSize)
+// ResumeRspAndDispatch(uintptr_t glue, uintptr_t sp, uintptr_t pc, uintptr_t
+// constantPool,
+//     uint64_t profileTypeInfo, uint64_t acc, uint32_t hotnessCounter, size_t
+//     jumpSize)
 // GHC calling convention
 // %r13 - glue
 // %rbp - sp
@@ -1036,97 +1142,115 @@ void AsmInterpreterCall::CallNativeInternal(ExtendedAssembler *assembler, Regist
 // %rsi - acc
 // %rdi - hotnessCounter
 // %r8  - jumpSizeAfterCall
-void AsmInterpreterCall::ResumeRspAndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(ResumeRspAndDispatch));
-    Register glueRegister = __ GlueRegister();
-    Register spRegister = rbp;
-    Register pcRegister = r12;
-    Register ret = rsi;
-    Register jumpSizeRegister = r8;
+void AsmInterpreterCall::ResumeRspAndDispatch(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(ResumeRspAndDispatch));
+  Register glueRegister = __ GlueRegister();
+  Register spRegister = rbp;
+  Register pcRegister = r12;
+  Register ret = rsi;
+  Register jumpSizeRegister = r8;
 
-    Register frameStateBaseRegister = r11;
-    __ Movq(spRegister, frameStateBaseRegister);
-    __ Subq(AsmInterpretedFrame::GetSize(false), frameStateBaseRegister);
+  Register frameStateBaseRegister = r11;
+  __ Movq(spRegister, frameStateBaseRegister);
+  __ Subq(AsmInterpretedFrame::GetSize(false), frameStateBaseRegister);
 
-    Label dispatch;
-    Label newObjectRangeReturn;
-    __ Cmpq(0, jumpSizeRegister);
-    __ Jle(&newObjectRangeReturn);
+  Label dispatch;
+  Label newObjectRangeReturn;
+  __ Cmpq(0, jumpSizeRegister);
+  __ Jle(&newObjectRangeReturn);
 
-    __ Movq(Operand(frameStateBaseRegister, AsmInterpretedFrame::GetBaseOffset(false)), spRegister);  // update sp
-    __ Addq(jumpSizeRegister, pcRegister);  // newPC
-    Register temp = rax;
-    Register opcodeRegister = rax;
-    __ Movzbq(Operand(pcRegister, 0), opcodeRegister);
+  __ Movq(Operand(frameStateBaseRegister,
+                  AsmInterpretedFrame::GetBaseOffset(false)),
+          spRegister);                   // update sp
+  __ Addq(jumpSizeRegister, pcRegister); // newPC
+  Register temp = rax;
+  Register opcodeRegister = rax;
+  __ Movzbq(Operand(pcRegister, 0), opcodeRegister);
 
-    __ Bind(&dispatch);
-    {
-        __ Movq(Operand(frameStateBaseRegister, AsmInterpretedFrame::GetFpOffset(false)), rsp);   // resume rsp
-        Register bcStubRegister = r11;
-        __ Movq(Operand(glueRegister, opcodeRegister, Times8, JSThread::GlueData::GetBCStubEntriesOffset(false)),
+  __ Bind(&dispatch);
+  {
+    __ Movq(Operand(frameStateBaseRegister,
+                    AsmInterpretedFrame::GetFpOffset(false)),
+            rsp); // resume rsp
+    Register bcStubRegister = r11;
+    __ Movq(Operand(glueRegister, opcodeRegister, Times8,
+                    JSThread::GlueData::GetBCStubEntriesOffset(false)),
             bcStubRegister);
-        __ Jmp(bcStubRegister);
-    }
+    __ Jmp(bcStubRegister);
+  }
 
-    Label getThis;
-    Label notUndefined;
-    __ Bind(&newObjectRangeReturn);
-    __ Cmpq(JSTaggedValue::Undefined().GetRawData(), ret);
-    __ Jne(&notUndefined);
+  Label getThis;
+  Label notUndefined;
+  __ Bind(&newObjectRangeReturn);
+  __ Cmpq(JSTaggedValue::Undefined().GetRawData(), ret);
+  __ Jne(&notUndefined);
 
-    __ Bind(&getThis);
-    __ Movq(Operand(frameStateBaseRegister, AsmInterpretedFrame::GetBaseOffset(false)), spRegister);  // update sp
-    __ Subq(jumpSizeRegister, pcRegister);  // sub negative jmupSize
-    __ Movzbq(Operand(pcRegister, 0), opcodeRegister);
-    {
-        __ Movq(Operand(frameStateBaseRegister, AsmInterpretedFrame::GetThisOffset(false)), ret);
-        __ Movq(Operand(frameStateBaseRegister, AsmInterpretedFrame::GetFpOffset(false)), rsp);   // resume rsp
-        Register bcStubRegister = r11;
-        __ Movq(Operand(glueRegister, opcodeRegister, Times8, JSThread::GlueData::GetBCStubEntriesOffset(false)),
+  __ Bind(&getThis);
+  __ Movq(Operand(frameStateBaseRegister,
+                  AsmInterpretedFrame::GetBaseOffset(false)),
+          spRegister);                   // update sp
+  __ Subq(jumpSizeRegister, pcRegister); // sub negative jmupSize
+  __ Movzbq(Operand(pcRegister, 0), opcodeRegister);
+  {
+    __ Movq(Operand(frameStateBaseRegister,
+                    AsmInterpretedFrame::GetThisOffset(false)),
+            ret);
+    __ Movq(Operand(frameStateBaseRegister,
+                    AsmInterpretedFrame::GetFpOffset(false)),
+            rsp); // resume rsp
+    Register bcStubRegister = r11;
+    __ Movq(Operand(glueRegister, opcodeRegister, Times8,
+                    JSThread::GlueData::GetBCStubEntriesOffset(false)),
             bcStubRegister);
-        __ Jmp(bcStubRegister);
-    }
+    __ Jmp(bcStubRegister);
+  }
 
-    __ Bind(&notUndefined);
+  __ Bind(&notUndefined);
+  {
+    Label notEcmaObject;
+    __ Movabs(JSTaggedValue::TAG_HEAPOBJECT_MASK, temp);
+    __ And(ret, temp);
+    __ Cmpq(0, temp);
+    __ Jne(&notEcmaObject);
+    // acc is heap object
+    __ Movq(Operand(ret, 0), temp); // hclass
+    __ Movl(Operand(temp, JSHClass::BIT_FIELD_OFFSET), temp);
+    __ Cmpb(static_cast<int32_t>(JSType::ECMA_OBJECT_LAST), temp);
+    __ Ja(&notEcmaObject);
+    __ Cmpb(static_cast<int32_t>(JSType::ECMA_OBJECT_FIRST), temp);
+    __ Jb(&notEcmaObject);
+    // acc is ecma object
+    __ Movq(Operand(frameStateBaseRegister,
+                    AsmInterpretedFrame::GetBaseOffset(false)),
+            spRegister);                   // update sp
+    __ Subq(jumpSizeRegister, pcRegister); // sub negative jmupSize
+    __ Movzbq(Operand(pcRegister, 0), opcodeRegister);
+    __ Jmp(&dispatch);
+
+    __ Bind(&notEcmaObject);
     {
-        Label notEcmaObject;
-        __ Movabs(JSTaggedValue::TAG_HEAPOBJECT_MASK, temp);
-        __ And(ret, temp);
-        __ Cmpq(0, temp);
-        __ Jne(&notEcmaObject);
-        // acc is heap object
-        __ Movq(Operand(ret, 0), temp);  // hclass
-        __ Movl(Operand(temp, JSHClass::BIT_FIELD_OFFSET), temp);
-        __ Cmpb(static_cast<int32_t>(JSType::ECMA_OBJECT_LAST), temp);
-        __ Ja(&notEcmaObject);
-        __ Cmpb(static_cast<int32_t>(JSType::ECMA_OBJECT_FIRST), temp);
-        __ Jb(&notEcmaObject);
-        // acc is ecma object
-        __ Movq(Operand(frameStateBaseRegister, AsmInterpretedFrame::GetBaseOffset(false)), spRegister);  // update sp
-        __ Subq(jumpSizeRegister, pcRegister);  // sub negative jmupSize
-        __ Movzbq(Operand(pcRegister, 0), opcodeRegister);
-        __ Jmp(&dispatch);
-
-        __ Bind(&notEcmaObject);
-        {
-            // load constructor
-            __ Movq(Operand(frameStateBaseRegister, AsmInterpretedFrame::GetFunctionOffset(false)), temp);
-            __ Movq(Operand(temp, JSFunctionBase::METHOD_OFFSET), temp);
-            __ Movq(Operand(temp, Method::EXTRA_LITERAL_INFO_OFFSET), temp);
-            __ Shr(MethodLiteral::FunctionKindBits::START_BIT, temp);
-            __ Andl((1LU << MethodLiteral::FunctionKindBits::SIZE) - 1, temp);
-            __ Cmpl(static_cast<int32_t>(FunctionKind::CLASS_CONSTRUCTOR), temp);
-            __ Jbe(&getThis);  // constructor is base
-            // fall through
-        }
-        // exception branch
-        {
-            __ Movq(Operand(frameStateBaseRegister, AsmInterpretedFrame::GetBaseOffset(false)), spRegister);
-            __ Movq(kungfu::BytecodeStubCSigns::ID_NewObjectRangeThrowException, opcodeRegister);
-            __ Jmp(&dispatch);
-        }
+      // load constructor
+      __ Movq(Operand(frameStateBaseRegister,
+                      AsmInterpretedFrame::GetFunctionOffset(false)),
+              temp);
+      __ Movq(Operand(temp, JSFunctionBase::METHOD_OFFSET), temp);
+      __ Movq(Operand(temp, Method::EXTRA_LITERAL_INFO_OFFSET), temp);
+      __ Shr(MethodLiteral::FunctionKindBits::START_BIT, temp);
+      __ Andl((1LU << MethodLiteral::FunctionKindBits::SIZE) - 1, temp);
+      __ Cmpl(static_cast<int32_t>(FunctionKind::CLASS_CONSTRUCTOR), temp);
+      __ Jbe(&getThis); // constructor is base
+                        // fall through
     }
+    // exception branch
+    {
+      __ Movq(Operand(frameStateBaseRegister,
+                      AsmInterpretedFrame::GetBaseOffset(false)),
+              spRegister);
+      __ Movq(kungfu::BytecodeStubCSigns::ID_NewObjectRangeThrowException,
+              opcodeRegister);
+      __ Jmp(&dispatch);
+    }
+  }
 }
 
 // c++ calling convention
@@ -1136,29 +1260,29 @@ void AsmInterpreterCall::ResumeRspAndDispatch(ExtendedAssembler *assembler)
 // %rcx - callField
 // %r8 - receiver
 // %r9 - value
-void AsmInterpreterCall::CallGetter(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(CallGetter));
-    Label target;
+void AsmInterpreterCall::CallGetter(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(CallGetter));
+  Label target;
 
-    PushAsmInterpBridgeFrame(assembler);
-    __ Callq(&target);
-    PopAsmInterpBridgeFrame(assembler);
-    __ Ret();
-    __ Bind(&target);
-    JSCallCommonEntry(assembler, JSCallMode::CALL_GETTER, FrameTransitionType::OTHER_TO_OTHER);
+  PushAsmInterpBridgeFrame(assembler);
+  __ Callq(&target);
+  PopAsmInterpBridgeFrame(assembler);
+  __ Ret();
+  __ Bind(&target);
+  JSCallCommonEntry(assembler, JSCallMode::CALL_GETTER,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
-void AsmInterpreterCall::CallSetter(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(CallSetter));
-    Label target;
-    PushAsmInterpBridgeFrame(assembler);
-    __ Callq(&target);
-    PopAsmInterpBridgeFrame(assembler);
-    __ Ret();
-    __ Bind(&target);
-    JSCallCommonEntry(assembler, JSCallMode::CALL_SETTER, FrameTransitionType::OTHER_TO_OTHER);
+void AsmInterpreterCall::CallSetter(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(CallSetter));
+  Label target;
+  PushAsmInterpBridgeFrame(assembler);
+  __ Callq(&target);
+  PopAsmInterpBridgeFrame(assembler);
+  __ Ret();
+  __ Bind(&target);
+  JSCallCommonEntry(assembler, JSCallMode::CALL_SETTER,
+                    FrameTransitionType::OTHER_TO_OTHER);
 }
 
 // Input: glue             - %rdi
@@ -1168,53 +1292,50 @@ void AsmInterpreterCall::CallSetter(ExtendedAssembler *assembler)
 //        arg0(argc)       - %r8
 //        arg1(arglist)    - %r9
 //        argthis          - stack
-void AsmInterpreterCall::CallReturnWithArgv(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(CallReturnWithArgv));
-    Label target;
-    PushAsmInterpBridgeFrame(assembler);
-    Register r13 = __ CppJSCallAvailableRegister1();
-    __ Movq(Operand(rbp, FRAME_SLOT_SIZE), r13);
-    __ Callq(&target);
-    PopAsmInterpBridgeFrame(assembler);
-    __ Ret();
-    __ Bind(&target);
-    {
-        JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARGV_WITH_RETURN,
-                          FrameTransitionType::OTHER_TO_OTHER);
-    }
+void AsmInterpreterCall::CallReturnWithArgv(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(CallReturnWithArgv));
+  Label target;
+  PushAsmInterpBridgeFrame(assembler);
+  Register r13 = __ CppJSCallAvailableRegister1();
+  __ Movq(Operand(rbp, FRAME_SLOT_SIZE), r13);
+  __ Callq(&target);
+  PopAsmInterpBridgeFrame(assembler);
+  __ Ret();
+  __ Bind(&target);
+  {
+    JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARGV_WITH_RETURN,
+                      FrameTransitionType::OTHER_TO_OTHER);
+  }
 }
 
-void AsmInterpreterCall::CallContainersArgs2(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(CallContainersArgs2));
-    Label target;
-    PushAsmInterpBridgeFrame(assembler);
-    GetArgvAtStack(assembler);
-    __ Callq(&target);
-    PopAsmInterpBridgeFrame(assembler);
-    __ Ret();
-    __ Bind(&target);
-    {
-        JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG2_WITH_RETURN,
-                          FrameTransitionType::OTHER_TO_OTHER);
-    }
+void AsmInterpreterCall::CallContainersArgs2(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(CallContainersArgs2));
+  Label target;
+  PushAsmInterpBridgeFrame(assembler);
+  GetArgvAtStack(assembler);
+  __ Callq(&target);
+  PopAsmInterpBridgeFrame(assembler);
+  __ Ret();
+  __ Bind(&target);
+  {
+    JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG2_WITH_RETURN,
+                      FrameTransitionType::OTHER_TO_OTHER);
+  }
 }
 
-void AsmInterpreterCall::CallContainersArgs3(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(CallContainersArgs3));
-    Label target;
-    PushAsmInterpBridgeFrame(assembler);
-    GetArgvAtStack(assembler);
-    __ Callq(&target);
-    PopAsmInterpBridgeFrame(assembler);
-    __ Ret();
-    __ Bind(&target);
-    {
-        JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG3_WITH_RETURN,
-                          FrameTransitionType::OTHER_TO_OTHER);
-    }
+void AsmInterpreterCall::CallContainersArgs3(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(CallContainersArgs3));
+  Label target;
+  PushAsmInterpBridgeFrame(assembler);
+  GetArgvAtStack(assembler);
+  __ Callq(&target);
+  PopAsmInterpBridgeFrame(assembler);
+  __ Ret();
+  __ Bind(&target);
+  {
+    JSCallCommonEntry(assembler, JSCallMode::CALL_THIS_ARG3_WITH_RETURN,
+                      FrameTransitionType::OTHER_TO_OTHER);
+  }
 }
 
 // ResumeRspAndReturn(uintptr_t acc)
@@ -1222,20 +1343,19 @@ void AsmInterpreterCall::CallContainersArgs3(ExtendedAssembler *assembler)
 // %r13 - acc
 // %rbp - prevSp
 // %r12 - sp
-void AsmInterpreterCall::ResumeRspAndReturn(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(ResumeRspAndReturn));
-    Register currentSp = r12;
-    Register fpRegister = r10;
-    intptr_t offset = AsmInterpretedFrame::GetFpOffsetAsIntptr(false) -
-        AsmInterpretedFrame::GetSizeAsIntptr(false);
-    __ Movq(Operand(currentSp, static_cast<int32_t>(offset)), fpRegister);
-    __ Movq(fpRegister, rsp);
-    // return
-    {
-        __ Movq(r13, rax);
-        __ Ret();
-    }
+void AsmInterpreterCall::ResumeRspAndReturn(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(ResumeRspAndReturn));
+  Register currentSp = r12;
+  Register fpRegister = r10;
+  intptr_t offset = AsmInterpretedFrame::GetFpOffsetAsIntptr(false) -
+                    AsmInterpretedFrame::GetSizeAsIntptr(false);
+  __ Movq(Operand(currentSp, static_cast<int32_t>(offset)), fpRegister);
+  __ Movq(fpRegister, rsp);
+  // return
+  {
+    __ Movq(r13, rax);
+    __ Ret();
+  }
 }
 
 // ResumeRspAndReturnBaseline(uintptr_t acc)
@@ -1244,79 +1364,83 @@ void AsmInterpreterCall::ResumeRspAndReturn(ExtendedAssembler *assembler)
 // %rbp - prevSp
 // %r12 - sp
 // %rbx - jumpSizeAfterCall
-void AsmInterpreterCall::ResumeRspAndReturnBaseline(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(ResumeRspAndReturnBaseline));
-    Register currentSp = r12;
-    Register fpRegister = r10;
-    intptr_t fpOffset = static_cast<intptr_t>(AsmInterpretedFrame::GetFpOffset(false)) -
+void AsmInterpreterCall::ResumeRspAndReturnBaseline(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(ResumeRspAndReturnBaseline));
+  Register currentSp = r12;
+  Register fpRegister = r10;
+  intptr_t fpOffset =
+      static_cast<intptr_t>(AsmInterpretedFrame::GetFpOffset(false)) -
+      static_cast<intptr_t>(AsmInterpretedFrame::GetSize(false));
+  __ Movq(Operand(currentSp, static_cast<int32_t>(fpOffset)), fpRegister);
+  __ Movq(fpRegister, rsp);
+
+  // Check result
+  Register ret = r13;
+  Register jumpSizeRegister = rbx;
+  Label getThis;
+  Label notUndefined;
+  Label normalReturn;
+  Label newObjectRangeReturn;
+  __ Cmpq(0, jumpSizeRegister);
+  __ Jg(&normalReturn);
+
+  __ Bind(&newObjectRangeReturn);
+  {
+    __ Cmpq(JSTaggedValue::Undefined().GetRawData(), ret);
+    __ Jne(&notUndefined);
+
+    // acc is undefined
+    __ Bind(&getThis);
+    intptr_t thisOffset =
+        static_cast<intptr_t>(AsmInterpretedFrame::GetThisOffset(false)) -
         static_cast<intptr_t>(AsmInterpretedFrame::GetSize(false));
-    __ Movq(Operand(currentSp, static_cast<int32_t>(fpOffset)), fpRegister);
-    __ Movq(fpRegister, rsp);
+    __ Movq(Operand(currentSp, static_cast<int32_t>(thisOffset)), ret);
+    __ Jmp(&normalReturn);
 
-    // Check result
-    Register ret = r13;
-    Register jumpSizeRegister = rbx;
-    Label getThis;
-    Label notUndefined;
-    Label normalReturn;
-    Label newObjectRangeReturn;
-    __ Cmpq(0, jumpSizeRegister);
-    __ Jg(&normalReturn);
-
-    __ Bind(&newObjectRangeReturn);
+    // acc is not undefined
+    __ Bind(&notUndefined);
     {
-        __ Cmpq(JSTaggedValue::Undefined().GetRawData(), ret);
-        __ Jne(&notUndefined);
+      Register temp = rax;
+      Label notEcmaObject;
+      __ Movabs(JSTaggedValue::TAG_HEAPOBJECT_MASK, temp);
+      __ And(ret, temp);
+      __ Cmpq(0, temp);
+      __ Jne(&notEcmaObject);
+      // acc is heap object
+      __ Movq(Operand(ret, 0), temp); // hclass
+      __ Movl(Operand(temp, JSHClass::BIT_FIELD_OFFSET), temp);
+      __ Cmpb(static_cast<int32_t>(JSType::ECMA_OBJECT_LAST), temp);
+      __ Ja(&notEcmaObject);
+      __ Cmpb(static_cast<int32_t>(JSType::ECMA_OBJECT_FIRST), temp);
+      __ Jb(&notEcmaObject);
+      // acc is ecma object
+      __ Jmp(&normalReturn);
 
-        // acc is undefined
-        __ Bind(&getThis);
-        intptr_t thisOffset = static_cast<intptr_t>(AsmInterpretedFrame::GetThisOffset(false)) -
-            static_cast<intptr_t>(AsmInterpretedFrame::GetSize(false));
-        __ Movq(Operand(currentSp, static_cast<int32_t>(thisOffset)), ret);
-        __ Jmp(&normalReturn);
-
-        // acc is not undefined
-        __ Bind(&notUndefined);
-        {
-            Register temp = rax;
-            Label notEcmaObject;
-            __ Movabs(JSTaggedValue::TAG_HEAPOBJECT_MASK, temp);
-            __ And(ret, temp);
-            __ Cmpq(0, temp);
-            __ Jne(&notEcmaObject);
-            // acc is heap object
-            __ Movq(Operand(ret, 0), temp);  // hclass
-            __ Movl(Operand(temp, JSHClass::BIT_FIELD_OFFSET), temp);
-            __ Cmpb(static_cast<int32_t>(JSType::ECMA_OBJECT_LAST), temp);
-            __ Ja(&notEcmaObject);
-            __ Cmpb(static_cast<int32_t>(JSType::ECMA_OBJECT_FIRST), temp);
-            __ Jb(&notEcmaObject);
-            // acc is ecma object
-            __ Jmp(&normalReturn);
-
-            __ Bind(&notEcmaObject);
-            {
-                // load constructor
-                intptr_t funcOffset = AsmInterpretedFrame::GetFunctionOffsetAsIntptr(false) -
-                    AsmInterpretedFrame::GetSizeAsIntptr(false);
-                __ Movq(Operand(currentSp, static_cast<int32_t>(funcOffset)), temp);
-                __ Movq(Operand(temp, JSFunctionBase::METHOD_OFFSET), temp);
-                __ Movq(Operand(temp, Method::EXTRA_LITERAL_INFO_OFFSET), temp);
-                __ Shr(MethodLiteral::FunctionKindBits::START_BIT, temp);
-                __ Andl((1LU << MethodLiteral::FunctionKindBits::SIZE) - 1, temp);
-                __ Cmpl(static_cast<int32_t>(FunctionKind::CLASS_CONSTRUCTOR), temp);
-                __ Jbe(&getThis);  // constructor is base
-                // fall through
-            }
-        }
+      __ Bind(&notEcmaObject);
+      {
+        // load constructor
+        intptr_t funcOffset =
+            AsmInterpretedFrame::GetFunctionOffsetAsIntptr(false) -
+            AsmInterpretedFrame::GetSizeAsIntptr(false);
+        __ Movq(Operand(currentSp, static_cast<int32_t>(funcOffset)), temp);
+        __ Movq(Operand(temp, JSFunctionBase::METHOD_OFFSET), temp);
+        __ Movq(Operand(temp, Method::EXTRA_LITERAL_INFO_OFFSET), temp);
+        __ Shr(MethodLiteral::FunctionKindBits::START_BIT, temp);
+        __ Andl((1LU << MethodLiteral::FunctionKindBits::SIZE) - 1, temp);
+        __ Cmpl(static_cast<int32_t>(FunctionKind::CLASS_CONSTRUCTOR), temp);
+        __ Jbe(&getThis); // constructor is base
+                          // fall through
+      }
     }
-    __ Bind(&normalReturn);
-    __ Movq(ret, rax);
-    __ Ret();
+  }
+  __ Bind(&normalReturn);
+  __ Movq(ret, rax);
+  __ Ret();
 }
 
-// ResumeCaughtFrameAndDispatch(uintptr_t glue, uintptr_t sp, uintptr_t pc, uintptr_t constantPool,
+// ResumeCaughtFrameAndDispatch(uintptr_t glue, uintptr_t sp, uintptr_t pc,
+// uintptr_t constantPool,
 //     uint64_t profileTypeInfo, uint64_t acc, uint32_t hotnessCounter)
 // GHC calling convention
 // %r13 - glue
@@ -1326,27 +1450,29 @@ void AsmInterpreterCall::ResumeRspAndReturnBaseline(ExtendedAssembler *assembler
 // %r14 - profileTypeInfo
 // %rsi - acc
 // %rdi - hotnessCounter
-void AsmInterpreterCall::ResumeCaughtFrameAndDispatch(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(ResumeCaughtFrameAndDispatch));
-    Register glueRegister = __ GlueRegister();
-    Register pcRegister = r12;
+void AsmInterpreterCall::ResumeCaughtFrameAndDispatch(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(ResumeCaughtFrameAndDispatch));
+  Register glueRegister = __ GlueRegister();
+  Register pcRegister = r12;
 
-    Label dispatch;
-    Register fpRegister = r11;
-    __ Movq(Operand(glueRegister, JSThread::GlueData::GetLastFpOffset(false)), fpRegister);
-    __ Cmpq(0, fpRegister);
-    __ Jz(&dispatch);
-    __ Movq(fpRegister, rsp);  // resume rsp
-    __ Bind(&dispatch);
-    {
-        Register opcodeRegister = rax;
-        __ Movzbq(Operand(pcRegister, 0), opcodeRegister);
-        Register bcStubRegister = r11;
-        __ Movq(Operand(glueRegister, opcodeRegister, Times8, JSThread::GlueData::GetBCStubEntriesOffset(false)),
+  Label dispatch;
+  Register fpRegister = r11;
+  __ Movq(Operand(glueRegister, JSThread::GlueData::GetLastFpOffset(false)),
+          fpRegister);
+  __ Cmpq(0, fpRegister);
+  __ Jz(&dispatch);
+  __ Movq(fpRegister, rsp); // resume rsp
+  __ Bind(&dispatch);
+  {
+    Register opcodeRegister = rax;
+    __ Movzbq(Operand(pcRegister, 0), opcodeRegister);
+    Register bcStubRegister = r11;
+    __ Movq(Operand(glueRegister, opcodeRegister, Times8,
+                    JSThread::GlueData::GetBCStubEntriesOffset(false)),
             bcStubRegister);
-        __ Jmp(bcStubRegister);
-    }
+    __ Jmp(bcStubRegister);
+  }
 }
 
 // ResumeUncaughtFrameAndReturn(uintptr_t glue)
@@ -1354,27 +1480,31 @@ void AsmInterpreterCall::ResumeCaughtFrameAndDispatch(ExtendedAssembler *assembl
 // %r13 - glue
 // %rbp - sp
 // %r12 - acc
-void AsmInterpreterCall::ResumeUncaughtFrameAndReturn(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(ResumeUncaughtFrameAndReturn));
-    Register glueRegister = __ GlueRegister();
-    Register acc(r12);
-    Register cppRet(rax);
+void AsmInterpreterCall::ResumeUncaughtFrameAndReturn(
+    ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(ResumeUncaughtFrameAndReturn));
+  Register glueRegister = __ GlueRegister();
+  Register acc(r12);
+  Register cppRet(rax);
 
-    Label ret;
-    Register fpRegister = r11;
-    __ Movq(Operand(glueRegister, JSThread::GlueData::GetLastFpOffset(false)), fpRegister);
-    __ Cmpq(0, fpRegister);
-    __ Jz(&ret);
-    __ Movq(fpRegister, rsp);  // resume rsp
-    __ Bind(&ret);
-    // this method will return to Execute(cpp calling convention), and the return value should be put into rax.
-    __ Movq(acc, cppRet);
-    __ Ret();
+  Label ret;
+  Register fpRegister = r11;
+  __ Movq(Operand(glueRegister, JSThread::GlueData::GetLastFpOffset(false)),
+          fpRegister);
+  __ Cmpq(0, fpRegister);
+  __ Jz(&ret);
+  __ Movq(fpRegister, rsp); // resume rsp
+  __ Bind(&ret);
+  // this method will return to Execute(cpp calling convention), and the return
+  // value should be put into rax.
+  __ Movq(acc, cppRet);
+  __ Ret();
 }
 
-// ResumeRspAndRollback(uintptr_t glue, uintptr_t sp, uintptr_t pc, uintptr_t constantPool,
-//     uint64_t profileTypeInfo, uint64_t acc, uint32_t hotnessCounter, size_t jumpSize)
+// ResumeRspAndRollback(uintptr_t glue, uintptr_t sp, uintptr_t pc, uintptr_t
+// constantPool,
+//     uint64_t profileTypeInfo, uint64_t acc, uint32_t hotnessCounter, size_t
+//     jumpSize)
 // GHC calling convention
 // %r13 - glue
 // %rbp - sp
@@ -1384,74 +1514,83 @@ void AsmInterpreterCall::ResumeUncaughtFrameAndReturn(ExtendedAssembler *assembl
 // %rsi - acc
 // %rdi - hotnessCounter
 // %r8  - jumpSizeAfterCall
-void AsmInterpreterCall::ResumeRspAndRollback(ExtendedAssembler *assembler)
-{
-    __ BindAssemblerStub(RTSTUB_ID(ResumeRspAndRollback));
-    Register glueRegister = __ GlueRegister();
-    Register spRegister = rbp;
-    Register pcRegister = r12;
-    Register ret = rsi;
-    Register jumpSizeRegister = r8;
+void AsmInterpreterCall::ResumeRspAndRollback(ExtendedAssembler *assembler) {
+  __ BindAssemblerStub(RTSTUB_ID(ResumeRspAndRollback));
+  Register glueRegister = __ GlueRegister();
+  Register spRegister = rbp;
+  Register pcRegister = r12;
+  Register ret = rsi;
+  Register jumpSizeRegister = r8;
 
-    Register frameStateBaseRegister = r11;
-    __ Movq(spRegister, frameStateBaseRegister);
-    __ Subq(AsmInterpretedFrame::GetSize(false), frameStateBaseRegister);
+  Register frameStateBaseRegister = r11;
+  __ Movq(spRegister, frameStateBaseRegister);
+  __ Subq(AsmInterpretedFrame::GetSize(false), frameStateBaseRegister);
 
-    __ Movq(Operand(frameStateBaseRegister, AsmInterpretedFrame::GetBaseOffset(false)), spRegister);  // update sp
-    __ Addq(jumpSizeRegister, pcRegister);  // newPC
-    Register opcodeRegister = rax;
-    __ Movzbq(Operand(pcRegister, 0), opcodeRegister);
+  __ Movq(Operand(frameStateBaseRegister,
+                  AsmInterpretedFrame::GetBaseOffset(false)),
+          spRegister);                   // update sp
+  __ Addq(jumpSizeRegister, pcRegister); // newPC
+  Register opcodeRegister = rax;
+  __ Movzbq(Operand(pcRegister, 0), opcodeRegister);
 
-    __ Movq(Operand(frameStateBaseRegister, AsmInterpretedFrame::GetFunctionOffset(false)), ret); // restore acc
+  __ Movq(Operand(frameStateBaseRegister,
+                  AsmInterpretedFrame::GetFunctionOffset(false)),
+          ret); // restore acc
 
-    __ Movq(Operand(frameStateBaseRegister, AsmInterpretedFrame::GetFpOffset(false)), rsp);   // resume rsp
-    Register bcStubRegister = r11;
-    __ Movq(Operand(glueRegister, opcodeRegister, Times8, JSThread::GlueData::GetBCStubEntriesOffset(false)),
-        bcStubRegister);
-    __ Jmp(bcStubRegister);
+  __ Movq(
+      Operand(frameStateBaseRegister, AsmInterpretedFrame::GetFpOffset(false)),
+      rsp); // resume rsp
+  Register bcStubRegister = r11;
+  __ Movq(Operand(glueRegister, opcodeRegister, Times8,
+                  JSThread::GlueData::GetBCStubEntriesOffset(false)),
+          bcStubRegister);
+  __ Jmp(bcStubRegister);
 }
 
-void AsmInterpreterCall::PushUndefinedWithArgcAndCheckStack(ExtendedAssembler *assembler, Register glue, Register argc,
-    Register op1, Register op2, Label *stackOverflow)
-{
-    ASSERT(stackOverflow != nullptr);
-    StackOverflowCheck(assembler, glue, argc, op1, op2, stackOverflow);
-    PushUndefinedWithArgc(assembler, argc);
+void AsmInterpreterCall::PushUndefinedWithArgcAndCheckStack(
+    ExtendedAssembler *assembler, Register glue, Register argc, Register op1,
+    Register op2, Label *stackOverflow) {
+  ASSERT(stackOverflow != nullptr);
+  StackOverflowCheck(assembler, glue, argc, op1, op2, stackOverflow);
+  PushUndefinedWithArgc(assembler, argc);
 }
 
-void AsmInterpreterCall::ThrowStackOverflowExceptionAndReturn(ExtendedAssembler *assembler, Register glue, Register fp,
-    Register op)
-{
-    if (fp != rsp) {
-        __ Movq(fp, rsp);
-    }
-    __ Movq(kungfu::RuntimeStubCSigns::ID_ThrowStackOverflowException, op);
-    __ Movq(Operand(glue, op, Times8, JSThread::GlueData::GetRTStubEntriesOffset(false)), op);
-    if (glue != r13) {
-        __ Movq(glue, r13);
-    }
+void AsmInterpreterCall::ThrowStackOverflowExceptionAndReturn(
+    ExtendedAssembler *assembler, Register glue, Register fp, Register op) {
+  if (fp != rsp) {
+    __ Movq(fp, rsp);
+  }
+  __ Movq(kungfu::RuntimeStubCSigns::ID_ThrowStackOverflowException, op);
+  __ Movq(Operand(glue, op, Times8,
+                  JSThread::GlueData::GetRTStubEntriesOffset(false)),
+          op);
+  if (glue != r13) {
+    __ Movq(glue, r13);
+  }
 
-    __ Pushq(rbp);
-    __ Pushq(static_cast<int64_t>(FrameType::ASM_BRIDGE_FRAME)); // set frame type
-    __ Leaq(Operand(rsp, FRAME_SLOT_SIZE), rbp); // skip frame type
+  __ Pushq(rbp);
+  __ Pushq(static_cast<int64_t>(FrameType::ASM_BRIDGE_FRAME)); // set frame type
+  __ Leaq(Operand(rsp, FRAME_SLOT_SIZE), rbp); // skip frame type
 
-    __ Pushq(r10); // caller save
-    __ Pushq(0); // argc
-    __ Pushq(kungfu::RuntimeStubCSigns::ID_ThrowStackOverflowException); // runtime id
-    __ Movq(glue, rax); // glue
-    __ Movq(kungfu::RuntimeStubCSigns::ID_CallRuntime, r10);
-    __ Movq(Operand(rax, r10, Times8, JSThread::GlueData::GetRTStubEntriesOffset(false)), r10);
-    __ Callq(r10); // call CallRuntime
-    __ Addq(2 * FRAME_SLOT_SIZE, rsp); // 2: skip argc and runtime_id
-    __ Popq(r10);
-    __ Addq(FRAME_SLOT_SIZE, rsp); // skip frame type
-    __ Popq(rbp);
-    __ Ret();
+  __ Pushq(r10); // caller save
+  __ Pushq(0);   // argc
+  __ Pushq(
+      kungfu::RuntimeStubCSigns::ID_ThrowStackOverflowException); // runtime id
+  __ Movq(glue, rax);                                             // glue
+  __ Movq(kungfu::RuntimeStubCSigns::ID_CallRuntime, r10);
+  __ Movq(Operand(rax, r10, Times8,
+                  JSThread::GlueData::GetRTStubEntriesOffset(false)),
+          r10);
+  __ Callq(r10);                     // call CallRuntime
+  __ Addq(2 * FRAME_SLOT_SIZE, rsp); // 2: skip argc and runtime_id
+  __ Popq(r10);
+  __ Addq(FRAME_SLOT_SIZE, rsp); // skip frame type
+  __ Popq(rbp);
+  __ Ret();
 }
 
-void AsmInterpreterCall::HasPendingException([[maybe_unused]] ExtendedAssembler *assembler,
-    [[maybe_unused]] Register threadRegister)
-{
-}
+void AsmInterpreterCall::HasPendingException(
+    [[maybe_unused]] ExtendedAssembler *assembler,
+    [[maybe_unused]] Register threadRegister) {}
 #undef __
-}  // namespace panda::ecmascript::x64
+} // namespace panda::ecmascript::x64

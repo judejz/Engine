@@ -25,47 +25,39 @@ using namespace OHOS::AppExecFwk;
 
 class LibEventHandlerEpollIoWaiterTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void LibEventHandlerEpollIoWaiterTest::SetUpTestCase(void)
-{}
+void LibEventHandlerEpollIoWaiterTest::SetUpTestCase(void) {}
 
-void LibEventHandlerEpollIoWaiterTest::TearDownTestCase(void)
-{}
+void LibEventHandlerEpollIoWaiterTest::TearDownTestCase(void) {}
 
-void LibEventHandlerEpollIoWaiterTest::SetUp(void)
-{}
+void LibEventHandlerEpollIoWaiterTest::SetUp(void) {}
 
-void LibEventHandlerEpollIoWaiterTest::TearDown(void)
-{}
+void LibEventHandlerEpollIoWaiterTest::TearDown(void) {}
 
 class IoFileDescriptorListener : public FileDescriptorListener {
 public:
-    IoFileDescriptorListener()
-    {}
-    ~IoFileDescriptorListener()
-    {}
+  IoFileDescriptorListener() {}
+  ~IoFileDescriptorListener() {}
 
-    /* @param int32_t fileDescriptor */
-    void OnReadable(int32_t)
-    {}
+  /* @param int32_t fileDescriptor */
+  void OnReadable(int32_t) {}
 
-    /* @param int32_t fileDescriptor */
-    void OnWritable(int32_t)
-    {}
+  /* @param int32_t fileDescriptor */
+  void OnWritable(int32_t) {}
 
-    /* @param int32_t fileDescriptor */
-    void OnException(int32_t)
-    {}
+  /* @param int32_t fileDescriptor */
+  void OnException(int32_t) {}
 
-    IoFileDescriptorListener(const IoFileDescriptorListener &) = delete;
-    IoFileDescriptorListener &operator=(const IoFileDescriptorListener &) = delete;
-    IoFileDescriptorListener(IoFileDescriptorListener &&) = delete;
-    IoFileDescriptorListener &operator=(IoFileDescriptorListener &&) = delete;
+  IoFileDescriptorListener(const IoFileDescriptorListener &) = delete;
+  IoFileDescriptorListener &
+  operator=(const IoFileDescriptorListener &) = delete;
+  IoFileDescriptorListener(IoFileDescriptorListener &&) = delete;
+  IoFileDescriptorListener &operator=(IoFileDescriptorListener &&) = delete;
 };
 
 /*
@@ -73,16 +65,16 @@ public:
  * @tc.desc: Init
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerEpollIoWaiterTest, Init001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. get event with event id and param, then get event id and param from event.
-     * @tc.expected: step1. the event id and param is the same as we set.
-     */
-    EpollIoWaiter epollIoWaiter;
-    bool result = epollIoWaiter.Init();
-    EXPECT_EQ(result, true);
-    epollIoWaiter.NotifyAll();
+HWTEST_F(LibEventHandlerEpollIoWaiterTest, Init001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. get event with event id and param, then get event id and
+   * param from event.
+   * @tc.expected: step1. the event id and param is the same as we set.
+   */
+  EpollIoWaiter epollIoWaiter;
+  bool result = epollIoWaiter.Init();
+  EXPECT_EQ(result, true);
+  epollIoWaiter.NotifyAll();
 }
 
 /*
@@ -90,21 +82,23 @@ HWTEST_F(LibEventHandlerEpollIoWaiterTest, Init001, TestSize.Level1)
  * @tc.desc: AddFileDescriptor
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerEpollIoWaiterTest, AddFileDescriptor001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. get event with event id and param, then get event id and param from event.
-     * @tc.expected: step1. the event id and param is the same as we set.
-     */
-    EpollIoWaiter epollIoWaiter;
+HWTEST_F(LibEventHandlerEpollIoWaiterTest, AddFileDescriptor001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. get event with event id and param, then get event id and
+   * param from event.
+   * @tc.expected: step1. the event id and param is the same as we set.
+   */
+  EpollIoWaiter epollIoWaiter;
 
-    int32_t fileDescriptor = -1;
-    uint32_t events = 1;
-    auto listener = std::make_shared<IoFileDescriptorListener>();
-    bool result = epollIoWaiter.AddFileDescriptor(fileDescriptor, events, "AddFileDescriptor001",
-        listener, EventQueue::Priority::HIGH);
-    EXPECT_EQ(result, false);
-    epollIoWaiter.RemoveFileDescriptor(fileDescriptor);
+  int32_t fileDescriptor = -1;
+  uint32_t events = 1;
+  auto listener = std::make_shared<IoFileDescriptorListener>();
+  bool result = epollIoWaiter.AddFileDescriptor(
+      fileDescriptor, events, "AddFileDescriptor001", listener,
+      EventQueue::Priority::HIGH);
+  EXPECT_EQ(result, false);
+  epollIoWaiter.RemoveFileDescriptor(fileDescriptor);
 }
 
 /*
@@ -112,21 +106,23 @@ HWTEST_F(LibEventHandlerEpollIoWaiterTest, AddFileDescriptor001, TestSize.Level1
  * @tc.desc: AddFileDescriptor
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerEpollIoWaiterTest, AddFileDescriptor002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. get event with event id and param, then get event id and param from event.
-     * @tc.expected: step1. the event id and param is the same as we set.
-     */
-    EpollIoWaiter epollIoWaiter;
+HWTEST_F(LibEventHandlerEpollIoWaiterTest, AddFileDescriptor002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. get event with event id and param, then get event id and
+   * param from event.
+   * @tc.expected: step1. the event id and param is the same as we set.
+   */
+  EpollIoWaiter epollIoWaiter;
 
-    int32_t fileDescriptor = 1;
-    uint32_t events = 0;
-    auto listener = std::make_shared<IoFileDescriptorListener>();
-    bool result = epollIoWaiter.AddFileDescriptor(fileDescriptor, events, "AddFileDescriptor002",
-        listener, EventQueue::Priority::HIGH);
-    EXPECT_EQ(result, false);
-    epollIoWaiter.RemoveFileDescriptor(fileDescriptor);
+  int32_t fileDescriptor = 1;
+  uint32_t events = 0;
+  auto listener = std::make_shared<IoFileDescriptorListener>();
+  bool result = epollIoWaiter.AddFileDescriptor(
+      fileDescriptor, events, "AddFileDescriptor002", listener,
+      EventQueue::Priority::HIGH);
+  EXPECT_EQ(result, false);
+  epollIoWaiter.RemoveFileDescriptor(fileDescriptor);
 }
 
 /*
@@ -134,19 +130,20 @@ HWTEST_F(LibEventHandlerEpollIoWaiterTest, AddFileDescriptor002, TestSize.Level1
  * @tc.desc: AddFileDescriptor
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerEpollIoWaiterTest, AddFileDescriptor003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. get event with event id and param, then get event id and param from event.
-     * @tc.expected: step1. the event id and param is the same as we set.
-     */
-    EpollIoWaiter epollIoWaiter;
+HWTEST_F(LibEventHandlerEpollIoWaiterTest, AddFileDescriptor003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. get event with event id and param, then get event id and
+   * param from event.
+   * @tc.expected: step1. the event id and param is the same as we set.
+   */
+  EpollIoWaiter epollIoWaiter;
 
-    int32_t fileDescriptor = 1;
-    uint32_t events = 1;
-    auto listener = std::make_shared<IoFileDescriptorListener>();
-    bool result = epollIoWaiter.AddFileDescriptor(fileDescriptor, events, "AddFileDescriptor003",
-        listener, EventQueue::Priority::HIGH);
-    EXPECT_EQ(result, false);
+  int32_t fileDescriptor = 1;
+  uint32_t events = 1;
+  auto listener = std::make_shared<IoFileDescriptorListener>();
+  bool result = epollIoWaiter.AddFileDescriptor(
+      fileDescriptor, events, "AddFileDescriptor003", listener,
+      EventQueue::Priority::HIGH);
+  EXPECT_EQ(result, false);
 }
-

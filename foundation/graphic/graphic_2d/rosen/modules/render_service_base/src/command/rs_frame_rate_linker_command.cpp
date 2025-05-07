@@ -14,6 +14,7 @@
  */
 
 #include "command/rs_frame_rate_linker_command.h"
+
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
@@ -28,8 +29,8 @@ void RSFrameRateLinkerCommandHelper::Destroy(RSContext& context, FrameRateLinker
     linkerMap.UnregisterFrameRateLinker(id);
 }
 
-void RSFrameRateLinkerCommandHelper::UpdateRange(RSContext& context, FrameRateLinkerId id,
-    FrameRateRange range, int32_t animatorExpectedFrameRate)
+void RSFrameRateLinkerCommandHelper::UpdateRange(
+    RSContext& context, FrameRateLinkerId id, FrameRateRange range, int32_t animatorExpectedFrameRate)
 {
     ROSEN_LOGD("RSFrameRateLinkerCommandHelper::UpdateRange %{public}" PRIu64 ", {%{public}d, %{public}d, %{public}d}",
         id, range.min_, range.max_, range.preferred_);

@@ -35,14 +35,10 @@ const std::unordered_map<std::string, std::function<std::string(const NavigatorC
 void NavigatorComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("active: ").append(GetActive()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("target: ").append(GetTarget()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("type: ").append(GetNavigatorType()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("params: ").append(GetParams()));
+    DumpLog::GetInstance().AddDesc(std::string("active: ").append(GetActive()));
+    DumpLog::GetInstance().AddDesc(std::string("target: ").append(GetTarget()));
+    DumpLog::GetInstance().AddDesc(std::string("type: ").append(GetNavigatorType()));
+    DumpLog::GetInstance().AddDesc(std::string("params: ").append(GetParams()));
 }
 
 std::unique_ptr<JsonValue> NavigatorComposedElement::ToJsonObject() const

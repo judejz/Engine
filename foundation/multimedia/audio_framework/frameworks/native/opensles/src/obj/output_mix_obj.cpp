@@ -15,11 +15,10 @@
 
 #include <common.h>
 
-SLresult OutputMixDestroy(void *self)
-{
-    if (self != nullptr) {
-        free(self);
-        self = nullptr;
-    }
-    return SL_RESULT_SUCCESS;
+SLresult OutputMixDestroy(void *self) {
+  if (self != nullptr) {
+    free(self);
+    self = nullptr;
+  }
+  return SL_RESULT_SUCCESS;
 }

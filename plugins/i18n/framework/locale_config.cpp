@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 #include "locale_config.h"
-#include "locale_info.h"
 
 #include <string>
 #include <vector>
 
+#include "locale_info.h"
 #include "localebuilder.h"
 #include "locid.h"
 #include "ucase.h"
@@ -71,13 +71,13 @@ string LocaleConfig::GetSystemRegion()
     return plugin->GetSystemRegion();
 }
 
-bool LocaleConfig::IsRTL(const string &locale)
+bool LocaleConfig::IsRTL(const string& locale)
 {
     icu::Locale curLocale(locale.c_str());
     return curLocale.isRightToLeft();
 }
 
-string LocaleConfig::GetDisplayLanguage(const string &language, const string &displayLocale, bool sentenceCase)
+string LocaleConfig::GetDisplayLanguage(const string& language, const string& displayLocale, bool sentenceCase)
 {
     UErrorCode status = U_ZERO_ERROR;
     icu::Locale displayLoc = icu::Locale::forLanguageTag(displayLocale, status);
@@ -100,7 +100,7 @@ string LocaleConfig::GetDisplayLanguage(const string &language, const string &di
     return result;
 }
 
-string LocaleConfig::GetDisplayRegion(const string &region, const string &displayLocale, bool sentenceCase)
+string LocaleConfig::GetDisplayRegion(const string& region, const string& displayLocale, bool sentenceCase)
 {
     UErrorCode status = U_ZERO_ERROR;
     icu::Locale originLocale;
@@ -132,7 +132,7 @@ string LocaleConfig::GetDisplayRegion(const string &region, const string &displa
     return temp;
 }
 
-bool LocaleConfig::IsValidRegion(const string &region)
+bool LocaleConfig::IsValidRegion(const string& region)
 {
     string::size_type size = region.size();
     if (size != LocaleInfo::REGION_LEN) {
@@ -146,7 +146,7 @@ bool LocaleConfig::IsValidRegion(const string &region)
     return true;
 }
 
-bool LocaleConfig::IsValidTag(const std::string &tag)
+bool LocaleConfig::IsValidTag(const std::string& tag)
 {
     if (!tag.size()) {
         return false;
@@ -159,7 +159,7 @@ bool LocaleConfig::IsValidTag(const std::string &tag)
     return true;
 }
 
-bool LocaleConfig::IsValidLanguage(const std::string &language)
+bool LocaleConfig::IsValidLanguage(const std::string& language)
 {
     std::string::size_type size = language.size();
     if ((size != LANGUAGE_LEN) && (size != LANGUAGE_LEN + 1)) {

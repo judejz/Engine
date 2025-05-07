@@ -743,8 +743,8 @@ HWTEST_F(TabsAttrTestNg, TabContentModel001, TestSize.Level1)
     auto tabContentFrameNode = ViewStackProcessor::GetInstance()->GetMainElementNode();
     auto tabContentNode = AceType::DynamicCast<TabContentNode>(tabContentFrameNode);
     tabContentNode->UpdateRecycleElmtId(0); // for AddChildToGroup
-    tabContentNode->GetTabBarItemId();           // for AddTabBarItem
-    tabContentNode->SetParent(weakTab);          // for AddTabBarItem
+    tabContentNode->GetTabBarItemId();      // for AddTabBarItem
+    tabContentNode->SetParent(weakTab);     // for AddTabBarItem
     tabContentModel.Pop();
     CreateTabsDone(model);
     auto colNode = GetChildFrameNode(tabBarNode_, 0);
@@ -775,15 +775,15 @@ HWTEST_F(TabsAttrTestNg, TabContentModel002, TestSize.Level1)
     auto tabContentFrameNode = ViewStackProcessor::GetInstance()->GetMainElementNode();
     auto tabContentNode = AceType::DynamicCast<TabContentNode>(tabContentFrameNode);
     tabContentNode->UpdateRecycleElmtId(0); // for AddChildToGroup
-    tabContentNode->GetTabBarItemId();           // for AddTabBarItem
-    tabContentNode->SetParent(weakTab);          // for AddTabBarItem
+    tabContentNode->GetTabBarItemId();      // for AddTabBarItem
+    tabContentNode->SetParent(weakTab);     // for AddTabBarItem
     tabContentModel.AddTabBarItem(tabContentFrameNode, 0, true);
     ViewStackProcessor::GetInstance()->PopContainer();
     CreateTabsDone(model);
     auto colNode = GetChildFrameNode(tabBarNode_, 0);
     EXPECT_EQ(colNode->GetTag(), V2::COLUMN_ETS_TAG);
     EXPECT_EQ(colNode->GetTotalChildCount(), 2);
-    
+
     auto symbolNode = GetChildFrameNode(colNode, 0);
     EXPECT_EQ(symbolNode->GetTag(), V2::SYMBOL_ETS_TAG);
 
@@ -856,10 +856,10 @@ HWTEST_F(TabsAttrTestNg, TabsModelSetBarBackgroundColor001, TestSize.Level1)
  */
 HWTEST_F(TabsAttrTestNg, TabsModelSetWidthAuto001, TestSize.Level1)
 {
- /**
-  * @tc.steps: step1. Test function SetWidthAuto and SetHeightAuto When isAuto is true.
-  * @tc.expected: Related functions run ok.
-  */
+    /**
+     * @tc.steps: step1. Test function SetWidthAuto and SetHeightAuto When isAuto is true.
+     * @tc.expected: Related functions run ok.
+     */
     TabsModelNG model = CreateTabs();
     model.SetWidthAuto(true);
     model.SetHeightAuto(true);
@@ -1153,7 +1153,7 @@ HWTEST_F(TabsAttrTestNg, TabsModelSetScrollableBarModeOptions001, TestSize.Level
      */
     option.margin = Dimension(0.f);
     option.nonScrollableLayoutStyle = LayoutStyle::SPACE_BETWEEN_OR_CENTER;
-    const float tabsWidth  = BARITEM_SIZE * (TABCONTENT_NUMBER + 1);
+    const float tabsWidth = BARITEM_SIZE * (TABCONTENT_NUMBER + 1);
     ViewAbstract::SetWidth(AceType::RawPtr(frameNode_), CalcLength(tabsWidth));
     tabBarLayoutProperty_->UpdateScrollableBarModeOptions(option);
     frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
@@ -1369,10 +1369,10 @@ HWTEST_F(TabsAttrTestNg, TabsModelGetOrCreateTabsNode002, TestSize.Level1)
 }
 
 /**
-* @tc.name: TabsModelMeasure007
-* @tc.desc: test Measure
-* @tc.type: FUNC
-*/
+ * @tc.name: TabsModelMeasure007
+ * @tc.desc: test Measure
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabsAttrTestNg, TabsModelMeasure007, TestSize.Level1)
 {
     /**
@@ -1391,8 +1391,7 @@ HWTEST_F(TabsAttrTestNg, TabsModelMeasure007, TestSize.Level1)
     auto tabsLayoutAlgorithm = pattern_->CreateLayoutAlgorithm();
 
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode layoutWrapper =
-        LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
+    LayoutWrapperNode layoutWrapper = LayoutWrapperNode(frameNode_, geometryNode, frameNode_->GetLayoutProperty());
     LayoutConstraintF layoutConstraintVaild;
 
     float layoutSize = 10000.0f;

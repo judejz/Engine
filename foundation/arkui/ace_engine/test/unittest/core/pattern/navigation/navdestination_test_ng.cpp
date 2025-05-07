@@ -17,6 +17,10 @@
 
 #define protected public
 #define private public
+#include "mock_navigation_stack.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/common/agingadapation/aging_adapation_dialog_theme.h"
 #include "core/common/agingadapation/aging_adapation_dialog_util.h"
 #include "core/components/dialog/dialog_theme.h"
@@ -32,11 +36,8 @@
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "core/pipeline/pipeline_base.h"
-#include "test/mock/core/common/mock_theme_manager.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "mock_navigation_stack.h"
+#include "core/pipeline/pipeline_base.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -777,8 +778,8 @@ HWTEST_F(NavdestinationTestNg, TitleBarLayoutAlgorithmGetFullModeTitleOffsetYTes
     ASSERT_NE(titleBarGeometryNode, nullptr);
     titleBarGeometryNode->SetFrameSize(SizeF(100, 100));
     float offsetY = 48.5f;
-    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(
-        titleHeight, subtitleHeight, titleBarGeometryNode), offsetY);
+    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(titleHeight, subtitleHeight, titleBarGeometryNode),
+        offsetY);
 }
 
 /**
@@ -798,8 +799,8 @@ HWTEST_F(NavdestinationTestNg, TitleBarLayoutAlgorithmGetFullModeTitleOffsetYTes
     titleBarGeometryNode->SetFrameSize(SizeF(100, 100));
     ui.titleBarLayoutAlgorithm->navTitleSpaceVertical_ = 1.0f;
     float offsetY = -4.0f;
-    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(
-        titleHeight, subtitleHeight, titleBarGeometryNode), offsetY);
+    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(titleHeight, subtitleHeight, titleBarGeometryNode),
+        offsetY);
 }
 
 /**
@@ -819,7 +820,7 @@ HWTEST_F(NavdestinationTestNg, TitleBarLayoutAlgorithmGetFullModeTitleOffsetYTes
     titleBarGeometryNode->SetFrameSize(SizeF(100, 100));
     ui.titleBarLayoutAlgorithm->navTitleSpaceVertical_ = 0.0f;
     float offsetY = 0.0f;
-    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(
-        titleHeight, subtitleHeight, titleBarGeometryNode), offsetY);
+    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(titleHeight, subtitleHeight, titleBarGeometryNode),
+        offsetY);
 }
 } // namespace OHOS::Ace::NG

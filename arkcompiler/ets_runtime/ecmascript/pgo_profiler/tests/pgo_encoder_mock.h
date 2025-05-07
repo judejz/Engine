@@ -24,15 +24,13 @@
 namespace panda::ecmascript::pgo {
 class PGOProfilerEncoderMock : public PGOProfilerEncoder {
 public:
-    PGOProfilerEncoderMock(const std::string &outDir, uint32_t hotnessThreshold, ApGenMode mode)
-        : PGOProfilerEncoder(outDir, hotnessThreshold, mode)
-    {
-    }
+  PGOProfilerEncoderMock(const std::string &outDir, uint32_t hotnessThreshold,
+                         ApGenMode mode)
+      : PGOProfilerEncoder(outDir, hotnessThreshold, mode) {}
 
-    void SetVersion(base::FileHeaderBase::VersionType version)
-    {
-        header_->SetVersion(version);
-    }
+  void SetVersion(base::FileHeaderBase::VersionType version) {
+    header_->SetVersion(version);
+  }
 };
-}  // namespace panda::ecmascript::pgo
-#endif  // ECMASCRIPT_PGO_PROFILER_TESTS_PGO_ENCODER_MOCK_H
+} // namespace panda::ecmascript::pgo
+#endif // ECMASCRIPT_PGO_PROFILER_TESTS_PGO_ENCODER_MOCK_H

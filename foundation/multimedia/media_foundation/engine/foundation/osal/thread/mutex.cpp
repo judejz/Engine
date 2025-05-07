@@ -21,54 +21,49 @@
 namespace OHOS {
 namespace Media {
 namespace OSAL {
-Mutex::Mutex() : created_(true)
-{
-    int rtv = pthread_mutex_init(&nativeHandle_, nullptr);
-    if (rtv != 0) {
-        created_ = false;
-        MEDIA_LOG_E("failed to init pthread mutex");
-    }
-    MEDIA_LOG_D("succeed to init pthread mutex");
+Mutex::Mutex() : created_(true) {
+  int rtv = pthread_mutex_init(&nativeHandle_, nullptr);
+  if (rtv != 0) {
+    created_ = false;
+    MEDIA_LOG_E("failed to init pthread mutex");
+  }
+  MEDIA_LOG_D("succeed to init pthread mutex");
 }
 
-Mutex::~Mutex()
-{
-    if (created_) {
-        pthread_mutex_destroy(&nativeHandle_);
-        MEDIA_LOG_D("succeed to destroy pthread mutex");
-    }
+Mutex::~Mutex() {
+  if (created_) {
+    pthread_mutex_destroy(&nativeHandle_);
+    MEDIA_LOG_D("succeed to destroy pthread mutex");
+  }
 }
 
-void Mutex::Lock()
-{
-    if (!created_) {
-        MEDIA_LOG_E("Lock uninitialized pthread mutex!");
-        return;
-    }
-    pthread_mutex_lock(&nativeHandle_);
-    MEDIA_LOG_D("Lock pthread mutex done!");
+void Mutex::Lock() {
+  if (!created_) {
+    MEDIA_LOG_E("Lock uninitialized pthread mutex!");
+    return;
+  }
+  pthread_mutex_lock(&nativeHandle_);
+  MEDIA_LOG_D("Lock pthread mutex done!");
 }
 
-bool Mutex::TryLock()
-{
-    if (!created_) {
-        MEDIA_LOG_E("TryLock uninitialized pthread mutex.");
-        return false;
-    }
-    int ret = pthread_mutex_trylock(&nativeHandle_);
-    if (ret != 0) {
-        MEDIA_LOG_E("TryLock failed with ret = " PUBLIC_LOG_D32, ret);
-    }
-    return ret == 0;
+bool Mutex::TryLock() {
+  if (!created_) {
+    MEDIA_LOG_E("TryLock uninitialized pthread mutex.");
+    return false;
+  }
+  int ret = pthread_mutex_trylock(&nativeHandle_);
+  if (ret != 0) {
+    MEDIA_LOG_E("TryLock failed with ret = " PUBLIC_LOG_D32, ret);
+  }
+  return ret == 0;
 }
 
-void Mutex::Unlock()
-{
-    if (!created_) {
-        MEDIA_LOG_E("Unlock uninitialized pthread mutex!");
-        return;
-    }
-    pthread_mutex_unlock(&nativeHandle_);
+void Mutex::Unlock() {
+  if (!created_) {
+    MEDIA_LOG_E("Unlock uninitialized pthread mutex!");
+    return;
+  }
+  pthread_mutex_unlock(&nativeHandle_);
 }
 } // namespace OSAL
 } // namespace Media

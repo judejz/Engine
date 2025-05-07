@@ -31,10 +31,9 @@
 #ifndef ARKWEB_SCHEME_HANDLER_H
 #define ARKWEB_SCHEME_HANDLER_H
 
-#include "cstdint"
-
 #include "arkweb_error_code.h"
 #include "arkweb_net_error_list.h"
+#include "cstdint"
 
 #ifdef __cplusplus
 extern "C" {
@@ -170,7 +169,6 @@ typedef struct ArkWeb_RequestHeaderList_ ArkWeb_RequestHeaderList;
  */
 typedef struct ArkWeb_HttpBodyStream_ ArkWeb_HttpBodyStream;
 
-
 /*
  * @brief Callback for handling the request. This will called on the IO thread. should not use resourceHandler in the
  *        function.
@@ -184,9 +182,7 @@ typedef struct ArkWeb_HttpBodyStream_ ArkWeb_HttpBodyStream;
  * @since 12
  */
 typedef void (*ArkWeb_OnRequestStart)(const ArkWeb_SchemeHandler* schemeHandler,
-                                      ArkWeb_ResourceRequest* resourceRequest,
-                                      const ArkWeb_ResourceHandler* resourceHandler,
-                                      bool* intercept);
+    ArkWeb_ResourceRequest* resourceRequest, const ArkWeb_ResourceHandler* resourceHandler, bool* intercept);
 
 /*
  * @brief Callback when the request is completed. This will called on the IO thread.
@@ -198,8 +194,8 @@ typedef void (*ArkWeb_OnRequestStart)(const ArkWeb_SchemeHandler* schemeHandler,
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-typedef void (*ArkWeb_OnRequestStop)(const ArkWeb_SchemeHandler* schemeHandler,
-                                     const ArkWeb_ResourceRequest* resourceRequest);
+typedef void (*ArkWeb_OnRequestStop)(
+    const ArkWeb_SchemeHandler* schemeHandler, const ArkWeb_ResourceRequest* resourceRequest);
 
 /*
  * @brief Callback when the read operation done.
@@ -212,9 +208,8 @@ typedef void (*ArkWeb_OnRequestStop)(const ArkWeb_SchemeHandler* schemeHandler,
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-typedef void (*ArkWeb_HttpBodyStreamReadCallback)(const ArkWeb_HttpBodyStream* httpBodyStream,
-                                                  uint8_t* buffer,
-                                                  int bytesRead);
+typedef void (*ArkWeb_HttpBodyStreamReadCallback)(
+    const ArkWeb_HttpBodyStream* httpBodyStream, uint8_t* buffer, int bytesRead);
 
 /*
  * @brief  Callback when the init operation done.
@@ -255,10 +250,8 @@ int32_t OH_ArkWebRequestHeaderList_GetSize(const ArkWeb_RequestHeaderList* reque
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-void OH_ArkWebRequestHeaderList_GetHeader(const ArkWeb_RequestHeaderList* requestHeaderList,
-                                          int32_t index,
-                                          char** key,
-                                          char** value);
+void OH_ArkWebRequestHeaderList_GetHeader(
+    const ArkWeb_RequestHeaderList* requestHeaderList, int32_t index, char** key, char** value);
 
 /*
  * @brief Set a user data to ArkWeb_ResourceRequest.
@@ -312,8 +305,8 @@ void OH_ArkWebResourceRequest_GetUrl(const ArkWeb_ResourceRequest* resourceReque
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-void OH_ArkWebResourceRequest_GetHttpBodyStream(const ArkWeb_ResourceRequest* resourceRequest,
-                                                ArkWeb_HttpBodyStream** httpBodyStream);
+void OH_ArkWebResourceRequest_GetHttpBodyStream(
+    const ArkWeb_ResourceRequest* resourceRequest, ArkWeb_HttpBodyStream** httpBodyStream);
 
 /*
  * @brief Destroy the http body stream.
@@ -377,8 +370,8 @@ void* OH_ArkWebHttpBodyStream_GetUserData(const ArkWeb_HttpBodyStream* httpBodyS
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-int32_t OH_ArkWebHttpBodyStream_SetReadCallback(ArkWeb_HttpBodyStream* httpBodyStream,
-                                                ArkWeb_HttpBodyStreamReadCallback readCallback);
+int32_t OH_ArkWebHttpBodyStream_SetReadCallback(
+    ArkWeb_HttpBodyStream* httpBodyStream, ArkWeb_HttpBodyStreamReadCallback readCallback);
 
 /*
  * @brief Init the http body stream. This function must be called before calling any other functions.
@@ -389,8 +382,8 @@ int32_t OH_ArkWebHttpBodyStream_SetReadCallback(ArkWeb_HttpBodyStream* httpBodyS
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-int32_t OH_ArkWebHttpBodyStream_Init(ArkWeb_HttpBodyStream* httpBodyStream,
-                                     ArkWeb_HttpBodyStreamInitCallback initCallback);
+int32_t OH_ArkWebHttpBodyStream_Init(
+    ArkWeb_HttpBodyStream* httpBodyStream, ArkWeb_HttpBodyStreamInitCallback initCallback);
 
 /*
  * @brief Read the http body to the buffer. The buffer must be larger than the bufLen. We will be reading data from a
@@ -435,7 +428,6 @@ uint64_t OH_ArkWebHttpBodyStream_GetPosition(const ArkWeb_HttpBodyStream* httpBo
  * @since 12
  */
 bool OH_ArkWebHttpBodyStream_IsChunked(const ArkWeb_HttpBodyStream* httpBodyStream);
-
 
 /*
  * @brief Returns true if all data has been consumed from this upload data stream. For chunked uploads, returns false
@@ -488,8 +480,8 @@ void OH_ArkWebResourceRequest_GetReferrer(const ArkWeb_ResourceRequest* resource
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-void OH_ArkWebResourceRequest_GetRequestHeaders(const ArkWeb_ResourceRequest* resourceRequest,
-                                                ArkWeb_RequestHeaderList** requestHeaderList);
+void OH_ArkWebResourceRequest_GetRequestHeaders(
+    const ArkWeb_ResourceRequest* resourceRequest, ArkWeb_RequestHeaderList** requestHeaderList);
 
 /*
  * @brief Get if this is a redirect request.
@@ -632,8 +624,8 @@ void* OH_ArkWebSchemeHandler_GetUserData(const ArkWeb_SchemeHandler* schemeHandl
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-int32_t OH_ArkWebSchemeHandler_SetOnRequestStart(ArkWeb_SchemeHandler* schemeHandler,
-                                                 ArkWeb_OnRequestStart onRequestStart);
+int32_t OH_ArkWebSchemeHandler_SetOnRequestStart(
+    ArkWeb_SchemeHandler* schemeHandler, ArkWeb_OnRequestStart onRequestStart);
 
 /*
  * @brief Set the OnRequestStop callback for SchemeHandler.
@@ -644,8 +636,8 @@ int32_t OH_ArkWebSchemeHandler_SetOnRequestStart(ArkWeb_SchemeHandler* schemeHan
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-int32_t OH_ArkWebSchemeHandler_SetOnRequestStop(ArkWeb_SchemeHandler* schemeHandler,
-                                                ArkWeb_OnRequestStop onRequestStop);
+int32_t OH_ArkWebSchemeHandler_SetOnRequestStop(
+    ArkWeb_SchemeHandler* schemeHandler, ArkWeb_OnRequestStop onRequestStop);
 
 /*
  * @brief Create a Response for a request.
@@ -805,10 +797,8 @@ void OH_ArkWebResponse_GetCharset(const ArkWeb_Response* response, char** charse
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-int32_t OH_ArkWebResponse_SetHeaderByName(ArkWeb_Response* response,
-                                          const char* name,
-                                          const char* value,
-                                          bool overwrite);
+int32_t OH_ArkWebResponse_SetHeaderByName(
+    ArkWeb_Response* response, const char* name, const char* value, bool overwrite);
 
 /*
  * @brief Get the header from the response.
@@ -841,8 +831,8 @@ int32_t OH_ArkWebResourceHandler_Destroy(const ArkWeb_ResourceHandler* resourceH
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-int32_t OH_ArkWebResourceHandler_DidReceiveResponse(const ArkWeb_ResourceHandler* resourceHandler,
-                                                    const ArkWeb_Response* response);
+int32_t OH_ArkWebResourceHandler_DidReceiveResponse(
+    const ArkWeb_ResourceHandler* resourceHandler, const ArkWeb_Response* response);
 
 /*
  * @brief Pass response body data to intercepted requests.
@@ -854,9 +844,8 @@ int32_t OH_ArkWebResourceHandler_DidReceiveResponse(const ArkWeb_ResourceHandler
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-int32_t OH_ArkWebResourceHandler_DidReceiveData(const ArkWeb_ResourceHandler* resourceHandler,
-                                                const uint8_t* buffer,
-                                                int64_t bufLen);
+int32_t OH_ArkWebResourceHandler_DidReceiveData(
+    const ArkWeb_ResourceHandler* resourceHandler, const uint8_t* buffer, int64_t bufLen);
 
 /*
  * @brief Notify the ArkWeb that this request should be finished and there is no more data available.
@@ -877,8 +866,8 @@ int32_t OH_ArkWebResourceHandler_DidFinish(const ArkWeb_ResourceHandler* resourc
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
-int32_t OH_ArkWebResourceHandler_DidFailWithError(const ArkWeb_ResourceHandler* resourceHandler,
-                                                  ArkWeb_NetError errorCode);
+int32_t OH_ArkWebResourceHandler_DidFailWithError(
+    const ArkWeb_ResourceHandler* resourceHandler, ArkWeb_NetError errorCode);
 
 /*
  * @brief Release the string acquired by native function.
@@ -898,8 +887,7 @@ void OH_ArkWeb_ReleaseString(char* string);
  */
 void OH_ArkWeb_ReleaseByteArray(uint8_t* byteArray);
 
-int32_t OH_ArkWebSchemeHandler_SetFromEts(ArkWeb_SchemeHandler* schemeHandler,
-                                          bool fromEts);
+int32_t OH_ArkWebSchemeHandler_SetFromEts(ArkWeb_SchemeHandler* schemeHandler, bool fromEts);
 
 #ifdef __cplusplus
 };

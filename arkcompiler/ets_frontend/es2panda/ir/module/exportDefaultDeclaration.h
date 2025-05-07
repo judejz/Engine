@@ -20,53 +20,42 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class ExportDefaultDeclaration : public Statement {
 public:
-    explicit ExportDefaultDeclaration(AstNode *decl, bool exportEquals)
-        : Statement(AstNodeType::EXPORT_DEFAULT_DECLARATION), decl_(decl), exportEquals_(exportEquals)
-    {
-    }
+  explicit ExportDefaultDeclaration(AstNode *decl, bool exportEquals)
+      : Statement(AstNodeType::EXPORT_DEFAULT_DECLARATION), decl_(decl),
+        exportEquals_(exportEquals) {}
 
-    const AstNode *Decl() const
-    {
-        return decl_;
-    }
+  const AstNode *Decl() const { return decl_; }
 
-    AstNode *Decl()
-    {
-        return decl_;
-    }
+  AstNode *Decl() { return decl_; }
 
-    void SetDecl(AstNode *decl)
-    {
-        decl_ = decl;
-    }
+  void SetDecl(AstNode *decl) { decl_ = decl; }
 
-    bool IsExportEquals() const
-    {
-        return exportEquals_;
-    }
+  bool IsExportEquals() const { return exportEquals_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    AstNode *decl_;
-    bool exportEquals_;
+  AstNode *decl_;
+  bool exportEquals_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

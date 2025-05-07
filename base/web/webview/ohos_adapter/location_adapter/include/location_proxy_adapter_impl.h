@@ -40,6 +40,7 @@ public:
     void SetPriority(int32_t priority) override;
 #if defined(NWEB_LOCATION_ENABLE)
     std::unique_ptr<OHOS::Location::RequestConfig>& GetConfig();
+
 private:
     std::unique_ptr<OHOS::Location::RequestConfig> config_;
 #endif
@@ -52,7 +53,7 @@ public:
     explicit LocationInfoImpl(std::unique_ptr<OHOS::Location::Location>& location);
 #endif
     virtual ~LocationInfoImpl() = default;
-    
+
     double GetLatitude() override;
     double GetLongitude() override;
     double GetAltitude() override;
@@ -64,21 +65,19 @@ public:
     std::vector<std::string> GetAdditions() override;
 #if defined(NWEB_LOCATION_ENABLE)
     std::unique_ptr<OHOS::Location::Location>& GetLocation();
+
 private:
     std::unique_ptr<OHOS::Location::Location> location_;
 #endif
 };
 
 #if defined(NWEB_LOCATION_ENABLE)
-using LocatorCallbackMap =
-    std::map<int32_t, sptr<OHOS::Location::ILocatorCallback>>;
-using IsEnableLocationFuncType = bool(*)(bool& isEnabled);
-using EnableAbilityFuncType = bool(*)(bool enable);
-using StartLocatingFuncType = bool(*)(
-    std::unique_ptr<OHOS::Location::RequestConfig>& requestConfig,
+using LocatorCallbackMap = std::map<int32_t, sptr<OHOS::Location::ILocatorCallback>>;
+using IsEnableLocationFuncType = bool (*)(bool& isEnabled);
+using EnableAbilityFuncType = bool (*)(bool enable);
+using StartLocatingFuncType = bool (*)(std::unique_ptr<OHOS::Location::RequestConfig>& requestConfig,
     OHOS::sptr<OHOS::Location::ILocatorCallback>& callback);
-using StopLocatingFuncType = bool(*)(
-    OHOS::sptr<OHOS::Location::ILocatorCallback>& callback);
+using StopLocatingFuncType = bool (*)(OHOS::sptr<OHOS::Location::ILocatorCallback>& callback);
 #endif
 
 class LocationProxyAdapterImpl : public LocationProxyAdapter {
@@ -86,8 +85,7 @@ public:
     LocationProxyAdapterImpl();
     virtual ~LocationProxyAdapterImpl() = default;
 
-    int32_t StartLocating(
-        std::shared_ptr<LocationRequestConfig> requestConfig,
+    int32_t StartLocating(std::shared_ptr<LocationRequestConfig> requestConfig,
         std::shared_ptr<LocationCallbackAdapter> callback) override;
     bool StopLocating(int32_t callbackId) override;
     bool EnableAbility(bool isEnabled) override;
@@ -102,6 +100,6 @@ private:
     LocatorCallbackMap reg_;
 #endif
 };
-}
+} // namespace OHOS::NWeb
 
 #endif

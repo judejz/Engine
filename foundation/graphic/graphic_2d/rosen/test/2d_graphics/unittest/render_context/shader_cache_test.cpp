@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
+#include <cstring>
+#include <gtest/gtest.h>
+
 #include "shader_cache.h"
 
-#include <cstring>
-
-#include <gtest/gtest.h>
 #include "platform/common/rs_system_properties.h"
 
 using namespace testing;
@@ -57,7 +57,7 @@ HWTEST_F(ShaderCacheTest, instance_test_001, TestSize.Level1)
     /**
      * @tc.steps: step1. initialize a shader cache with empty cache directory
      */
-    auto &cache = ShaderCache::Instance();
+    auto& cache = ShaderCache::Instance();
     std::string testedFileDir = "";
     cache.SetFilePath(testedFileDir);
     const char* identity = nullptr;
@@ -89,7 +89,7 @@ HWTEST_F(ShaderCacheTest, initialization_test_001, TestSize.Level1)
     /**
      * @tc.steps: step1. initialize a shader cache instance and prepare parameters
      */
-    auto &cache = ShaderCache::Instance();
+    auto& cache = ShaderCache::Instance();
     const char* identity = nullptr;
     std::shared_ptr<Drawing::Data> fakeData = std::make_shared<Drawing::Data>();
     /**
@@ -99,7 +99,6 @@ HWTEST_F(ShaderCacheTest, initialization_test_001, TestSize.Level1)
     EXPECT_EQ(nullptr, cache.Load(*fakeData));
 #endif
 }
-
 
 /**
  * @tc.name: initialization_test_002
@@ -120,7 +119,7 @@ HWTEST_F(ShaderCacheTest, initialization_test_002, TestSize.Level1)
     /**
      * @tc.steps: step1. initialize a shader cache instance and set the file dir
      */
-    auto &cache = ShaderCache::Instance();
+    auto& cache = ShaderCache::Instance();
     std::string testedFileDir = "TemporalFilePath";
     cache.SetFilePath(testedFileDir);
     const char* identity = nullptr;
@@ -154,7 +153,7 @@ HWTEST_F(ShaderCacheTest, store_test_001, TestSize.Level1)
     /**
      * @tc.steps: step1. initialize a shader cache instance and prepare parameters
      */
-    auto &cache = ShaderCache::Instance();
+    auto& cache = ShaderCache::Instance();
     std::string testedFileDir = "TemporalFilePath";
     cache.SetFilePath(testedFileDir);
     const char* identity = nullptr;
@@ -188,7 +187,7 @@ HWTEST_F(ShaderCacheTest, store_test_002, TestSize.Level1)
     /**
      * @tc.steps: step1. initialize a shader cache instance and prepare parameters
      */
-    auto &cache = ShaderCache::Instance();
+    auto& cache = ShaderCache::Instance();
     std::string testedFileDir = "";
     cache.SetFilePath(testedFileDir);
     const char* identity = nullptr;
@@ -222,7 +221,7 @@ HWTEST_F(ShaderCacheTest, writing_test_001, TestSize.Level1)
     /**
      * @tc.steps: step1. initialize a shader cache instance and prepare parameters
      */
-    auto &cache = ShaderCache::Instance();
+    auto& cache = ShaderCache::Instance();
     std::string testedFileDir = "TemporalFilePath";
     cache.SetFilePath(testedFileDir);
     const char* identity = nullptr;
@@ -260,7 +259,7 @@ HWTEST_F(ShaderCacheTest, writing_test_002, TestSize.Level1)
     /**
      * @tc.steps: step1. initialize a shader cache instance and prepare parameters
      */
-    auto &cache = ShaderCache::Instance();
+    auto& cache = ShaderCache::Instance();
     std::string testedFileDir = "TemporalFilePath";
     cache.SetFilePath(testedFileDir);
     const char* identity = "testIdentity";

@@ -31,7 +31,7 @@ public:
     std::string GetClassName() override;
 
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLSync **instance)
+    static NVal CreateObjectInstance(napi_env env, WebGLSync** instance)
     {
         return WebGLObject::CreateObjectInstance<WebGLSync>(env, instance);
     }
@@ -49,6 +49,7 @@ public:
     explicit WebGLSync() : sync_(0) {};
     WebGLSync(napi_env env, napi_value exports) : NExporter(env, exports), sync_(0) {};
     ~WebGLSync() {};
+
 private:
     int64_t sync_;
 };

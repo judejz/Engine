@@ -19,9 +19,9 @@
 
 #include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
-#include "netmanager_base_common_utils.h"
 #include "net_stats_database_defines.h"
 #include "net_stats_history.h"
+#include "netmanager_base_common_utils.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

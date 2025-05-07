@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+#include "platform_view_resource.h"
+
 #include <sstream>
 
-#include "platform_view_resource.h"
 #include "base/log/log.h"
 
 namespace OHOS::Ace {

@@ -18,6 +18,8 @@
 #include "recording/cmd_list_helper.h"
 #include "recording/draw_cmd.h"
 #include "recording/draw_cmd_list.h"
+#include "sandbox_utils.h"
+
 #include "draw/color.h"
 #include "effect/color_filter.h"
 #include "effect/color_space.h"
@@ -27,7 +29,6 @@
 #include "effect/path_effect.h"
 #include "effect/shader_effect.h"
 #include "utils/log.h"
-#include "sandbox_utils.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -224,8 +225,8 @@ void RecordingCanvas::DrawRegion(const Region& region)
     AddDrawOpImmediate<DrawRegionOpItem::ConstructorHandle>(regionHandle);
 }
 
-void RecordingCanvas::DrawPatch(const Point cubics[12], const ColorQuad colors[4],
-    const Point texCoords[4], BlendMode mode)
+void RecordingCanvas::DrawPatch(
+    const Point cubics[12], const ColorQuad colors[4], const Point texCoords[4], BlendMode mode)
 {
     LOGD("RecordingCanvas::DrawPatch not support yet");
 }
@@ -240,8 +241,8 @@ void RecordingCanvas::DrawVertices(const Vertices& vertices, BlendMode mode)
     AddDrawOpImmediate<DrawVerticesOpItem::ConstructorHandle>(opDataHandle, mode);
 }
 
-void RecordingCanvas::DrawImageNine(const Image* image, const RectI& center, const Rect& dst,
-    FilterMode filterMode, const Brush* brush)
+void RecordingCanvas::DrawImageNine(
+    const Image* image, const RectI& center, const Rect& dst, FilterMode filterMode, const Brush* brush)
 {
     if (!addDrawOpImmediate_) {
         cmdList_->AddDrawOp(std::make_shared<DrawImageNineOpItem>(image, center, dst, filterMode, brush));
@@ -260,8 +261,8 @@ void RecordingCanvas::DrawImageNine(const Image* image, const RectI& center, con
         imageHandle, center, dst, filterMode, brushHandle, hasBrush);
 }
 
-void RecordingCanvas::DrawImageLattice(const Image* image, const Lattice& lattice, const Rect& dst,
-    FilterMode filterMode)
+void RecordingCanvas::DrawImageLattice(
+    const Image* image, const Lattice& lattice, const Rect& dst, FilterMode filterMode)
 {
     if (!addDrawOpImmediate_) {
         AddDrawOpDeferred<DrawImageLatticeOpItem>(image, lattice, dst, filterMode);
@@ -308,8 +309,8 @@ void RecordingCanvas::DrawAtlas(const Image* atlas, const RSXform xform[], const
     auto xformData = CmdListHelper::AddVectorToCmdList<RSXform>(*cmdList_, xformVec);
     auto texData = CmdListHelper::AddVectorToCmdList<Rect>(*cmdList_, texVec);
     auto colorData = CmdListHelper::AddVectorToCmdList<ColorQuad>(*cmdList_, colorVec);
-    AddDrawOpImmediate<DrawAtlasOpItem::ConstructorHandle>(imageHandle, xformData, texData, colorData, mode,
-        sampling, hasCullRect, rect);
+    AddDrawOpImmediate<DrawAtlasOpItem::ConstructorHandle>(
+        imageHandle, xformData, texData, colorData, mode, sampling, hasCullRect, rect);
 }
 
 void RecordingCanvas::DrawBitmap(const Bitmap& bitmap, const scalar px, const scalar py)
@@ -384,7 +385,7 @@ void RecordingCanvas::DrawTextBlob(const TextBlob* blob, const scalar x, const s
         AddDrawOpDeferred<DrawTextBlobOpItem>(blob, x, y);
         return;
     }
-    TextBlob::Context ctx {nullptr, false};
+    TextBlob::Context ctx { nullptr, false };
     auto textBlobHandle = CmdListHelper::AddTextBlobToCmdList(*cmdList_, blob, &ctx);
     uint64_t globalUniqueId = 0;
     if (ctx.GetTypeface() != nullptr) {
@@ -611,8 +612,8 @@ void RecordingCanvas::SaveLayer(const SaveLayerOps& saveLayerOps)
         DrawOpItem::BrushToBrushHandle(*brush, *cmdList_, brushHandle);
     }
 
-    cmdList_->AddDrawOp<SaveLayerOpItem::ConstructorHandle>(rect, hasBrush, brushHandle,
-        saveLayerOps.GetSaveLayerFlags());
+    cmdList_->AddDrawOp<SaveLayerOpItem::ConstructorHandle>(
+        rect, hasBrush, brushHandle, saveLayerOps.GetSaveLayerFlags());
 }
 
 void RecordingCanvas::Restore()
@@ -693,7 +694,7 @@ void RecordingCanvas::CheckForLazySave()
 template<typename T, typename... Args>
 void RecordingCanvas::AddDrawOpImmediate(Args&&... args)
 {
-    if (opCount > 40000) { //image opitems upper limit
+    if (opCount > 40000) { // image opitems upper limit
         return;
     }
     bool brushValid = paintBrush_.IsValid();

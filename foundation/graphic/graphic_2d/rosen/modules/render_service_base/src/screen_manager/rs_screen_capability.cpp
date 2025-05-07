@@ -18,13 +18,11 @@
 namespace OHOS {
 namespace Rosen {
 RSScreenCapability::RSScreenCapability(std::string name, ScreenInterfaceType type, uint32_t phyWidth,
-    uint32_t phyHeight, uint32_t supportLayers, uint32_t virtualDispCount,
-    bool supportWriteBack, const std::vector<RSScreenProps>& props)
-    : name_(name), type_(type), phyWidth_(phyWidth),
-    phyHeight_(phyHeight), supportLayers_(supportLayers),
-    virtualDispCount_(virtualDispCount), supportWriteBack_(supportWriteBack), props_(props)
-{
-}
+    uint32_t phyHeight, uint32_t supportLayers, uint32_t virtualDispCount, bool supportWriteBack,
+    const std::vector<RSScreenProps>& props)
+    : name_(name), type_(type), phyWidth_(phyWidth), phyHeight_(phyHeight), supportLayers_(supportLayers),
+      virtualDispCount_(virtualDispCount), supportWriteBack_(supportWriteBack), props_(props)
+{}
 
 void RSScreenCapability::SetName(const std::string& name)
 {
@@ -106,7 +104,7 @@ const std::vector<RSScreenProps>& RSScreenCapability::GetProps() const
     return props_;
 }
 
-bool RSScreenCapability::WriteVector(const std::vector<RSScreenProps> &props, Parcel &parcel) const
+bool RSScreenCapability::WriteVector(const std::vector<RSScreenProps>& props, Parcel& parcel) const
 {
     for (uint32_t propIndex = 0; propIndex < props.size(); propIndex++) {
         if (!parcel.WriteParcelable(&props[propIndex])) {
@@ -116,7 +114,7 @@ bool RSScreenCapability::WriteVector(const std::vector<RSScreenProps> &props, Pa
     return true;
 }
 
-bool RSScreenCapability::ReadVector(std::vector<RSScreenProps> &unmarProps, uint32_t unmarPropCount, Parcel &parcel)
+bool RSScreenCapability::ReadVector(std::vector<RSScreenProps>& unmarProps, uint32_t unmarPropCount, Parcel& parcel)
 {
     for (uint32_t propIndex = 0; propIndex < unmarPropCount; propIndex++) {
         sptr<RSScreenProps> itemProp = parcel.ReadParcelable<RSScreenProps>();
@@ -129,7 +127,7 @@ bool RSScreenCapability::ReadVector(std::vector<RSScreenProps> &unmarProps, uint
     return true;
 }
 
-bool RSScreenCapability::Marshalling(Parcel &parcel) const
+bool RSScreenCapability::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(name_)) {
         return false;
@@ -161,7 +159,7 @@ bool RSScreenCapability::Marshalling(Parcel &parcel) const
     return true;
 }
 
-RSScreenCapability* RSScreenCapability::Unmarshalling(Parcel &parcel)
+RSScreenCapability* RSScreenCapability::Unmarshalling(Parcel& parcel)
 {
     std::string name;
     uint32_t type;
@@ -203,5 +201,5 @@ RSScreenCapability* RSScreenCapability::Unmarshalling(Parcel &parcel)
         phyWidth, phyHeight, supportLayers, virtualDispCount, supportWriteBack, props);
     return screenCapability;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

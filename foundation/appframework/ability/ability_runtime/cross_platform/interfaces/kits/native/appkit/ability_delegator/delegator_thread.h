@@ -19,6 +19,7 @@
 #include <functional>
 #include <memory>
 #include <string>
+
 #include "event_handler.h"
 #include "event_runner.h"
 
@@ -50,7 +51,7 @@ public:
      * @param task, Indicates the specified task.
      * @return true if succeed, false otherwise.
      */
-    bool Run(const DTask &task);
+    bool Run(const DTask& task);
 
     /**
      * Obtains the name of the thread.
@@ -64,7 +65,7 @@ private:
     std::shared_ptr<EventRunner> runner_;
     std::shared_ptr<EventHandler> handler_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // OHOS_ABILITY_RUNTIME_DELEGATOR_THREAD_H
+#endif // OHOS_ABILITY_RUNTIME_DELEGATOR_THREAD_H

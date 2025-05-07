@@ -27,42 +27,42 @@ namespace OHOS {
 namespace FileManagement {
 namespace LibN {
 enum NARG_CNT {
-    ZERO = 0,
-    ONE,
-    TWO,
-    THREE,
-    FOUR,
+  ZERO = 0,
+  ONE,
+  TWO,
+  THREE,
+  FOUR,
 };
 
 enum NARG_POS {
-    FIRST = 0,
-    SECOND,
-    THIRD,
-    FOURTH,
+  FIRST = 0,
+  SECOND,
+  THIRD,
+  FOURTH,
 };
 
 class NFuncArg final {
 public:
-    NFuncArg(napi_env env, napi_callback_info info);
-    virtual ~NFuncArg();
+  NFuncArg(napi_env env, napi_callback_info info);
+  virtual ~NFuncArg();
 
-    bool InitArgs(size_t argc);
-    bool InitArgs(size_t minArgc, size_t maxArgc);
-    size_t GetArgc() const;
-    napi_value GetThisVar() const;
-    napi_value operator[](size_t idx) const;
-    napi_value GetArg(size_t argPos) const;
+  bool InitArgs(size_t argc);
+  bool InitArgs(size_t minArgc, size_t maxArgc);
+  size_t GetArgc() const;
+  napi_value GetThisVar() const;
+  napi_value operator[](size_t idx) const;
+  napi_value GetArg(size_t argPos) const;
 
 private:
-    napi_env env_ = nullptr;
-    napi_callback_info info_ = nullptr;
-    size_t argc_ = 0;
-    std::unique_ptr<napi_value[]> argv_ = {nullptr};
-    napi_value thisVar_ = nullptr;
+  napi_env env_ = nullptr;
+  napi_callback_info info_ = nullptr;
+  size_t argc_ = 0;
+  std::unique_ptr<napi_value[]> argv_ = {nullptr};
+  napi_value thisVar_ = nullptr;
 
-    bool InitArgs(std::function<bool()> argcChecker);
-    void SetArgc(size_t argc);
-    void SetThisVar(napi_value thisVar);
+  bool InitArgs(std::function<bool()> argcChecker);
+  void SetArgc(size_t argc);
+  void SetThisVar(napi_value thisVar);
 };
 } // namespace LibN
 } // namespace FileManagement

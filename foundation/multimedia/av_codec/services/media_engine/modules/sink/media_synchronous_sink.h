@@ -15,13 +15,13 @@
 
 #ifndef HISTREAMER_PIPELINE_MEDIA_SYNC_SINK_H
 #define HISTREAMER_PIPELINE_MEDIA_SYNC_SINK_H
-#include <functional>
-#include "media_sync_manager.h"
-#include "common/status.h"
 #include "buffer/avbuffer.h"
+#include "common/status.h"
+#include "media_sync_manager.h"
 #include "meta/meta.h"
 #include "osal/task/condition_variable.h"
 #include "osal/task/mutex.h"
+#include <functional>
 
 #define BUFFER_FLAG_EOS 0x00000001
 
@@ -30,30 +30,32 @@ namespace Media {
 namespace Pipeline {
 class MediaSynchronousSink : public IMediaSynchronizer {
 public:
-    MediaSynchronousSink() {};
-    ~MediaSynchronousSink();
-    void WaitAllPrerolled(bool shouldWait) final;
-    int8_t GetPriority() final;
+  MediaSynchronousSink(){};
+  ~MediaSynchronousSink();
+  void WaitAllPrerolled(bool shouldWait) final;
+  int8_t GetPriority() final;
 
-    void NotifyAllPrerolled() final;
+  void NotifyAllPrerolled() final;
 
 protected:
-    virtual int64_t DoSyncWrite(const std::shared_ptr<OHOS::Media::AVBuffer>& buffer) = 0;
-    virtual void ResetSyncInfo() = 0;
+  virtual int64_t
+  DoSyncWrite(const std::shared_ptr<OHOS::Media::AVBuffer> &buffer) = 0;
+  virtual void ResetSyncInfo() = 0;
 
-    void Init();
-    void WriteToPluginRefTimeSync(const std::shared_ptr<OHOS::Media::AVBuffer>& buffer);
-    void ResetPrerollReported();
-    void UpdateMediaTimeRange(const std::shared_ptr<Meta>& meta);
+  void Init();
+  void WriteToPluginRefTimeSync(
+      const std::shared_ptr<OHOS::Media::AVBuffer> &buffer);
+  void ResetPrerollReported();
+  void UpdateMediaTimeRange(const std::shared_ptr<Meta> &meta);
 
-    int8_t syncerPriority_ {IMediaSynchronizer::NONE};
-    bool hasReportedPreroll_ {false};
-    std::atomic<bool> waitForPrerolled_ {false};
-    OHOS::Media::Mutex prerollMutex_ {};
-    OHOS::Media::ConditionVariable prerollCond_ {};
-    std::weak_ptr<IMediaSyncCenter> syncCenter_;
+  int8_t syncerPriority_{IMediaSynchronizer::NONE};
+  bool hasReportedPreroll_{false};
+  std::atomic<bool> waitForPrerolled_{false};
+  OHOS::Media::Mutex prerollMutex_{};
+  OHOS::Media::ConditionVariable prerollCond_{};
+  std::weak_ptr<IMediaSyncCenter> syncCenter_;
 
-    int64_t waitPrerolledTimeout_ {0};
+  int64_t waitPrerolledTimeout_{0};
 };
 } // namespace Pipeline
 } // namespace Media

@@ -18,62 +18,65 @@
 
 #include "db_types.h"
 #include "macro_utils.h"
-#include "runtime_context.h"
 #include "platform_specific.h"
+#include "runtime_context.h"
 
 namespace DistributedDB {
 class TimeTickMonitor final {
 public:
-    TimeTickMonitor();
-    ~TimeTickMonitor();
+  TimeTickMonitor();
+  ~TimeTickMonitor();
 
-    DISABLE_COPY_ASSIGN_MOVE(TimeTickMonitor);
+  DISABLE_COPY_ASSIGN_MOVE(TimeTickMonitor);
 
-    // Start the TimeTickMonitor
-    int StartTimeTickMonitor();
+  // Start the TimeTickMonitor
+  int StartTimeTickMonitor();
 
-    // Stop the TimeTickMonitor
-    void StopTimeTickMonitor();
+  // Stop the TimeTickMonitor
+  void StopTimeTickMonitor();
 
-    // Register a time changed lister, it will be callback when local time changed.
-    NotificationChain::Listener *RegisterTimeChangedLister(const TimeChangedAction &action,
-        const TimeFinalizeAction &finalize, int &errCode);
+  // Register a time changed lister, it will be callback when local time
+  // changed.
+  NotificationChain::Listener *
+  RegisterTimeChangedLister(const TimeChangedAction &action,
+                            const TimeFinalizeAction &finalize, int &errCode);
 
-    // Notify TIME_CHANGE_EVENT.
-    void NotifyTimeChange(TimeOffset offset) const;
+  // Notify TIME_CHANGE_EVENT.
+  void NotifyTimeChange(TimeOffset offset) const;
 
-    bool EmptyListener() const;
+  bool EmptyListener() const;
 
-    bool IsTimeChanged() const;
+  bool IsTimeChanged() const;
 
-    void SetTimeChanged(bool timeChange);
+  void SetTimeChanged(bool timeChange);
+
 private:
-    static constexpr  uint64_t MONITOR_INTERVAL = 1 * 1000; // 1s
-    static constexpr int64_t MAX_NOISE = 9 * 100 * 1000; // 900ms
-    static const EventType TIME_CHANGE_EVENT = 1;
-    static const uint64_t INVALID_TIMESTAMP = 0;
+  static constexpr uint64_t MONITOR_INTERVAL = 1 * 1000; // 1s
+  static constexpr int64_t MAX_NOISE = 9 * 100 * 1000;   // 900ms
+  static const EventType TIME_CHANGE_EVENT = 1;
+  static const uint64_t INVALID_TIMESTAMP = 0;
 
-    // Get the current system time
-    static Timestamp GetSysCurrentTime();
+  // Get the current system time
+  static Timestamp GetSysCurrentTime();
 
-    // Get the Monotonic time
-    static Timestamp GetMonotonicTime();
+  // Get the Monotonic time
+  static Timestamp GetMonotonicTime();
 
-    // prepare notifier chain
-    int PrepareNotifierChain();
+  // prepare notifier chain
+  int PrepareNotifierChain();
 
-    // Callback for the Timer
-    int TimeTick(TimerId timerId);
+  // Callback for the Timer
+  int TimeTick(TimerId timerId);
 
-    mutable std::mutex timeTickMonitorLock_;
-    NotificationChain *timeChangedNotifier_;
-    RuntimeContext *runtimeCxt_;
-    TimerId monitorTimerId_ = 0;
-    TimerAction monitorCallback_;
-    Timestamp lastMonotonicTime_ = 0;
-    Timestamp lastSystemTime_ = 0;
-    bool isStarted_ = false;
-    std::atomic<bool> timeChanged_ = false;
+  mutable std::mutex timeTickMonitorLock_;
+  NotificationChain *timeChangedNotifier_;
+  RuntimeContext *runtimeCxt_;
+  TimerId monitorTimerId_ = 0;
+  TimerAction monitorCallback_;
+  Timestamp lastMonotonicTime_ = 0;
+  Timestamp lastSystemTime_ = 0;
+  bool isStarted_ = false;
+  std::atomic<bool> timeChanged_ = false;
 };
 } // namespace DistributedDB
 

@@ -30,14 +30,14 @@ namespace OHOS {
 namespace Rosen {
 class RSVsyncClientIOS : public RSVsyncClient {
 public:
-    RSVsyncClientIOS();
-    ~RSVsyncClientIOS() override;
+  RSVsyncClientIOS();
+  ~RSVsyncClientIOS() override;
 
-    void RequestNextVsync() override;
-    void SetVsyncCallback(VsyncCallback callback) override;
+  void RequestNextVsync() override;
+  void SetVsyncCallback(VsyncCallback callback) override;
 
 private:
-    RSVsyncIOS* vsyncIOS_ = nullptr;
+  RSVsyncIOS *vsyncIOS_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

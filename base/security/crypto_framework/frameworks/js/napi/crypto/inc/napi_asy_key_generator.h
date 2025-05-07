@@ -16,37 +16,40 @@
 #ifndef HCF_NAPI_ASY_KEY_GENERATOR_H
 #define HCF_NAPI_ASY_KEY_GENERATOR_H
 
-#include <cstdint>
 #include "asy_key_generator.h"
 #include "log.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiAsyKeyGenerator {
 public:
-    explicit NapiAsyKeyGenerator(HcfAsyKeyGenerator *generator);
-    ~NapiAsyKeyGenerator();
+  explicit NapiAsyKeyGenerator(HcfAsyKeyGenerator *generator);
+  ~NapiAsyKeyGenerator();
 
-    HcfAsyKeyGenerator *GetAsyKeyGenerator();
+  HcfAsyKeyGenerator *GetAsyKeyGenerator();
 
-    static void DefineAsyKeyGeneratorJSClass(napi_env env, napi_value exports);
-    static napi_value AsyKeyGeneratorConstructor(napi_env env, napi_callback_info info);
-    static napi_value CreateJsAsyKeyGenerator(napi_env env, napi_callback_info info);
+  static void DefineAsyKeyGeneratorJSClass(napi_env env, napi_value exports);
+  static napi_value AsyKeyGeneratorConstructor(napi_env env,
+                                               napi_callback_info info);
+  static napi_value CreateJsAsyKeyGenerator(napi_env env,
+                                            napi_callback_info info);
 
-    static napi_value JsGenerateKeyPair(napi_env env, napi_callback_info info);
-    static napi_value JsGenerateKeyPairSync(napi_env env, napi_callback_info info);
-    static napi_value JsConvertKey(napi_env env, napi_callback_info info);
-    static napi_value JsConvertKeySync(napi_env env, napi_callback_info info);
-    static napi_value JsConvertPemKey(napi_env env, napi_callback_info info);
-    static napi_value JsConvertPemKeySync(napi_env env, napi_callback_info info);
+  static napi_value JsGenerateKeyPair(napi_env env, napi_callback_info info);
+  static napi_value JsGenerateKeyPairSync(napi_env env,
+                                          napi_callback_info info);
+  static napi_value JsConvertKey(napi_env env, napi_callback_info info);
+  static napi_value JsConvertKeySync(napi_env env, napi_callback_info info);
+  static napi_value JsConvertPemKey(napi_env env, napi_callback_info info);
+  static napi_value JsConvertPemKeySync(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    HcfAsyKeyGenerator *generator_ = nullptr;
+  HcfAsyKeyGenerator *generator_ = nullptr;
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

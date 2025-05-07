@@ -35,43 +35,36 @@
 #include "arkcompiler/toolchain/common/log_wrapper.h"
 
 namespace OHOS::ArkCompiler::Toolchain {
-extern uv_async_t* g_inputSignal;
-extern uv_async_t* g_releaseHandle;
+extern uv_async_t *g_inputSignal;
+extern uv_async_t *g_releaseHandle;
 class TcpServer {
 public:
-    static TcpServer& getInstance()
-    {
-        static TcpServer instance;
-        return instance;
-    }
+  static TcpServer &getInstance() {
+    static TcpServer instance;
+    return instance;
+  }
 
-    int CreateTcpServer([[maybe_unused]] void* arg);
-    void StartTcpServer([[maybe_unused]] void* arg);
-    void TcpServerWrite(std::string msg = "inner");
-    bool IsServerActive() const
-    {
-        return isServerActive;
-    }
+  int CreateTcpServer([[maybe_unused]] void *arg);
+  void StartTcpServer([[maybe_unused]] void *arg);
+  void TcpServerWrite(std::string msg = "inner");
+  bool IsServerActive() const { return isServerActive; }
 
-    void SetServerState(const bool state)
-    {
-        isServerActive = state;
-    }
+  void SetServerState(const bool state) { isServerActive = state; }
 
 private:
-    TcpServer() = default;
-    TcpServer(const TcpServer&) = delete;
-    TcpServer& operator=(const TcpServer&) = delete;
+  TcpServer() = default;
+  TcpServer(const TcpServer &) = delete;
+  TcpServer &operator=(const TcpServer &) = delete;
 
-    void SendCommand(std::string inputStr);
-    void CloseServer();
-    void ServerConnect();
-    bool FindCommand(std::vector<std::string> cmds, std::string cmd);
+  void SendCommand(std::string inputStr);
+  void CloseServer();
+  void ServerConnect();
+  bool FindCommand(std::vector<std::string> cmds, std::string cmd);
 
-    uv_thread_t serverTid_ = 0;
-    bool isServerActive = false;
-    int lfd = -1;
-    int cfd = -1;
+  uv_thread_t serverTid_ = 0;
+  bool isServerActive = false;
+  int lfd = -1;
+  int cfd = -1;
 };
 } // namespace OHOS::ArkCompiler::Toolchain
 #endif // ECMASCRIPT_TOOLING_CLIENT_TCPSERVER_H

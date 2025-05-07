@@ -22,16 +22,17 @@ namespace panda::es2panda::checker {
 
 class AnyType : public Type {
 public:
-    AnyType() : Type(TypeFlag::ANY) {}
+  AnyType() : Type(TypeFlag::ANY) {}
 
-    void ToString(std::stringstream &ss) const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-    bool AssignmentSource(TypeRelation *relation, Type *target) override;
-    TypeFacts GetTypeFacts() const override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
+  bool AssignmentSource(TypeRelation *relation, Type *target) override;
+  TypeFacts GetTypeFacts() const override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_ANY_TYPE_H */

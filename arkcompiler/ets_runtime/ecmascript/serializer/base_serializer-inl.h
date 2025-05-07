@@ -20,45 +20,47 @@
 
 namespace panda::ecmascript {
 
-template<SerializeType serializeType>
-void BaseSerializer::SerializeObjectField(TaggedObject *object)
-{
-    auto visitor = [this](TaggedObject *root, ObjectSlot start, ObjectSlot end, VisitObjectArea area) {
-        switch (area) {
-            case VisitObjectArea::RAW_DATA:
-                WriteMultiRawData(start.SlotAddress(), end.SlotAddress() - start.SlotAddress());
-                break;
-            case VisitObjectArea::NATIVE_POINTER:
-                if (serializeType == SerializeType::VALUE_SERIALIZE) {
-                    WriteMultiRawData(start.SlotAddress(), end.SlotAddress() - start.SlotAddress());
-                }
-                break;
-            case VisitObjectArea::IN_OBJECT: {
-                SerializeInObjField(root, start, end);
-                break;
-            }
-            default:
-                SerializeTaggedObjField(serializeType, root, start, end);
-                break;
-        }
-    };
+template <SerializeType serializeType>
+void BaseSerializer::SerializeObjectField(TaggedObject *object) {
+  auto visitor = [this](TaggedObject *root, ObjectSlot start, ObjectSlot end,
+                        VisitObjectArea area) {
+    switch (area) {
+    case VisitObjectArea::RAW_DATA:
+      WriteMultiRawData(start.SlotAddress(),
+                        end.SlotAddress() - start.SlotAddress());
+      break;
+    case VisitObjectArea::NATIVE_POINTER:
+      if (serializeType == SerializeType::VALUE_SERIALIZE) {
+        WriteMultiRawData(start.SlotAddress(),
+                          end.SlotAddress() - start.SlotAddress());
+      }
+      break;
+    case VisitObjectArea::IN_OBJECT: {
+      SerializeInObjField(root, start, end);
+      break;
+    }
+    default:
+      SerializeTaggedObjField(serializeType, root, start, end);
+      break;
+    }
+  };
 
-    ObjectXRay::VisitObjectBody<VisitType::ALL_VISIT>(object, object->GetClass(), visitor);
+  ObjectXRay::VisitObjectBody<VisitType::ALL_VISIT>(object, object->GetClass(),
+                                                    visitor);
 }
 
-template<SerializeType serializeType>
-void BaseSerializer::SerializeTaggedObject(TaggedObject *object)
-{
-    JSHClass *hclass = object->GetClass();
-    size_t objectSize = hclass->SizeFromJSHClass(object);
-    SerializedObjectSpace space = GetSerializedObjectSpace(object);
-    data_->WriteUint8(SerializeData::EncodeNewObject(space));
-    data_->WriteUint32(objectSize);
-    data_->CalculateSerializedObjectSize(space, objectSize);
-    referenceMap_.emplace(object, objectIndex_++);
+template <SerializeType serializeType>
+void BaseSerializer::SerializeTaggedObject(TaggedObject *object) {
+  JSHClass *hclass = object->GetClass();
+  size_t objectSize = hclass->SizeFromJSHClass(object);
+  SerializedObjectSpace space = GetSerializedObjectSpace(object);
+  data_->WriteUint8(SerializeData::EncodeNewObject(space));
+  data_->WriteUint32(objectSize);
+  data_->CalculateSerializedObjectSize(space, objectSize);
+  referenceMap_.emplace(object, objectIndex_++);
 
-    SerializeObjectField<serializeType>(object);
+  SerializeObjectField<serializeType>(object);
 }
-}
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_SERIALIZER_BASE_SERIALIZER_INL_H
+#endif // ECMASCRIPT_SERIALIZER_BASE_SERIALIZER_INL_H

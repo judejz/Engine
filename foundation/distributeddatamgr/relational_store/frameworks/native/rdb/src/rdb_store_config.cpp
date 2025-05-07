@@ -23,569 +23,421 @@
 namespace OHOS::NativeRdb {
 using namespace OHOS::Rdb;
 
-RdbStoreConfig::RdbStoreConfig(const std::string &name, StorageMode storageMode, bool isReadOnly,
-    const std::vector<uint8_t> &encryptKey, const std::string &journalMode, const std::string &syncMode,
-    const std::string &databaseFileType, SecurityLevel securityLevel, bool isCreateNecessary, bool autoCheck,
+RdbStoreConfig::RdbStoreConfig(
+    const std::string &name, StorageMode storageMode, bool isReadOnly,
+    const std::vector<uint8_t> &encryptKey, const std::string &journalMode,
+    const std::string &syncMode, const std::string &databaseFileType,
+    SecurityLevel securityLevel, bool isCreateNecessary, bool autoCheck,
     int journalSize, int pageSize, const std::string &encryptAlgo)
-    : readOnly_(isReadOnly), isCreateNecessary_(isCreateNecessary), autoCheck_(autoCheck), journalSize_(journalSize),
-      pageSize_(pageSize), securityLevel_(securityLevel), storageMode_(storageMode), path_(name),
-      journalMode_(journalMode), syncMode_(syncMode), databaseFileType(databaseFileType), encryptAlgo_(encryptAlgo),
-      encryptKey_(encryptKey)
-{
-    name_ = StringUtils::ExtractFileName(name);
+    : readOnly_(isReadOnly), isCreateNecessary_(isCreateNecessary),
+      autoCheck_(autoCheck), journalSize_(journalSize), pageSize_(pageSize),
+      securityLevel_(securityLevel), storageMode_(storageMode), path_(name),
+      journalMode_(journalMode), syncMode_(syncMode),
+      databaseFileType(databaseFileType), encryptAlgo_(encryptAlgo),
+      encryptKey_(encryptKey) {
+  name_ = StringUtils::ExtractFileName(name);
 }
 
-RdbStoreConfig::~RdbStoreConfig()
-{
-    ClearEncryptKey();
-}
+RdbStoreConfig::~RdbStoreConfig() { ClearEncryptKey(); }
 
 /**
  * Obtains the database name.
  */
-std::string RdbStoreConfig::GetName() const
-{
-    return name_;
-}
+std::string RdbStoreConfig::GetName() const { return name_; }
 
 /**
  * Obtains the database path.
  */
-std::string RdbStoreConfig::GetPath() const
-{
-    return path_;
-}
+std::string RdbStoreConfig::GetPath() const { return path_; }
 
 /**
  * Obtains the storage mode.
  */
-StorageMode RdbStoreConfig::GetStorageMode() const
-{
-    return storageMode_;
-}
+StorageMode RdbStoreConfig::GetStorageMode() const { return storageMode_; }
 
 /**
  * Obtains the journal mode in this {@code StoreConfig} object.
  */
-std::string RdbStoreConfig::GetJournalMode() const
-{
-    return journalMode_;
-}
+std::string RdbStoreConfig::GetJournalMode() const { return journalMode_; }
 
 /**
  * Obtains the synchronization mode in this {@code StoreConfig} object.
  */
-std::string RdbStoreConfig::GetSyncMode() const
-{
-    return syncMode_;
-}
+std::string RdbStoreConfig::GetSyncMode() const { return syncMode_; }
 
 /**
  * Checks whether the database is read-only.
  */
-bool RdbStoreConfig::IsReadOnly() const
-{
-    return readOnly_;
-}
+bool RdbStoreConfig::IsReadOnly() const { return readOnly_; }
 
 /**
  * Checks whether the database is memory.
  */
-bool RdbStoreConfig::IsMemoryRdb() const
-{
-    return GetStorageMode() == StorageMode::MODE_MEMORY;
+bool RdbStoreConfig::IsMemoryRdb() const {
+  return GetStorageMode() == StorageMode::MODE_MEMORY;
 }
 
 /**
  * Obtains the database file type in this {@code StoreConfig} object.
  */
-std::string RdbStoreConfig::GetDatabaseFileType() const
-{
-    return databaseFileType;
+std::string RdbStoreConfig::GetDatabaseFileType() const {
+  return databaseFileType;
 }
 
-void RdbStoreConfig::SetName(std::string name)
-{
-    this->name_ = std::move(name);
+void RdbStoreConfig::SetName(std::string name) {
+  this->name_ = std::move(name);
 }
 
 /**
  * Sets the journal mode  for the object.
  */
-void RdbStoreConfig::SetJournalMode(JournalMode journalMode)
-{
-    this->journalMode_ = GetJournalModeValue(journalMode);
+void RdbStoreConfig::SetJournalMode(JournalMode journalMode) {
+  this->journalMode_ = GetJournalModeValue(journalMode);
 }
 
-void RdbStoreConfig::SetJournalMode(const std::string &journalMode)
-{
-    this->journalMode_ = journalMode;
+void RdbStoreConfig::SetJournalMode(const std::string &journalMode) {
+  this->journalMode_ = journalMode;
 }
 
-void RdbStoreConfig::SetDatabaseFileType(DatabaseFileType type)
-{
-    this->databaseFileType = GetDatabaseFileTypeValue(type);
+void RdbStoreConfig::SetDatabaseFileType(DatabaseFileType type) {
+  this->databaseFileType = GetDatabaseFileTypeValue(type);
 }
 
 /**
  * Sets the path  for the object.
  */
-void RdbStoreConfig::SetPath(std::string path)
-{
-    this->path_ = std::move(path);
+void RdbStoreConfig::SetPath(std::string path) {
+  this->path_ = std::move(path);
 }
 
-void RdbStoreConfig::SetStorageMode(StorageMode storageMode)
-{
-    this->storageMode_ = storageMode;
+void RdbStoreConfig::SetStorageMode(StorageMode storageMode) {
+  this->storageMode_ = storageMode;
 }
 
-bool RdbStoreConfig::IsAutoCheck() const
-{
-    return autoCheck_;
+bool RdbStoreConfig::IsAutoCheck() const { return autoCheck_; }
+void RdbStoreConfig::SetAutoCheck(bool autoCheck) {
+  this->autoCheck_ = autoCheck;
 }
-void RdbStoreConfig::SetAutoCheck(bool autoCheck)
-{
-    this->autoCheck_ = autoCheck;
+int RdbStoreConfig::GetJournalSize() const { return journalSize_; }
+void RdbStoreConfig::SetJournalSize(int journalSize) {
+  this->journalSize_ = journalSize;
 }
-int RdbStoreConfig::GetJournalSize() const
-{
-    return journalSize_;
+int RdbStoreConfig::GetPageSize() const { return pageSize_; }
+void RdbStoreConfig::SetPageSize(int pageSize) { this->pageSize_ = pageSize; }
+const std::string RdbStoreConfig::GetEncryptAlgo() const {
+  return encryptAlgo_;
 }
-void RdbStoreConfig::SetJournalSize(int journalSize)
-{
-    this->journalSize_ = journalSize;
-}
-int RdbStoreConfig::GetPageSize() const
-{
-    return pageSize_;
-}
-void RdbStoreConfig::SetPageSize(int pageSize)
-{
-    this->pageSize_ = pageSize;
-}
-const std::string RdbStoreConfig::GetEncryptAlgo() const
-{
-    return encryptAlgo_;
-}
-void RdbStoreConfig::SetEncryptAlgo(const std::string &encryptAlgo)
-{
-    this->encryptAlgo_ = encryptAlgo;
+void RdbStoreConfig::SetEncryptAlgo(const std::string &encryptAlgo) {
+  this->encryptAlgo_ = encryptAlgo;
 }
 
-void RdbStoreConfig::SetReadOnly(bool readOnly)
-{
-    this->readOnly_ = readOnly;
+void RdbStoreConfig::SetReadOnly(bool readOnly) { this->readOnly_ = readOnly; }
+
+int RdbStoreConfig::SetDistributedType(DistributedType type) {
+  if (type != DistributedType::RDB_DEVICE_COLLABORATION) {
+    LOG_ERROR("type is invalid.");
+    return E_ERROR;
+  }
+  distributedType_ = type;
+  return E_OK;
 }
 
-int RdbStoreConfig::SetDistributedType(DistributedType type)
-{
-    if (type != DistributedType::RDB_DEVICE_COLLABORATION) {
-        LOG_ERROR("type is invalid.");
-        return E_ERROR;
-    }
-    distributedType_ = type;
+DistributedType RdbStoreConfig::GetDistributedType() const {
+  return distributedType_;
+}
+
+int RdbStoreConfig::SetBundleName(const std::string &bundleName) {
+  if (bundleName.empty()) {
+    LOG_ERROR("bundleName is empty.");
+    return E_ERROR;
+  }
+  bundleName_ = bundleName;
+  return E_OK;
+}
+
+std::string RdbStoreConfig::GetBundleName() const { return bundleName_; }
+
+void RdbStoreConfig::SetModuleName(const std::string &moduleName) {
+  moduleName_ = moduleName;
+}
+
+std::string RdbStoreConfig::GetModuleName() const { return moduleName_; }
+
+void RdbStoreConfig::SetServiceName(const std::string &serviceName) {
+  SetBundleName(serviceName);
+}
+
+void RdbStoreConfig::SetArea(int32_t area) { area_ = area + 1; }
+
+int32_t RdbStoreConfig::GetArea() const { return area_; }
+
+std::string RdbStoreConfig::GetJournalModeValue(JournalMode journalMode) {
+  std::string value = "";
+
+  switch (journalMode) {
+  case JournalMode::MODE_DELETE:
+    return "DELETE";
+  case JournalMode::MODE_TRUNCATE:
+    return "TRUNCATE";
+  case JournalMode::MODE_PERSIST:
+    return "PERSIST";
+  case JournalMode::MODE_MEMORY:
+    return "MEMORY";
+  case JournalMode::MODE_WAL:
+    return "WAL";
+  case JournalMode::MODE_OFF:
+    return "OFF";
+  default:
+    break;
+  }
+  return value;
+}
+
+std::string RdbStoreConfig::GetSyncModeValue(SyncMode syncMode) {
+  std::string value = "";
+  switch (syncMode) {
+  case SyncMode::MODE_OFF:
+    return "MODE_OFF";
+  case SyncMode::MODE_NORMAL:
+    return "MODE_NORMAL";
+  case SyncMode::MODE_FULL:
+    return "MODE_FULL";
+  case SyncMode::MODE_EXTRA:
+    return "MODE_EXTRA";
+  default:
+    break;
+  }
+
+  return value;
+}
+
+std::string
+RdbStoreConfig::GetDatabaseFileTypeValue(DatabaseFileType databaseFileType) {
+  std::string value = "";
+  switch (databaseFileType) {
+  case DatabaseFileType::NORMAL:
+    return "db";
+  case DatabaseFileType::BACKUP:
+    return "backup";
+  case DatabaseFileType::CORRUPT:
+    return "corrupt";
+  default:
+    break;
+  }
+
+  return value;
+}
+
+void RdbStoreConfig::SetSecurityLevel(SecurityLevel sl) { securityLevel_ = sl; }
+
+SecurityLevel RdbStoreConfig::GetSecurityLevel() const {
+  return securityLevel_;
+}
+
+void RdbStoreConfig::SetEncryptStatus(const bool status) {
+  this->isEncrypt_ = status;
+}
+
+bool RdbStoreConfig::IsEncrypt() const {
+  return isEncrypt_ || !encryptKey_.empty();
+}
+
+bool RdbStoreConfig::IsCreateNecessary() const { return isCreateNecessary_; }
+
+void RdbStoreConfig::SetCreateNecessary(bool isCreateNecessary) {
+  isCreateNecessary_ = isCreateNecessary;
+}
+
+int RdbStoreConfig::GetReadConSize() const { return readConSize_; }
+
+void RdbStoreConfig::SetReadConSize(int readConSize) {
+  readConSize_ = readConSize;
+}
+
+void RdbStoreConfig::SetEncryptKey(const std::vector<uint8_t> &encryptKey) {
+  encryptKey_ = encryptKey;
+}
+
+void RdbStoreConfig::SetNewEncryptKey(
+    const std::vector<uint8_t> newEncryptKey) {
+  newEncryptKey_ = newEncryptKey;
+}
+
+void RdbStoreConfig::RestoreEncryptKey(
+    const std::vector<uint8_t> &encryptKey) const {
+  RdbSecurityManager::GetInstance().RestoreKeyFile(GetPath(), encryptKey);
+  encryptKey_.assign(encryptKey_.size(), 0);
+  newEncryptKey_.assign(newEncryptKey_.size(), 0);
+  encryptKey_ = encryptKey;
+}
+
+std::vector<uint8_t> RdbStoreConfig::GetEncryptKey() const {
+  return encryptKey_;
+}
+
+void RdbStoreConfig::ChangeEncryptKey() const {
+  RdbSecurityManager::GetInstance().ChangeKeyFile(GetPath());
+  if (newEncryptKey_.empty()) {
+    return;
+  }
+  encryptKey_.assign(encryptKey_.size(), 0);
+  encryptKey_.assign(newEncryptKey_.data(),
+                     newEncryptKey_.data() + newEncryptKey_.size());
+  newEncryptKey_.assign(newEncryptKey_.size(), 0);
+  newEncryptKey_.resize(0);
+}
+
+std::vector<uint8_t> RdbStoreConfig::GetNewEncryptKey() const {
+  return newEncryptKey_;
+}
+
+int32_t RdbStoreConfig::Initialize() const { return GenerateEncryptedKey(); }
+
+int32_t RdbStoreConfig::GenerateEncryptedKey() const {
+  if (!isEncrypt_) {
     return E_OK;
-}
+  }
 
-DistributedType RdbStoreConfig::GetDistributedType() const
-{
-    return distributedType_;
-}
-
-int RdbStoreConfig::SetBundleName(const std::string &bundleName)
-{
-    if (bundleName.empty()) {
-        LOG_ERROR("bundleName is empty.");
-        return E_ERROR;
-    }
-    bundleName_ = bundleName;
-    return E_OK;
-}
-
-std::string RdbStoreConfig::GetBundleName() const
-{
-    return bundleName_;
-}
-
-void RdbStoreConfig::SetModuleName(const std::string &moduleName)
-{
-    moduleName_ = moduleName;
-}
-
-std::string RdbStoreConfig::GetModuleName() const
-{
-    return moduleName_;
-}
-
-void RdbStoreConfig::SetServiceName(const std::string &serviceName)
-{
-    SetBundleName(serviceName);
-}
-
-void RdbStoreConfig::SetArea(int32_t area)
-{
-    area_ = area + 1;
-}
-
-int32_t RdbStoreConfig::GetArea() const
-{
-    return area_;
-}
-
-std::string RdbStoreConfig::GetJournalModeValue(JournalMode journalMode)
-{
-    std::string value = "";
-
-    switch (journalMode) {
-        case JournalMode::MODE_DELETE:
-            return "DELETE";
-        case JournalMode::MODE_TRUNCATE:
-            return "TRUNCATE";
-        case JournalMode::MODE_PERSIST:
-            return  "PERSIST";
-        case JournalMode::MODE_MEMORY:
-            return "MEMORY";
-        case JournalMode::MODE_WAL:
-            return "WAL";
-        case JournalMode::MODE_OFF:
-            return "OFF";
-        default:
-            break;
-    }
-    return value;
-}
-
-std::string RdbStoreConfig::GetSyncModeValue(SyncMode syncMode)
-{
-    std::string value = "";
-    switch (syncMode) {
-        case SyncMode::MODE_OFF:
-            return "MODE_OFF";
-        case SyncMode::MODE_NORMAL:
-            return "MODE_NORMAL";
-        case SyncMode::MODE_FULL:
-            return "MODE_FULL";
-        case SyncMode::MODE_EXTRA:
-            return "MODE_EXTRA";
-        default:
-            break;
-    }
-
-    return value;
-}
-
-std::string RdbStoreConfig::GetDatabaseFileTypeValue(DatabaseFileType databaseFileType)
-{
-    std::string value = "";
-    switch (databaseFileType) {
-        case DatabaseFileType::NORMAL:
-            return "db";
-        case DatabaseFileType::BACKUP:
-            return "backup";
-        case DatabaseFileType::CORRUPT:
-            return "corrupt";
-        default:
-            break;
-    }
-
-    return value;
-}
-
-void RdbStoreConfig::SetSecurityLevel(SecurityLevel sl)
-{
-    securityLevel_ = sl;
-}
-
-SecurityLevel RdbStoreConfig::GetSecurityLevel() const
-{
-    return securityLevel_;
-}
-
-void RdbStoreConfig::SetEncryptStatus(const bool status)
-{
-    this->isEncrypt_ = status;
-}
-
-bool RdbStoreConfig::IsEncrypt() const
-{
-    return isEncrypt_ || !encryptKey_.empty();
-}
-
-bool RdbStoreConfig::IsCreateNecessary() const
-{
-    return isCreateNecessary_;
-}
-
-void RdbStoreConfig::SetCreateNecessary(bool isCreateNecessary)
-{
-    isCreateNecessary_ = isCreateNecessary;
-}
-
-int RdbStoreConfig::GetReadConSize() const
-{
-    return readConSize_;
-}
-
-void RdbStoreConfig::SetReadConSize(int readConSize)
-{
-    readConSize_= readConSize;
-}
-
-void RdbStoreConfig::SetEncryptKey(const std::vector<uint8_t> &encryptKey)
-{
-    encryptKey_ = encryptKey;
-}
-
-void RdbStoreConfig::SetNewEncryptKey(const std::vector<uint8_t> newEncryptKey)
-{
-    newEncryptKey_ = newEncryptKey;
-}
-
-void RdbStoreConfig::RestoreEncryptKey(const std::vector<uint8_t> &encryptKey) const
-{
-    RdbSecurityManager::GetInstance().RestoreKeyFile(GetPath(), encryptKey);
-    encryptKey_.assign(encryptKey_.size(), 0);
-    newEncryptKey_.assign(newEncryptKey_.size(), 0);
-    encryptKey_ = encryptKey;
-}
-
-std::vector<uint8_t> RdbStoreConfig::GetEncryptKey() const
-{
-    return encryptKey_;
-}
-
-void RdbStoreConfig::ChangeEncryptKey() const
-{
-    RdbSecurityManager::GetInstance().ChangeKeyFile(GetPath());
-    if (newEncryptKey_.empty()) {
-        return;
-    }
-    encryptKey_.assign(encryptKey_.size(), 0);
-    encryptKey_.assign(newEncryptKey_.data(), newEncryptKey_.data() + newEncryptKey_.size());
-    newEncryptKey_.assign(newEncryptKey_.size(), 0);
-    newEncryptKey_.resize(0);
-}
-
-std::vector<uint8_t> RdbStoreConfig::GetNewEncryptKey() const
-{
-    return newEncryptKey_;
-}
-
-int32_t RdbStoreConfig::Initialize() const
-{
-    return GenerateEncryptedKey();
-}
-
-int32_t RdbStoreConfig::GenerateEncryptedKey() const
-{
-    if (!isEncrypt_) {
-        return E_OK;
-    }
-
-    auto name = bundleName_;
-    if (name.empty()) {
-        name = std::string(path_).substr(0, path_.rfind("/") + 1);
-    }
-    using KeyFileType = RdbSecurityManager::KeyFileType;
-    auto errCode = RdbSecurityManager::GetInstance().Init(name);
-    if (errCode != E_OK) {
-        LOG_ERROR("generate root encrypt key failed, bundleName_:%{public}s", bundleName_.c_str());
-        return errCode;
-    }
-    auto rdbPwd = RdbSecurityManager::GetInstance().GetRdbPassword(path_, KeyFileType::PUB_KEY_FILE);
-    if (rdbPwd.IsValid()) {
-        encryptKey_ = std::vector<uint8_t>(rdbPwd.GetData(), rdbPwd.GetData() + rdbPwd.GetSize());
+  auto name = bundleName_;
+  if (name.empty()) {
+    name = std::string(path_).substr(0, path_.rfind("/") + 1);
+  }
+  using KeyFileType = RdbSecurityManager::KeyFileType;
+  auto errCode = RdbSecurityManager::GetInstance().Init(name);
+  if (errCode != E_OK) {
+    LOG_ERROR("generate root encrypt key failed, bundleName_:%{public}s",
+              bundleName_.c_str());
+    return errCode;
+  }
+  auto rdbPwd = RdbSecurityManager::GetInstance().GetRdbPassword(
+      path_, KeyFileType::PUB_KEY_FILE);
+  if (rdbPwd.IsValid()) {
+    encryptKey_ = std::vector<uint8_t>(rdbPwd.GetData(),
+                                       rdbPwd.GetData() + rdbPwd.GetSize());
+  }
+  rdbPwd.Clear();
+  if ((rdbPwd.isKeyExpired && autoRekey_) ||
+      RdbSecurityManager::GetInstance().IsKeyFileExists(
+          path_, KeyFileType::PUB_KEY_FILE_NEW_KEY)) {
+    auto rdbNewPwd = RdbSecurityManager::GetInstance().GetRdbPassword(
+        path_, KeyFileType::PUB_KEY_FILE_NEW_KEY);
+    if (rdbNewPwd.IsValid()) {
+      newEncryptKey_ = std::vector<uint8_t>(
+          rdbNewPwd.GetData(), rdbNewPwd.GetData() + rdbNewPwd.GetSize());
     }
     rdbPwd.Clear();
-    if ((rdbPwd.isKeyExpired && autoRekey_) ||
-        RdbSecurityManager::GetInstance().IsKeyFileExists(path_, KeyFileType::PUB_KEY_FILE_NEW_KEY)) {
-        auto rdbNewPwd = RdbSecurityManager::GetInstance().GetRdbPassword(path_, KeyFileType::PUB_KEY_FILE_NEW_KEY);
-        if (rdbNewPwd.IsValid()) {
-            newEncryptKey_ = std::vector<uint8_t>(rdbNewPwd.GetData(), rdbNewPwd.GetData() + rdbNewPwd.GetSize());
-        }
-        rdbPwd.Clear();
-    }
-    if (encryptKey_.empty() && newEncryptKey_.empty()) {
-        LOG_WARN("key is inValid, bundleName_:%{public}s", bundleName_.c_str());
-    }
-    return E_OK;
+  }
+  if (encryptKey_.empty() && newEncryptKey_.empty()) {
+    LOG_WARN("key is inValid, bundleName_:%{public}s", bundleName_.c_str());
+  }
+  return E_OK;
 }
 
-void RdbStoreConfig::ClearEncryptKey()
-{
-    encryptKey_.assign(encryptKey_.size(), 0);
-    newEncryptKey_.assign(newEncryptKey_.size(), 0);
+void RdbStoreConfig::ClearEncryptKey() {
+  encryptKey_.assign(encryptKey_.size(), 0);
+  newEncryptKey_.assign(newEncryptKey_.size(), 0);
 }
 
-void RdbStoreConfig::SetScalarFunction(const std::string &functionName, int argc, ScalarFunction function)
-{
-    customScalarFunctions.try_emplace(functionName, ScalarFunctionInfo(function, argc));
+void RdbStoreConfig::SetScalarFunction(const std::string &functionName,
+                                       int argc, ScalarFunction function) {
+  customScalarFunctions.try_emplace(functionName,
+                                    ScalarFunctionInfo(function, argc));
 }
 
-void RdbStoreConfig::SetScalarFunctions(const std::map<std::string, ScalarFunctionInfo> functions)
-{
-    customScalarFunctions = functions;
+void RdbStoreConfig::SetScalarFunctions(
+    const std::map<std::string, ScalarFunctionInfo> functions) {
+  customScalarFunctions = functions;
 }
 
-std::map<std::string, ScalarFunctionInfo> RdbStoreConfig::GetScalarFunctions() const
-{
-    return customScalarFunctions;
+std::map<std::string, ScalarFunctionInfo>
+RdbStoreConfig::GetScalarFunctions() const {
+  return customScalarFunctions;
 }
 
-void RdbStoreConfig::SetDataGroupId(const std::string &DataGroupId)
-{
-    dataGroupId_ = DataGroupId;
+void RdbStoreConfig::SetDataGroupId(const std::string &DataGroupId) {
+  dataGroupId_ = DataGroupId;
 }
 
-std::string RdbStoreConfig::GetDataGroupId() const
-{
-    return dataGroupId_;
+std::string RdbStoreConfig::GetDataGroupId() const { return dataGroupId_; }
+
+void RdbStoreConfig::SetAutoClean(bool isAutoClean) {
+  isAutoClean_ = isAutoClean;
 }
 
-void RdbStoreConfig::SetAutoClean(bool isAutoClean)
-{
-    isAutoClean_ = isAutoClean;
+bool RdbStoreConfig::GetAutoClean() const { return isAutoClean_; }
+
+void RdbStoreConfig::SetIsVector(bool isVector) {
+  isVector_ = isVector;
+  isVector ? SetDBType(DB_VECTOR) : SetDBType(DB_SQLITE);
 }
 
-bool RdbStoreConfig::GetAutoClean() const
-{
-    return isAutoClean_;
+bool RdbStoreConfig::IsVector() const { return isVector_; }
+
+void RdbStoreConfig::SetCustomDir(const std::string &customDir) {
+  customDir_ = customDir;
 }
 
-void RdbStoreConfig::SetIsVector(bool isVector)
-{
-    isVector_ = isVector;
-    isVector ? SetDBType(DB_VECTOR) : SetDBType(DB_SQLITE);
+std::string RdbStoreConfig::GetCustomDir() const { return customDir_; }
+
+void RdbStoreConfig::SetVisitorDir(const std::string &visitorDir) {
+  visitorDir_ = visitorDir;
 }
 
-bool RdbStoreConfig::IsVector() const
-{
-    return isVector_;
+std::string RdbStoreConfig::GetVisitorDir() const { return visitorDir_; }
+
+bool RdbStoreConfig::IsSearchable() const { return isSearchable_; }
+
+void RdbStoreConfig::SetSearchable(bool isSearchable) {
+  isSearchable_ = isSearchable;
 }
 
-void RdbStoreConfig::SetCustomDir(const std::string &customDir)
-{
-    customDir_ = customDir;
+int RdbStoreConfig::GetWriteTime() const { return writeTimeout_; }
+
+void RdbStoreConfig::SetWriteTime(int timeout) {
+  writeTimeout_ = std::max(MIN_TIMEOUT, std::min(MAX_TIMEOUT, timeout));
 }
 
-std::string RdbStoreConfig::GetCustomDir() const
-{
-    return customDir_;
+int RdbStoreConfig::GetReadTime() const { return readTimeout_; }
+
+void RdbStoreConfig::SetReadTime(int timeout) {
+  readTimeout_ = std::max(MIN_TIMEOUT, std::min(MAX_TIMEOUT, timeout));
 }
 
-void RdbStoreConfig::SetVisitorDir(const std::string &visitorDir)
-{
-    visitorDir_ = visitorDir;
+void RdbStoreConfig::SetRoleType(RoleType role) { role_ = role; }
+
+uint32_t RdbStoreConfig::GetRoleType() const { return role_; }
+
+void RdbStoreConfig::SetDBType(int32_t dbType) { dbType_ = dbType; }
+
+int32_t RdbStoreConfig::GetDBType() const { return dbType_; }
+
+void RdbStoreConfig::SetAllowRebuild(bool allowRebuild) {
+  this->allowRebuilt_ = allowRebuild;
 }
 
-std::string RdbStoreConfig::GetVisitorDir() const
-{
-    return visitorDir_;
+bool RdbStoreConfig::GetAllowRebuild() const { return allowRebuilt_; }
+
+void RdbStoreConfig::SetIntegrityCheck(IntegrityCheck checkType) {
+  checkType_ = checkType;
 }
 
-bool RdbStoreConfig::IsSearchable() const
-{
-    return isSearchable_;
+IntegrityCheck RdbStoreConfig::GetIntegrityCheck() const { return checkType_; }
+
+int32_t RdbStoreConfig::GetIter() const { return iter_; }
+
+void RdbStoreConfig::SetIter(int32_t iter) const { iter_ = iter; }
+
+void RdbStoreConfig::SetPluginLibs(const std::vector<std::string> &pluginLibs) {
+  pluginLibs_ = pluginLibs;
 }
 
-void RdbStoreConfig::SetSearchable(bool isSearchable)
-{
-    isSearchable_ = isSearchable;
+std::vector<std::string> RdbStoreConfig::GetPluginLibs() const {
+  return pluginLibs_;
 }
 
-int RdbStoreConfig::GetWriteTime() const
-{
-    return writeTimeout_;
-}
+int32_t RdbStoreConfig::GetHaMode() const { return haMode_; }
 
-void RdbStoreConfig::SetWriteTime(int timeout)
-{
-    writeTimeout_ = std::max(MIN_TIMEOUT, std::min(MAX_TIMEOUT, timeout));
-}
+void RdbStoreConfig::SetHaMode(int32_t haMode) { haMode_ = haMode; }
 
-int RdbStoreConfig::GetReadTime() const
-{
-    return readTimeout_;
-}
-
-void RdbStoreConfig::SetReadTime(int timeout)
-{
-    readTimeout_ = std::max(MIN_TIMEOUT, std::min(MAX_TIMEOUT, timeout));
-}
-
-void RdbStoreConfig::SetRoleType(RoleType role)
-{
-    role_ = role;
-}
-
-uint32_t RdbStoreConfig::GetRoleType() const
-{
-    return role_;
-}
-
-void RdbStoreConfig::SetDBType(int32_t dbType)
-{
-    dbType_ = dbType;
-}
-
-int32_t RdbStoreConfig::GetDBType() const
-{
-    return dbType_;
-}
-
-void RdbStoreConfig::SetAllowRebuild(bool allowRebuild)
-{
-    this->allowRebuilt_ = allowRebuild;
-}
-
-bool RdbStoreConfig::GetAllowRebuild() const
-{
-    return allowRebuilt_;
-}
-
-void RdbStoreConfig::SetIntegrityCheck(IntegrityCheck checkType)
-{
-    checkType_ = checkType;
-}
-
-IntegrityCheck RdbStoreConfig::GetIntegrityCheck() const
-{
-    return checkType_;
-}
-
-int32_t RdbStoreConfig::GetIter() const
-{
-    return iter_;
-}
-
-void RdbStoreConfig::SetIter(int32_t iter) const
-{
-    iter_ = iter;
-}
-
-void RdbStoreConfig::SetPluginLibs(const std::vector<std::string> &pluginLibs)
-{
-    pluginLibs_ = pluginLibs;
-}
-
-std::vector<std::string> RdbStoreConfig::GetPluginLibs() const
-{
-    return pluginLibs_;
-}
-
-int32_t RdbStoreConfig::GetHaMode() const
-{
-    return haMode_;
-}
-
-void RdbStoreConfig::SetHaMode(int32_t haMode)
-{
-    haMode_ = haMode;
-}
-
-void RdbStoreConfig::EnableRekey(bool enable)
-{
-    autoRekey_ = enable;
-}
+void RdbStoreConfig::EnableRekey(bool enable) { autoRekey_ = enable; }
 } // namespace OHOS::NativeRdb

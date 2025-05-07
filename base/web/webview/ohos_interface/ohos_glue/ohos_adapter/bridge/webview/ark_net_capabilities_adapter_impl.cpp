@@ -19,7 +19,8 @@
 
 namespace OHOS::ArkWeb {
 ArkNetCapabilitiesAdapterImpl::ArkNetCapabilitiesAdapterImpl(std::shared_ptr<OHOS::NWeb::NetCapabilitiesAdapter> ref)
-    : real_(ref) {}
+    : real_(ref)
+{}
 
 int32_t ArkNetCapabilitiesAdapterImpl::GetNetId()
 {

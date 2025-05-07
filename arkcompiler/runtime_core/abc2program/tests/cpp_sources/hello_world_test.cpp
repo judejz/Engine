@@ -59,8 +59,7 @@ constexpr uint8_t NUM_OF_LOCAL_EXPORTS = 1;
 constexpr uint8_t NUM_OF_INDIRECT_EXPORTS = 1;
 constexpr uint8_t NUM_OF_STAR_EXPORTS = 1;
 
-static const pandasm::Function *GetFunction(const std::string &name,
-                                            const pandasm::Program &program)
+static const pandasm::Function *GetFunction(const std::string &name, const pandasm::Program &program)
 {
     ASSERT(program.function_table.find(name) != program.function_table.end());
     return &(program.function_table.find(name)->second);
@@ -307,7 +306,7 @@ HWTEST_F(Abc2ProgramHelloWorldTest, abc2program_hello_world_test_function_kind_a
     EXPECT_TRUE(generate_function_->GetFunctionKind() == panda::panda_file::FunctionKind::GENERATOR_FUNCTION);
     EXPECT_TRUE(method_function_->GetFunctionKind() == panda::panda_file::FunctionKind::ASYNC_FUNCTION);
     EXPECT_TRUE(async_generate_function_->GetFunctionKind() ==
-        panda::panda_file::FunctionKind::ASYNC_GENERATOR_FUNCTION);
+                panda::panda_file::FunctionKind::ASYNC_GENERATOR_FUNCTION);
     EXPECT_TRUE(async_arrow_function_->GetFunctionKind() == panda::panda_file::FunctionKind::ASYNC_NC_FUNCTION);
 }
 
@@ -364,7 +363,7 @@ HWTEST_F(Abc2ProgramHelloWorldTest, abc2program_code_test_function_foo_part2, Te
 {
     const pandasm::Function &function = *foo_function_;
     size_t regs_num = function.regs_num;
-    
+
     // check ins[12]
     const pandasm::Ins &ins12 = function.ins[12];
     std::string pa_ins_str12 = ins12.ToString("", true, regs_num);
@@ -746,4 +745,4 @@ HWTEST_F(Abc2ProgramHelloWorldDebugTest, abc2program_hello_world_test_ins_debug,
     EXPECT_TRUE(ins5.ins_debug.line_number == 41);
     EXPECT_TRUE(ins5.ins_debug.column_number == 11);
 }
-};  // panda::abc2program
+};  // namespace panda::abc2program

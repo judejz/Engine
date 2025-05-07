@@ -17,7 +17,6 @@
 #define FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_FONT_FONT_PLATFORM_PROXY_IMPL_H
 
 #include "base/utils/noncopyable.h"
-
 #include "core/common/font/font_platform_interface.h"
 
 namespace OHOS::Ace::Platform {

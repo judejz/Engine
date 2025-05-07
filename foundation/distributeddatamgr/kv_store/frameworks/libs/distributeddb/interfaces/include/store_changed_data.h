@@ -16,27 +16,27 @@
 #ifndef STORE_CHANGED_DATA_H
 #define STORE_CHANGED_DATA_H
 
+#include "store_types.h"
 #include <list>
 #include <string>
-#include "store_types.h"
 
 namespace DistributedDB {
 struct StoreProperty {
-    std::string userId;
-    std::string appId;
-    std::string storeId;
+  std::string userId;
+  std::string appId;
+  std::string storeId;
 };
 
 class StoreChangedData {
 public:
-    StoreChangedData() {}
-    DB_API virtual ~StoreChangedData() {}
+  StoreChangedData() {}
+  DB_API virtual ~StoreChangedData() {}
 
-    // Interface for Getting the device whose data changed.
-    DB_API virtual std::string GetDataChangeDevice() const = 0;
+  // Interface for Getting the device whose data changed.
+  DB_API virtual std::string GetDataChangeDevice() const = 0;
 
-    // Interface for Getting the store whose data changed.
-    DB_API virtual void GetStoreProperty(StoreProperty &storeProperty) const = 0;
+  // Interface for Getting the store whose data changed.
+  DB_API virtual void GetStoreProperty(StoreProperty &storeProperty) const = 0;
 };
 } // namespace DistributedDB
 

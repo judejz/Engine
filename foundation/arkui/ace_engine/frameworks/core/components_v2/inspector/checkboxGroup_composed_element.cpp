@@ -22,8 +22,7 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string,
-    std::function<std::string(const CheckboxGroupComposedElement&)>> CREATE_JSON_MAP {
+const std::unordered_map<std::string, std::function<std::string(const CheckboxGroupComposedElement&)>> CREATE_JSON_MAP {
     { "group", [](const CheckboxGroupComposedElement& inspector) { return inspector.GetGroupName(); } },
     { "selectAll", [](const CheckboxGroupComposedElement& inspector) { return inspector.GetSelectAll(); } },
     { "selectedColor", [](const CheckboxGroupComposedElement& inspector) { return inspector.GetSelectedColor(); } }

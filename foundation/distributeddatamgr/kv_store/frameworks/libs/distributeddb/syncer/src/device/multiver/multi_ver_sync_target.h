@@ -19,8 +19,7 @@
 #include "sync_target.h"
 
 namespace DistributedDB {
-class MultiVerSyncTarget final : public SyncTarget {
-};
+class MultiVerSyncTarget final : public SyncTarget {};
 } // namespace DistributedDB
 
 #endif // MULTI_VER_SYNC_TASK_INFO_H

@@ -20,40 +20,37 @@
 
 namespace OHOS {
 namespace AudioStandard {
-VolumeGroupInfo::VolumeGroupInfo(int32_t volumeGroupId, int32_t mappingId, std::string groupName, std::string networkId,
-    ConnectType type) : volumeGroupId_(volumeGroupId), mappingId_(mappingId), groupName_(groupName),
-    networkId_(networkId), connectType_(type)
-{}
+VolumeGroupInfo::VolumeGroupInfo(int32_t volumeGroupId, int32_t mappingId,
+                                 std::string groupName, std::string networkId,
+                                 ConnectType type)
+    : volumeGroupId_(volumeGroupId), mappingId_(mappingId),
+      groupName_(groupName), networkId_(networkId), connectType_(type) {}
 
-VolumeGroupInfo::VolumeGroupInfo()
-{}
+VolumeGroupInfo::VolumeGroupInfo() {}
 
-VolumeGroupInfo::~VolumeGroupInfo()
-{}
+VolumeGroupInfo::~VolumeGroupInfo() {}
 
-bool VolumeGroupInfo::Marshalling(Parcel &parcel) const
-{
-    parcel.WriteInt32(volumeGroupId_);
-    parcel.WriteInt32(mappingId_);
-    parcel.WriteString(groupName_);
-    parcel.WriteString(networkId_);
-    parcel.WriteInt32(connectType_);
-    return true;
+bool VolumeGroupInfo::Marshalling(Parcel &parcel) const {
+  parcel.WriteInt32(volumeGroupId_);
+  parcel.WriteInt32(mappingId_);
+  parcel.WriteString(groupName_);
+  parcel.WriteString(networkId_);
+  parcel.WriteInt32(connectType_);
+  return true;
 }
 
-sptr<VolumeGroupInfo> VolumeGroupInfo::Unmarshalling(Parcel &in)
-{
-    sptr<VolumeGroupInfo> volumeGroupInfo = new(std::nothrow) VolumeGroupInfo();
-    if (volumeGroupInfo == nullptr) {
-        return nullptr;
-    }
+sptr<VolumeGroupInfo> VolumeGroupInfo::Unmarshalling(Parcel &in) {
+  sptr<VolumeGroupInfo> volumeGroupInfo = new (std::nothrow) VolumeGroupInfo();
+  if (volumeGroupInfo == nullptr) {
+    return nullptr;
+  }
 
-    volumeGroupInfo->volumeGroupId_ = in.ReadInt32();
-    volumeGroupInfo->mappingId_ = in.ReadInt32();
-    volumeGroupInfo->groupName_ = in.ReadString();
-    volumeGroupInfo->networkId_ = in.ReadString();
-    volumeGroupInfo->connectType_ = static_cast<ConnectType>(in.ReadInt32());
-    return volumeGroupInfo;
+  volumeGroupInfo->volumeGroupId_ = in.ReadInt32();
+  volumeGroupInfo->mappingId_ = in.ReadInt32();
+  volumeGroupInfo->groupName_ = in.ReadString();
+  volumeGroupInfo->networkId_ = in.ReadString();
+  volumeGroupInfo->connectType_ = static_cast<ConnectType>(in.ReadInt32());
+  return volumeGroupInfo;
 }
 } // namespace AudioStandard
 } // namespace OHOS

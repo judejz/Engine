@@ -26,57 +26,59 @@
 #include "filemgmt_libn.h"
 #include "singleton.h"
 namespace OHOS::FileManagement::ModuleFileIO {
-using WatcherCallback = void (*)(napi_env env,
-                                 LibN::NRef &callback,
+using WatcherCallback = void (*)(napi_env env, LibN::NRef &callback,
                                  const std::string &filename,
-                                 const uint32_t &event,
-                                 const uint32_t &cookie);
+                                 const uint32_t &event, const uint32_t &cookie);
 
 constexpr int BUF_SIZE = 1024;
 struct WatcherInfoArg {
-    std::string fileName = "";
-    uint32_t events = 0;
-    int wd = -1;
-    napi_env env = nullptr;
-    LibN::NRef nRef;
-    explicit WatcherInfoArg(LibN::NVal jsVal) : nRef(jsVal) {}
-    ~WatcherInfoArg() = default;
+  std::string fileName = "";
+  uint32_t events = 0;
+  int wd = -1;
+  napi_env env = nullptr;
+  LibN::NRef nRef;
+  explicit WatcherInfoArg(LibN::NVal jsVal) : nRef(jsVal) {}
+  ~WatcherInfoArg() = default;
 };
 
 class FileWatcher : public Singleton<FileWatcher> {
 public:
-    FileWatcher();
-    ~FileWatcher();
+  FileWatcher();
+  ~FileWatcher();
 
-    FileWatcher(FileWatcher const &) = delete;
-    void operator=(FileWatcher const &) = delete;
+  FileWatcher(FileWatcher const &) = delete;
+  void operator=(FileWatcher const &) = delete;
 
-    int32_t GetNotifyId();
-    bool InitNotify();
-    int StartNotify(std::shared_ptr<WatcherInfoArg> arg);
-    int StopNotify(std::shared_ptr<WatcherInfoArg> arg);
-    void GetNotifyEvent(WatcherCallback callback);
-    void ReadNotifyEvent(WatcherCallback callback);
-    bool AddWatcherInfo(const std::string &fileName, std::shared_ptr<WatcherInfoArg> arg);
-    bool CheckEventValid(const uint32_t &event);
-private:
-    uint32_t RemoveWatcherInfo(std::shared_ptr<WatcherInfoArg> arg);
-    std::tuple<bool, int> CheckEventWatched(const std::string &fileName, const uint32_t &event);
-    void NotifyEvent(const struct inotify_event *event, WatcherCallback callback);
-    int CloseNotifyFd();
-    int NotifyToWatchNewEvents(const std::string &fileName, const int &wd, const uint32_t &watchEvents);
+  int32_t GetNotifyId();
+  bool InitNotify();
+  int StartNotify(std::shared_ptr<WatcherInfoArg> arg);
+  int StopNotify(std::shared_ptr<WatcherInfoArg> arg);
+  void GetNotifyEvent(WatcherCallback callback);
+  void ReadNotifyEvent(WatcherCallback callback);
+  bool AddWatcherInfo(const std::string &fileName,
+                      std::shared_ptr<WatcherInfoArg> arg);
+  bool CheckEventValid(const uint32_t &event);
 
 private:
-    static std::mutex watchMutex_;
-    bool run_ = false;
-    int32_t notifyFd_ = -1;
-    int32_t eventFd_ = -1;
-    std::unordered_set<std::shared_ptr<WatcherInfoArg>> watcherInfoSet_;
-    std::unordered_map<std::string, std::pair<int, uint32_t>> wdFileNameMap_;
+  uint32_t RemoveWatcherInfo(std::shared_ptr<WatcherInfoArg> arg);
+  std::tuple<bool, int> CheckEventWatched(const std::string &fileName,
+                                          const uint32_t &event);
+  void NotifyEvent(const struct inotify_event *event, WatcherCallback callback);
+  int CloseNotifyFd();
+  int NotifyToWatchNewEvents(const std::string &fileName, const int &wd,
+                             const uint32_t &watchEvents);
+
+private:
+  static std::mutex watchMutex_;
+  bool run_ = false;
+  int32_t notifyFd_ = -1;
+  int32_t eventFd_ = -1;
+  std::unordered_set<std::shared_ptr<WatcherInfoArg>> watcherInfoSet_;
+  std::unordered_map<std::string, std::pair<int, uint32_t>> wdFileNameMap_;
 };
 
 struct WatcherEntity {
-    std::shared_ptr<WatcherInfoArg> data_;
+  std::shared_ptr<WatcherInfoArg> data_;
 };
-} // namespace OHOS::FileManagement::ModuleFileIO namespace OHOS
+} // namespace OHOS::FileManagement::ModuleFileIO
 #endif

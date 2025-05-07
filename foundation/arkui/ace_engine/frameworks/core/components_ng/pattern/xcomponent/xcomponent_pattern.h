@@ -32,6 +32,7 @@
 #include "core/components/xcomponent/native_interface_xcomponent_impl.h"
 #include "core/components_ng/event/focus_hub.h"
 #include "core/components_ng/event/input_event.h"
+#include "core/components_ng/manager/display_sync/ui_display_sync.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/xcomponent/inner_xcomponent_controller.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_event_hub.h"
@@ -40,9 +41,8 @@
 #include "core/components_ng/pattern/xcomponent/xcomponent_paint_method.h"
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/render_surface.h"
-#include "core/pipeline_ng/pipeline_context.h"
-#include "core/components_ng/manager/display_sync/ui_display_sync.h"
 #include "core/gestures/velocity.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace {
 class ImageAnalyzerManager;
@@ -282,8 +282,8 @@ public:
     }
 
     void SetExportTextureSurfaceId(const std::string& surfaceId);
-    void FireExternalEvent(RefPtr<NG::PipelineContext> context,
-        const std::string& componentId, const uint32_t nodeId, const bool isDestroy);
+    void FireExternalEvent(RefPtr<NG::PipelineContext> context, const std::string& componentId, const uint32_t nodeId,
+        const bool isDestroy);
     void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight);
 
     void SetIdealSurfaceWidth(float surfaceWidth);
@@ -323,8 +323,8 @@ private:
     void OnModifyDone() override;
     void DumpInfo() override;
     void DumpAdvanceInfo() override;
-    void OnAttachContext(PipelineContext *context) override;
-    void OnDetachContext(PipelineContext *context) override;
+    void OnAttachContext(PipelineContext* context) override;
+    void OnDetachContext(PipelineContext* context) override;
 
     void NativeXComponentOffset(double x, double y);
 
@@ -441,7 +441,7 @@ private:
 #ifdef OHOS_PLATFORM
     int64_t startIncreaseTime_ = 0;
     OH_NativeXComponent_TouchEvent lastTouchInfo_ {};
-    int32_t slideCount_  = 0;
+    int32_t slideCount_ = 0;
     double physicalCoeff_ = 0.0;
 #endif
     bool isTypedNode_ = false;

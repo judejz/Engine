@@ -16,7 +16,7 @@
 #include "net_connect_utils.h"
 
 namespace OHOS::NWeb {
-NetConnectType NetConnectUtils::ConvertToConnectTypeInner(const RadioTech &subtype)
+NetConnectType NetConnectUtils::ConvertToConnectTypeInner(const RadioTech& subtype)
 {
     switch (subtype) {
         case RadioTech::RADIO_TECHNOLOGY_UNKNOWN:
@@ -42,7 +42,7 @@ NetConnectType NetConnectUtils::ConvertToConnectTypeInner(const RadioTech &subty
     }
 }
 
-NetConnectSubtype NetConnectUtils::ConvertToConnectsubtype(const RadioTech &subtype)
+NetConnectSubtype NetConnectUtils::ConvertToConnectsubtype(const RadioTech& subtype)
 {
     switch (subtype) {
         case RadioTech::RADIO_TECHNOLOGY_UNKNOWN:
@@ -71,7 +71,7 @@ NetConnectSubtype NetConnectUtils::ConvertToConnectsubtype(const RadioTech &subt
     }
 }
 
-NetConnectType NetConnectUtils::ConvertToConnectType(const NetBearType &netBearType, const RadioTech &subtype)
+NetConnectType NetConnectUtils::ConvertToConnectType(const NetBearType& netBearType, const RadioTech& subtype)
 {
     switch (netBearType) {
         case BEARER_CELLULAR:
@@ -91,7 +91,7 @@ NetConnectType NetConnectUtils::ConvertToConnectType(const NetBearType &netBearT
     }
 }
 
-std::string NetConnectUtils::ConnectTypeToString(const NetConnectType &type)
+std::string NetConnectUtils::ConnectTypeToString(const NetConnectType& type)
 {
     switch (type) {
         case NetConnectType::CONNECTION_UNKNOWN:
@@ -114,4 +114,4 @@ std::string NetConnectUtils::ConnectTypeToString(const NetConnectType &type)
             return "5g";
     }
 }
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb

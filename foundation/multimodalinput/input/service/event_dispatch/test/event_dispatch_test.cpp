@@ -26,8 +26,8 @@ using namespace testing::ext;
 
 class EventDispatchTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 /**
@@ -36,12 +36,14 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventDispatchTest, EventDispatchTest_HandleTouchEvent_001, TestSize.Level1)
-{
-    EventDispatchHandler eventdispatchhandler;
-    int32_t eventType = 3;
-    std::shared_ptr<PointerEvent> sharedPointerEvent = std::make_shared<PointerEvent>(eventType);
-    ASSERT_NO_FATAL_FAILURE(eventdispatchhandler.HandleTouchEvent(sharedPointerEvent));
+HWTEST_F(EventDispatchTest, EventDispatchTest_HandleTouchEvent_001,
+         TestSize.Level1) {
+  EventDispatchHandler eventdispatchhandler;
+  int32_t eventType = 3;
+  std::shared_ptr<PointerEvent> sharedPointerEvent =
+      std::make_shared<PointerEvent>(eventType);
+  ASSERT_NO_FATAL_FAILURE(
+      eventdispatchhandler.HandleTouchEvent(sharedPointerEvent));
 }
 
 /**
@@ -50,13 +52,15 @@ HWTEST_F(EventDispatchTest, EventDispatchTest_HandleTouchEvent_001, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventDispatchTest, EventDispatchTest_FilterInvalidPointerItem_001, TestSize.Level1)
-{
-    EventDispatchHandler eventdispatchhandler;
-    int32_t fd = 1;
-    int32_t eventType = 3;
-    std::shared_ptr<PointerEvent> sharedPointerEvent = std::make_shared<PointerEvent>(eventType);
-    ASSERT_NO_FATAL_FAILURE(eventdispatchhandler.FilterInvalidPointerItem(sharedPointerEvent, fd));
+HWTEST_F(EventDispatchTest, EventDispatchTest_FilterInvalidPointerItem_001,
+         TestSize.Level1) {
+  EventDispatchHandler eventdispatchhandler;
+  int32_t fd = 1;
+  int32_t eventType = 3;
+  std::shared_ptr<PointerEvent> sharedPointerEvent =
+      std::make_shared<PointerEvent>(eventType);
+  ASSERT_NO_FATAL_FAILURE(
+      eventdispatchhandler.FilterInvalidPointerItem(sharedPointerEvent, fd));
 }
 
 /**
@@ -65,13 +69,14 @@ HWTEST_F(EventDispatchTest, EventDispatchTest_FilterInvalidPointerItem_001, Test
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventDispatchTest, EventDispatchTest_NotifyPointerEventToRS_001, TestSize.Level1)
-{
-    EventDispatchHandler eventdispatchhandler;
-    int32_t action = 1;
-    std::string name = "ExampleProgram";
-    uint32_t processId = 12345;
-    ASSERT_NO_FATAL_FAILURE(eventdispatchhandler.NotifyPointerEventToRS(action, name, processId));
+HWTEST_F(EventDispatchTest, EventDispatchTest_NotifyPointerEventToRS_001,
+         TestSize.Level1) {
+  EventDispatchHandler eventdispatchhandler;
+  int32_t action = 1;
+  std::string name = "ExampleProgram";
+  uint32_t processId = 12345;
+  ASSERT_NO_FATAL_FAILURE(
+      eventdispatchhandler.NotifyPointerEventToRS(action, name, processId));
 }
 
 /**
@@ -80,13 +85,14 @@ HWTEST_F(EventDispatchTest, EventDispatchTest_NotifyPointerEventToRS_001, TestSi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventDispatchTest, EventDispatchTest_HandlePointerEventInner_001, TestSize.Level1)
-{
-    EventDispatchHandler eventdispatchhandler;
-    int32_t eventType = 3;
-    PointerEvent* pointerEvent = new PointerEvent(eventType);
-    std::shared_ptr<PointerEvent> sharedPointerEvent(pointerEvent);
-    ASSERT_NO_FATAL_FAILURE(eventdispatchhandler.HandlePointerEventInner(sharedPointerEvent));
+HWTEST_F(EventDispatchTest, EventDispatchTest_HandlePointerEventInner_001,
+         TestSize.Level1) {
+  EventDispatchHandler eventdispatchhandler;
+  int32_t eventType = 3;
+  PointerEvent *pointerEvent = new PointerEvent(eventType);
+  std::shared_ptr<PointerEvent> sharedPointerEvent(pointerEvent);
+  ASSERT_NO_FATAL_FAILURE(
+      eventdispatchhandler.HandlePointerEventInner(sharedPointerEvent));
 }
 
 /**
@@ -95,17 +101,17 @@ HWTEST_F(EventDispatchTest, EventDispatchTest_HandlePointerEventInner_001, TestS
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventDispatchTest, EventDispatchTest_DispatchKeyEventPid_001, TestSize.Level1)
-{
-    EventDispatchHandler eventdispatchhandler;
-    UDSServer udsServer;
-    int32_t keyevent = 3;
-    KeyEvent* keyEvent = new KeyEvent(keyevent);
-    std::shared_ptr<KeyEvent> sharedKeyEvent(keyEvent);
-    int32_t ret = eventdispatchhandler.DispatchKeyEventPid(udsServer, sharedKeyEvent);
-    EXPECT_EQ(ret, -1);
+HWTEST_F(EventDispatchTest, EventDispatchTest_DispatchKeyEventPid_001,
+         TestSize.Level1) {
+  EventDispatchHandler eventdispatchhandler;
+  UDSServer udsServer;
+  int32_t keyevent = 3;
+  KeyEvent *keyEvent = new KeyEvent(keyevent);
+  std::shared_ptr<KeyEvent> sharedKeyEvent(keyEvent);
+  int32_t ret =
+      eventdispatchhandler.DispatchKeyEventPid(udsServer, sharedKeyEvent);
+  EXPECT_EQ(ret, -1);
 }
-
 
 } // namespace MMI
 } // namespace OHOS

@@ -19,33 +19,28 @@
 #include "ecmascript/js_thread.h"
 
 namespace panda::ecmascript {
-template<typename T>
-class JSHandle;
+template <typename T> class JSHandle;
 class GlobalHandleCollection {
 public:
-    explicit GlobalHandleCollection(JSThread *thread) : thread_(thread) {}
+  explicit GlobalHandleCollection(JSThread *thread) : thread_(thread) {}
 
-    ~GlobalHandleCollection() = default;
+  ~GlobalHandleCollection() = default;
 
-    DEFAULT_MOVE_SEMANTIC(GlobalHandleCollection);
-    DEFAULT_COPY_SEMANTIC(GlobalHandleCollection);
+  DEFAULT_MOVE_SEMANTIC(GlobalHandleCollection);
+  DEFAULT_COPY_SEMANTIC(GlobalHandleCollection);
 
-    template<typename T>
-    JSHandle<T> NewHandle(JSTaggedType value)
-    {
-        uintptr_t addr = thread_->NewGlobalHandle(value);
-        return JSHandle<T>(addr);
-    }
+  template <typename T> JSHandle<T> NewHandle(JSTaggedType value) {
+    uintptr_t addr = thread_->NewGlobalHandle(value);
+    return JSHandle<T>(addr);
+  }
 
-    template<typename T>
-    void Dispose(JSHandle<T> handle)
-    {
-        thread_->DisposeGlobalHandle(handle.GetAddress());
-    }
+  template <typename T> void Dispose(JSHandle<T> handle) {
+    thread_->DisposeGlobalHandle(handle.GetAddress());
+  }
 
 private:
-    JSThread *thread_{nullptr};
+  JSThread *thread_{nullptr};
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_GLOBAL_HANDLE_COLLECTION_H
+#endif // ECMASCRIPT_GLOBAL_HANDLE_COLLECTION_H

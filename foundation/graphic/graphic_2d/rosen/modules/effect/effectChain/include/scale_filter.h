@@ -17,6 +17,7 @@
 #define SCALE_FILTER_H
 
 #include <cmath>
+
 #include "algo_filter.h"
 
 namespace OHOS {
@@ -39,4 +40,3 @@ private:
 } // namespace Rosen
 } // namespace OHOS
 #endif // SCALE_FILTER_H
-

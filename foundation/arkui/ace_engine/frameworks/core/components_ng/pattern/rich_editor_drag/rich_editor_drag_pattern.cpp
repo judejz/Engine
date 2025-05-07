@@ -16,16 +16,16 @@
 #include "core/components_ng/pattern/rich_editor_drag/rich_editor_drag_pattern.h"
 
 #include "base/utils/utils.h"
-#include "core/components_ng/pattern/rich_editor_drag/rich_editor_drag_info.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
+#include "core/components_ng/pattern/rich_editor_drag/rich_editor_drag_info.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/pattern/text_drag/text_drag_base.h"
 #include "core/components_ng/render/drawing.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<FrameNode> RichEditorDragPattern::CreateDragNode(const RefPtr<FrameNode>& hostNode,
-    const RichEditorDragInfo& info)
+RefPtr<FrameNode> RichEditorDragPattern::CreateDragNode(
+    const RefPtr<FrameNode>& hostNode, const RichEditorDragInfo& info)
 {
     CHECK_NULL_RETURN(hostNode, nullptr);
     auto hostPattern = hostNode->GetPattern<TextDragBase>();
@@ -92,7 +92,7 @@ RefPtr<FrameNode> RichEditorDragPattern::CreateDragNode(
         auto rect = rectsForPlaceholders.at(imageIndex);
 
         for (const auto& box : boxes) {
-            if (box.IsInRegion({rect.GetX() + rect.Width() / 2, rect.GetY() + rect.Height() / 2})) {
+            if (box.IsInRegion({ rect.GetX() + rect.Width() / 2, rect.GetY() + rect.Height() / 2 })) {
                 auto gestureHub = child->GetOrCreateGestureEventHub();
                 if (gestureHub) {
                     gestureHub->SetPixelMap(nullptr);

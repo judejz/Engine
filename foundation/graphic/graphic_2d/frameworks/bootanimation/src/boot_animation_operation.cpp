@@ -15,14 +15,16 @@
 
 #include "boot_animation_operation.h"
 
+#include <parameters.h>
+
 #include "boot_picture_player.h"
 #include "boot_sound_player.h"
 #include "boot_video_player.h"
 #include "log.h"
-#include <parameters.h>
+
 #include "platform/common/rs_system_properties.h"
-#include "transaction/rs_transaction.h"
 #include "transaction/rs_interfaces.h"
+#include "transaction/rs_transaction.h"
 
 using namespace OHOS;
 static const int DELAY_TIME_MS = 1000;
@@ -87,7 +89,7 @@ std::thread& BootAnimationOperation::GetThread()
 bool BootAnimationOperation::InitRsDisplayNode()
 {
     LOGI("InitRsDisplayNode start");
-    OHOS::Rosen::RSDisplayNodeConfig config = {currentScreenId_, false, 0};
+    OHOS::Rosen::RSDisplayNodeConfig config = { currentScreenId_, false, 0 };
 
     rsDisplayNode_ = OHOS::Rosen::RSDisplayNode::Create(config);
     if (rsDisplayNode_ == nullptr) {
@@ -112,8 +114,7 @@ bool BootAnimationOperation::InitRsSurfaceNode(int32_t degree)
 {
     LOGI("InitRsSurfaceNode start");
     struct Rosen::RSSurfaceNodeConfig rsSurfaceNodeConfig;
-    rsSurfaceNodeConfig.SurfaceNodeName =
-        currentScreenId_ == 0 ? "BootAnimationNode" : "BootAnimationNodeExtra";
+    rsSurfaceNodeConfig.SurfaceNodeName = currentScreenId_ == 0 ? "BootAnimationNode" : "BootAnimationNodeExtra";
     rsSurfaceNodeConfig.isSync = true;
     Rosen::RSSurfaceNodeType rsSurfaceNodeType = Rosen::RSSurfaceNodeType::SELF_DRAWING_WINDOW_NODE;
     rsSurfaceNode_ = Rosen::RSSurfaceNode::Create(rsSurfaceNodeConfig, rsSurfaceNodeType);
@@ -124,7 +125,7 @@ bool BootAnimationOperation::InitRsSurfaceNode(int32_t degree)
     LOGI("rotation degree: %{public}d", degree);
     rsSurfaceNode_->SetRotation(degree);
     rsSurfaceNode_->SetPositionZ(MAX_ZORDER);
-    rsSurfaceNode_->SetBounds({0, 0, windowWidth_, windowHeight_});
+    rsSurfaceNode_->SetBounds({ 0, 0, windowWidth_, windowHeight_ });
     rsSurfaceNode_->SetBackgroundColor(0xFF000000);
     rsSurfaceNode_->SetFrameGravity(Rosen::Gravity::RESIZE_ASPECT);
     rsSurfaceNode_->SetBootAnimation(true);
@@ -196,8 +197,8 @@ bool BootAnimationOperation::InitRsSurface()
         return false;
     }
     renderContext->Init();
-    std::shared_ptr<Rosen::DrawingContext> drawingContext = std::make_shared<Rosen::DrawingContext>(
-        renderContext->GetRenderType());
+    std::shared_ptr<Rosen::DrawingContext> drawingContext =
+        std::make_shared<Rosen::DrawingContext>(renderContext->GetRenderType());
     sptr<Surface> surface = rsSurfaceNode_->GetSurface();
     drawingContext->SetUpDrawingContext();
     rsSurface_ = Rosen::RSSurfaceFactory::CreateRSSurface(Rosen::PlatformName::OHOS, surface, drawingContext);

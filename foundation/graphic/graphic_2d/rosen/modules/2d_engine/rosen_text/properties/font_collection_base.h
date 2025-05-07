@@ -18,6 +18,7 @@
 
 #include <memory>
 #include <vector>
+
 #include "rosen_text/properties/font_collection_txt_base.h"
 
 namespace rosen {

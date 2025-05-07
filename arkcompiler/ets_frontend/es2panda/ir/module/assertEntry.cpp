@@ -21,30 +21,26 @@
 
 namespace panda::es2panda::ir {
 
-void AssertEntry::Iterate(const NodeTraverser &cb) const
-{
-    cb(key_);
-    cb(value_);
+void AssertEntry::Iterate(const NodeTraverser &cb) const {
+  cb(key_);
+  cb(value_);
 }
 
-void AssertEntry::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "AssertEntry"},
-                 {"key", key_},
-                 {"value", value_}});
+void AssertEntry::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "AssertEntry"}, {"key", key_}, {"value", value_}});
 }
 
 void AssertEntry::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *AssertEntry::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+AssertEntry::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void AssertEntry::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    key_ = std::get<ir::AstNode *>(cb(key_))->AsExpression();
-    value_ = std::get<ir::AstNode *>(cb(value_))->AsStringLiteral();
+void AssertEntry::UpdateSelf(const NodeUpdater &cb,
+                             [[maybe_unused]] binder::Binder *binder) {
+  key_ = std::get<ir::AstNode *>(cb(key_))->AsExpression();
+  value_ = std::get<ir::AstNode *>(cb(value_))->AsStringLiteral();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

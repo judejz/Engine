@@ -199,8 +199,8 @@ void OH_Drawing_PathRCubicTo(
     path->RCubicTo(ctrlX1, ctrlY1, ctrlX2, ctrlY2, endX, endY);
 }
 
-void OH_Drawing_PathAddRect(OH_Drawing_Path* cPath, float left,
-    float top, float right, float bottom, OH_Drawing_PathDirection dir)
+void OH_Drawing_PathAddRect(
+    OH_Drawing_Path* cPath, float left, float top, float right, float bottom, OH_Drawing_PathDirection dir)
 {
     if (dir < PATH_DIRECTION_CW || dir > PATH_DIRECTION_CCW) {
         g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
@@ -214,8 +214,8 @@ void OH_Drawing_PathAddRect(OH_Drawing_Path* cPath, float left,
     path->AddRect(left, top, right, bottom, static_cast<PathDirection>(dir));
 }
 
-void OH_Drawing_PathAddRectWithInitialCorner(OH_Drawing_Path* cPath, const OH_Drawing_Rect* cRect,
-    OH_Drawing_PathDirection dir, uint32_t start)
+void OH_Drawing_PathAddRectWithInitialCorner(
+    OH_Drawing_Path* cPath, const OH_Drawing_Rect* cRect, OH_Drawing_PathDirection dir, uint32_t start)
 {
     if (dir < PATH_DIRECTION_CW || dir > PATH_DIRECTION_CCW) {
         g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
@@ -233,8 +233,8 @@ void OH_Drawing_PathAddRectWithInitialCorner(OH_Drawing_Path* cPath, const OH_Dr
     path->AddRect(CastToRect(*cRect), start, static_cast<PathDirection>(dir));
 }
 
-void OH_Drawing_PathAddRoundRect(OH_Drawing_Path* cPath,
-    const OH_Drawing_RoundRect* roundRect, OH_Drawing_PathDirection dir)
+void OH_Drawing_PathAddRoundRect(
+    OH_Drawing_Path* cPath, const OH_Drawing_RoundRect* roundRect, OH_Drawing_PathDirection dir)
 {
     if (dir < PATH_DIRECTION_CW || dir > PATH_DIRECTION_CCW) {
         g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
@@ -252,8 +252,8 @@ void OH_Drawing_PathAddRoundRect(OH_Drawing_Path* cPath,
     path->AddRoundRect(CastToRoundRect(*roundRect), static_cast<PathDirection>(dir));
 }
 
-void OH_Drawing_PathAddOvalWithInitialPoint(OH_Drawing_Path* cPath,
-    const OH_Drawing_Rect* oval, uint32_t start, OH_Drawing_PathDirection dir)
+void OH_Drawing_PathAddOvalWithInitialPoint(
+    OH_Drawing_Path* cPath, const OH_Drawing_Rect* oval, uint32_t start, OH_Drawing_PathDirection dir)
 {
     if (dir < PATH_DIRECTION_CW || dir > PATH_DIRECTION_CCW) {
         g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
@@ -271,8 +271,7 @@ void OH_Drawing_PathAddOvalWithInitialPoint(OH_Drawing_Path* cPath,
     path->AddOval(CastToRect(*oval), start, static_cast<PathDirection>(dir));
 }
 
-void OH_Drawing_PathAddArc(OH_Drawing_Path* cPath,
-    const OH_Drawing_Rect* arc, float startAngle, float sweepAngle)
+void OH_Drawing_PathAddArc(OH_Drawing_Path* cPath, const OH_Drawing_Rect* arc, float startAngle, float sweepAngle)
 {
     if (arc == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -286,8 +285,7 @@ void OH_Drawing_PathAddArc(OH_Drawing_Path* cPath,
     path->AddArc(CastToRect(*arc), startAngle, sweepAngle);
 }
 
-void OH_Drawing_PathAddPath(OH_Drawing_Path* cPath,
-    const OH_Drawing_Path* src, const OH_Drawing_Matrix* matrix)
+void OH_Drawing_PathAddPath(OH_Drawing_Path* cPath, const OH_Drawing_Path* src, const OH_Drawing_Matrix* matrix)
 {
     if (src == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -306,8 +304,8 @@ void OH_Drawing_PathAddPath(OH_Drawing_Path* cPath,
     path->AddPath(*srcPath, *CastToMatrix(matrix));
 }
 
-void OH_Drawing_PathAddPathWithMatrixAndMode(OH_Drawing_Path* cPath,
-    const OH_Drawing_Path* src, const OH_Drawing_Matrix* cMatrix, OH_Drawing_PathAddMode mode)
+void OH_Drawing_PathAddPathWithMatrixAndMode(
+    OH_Drawing_Path* cPath, const OH_Drawing_Path* src, const OH_Drawing_Matrix* cMatrix, OH_Drawing_PathAddMode mode)
 {
     if (mode < PATH_ADD_MODE_APPEND || mode > PATH_ADD_MODE_EXTEND) {
         g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
@@ -350,8 +348,8 @@ void OH_Drawing_PathAddPathWithMode(OH_Drawing_Path* cPath, const OH_Drawing_Pat
     path->AddPath(*srcPath, static_cast<PathAddMode>(mode));
 }
 
-void OH_Drawing_PathAddPathWithOffsetAndMode(OH_Drawing_Path* cPath,
-    const OH_Drawing_Path* src, float dx, float dy, OH_Drawing_PathAddMode mode)
+void OH_Drawing_PathAddPathWithOffsetAndMode(
+    OH_Drawing_Path* cPath, const OH_Drawing_Path* src, float dx, float dy, OH_Drawing_PathAddMode mode)
 {
     if (mode < PATH_ADD_MODE_APPEND || mode > PATH_ADD_MODE_EXTEND) {
         g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
@@ -463,8 +461,8 @@ void OH_Drawing_PathTransform(OH_Drawing_Path* cPath, const OH_Drawing_Matrix* m
     path->Transform(*CastToMatrix(matrix));
 }
 
-void OH_Drawing_PathTransformWithPerspectiveClip(OH_Drawing_Path* cPath, const OH_Drawing_Matrix* cMatrix,
-    OH_Drawing_Path* dstPath, bool applyPerspectiveClip)
+void OH_Drawing_PathTransformWithPerspectiveClip(
+    OH_Drawing_Path* cPath, const OH_Drawing_Matrix* cMatrix, OH_Drawing_Path* dstPath, bool applyPerspectiveClip)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
@@ -544,8 +542,8 @@ bool OH_Drawing_PathIsClosed(OH_Drawing_Path* cPath, bool forceClosed)
     return path->IsClosed(forceClosed);
 }
 
-bool OH_Drawing_PathGetPositionTangent(OH_Drawing_Path* cPath, bool forceClosed,
-    float distance, OH_Drawing_Point2D* cPosition, OH_Drawing_Point2D* cTangent)
+bool OH_Drawing_PathGetPositionTangent(OH_Drawing_Path* cPath, bool forceClosed, float distance,
+    OH_Drawing_Point2D* cPosition, OH_Drawing_Point2D* cTangent)
 {
     Path* path = CastToPath(cPath);
     Point* position = CastToPoint(cPosition);
@@ -572,8 +570,8 @@ bool OH_Drawing_PathOp(OH_Drawing_Path* cPath, const OH_Drawing_Path* src, OH_Dr
     return path->Op(*path, *srcPath, static_cast<PathOp>(op));
 }
 
-bool OH_Drawing_PathGetMatrix(OH_Drawing_Path* cPath, bool forceClosed,
-    float distance, OH_Drawing_Matrix* cMatrix, OH_Drawing_PathMeasureMatrixFlags flag)
+bool OH_Drawing_PathGetMatrix(OH_Drawing_Path* cPath, bool forceClosed, float distance, OH_Drawing_Matrix* cMatrix,
+    OH_Drawing_PathMeasureMatrixFlags flag)
 {
     if (flag < GET_POSITION_MATRIX || flag > GET_POSITION_AND_TANGENT_MATRIX) {
         g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;

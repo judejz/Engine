@@ -22,7 +22,9 @@ namespace panda::abc2program {
 AbcLiteralArrayProcessor::AbcLiteralArrayProcessor(panda_file::File::EntityId entity_id,
                                                    Abc2ProgramEntityContainer &entity_container,
                                                    panda_file::LiteralDataAccessor &literal_data_accessor)
-    : AbcFileEntityProcessor(entity_id, entity_container), literal_data_accessor_(literal_data_accessor) {}
+    : AbcFileEntityProcessor(entity_id, entity_container), literal_data_accessor_(literal_data_accessor)
+{
+}
 
 void AbcLiteralArrayProcessor::FillProgramData()
 {
@@ -49,9 +51,8 @@ void AbcLiteralArrayProcessor::GetLiteralArrayById(pandasm::LiteralArray *lit_ar
                                                    panda_file::File::EntityId lit_array_id) const
 {
     literal_data_accessor_.EnumerateLiteralVals(
-        lit_array_id, [this, lit_array](
-                    const panda_file::LiteralDataAccessor::LiteralValue &value,
-                    const panda_file::LiteralTag &tag) {
+        lit_array_id, [this, lit_array](const panda_file::LiteralDataAccessor::LiteralValue &value,
+                                        const panda_file::LiteralTag &tag) {
             switch (tag) {
                 case panda_file::LiteralTag::ARRAY_U1:
                     FillLiteralArrayData<bool>(lit_array, tag, value);
@@ -108,7 +109,7 @@ void AbcLiteralArrayProcessor::FillLiteralArrayData(pandasm::LiteralArray *lit_a
         auto str_id = panda_file::helpers::Read<sizeof(T)>(&sp);
         pandasm::LiteralArray::Literal lit;
         lit.tag_ = tag;
-        lit.value_ = GetStringById(panda_file::File::EntityId{str_id});
+        lit.value_ = GetStringById(panda_file::File::EntityId {str_id});
         lit_array->literals_.emplace_back(lit);
     }
 }
@@ -140,7 +141,7 @@ void AbcLiteralArrayProcessor::FillLiteralData(pandasm::LiteralArray *lit_array,
             value_lit.value_ = std::get<double>(value);
             break;
         case panda_file::LiteralTag::STRING:
-            value_lit.value_ = GetStringById(panda_file::File::EntityId{std::get<uint32_t>(value)});
+            value_lit.value_ = GetStringById(panda_file::File::EntityId {std::get<uint32_t>(value)});
             break;
         case panda_file::LiteralTag::METHOD:
         case panda_file::LiteralTag::GETTER:
@@ -169,4 +170,4 @@ void AbcLiteralArrayProcessor::FillLiteralData(pandasm::LiteralArray *lit_array,
     lit_array->literals_.emplace_back(value_lit);
 }
 
-} // namespace panda::abc2program
+}  // namespace panda::abc2program

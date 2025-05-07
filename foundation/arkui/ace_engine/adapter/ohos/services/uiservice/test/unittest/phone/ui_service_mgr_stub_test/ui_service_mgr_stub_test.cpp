@@ -14,11 +14,9 @@
  */
 #include <memory>
 
-#include "gtest/gtest.h"
 #include "gmock/gmock.h"
-
+#include "gtest/gtest.h"
 #include "mock_ui_service_mgr_stub.h"
-
 #include "ui_service_mgr_proxy.h"
 
 namespace OHOS {
@@ -37,14 +35,10 @@ public:
 private:
     constexpr int TEST_RETVAL_ONREMOTEREQUEST = 1000;
 };
-void UIServiceMgrStubTest::SetUpTestCase(void)
-{}
-void UIServiceMgrStubTest::TearDownTestCase(void)
-{}
-void UIServiceMgrStubTest::SetUp()
-{}
-void UIServiceMgrStubTest::TearDown()
-{}
+void UIServiceMgrStubTest::SetUpTestCase(void) {}
+void UIServiceMgrStubTest::TearDownTestCase(void) {}
+void UIServiceMgrStubTest::SetUp() {}
+void UIServiceMgrStubTest::TearDown() {}
 
 /*
  * Feature: UIServiceMgrStub
@@ -206,8 +200,9 @@ HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_Push_0100, TestSize.Level1)
     if (!data.WriteString(extraData)) {
         return;
     }
-    EXPECT_CALL(*uiService, Push(testing::_, testing::_, testing::_, testing::_,
-        testing::_)).Times(1).WillOnce(testing::Return(testVal2));
+    EXPECT_CALL(*uiService, Push(testing::_, testing::_, testing::_, testing::_, testing::_))
+        .Times(1)
+        .WillOnce(testing::Return(testVal2));
 
     const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
     const int retval2 = reply.ReadInt32();
@@ -251,8 +246,7 @@ HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_Request_0100, TestSize.Level
     if (!data.WriteString(dataStr)) {
         return;
     }
-    EXPECT_CALL(*uiService, Request(testing::_, testing::_,
-        testing::_)).Times(1).WillOnce(testing::Return(testVal2));
+    EXPECT_CALL(*uiService, Request(testing::_, testing::_, testing::_)).Times(1).WillOnce(testing::Return(testVal2));
 
     const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
     const int retval2 = reply.ReadInt32();
@@ -300,8 +294,9 @@ HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_ReturnRequest_0100, TestSize
     if (!data.WriteString(extraData)) {
         return;
     }
-    EXPECT_CALL(*uiService, ReturnRequest(testing::_, testing::_, testing::_,
-        testing::_)).Times(1).WillOnce(testing::Return(testVal2));
+    EXPECT_CALL(*uiService, ReturnRequest(testing::_, testing::_, testing::_, testing::_))
+        .Times(1)
+        .WillOnce(testing::Return(testVal2));
 
     const int retval1 = uiService->OnRemoteRequest(code, data, reply, option);
     const int retval2 = reply.ReadInt32();
@@ -310,5 +305,5 @@ HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_ReturnRequest_0100, TestSize
     EXPECT_EQ(testVal2, retval2);
     GTEST_LOG_(INFO) << "UIServiceMgrStubTest_ReturnRequest_0100 end";
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

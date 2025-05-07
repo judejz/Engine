@@ -74,8 +74,8 @@ public:
         return currentWorking_;
     }
     virtual bool CreateAnimation(TweenOption& option, TransitionEvent event, bool isLazy) = 0;
-    virtual bool ApplyAnimation(RefPtr<OverlayElement>& overlay, RefPtr<Animator>& controller,
-        TweenOption& option, TransitionEvent event) = 0;
+    virtual bool ApplyAnimation(
+        RefPtr<OverlayElement>& overlay, RefPtr<Animator>& controller, TweenOption& option, TransitionEvent event) = 0;
     virtual bool Allow(TransitionEvent event) = 0;
     static RefPtr<SharedTransitionEffect> GetSharedTransitionEffect(
         SharedTransitionEffectType effect, const ShareId& shareId);
@@ -101,7 +101,8 @@ class SharedTransitionExchange : public SharedTransitionEffect {
 
 public:
     explicit SharedTransitionExchange(const ShareId& shareId)
-        : SharedTransitionEffect(shareId, SharedTransitionEffectType::SHARED_EFFECT_EXCHANGE) {}
+        : SharedTransitionEffect(shareId, SharedTransitionEffectType::SHARED_EFFECT_EXCHANGE)
+    {}
     ~SharedTransitionExchange() override = default;
     bool CreateAnimation(TweenOption& option, TransitionEvent event, bool isLazy) override;
     bool ApplyAnimation(RefPtr<OverlayElement>& overlay, RefPtr<Animator>& controller, TweenOption& option,
@@ -123,7 +124,8 @@ class SharedTransitionStatic : public SharedTransitionEffect {
 
 public:
     explicit SharedTransitionStatic(const ShareId& shareId)
-        : SharedTransitionEffect(shareId, SharedTransitionEffectType::SHARED_EFFECT_STATIC) {}
+        : SharedTransitionEffect(shareId, SharedTransitionEffectType::SHARED_EFFECT_STATIC)
+    {}
     ~SharedTransitionStatic() override = default;
     bool CreateAnimation(TweenOption& option, TransitionEvent event, bool isLazy) override;
     // the dest page and source page elements are in effect

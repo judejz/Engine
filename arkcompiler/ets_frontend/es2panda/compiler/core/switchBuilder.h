@@ -16,12 +16,12 @@
 #ifndef ES2PANDA_COMPILER_CORE_SWITCH_BUILDER_H
 #define ES2PANDA_COMPILER_CORE_SWITCH_BUILDER_H
 
-#include <ir/irnode.h>
 #include <compiler/core/dynamicContext.h>
+#include <ir/irnode.h>
 
 namespace panda::es2panda::ir {
 class SwitchStatement;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::es2panda::compiler {
 class PandaGen;
@@ -29,25 +29,25 @@ class Label;
 
 class SwitchBuilder {
 public:
-    SwitchBuilder(PandaGen *pg, const ir::SwitchStatement *stmt);
-    NO_COPY_SEMANTIC(SwitchBuilder);
-    NO_MOVE_SEMANTIC(SwitchBuilder);
-    ~SwitchBuilder();
+  SwitchBuilder(PandaGen *pg, const ir::SwitchStatement *stmt);
+  NO_COPY_SEMANTIC(SwitchBuilder);
+  NO_MOVE_SEMANTIC(SwitchBuilder);
+  ~SwitchBuilder();
 
-    void SetCaseTarget(uint32_t index);
-    void CompileTagOfSwitch(VReg tag);
-    void CompileCaseStatements(uint32_t index);
-    void JumpIfCase(VReg tag, uint32_t index);
-    void JumpToDefault(uint32_t defaultIndex);
-    void Break();
+  void SetCaseTarget(uint32_t index);
+  void CompileTagOfSwitch(VReg tag);
+  void CompileCaseStatements(uint32_t index);
+  void JumpIfCase(VReg tag, uint32_t index);
+  void JumpToDefault(uint32_t defaultIndex);
+  void Break();
 
 private:
-    PandaGen *pg_;
-    Label *end_;
-    LabelContext labelCtx_;
-    const ir::SwitchStatement *stmt_;
-    std::vector<Label *> caseLabels_;
+  PandaGen *pg_;
+  Label *end_;
+  LabelContext labelCtx_;
+  const ir::SwitchStatement *stmt_;
+  std::vector<Label *> caseLabels_;
 };
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

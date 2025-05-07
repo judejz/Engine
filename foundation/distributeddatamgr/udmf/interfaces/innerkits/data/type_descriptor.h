@@ -16,46 +16,50 @@
 #ifndef UDMF_TYPE_DESCRIPTOR_H
 #define UDMF_TYPE_DESCRIPTOR_H
 
-#include <string>
-#include <set>
-#include <vector>
-#include <map>
 #include "error_code.h"
 #include "utd_common.h"
 #include "visibility.h"
+#include <map>
+#include <set>
+#include <string>
+#include <vector>
 namespace OHOS {
 namespace UDMF {
 class API_EXPORT TypeDescriptor {
 public:
-    TypeDescriptor(const std::string &typeId, const std::vector<std::string> &belongingToTypes,
-                   const std::vector<std::string> &filenameExtensions, const std::vector<std::string> &mimeTypes,
-                   const std::string &description, const std::string &referenceURL, const std::string &iconFile);
-    TypeDescriptor(const TypeDescriptorCfg& typeDescriptorCfg);
-    ~TypeDescriptor();
-    Status BelongsTo(const std::string &typeId, bool &checkResult);
-    Status IsLowerLevelType(const std::string &typeId, bool &checkResult);
-    Status IsHigherLevelType(const std::string &typeId, bool &checkResult);
+  TypeDescriptor(const std::string &typeId,
+                 const std::vector<std::string> &belongingToTypes,
+                 const std::vector<std::string> &filenameExtensions,
+                 const std::vector<std::string> &mimeTypes,
+                 const std::string &description,
+                 const std::string &referenceURL, const std::string &iconFile);
+  TypeDescriptor(const TypeDescriptorCfg &typeDescriptorCfg);
+  ~TypeDescriptor();
+  Status BelongsTo(const std::string &typeId, bool &checkResult);
+  Status IsLowerLevelType(const std::string &typeId, bool &checkResult);
+  Status IsHigherLevelType(const std::string &typeId, bool &checkResult);
 
-    bool Equals(std::shared_ptr<TypeDescriptor> descriptor);
-    const std::string& GetTypeId() const;
-    std::vector<std::string> GetBelongingToTypes();
-    std::string GetIconFile();
-    std::string GetDescription();
-    std::string GetReferenceURL();
-    std::vector<std::string> GetFilenameExtensions();
-    std::vector<std::string> GetMimeTypes();
+  bool Equals(std::shared_ptr<TypeDescriptor> descriptor);
+  const std::string &GetTypeId() const;
+  std::vector<std::string> GetBelongingToTypes();
+  std::string GetIconFile();
+  std::string GetDescription();
+  std::string GetReferenceURL();
+  std::vector<std::string> GetFilenameExtensions();
+  std::vector<std::string> GetMimeTypes();
 
 private:
-    bool CmpFlexibleTypeLevel(const std::string higherLevelTypeId, bool isFlexibleType);
+  bool CmpFlexibleTypeLevel(const std::string higherLevelTypeId,
+                            bool isFlexibleType);
 
-    std::string typeId_;
-    std::vector<std::string> belongingToTypes_;
-    std::vector<std::string> filenameExtensions_;
-    std::vector<std::string> mimeTypes_;
-    std::string description_;
-    std::string referenceURL_;
-    std::string iconFile_;
-    bool isFlexibleType_ = false;
+  std::string typeId_;
+  std::vector<std::string> belongingToTypes_;
+  std::vector<std::string> filenameExtensions_;
+  std::vector<std::string> mimeTypes_;
+  std::string description_;
+  std::string referenceURL_;
+  std::string iconFile_;
+  bool isFlexibleType_ = false;
 };
 } // namespace UDMF
 } // namespace OHOS

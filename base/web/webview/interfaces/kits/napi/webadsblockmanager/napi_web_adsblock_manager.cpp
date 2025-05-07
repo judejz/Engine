@@ -21,12 +21,12 @@
 
 #include "business_error.h"
 #include "napi/native_common.h"
+#include "napi_parse_utils.h"
 #include "nweb_adsblock_manager.h"
 #include "nweb_helper.h"
 #include "nweb_log.h"
-#include "napi_parse_utils.h"
-#include "web_errors.h"
 #include "securec.h"
+#include "web_errors.h"
 
 namespace OHOS {
 namespace NWeb {
@@ -36,20 +36,15 @@ constexpr int MAX_URL_RULES_FILEPATH_LENGTH = 255;
 napi_value NapiWebAdsBlockManager::Init(napi_env env, napi_value exports)
 {
     napi_property_descriptor properties[] = {
-        DECLARE_NAPI_STATIC_FUNCTION("setAdsBlockRules",
-                                     NapiWebAdsBlockManager::JsSetAdsBlockRules),
-        DECLARE_NAPI_STATIC_FUNCTION("addAdsBlockDisallowedList",
-                                     NapiWebAdsBlockManager::JsAddAdsBlockDisallowedList),
-        DECLARE_NAPI_STATIC_FUNCTION("removeAdsBlockDisallowedList",
-                                     NapiWebAdsBlockManager::JsRemoveAdsBlockDisallowedList),
-        DECLARE_NAPI_STATIC_FUNCTION("clearAdsBlockDisallowedList",
-                                     NapiWebAdsBlockManager::JsClearAdsBlockDisallowedList),
-        DECLARE_NAPI_STATIC_FUNCTION("addAdsBlockAllowedList",
-                                     NapiWebAdsBlockManager::JsAddAdsBlockAllowedList),
-        DECLARE_NAPI_STATIC_FUNCTION("removeAdsBlockAllowedList",
-                                     NapiWebAdsBlockManager::JsRemoveAdsBlockAllowedList),
-        DECLARE_NAPI_STATIC_FUNCTION("clearAdsBlockAllowedList",
-                                     NapiWebAdsBlockManager::JsClearAdsBlockAllowedList),
+        DECLARE_NAPI_STATIC_FUNCTION("setAdsBlockRules", NapiWebAdsBlockManager::JsSetAdsBlockRules),
+        DECLARE_NAPI_STATIC_FUNCTION("addAdsBlockDisallowedList", NapiWebAdsBlockManager::JsAddAdsBlockDisallowedList),
+        DECLARE_NAPI_STATIC_FUNCTION(
+            "removeAdsBlockDisallowedList", NapiWebAdsBlockManager::JsRemoveAdsBlockDisallowedList),
+        DECLARE_NAPI_STATIC_FUNCTION(
+            "clearAdsBlockDisallowedList", NapiWebAdsBlockManager::JsClearAdsBlockDisallowedList),
+        DECLARE_NAPI_STATIC_FUNCTION("addAdsBlockAllowedList", NapiWebAdsBlockManager::JsAddAdsBlockAllowedList),
+        DECLARE_NAPI_STATIC_FUNCTION("removeAdsBlockAllowedList", NapiWebAdsBlockManager::JsRemoveAdsBlockAllowedList),
+        DECLARE_NAPI_STATIC_FUNCTION("clearAdsBlockAllowedList", NapiWebAdsBlockManager::JsClearAdsBlockAllowedList),
     };
     napi_value constructor = nullptr;
 
@@ -96,8 +91,8 @@ napi_value NapiWebAdsBlockManager::JsSetAdsBlockRules(napi_env env, napi_callbac
 
     if (rulesFile.length() > MAX_URL_RULES_FILEPATH_LENGTH) {
         WVLOG_E("setAdsBlockRules failed: rulesFile path too long > %{public}d", MAX_URL_RULES_FILEPATH_LENGTH);
-        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
-            "BusinessError 401: Parameter error. rulesFile path too long > 255.");
+        NWebError::BusinessError::ThrowErrorByErrcode(
+            env, NWebError::PARAM_CHECK_ERROR, "BusinessError 401: Parameter error. rulesFile path too long > 255.");
         return result;
     }
 

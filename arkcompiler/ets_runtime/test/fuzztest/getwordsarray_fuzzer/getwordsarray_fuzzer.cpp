@@ -13,49 +13,48 @@
  * limitations under the License.
  */
 
-#include "ecmascript/napi/include/jsnapi.h"
-#include "ecmascript/log_wrapper.h"
-#include "ecmascript/base/string_helper.h"
 #include "getwordsarray_fuzzer.h"
+#include "ecmascript/base/string_helper.h"
+#include "ecmascript/log_wrapper.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void GetWordsArrayFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        bool sign = false;
-        const size_t uint64BytesNum = 8;
-        size_t wordsNum = size / uint64BytesNum;
-        size_t hasRemain = size % uint64BytesNum;
-        if (hasRemain) {
-            wordsNum++;
-        }
-        uint64_t *words = new uint64_t[wordsNum]();
-        if (memcpy_s(words, size, data, size) != EOK) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        Local<JSValueRef> bigWordsValue = BigIntRef::CreateBigWords(vm, sign, wordsNum, words);
-        Local<BigIntRef> bigWords(bigWordsValue);
-        bigWords->GetWordsArray(vm, &sign, wordsNum, words);
-        delete[] words;
-        words = nullptr;
-        JSNApi::DestroyJSVM(vm);
-        return;
-    }
+void GetWordsArrayFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  bool sign = false;
+  const size_t uint64BytesNum = 8;
+  size_t wordsNum = size / uint64BytesNum;
+  size_t hasRemain = size % uint64BytesNum;
+  if (hasRemain) {
+    wordsNum++;
+  }
+  uint64_t *words = new uint64_t[wordsNum]();
+  if (memcpy_s(words, size, data, size) != EOK) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  Local<JSValueRef> bigWordsValue =
+      BigIntRef::CreateBigWords(vm, sign, wordsNum, words);
+  Local<BigIntRef> bigWords(bigWordsValue);
+  bigWords->GetWordsArray(vm, &sign, wordsNum, words);
+  delete[] words;
+  words = nullptr;
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::GetWordsArrayFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::GetWordsArrayFuzzTest(data, size);
+  return 0;
 }

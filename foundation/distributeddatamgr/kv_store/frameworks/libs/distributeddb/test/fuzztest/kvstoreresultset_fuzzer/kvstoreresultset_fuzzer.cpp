@@ -24,72 +24,70 @@ using namespace std;
 
 namespace OHOS {
 static auto g_kvManager = KvStoreDelegateManager("APP_ID", "USER_ID");
-void ResultSetFuzzer(const uint8_t* data, size_t size)
-{
-    KvStoreNbDelegate::Option option = {true, false, true};
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
+void ResultSetFuzzer(const uint8_t *data, size_t size) {
+  KvStoreNbDelegate::Option option = {true, false, true};
+  KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
 
-    g_kvManager.GetKvStore("distributed_nb_delegate_result_set_test", option,
-        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate * kvNbDelegate) {
-            if (status == DBStatus::OK) {
-                kvNbDelegatePtr = kvNbDelegate;
-            }
-        });
-    if (kvNbDelegatePtr == nullptr) {
-        return;
-    }
-
-    Key testKey;
-    Value testValue;
-    for (size_t i = 0; i < size; i++) {
-        testKey.clear();
-        testValue.clear();
-        testKey.push_back(data[i]);
-        testValue.push_back(data[i]);
-        kvNbDelegatePtr->Put(testKey, testValue);
-    }
-
-    Key keyPrefix;
-    KvStoreResultSet *readResultSet = nullptr;
-    kvNbDelegatePtr->GetEntries(keyPrefix, readResultSet);
-    if (readResultSet != nullptr) {
-        readResultSet->GetCount();
-        readResultSet->GetPosition();
-        readResultSet->MoveToNext();
-        readResultSet->MoveToPrevious();
-        readResultSet->MoveToFirst();
-        readResultSet->MoveToLast();
-
-        if (size == 0) {
-            return;
+  g_kvManager.GetKvStore(
+      "distributed_nb_delegate_result_set_test", option,
+      [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate *kvNbDelegate) {
+        if (status == DBStatus::OK) {
+          kvNbDelegatePtr = kvNbDelegate;
         }
-        auto pos = KvStoreResultSetFuzzer::U32_AT(data) % size;
-        readResultSet->MoveToPosition(pos++);
-        readResultSet->Move(0 - pos);
-        readResultSet->IsFirst();
-        readResultSet->IsLast();
-        readResultSet->IsBeforeFirst();
-        readResultSet->IsAfterLast();
-        kvNbDelegatePtr->CloseResultSet(readResultSet);
-    }
+      });
+  if (kvNbDelegatePtr == nullptr) {
+    return;
+  }
 
-    g_kvManager.CloseKvStore(kvNbDelegatePtr);
-    g_kvManager.DeleteKvStore("distributed_nb_delegate_result_set_test");
+  Key testKey;
+  Value testValue;
+  for (size_t i = 0; i < size; i++) {
+    testKey.clear();
+    testValue.clear();
+    testKey.push_back(data[i]);
+    testValue.push_back(data[i]);
+    kvNbDelegatePtr->Put(testKey, testValue);
+  }
+
+  Key keyPrefix;
+  KvStoreResultSet *readResultSet = nullptr;
+  kvNbDelegatePtr->GetEntries(keyPrefix, readResultSet);
+  if (readResultSet != nullptr) {
+    readResultSet->GetCount();
+    readResultSet->GetPosition();
+    readResultSet->MoveToNext();
+    readResultSet->MoveToPrevious();
+    readResultSet->MoveToFirst();
+    readResultSet->MoveToLast();
+
+    if (size == 0) {
+      return;
+    }
+    auto pos = KvStoreResultSetFuzzer::U32_AT(data) % size;
+    readResultSet->MoveToPosition(pos++);
+    readResultSet->Move(0 - pos);
+    readResultSet->IsFirst();
+    readResultSet->IsLast();
+    readResultSet->IsBeforeFirst();
+    readResultSet->IsAfterLast();
+    kvNbDelegatePtr->CloseResultSet(readResultSet);
+  }
+
+  g_kvManager.CloseKvStore(kvNbDelegatePtr);
+  g_kvManager.DeleteKvStore("distributed_nb_delegate_result_set_test");
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // u32 4 bytes
-    if (size < 4) {
-        return 0;
-    }
-    KvStoreConfig config;
-    DistributedDBToolsTest::TestDirInit(config.dataDir);
-    OHOS::g_kvManager.SetKvStoreConfig(config);
-    OHOS::ResultSetFuzzer(data, size);
-    DistributedDBToolsTest::RemoveTestDbFiles(config.dataDir);
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // u32 4 bytes
+  if (size < 4) {
     return 0;
+  }
+  KvStoreConfig config;
+  DistributedDBToolsTest::TestDirInit(config.dataDir);
+  OHOS::g_kvManager.SetKvStoreConfig(config);
+  OHOS::ResultSetFuzzer(data, size);
+  DistributedDBToolsTest::RemoveTestDbFiles(config.dataDir);
+  return 0;
 }
-

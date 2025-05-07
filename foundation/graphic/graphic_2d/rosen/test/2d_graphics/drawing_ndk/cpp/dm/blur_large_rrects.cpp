@@ -13,18 +13,20 @@
  * limitations under the License.
  */
 #include "blur_large_rrects.h"
-#include <native_drawing/drawing_color.h>
+
+#include <hilog/log.h>
 #include <native_drawing/drawing_brush.h>
+#include <native_drawing/drawing_color.h>
+#include <native_drawing/drawing_filter.h>
+#include <native_drawing/drawing_mask_filter.h>
 #include <native_drawing/drawing_matrix.h>
 #include <native_drawing/drawing_path.h>
 #include <native_drawing/drawing_pen.h>
-#include <native_drawing/drawing_mask_filter.h>
-#include <native_drawing/drawing_filter.h>
 #include <native_drawing/drawing_round_rect.h>
-#include <native_drawing/drawing_round_rect.h>
-#include <hilog/log.h>
-#include "common/log_common.h"
+
 #include "test_common.h"
+
+#include "common/log_common.h"
 
 BlurLargeRrects::BlurLargeRrects()
 {
@@ -37,16 +39,16 @@ BlurLargeRrects::~BlurLargeRrects() {}
 
 // 用例名: blurlargerrects 测试 OH_Drawing_CanvasDrawRoundRect
 // 迁移基于源码 gm\blurroundrect.cpp->dm\blur_large_rrects.cpp
-void BlurLargeRrects::OnTestFunction(OH_Drawing_Canvas *canvas)
+void BlurLargeRrects::OnTestFunction(OH_Drawing_Canvas* canvas)
 {
     DRAWING_LOGI("BlurLargeRrects::OnTestFunction start");
     // 创建一个brush对象
-    OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
+    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
     // 创建一个滤波器对象
-    OH_Drawing_Filter *filter = OH_Drawing_FilterCreate();
+    OH_Drawing_Filter* filter = OH_Drawing_FilterCreate();
     // 创建一个模板滤波器
     float sigma = 20.f;
-    OH_Drawing_MaskFilter *maskFilter = OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType::NORMAL, sigma, true);
+    OH_Drawing_MaskFilter* maskFilter = OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType::NORMAL, sigma, true);
     // 为滤波器设置模板
     OH_Drawing_FilterSetMaskFilter(filter, maskFilter);
     // 设置画笔滤波器
@@ -56,10 +58,10 @@ void BlurLargeRrects::OnTestFunction(OH_Drawing_Canvas *canvas)
     float top = -20000.f;
     float right = 240.f;
     float bottom = 25.f;
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(left, top, right, bottom);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
     float xRad = 40.f;
     float yRad = 40.f;
-    OH_Drawing_RoundRect *rrect = OH_Drawing_RoundRectCreate(rect, xRad, yRad);
+    OH_Drawing_RoundRect* rrect = OH_Drawing_RoundRectCreate(rect, xRad, yRad);
     int maxCount = 4;
     for (int i = 0; i < maxCount; ++i) {
         // 设置画笔颜色
@@ -73,11 +75,11 @@ void BlurLargeRrects::OnTestFunction(OH_Drawing_Canvas *canvas)
         int bitwise1 = 1;
         int bitwise2 = 2;
         OH_Drawing_BrushSetColor(brush, OH_Drawing_ColorSetArgb(0xFF, (i & bitwise1) ? 0xFF : 0x00,
-            (i & bitwise2) ? 0xFF : 0x00, (i < bitwise2) ? 0xFF : 0x00));
+                                            (i & bitwise2) ? 0xFF : 0x00, (i < bitwise2) ? 0xFF : 0x00));
         DRAWING_LOGI("BlurLargeRrects::OnTestFunction The number of times i = %{public}d ,The value of i = %{public}u",
             i,
-            OH_Drawing_ColorSetArgb(0xFF, (i & bitwise1) ? 0xFF : 0x00, (i & bitwise2) ? 0xFF : 0x00,
-            (i < bitwise2) ? 0xFF : 0x00));
+            OH_Drawing_ColorSetArgb(
+                0xFF, (i & bitwise1) ? 0xFF : 0x00, (i & bitwise2) ? 0xFF : 0x00, (i < bitwise2) ? 0xFF : 0x00));
         // 上画布
         OH_Drawing_CanvasAttachBrush(canvas, brush);
         // 画一个圆角矩形

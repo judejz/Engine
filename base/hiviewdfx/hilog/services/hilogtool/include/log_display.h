@@ -21,7 +21,7 @@
 namespace OHOS {
 namespace HiviewDFX {
 using namespace std;
-void HilogShowLogStatsInfo(const StatsQueryRsp& rsp);
+void HilogShowLogStatsInfo(const StatsQueryRsp &rsp);
 } // namespace HiviewDFX
 } // namespace OHOS
 #endif

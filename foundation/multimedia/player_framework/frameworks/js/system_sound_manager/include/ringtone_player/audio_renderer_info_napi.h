@@ -22,34 +22,36 @@
 
 namespace OHOS {
 namespace Media {
-static const std::string AUDIO_RENDERER_INFO_NAPI_CLASS_NAME = "AudioRendererInfo";
+static const std::string AUDIO_RENDERER_INFO_NAPI_CLASS_NAME =
+    "AudioRendererInfo";
 
 class AudioRendererInfoNapi {
 public:
-    AudioRendererInfoNapi();
-    ~AudioRendererInfoNapi();
+  AudioRendererInfoNapi();
+  ~AudioRendererInfoNapi();
 
-    static napi_value Init(napi_env env, napi_value exports);
-    static napi_value CreateAudioRendererInfoWrapper(napi_env env,
-        std::unique_ptr<AudioStandard::AudioRendererInfo> &audioRendererInfo);
+  static napi_value Init(napi_env env, napi_value exports);
+  static napi_value CreateAudioRendererInfoWrapper(
+      napi_env env,
+      std::unique_ptr<AudioStandard::AudioRendererInfo> &audioRendererInfo);
 
 private:
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
-    static napi_value Construct(napi_env env, napi_callback_info info);
-    static napi_value GetContentType(napi_env env, napi_callback_info info);
-    static napi_value SetContentType(napi_env env, napi_callback_info info);
-    static napi_value GetStreamUsage(napi_env env, napi_callback_info info);
-    static napi_value SetStreamUsage(napi_env env, napi_callback_info info);
-    static napi_value GetRendererFlags(napi_env env, napi_callback_info info);
-    static napi_value SetRendererFlags(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+  static napi_value Construct(napi_env env, napi_callback_info info);
+  static napi_value GetContentType(napi_env env, napi_callback_info info);
+  static napi_value SetContentType(napi_env env, napi_callback_info info);
+  static napi_value GetStreamUsage(napi_env env, napi_callback_info info);
+  static napi_value SetStreamUsage(napi_env env, napi_callback_info info);
+  static napi_value GetRendererFlags(napi_env env, napi_callback_info info);
+  static napi_value SetRendererFlags(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref sConstructor_;
+  static thread_local napi_ref sConstructor_;
 
-    static std::unique_ptr<AudioStandard::AudioRendererInfo> sAudioRendererInfo_;
+  static std::unique_ptr<AudioStandard::AudioRendererInfo> sAudioRendererInfo_;
 
-    std::unique_ptr<AudioStandard::AudioRendererInfo> audioRendererInfo_;
-    napi_env env_;
+  std::unique_ptr<AudioStandard::AudioRendererInfo> audioRendererInfo_;
+  napi_env env_;
 };
-} // namespace media
+} // namespace Media
 } // namespace OHOS
 #endif // AUDIO_RENDERER_INFO_NAPI_H

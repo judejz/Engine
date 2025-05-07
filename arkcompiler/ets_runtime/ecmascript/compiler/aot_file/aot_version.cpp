@@ -17,12 +17,14 @@
 
 namespace panda::ecmascript {
 using FileHeaderBase = panda::ecmascript::base::FileHeaderBase;
-extern "C" __attribute__((visibility("default"))) int32_t GetAOTVersion(std::string &aotVersion)
-{
-    aotVersion = panda::ecmascript::AOTFileVersion::GetAOTVersion();
-    if (aotVersion.size() != (FileHeaderBase::VERSION_SIZE * AOTFileVersion::VERSION_MULTIPLE_SIZE) - 1) {
-        return -1;
-    }
-    return 0;
+extern "C" __attribute__((visibility("default"))) int32_t
+GetAOTVersion(std::string &aotVersion) {
+  aotVersion = panda::ecmascript::AOTFileVersion::GetAOTVersion();
+  if (aotVersion.size() !=
+      (FileHeaderBase::VERSION_SIZE * AOTFileVersion::VERSION_MULTIPLE_SIZE) -
+          1) {
+    return -1;
+  }
+  return 0;
 }
-};  // namespace panda::ecmascript
+}; // namespace panda::ecmascript

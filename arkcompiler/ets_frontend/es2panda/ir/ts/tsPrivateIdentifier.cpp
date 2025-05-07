@@ -19,45 +19,45 @@
 
 namespace panda::es2panda::ir {
 
-void TSPrivateIdentifier::Iterate(const NodeTraverser &cb) const
-{
-    cb(key_);
+void TSPrivateIdentifier::Iterate(const NodeTraverser &cb) const {
+  cb(key_);
 
-    if (value_) {
-        cb(value_);
-    }
+  if (value_) {
+    cb(value_);
+  }
 
-    if (typeAnnotation_) {
-        cb(typeAnnotation_);
-    }
+  if (typeAnnotation_) {
+    cb(typeAnnotation_);
+  }
 }
 
-void TSPrivateIdentifier::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSPrivateIdentifier"},
-                 {"key", key_},
-                 {"value", AstDumper::Optional(value_)},
-                 {"typeAnnotation", AstDumper::Optional(typeAnnotation_)}});
+void TSPrivateIdentifier::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSPrivateIdentifier"},
+               {"key", key_},
+               {"value", AstDumper::Optional(value_)},
+               {"typeAnnotation", AstDumper::Optional(typeAnnotation_)}});
 }
 
-void TSPrivateIdentifier::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSPrivateIdentifier::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSPrivateIdentifier::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSPrivateIdentifier::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSPrivateIdentifier::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    key_ = std::get<ir::AstNode *>(cb(key_))->AsExpression();
+void TSPrivateIdentifier::UpdateSelf(const NodeUpdater &cb,
+                                     [[maybe_unused]] binder::Binder *binder) {
+  key_ = std::get<ir::AstNode *>(cb(key_))->AsExpression();
 
-    if (value_) {
-        value_ = std::get<ir::AstNode *>(cb(value_))->AsExpression();
-    }
+  if (value_) {
+    value_ = std::get<ir::AstNode *>(cb(value_))->AsExpression();
+  }
 
-    if (typeAnnotation_) {
-        typeAnnotation_ = std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
-    }
+  if (typeAnnotation_) {
+    typeAnnotation_ =
+        std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

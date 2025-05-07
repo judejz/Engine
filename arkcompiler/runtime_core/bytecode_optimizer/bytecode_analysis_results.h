@@ -61,8 +61,7 @@ private:
 };
 
 using BytecodeAnalysisResultMap = std::unordered_map<std::string, std::unique_ptr<BytecodeAnalysisResult>>;
-using BytecodeMapsMap =
-        std::unordered_map<std::string, std::unique_ptr<pandasm::AsmEmitter::PandaFileToPandaAsmMaps>>;
+using BytecodeMapsMap = std::unordered_map<std::string, std::unique_ptr<pandasm::AsmEmitter::PandaFileToPandaAsmMaps>>;
 
 class BytecodeAnalysisResults {
 public:
@@ -81,14 +80,15 @@ public:
                                                ConstantValue &value);
     static bool GetModuleNamespaceConstForRecord(const std::string &recordname, uint32_t module_namespace_slot,
                                                  const std::string &property_name, ConstantValue &value);
+
 private:
     static BytecodeAnalysisResultMap analysis_results_;
     static BytecodeMapsMap bytecode_maps_;
     static std::mutex mutex_;
 
-    template<typename T>
-    static T& GetOrCreateElementInMap(std::unordered_map<std::string, std::unique_ptr<T>> &map,
-                                      const std::string &name, bool &exists)
+    template <typename T>
+    static T &GetOrCreateElementInMap(std::unordered_map<std::string, std::unique_ptr<T>> &map, const std::string &name,
+                                      bool &exists)
     {
         std::unique_lock<std::mutex> lock(mutex_);
         auto iter = map.find(name);

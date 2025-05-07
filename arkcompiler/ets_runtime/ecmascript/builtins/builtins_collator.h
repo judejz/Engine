@@ -21,21 +21,21 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsCollator : public base::BuiltinsBase {
 public:
-    // 11.1.2 Intl.Collator ( [ locales [ , options ] ] )
-    static JSTaggedValue CollatorConstructor(EcmaRuntimeCallInfo *argv);
+  // 11.1.2 Intl.Collator ( [ locales [ , options ] ] )
+  static JSTaggedValue CollatorConstructor(EcmaRuntimeCallInfo *argv);
 
-    // 11.2.2 Intl.Collator.supportedLocalesOf ( locales [ , options ] )
-    static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
+  // 11.2.2 Intl.Collator.supportedLocalesOf ( locales [ , options ] )
+  static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
 
-    // 11.3.3  get Intl.Collator.prototype.compare
-    static JSTaggedValue Compare(EcmaRuntimeCallInfo *argv);
+  // 11.3.3  get Intl.Collator.prototype.compare
+  static JSTaggedValue Compare(EcmaRuntimeCallInfo *argv);
 
-    // 11.3.4 Intl.Collator.prototype.resolvedOptions ()
-    static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
+  // 11.3.4 Intl.Collator.prototype.resolvedOptions ()
+  static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
 
 private:
-    friend class panda::ecmascript::EcmaVM;
-    static JSTaggedValue AnonymousCollator(EcmaRuntimeCallInfo *argv);
+  friend class panda::ecmascript::EcmaVM;
+  static JSTaggedValue AnonymousCollator(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_COLLATOR_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_COLLATOR_H

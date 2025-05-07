@@ -21,10 +21,10 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioConcurrencyCallback {
 public:
-    virtual ~AudioConcurrencyCallback() = default;
+  virtual ~AudioConcurrencyCallback() = default;
 
-    virtual void OnConcedeStream() = 0;
+  virtual void OnConcedeStream() = 0;
 };
-} // namespce AudioStandard
+} // namespace AudioStandard
 } // namespace OHOS
 #endif

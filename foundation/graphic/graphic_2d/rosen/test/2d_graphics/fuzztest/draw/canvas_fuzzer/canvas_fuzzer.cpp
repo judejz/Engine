@@ -14,9 +14,12 @@
  */
 
 #include "canvas_fuzzer.h"
+
 #include <cstddef>
 #include <cstdint>
+
 #include "get_object.h"
+
 #include "draw/canvas.h"
 
 namespace OHOS {

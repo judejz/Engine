@@ -18,28 +18,27 @@
 #include "trace/trace.h"
 
 namespace OHOS {
-    void TraceFuzzTest(const uint8_t* data, size_t size)
-    {
-        const char* dataChar = reinterpret_cast<const char*>(data);
+void TraceFuzzTest(const uint8_t *data, size_t size)
+{
+    const char *dataChar = reinterpret_cast<const char *>(data);
 
-        panda::trace::internal::g_trace_marker_fd = 1;
-        panda::trace::BeginTracePoint(dataChar);
+    panda::trace::internal::g_trace_marker_fd = 1;
+    panda::trace::BeginTracePoint(dataChar);
 
-        panda::trace::EndTracePoint();
+    panda::trace::EndTracePoint();
 
-        int32_t val32_t = static_cast<int32_t>(size);
-        panda::trace::IntTracePoint(dataChar, val32_t);
+    int32_t val32_t = static_cast<int32_t>(size);
+    panda::trace::IntTracePoint(dataChar, val32_t);
 
-        int64_t val64_t = static_cast<int64_t>(size);
-        panda::trace::Int64TracePoint(dataChar, val64_t);
-    }
+    int64_t val64_t = static_cast<int64_t>(size);
+    panda::trace::Int64TracePoint(dataChar, val64_t);
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::TraceFuzzTest(data, size);
     return 0;
 }
-

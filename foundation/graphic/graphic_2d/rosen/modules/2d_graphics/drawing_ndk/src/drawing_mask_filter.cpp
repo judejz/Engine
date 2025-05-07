@@ -28,8 +28,8 @@ static MaskFilter* CastToMaskFilter(OH_Drawing_MaskFilter* cMaskFilter)
 
 OH_Drawing_MaskFilter* OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType blurType, float sigma, bool respectCTM)
 {
-    return (OH_Drawing_MaskFilter*)new MaskFilter(MaskFilter::FilterType::BLUR,
-        static_cast<BlurType>(blurType), sigma, respectCTM);
+    return (OH_Drawing_MaskFilter*)new MaskFilter(
+        MaskFilter::FilterType::BLUR, static_cast<BlurType>(blurType), sigma, respectCTM);
 }
 
 void OH_Drawing_MaskFilterDestroy(OH_Drawing_MaskFilter* cMaskFilter)

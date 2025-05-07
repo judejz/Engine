@@ -25,59 +25,60 @@ namespace panda {
 namespace ecmascript {
 class ProtoChangeMarker : public TaggedObject {
 public:
-    static ProtoChangeMarker *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsProtoChangeMarker());
-        return static_cast<ProtoChangeMarker *>(object);
-    }
+  static ProtoChangeMarker *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsProtoChangeMarker());
+    return static_cast<ProtoChangeMarker *>(object);
+  }
 
-    static constexpr size_t BIT_FIELD_OFFSET = TaggedObjectSize();
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
-    DECL_VISIT_PRIMITIVE_OBJECT()
+  static constexpr size_t BIT_FIELD_OFFSET = TaggedObjectSize();
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  DECL_VISIT_PRIMITIVE_OBJECT()
 
-    // define BitField
-    static constexpr size_t HAS_CHANGED_BITS = 1;
-    static constexpr size_t ACCESSOR_HAS_CHANGED_BITS = 1;
-    FIRST_BIT_FIELD(BitField, HasChanged, bool, HAS_CHANGED_BITS);
-    NEXT_BIT_FIELD(BitField, AccessorHasChanged, bool, ACCESSOR_HAS_CHANGED_BITS, HasChanged);
+  // define BitField
+  static constexpr size_t HAS_CHANGED_BITS = 1;
+  static constexpr size_t ACCESSOR_HAS_CHANGED_BITS = 1;
+  FIRST_BIT_FIELD(BitField, HasChanged, bool, HAS_CHANGED_BITS);
+  NEXT_BIT_FIELD(BitField, AccessorHasChanged, bool, ACCESSOR_HAS_CHANGED_BITS,
+                 HasChanged);
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
 
 class ProtoChangeDetails : public TaggedObject {
 public:
-    static constexpr int UNREGISTERED = -1;
-    static ProtoChangeDetails *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsProtoChangeDetails());
-        return static_cast<ProtoChangeDetails *>(object);
-    }
+  static constexpr int UNREGISTERED = -1;
+  static ProtoChangeDetails *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsProtoChangeDetails());
+    return static_cast<ProtoChangeDetails *>(object);
+  }
 
-    static constexpr size_t CHANGE_LISTENER_OFFSET = TaggedObjectSize();
-    ACCESSORS(ChangeListener, CHANGE_LISTENER_OFFSET, REGISTER_INDEX_OFFSET);
-    ACCESSORS_PRIMITIVE_FIELD(RegisterIndex, uint32_t, REGISTER_INDEX_OFFSET, LAST_OFFSET);
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t CHANGE_LISTENER_OFFSET = TaggedObjectSize();
+  ACCESSORS(ChangeListener, CHANGE_LISTENER_OFFSET, REGISTER_INDEX_OFFSET);
+  ACCESSORS_PRIMITIVE_FIELD(RegisterIndex, uint32_t, REGISTER_INDEX_OFFSET,
+                            LAST_OFFSET);
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    DECL_VISIT_OBJECT(CHANGE_LISTENER_OFFSET, REGISTER_INDEX_OFFSET)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT(CHANGE_LISTENER_OFFSET, REGISTER_INDEX_OFFSET)
+  DECL_DUMP()
 };
 
 class ChangeListener : public WeakVector {
 public:
-    static ChangeListener *Cast(TaggedObject *object)
-    {
-        return static_cast<ChangeListener *>(object);
-    }
+  static ChangeListener *Cast(TaggedObject *object) {
+    return static_cast<ChangeListener *>(object);
+  }
 
-    static JSHandle<ChangeListener> Add(const JSThread *thread, const JSHandle<ChangeListener> &array,
-                                        const JSHandle<JSHClass> &value, uint32_t *index);
+  static JSHandle<ChangeListener> Add(const JSThread *thread,
+                                      const JSHandle<ChangeListener> &array,
+                                      const JSHandle<JSHClass> &value,
+                                      uint32_t *index);
 
-    static uint32_t CheckHole(const JSHandle<ChangeListener> &array);
+  static uint32_t CheckHole(const JSHandle<ChangeListener> &array);
 
-    JSTaggedValue Get(uint32_t index);
+  JSTaggedValue Get(uint32_t index);
 };
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 
-#endif  // ECMASCRIPT_IC_PROTOTYPE_CHANGE_DETAILS_H
+#endif // ECMASCRIPT_IC_PROTOTYPE_CHANGE_DETAILS_H

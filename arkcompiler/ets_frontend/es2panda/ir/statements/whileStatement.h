@@ -20,16 +20,16 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::binder {
 class LoopScope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::ir {
 
@@ -37,42 +37,30 @@ class Expression;
 
 class WhileStatement : public LoopStatement {
 public:
-    explicit WhileStatement(binder::LoopScope *scope, Expression *test, Statement *body)
-        : LoopStatement(AstNodeType::WHILE_STATEMENT, scope), test_(test), body_(body)
-    {
-    }
+  explicit WhileStatement(binder::LoopScope *scope, Expression *test,
+                          Statement *body)
+      : LoopStatement(AstNodeType::WHILE_STATEMENT, scope), test_(test),
+        body_(body) {}
 
-    const Expression *Test() const
-    {
-        return test_;
-    }
+  const Expression *Test() const { return test_; }
 
-    Expression *Test()
-    {
-        return test_;
-    }
+  Expression *Test() { return test_; }
 
-    const Statement *Body() const
-    {
-        return body_;
-    }
+  const Statement *Body() const { return body_; }
 
-    Statement *Body()
-    {
-        return body_;
-    }
+  Statement *Body() { return body_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
 
 protected:
-    Expression *test_;
-    Statement *body_;
+  Expression *test_;
+  Statement *body_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif /* WHILE_STATEMENT_H */

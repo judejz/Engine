@@ -24,16 +24,17 @@ class AbsImplClassKey;
 
 class PluginClassBase {
 public:
-    PluginClassBase() = default;
-    virtual ~PluginClassBase();
-    static constexpr uint32_t MAGIC_CODE = 0x1122CCFF;
+  PluginClassBase() = default;
+  virtual ~PluginClassBase();
+  static constexpr uint32_t MAGIC_CODE = 0x1122CCFF;
 
 private:
-    friend class ImplClass;
-    // the plugin manager guarantees that the key object continue to be valid until the plugin object is destroyed.
-    // return MAGIC_CODE used to check if the plugin class correctly inherits the PluginClassBase class.
-    uint32_t SetImplClassKey(AbsImplClassKey &key);
-    AbsImplClassKey *implClassKey_ = nullptr;
+  friend class ImplClass;
+  // the plugin manager guarantees that the key object continue to be valid
+  // until the plugin object is destroyed. return MAGIC_CODE used to check if
+  // the plugin class correctly inherits the PluginClassBase class.
+  uint32_t SetImplClassKey(AbsImplClassKey &key);
+  AbsImplClassKey *implClassKey_ = nullptr;
 };
 } // namespace MultimediaPlugin
 } // namespace OHOS

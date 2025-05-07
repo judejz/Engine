@@ -16,14 +16,13 @@
 #ifndef ECMASCRIPT_JS_DISPLAYNAMES_H
 #define ECMASCRIPT_JS_DISPLAYNAMES_H
 
+#include "ecmascript/ecma_macros.h"
 #include "ecmascript/ecma_string.h"
 #include "ecmascript/ecma_vm.h"
-#include "ecmascript/ecma_macros.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/js_hclass.h"
 #include "ecmascript/js_intl.h"
 #include "ecmascript/js_locale.h"
-#include "ecmascript/js_object.h"
 #include "ecmascript/js_object.h"
 #include "ecmascript/js_tagged_value.h"
 #include "ecmascript/object_factory.h"
@@ -32,84 +31,80 @@
 
 namespace panda::ecmascript {
 enum class TypednsOption : uint8_t {
-    LANGUAGE = 0x01,
-    CALENDAR,
-    CURRENCY,
-    DATETIMEFIELD,
-    REGION,
-    SCRIPT,
-    UNDEFINED,
-    EXCEPTION
+  LANGUAGE = 0x01,
+  CALENDAR,
+  CURRENCY,
+  DATETIMEFIELD,
+  REGION,
+  SCRIPT,
+  UNDEFINED,
+  EXCEPTION
 };
 
-enum class StyOption : uint8_t {
-    LONG = 0x01,
-    SHORT,
-    NARROW,
-    EXCEPTION
-};
+enum class StyOption : uint8_t { LONG = 0x01, SHORT, NARROW, EXCEPTION };
 
-enum class FallbackOption : uint8_t {
-    CODE = 0x01,
-    NONE,
-    EXCEPTION
-};
+enum class FallbackOption : uint8_t { CODE = 0x01, NONE, EXCEPTION };
 
 enum class LanguageDisplayOption : uint8_t {
-    DIALECT = 0x01,
-    STANDARD,
-    EXCEPTION
+  DIALECT = 0x01,
+  STANDARD,
+  EXCEPTION
 };
 
 class JSDisplayNames : public JSObject {
 public:
-    CAST_CHECK(JSDisplayNames, IsJSDisplayNames);
+  CAST_CHECK(JSDisplayNames, IsJSDisplayNames);
 
-    static constexpr size_t LOCALE_OFFSET = JSObject::SIZE;
-    ACCESSORS(Locale, LOCALE_OFFSET, ICU_LOCALE_DISPPLAY_NAMES)
-    ACCESSORS(IcuLDN, ICU_LOCALE_DISPPLAY_NAMES, BIT_FIELD_OFFSET)
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t LOCALE_OFFSET = JSObject::SIZE;
+  ACCESSORS(Locale, LOCALE_OFFSET, ICU_LOCALE_DISPPLAY_NAMES)
+  ACCESSORS(IcuLDN, ICU_LOCALE_DISPPLAY_NAMES, BIT_FIELD_OFFSET)
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    // define BitField
-    static constexpr size_t TYPE_BITS = 4;
-    static constexpr size_t STYLE_BITS = 3;
-    static constexpr size_t FALL_BACK_BITS = 2;
-    static constexpr size_t LANGUAGE_DISPLAY_BITS = 2;
-    FIRST_BIT_FIELD(BitField, Type, TypednsOption, TYPE_BITS)
-    NEXT_BIT_FIELD(BitField, Style, StyOption, STYLE_BITS, Type)
-    NEXT_BIT_FIELD(BitField, Fallback, FallbackOption, FALL_BACK_BITS, Style)
-    NEXT_BIT_FIELD(BitField, LanguageDisplay, LanguageDisplayOption, LANGUAGE_DISPLAY_BITS, Fallback)
+  // define BitField
+  static constexpr size_t TYPE_BITS = 4;
+  static constexpr size_t STYLE_BITS = 3;
+  static constexpr size_t FALL_BACK_BITS = 2;
+  static constexpr size_t LANGUAGE_DISPLAY_BITS = 2;
+  FIRST_BIT_FIELD(BitField, Type, TypednsOption, TYPE_BITS)
+  NEXT_BIT_FIELD(BitField, Style, StyOption, STYLE_BITS, Type)
+  NEXT_BIT_FIELD(BitField, Fallback, FallbackOption, FALL_BACK_BITS, Style)
+  NEXT_BIT_FIELD(BitField, LanguageDisplay, LanguageDisplayOption,
+                 LANGUAGE_DISPLAY_BITS, Fallback)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LOCALE_OFFSET, BIT_FIELD_OFFSET)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LOCALE_OFFSET, BIT_FIELD_OFFSET)
+  DECL_DUMP()
 
-    icu::LocaleDisplayNames *GetIcuLocaleDisplayNames() const;
+  icu::LocaleDisplayNames *GetIcuLocaleDisplayNames() const;
 
-    static void FreeIcuLocaleDisplayNames(void *env, void *pointer, void* hint);
+  static void FreeIcuLocaleDisplayNames(void *env, void *pointer, void *hint);
 
-    static JSHandle<TaggedArray> GetAvailableLocales(JSThread *thread);
-    
-    static void SetIcuLocaleDisplayNames(JSThread *thread, const JSHandle<JSDisplayNames> &displayNames,
-                                         icu::LocaleDisplayNames* icuPointer, const NativePointerCallback &callback);
+  static JSHandle<TaggedArray> GetAvailableLocales(JSThread *thread);
 
-    // 12.1.1  CanonicalCodeForDisplayNames ( type, code )
-    static JSHandle<EcmaString> CanonicalCodeForDisplayNames(JSThread *thread,
-                                                             const JSHandle<JSDisplayNames> &displayNames,
-                                                             const TypednsOption &typeOpt,
-                                                             const JSHandle<EcmaString> &code);
+  static void
+  SetIcuLocaleDisplayNames(JSThread *thread,
+                           const JSHandle<JSDisplayNames> &displayNames,
+                           icu::LocaleDisplayNames *icuPointer,
+                           const NativePointerCallback &callback);
 
-    // 12.1.2 InitializeDisplayNames ( displaynames, locales, options )
-    static JSHandle<JSDisplayNames> InitializeDisplayNames(JSThread *thread,
-                                                             const JSHandle<JSDisplayNames> &displayNames,
-                                                             const JSHandle<JSTaggedValue> &locales,
-                                                             const JSHandle<JSTaggedValue> &options);
+  // 12.1.1  CanonicalCodeForDisplayNames ( type, code )
+  static JSHandle<EcmaString> CanonicalCodeForDisplayNames(
+      JSThread *thread, const JSHandle<JSDisplayNames> &displayNames,
+      const TypednsOption &typeOpt, const JSHandle<EcmaString> &code);
 
-    static void ResolvedOptions(JSThread *thread, const JSHandle<JSDisplayNames> &displayNames,
-                                const JSHandle<JSObject> &options);
+  // 12.1.2 InitializeDisplayNames ( displaynames, locales, options )
+  static JSHandle<JSDisplayNames>
+  InitializeDisplayNames(JSThread *thread,
+                         const JSHandle<JSDisplayNames> &displayNames,
+                         const JSHandle<JSTaggedValue> &locales,
+                         const JSHandle<JSTaggedValue> &options);
+
+  static void ResolvedOptions(JSThread *thread,
+                              const JSHandle<JSDisplayNames> &displayNames,
+                              const JSHandle<JSObject> &options);
 
 private:
-    static UDateTimePatternField StringToUDateTimePatternField(const char* code);
+  static UDateTimePatternField StringToUDateTimePatternField(const char *code);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JS_DISPLAYNAMES_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JS_DISPLAYNAMES_H

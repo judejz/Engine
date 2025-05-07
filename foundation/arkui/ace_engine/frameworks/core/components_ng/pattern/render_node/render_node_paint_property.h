@@ -17,8 +17,9 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RENDER_NODE_RENDER_NODE_PAINT_PROPERTY_H
 
 #include <cstdint>
-#include "core/components_ng/render/paint_property.h"
+
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/render/paint_property.h"
 
 namespace OHOS::Ace::NG {
 class RenderNodePaintProperty : public PaintProperty {
@@ -42,6 +43,6 @@ public:
 
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RenderNodeFlag, int32_t, PROPERTY_UPDATE_RENDER);
 };
-}
+} // namespace OHOS::Ace::NG
 
 #endif

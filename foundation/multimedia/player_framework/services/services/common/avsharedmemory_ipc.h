@@ -16,15 +16,18 @@
 #ifndef AVSHAREDMEMORY_IPC_H
 #define AVSHAREDMEMORY_IPC_H
 
-#include <message_parcel.h>
 #include "buffer/avsharedmemory.h"
+#include <message_parcel.h>
 
 namespace OHOS {
 namespace Media {
-[[maybe_unused]] int32_t WriteAVSharedMemoryToParcel(const std::shared_ptr<AVSharedMemory> &memory,
-    MessageParcel &parcel);
-[[maybe_unused]] std::shared_ptr<AVSharedMemory> ReadAVSharedMemoryFromParcel(MessageParcel &parcel);
-[[maybe_unused]] std::shared_ptr<AVSharedMemory> ReadAVDataSrcMemoryFromParcel(MessageParcel &parcel);
+[[maybe_unused]] int32_t
+WriteAVSharedMemoryToParcel(const std::shared_ptr<AVSharedMemory> &memory,
+                            MessageParcel &parcel);
+[[maybe_unused]] std::shared_ptr<AVSharedMemory>
+ReadAVSharedMemoryFromParcel(MessageParcel &parcel);
+[[maybe_unused]] std::shared_ptr<AVSharedMemory>
+ReadAVDataSrcMemoryFromParcel(MessageParcel &parcel);
 } // namespace Media
 } // namespace OHOS
 #endif

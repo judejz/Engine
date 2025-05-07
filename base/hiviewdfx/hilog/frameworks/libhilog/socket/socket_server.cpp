@@ -15,8 +15,8 @@
 
 #include "socket_server.h"
 
-#include <cstdint>
 #include <chrono>
+#include <cstdint>
 #include <iosfwd>
 #include <poll.h>
 #include <securec.h>
@@ -33,76 +33,73 @@ extern "C" {
 
 namespace OHOS {
 namespace HiviewDFX {
-SocketServer::SocketServer(const std::string& _socketName, uint32_t socketType)
-    : socketHandler(0), socketType(socketType), socketName(_socketName)
-{
-    serverAddr.sun_family = AF_UNIX;
+SocketServer::SocketServer(const std::string &_socketName, uint32_t socketType)
+    : socketHandler(0), socketType(socketType), socketName(_socketName) {
+  serverAddr.sun_family = AF_UNIX;
 
-    std::string sockPath(SOCKET_FILE_DIR);
-    sockPath += socketName;
-    if (strcpy_s(serverAddr.sun_path, sizeof(serverAddr.sun_path), sockPath.c_str()) != EOK) {
-        return;
+  std::string sockPath(SOCKET_FILE_DIR);
+  sockPath += socketName;
+  if (strcpy_s(serverAddr.sun_path, sizeof(serverAddr.sun_path),
+               sockPath.c_str()) != EOK) {
+    return;
+  }
+}
+
+int SocketServer::Init() {
+  if (socketName.length()) {
+    socketHandler = GetControlSocket(socketName.c_str());
+    if (socketHandler >= 0) {
+      return socketHandler;
     }
+  }
+
+  socketHandler = TEMP_FAILURE_RETRY(socket(AF_UNIX, socketType, 0));
+  if (socketHandler < 0) {
+    return socketHandler;
+  }
+
+  (void)unlink(serverAddr.sun_path);
+
+  int optval = 1;
+  int ret = setsockopt(socketHandler, SOL_SOCKET, SO_PASSCRED, &optval,
+                       sizeof(optval));
+  if (ret < 0) {
+    return ret;
+  }
+
+  return TEMP_FAILURE_RETRY(
+      bind(socketHandler, (struct sockaddr *)&serverAddr, sizeof(sockaddr_un)));
 }
 
-int SocketServer::Init()
-{
-    if (socketName.length()) {
-        socketHandler = GetControlSocket(socketName.c_str());
-        if (socketHandler >= 0) {
-            return socketHandler;
-        }
-    }
-
-    socketHandler = TEMP_FAILURE_RETRY(socket(AF_UNIX, socketType, 0));
-    if (socketHandler < 0) {
-        return socketHandler;
-    }
-
-    (void)unlink(serverAddr.sun_path);
-
-    int optval = 1;
-    int ret = setsockopt(socketHandler, SOL_SOCKET, SO_PASSCRED, &optval, sizeof(optval));
-    if (ret < 0) {
-        return ret;
-    }
-
-    return TEMP_FAILURE_RETRY(bind(socketHandler, (struct sockaddr *)&serverAddr, sizeof(sockaddr_un)));
+int SocketServer::Recv(void *buffer, unsigned int bufferLen, int flags) {
+  return TEMP_FAILURE_RETRY(recv(socketHandler, buffer, bufferLen, flags));
 }
 
-int SocketServer::Recv(void *buffer, unsigned int bufferLen, int flags)
-{
-    return TEMP_FAILURE_RETRY(recv(socketHandler, buffer, bufferLen, flags));
+int SocketServer::RecvMsg(struct msghdr *hdr, int flags) {
+  return TEMP_FAILURE_RETRY(recvmsg(socketHandler, hdr, flags));
 }
 
-int SocketServer::RecvMsg(struct msghdr *hdr, int flags)
-{
-    return TEMP_FAILURE_RETRY(recvmsg(socketHandler, hdr, flags));
+int SocketServer::Listen(unsigned int backlog) {
+  return TEMP_FAILURE_RETRY(listen(socketHandler, backlog));
 }
 
-int SocketServer::Listen(unsigned int backlog)
-{
-    return TEMP_FAILURE_RETRY(listen(socketHandler, backlog));
+int SocketServer::Poll(short inEvent, short &outEvent,
+                       const std::chrono::milliseconds &timeout) {
+  pollfd info{socketHandler, inEvent, outEvent};
+  int result = TEMP_FAILURE_RETRY(poll(&info, 1, timeout.count()));
+  outEvent = info.revents;
+  return result;
 }
 
-int SocketServer::Poll(short inEvent, short& outEvent, const std::chrono::milliseconds& timeout)
-{
-    pollfd info {socketHandler, inEvent, outEvent};
-    int result = TEMP_FAILURE_RETRY(poll(&info, 1, timeout.count()));
-    outEvent = info.revents;
-    return result;
+int SocketServer::Accept() {
+  socklen_t addressSize = static_cast<socklen_t>(sizeof(serverAddr));
+  return TEMP_FAILURE_RETRY(
+      accept(socketHandler, (struct sockaddr *)&serverAddr, &addressSize));
 }
 
-int SocketServer::Accept()
-{
-    socklen_t addressSize = static_cast<socklen_t>(sizeof(serverAddr));
-    return TEMP_FAILURE_RETRY(accept(socketHandler, (struct sockaddr*)&serverAddr, &addressSize));
-}
-
-SocketServer::~SocketServer()
-{
-    close(socketHandler);
-    socketHandler = -1;
+SocketServer::~SocketServer() {
+  close(socketHandler);
+  socketHandler = -1;
 }
 } // namespace HiviewDFX
 } // namespace OHOS

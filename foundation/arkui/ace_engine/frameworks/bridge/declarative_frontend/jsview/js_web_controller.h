@@ -85,13 +85,11 @@ public:
 protected:
     void InitJavascriptInterface();
     void SetJavascriptCallBackImpl();
-    std::shared_ptr<WebJSValue> GetJavaScriptResult(
-        const std::string& objectName,
-        const std::string& objectMethod,
+    std::shared_ptr<WebJSValue> GetJavaScriptResult(const std::string& objectName, const std::string& objectMethod,
         const std::vector<std::shared_ptr<WebJSValue>>& args);
 
 private:
-    using ObjectClassMap  = std::map<std::string, JSRef<JSObject>>;
+    using ObjectClassMap = std::map<std::string, JSRef<JSObject>>;
     ObjectClassMap objectorMap_;
     int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
     std::unordered_map<std::string, std::vector<std::string>> methods_;

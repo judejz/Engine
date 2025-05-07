@@ -28,34 +28,35 @@
 
 typedef struct HcfCertChain HcfCertChain;
 struct HcfCertChain {
-    struct CfObjectBase base;
+  struct CfObjectBase base;
 
-    /** Get cert array. */
-    CfResult (*getCertList)(HcfCertChain *self, HcfX509CertificateArray *out);
+  /** Get cert array. */
+  CfResult (*getCertList)(HcfCertChain *self, HcfX509CertificateArray *out);
 
-    /** Validate Cert Chain. */
-    CfResult (*validate)(
-        HcfCertChain *self, const HcfX509CertChainValidateParams *params, HcfX509CertChainValidateResult *result);
+  /** Validate Cert Chain. */
+  CfResult (*validate)(HcfCertChain *self,
+                       const HcfX509CertChainValidateParams *params,
+                       HcfX509CertChainValidateResult *result);
 
-    /** Get the string of Cert Chain. */
-    CfResult (*toString)(HcfCertChain *self, CfBlob *out);
+  /** Get the string of Cert Chain. */
+  CfResult (*toString)(HcfCertChain *self, CfBlob *out);
 
-    /** Get the hashCode of Cert Chain. */
-    CfResult (*hashCode)(HcfCertChain *self, CfBlob *out);
+  /** Get the hashCode of Cert Chain. */
+  CfResult (*hashCode)(HcfCertChain *self, CfBlob *out);
 };
 
 typedef struct HcfX509CertChainBuildResult HcfX509CertChainBuildResult;
 struct HcfX509CertChainBuildResult {
-    CfObjectBase base;
-    HcfCertChain *certChain;
-    HcfX509CertChainValidateResult validateResult;
+  CfObjectBase base;
+  HcfCertChain *certChain;
+  HcfX509CertChainValidateResult validateResult;
 };
 
 typedef struct HcfX509CertChainBuildParameters HcfX509CertChainBuildParameters;
 struct HcfX509CertChainBuildParameters {
-    HcfX509CertMatchParams certMatchParameters;
-    int32_t maxlength;
-    HcfX509CertChainValidateParams validateParameters;
+  HcfX509CertMatchParams certMatchParameters;
+  int32_t maxlength;
+  HcfX509CertChainValidateParams validateParameters;
 };
 
 #ifdef __cplusplus
@@ -65,14 +66,17 @@ extern "C" {
 /**
  * @brief Generate cert chain instance.
  */
-CfResult HcfCertChainCreate(
-    const CfEncodingBlob *inStream, const HcfX509CertificateArray *inCerts, HcfCertChain **returnObj);
+CfResult HcfCertChainCreate(const CfEncodingBlob *inStream,
+                            const HcfX509CertificateArray *inCerts,
+                            HcfCertChain **returnObj);
 
-CfResult HcfCertChainBuildResultCreate(
-    const HcfX509CertChainBuildParameters *inParams, HcfX509CertChainBuildResult **returnObj);
+CfResult
+HcfCertChainBuildResultCreate(const HcfX509CertChainBuildParameters *inParams,
+                              HcfX509CertChainBuildResult **returnObj);
 
-CfResult HcfCreateTrustAnchorWithKeyStore(
-    const CfBlob *keyStore, const CfBlob *pwd, HcfX509TrustAnchorArray **trustAnchorArray);
+CfResult
+HcfCreateTrustAnchorWithKeyStore(const CfBlob *keyStore, const CfBlob *pwd,
+                                 HcfX509TrustAnchorArray **trustAnchorArray);
 
 #ifdef __cplusplus
 }

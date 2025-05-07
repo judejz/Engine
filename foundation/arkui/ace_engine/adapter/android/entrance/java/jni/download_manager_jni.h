@@ -37,6 +37,6 @@ private:
     static jmethodID downloadMethod_;
 };
 
-}
+} // namespace OHOS::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_DOWNLOAD_MANAGER_JNI_H

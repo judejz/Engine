@@ -18,27 +18,28 @@
 #include "base/geometry/ng/offset_t.h"
 #define private public
 #define protected public
+#include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/mock/core/render/mock_render_context.h"
+#include "test/mock/core/rosen/mock_canvas.h"
+#include "test/unittest/core/pattern/test_ng.h"
+
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/scroll/scroll_bar_theme.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#include "core/components_ng/pattern/linear_layout/column_model_ng.h"
 #include "core/components_ng/pattern/patternlock/patternlock_layout_algorithm.h"
 #include "core/components_ng/pattern/patternlock/patternlock_model_ng.h"
 #include "core/components_ng/pattern/patternlock/patternlock_paint_method.h"
 #include "core/components_ng/pattern/patternlock/patternlock_paint_property.h"
 #include "core/components_ng/pattern/patternlock/patternlock_pattern.h"
-#include "core/components_ng/pattern/linear_layout/column_model_ng.h"
 #include "core/components_ng/pattern/scroll/scroll_model_ng.h"
 #include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_v2/pattern_lock/pattern_lock_component.h"
 #include "core/components_v2/pattern_lock/pattern_lock_theme.h"
-#include "test/mock/base/mock_task_executor.h"
-#include "test/mock/core/render/mock_render_context.h"
-#include "test/mock/core/rosen/mock_canvas.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "test/unittest/core/pattern/test_ng.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -199,9 +200,7 @@ HWTEST_F(PatternLockTestNg, PatternLockEventTest001, TestSize.Level1)
         const auto* eventInfo = TypeInfoHelper::DynamicCast<V2::PatternCompleteEvent>(completeResult);
         afterComplete = eventInfo->GetInput();
     };
-    Create([onComplete](PatternLockModelNG model) {
-        model.SetPatternComplete(onComplete);
-    });
+    Create([onComplete](PatternLockModelNG model) { model.SetPatternComplete(onComplete); });
 
     /**
      * @tc.steps: step1. Get event hub and call UpdateCompleteEvent function
@@ -230,9 +229,7 @@ HWTEST_F(PatternLockTestNg, PatternLockEventTest002, TestSize.Level1)
 {
     int32_t connectedDot = -1;
     auto onDotConnect = [&connectedDot](int32_t currentIndex) { connectedDot = currentIndex; };
-    Create([onDotConnect](PatternLockModelNG model) {
-        model.SetDotConnect(onDotConnect);
-    });
+    Create([onDotConnect](PatternLockModelNG model) { model.SetDotConnect(onDotConnect); });
 
     /**
      * @tc.steps: step1. Get event hub and call UpdateDotConnectEvent function
@@ -281,9 +278,7 @@ HWTEST_F(PatternLockTestNg, PatternLockPatternTest001, TestSize.Level1)
  */
 HWTEST_F(PatternLockTestNg, PatternLockPatternTest002, TestSize.Level1)
 {
-    Create([](PatternLockModelNG model) {
-        model.SetAutoReset(true);
-    });
+    Create([](PatternLockModelNG model) { model.SetAutoReset(true); });
 
     /**
      * @tc.steps: step1. Set PatternLock pattern variable and call CheckAutoReset
@@ -1683,8 +1678,8 @@ HWTEST_F(PatternLockTestNg, PatternLockAccessibilityTest001, TestSize.Level1)
     AccessibilityHoverInfo info;
     info.SetActionType(AccessibilityHoverAction::HOVER_ENTER);
     pattern_->HandleAccessibilityHoverEvent(true, info);
-    EXPECT_TRUE(pattern_->accessibilityPropertyVec_[0]->GetAccessibilityLevel() ==
-        AccessibilityProperty::Level::YES_STR);
+    EXPECT_TRUE(
+        pattern_->accessibilityPropertyVec_[0]->GetAccessibilityLevel() == AccessibilityProperty::Level::YES_STR);
     /**
      * @tc.case: case3 HandleTextOnAccessibilityFocusCallback 1.
      */
@@ -1714,8 +1709,8 @@ HWTEST_F(PatternLockTestNg, PatternLockAccessibilityTest001, TestSize.Level1)
      */
     info.SetActionType(AccessibilityHoverAction::HOVER_MOVE);
     pattern_->HandleAccessibilityHoverEvent(false, info);
-    EXPECT_TRUE(pattern_->accessibilityPropertyVec_[0]->GetAccessibilityLevel() ==
-        AccessibilityProperty::Level::NO_STR);
+    EXPECT_TRUE(
+        pattern_->accessibilityPropertyVec_[0]->GetAccessibilityLevel() == AccessibilityProperty::Level::NO_STR);
     EXPECT_TRUE(accessibilityProperty->GetAccessibilityLevel() == AccessibilityProperty::Level::YES_STR);
     /**
      * @tc.case: case6 HandleAccessibilityHoverEvent 3.

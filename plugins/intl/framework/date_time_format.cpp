@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "date_time_format.h"
+
 #include "locale_config.h"
 #include "ohos/init_data.h"
 #include "utils.h"
@@ -20,27 +21,18 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-const char *DateTimeFormat::DEFAULT_TIMEZONE = "GMT";
+const char* DateTimeFormat::DEFAULT_TIMEZONE = "GMT";
 
 using namespace icu;
 bool DateTimeFormat::icuInitialized = DateTimeFormat::Init();
 
-std::map<std::string, DateFormat::EStyle> DateTimeFormat::dateTimeStyle = {
-    { "full", DateFormat::EStyle::kFull },
-    { "long", DateFormat::EStyle::kLong },
-    { "medium", DateFormat::EStyle::kMedium },
-    { "short", DateFormat::EStyle::kShort }
-};
+std::map<std::string, DateFormat::EStyle> DateTimeFormat::dateTimeStyle = { { "full", DateFormat::EStyle::kFull },
+    { "long", DateFormat::EStyle::kLong }, { "medium", DateFormat::EStyle::kMedium },
+    { "short", DateFormat::EStyle::kShort } };
 
-std::unordered_map<std::string, DefaultStyle> DateTimeFormat::DeviceToStyle = {
-    { "tablet", DefaultStyle::LONG },
-    { "2in1", DefaultStyle::LONG },
-    { "tv", DefaultStyle::LONG },
-    { "pc", DefaultStyle::LONG },
-    { "liteWearable", DefaultStyle::SHORT },
-    { "wearable", DefaultStyle::SHORT },
-    { "watch", DefaultStyle::SHORT }
-};
+std::unordered_map<std::string, DefaultStyle> DateTimeFormat::DeviceToStyle = { { "tablet", DefaultStyle::LONG },
+    { "2in1", DefaultStyle::LONG }, { "tv", DefaultStyle::LONG }, { "pc", DefaultStyle::LONG },
+    { "liteWearable", DefaultStyle::SHORT }, { "wearable", DefaultStyle::SHORT }, { "watch", DefaultStyle::SHORT } };
 
 std::unordered_map<DefaultStyle, DateFormat::EStyle> DateTimeFormat::DefaultDTStyle = {
     { DefaultStyle::LONG, DateFormat::EStyle::kMedium },
@@ -48,7 +40,7 @@ std::unordered_map<DefaultStyle, DateFormat::EStyle> DateTimeFormat::DefaultDTSt
     { DefaultStyle::SHORT, DateFormat::EStyle::kShort },
 };
 
-DateTimeFormat::DateTimeFormat(const std::vector<std::string> &localeTags, std::map<std::string, std::string> &configs)
+DateTimeFormat::DateTimeFormat(const std::vector<std::string>& localeTags, std::map<std::string, std::string>& configs)
 {
     defaultStyle = GetDefaultStyle();
     UErrorCode status = U_ZERO_ERROR;
@@ -108,8 +100,8 @@ bool DateTimeFormat::CheckInitSuccess()
     return true;
 }
 
-std::unique_ptr<DateTimeFormat> DateTimeFormat::CreateInstance(const std::vector<std::string> &localeTags,
-                                                               std::map<std::string, std::string> &configs)
+std::unique_ptr<DateTimeFormat> DateTimeFormat::CreateInstance(
+    const std::vector<std::string>& localeTags, std::map<std::string, std::string>& configs)
 {
     std::unique_ptr<DateTimeFormat> dateTimeFormat = std::make_unique<DateTimeFormat>(localeTags, configs);
     if (!dateTimeFormat->CheckInitSuccess()) {
@@ -118,7 +110,7 @@ std::unique_ptr<DateTimeFormat> DateTimeFormat::CreateInstance(const std::vector
     return dateTimeFormat;
 }
 
-bool DateTimeFormat::InitWithLocale(const std::string &curLocale, std::map<std::string, std::string> &configs)
+bool DateTimeFormat::InitWithLocale(const std::string& curLocale, std::map<std::string, std::string>& configs)
 {
     localeInfo = new LocaleInfo(curLocale, configs);
     if (localeInfo == nullptr || !localeInfo->InitSuccess()) {
@@ -154,7 +146,7 @@ bool DateTimeFormat::InitWithLocale(const std::string &curLocale, std::map<std::
     return true;
 }
 
-bool DateTimeFormat::InitWithDefaultLocale(std::map<std::string, std::string> &configs)
+bool DateTimeFormat::InitWithDefaultLocale(std::map<std::string, std::string>& configs)
 {
     if (localeInfo != nullptr) {
         delete localeInfo;
@@ -167,10 +159,10 @@ bool DateTimeFormat::InitWithDefaultLocale(std::map<std::string, std::string> &c
     return InitWithLocale(LocaleConfig::GetSystemLocale(), configs);
 }
 
-void DateTimeFormat::InitDateFormatWithoutConfigs(UErrorCode &status)
+void DateTimeFormat::InitDateFormatWithoutConfigs(UErrorCode& status)
 {
     dateFormat = DateFormat::createDateInstance(DefaultDTStyle[defaultStyle], locale);
-    SimpleDateFormat *simDateFormat = static_cast<SimpleDateFormat*>(dateFormat);
+    SimpleDateFormat* simDateFormat = static_cast<SimpleDateFormat*>(dateFormat);
     if (simDateFormat != nullptr) {
         simDateFormat->toPattern(pattern);
     }
@@ -180,19 +172,19 @@ void DateTimeFormat::InitDateFormatWithoutConfigs(UErrorCode &status)
 void DateTimeFormat::FixPatternPartOne()
 {
     if (hour12 == "true") {
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("H")),
-            icu::UnicodeString::fromUTF8(StringPiece("h")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("k")),
-            icu::UnicodeString::fromUTF8(StringPiece("h")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("K")),
-            icu::UnicodeString::fromUTF8(StringPiece("h")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("H")), icu::UnicodeString::fromUTF8(StringPiece("h")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("k")), icu::UnicodeString::fromUTF8(StringPiece("h")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("K")), icu::UnicodeString::fromUTF8(StringPiece("h")));
     } else if (hour12 == "false") {
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("h")),
-            icu::UnicodeString::fromUTF8(StringPiece("H")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("k")),
-            icu::UnicodeString::fromUTF8(StringPiece("H")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("K")),
-            icu::UnicodeString::fromUTF8(StringPiece("H")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("h")), icu::UnicodeString::fromUTF8(StringPiece("H")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("k")), icu::UnicodeString::fromUTF8(StringPiece("H")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("K")), icu::UnicodeString::fromUTF8(StringPiece("H")));
         RemoveAmPmChar();
     } else if (hourCycle != "") {
         FixPatternPartTwo();
@@ -202,34 +194,34 @@ void DateTimeFormat::FixPatternPartOne()
 void DateTimeFormat::FixPatternPartTwo()
 {
     if (hourCycle == "h11") {
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("h")),
-            icu::UnicodeString::fromUTF8(StringPiece("k")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("H")),
-            icu::UnicodeString::fromUTF8(StringPiece("k")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("K")),
-            icu::UnicodeString::fromUTF8(StringPiece("k")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("h")), icu::UnicodeString::fromUTF8(StringPiece("k")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("H")), icu::UnicodeString::fromUTF8(StringPiece("k")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("K")), icu::UnicodeString::fromUTF8(StringPiece("k")));
     } else if (hourCycle == "h12") {
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("H")),
-            icu::UnicodeString::fromUTF8(StringPiece("h")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("k")),
-            icu::UnicodeString::fromUTF8(StringPiece("h")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("K")),
-            icu::UnicodeString::fromUTF8(StringPiece("h")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("H")), icu::UnicodeString::fromUTF8(StringPiece("h")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("k")), icu::UnicodeString::fromUTF8(StringPiece("h")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("K")), icu::UnicodeString::fromUTF8(StringPiece("h")));
     } else if (hourCycle == "h23") {
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("h")),
-            icu::UnicodeString::fromUTF8(StringPiece("K")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("H")),
-            icu::UnicodeString::fromUTF8(StringPiece("K")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("k")),
-            icu::UnicodeString::fromUTF8(StringPiece("K")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("h")), icu::UnicodeString::fromUTF8(StringPiece("K")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("H")), icu::UnicodeString::fromUTF8(StringPiece("K")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("k")), icu::UnicodeString::fromUTF8(StringPiece("K")));
         RemoveAmPmChar();
     } else if (hourCycle == "h24") {
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("h")),
-            icu::UnicodeString::fromUTF8(StringPiece("H")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("k")),
-            icu::UnicodeString::fromUTF8(StringPiece("H")));
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("K")),
-            icu::UnicodeString::fromUTF8(StringPiece("H")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("h")), icu::UnicodeString::fromUTF8(StringPiece("H")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("k")), icu::UnicodeString::fromUTF8(StringPiece("H")));
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("K")), icu::UnicodeString::fromUTF8(StringPiece("H")));
         RemoveAmPmChar();
     }
 }
@@ -275,7 +267,7 @@ void DateTimeFormat::RemoveAmPmChar()
     }
 }
 
-void DateTimeFormat::InitDateFormat(UErrorCode &status)
+void DateTimeFormat::InitDateFormat(UErrorCode& status)
 {
     if (!dateStyle.empty() || !timeStyle.empty()) {
         DateFormat::EStyle dateStyleValue = DateFormat::EStyle::kNone;
@@ -295,7 +287,7 @@ void DateTimeFormat::InitDateFormat(UErrorCode &status)
             }
         }
         dateFormat = DateFormat::createDateTimeInstance(dateStyleValue, timeStyleValue, locale);
-        SimpleDateFormat *simDateFormat = static_cast<SimpleDateFormat*>(dateFormat);
+        SimpleDateFormat* simDateFormat = static_cast<SimpleDateFormat*>(dateFormat);
         if (simDateFormat != nullptr) {
             simDateFormat->toPattern(pattern);
         }
@@ -328,19 +320,19 @@ void DateTimeFormat::InitDateFormat(UErrorCode &status)
 
 void DateTimeFormat::SetDayPeriod()
 {
-    if (dayPeriod == "short" || (dayPeriod == "auto" && defaultStyle ==  DefaultStyle::DEFAULT)) {
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("a")),
-            icu::UnicodeString::fromUTF8(StringPiece("B")));
-    } else if (dayPeriod == "long" || (dayPeriod == "auto" && defaultStyle ==  DefaultStyle::LONG)) {
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("a")),
-            icu::UnicodeString::fromUTF8(StringPiece("BBBB")));
-    } else if (dayPeriod == "narrow" || (dayPeriod == "auto" && defaultStyle ==  DefaultStyle::SHORT)) {
-        pattern.findAndReplace(icu::UnicodeString::fromUTF8(StringPiece("a")),
-            icu::UnicodeString::fromUTF8(StringPiece("BBBBB")));
+    if (dayPeriod == "short" || (dayPeriod == "auto" && defaultStyle == DefaultStyle::DEFAULT)) {
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("a")), icu::UnicodeString::fromUTF8(StringPiece("B")));
+    } else if (dayPeriod == "long" || (dayPeriod == "auto" && defaultStyle == DefaultStyle::LONG)) {
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("a")), icu::UnicodeString::fromUTF8(StringPiece("BBBB")));
+    } else if (dayPeriod == "narrow" || (dayPeriod == "auto" && defaultStyle == DefaultStyle::SHORT)) {
+        pattern.findAndReplace(
+            icu::UnicodeString::fromUTF8(StringPiece("a")), icu::UnicodeString::fromUTF8(StringPiece("BBBBB")));
     }
 }
 
-void DateTimeFormat::ParseConfigsPartOne(std::map<std::string, std::string> &configs)
+void DateTimeFormat::ParseConfigsPartOne(std::map<std::string, std::string>& configs)
 {
     if (configs.count("dateStyle") > 0) {
         dateStyle = configs["dateStyle"];
@@ -368,7 +360,7 @@ void DateTimeFormat::ParseConfigsPartOne(std::map<std::string, std::string> &con
     }
 }
 
-void DateTimeFormat::ParseConfigsPartTwo(std::map<std::string, std::string> &configs)
+void DateTimeFormat::ParseConfigsPartTwo(std::map<std::string, std::string>& configs)
 {
     if (configs.count("hourCycle") > 0) {
         hourCycle = configs["hourCycle"];
@@ -470,11 +462,12 @@ void DateTimeFormat::ComputePattern()
             pattern.findAndReplace(monthOfPattern, UnicodeString::fromUTF8(StringPiece("M")));
         } else if (month == "2-digit" && length != TWO_DIGIT_LENGTH) {
             pattern.findAndReplace(monthOfPattern, UnicodeString::fromUTF8(StringPiece("MM")));
-        } else if ((month == "long" && length != LONG_LENGTH) || (month == "auto" &&
-            defaultStyle ==  DefaultStyle::LONG)) {
+        } else if ((month == "long" && length != LONG_LENGTH) ||
+                   (month == "auto" && defaultStyle == DefaultStyle::LONG)) {
             pattern.findAndReplace(monthOfPattern, UnicodeString::fromUTF8(StringPiece("MMMM")));
-        } else if ((month == "short" && length != SHORT_LENGTH) || (month == "auto" &&
-            (defaultStyle ==  DefaultStyle::DEFAULT || defaultStyle ==  DefaultStyle::SHORT))) {
+        } else if ((month == "short" && length != SHORT_LENGTH) ||
+                   (month == "auto" &&
+                       (defaultStyle == DefaultStyle::DEFAULT || defaultStyle == DefaultStyle::SHORT))) {
             pattern.findAndReplace(monthOfPattern, UnicodeString::fromUTF8(StringPiece("MMM")));
         } else if (month == "narrow" && length != NARROW_LENGTH) {
             pattern.findAndReplace(monthOfPattern, UnicodeString::fromUTF8(StringPiece("MMMMM")));
@@ -486,8 +479,8 @@ void DateTimeFormat::ComputePattern()
     ComputeEraOfPattern(era, eraChar, "GGGG", "G", "GGGGG");
 }
 
-void DateTimeFormat::ComputePartOfPattern(std::string option, char16_t character, std::string twoDigitChar,
-    std::string numericChar)
+void DateTimeFormat::ComputePartOfPattern(
+    std::string option, char16_t character, std::string twoDigitChar, std::string numericChar)
 {
     if (!option.empty()) {
         UnicodeString curPartOfPattern = UnicodeString(character);
@@ -499,31 +492,32 @@ void DateTimeFormat::ComputePartOfPattern(std::string option, char16_t character
     }
 }
 
-void DateTimeFormat::ComputeTimeZoneOfPattern(std::string option, char16_t character, std::string longChar,
-    std::string shortChar)
+void DateTimeFormat::ComputeTimeZoneOfPattern(
+    std::string option, char16_t character, std::string longChar, std::string shortChar)
 {
     if (!option.empty()) {
         UnicodeString timeZoneOfPattern = UnicodeString(character);
-        if (option == "long" || (option == "auto" && defaultStyle ==  DefaultStyle::LONG)) {
+        if (option == "long" || (option == "auto" && defaultStyle == DefaultStyle::LONG)) {
             pattern.findAndReplace(timeZoneOfPattern, UnicodeString::fromUTF8(StringPiece(longChar)));
-        } else if (option == "short" || (option == "auto" && (defaultStyle ==  DefaultStyle::DEFAULT ||
-            defaultStyle ==  DefaultStyle::SHORT))) {
+        } else if (option == "short" || (option == "auto" && (defaultStyle == DefaultStyle::DEFAULT ||
+                                                                 defaultStyle == DefaultStyle::SHORT))) {
             pattern.findAndReplace(timeZoneOfPattern, UnicodeString::fromUTF8(StringPiece(shortChar)));
         }
     }
 }
 
-void DateTimeFormat::ComputeWeekdayOfPattern(std::string option, char16_t character, std::string longChar,
-    std::string shortChar, std::string narrowChar)
+void DateTimeFormat::ComputeWeekdayOfPattern(
+    std::string option, char16_t character, std::string longChar, std::string shortChar, std::string narrowChar)
 {
     if (!option.empty()) {
         UnicodeString curPartOfPattern = UnicodeString(character);
         int32_t length = curPartOfPattern.length();
-        if ((option == "long" && length != LONG_ERA_LENGTH) || (option == "auto" &&
-            defaultStyle ==  DefaultStyle::LONG)) {
+        if ((option == "long" && length != LONG_ERA_LENGTH) ||
+            (option == "auto" && defaultStyle == DefaultStyle::LONG)) {
             pattern.findAndReplace(curPartOfPattern, UnicodeString::fromUTF8(StringPiece(longChar)));
-        } else if ((option == "short" && length != SHORT_ERA_LENGTH) || (option == "auto" &&
-            (defaultStyle ==  DefaultStyle::DEFAULT || defaultStyle ==  DefaultStyle::SHORT))) {
+        } else if ((option == "short" && length != SHORT_ERA_LENGTH) ||
+                   (option == "auto" &&
+                       (defaultStyle == DefaultStyle::DEFAULT || defaultStyle == DefaultStyle::SHORT))) {
             pattern.findAndReplace(curPartOfPattern, UnicodeString::fromUTF8(StringPiece(shortChar)));
         } else if (option == "narrow" && length != NARROW_LENGTH) {
             pattern.findAndReplace(curPartOfPattern, UnicodeString::fromUTF8(StringPiece(narrowChar)));
@@ -531,26 +525,26 @@ void DateTimeFormat::ComputeWeekdayOfPattern(std::string option, char16_t charac
     }
 }
 
-void DateTimeFormat::ComputeEraOfPattern(std::string option, char16_t character, std::string longChar,
-    std::string shortChar, std::string narrowChar)
+void DateTimeFormat::ComputeEraOfPattern(
+    std::string option, char16_t character, std::string longChar, std::string shortChar, std::string narrowChar)
 {
     if (!option.empty()) {
         UnicodeString curPartOfPattern = UnicodeString(character);
         int32_t length = curPartOfPattern.length();
-        if ((option == "long" && length != LONG_ERA_LENGTH) || (option == "auto" &&
-            defaultStyle ==  DefaultStyle::LONG)) {
+        if ((option == "long" && length != LONG_ERA_LENGTH) ||
+            (option == "auto" && defaultStyle == DefaultStyle::LONG)) {
             pattern.findAndReplace(curPartOfPattern, UnicodeString::fromUTF8(StringPiece(longChar)));
-        } else if ((option == "short" && length != SHORT_ERA_LENGTH) || (option == "auto" &&
-            defaultStyle ==  DefaultStyle::DEFAULT)) {
+        } else if ((option == "short" && length != SHORT_ERA_LENGTH) ||
+                   (option == "auto" && defaultStyle == DefaultStyle::DEFAULT)) {
             pattern.findAndReplace(curPartOfPattern, UnicodeString::fromUTF8(StringPiece(shortChar)));
-        } else if ((option == "narrow" && length != NARROW_LENGTH) || (option == "auto" &&
-            defaultStyle ==  DefaultStyle::SHORT)) {
+        } else if ((option == "narrow" && length != NARROW_LENGTH) ||
+                   (option == "auto" && defaultStyle == DefaultStyle::SHORT)) {
             pattern.findAndReplace(curPartOfPattern, UnicodeString::fromUTF8(StringPiece(narrowChar)));
         }
     }
 }
 
-int64_t DateTimeFormat::GetArrayValue(int64_t *dateArray, size_t index, size_t size)
+int64_t DateTimeFormat::GetArrayValue(int64_t* dateArray, size_t index, size_t size)
 {
     if (index < size) {
         return dateArray[index];
@@ -615,7 +609,7 @@ std::string DateTimeFormat::FormatRange(int64_t fromMilliseconds, int64_t toMill
     return result;
 }
 
-void DateTimeFormat::GetResolvedOptions(std::map<std::string, std::string> &map)
+void DateTimeFormat::GetResolvedOptions(std::map<std::string, std::string>& map)
 {
     map.insert(std::make_pair("locale", localeTag));
     if (!(localeInfo->GetCalendar()).empty()) {
@@ -659,7 +653,7 @@ void DateTimeFormat::GetResolvedOptions(std::map<std::string, std::string> &map)
     GetAdditionalResolvedOptions(map);
 }
 
-void DateTimeFormat::GetAdditionalResolvedOptions(std::map<std::string, std::string> &map)
+void DateTimeFormat::GetAdditionalResolvedOptions(std::map<std::string, std::string>& map)
 {
     if (!hour12.empty()) {
         map.insert(std::make_pair("hour12", hour12));

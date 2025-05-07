@@ -32,8 +32,7 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 namespace {
-class MeasurerTest : public testing::Test {
-};
+class MeasurerTest : public testing::Test {};
 
 /**
  * @tc.name: Measure
@@ -56,10 +55,11 @@ HWTEST_F(MeasurerTest, Measure, TestSize.Level1)
     GTEST_ASSERT_EQ(measurer->Measure(cgs), 0);
     GTEST_ASSERT_EQ(cgs.GetNumberOfCharGroup(), 11u);
 
-    for (const auto &cg : cgs) {
+    for (const auto& cg : cgs) {
         std::stringstream ss;
-        ss << "cg: " << "width=" << cg.GetWidth() << ", ";
-        for (const auto &c : cg.chars) {
+        ss << "cg: "
+           << "width=" << cg.GetWidth() << ", ";
+        for (const auto& c : cg.chars) {
             ss << "[0x" << std::hex << c << "]";
             GTEST_ASSERT_GT(c, 0);
         }

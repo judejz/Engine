@@ -18,19 +18,19 @@
 #include "utils/expected.h"
 
 namespace OHOS {
-    enum class ErrorCode { FIRST, SECOND };
+enum class ErrorCode { FIRST, SECOND };
 
-    void ExpectedFuzzTest([[maybe_unused]] const uint8_t* data, [[maybe_unused]] size_t size)
-    {
-        panda::Expected<int, ErrorCode> expected;
-        if (expected.HasValue() && *expected != expected.Value()) {
-            return;
-        }
+void ExpectedFuzzTest([[maybe_unused]] const uint8_t *data, [[maybe_unused]] size_t size)
+{
+    panda::Expected<int, ErrorCode> expected;
+    if (expected.HasValue() && *expected != expected.Value()) {
+        return;
     }
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::ExpectedFuzzTest(data, size);

@@ -13,22 +13,21 @@
  * limitations under the License.
  */
 
-#include "ecmascript/free_object.h"
 #include "ecmascript/mem/thread_local_allocation_buffer.h"
+#include "ecmascript/free_object.h"
 
 namespace panda::ecmascript {
-    void ThreadLocalAllocationBuffer::Reset(uintptr_t begin, uintptr_t end, uintptr_t top)
-    {
-        FillBumpPointer();
-        tlabWasteLimit_ = INIT_WASTE_LIMIT;
-        bpAllocator_.Reset(begin, end, top);
-    }
-
-    void ThreadLocalAllocationBuffer::FillBumpPointer()
-    {
-        size_t remainSize = Available();
-        if (remainSize != 0) {
-            FreeObject::FillFreeObject(heap_, GetTop(), remainSize);
-        }
-    }
+void ThreadLocalAllocationBuffer::Reset(uintptr_t begin, uintptr_t end,
+                                        uintptr_t top) {
+  FillBumpPointer();
+  tlabWasteLimit_ = INIT_WASTE_LIMIT;
+  bpAllocator_.Reset(begin, end, top);
 }
+
+void ThreadLocalAllocationBuffer::FillBumpPointer() {
+  size_t remainSize = Available();
+  if (remainSize != 0) {
+    FreeObject::FillFreeObject(heap_, GetTop(), remainSize);
+  }
+}
+} // namespace panda::ecmascript

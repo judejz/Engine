@@ -13,12 +13,13 @@
  * limitations under the License.
  */
 
-#include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/search/search_gesture_event_hub.h"
+
+#include "core/components_ng/base/frame_node.h"
 namespace OHOS::Ace::NG {
 
-RefPtr<NGGestureRecognizer> SearchGestureEventHub::PackInnerRecognizer(
-    const Offset& offset, std::list<RefPtr<NGGestureRecognizer>>& innerRecognizers, int32_t touchId,
+RefPtr<NGGestureRecognizer> SearchGestureEventHub::PackInnerRecognizer(const Offset& offset,
+    std::list<RefPtr<NGGestureRecognizer>>& innerRecognizers, int32_t touchId,
     const RefPtr<TargetComponent>& targetComponent)
 {
     auto recognizer = GestureEventHub::PackInnerRecognizer(offset, innerRecognizers, touchId, targetComponent);
@@ -42,4 +43,4 @@ RefPtr<NGGestureRecognizer> SearchGestureEventHub::PackInnerRecognizer(
     innerParallelRecognizer_->SetTargetComponent(targetComponent);
     return innerParallelRecognizer_;
 }
-}
+} // namespace OHOS::Ace::NG

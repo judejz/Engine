@@ -25,36 +25,35 @@
 namespace OHOS {
 namespace NativeRdb {
 const static std::map<int, int> ERROR_CODE_MAPPINT_TABLE = {
-    { SQLITE_ERROR, E_SQLITE_ERROR },
-    { SQLITE_ABORT, E_SQLITE_ABORT },
-    { SQLITE_PERM, E_SQLITE_PERM },
-    { SQLITE_BUSY, E_SQLITE_BUSY },
-    { SQLITE_LOCKED, E_SQLITE_LOCKED },
-    { SQLITE_NOMEM, E_SQLITE_NOMEM },
-    { SQLITE_READONLY, E_SQLITE_READONLY },
-    { SQLITE_IOERR, E_SQLITE_IOERR },
-    { SQLITE_CORRUPT, E_SQLITE_CORRUPT },
-    { SQLITE_FULL, E_SQLITE_FULL },
-    { SQLITE_SCHEMA, E_SQLITE_SCHEMA },
-    { SQLITE_CANTOPEN, E_SQLITE_CANTOPEN },
-    { SQLITE_TOOBIG, E_SQLITE_TOOBIG },
-    { SQLITE_CONSTRAINT, E_SQLITE_CONSTRAINT },
-    { SQLITE_MISMATCH, E_SQLITE_MISMATCH },
-    { SQLITE_MISUSE, E_SQLITE_MISUSE },
-    { SQLITE_NOTADB, E_SQLITE_CORRUPT },
-    { SQLITE_DONE, E_NO_MORE_ROWS },
-    { SQLITE_ROW, E_OK },
+    {SQLITE_ERROR, E_SQLITE_ERROR},
+    {SQLITE_ABORT, E_SQLITE_ABORT},
+    {SQLITE_PERM, E_SQLITE_PERM},
+    {SQLITE_BUSY, E_SQLITE_BUSY},
+    {SQLITE_LOCKED, E_SQLITE_LOCKED},
+    {SQLITE_NOMEM, E_SQLITE_NOMEM},
+    {SQLITE_READONLY, E_SQLITE_READONLY},
+    {SQLITE_IOERR, E_SQLITE_IOERR},
+    {SQLITE_CORRUPT, E_SQLITE_CORRUPT},
+    {SQLITE_FULL, E_SQLITE_FULL},
+    {SQLITE_SCHEMA, E_SQLITE_SCHEMA},
+    {SQLITE_CANTOPEN, E_SQLITE_CANTOPEN},
+    {SQLITE_TOOBIG, E_SQLITE_TOOBIG},
+    {SQLITE_CONSTRAINT, E_SQLITE_CONSTRAINT},
+    {SQLITE_MISMATCH, E_SQLITE_MISMATCH},
+    {SQLITE_MISUSE, E_SQLITE_MISUSE},
+    {SQLITE_NOTADB, E_SQLITE_CORRUPT},
+    {SQLITE_DONE, E_NO_MORE_ROWS},
+    {SQLITE_ROW, E_OK},
 };
 class SQLiteError {
 public:
-    static int ErrNo(int sqliteErr)
-    {
-        auto iter = ERROR_CODE_MAPPINT_TABLE.find(sqliteErr);
-        if (iter != ERROR_CODE_MAPPINT_TABLE.end()) {
-            return iter->second;
-        }
-        return -sqliteErr;
+  static int ErrNo(int sqliteErr) {
+    auto iter = ERROR_CODE_MAPPINT_TABLE.find(sqliteErr);
+    if (iter != ERROR_CODE_MAPPINT_TABLE.end()) {
+      return iter->second;
     }
+    return -sqliteErr;
+  }
 };
 } // namespace NativeRdb
 } // namespace OHOS

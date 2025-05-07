@@ -16,40 +16,40 @@
 #ifndef ES2PANDA_IR_STATEMENT_H_CONTINUE_STATEMENT_H
 #define ES2PANDA_IR_STATEMENT_H_CONTINUE_STATEMENT_H
 
-#include <ir/statement.h>
 #include <ir/expressions/identifier.h>
+#include <ir/statement.h>
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class ContinueStatement : public Statement {
 public:
-    explicit ContinueStatement() : Statement(AstNodeType::CONTINUE_STATEMENT) {}
-    explicit ContinueStatement(Identifier *ident) : Statement(AstNodeType::CONTINUE_STATEMENT), ident_(ident) {}
+  explicit ContinueStatement() : Statement(AstNodeType::CONTINUE_STATEMENT) {}
+  explicit ContinueStatement(Identifier *ident)
+      : Statement(AstNodeType::CONTINUE_STATEMENT), ident_(ident) {}
 
-    const Identifier *Ident() const
-    {
-        return ident_;
-    }
+  const Identifier *Ident() const { return ident_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 protected:
-    Identifier *ident_ {};
+  Identifier *ident_{};
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

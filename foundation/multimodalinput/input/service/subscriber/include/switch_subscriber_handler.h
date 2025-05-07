@@ -34,46 +34,50 @@ namespace OHOS {
 namespace MMI {
 class SwitchSubscriberHandler final : public IInputEventHandler {
 public:
-    SwitchSubscriberHandler() = default;
-    DISALLOW_COPY_AND_MOVE(SwitchSubscriberHandler);
-    ~SwitchSubscriberHandler() = default;
+  SwitchSubscriberHandler() = default;
+  DISALLOW_COPY_AND_MOVE(SwitchSubscriberHandler);
+  ~SwitchSubscriberHandler() = default;
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    void HandleKeyEvent(const std::shared_ptr<KeyEvent> keyEvent) override;
+  void HandleKeyEvent(const std::shared_ptr<KeyEvent> keyEvent) override;
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    void HandlePointerEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
+  void
+  HandlePointerEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
 #endif // OHOS_BUILD_ENABLE_POINTER
 #ifdef OHOS_BUILD_ENABLE_TOUCH
-    void HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
+  void
+  HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
 #endif // OHOS_BUILD_ENABLE_TOUCH
 #ifdef OHOS_BUILD_ENABLE_SWITCH
-    void HandleSwitchEvent(const std::shared_ptr<SwitchEvent> switchEvent) override;
+  void
+  HandleSwitchEvent(const std::shared_ptr<SwitchEvent> switchEvent) override;
 #endif // OHOS_BUILD_ENABLE_SWITCH
-    int32_t SubscribeSwitchEvent(SessionPtr sess, int32_t subscribeId);
-    int32_t UnsubscribeSwitchEvent(SessionPtr sess, int32_t subscribeId);
-    void Dump(int32_t fd, const std::vector<std::string> &args);
-private:
-    struct Subscriber {
-        Subscriber(int32_t id, SessionPtr sess)
-            : id_(id), sess_(sess), timerId_(-1) {}
-        int32_t id_ { -1 };
-        SessionPtr sess_ { nullptr };
-        int32_t timerId_ { -1 };
-        std::shared_ptr<SwitchEvent> switchEvent_ { nullptr };
-    };
-    void InsertSubScriber(std::shared_ptr<Subscriber> subs);
+  int32_t SubscribeSwitchEvent(SessionPtr sess, int32_t subscribeId);
+  int32_t UnsubscribeSwitchEvent(SessionPtr sess, int32_t subscribeId);
+  void Dump(int32_t fd, const std::vector<std::string> &args);
 
 private:
-    bool OnSubscribeSwitchEvent(std::shared_ptr<SwitchEvent> keyEvent);
-    void NotifySubscriber(std::shared_ptr<SwitchEvent> keyEvent,
-        const std::shared_ptr<Subscriber> &subscriber);
-    void OnSessionDelete(SessionPtr sess);
-    bool InitSessionDeleteCallback();
+  struct Subscriber {
+    Subscriber(int32_t id, SessionPtr sess)
+        : id_(id), sess_(sess), timerId_(-1) {}
+    int32_t id_{-1};
+    SessionPtr sess_{nullptr};
+    int32_t timerId_{-1};
+    std::shared_ptr<SwitchEvent> switchEvent_{nullptr};
+  };
+  void InsertSubScriber(std::shared_ptr<Subscriber> subs);
 
 private:
-    std::list<std::shared_ptr<Subscriber>> subscribers_ {};
-    std::atomic_bool callbackInitialized_ { false };
-    std::shared_ptr<SwitchEvent> switchEvent_ { nullptr };
+  bool OnSubscribeSwitchEvent(std::shared_ptr<SwitchEvent> keyEvent);
+  void NotifySubscriber(std::shared_ptr<SwitchEvent> keyEvent,
+                        const std::shared_ptr<Subscriber> &subscriber);
+  void OnSessionDelete(SessionPtr sess);
+  bool InitSessionDeleteCallback();
+
+private:
+  std::list<std::shared_ptr<Subscriber>> subscribers_{};
+  std::atomic_bool callbackInitialized_{false};
+  std::shared_ptr<SwitchEvent> switchEvent_{nullptr};
 };
 } // namespace MMI
 } // namespace OHOS

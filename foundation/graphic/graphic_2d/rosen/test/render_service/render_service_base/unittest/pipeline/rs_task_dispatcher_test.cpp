@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "pipeline/rs_task_dispatcher.h"
 
 using namespace testing;

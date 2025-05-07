@@ -56,18 +56,19 @@ public:
     Color() = default;
     constexpr explicit Color(uint32_t value) : colorValue_(ColorParam { .value = value }) {}
     constexpr explicit Color(uint32_t value, uint32_t resId)
-        : colorValue_(ColorParam { .value = value }), resourceId_(resId) {}
+        : colorValue_(ColorParam { .value = value }), resourceId_(resId)
+    {}
     ~Color() = default;
 
     static Color FromARGB(uint8_t alpha, uint8_t red, uint8_t green, uint8_t blue);
     static Color FromRGBO(uint8_t red, uint8_t green, uint8_t blue, double opacity);
     static Color FromRGB(uint8_t red, uint8_t green, uint8_t blue);
     // Need to change the input parameters, it is more appropriate to use the passed value here.
-    static Color FromString(std::string colorStr, uint32_t maskAlpha = COLOR_ALPHA_MASK,
-        Color defaultColor = Color::BLACK);
+    static Color FromString(
+        std::string colorStr, uint32_t maskAlpha = COLOR_ALPHA_MASK, Color defaultColor = Color::BLACK);
     static bool ParseColorString(std::string colorStr, Color& color, uint32_t maskAlpha = COLOR_ALPHA_MASK);
-    static bool ParseColorString(const std::string& colorStr, Color& color, const Color& defaultColor,
-        uint32_t maskAlpha = COLOR_ALPHA_MASK);
+    static bool ParseColorString(
+        const std::string& colorStr, Color& color, const Color& defaultColor, uint32_t maskAlpha = COLOR_ALPHA_MASK);
     // Return the linear transition color from startColor to endColor.
     static const Color LineColorTransition(const Color& startColor, const Color& endColor, double percent);
 
@@ -170,8 +171,8 @@ private:
     static bool ParseUintColorString(const std::string& colorStr, Color& color, const Color& defaultColor);
     static bool IsRGBValid(int value);
     static bool IsOpacityValid(double value);
-    static bool FastCheckColorType(const std::string& colorStr, const std::string& expectPrefix,
-        const std::vector<size_t>& expectLengths);
+    static bool FastCheckColorType(
+        const std::string& colorStr, const std::string& expectPrefix, const std::vector<size_t>& expectLengths);
     static bool IsHexNumber(std::string& colorStr);
 
     float CalculateBlend(float alphaLeft, float alphaRight, float valueLeft, float valueRight) const;
@@ -218,14 +219,14 @@ public:
 
     LinearColor operator+(const LinearColor& color) const
     {
-        return LinearColor(GetAlpha() + color.GetAlpha(), GetRed() + color.GetRed(),
-            GetGreen() + color.GetGreen(), GetBlue() + color.GetBlue());
+        return LinearColor(GetAlpha() + color.GetAlpha(), GetRed() + color.GetRed(), GetGreen() + color.GetGreen(),
+            GetBlue() + color.GetBlue());
     }
 
     LinearColor operator-(const LinearColor& color) const
     {
-        return LinearColor(GetAlpha() - color.GetAlpha(), GetRed() - color.GetRed(),
-            GetGreen() - color.GetGreen(), GetBlue() - color.GetBlue());
+        return LinearColor(GetAlpha() - color.GetAlpha(), GetRed() - color.GetRed(), GetGreen() - color.GetGreen(),
+            GetBlue() - color.GetBlue());
     }
 
     LinearColor operator*(double value) const
@@ -272,8 +273,7 @@ public:
     Color BlendOpacity(double opacityRatio) const
     {
         auto alpha = static_cast<int16_t>(GetAlpha() * opacityRatio);
-        return Color::FromARGB(
-            static_cast<uint8_t>(std::clamp<int16_t>(alpha, 0, UINT8_MAX)),
+        return Color::FromARGB(static_cast<uint8_t>(std::clamp<int16_t>(alpha, 0, UINT8_MAX)),
             static_cast<uint8_t>(std::clamp<int16_t>(red_, 0, UINT8_MAX)),
             static_cast<uint8_t>(std::clamp<int16_t>(green_, 0, UINT8_MAX)),
             static_cast<uint8_t>(std::clamp<int16_t>(blue_, 0, UINT8_MAX)));
@@ -281,8 +281,7 @@ public:
 
     Color ToColor() const
     {
-        return Color::FromARGB(
-            static_cast<uint8_t>(std::clamp<int16_t>(alpha_, 0, UINT8_MAX)),
+        return Color::FromARGB(static_cast<uint8_t>(std::clamp<int16_t>(alpha_, 0, UINT8_MAX)),
             static_cast<uint8_t>(std::clamp<int16_t>(red_, 0, UINT8_MAX)),
             static_cast<uint8_t>(std::clamp<int16_t>(green_, 0, UINT8_MAX)),
             static_cast<uint8_t>(std::clamp<int16_t>(blue_, 0, UINT8_MAX)));

@@ -24,14 +24,14 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsProxy : public base::BuiltinsBase {
 public:
-    // 26.2.1.1 Proxy( [ value ] )
-    static JSTaggedValue ProxyConstructor(EcmaRuntimeCallInfo *argv);
+  // 26.2.1.1 Proxy( [ value ] )
+  static JSTaggedValue ProxyConstructor(EcmaRuntimeCallInfo *argv);
 
-    // 26.2.2.1 Proxy.revocable ( target, handler )
-    static JSTaggedValue Revocable(EcmaRuntimeCallInfo *argv);
+  // 26.2.2.1 Proxy.revocable ( target, handler )
+  static JSTaggedValue Revocable(EcmaRuntimeCallInfo *argv);
 
-    // A Proxy revocation function to invalidate a specific Proxy object
-    static JSTaggedValue InvalidateProxyFunction(EcmaRuntimeCallInfo *argv);
+  // A Proxy revocation function to invalidate a specific Proxy object
+  static JSTaggedValue InvalidateProxyFunction(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_PROXYH
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_PROXYH

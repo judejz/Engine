@@ -51,8 +51,7 @@ void UIExtensionManager::RegisterUIExtensionInFocus(
 }
 
 void UIExtensionManager::RegisterSecurityUIExtensionInFocus(
-    const WeakPtr<SecurityUIExtensionPattern>& uiExtensionFocused,
-    const WeakPtr<SessionWrapper>& sessionWrapper)
+    const WeakPtr<SecurityUIExtensionPattern>& uiExtensionFocused, const WeakPtr<SessionWrapper>& sessionWrapper)
 {
     uiExtensionFocused_ = nullptr;
     securityUiExtensionFocused_ = uiExtensionFocused;
@@ -115,8 +114,7 @@ void UIExtensionManager::AddAliveUIExtension(int32_t nodeId, const WeakPtr<UIExt
     aliveUIExtensions_.try_emplace(nodeId, uiExtension);
 }
 
-void UIExtensionManager::AddAliveUIExtension(
-    int32_t nodeId, const WeakPtr<SecurityUIExtensionPattern>& uiExtension)
+void UIExtensionManager::AddAliveUIExtension(int32_t nodeId, const WeakPtr<SecurityUIExtensionPattern>& uiExtension)
 {
     aliveSecurityUIExtensions_.try_emplace(nodeId, uiExtension);
 }

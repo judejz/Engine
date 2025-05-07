@@ -29,45 +29,52 @@
 namespace OHOS {
 namespace MMI {
 class EventDispatchHandler final : public IInputEventHandler {
-    struct DinputSimulateEvent {
-        uint32_t type { PointerEvent::SOURCE_TYPE_UNKNOWN };
-        uint32_t code { PointerEvent::BUTTON_NONE };
-        int32_t value { PointerEvent::POINTER_ACTION_UNKNOWN };
-    };
+  struct DinputSimulateEvent {
+    uint32_t type{PointerEvent::SOURCE_TYPE_UNKNOWN};
+    uint32_t code{PointerEvent::BUTTON_NONE};
+    int32_t value{PointerEvent::POINTER_ACTION_UNKNOWN};
+  };
+
 public:
-    EventDispatchHandler() = default;
-    DISALLOW_COPY_AND_MOVE(EventDispatchHandler);
-    ~EventDispatchHandler() override = default;
+  EventDispatchHandler() = default;
+  DISALLOW_COPY_AND_MOVE(EventDispatchHandler);
+  ~EventDispatchHandler() override = default;
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    void HandleKeyEvent(const std::shared_ptr<KeyEvent> keyEvent) override;
+  void HandleKeyEvent(const std::shared_ptr<KeyEvent> keyEvent) override;
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    void HandlePointerEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
+  void
+  HandlePointerEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
 #endif // OHOS_BUILD_ENABLE_POINTER
 #ifdef OHOS_BUILD_ENABLE_TOUCH
-    void HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
+  void
+  HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
 #endif // OHOS_BUILD_ENABLE_TOUCH
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    int32_t DispatchKeyEventPid(UDSServer& udsServer, std::shared_ptr<KeyEvent> key);
+  int32_t DispatchKeyEventPid(UDSServer &udsServer,
+                              std::shared_ptr<KeyEvent> key);
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
-    void HandlePointerEventInner(const std::shared_ptr<PointerEvent> point);
-    void NotifyPointerEventToRS(int32_t pointAction, const std::string& programName, uint32_t pid);
+  void HandlePointerEventInner(const std::shared_ptr<PointerEvent> point);
+  void NotifyPointerEventToRS(int32_t pointAction,
+                              const std::string &programName, uint32_t pid);
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
 
 private:
-    void DispatchPointerEventInner(std::shared_ptr<PointerEvent> point, int32_t fd);
-    void HandleMultiWindowPointerEvent(std::shared_ptr<PointerEvent> point,
-        PointerEvent::PointerItem pointerItem);
+  void DispatchPointerEventInner(std::shared_ptr<PointerEvent> point,
+                                 int32_t fd);
+  void HandleMultiWindowPointerEvent(std::shared_ptr<PointerEvent> point,
+                                     PointerEvent::PointerItem pointerItem);
 
-    int32_t eventTime_ { 0 };
-    int32_t currentTime_ { 0 };
-    bool isTouchEnable_ = true;
-    bool enableMark_ { true };
+  int32_t eventTime_{0};
+  int32_t currentTime_{0};
+  bool isTouchEnable_ = true;
+  bool enableMark_{true};
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
-    void FilterInvalidPointerItem(const std::shared_ptr<PointerEvent> pointEvent, int32_t fd);
+  void FilterInvalidPointerItem(const std::shared_ptr<PointerEvent> pointEvent,
+                                int32_t fd);
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
-    bool AcquireEnableMark(std::shared_ptr<PointerEvent> event);
+  bool AcquireEnableMark(std::shared_ptr<PointerEvent> event);
 };
 } // namespace MMI
 } // namespace OHOS

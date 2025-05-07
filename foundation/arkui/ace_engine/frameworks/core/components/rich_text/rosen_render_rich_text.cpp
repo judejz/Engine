@@ -29,10 +29,10 @@ void RosenRenderRichText::DumpTree(int32_t depth)
     auto children = GetChildren();
 
     if (DumpLog::GetInstance().GetDumpFile() > 0) {
-        DumpLog::GetInstance().AddDesc("sourceSize:", " width = ", GetLayoutSize().Width(),
-            " height = ", GetLayoutSize().Height());
-        DumpLog::GetInstance().AddDesc("globalPosition:", "x = ", GetGlobalOffset().GetX(),
-            " y = ", GetGlobalOffset().GetY());
+        DumpLog::GetInstance().AddDesc(
+            "sourceSize:", " width = ", GetLayoutSize().Width(), " height = ", GetLayoutSize().Height());
+        DumpLog::GetInstance().AddDesc(
+            "globalPosition:", "x = ", GetGlobalOffset().GetX(), " y = ", GetGlobalOffset().GetY());
         DumpLog::GetInstance().Print(depth, AceType::TypeName(this), children.size());
     }
 

@@ -26,33 +26,36 @@
 #include "libpandafile/proto_data_accessor-inl.h"
 
 namespace panda::ecmascript::tooling::test {
-std::pair<EntityId, uint32_t> TestExtractor::GetBreakpointAddress(const SourceLocation &sourceLocation)
-{
-    EntityId retId = EntityId();
-    uint32_t retOffset = 0;
-    auto callbackFunc = [&retId, &retOffset](const JSPtLocation &jsLocation) -> bool {
-        retId = jsLocation.GetMethodId();
-        retOffset = jsLocation.GetBytecodeOffset();
-        return true;
-    };
-    std::unordered_set<std::string> recordName {};
-    MatchWithLocation(callbackFunc, sourceLocation.line, sourceLocation.column, "", recordName);
-    return {retId, retOffset};
+std::pair<EntityId, uint32_t>
+TestExtractor::GetBreakpointAddress(const SourceLocation &sourceLocation) {
+  EntityId retId = EntityId();
+  uint32_t retOffset = 0;
+  auto callbackFunc = [&retId,
+                       &retOffset](const JSPtLocation &jsLocation) -> bool {
+    retId = jsLocation.GetMethodId();
+    retOffset = jsLocation.GetBytecodeOffset();
+    return true;
+  };
+  std::unordered_set<std::string> recordName{};
+  MatchWithLocation(callbackFunc, sourceLocation.line, sourceLocation.column,
+                    "", recordName);
+  return {retId, retOffset};
 }
 
-SourceLocation TestExtractor::GetSourceLocation(const JSPandaFile *file, EntityId methodId, uint32_t bytecodeOffset)
-{
-    SourceLocation location {file, 0, 0};
-    auto callbackLineFunc = [&location](int32_t line) -> bool {
-        location.line = line;
-        return true;
-    };
-    auto callbackColumnFunc = [&location](int32_t column) -> bool {
-        location.column = column;
-        return true;
-    };
-    MatchLineWithOffset(callbackLineFunc, methodId, bytecodeOffset);
-    MatchColumnWithOffset(callbackColumnFunc, methodId, bytecodeOffset);
-    return location;
+SourceLocation TestExtractor::GetSourceLocation(const JSPandaFile *file,
+                                                EntityId methodId,
+                                                uint32_t bytecodeOffset) {
+  SourceLocation location{file, 0, 0};
+  auto callbackLineFunc = [&location](int32_t line) -> bool {
+    location.line = line;
+    return true;
+  };
+  auto callbackColumnFunc = [&location](int32_t column) -> bool {
+    location.column = column;
+    return true;
+  };
+  MatchLineWithOffset(callbackLineFunc, methodId, bytecodeOffset);
+  MatchColumnWithOffset(callbackColumnFunc, methodId, bytecodeOffset);
+  return location;
 }
-}  // namespace  panda::ecmascript::tooling::test
+} // namespace  panda::ecmascript::tooling::test

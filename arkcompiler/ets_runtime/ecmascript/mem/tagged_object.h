@@ -20,45 +20,40 @@
 
 namespace panda::ecmascript {
 class JSHClass;
-template<typename T>
-class JSHandle;
+template <typename T> class JSHandle;
 class JSThread;
 
 class TaggedObject {
 public:
-    static TaggedObject *Cast(TaggedObject *header)
-    {
-        return static_cast<TaggedObject *>(header);
-    }
-    TaggedObject(): class_(0) {}
+  static TaggedObject *Cast(TaggedObject *header) {
+    return static_cast<TaggedObject *>(header);
+  }
+  TaggedObject() : class_(0) {}
 
-    void SynchronizedSetClass(const JSThread *thread, JSHClass *hclass);
-    JSHClass *SynchronizedGetClass() const;
-    void SetClassWithoutBarrier(JSHClass *hclass);
-    JSHClass *GetClass() const;
+  void SynchronizedSetClass(const JSThread *thread, JSHClass *hclass);
+  JSHClass *SynchronizedGetClass() const;
+  void SetClassWithoutBarrier(JSHClass *hclass);
+  JSHClass *GetClass() const;
 
-    // Size of object header
-    static constexpr size_t TaggedObjectSize()
-    {
-        return sizeof(TaggedObject);
-    }
+  // Size of object header
+  static constexpr size_t TaggedObjectSize() { return sizeof(TaggedObject); }
 
-    static constexpr int HCLASS_OFFSET = 0;
-    static constexpr int SIZE = sizeof(MarkWordType);
+  static constexpr int HCLASS_OFFSET = 0;
+  static constexpr int SIZE = sizeof(MarkWordType);
 
 private:
-    void SetClass(const JSThread *thread, JSHClass *hclass);
-    void SetClass(const JSThread *thread, JSHandle<JSHClass> hclass);
+  void SetClass(const JSThread *thread, JSHClass *hclass);
+  void SetClass(const JSThread *thread, JSHandle<JSHClass> hclass);
 
-    MarkWordType class_;
+  MarkWordType class_;
 
-    friend class BaseHeap;
-    friend class Heap;
-    friend class SharedHeap;
-    friend class ObjectFactory;
-    friend class EcmaString;
+  friend class BaseHeap;
+  friend class Heap;
+  friend class SharedHeap;
+  friend class ObjectFactory;
+  friend class EcmaString;
 };
 static_assert(TaggedObject::TaggedObjectSize() == sizeof(MarkWordType));
-}  //  namespace panda::ecmascript
+} //  namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_TAGGED_OBJECT_HEADER_H
+#endif // ECMASCRIPT_TAGGED_OBJECT_HEADER_H

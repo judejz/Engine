@@ -16,8 +16,9 @@
 #ifndef IMAGE_FILTER_H
 #define IMAGE_FILTER_H
 
-#include "effect/color_filter.h"
 #include "drawing/engine_adapter/impl_interface/image_filter_impl.h"
+
+#include "effect/color_filter.h"
 #include "utils/drawing_macros.h"
 #include "utils/scalar.h"
 
@@ -26,24 +27,12 @@ namespace Rosen {
 namespace Drawing {
 class ImageFilterImpl;
 
-static const Rect noCropRect = {
-    -std::numeric_limits<scalar>::infinity(), -std::numeric_limits<scalar>::infinity(),
-    std::numeric_limits<scalar>::infinity(), std::numeric_limits<scalar>::infinity()
-};
+static const Rect noCropRect = { -std::numeric_limits<scalar>::infinity(), -std::numeric_limits<scalar>::infinity(),
+    std::numeric_limits<scalar>::infinity(), std::numeric_limits<scalar>::infinity() };
 
 class DRAWING_API ImageFilter {
 public:
-    enum class FilterType {
-        NO_TYPE,
-        BLUR,
-        COLOR_FILTER,
-        OFFSET,
-        ARITHMETIC,
-        COMPOSE,
-        GRADIENT_BLUR,
-        BLEND,
-        SHADER
-    };
+    enum class FilterType { NO_TYPE, BLUR, COLOR_FILTER, OFFSET, ARITHMETIC, COMPOSE, GRADIENT_BLUR, BLEND, SHADER };
     /**
      * @brief Create a filter that blurs its input by the separate X and Y sinma value.
      * @param sigmaX     The Gaussian sigma value for blurring along the X axis.
@@ -64,8 +53,8 @@ public:
      * @param cropRect   Optional rectangle that crops the input and output
      * @return       A shared pointer to ImageFilter that its type is color.
      */
-    static std::shared_ptr<ImageFilter> CreateColorFilterImageFilter(const ColorFilter& cf,
-        std::shared_ptr<ImageFilter> input, const Rect& cropRect = noCropRect);
+    static std::shared_ptr<ImageFilter> CreateColorFilterImageFilter(
+        const ColorFilter& cf, std::shared_ptr<ImageFilter> input, const Rect& cropRect = noCropRect);
 
     static std::shared_ptr<ImageFilter> CreateColorBlurImageFilter(const ColorFilter& cf, scalar sigmaX, scalar sigmaY,
         ImageBlurType blurType = ImageBlurType::GAUSS, const Rect& cropRect = noCropRect);
@@ -77,8 +66,8 @@ public:
      * @param cropRect   Optional rectangle that crops the input and output
      * @return       A shared pointer to ImageFilter that its type is offset.
      */
-    static std::shared_ptr<ImageFilter> CreateOffsetImageFilter(scalar dx, scalar dy,
-        std::shared_ptr<ImageFilter> input, const Rect& cropRect = noCropRect);
+    static std::shared_ptr<ImageFilter> CreateOffsetImageFilter(
+        scalar dx, scalar dy, std::shared_ptr<ImageFilter> input, const Rect& cropRect = noCropRect);
     /**
      * @brief Create a filter that implements a custom blend mode.
      * @param coefficients    Get the four coefficients used to combine the foreground and background in the vector.
@@ -98,13 +87,13 @@ public:
      * @param f2  The inner filter that produces the input to outer.
      * @return    A shared pointer to ImageFilter that its type is compose.
      */
-    static std::shared_ptr<ImageFilter> CreateComposeImageFilter(std::shared_ptr<ImageFilter> f1,
-        std::shared_ptr<ImageFilter> f2);
+    static std::shared_ptr<ImageFilter> CreateComposeImageFilter(
+        std::shared_ptr<ImageFilter> f1, std::shared_ptr<ImageFilter> f2);
 
     static std::shared_ptr<ImageFilter> CreateGradientBlurImageFilter(float radius,
-        const std::vector<std::pair<float, float>>& fractionStops, GradientDir direction,
-        GradientBlurType blurType, std::shared_ptr<ImageFilter> input);
-    
+        const std::vector<std::pair<float, float>>& fractionStops, GradientDir direction, GradientBlurType blurType,
+        std::shared_ptr<ImageFilter> input);
+
     /**
      * @brief This filter takes an BlendMode and uses it to composite the two filters together
      * @param mode  The blend mode that defines the compositing operation
@@ -113,9 +102,8 @@ public:
      * @param cropRect   Optional rectangle that crops the input and output
      * @return    A shared pointer to ImageFilter that its type is blend.
      */
-    static std::shared_ptr<ImageFilter> CreateBlendImageFilter(BlendMode mode,
-        std::shared_ptr<ImageFilter> background, std::shared_ptr<ImageFilter> foreground = nullptr,
-        const Rect& cropRect = noCropRect);
+    static std::shared_ptr<ImageFilter> CreateBlendImageFilter(BlendMode mode, std::shared_ptr<ImageFilter> background,
+        std::shared_ptr<ImageFilter> foreground = nullptr, const Rect& cropRect = noCropRect);
 
     /**
      * @brief Create a filter that fills the output with the per-pixel evaluation of the ShaderEffect. The
@@ -129,8 +117,8 @@ public:
      * @param cropRect   Optional rectangle that crops the input and output
      * @return    A shared pointer to ImageFilter that its type is shader.
      */
-    static std::shared_ptr<ImageFilter> CreateShaderImageFilter(std::shared_ptr<ShaderEffect> shader,
-        const Rect& cropRect = noCropRect);
+    static std::shared_ptr<ImageFilter> CreateShaderImageFilter(
+        std::shared_ptr<ShaderEffect> shader, const Rect& cropRect = noCropRect);
 
     virtual ~ImageFilter() = default;
     FilterType GetType() const;
@@ -150,10 +138,10 @@ public:
         const Rect& cropRect = noCropRect) noexcept;
     ImageFilter(FilterType t, scalar x, scalar y, TileMode mode, std::shared_ptr<ImageFilter> input,
         ImageBlurType blurType, const Rect& cropRect = noCropRect) noexcept;
-    ImageFilter(FilterType t, const ColorFilter& cf,
-        std::shared_ptr<ImageFilter> input, const Rect& cropRect = noCropRect) noexcept;
-    ImageFilter(FilterType t, const ColorFilter& cf, scalar x, scalar y,
-        ImageBlurType blurType, const Rect& cropRect = noCropRect) noexcept;
+    ImageFilter(FilterType t, const ColorFilter& cf, std::shared_ptr<ImageFilter> input,
+        const Rect& cropRect = noCropRect) noexcept;
+    ImageFilter(FilterType t, const ColorFilter& cf, scalar x, scalar y, ImageBlurType blurType,
+        const Rect& cropRect = noCropRect) noexcept;
     ImageFilter(FilterType t, const std::vector<scalar>& coefficients, bool enforcePMColor,
         std::shared_ptr<ImageFilter> background, std::shared_ptr<ImageFilter> foreground,
         const Rect& cropRect = noCropRect) noexcept;
@@ -161,12 +149,12 @@ public:
     ImageFilter(FilterType t, float radius, const std::vector<std::pair<float, float>>& fractionStops,
         GradientDir direction, GradientBlurType blurType, std::shared_ptr<ImageFilter> input) noexcept;
     ImageFilter(FilterType t) noexcept;
-    void InitWithColorBlur(const ColorFilter& cf, scalar x, scalar y, ImageBlurType blurType,
-        const Rect& cropRect = noCropRect);
+    void InitWithColorBlur(
+        const ColorFilter& cf, scalar x, scalar y, ImageBlurType blurType, const Rect& cropRect = noCropRect);
     ImageFilter(FilterType t, BlendMode mode, std::shared_ptr<ImageFilter> background,
-        std::shared_ptr<ImageFilter> foreground = nullptr,
-        const Rect& cropRect = noCropRect) noexcept;
+        std::shared_ptr<ImageFilter> foreground = nullptr, const Rect& cropRect = noCropRect) noexcept;
     ImageFilter(FilterType t, std::shared_ptr<ShaderEffect> shader, const Rect& cropRect = noCropRect) noexcept;
+
 protected:
     ImageFilter() noexcept;
 

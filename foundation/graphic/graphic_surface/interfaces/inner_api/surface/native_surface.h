@@ -21,56 +21,56 @@
 
 namespace OHOS {
 class NativeSurface : public RefBase {
-    friend class SurfaceDelegate;
+  friend class SurfaceDelegate;
 
 public:
-    /*
-     * Constructor of native surface.
-     */
-    NativeSurface();
+  /*
+   * Constructor of native surface.
+   */
+  NativeSurface();
 
-    /*
-     * Destructor of native surface.
-     */
-    ~NativeSurface();
+  /*
+   * Destructor of native surface.
+   */
+  ~NativeSurface();
 
-    /*
-     * Get compat native window.
-     *
-     * @return native window.
-     */
-    void* GetNativeWindow();
+  /*
+   * Get compat native window.
+   *
+   * @return native window.
+   */
+  void *GetNativeWindow();
 
-    /*
-     * Get compat native window(for compatbility).
-     *
-     * @return native window.
-     */
-    void* Get();
+  /*
+   * Get compat native window(for compatbility).
+   *
+   * @return native window.
+   */
+  void *Get();
 
 private:
-    /*
-     * Callback when the compat native window is created.
-     *
-     * @param nativeWindow the native window.
-     */
-    void OnNativeWindowCreated(void* nativeWindow);
+  /*
+   * Callback when the compat native window is created.
+   *
+   * @param nativeWindow the native window.
+   */
+  void OnNativeWindowCreated(void *nativeWindow);
 
-    /*
-     * Callback when the compat native window is destroyed.
-     */
-    void OnNativeWindowDestroyed();
+  /*
+   * Callback when the compat native window is destroyed.
+   */
+  void OnNativeWindowDestroyed();
 
-    /*
-     * Release native window.
-     */
-    void ReleaseNativeWindow();
+  /*
+   * Release native window.
+   */
+  void ReleaseNativeWindow();
 
-    void* nativeWindow_ = nullptr;
+  void *nativeWindow_ = nullptr;
 
-    std::condition_variable condVar_;
+  std::condition_variable condVar_;
 
-    std::mutex mutex_;
+  std::mutex mutex_;
 };
 } // namespace OHOS
 #endif // INTERFACES_INNERKITS_SURFACE_NATIVE_SURFACE_H

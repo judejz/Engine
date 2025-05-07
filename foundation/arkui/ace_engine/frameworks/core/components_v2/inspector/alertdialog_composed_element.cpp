@@ -24,9 +24,9 @@
 
 namespace OHOS::Ace::V2 {
 
-const std::unordered_map<std::string, std::function<std::string(const AlertDialogComposedElement &)>> CREATE_JSON_MAP {
-    {"show", [](const AlertDialogComposedElement &inspector) { return inspector.Show(); }}
-    };
+const std::unordered_map<std::string, std::function<std::string(const AlertDialogComposedElement&)>> CREATE_JSON_MAP {
+    { "show", [](const AlertDialogComposedElement& inspector) { return inspector.Show(); } }
+};
 
 void AlertDialogComposedElement::Dump()
 {
@@ -37,7 +37,7 @@ void AlertDialogComposedElement::Dump()
 std::unique_ptr<JsonValue> AlertDialogComposedElement::ToJsonObject() const
 {
     auto resultJson = InspectorComposedElement::ToJsonObject();
-    for (const auto &value : CREATE_JSON_MAP) {
+    for (const auto& value : CREATE_JSON_MAP) {
         resultJson->Put(value.first.c_str(), value.second(*this).c_str());
     }
     return resultJson;
@@ -102,7 +102,7 @@ std::unique_ptr<JsonValue> AlertDialogComposedElement::GetConfirm() const
     auto confirm = renderDialog->GetDialogProperties().buttons;
     auto jsonArray = JsonUtil::CreateArray(true);
     if (confirm.empty()) {
-        for (const auto &dialog : confirm) {
+        for (const auto& dialog : confirm) {
             auto item = JsonUtil::Create(true);
             item->Put("value", dialog.text.c_str());
             item->Put("fontColor", dialog.textColor.c_str());
@@ -134,8 +134,7 @@ std::unique_ptr<JsonValue> AlertDialogComposedElement::GetDialogOffset() const
 std::string AlertDialogComposedElement::GetGridCount() const
 {
     auto renderDialog = GetRenderDialog();
-    auto gridCount =
-        renderDialog ? renderDialog->GetDialogProperties().gridCount : 0;
+    auto gridCount = renderDialog ? renderDialog->GetDialogProperties().gridCount : 0;
     return std::to_string(static_cast<uint32_t>(gridCount));
 }
 
@@ -145,7 +144,7 @@ std::unique_ptr<JsonValue> AlertDialogComposedElement::GetPrimaryButton() const
     auto primary = renderDialog->GetDialogProperties().buttons;
     auto jsonArray = JsonUtil::CreateArray(true);
     if (primary.empty()) {
-        for (const auto &dialog : primary) {
+        for (const auto& dialog : primary) {
             auto item = JsonUtil::Create(true);
             item->Put("value", dialog.text.c_str());
             item->Put("fontColor", dialog.textColor.c_str());
@@ -163,7 +162,7 @@ std::unique_ptr<JsonValue> AlertDialogComposedElement::GetSecondaryButton() cons
     auto secondary = renderDialog->GetDialogProperties().buttons;
     auto jsonArray = JsonUtil::CreateArray(true);
     if (secondary.empty()) {
-        for (const auto &dialog : secondary) {
+        for (const auto& dialog : secondary) {
             auto item = JsonUtil::Create(true);
             item->Put("value", dialog.text.c_str());
             item->Put("fontColor", dialog.textColor.c_str());

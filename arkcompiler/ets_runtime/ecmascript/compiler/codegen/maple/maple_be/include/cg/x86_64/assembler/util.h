@@ -29,10 +29,10 @@ using uintptr = uintptr_t;
 
 /* InsnSize is in byte. */
 enum InsnSize : uint8 {
-    kB = 1,
-    kW = 2,
-    kL = 4,
-    kQ = 8,
+  kB = 1,
+  kW = 2,
+  kL = 4,
+  kQ = 8,
 };
 
 /* size in bytes */
@@ -48,38 +48,31 @@ static const uint8 k32Bits = 32;
 static const uint8 k64Bits = 64;
 static const uint8 k128Bits = 128;
 
-inline bool Is8Bits(uint32 val)
-{
-    return val >= 0xFFFFFF80 || val <= 0x7F;
+inline bool Is8Bits(uint32 val) { return val >= 0xFFFFFF80 || val <= 0x7F; }
+
+inline bool Is16Bits(uint32 val) { return val >= 0xFFFF8000 || val <= 0x7FFF; }
+
+inline bool Is32Bits(uint64 val) {
+  return val >= ~uint64(0x7FFFFFFFU) || val <= 0x7FFFFFFFU;
 }
 
-inline bool Is16Bits(uint32 val)
-{
-    return val >= 0xFFFF8000 || val <= 0x7FFF;
+inline bool Is64Bits(uint64 val) {
+  return val >= ~uint64(0x7FFFFFFFFFFFFFFFU) || val <= 0x7FFFFFFFFFFFFFFFU;
 }
 
-inline bool Is32Bits(uint64 val)
-{
-    return val >= ~uint64(0x7FFFFFFFU) || val <= 0x7FFFFFFFU;
+inline int64 CalculateLabelSymIdx(uint32 funcUniqueId, uint32 labelIdx) {
+  /* 32: make sure stIdx is large enough to be unique */
+  const int kLeftShiftBits = 32;
+  /* -1: BBLabel's stIdx is negative */
+  return static_cast<int64>(
+             (static_cast<uint64>(funcUniqueId) << kLeftShiftBits) + labelIdx) *
+         (-1);
 }
 
-inline bool Is64Bits(uint64 val)
-{
-    return val >= ~uint64(0x7FFFFFFFFFFFFFFFU) || val <= 0x7FFFFFFFFFFFFFFFU;
-}
-
-inline int64 CalculateLabelSymIdx(uint32 funcUniqueId, uint32 labelIdx)
-{
-    /* 32: make sure stIdx is large enough to be unique */
-    const int kLeftShiftBits = 32;
-    /* -1: BBLabel's stIdx is negative */
-    return static_cast<int64>((static_cast<uint64>(funcUniqueId) << kLeftShiftBits) + labelIdx) * (-1);
-}
-
-inline int64 CalculateStrLabelSymIdx(uint64 size, int64 labelIdx, size_t strTableSize = 0)
-{
-    const int kLeftShiftBits = 8;
-    return (static_cast<int64>(size + strTableSize) * kLeftShiftBits + labelIdx);
+inline int64 CalculateStrLabelSymIdx(uint64 size, int64 labelIdx,
+                                     size_t strTableSize = 0) {
+  const int kLeftShiftBits = 8;
+  return (static_cast<int64>(size + strTableSize) * kLeftShiftBits + labelIdx);
 }
 } /* namespace assembler */
 

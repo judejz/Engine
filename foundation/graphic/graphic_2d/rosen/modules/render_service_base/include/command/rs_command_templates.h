@@ -17,6 +17,7 @@
 #define ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_COMMAND_TEMPLATES_H
 
 #include <cinttypes>
+
 #include "command/rs_command.h"
 #include "command/rs_command_factory.h"
 #include "transaction/rs_marshalling_helper.h"
@@ -84,7 +85,7 @@ public:
     {
         std::tuple<Params...> params;
         if (!std::apply(
-            [&parcel](auto&... args) { return RSMarshallingHelper::Unmarshalling(parcel, args...); }, params)) {
+                [&parcel](auto&... args) { return RSMarshallingHelper::Unmarshalling(parcel, args...); }, params)) {
             return nullptr;
         }
         return new RSCommandTemplate(std::move(params));

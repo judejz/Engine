@@ -13,11 +13,13 @@
  * limitations under the License.
  */
 
+#include "qos.h"
+
 #include <cstdlib>
 #include <unistd.h>
+
 #include "concurrent_task_log.h"
 #include "qos_interface.h"
-#include "qos.h"
 
 using namespace OHOS::ConcurrentTask;
 
@@ -60,7 +62,7 @@ int QosController::ResetThreadQosForOtherThread(int tid)
     return ret;
 }
 
-int QosController::GetThreadQosForOtherThread(enum QosLevel &level, int tid)
+int QosController::GetThreadQosForOtherThread(enum QosLevel& level, int tid)
 {
     int qos;
     int ret = QosGetForOther(tid, qos);

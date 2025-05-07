@@ -14,14 +14,15 @@
  */
 
 #include <cstdint>
+
 #include "gtest/gtest.h"
 #define private public
 #define protected public
+#include "event_converter.h"
+#include "interfaces/native/node/node_model.h"
 #include "native_interface.h"
 #include "native_node.h"
 #include "native_type.h"
-#include "event_converter.h"
-#include "interfaces/native/node/node_model.h"
 #include "test/mock/base/mock_task_executor.h"
 #include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/common/mock_theme_manager.h"
@@ -130,16 +131,17 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     uint32_t color = 0xFFFF0000;
     const char* pathCommands = "M100 0 L200 240 L0 240 Z";
 
-    ArkUI_NumberValue value[] = {{.f32 = size}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue value2[] = {{.f32 = val1}, {.f32 = val1}};
-    ArkUI_AttributeItem item2 = {value2, sizeof(value2) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue value3[] = {{.f32 = val0}, {.f32 = val0}, {.f32 = val0}};
-    ArkUI_AttributeItem item3 = {value3, sizeof(value3) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue value4[] = {{.f32 = padding}, {.f32 = padding}, {.f32 = padding}, {.f32 = padding}};
-    ArkUI_AttributeItem item4 = {value4, sizeof(value4) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue value5[] = {{.f32 = val0}, {.f32 = val0}, {.f32 = val0}, {.f32 = val0}, {.f32 = val0}};
-    ArkUI_AttributeItem item5 = {value5, sizeof(value5) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .f32 = size } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue value2[] = { { .f32 = val1 }, { .f32 = val1 } };
+    ArkUI_AttributeItem item2 = { value2, sizeof(value2) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue value3[] = { { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 } };
+    ArkUI_AttributeItem item3 = { value3, sizeof(value3) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue value4[] = { { .f32 = padding }, { .f32 = padding }, { .f32 = padding }, { .f32 = padding } };
+    ArkUI_AttributeItem item4 = { value4, sizeof(value4) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue value5[] = { { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 },
+        { .f32 = val0 } };
+    ArkUI_AttributeItem item5 = { value5, sizeof(value5) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_WIDTH, &item);
     auto widthVal = nodeAPI->getAttribute(rootNode, NODE_WIDTH);
     EXPECT_EQ(widthVal->value[0].f32, size);
@@ -215,17 +217,17 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     value3[0].f32 = val0;
     value3[1].i32 = ARKUI_LINEAR_GRADIENT_DIRECTION_LEFT;
     value3[2].i32 = false;
-    uint32_t colors[] = {color, color};
-    float stops[] = {val0, val05};
-    ArkUI_ColorStop colorStop = {colors, stops, 2};
+    uint32_t colors[] = { color, color };
+    float stops[] = { val0, val05 };
+    ArkUI_ColorStop colorStop = { colors, stops, 2 };
     ArkUI_ColorStop* colorStopPtr = &colorStop;
     item3.object = reinterpret_cast<void*>(colorStopPtr);
     nodeAPI->setAttribute(rootNode, NODE_LINEAR_GRADIENT, &item3);
     EXPECT_NE(nodeAPI->getAttribute(rootNode, NODE_LINEAR_GRADIENT), nullptr);
-    
-    ArkUI_NumberValue sweepGradient[] = {{.f32 = val0}, {.f32 = val0}, {.f32 = val0}, {.f32 = val0}, {.f32 = val0},
-        {.i32 = true}};
-    ArkUI_AttributeItem sweepGradientItem = {sweepGradient, sizeof(sweepGradient) / sizeof(ArkUI_NumberValue)};
+
+    ArkUI_NumberValue sweepGradient[] = { { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 },
+        { .f32 = val0 }, { .i32 = true } };
+    ArkUI_AttributeItem sweepGradientItem = { sweepGradient, sizeof(sweepGradient) / sizeof(ArkUI_NumberValue) };
     sweepGradientItem.object = reinterpret_cast<void*>(colorStopPtr);
     sweepGradientItem.size = -1;
     nodeAPI->setAttribute(rootNode, NODE_SWEEP_GRADIENT, &sweepGradientItem);
@@ -242,8 +244,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     auto sweepGradientVal = nodeAPI->getAttribute(rootNode, NODE_SWEEP_GRADIENT);
     EXPECT_EQ(sweepGradientVal->value[0].f32, val0);
 
-    ArkUI_NumberValue radialGradient[] = {{.f32 = val0}, {.f32 = val0}, {.f32 = val0}, {.i32 = true}};
-    ArkUI_AttributeItem radialGradientItem = {radialGradient, sizeof(radialGradient) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue radialGradient[] = { { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 }, { .i32 = true } };
+    ArkUI_AttributeItem radialGradientItem = { radialGradient, sizeof(radialGradient) / sizeof(ArkUI_NumberValue) };
     radialGradientItem.object = reinterpret_cast<void*>(colorStopPtr);
     radialGradientItem.size = -1;
     nodeAPI->setAttribute(rootNode, NODE_RADIAL_GRADIENT, &radialGradientItem);
@@ -389,12 +391,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     value3[1].f32 = negativeFloat;
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CLIP_SHAPE, &item3), ARKUI_ERROR_CODE_PARAM_INVALID);
 
-    ArkUI_NumberValue transformVal[] =
-        {{.f32 = val1}, {.f32 = val0}, {.f32 = val0}, {.f32 = val0},
-        {.f32 = val0}, {.f32 = val1}, {.f32 = val0}, {.f32 = val0},
-        {.f32 = val0}, {.f32 = val0}, {.f32 = val1}, {.f32 = val0},
-        {.f32 = val0}, {.f32 = val0}, {.f32 = val0}, {.f32 = val1}};
-    ArkUI_AttributeItem transformItem = {transformVal, sizeof(transformVal) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue transformVal[] = { { .f32 = val1 }, { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 },
+        { .f32 = val0 }, { .f32 = val1 }, { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 },
+        { .f32 = val1 }, { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 }, { .f32 = val1 } };
+    ArkUI_AttributeItem transformItem = { transformVal, sizeof(transformVal) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_TRANSFORM, &transformItem);
     auto transformResult = nodeAPI->getAttribute(rootNode, NODE_TRANSFORM);
     EXPECT_EQ(transformResult->value[0].f32, val1);
@@ -413,11 +413,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     value[0].i32 = ARKUI_SHADOW_STYLE_OUTER_DEFAULT_MD;
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SHADOW, &item), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_NE(nodeAPI->getAttribute(rootNode, NODE_SHADOW), nullptr);
-    
 
-    ArkUI_NumberValue customShadowVal[] = {{.f32 = val10}, {.i32 = false}, {.f32 = val0}, {.f32 = val0},
-        {.i32 = ARKUI_SHADOW_TYPE_COLOR}, {.u32 = color}, {.u32 = 1}};
-    ArkUI_AttributeItem customShadowItem = {customShadowVal, sizeof(customShadowVal) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue customShadowVal[] = { { .f32 = val10 }, { .i32 = false }, { .f32 = val0 }, { .f32 = val0 },
+        { .i32 = ARKUI_SHADOW_TYPE_COLOR }, { .u32 = color }, { .u32 = 1 } };
+    ArkUI_AttributeItem customShadowItem = { customShadowVal, sizeof(customShadowVal) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_CUSTOM_SHADOW, &customShadowItem);
     EXPECT_NE(nodeAPI->getAttribute(rootNode, NODE_CUSTOM_SHADOW), nullptr);
     customShadowItem.size = 1;
@@ -441,7 +440,6 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     customShadowVal[5].i32 = 0;
     nodeAPI->setAttribute(rootNode, NODE_CUSTOM_SHADOW, &customShadowItem);
 
-
     value2[0].f32 = size;
     value2[1].f32 = size;
     nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_IMAGE_SIZE, &item2);
@@ -456,9 +454,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     value[0].i32 = ARKUI_IMAGE_SIZE_CONTAIN;
     nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_IMAGE_SIZE_WITH_STYLE, &item);
 
-    ArkUI_NumberValue backgroundBlurVal[] = {{.i32 = ARKUI_BLUR_STYLE_THIN}, {.i32 = ARKUI_COLOR_MODE_SYSTEM},
-        {.i32 = ARKUI_ADAPTIVE_COLOR_DEFAULT}, {.f32 = val05}, {.f32 = val0}, {.f32 = val0}};
-    ArkUI_AttributeItem backgroundBlurItem = {backgroundBlurVal, sizeof(backgroundBlurVal) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue backgroundBlurVal[] = { { .i32 = ARKUI_BLUR_STYLE_THIN }, { .i32 = ARKUI_COLOR_MODE_SYSTEM },
+        { .i32 = ARKUI_ADAPTIVE_COLOR_DEFAULT }, { .f32 = val05 }, { .f32 = val0 }, { .f32 = val0 } };
+    ArkUI_AttributeItem backgroundBlurItem = { backgroundBlurVal,
+        sizeof(backgroundBlurVal) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_BLUR_STYLE, &backgroundBlurItem);
     auto backgroundBlurResult = nodeAPI->getAttribute(rootNode, NODE_BACKGROUND_BLUR_STYLE);
     EXPECT_NE(backgroundBlurResult, nullptr);
@@ -474,11 +473,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     backgroundBlurItem.size = 1;
     nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_BLUR_STYLE, &backgroundBlurItem);
     nodeAPI->setAttribute(rootNode, NODE_FOREGROUND_BLUR_STYLE, &backgroundBlurItem);
-    
 
-    ArkUI_NumberValue transformCenter[] = {{.f32 = val0}, {.i32 = val0}, {.f32 = val0}, {.f32 = val05},
-        {.f32 = val05}, {.f32 = val0}};
-    ArkUI_AttributeItem transformCenterItem = {transformCenter, sizeof(transformCenter) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue transformCenter[] = { { .f32 = val0 }, { .i32 = val0 }, { .f32 = val0 }, { .f32 = val05 },
+        { .f32 = val05 }, { .f32 = val0 } };
+    ArkUI_AttributeItem transformCenterItem = { transformCenter, sizeof(transformCenter) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_TRANSFORM_CENTER, &transformCenterItem);
     auto transformCenterVal = nodeAPI->getAttribute(rootNode, NODE_TRANSFORM_CENTER);
     EXPECT_EQ(transformCenterVal->value[0].f32, val0);
@@ -498,10 +496,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     transformCenter[3].f32 = 2.0f;
     nodeAPI->setAttribute(rootNode, NODE_TRANSFORM_CENTER, &transformCenterItem);
 
-    ArkUI_NumberValue opacityTransition[] = {{.f32 = val0}, {.i32 = 1000}, {.i32 = ARKUI_CURVE_LINEAR}, {.i32 = 1000},
-        {.i32 = 1}, {.i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL}, {.f32 = val1}};
-    ArkUI_AttributeItem opacityTransitionItem =
-        {opacityTransition, sizeof(opacityTransition) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue opacityTransition[] = { { .f32 = val0 }, { .i32 = 1000 }, { .i32 = ARKUI_CURVE_LINEAR },
+        { .i32 = 1000 }, { .i32 = 1 }, { .i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL }, { .f32 = val1 } };
+    ArkUI_AttributeItem opacityTransitionItem = { opacityTransition,
+        sizeof(opacityTransition) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_OPACITY_TRANSITION, &opacityTransitionItem);
     auto opacityTransitionVal = nodeAPI->getAttribute(rootNode, NODE_OPACITY_TRANSITION);
     EXPECT_EQ(opacityTransitionVal->value[0].f32, val0);
@@ -512,43 +510,41 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     nodeAPI->setAttribute(rootNode, NODE_OPACITY_TRANSITION, &opacityTransitionItem);
     nodeAPI->getAttribute(rootNode, NODE_OPACITY_TRANSITION);
 
-    ArkUI_NumberValue rotateTransition[] = {{.f32 = val0}, {.f32 = val0}, {.f32 = val0}, {.f32 = val10},
-        {.f32 = val0}, {.i32 = 1000}, {.i32 = ARKUI_CURVE_LINEAR}, {.i32 = 1000},
-        {.i32 = 1}, {.i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL}, {.f32 = val1}};
-    ArkUI_AttributeItem rotateTransitionItem =
-        {rotateTransition, sizeof(rotateTransition) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue rotateTransition[] = { { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 }, { .f32 = val10 },
+        { .f32 = val0 }, { .i32 = 1000 }, { .i32 = ARKUI_CURVE_LINEAR }, { .i32 = 1000 }, { .i32 = 1 },
+        { .i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL }, { .f32 = val1 } };
+    ArkUI_AttributeItem rotateTransitionItem = { rotateTransition,
+        sizeof(rotateTransition) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_ROTATE_TRANSITION, &rotateTransitionItem);
     auto rotateTransitionVal = nodeAPI->getAttribute(rootNode, NODE_ROTATE_TRANSITION);
     EXPECT_EQ(rotateTransitionVal->value[0].f32, val0);
     rotateTransition[6].i32 = -1;
     nodeAPI->setAttribute(rootNode, NODE_ROTATE_TRANSITION, &rotateTransitionItem);
 
-    ArkUI_NumberValue scaleTransition[] = {{.f32 = val0}, {.f32 = val0}, {.f32 = val0},
-        {.i32 = 1000}, {.i32 = ARKUI_CURVE_LINEAR}, {.i32 = 1000},
-        {.i32 = 1}, {.i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL}, {.f32 = val1}};
-    ArkUI_AttributeItem scaleTransitionItem =
-        {scaleTransition, sizeof(scaleTransition) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue scaleTransition[] = { { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 }, { .i32 = 1000 },
+        { .i32 = ARKUI_CURVE_LINEAR }, { .i32 = 1000 }, { .i32 = 1 }, { .i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL },
+        { .f32 = val1 } };
+    ArkUI_AttributeItem scaleTransitionItem = { scaleTransition, sizeof(scaleTransition) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_SCALE_TRANSITION, &scaleTransitionItem);
     EXPECT_NE(nodeAPI->getAttribute(rootNode, NODE_SCALE_TRANSITION), nullptr);
     scaleTransition[4].i32 = -1;
     nodeAPI->setAttribute(rootNode, NODE_SCALE_TRANSITION, &scaleTransitionItem);
 
-    ArkUI_NumberValue translateTransition[] = {{.f32 = val0}, {.f32 = val0}, {.f32 = val0},
-        {.i32 = 1000}, {.i32 = ARKUI_CURVE_LINEAR}, {.i32 = 1000},
-        {.i32 = 1}, {.i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL}, {.f32 = val1}};
-    ArkUI_AttributeItem translateTransitionItem =
-        {translateTransition, sizeof(translateTransition) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue translateTransition[] = { { .f32 = val0 }, { .f32 = val0 }, { .f32 = val0 }, { .i32 = 1000 },
+        { .i32 = ARKUI_CURVE_LINEAR }, { .i32 = 1000 }, { .i32 = 1 }, { .i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL },
+        { .f32 = val1 } };
+    ArkUI_AttributeItem translateTransitionItem = { translateTransition,
+        sizeof(translateTransition) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_TRANSLATE_TRANSITION, &translateTransitionItem);
     auto translateTransitionVal = nodeAPI->getAttribute(rootNode, NODE_TRANSLATE_TRANSITION);
     EXPECT_EQ(translateTransitionVal->value[0].f32, val0);
     translateTransition[4].i32 = -1;
     nodeAPI->setAttribute(rootNode, NODE_TRANSLATE_TRANSITION, &translateTransitionItem);
 
-    ArkUI_NumberValue moveTransition[] = {{.i32 = ARKUI_TRANSITION_EDGE_TOP},
-        {.i32 = 1000}, {.i32 = ARKUI_CURVE_LINEAR}, {.i32 = 1000},
-        {.i32 = 1}, {.i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL}, {.f32 = val1}};
-    ArkUI_AttributeItem moveTransitionItem =
-        {moveTransition, sizeof(moveTransition) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue moveTransition[] = { { .i32 = ARKUI_TRANSITION_EDGE_TOP }, { .i32 = 1000 },
+        { .i32 = ARKUI_CURVE_LINEAR }, { .i32 = 1000 }, { .i32 = 1 }, { .i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL },
+        { .f32 = val1 } };
+    ArkUI_AttributeItem moveTransitionItem = { moveTransition, sizeof(moveTransition) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_MOVE_TRANSITION, &moveTransitionItem);
     auto moveTransitionVal = nodeAPI->getAttribute(rootNode, NODE_MOVE_TRANSITION);
     EXPECT_EQ(moveTransitionVal->value[0].i32, static_cast<int32_t>(ARKUI_TRANSITION_EDGE_TOP));
@@ -591,9 +587,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     auto overlayVal = nodeAPI->getAttribute(rootNode, NODE_OVERLAY);
     EXPECT_EQ(overlayVal->value[0].i32, static_cast<int32_t>(ARKUI_ALIGNMENT_TOP_START));
 
-    ArkUI_NumberValue mask[] = {{.u32 = color}, {.u32 = color}, {.f32 = val10}, {.i32 = ARKUI_MASK_TYPE_RECTANGLE},
-        {.f32 = size}, {.f32 = size}, {.f32 = val10}, {.f32 = val10}};
-    ArkUI_AttributeItem maskItem = {mask, sizeof(mask) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue mask[] = { { .u32 = color }, { .u32 = color }, { .f32 = val10 },
+        { .i32 = ARKUI_MASK_TYPE_RECTANGLE }, { .f32 = size }, { .f32 = size }, { .f32 = val10 }, { .f32 = val10 } };
+    ArkUI_AttributeItem maskItem = { mask, sizeof(mask) / sizeof(ArkUI_NumberValue) };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_MASK, &maskItem), ARKUI_ERROR_CODE_NO_ERROR);
     auto maskVal = nodeAPI->getAttribute(rootNode, NODE_MASK);
     EXPECT_NE(maskVal, nullptr);
@@ -760,7 +756,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     nodeAPI->setAttribute(rootNode, NODE_MARGIN_PERCENT, &item4);
     auto marginPercentVal4 = nodeAPI->getAttribute(rootNode, NODE_MARGIN_PERCENT);
     EXPECT_EQ(marginPercentVal4->value[0].f32, val01);
-    
+
     value[0].i32 = false;
     item.string = "test";
     item.size = 0;
@@ -802,7 +798,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     nodeAPI->setAttribute(rootNode, NODE_COLOR_BLEND, &item);
     auto colorBlendVal = nodeAPI->getAttribute(rootNode, NODE_COLOR_BLEND);
     EXPECT_EQ(colorBlendVal->value[0].u32, color);
-    
+
     value4[0].i32 = 0;
     value4[1].i32 = 0;
     value4[2].i32 = 100;
@@ -847,7 +843,6 @@ HWTEST_F(NativeNodeTest, NativeNodeTest005, TestSize.Level1)
     nodeAPI->setAttribute(rootNode, NODE_ACCESSIBILITY_ACTIONS, &item);
     auto accessibilityActionVal = nodeAPI->getAttribute(rootNode, NODE_ACCESSIBILITY_ACTIONS);
     EXPECT_NE(accessibilityActionVal, nullptr);
-    
 
     value[0].u32 = ARKUI_NODE_STACK;
     nodeAPI->setAttribute(rootNode, NODE_ACCESSIBILITY_ROLE, &item);
@@ -1040,7 +1035,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest006, TestSize.Level1)
     EXPECT_EQ(ret, static_cast<int32_t>(ON_LIST_DID_SCROLL));
     ret = OHOS::Ace::NodeModel::ConvertOriginEventType(NODE_LIST_ON_WILL_SCROLL, nodeType);
     EXPECT_EQ(ret, static_cast<int32_t>(ON_LIST_WILL_SCROLL));
-    
+
     nodeType = static_cast<int32_t>(ARKUI_NODE_WATER_FLOW);
     ret = OHOS::Ace::NodeModel::ConvertOriginEventType(NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN, nodeType);
     EXPECT_EQ(ret, static_cast<int32_t>(ON_WATER_FLOW_SCROLL_FRAME_BEGIN));
@@ -1114,7 +1109,6 @@ HWTEST_F(NativeNodeTest, NativeNodeTest006, TestSize.Level1)
     EXPECT_EQ(ret, static_cast<int32_t>(ON_TEXT_AREA_WILL_DELETE));
     ret = OHOS::Ace::NodeModel::ConvertOriginEventType(NODE_TEXT_AREA_ON_DID_DELETE, nodeType);
     EXPECT_EQ(ret, static_cast<int32_t>(ON_TEXT_AREA_DID_DELETE));
-
 
     nodeType = static_cast<int32_t>(ARKUI_NODE_REFRESH);
     ret = OHOS::Ace::NodeModel::ConvertOriginEventType(NODE_REFRESH_STATE_CHANGE, nodeType);
@@ -1396,20 +1390,20 @@ HWTEST_F(NativeNodeTest, NativeNodeTest008, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_TEXT, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_TEXT, nullptr });
     uint32_t color = 0XFFFF0000;
     float size = 10.0f;
-    ArkUI_NumberValue value[] = {{.u32 = color}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue shadow[] = {{.f32 = size}, {.i32 = ARKUI_SHADOW_TYPE_COLOR}, {.u32 = color}, {.f32 = size},
-        {.f32 = size}};
-    ArkUI_AttributeItem shadowItem = {shadow, sizeof(shadow) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue fontValue[] = {{.f32 = size}, {.i32 = ARKUI_FONT_WEIGHT_NORMAL},
-        {.i32 = ARKUI_FONT_STYLE_NORMAL}};
-    ArkUI_AttributeItem fontItem = {fontValue, sizeof(fontValue) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue decoration[] = {{.i32 = ARKUI_TEXT_DECORATION_TYPE_UNDERLINE}, {.u32 = color},
-        {.i32 = ARKUI_TEXT_DECORATION_STYLE_SOLID}};
-    ArkUI_AttributeItem decorationItem = {decoration, sizeof(decoration) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .u32 = color } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue shadow[] = { { .f32 = size }, { .i32 = ARKUI_SHADOW_TYPE_COLOR }, { .u32 = color },
+        { .f32 = size }, { .f32 = size } };
+    ArkUI_AttributeItem shadowItem = { shadow, sizeof(shadow) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue fontValue[] = { { .f32 = size }, { .i32 = ARKUI_FONT_WEIGHT_NORMAL },
+        { .i32 = ARKUI_FONT_STYLE_NORMAL } };
+    ArkUI_AttributeItem fontItem = { fontValue, sizeof(fontValue) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue decoration[] = { { .i32 = ARKUI_TEXT_DECORATION_TYPE_UNDERLINE }, { .u32 = color },
+        { .i32 = ARKUI_TEXT_DECORATION_STYLE_SOLID } };
+    ArkUI_AttributeItem decorationItem = { decoration, sizeof(decoration) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_FONT_COLOR, &item);
     nodeAPI->setAttribute(rootNode, NODE_TEXT_SELECTED_BACKGROUND_COLOR, &item);
     value[0].f32 = size;
@@ -1538,14 +1532,14 @@ HWTEST_F(NativeNodeTest, NativeNodeTest009, TestSize.Level1)
     ASSERT_NE(rootNode, nullptr);
     uint32_t color = 0XFFFF0000;
     float size = 10.0f;
-    ArkUI_NumberValue value[] = {{.u32 = color}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue shadow[] = {{.f32 = size}, {.i32 = ARKUI_SHADOW_TYPE_COLOR}, {.u32 = color}, {.f32 = size},
-        {.f32 = size}};
-    ArkUI_AttributeItem shadowItem = {shadow, sizeof(shadow) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue backgroundStyle[] = {{.u32 = color}, {.f32 = size}, {.f32 = size}, {.f32 = size},
-        {.f32 = size}};
-    ArkUI_AttributeItem backgroundStyleItem = {backgroundStyle, sizeof(backgroundStyle) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .u32 = color } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue shadow[] = { { .f32 = size }, { .i32 = ARKUI_SHADOW_TYPE_COLOR }, { .u32 = color },
+        { .f32 = size }, { .f32 = size } };
+    ArkUI_AttributeItem shadowItem = { shadow, sizeof(shadow) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue backgroundStyle[] = { { .u32 = color }, { .f32 = size }, { .f32 = size }, { .f32 = size },
+        { .f32 = size } };
+    ArkUI_AttributeItem backgroundStyleItem = { backgroundStyle, sizeof(backgroundStyle) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_FONT_COLOR, &item);
     value[0].f32 = size;
     nodeAPI->setAttribute(rootNode, NODE_FONT_SIZE, &item);
@@ -1573,7 +1567,6 @@ HWTEST_F(NativeNodeTest, NativeNodeTest009, TestSize.Level1)
     nodeAPI->setAttribute(rootNode, NODE_SPAN_TEXT_BACKGROUND_STYLE, &backgroundStyleItem);
     backgroundStyle[1].f32 = -1.0f;
     nodeAPI->setAttribute(rootNode, NODE_SPAN_TEXT_BACKGROUND_STYLE, &backgroundStyleItem);
-
 
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_SPAN_CONTENT), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_SPAN_TEXT_BACKGROUND_STYLE), ARKUI_ERROR_CODE_NO_ERROR);
@@ -1618,9 +1611,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest010, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_IMAGE_SPAN, nullptr});
-    ArkUI_NumberValue value[] = {{.i32 = ARKUI_IMAGE_SPAN_ALIGNMENT_BASELINE}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_IMAGE_SPAN, nullptr });
+    ArkUI_NumberValue value[] = { { .i32 = ARKUI_IMAGE_SPAN_ALIGNMENT_BASELINE } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_IMAGE_SPAN_VERTICAL_ALIGNMENT, &item);
     item.string = "test";
     nodeAPI->setAttribute(rootNode, NODE_IMAGE_SPAN_SRC, &item);
@@ -1643,17 +1636,17 @@ HWTEST_F(NativeNodeTest, NativeNodeTest011, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_IMAGE, nullptr});
-    
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_IMAGE, nullptr });
+
     float border = 10.0f;
-    ArkUI_NumberValue value[] = {{.f32 = border}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue value20[] = {{.f32 = 1.0f}, {.f32 = 0.0f}, {.f32 = 0.0f}, {.f32 = 0.0f}, {.f32 = 0.0f},
-        {.f32 = 0.0f}, {.f32 = 1.0f}, {.f32 = 0.0f}, {.f32 = 0.0f}, {.f32 = 0.0f},
-        {.f32 = 0.0f}, {.f32 = 0.0f}, {.f32 = 1.0f}, {.f32 = 0.0f}, {.f32 = 0.0f},
-        {.f32 = 0.0f}, {.f32 = 0.0f}, {.f32 = 0.0f}, {.f32 = 1.0f}, {.f32 = 0.0f}};
-      
-    ArkUI_AttributeItem item20 = {value20, sizeof(value20) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .f32 = border } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue value20[] = { { .f32 = 1.0f }, { .f32 = 0.0f }, { .f32 = 0.0f }, { .f32 = 0.0f }, { .f32 = 0.0f },
+        { .f32 = 0.0f }, { .f32 = 1.0f }, { .f32 = 0.0f }, { .f32 = 0.0f }, { .f32 = 0.0f }, { .f32 = 0.0f },
+        { .f32 = 0.0f }, { .f32 = 1.0f }, { .f32 = 0.0f }, { .f32 = 0.0f }, { .f32 = 0.0f }, { .f32 = 0.0f },
+        { .f32 = 0.0f }, { .f32 = 1.0f }, { .f32 = 0.0f } };
+
+    ArkUI_AttributeItem item20 = { value20, sizeof(value20) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_BORDER_RADIUS, &item);
     nodeAPI->setAttribute(rootNode, NODE_BORDER_RADIUS_PERCENT, &item);
     value[0].i32 = ARKUI_OBJECT_FIT_CONTAIN;
@@ -1723,8 +1716,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest012, TestSize.Level1)
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_TOGGLE);
     ASSERT_NE(rootNode, nullptr);
     uint32_t color = 0XFFFF0000;
-    ArkUI_NumberValue value[] = {{.u32 = color}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .u32 = color } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_TOGGLE_SELECTED_COLOR, &item);
     nodeAPI->setAttribute(rootNode, NODE_TOGGLE_SWITCH_POINT_COLOR, &item);
     nodeAPI->setAttribute(rootNode, NODE_TOGGLE_VALUE, &item);
@@ -1750,20 +1743,20 @@ HWTEST_F(NativeNodeTest, NativeNodeTest013, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_LOADING_PROGRESS, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_LOADING_PROGRESS, nullptr });
     ASSERT_NE(rootNode, nullptr);
     uint32_t color = 0XFFFF0000;
-    ArkUI_NumberValue value[] = {{.u32 = color}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .u32 = color } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_LOADING_PROGRESS_COLOR, &item);
     value[0].i32 = true;
     nodeAPI->setAttribute(rootNode, NODE_LOADING_PROGRESS_ENABLE_LOADING, &item);
     value[0].i32 = -1;
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_LOADING_PROGRESS_ENABLE_LOADING, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_LOADING_PROGRESS_ENABLE_LOADING, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_LOADING_PROGRESS_COLOR), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_LOADING_PROGRESS_ENABLE_LOADING), ARKUI_ERROR_CODE_NO_ERROR);
-    
+
     EXPECT_NE(nodeAPI->getAttribute(rootNode, NODE_LOADING_PROGRESS_COLOR), nullptr);
     EXPECT_NE(nodeAPI->getAttribute(rootNode, NODE_LOADING_PROGRESS_ENABLE_LOADING), nullptr);
     nodeAPI->disposeNode(rootNode);
@@ -1778,20 +1771,21 @@ HWTEST_F(NativeNodeTest, NativeNodeTest014, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_TEXT_INPUT, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_TEXT_INPUT, nullptr });
     uint32_t color = 0XFFFF0000;
     float padding = 10.0f;
-    ArkUI_NumberValue value[] = {{.u32 = color}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue value4[] = {{.u32 = color}, {.u32 = color}, {.u32 = color}, {.u32 = color}};
-    ArkUI_AttributeItem item4 = {value4, sizeof(value4) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue fontValue[] = {{.f32 = padding}, {.i32 = ARKUI_FONT_STYLE_NORMAL},
-        {.i32 = ARKUI_FONT_WEIGHT_W100}};
-    ArkUI_AttributeItem fontItem = {fontValue, sizeof(fontValue) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue cancelBtn[] = {{.i32 = ARKUI_CANCELBUTTON_STYLE_CONSTANT}, {.f32 = padding}, {.u32 = color}};
-    ArkUI_AttributeItem cancelBtnItem = {cancelBtn, sizeof(cancelBtn) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue selection[] = {{.i32 = 0}, {.i32 = 1}};
-    ArkUI_AttributeItem selectionItem = {selection, sizeof(selection) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .u32 = color } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue value4[] = { { .u32 = color }, { .u32 = color }, { .u32 = color }, { .u32 = color } };
+    ArkUI_AttributeItem item4 = { value4, sizeof(value4) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue fontValue[] = { { .f32 = padding }, { .i32 = ARKUI_FONT_STYLE_NORMAL },
+        { .i32 = ARKUI_FONT_WEIGHT_W100 } };
+    ArkUI_AttributeItem fontItem = { fontValue, sizeof(fontValue) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue cancelBtn[] = { { .i32 = ARKUI_CANCELBUTTON_STYLE_CONSTANT }, { .f32 = padding },
+        { .u32 = color } };
+    ArkUI_AttributeItem cancelBtnItem = { cancelBtn, sizeof(cancelBtn) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue selection[] = { { .i32 = 0 }, { .i32 = 1 } };
+    ArkUI_AttributeItem selectionItem = { selection, sizeof(selection) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_COLOR, &item);
     nodeAPI->setAttribute(rootNode, NODE_BORDER_COLOR, &item);
     nodeAPI->setAttribute(rootNode, NODE_FONT_COLOR, &item);
@@ -1981,16 +1975,16 @@ HWTEST_F(NativeNodeTest, NativeNodeTest015, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_TEXT_AREA, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_TEXT_AREA, nullptr });
     uint32_t color = 0XFFFF0000;
     float padding = 10.0f;
-    ArkUI_NumberValue value[] = {{.u32 = color}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue fontValue[] = {{.f32 = padding}, {.i32 = ARKUI_FONT_STYLE_NORMAL},
-        {.i32 = ARKUI_FONT_WEIGHT_W100}};
-    ArkUI_AttributeItem fontItem = {fontValue, sizeof(fontValue) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue showCounter[] = {{.i32 = true}, {.f32 = 50}, {.i32 = true}};
-    ArkUI_AttributeItem showCounterItem = {fontValue, sizeof(showCounter) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .u32 = color } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue fontValue[] = { { .f32 = padding }, { .i32 = ARKUI_FONT_STYLE_NORMAL },
+        { .i32 = ARKUI_FONT_WEIGHT_W100 } };
+    ArkUI_AttributeItem fontItem = { fontValue, sizeof(fontValue) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue showCounter[] = { { .i32 = true }, { .f32 = 50 }, { .i32 = true } };
+    ArkUI_AttributeItem showCounterItem = { fontValue, sizeof(showCounter) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_COLOR, &item);
     nodeAPI->setAttribute(rootNode, NODE_BORDER_COLOR, &item);
     nodeAPI->setAttribute(rootNode, NODE_FONT_COLOR, &item);
@@ -2125,9 +2119,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest016, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_BUTTON, nullptr});
-    ArkUI_NumberValue value[] = {{.f32 = 10.0f}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), "test", nullptr};
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_BUTTON, nullptr });
+    ArkUI_NumberValue value[] = { { .f32 = 10.0f } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), "test", nullptr };
     nodeAPI->setAttribute(rootNode, NODE_BUTTON_LABEL, &item);
     EXPECT_NE(nodeAPI->getAttribute(rootNode, NODE_BUTTON_LABEL), nullptr);
     nodeAPI->setAttribute(rootNode, NODE_FONT_SIZE, &item);
@@ -2164,8 +2158,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest017, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_PROGRESS);
     ASSERT_NE(rootNode, nullptr);
-    ArkUI_NumberValue value[] = {{.f32 = 10.0f}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .f32 = 10.0f } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_PROGRESS_VALUE, &item);
     nodeAPI->setAttribute(rootNode, NODE_PROGRESS_TOTAL, &item);
     nodeAPI->setAttribute(rootNode, NODE_PROGRESS_COLOR, &item);
@@ -2196,10 +2190,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest018, TestSize.Level1)
     ASSERT_NE(rootNode, nullptr);
     float size = 10.0f;
     uint32_t color = 0xFFFF0000;
-    ArkUI_NumberValue value[] = {{.i32 = true}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue mark[] = {{.u32 = color}, {.f32 = size}, {.f32 = size}};
-    ArkUI_AttributeItem markItem = {mark, sizeof(mark) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_NumberValue value[] = { { .i32 = true } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue mark[] = { { .u32 = color }, { .f32 = size }, { .f32 = size } };
+    ArkUI_AttributeItem markItem = { mark, sizeof(mark) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     nodeAPI->setAttribute(rootNode, NODE_CHECKBOX_SELECT, &item);
     value[0].u32 = color;
     nodeAPI->setAttribute(rootNode, NODE_CHECKBOX_SELECT_COLOR, &item);
@@ -2234,8 +2228,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest019, TestSize.Level1)
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_XCOMPONENT);
     ASSERT_NE(rootNode, nullptr);
 
-    ArkUI_NumberValue value[] = {{.i32 = ARKUI_XCOMPONENT_TYPE_SURFACE}, {.f32 = 10.0f}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), "test"};
+    ArkUI_NumberValue value[] = { { .i32 = ARKUI_XCOMPONENT_TYPE_SURFACE }, { .f32 = 10.0f } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), "test" };
     nodeAPI->setAttribute(rootNode, NODE_XCOMPONENT_ID, &item);
     nodeAPI->setAttribute(rootNode, NODE_XCOMPONENT_TYPE, &item);
     value[0].i32 = ARKUI_XCOMPONENT_TYPE_TEXTURE;
@@ -2261,9 +2255,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest020, TestSize.Level1)
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
 
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_DATE_PICKER, nullptr});
-    ArkUI_NumberValue value[] = {{.i32 = true}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_DATE_PICKER, nullptr });
+    ArkUI_NumberValue value[] = { { .i32 = true } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_LUNAR, &item);
     item.string = "1970-1-1";
     nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_START, &item);
@@ -2272,11 +2266,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest020, TestSize.Level1)
     item.string = "#ff182431;14;normal;Arial;normal";
     nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_DISAPPEAR_TEXT_STYLE, &item);
     nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_TEXT_STYLE, &item);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_NO_ERROR);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item), ARKUI_ERROR_CODE_NO_ERROR);
     item.string = "#ff182431;14;normal;Arial;test";
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_NO_ERROR);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_DATE_PICKER_LUNAR), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_DATE_PICKER_START), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_DATE_PICKER_END), ARKUI_ERROR_CODE_NO_ERROR);
@@ -2304,9 +2296,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest021, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_TIME_PICKER, nullptr});
-    ArkUI_NumberValue value[] = {{.i32 = true}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_TIME_PICKER, nullptr });
+    ArkUI_NumberValue value[] = { { .i32 = true } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     item.string = "11-59";
     nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_SELECTED, &item);
     nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_USE_MILITARY_TIME, &item);
@@ -2337,9 +2329,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest022, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_TEXT_PICKER, nullptr});
-    ArkUI_NumberValue value[] = {{.i32 = ARKUI_TEXTPICKER_RANGETYPE_SINGLE}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_TEXT_PICKER, nullptr });
+    ArkUI_NumberValue value[] = { { .i32 = ARKUI_TEXTPICKER_RANGETYPE_SINGLE } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     item.string = "1;2;3";
     nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_OPTION_RANGE, &item);
     nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_OPTION_VALUE, &item);
@@ -2364,8 +2356,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest022, TestSize.Level1)
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_TEXT_PICKER_SELECTED_TEXT_STYLE), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_TEXT_PICKER_SELECTED_INDEX), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_TEXT_PICKER_CAN_LOOP), ARKUI_ERROR_CODE_NO_ERROR);
-    EXPECT_EQ(nodeAPI->resetAttribute(
-        rootNode, NODE_TEXT_PICKER_DEFAULT_PICKER_ITEM_HEIGHT), ARKUI_ERROR_CODE_NO_ERROR);
+    EXPECT_EQ(
+        nodeAPI->resetAttribute(rootNode, NODE_TEXT_PICKER_DEFAULT_PICKER_ITEM_HEIGHT), ARKUI_ERROR_CODE_NO_ERROR);
 
     EXPECT_NE(nodeAPI->getAttribute(rootNode, NODE_TEXT_PICKER_OPTION_RANGE), nullptr);
     EXPECT_NE(nodeAPI->getAttribute(rootNode, NODE_TEXT_PICKER_OPTION_SELECTED), nullptr);
@@ -2388,12 +2380,12 @@ HWTEST_F(NativeNodeTest, NativeNodeTest023, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_CALENDAR_PICKER, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_CALENDAR_PICKER, nullptr });
     float offset = 10.0f;
-    ArkUI_NumberValue value[] = {{.f32 = offset}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
-    ArkUI_NumberValue value3[] = {{.u32 = 2024}, {.u32 = 1}, {.u32 = 1}};
-    ArkUI_AttributeItem item3 = {value3, sizeof(value3) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_NumberValue value[] = { { .f32 = offset } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
+    ArkUI_NumberValue value3[] = { { .u32 = 2024 }, { .u32 = 1 }, { .u32 = 1 } };
+    ArkUI_AttributeItem item3 = { value3, sizeof(value3) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_HINT_RADIUS, &item);
     nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_SELECTED_DATE, &item3);
 
@@ -2435,11 +2427,12 @@ HWTEST_F(NativeNodeTest, NativeNodeTest024, TestSize.Level1)
     ASSERT_NE(rootNode, nullptr);
     uint32_t color = 0xFFFF0000;
     float size = 10.0f;
-    ArkUI_NumberValue value[] = {{.u32 = color}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
-    ArkUI_NumberValue blockStyle[] = {{.i32 = ARKUI_SLIDER_BLOCK_STYLE_IMAGE }, {.i32 = ARKUI_CLIP_TYPE_PATH},
-        {.f32 = size}, {.f32 = size}, {.f32 = size}};
-    ArkUI_AttributeItem blockStyleItem = {blockStyle, sizeof(blockStyle) / sizeof(ArkUI_NumberValue), "test", nullptr};
+    ArkUI_NumberValue value[] = { { .u32 = color } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
+    ArkUI_NumberValue blockStyle[] = { { .i32 = ARKUI_SLIDER_BLOCK_STYLE_IMAGE }, { .i32 = ARKUI_CLIP_TYPE_PATH },
+        { .f32 = size }, { .f32 = size }, { .f32 = size } };
+    ArkUI_AttributeItem blockStyleItem = { blockStyle, sizeof(blockStyle) / sizeof(ArkUI_NumberValue), "test",
+        nullptr };
     nodeAPI->setAttribute(rootNode, NODE_SLIDER_BLOCK_COLOR, &item);
     nodeAPI->setAttribute(rootNode, NODE_SLIDER_TRACK_COLOR, &item);
     nodeAPI->setAttribute(rootNode, NODE_SLIDER_SELECTED_COLOR, &item);
@@ -2506,10 +2499,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest025, TestSize.Level1)
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_RADIO);
     ASSERT_NE(rootNode, nullptr);
     uint32_t color = 0xFFFF0000;
-    ArkUI_NumberValue value[] = {{.i32 = true}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
-    ArkUI_NumberValue style[] = {{.u32 = color}, {.u32 = color}, {.u32 = color}};
-    ArkUI_AttributeItem styleItem = {style, sizeof(style) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_NumberValue value[] = { { .i32 = true } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
+    ArkUI_NumberValue style[] = { { .u32 = color }, { .u32 = color }, { .u32 = color } };
+    ArkUI_AttributeItem styleItem = { style, sizeof(style) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     nodeAPI->setAttribute(rootNode, NODE_RADIO_CHECKED, &item);
     item.string = "test";
     nodeAPI->setAttribute(rootNode, NODE_RADIO_VALUE, &item);
@@ -2540,19 +2533,19 @@ HWTEST_F(NativeNodeTest, NativeNodeTest026, TestSize.Level1)
     ASSERT_NE(rootNode, nullptr);
     float distance = 10.0f;
     uint32_t color = 0xFFFF0000;
-    ArkUI_NumberValue value[] = {{.f32 = distance}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue value2[] = {{.i32 = true}, {.i32 = true}};
-    ArkUI_AttributeItem item2 = {value2, sizeof(value2) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue scrollsnap[] = {{.i32 = ARKUI_SCROLL_SNAP_ALIGN_NONE}, {.i32 = true}, {.i32 = true},
-        {.f32 = distance}};
-    ArkUI_AttributeItem scrollsnapItem = {scrollsnap, sizeof(scrollsnap) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue scrollnested[] = {{.i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY},
-        {.i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY}};
-    ArkUI_AttributeItem scrollnestedItem = {scrollnested, sizeof(scrollnested) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue scrolloffset[] = {{.f32 = distance}, {.f32 = distance}, { .i32 = 1000},
-        {.i32 = ARKUI_CURVE_LINEAR}, {.i32 = true}};
-    ArkUI_AttributeItem scrolloffsetItem = {scrolloffset, sizeof(scrolloffset) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .f32 = distance } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue value2[] = { { .i32 = true }, { .i32 = true } };
+    ArkUI_AttributeItem item2 = { value2, sizeof(value2) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue scrollsnap[] = { { .i32 = ARKUI_SCROLL_SNAP_ALIGN_NONE }, { .i32 = true }, { .i32 = true },
+        { .f32 = distance } };
+    ArkUI_AttributeItem scrollsnapItem = { scrollsnap, sizeof(scrollsnap) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue scrollnested[] = { { .i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY },
+        { .i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY } };
+    ArkUI_AttributeItem scrollnestedItem = { scrollnested, sizeof(scrollnested) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue scrolloffset[] = { { .f32 = distance }, { .f32 = distance }, { .i32 = 1000 },
+        { .i32 = ARKUI_CURVE_LINEAR }, { .i32 = true } };
+    ArkUI_AttributeItem scrolloffsetItem = { scrolloffset, sizeof(scrolloffset) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_SCROLL_FRICTION, &item);
     nodeAPI->setAttribute(rootNode, NODE_SCROLL_BAR_WIDTH, &item);
 
@@ -2627,23 +2620,23 @@ HWTEST_F(NativeNodeTest, NativeNodeTest027, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_LIST, nullptr});
-    auto childNode = new ArkUI_Node({ARKUI_NODE_LIST_ITEM, nullptr});
-    auto groupNode = new ArkUI_Node({ARKUI_NODE_LIST_ITEM_GROUP, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_LIST, nullptr });
+    auto childNode = new ArkUI_Node({ ARKUI_NODE_LIST_ITEM, nullptr });
+    auto groupNode = new ArkUI_Node({ ARKUI_NODE_LIST_ITEM_GROUP, nullptr });
 
     float distance = 10.0f;
     uint32_t color = 0xFFFF0000;
-    ArkUI_NumberValue value[] = {{.f32 = distance}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue value2[] = {{.f32 = distance}, {.f32 = distance}};
-    ArkUI_AttributeItem item2 = {value2, sizeof(value2) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue scrollnested[] = {{.i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY},
-        {.i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY}};
-    ArkUI_AttributeItem scrollnestedItem = {scrollnested, sizeof(scrollnested) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue scrollToIndex[] = {{.i32 = 0}, {.i32 = 1}, {.i32 = ARKUI_SCROLL_ALIGNMENT_START}};
-    ArkUI_AttributeItem scrollToIndexItem = {scrollToIndex, sizeof(scrollToIndex) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue divider[] = {{.u32 = color}, {.f32 = distance}, {.f32 = distance}, {.f32 = distance}};
-    ArkUI_AttributeItem dividerItem = {divider, sizeof(divider) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .f32 = distance } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue value2[] = { { .f32 = distance }, { .f32 = distance } };
+    ArkUI_AttributeItem item2 = { value2, sizeof(value2) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue scrollnested[] = { { .i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY },
+        { .i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY } };
+    ArkUI_AttributeItem scrollnestedItem = { scrollnested, sizeof(scrollnested) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue scrollToIndex[] = { { .i32 = 0 }, { .i32 = 1 }, { .i32 = ARKUI_SCROLL_ALIGNMENT_START } };
+    ArkUI_AttributeItem scrollToIndexItem = { scrollToIndex, sizeof(scrollToIndex) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue divider[] = { { .u32 = color }, { .f32 = distance }, { .f32 = distance }, { .f32 = distance } };
+    ArkUI_AttributeItem dividerItem = { divider, sizeof(divider) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_SCROLL_FRICTION, &item);
     nodeAPI->setAttribute(rootNode, NODE_SCROLL_BAR_WIDTH, &item);
     value[0].u32 = color;
@@ -2737,11 +2730,11 @@ HWTEST_F(NativeNodeTest, NativeNodeTest028, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_SWIPER, nullptr});
-    ArkUI_NumberValue value[] = {{.i32 = ARKUI_CURVE_LINEAR}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
-    ArkUI_NumberValue value2[] = {{.i32 = 1}, {.i32 = 1}};
-    ArkUI_AttributeItem item2 = {value2, sizeof(value2) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_SWIPER, nullptr });
+    ArkUI_NumberValue value[] = { { .i32 = ARKUI_CURVE_LINEAR } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
+    ArkUI_NumberValue value2[] = { { .i32 = 1 }, { .i32 = 1 } };
+    ArkUI_AttributeItem item2 = { value2, sizeof(value2) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     nodeAPI->setAttribute(rootNode, NODE_SWIPER_CURVE, &item);
     value[0].i32 = ARKUI_CURVE_EASE;
     nodeAPI->setAttribute(rootNode, NODE_SWIPER_CURVE, &item);
@@ -2861,8 +2854,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest029, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_COLUMN);
     ASSERT_NE(rootNode, nullptr);
-    ArkUI_NumberValue value[] = {{.i32 = ARKUI_HORIZONTAL_ALIGNMENT_CENTER}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_NumberValue value[] = { { .i32 = ARKUI_HORIZONTAL_ALIGNMENT_CENTER } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     nodeAPI->setAttribute(rootNode, NODE_COLUMN_ALIGN_ITEMS, &item);
     value[0].i32 = ARKUI_FLEX_ALIGNMENT_START;
     nodeAPI->setAttribute(rootNode, NODE_COLUMN_JUSTIFY_CONTENT, &item);
@@ -2885,8 +2878,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest030, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_ROW);
     ASSERT_NE(rootNode, nullptr);
-    ArkUI_NumberValue value[] = {{.i32 = ARKUI_VERTICAL_ALIGNMENT_CENTER}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_NumberValue value[] = { { .i32 = ARKUI_VERTICAL_ALIGNMENT_CENTER } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     nodeAPI->setAttribute(rootNode, NODE_ROW_ALIGN_ITEMS, &item);
     value[0].i32 = ARKUI_FLEX_ALIGNMENT_START;
     nodeAPI->setAttribute(rootNode, NODE_ROW_JUSTIFY_CONTENT, &item);
@@ -2914,15 +2907,15 @@ HWTEST_F(NativeNodeTest, NativeNodeTest031, TestSize.Level1)
     nodeAPI->addChild(rootNode, childNode);
 
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
     int32_t negativeEnum = -1;
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeEnum}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, 1, nullptr, nullptr};
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeEnum } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, 1, nullptr, nullptr };
     float negativeFloat = -1.0f;
-    ArkUI_NumberValue valueFloat[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem itemFloat = {valueFloat, sizeof(valueFloat) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue value[] = {{.i32 = ARKUI_ITEM_ALIGNMENT_AUTO}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_NumberValue valueFloat[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem itemFloat = { valueFloat, sizeof(valueFloat) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue value[] = { { .i32 = ARKUI_ITEM_ALIGNMENT_AUTO } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(childNode, NODE_ALIGN_SELF, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(childNode, NODE_ALIGN_SELF, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(childNode, NODE_ALIGN_SELF, &item), ARKUI_ERROR_CODE_NO_ERROR);
@@ -2953,9 +2946,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest031, TestSize.Level1)
     auto flexBasisVal = nodeAPI->getAttribute(childNode, NODE_FLEX_BASIS);
     EXPECT_EQ(flexBasisVal->value[0].f32, flexBasisInput);
 
-    ArkUI_NumberValue flexOptVal[] = {{.i32 = ARKUI_FLEX_DIRECTION_ROW}, {.i32 = ARKUI_FLEX_WRAP_NO_WRAP},
-        {.i32 = ARKUI_FLEX_ALIGNMENT_START}, {.i32 = ARKUI_ITEM_ALIGNMENT_START}, {.i32 = ARKUI_FLEX_ALIGNMENT_START}};
-    ArkUI_AttributeItem flexOptItem = {flexOptVal, sizeof(flexOptVal) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_NumberValue flexOptVal[] = { { .i32 = ARKUI_FLEX_DIRECTION_ROW }, { .i32 = ARKUI_FLEX_WRAP_NO_WRAP },
+        { .i32 = ARKUI_FLEX_ALIGNMENT_START }, { .i32 = ARKUI_ITEM_ALIGNMENT_START },
+        { .i32 = ARKUI_FLEX_ALIGNMENT_START } };
+    ArkUI_AttributeItem flexOptItem = { flexOptVal, sizeof(flexOptVal) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_FLEX_OPTION, &flexOptItem), ARKUI_ERROR_CODE_NO_ERROR);
     auto flexOptResult = nodeAPI->getAttribute(rootNode, NODE_FLEX_OPTION);
     EXPECT_EQ(flexOptResult->value[0].i32, static_cast<int32_t>(ARKUI_FLEX_DIRECTION_ROW));
@@ -2993,10 +2987,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest032, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_REFRESH, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_REFRESH, nullptr });
     ASSERT_NE(rootNode, nullptr);
-    ArkUI_NumberValue value[] = {{.i32 = true}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_NumberValue value[] = { { .i32 = true } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     nodeAPI->setAttribute(rootNode, NODE_REFRESH_REFRESHING, &item);
     nodeAPI->setAttribute(rootNode, NODE_REFRESH_PULL_DOWN_RATIO, &item);
     value[0].f32 = 0.5f;
@@ -3026,20 +3020,21 @@ HWTEST_F(NativeNodeTest, NativeNodeTest033, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_WATER_FLOW, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_WATER_FLOW, nullptr });
     float distance = 10.0f;
     uint32_t color = 0xFFFF0000;
-    ArkUI_NumberValue value[] = {{.f32 = distance}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue value2[] = {{.f32 = distance}, {.f32 = distance}};
-    ArkUI_AttributeItem item2 = {value2, sizeof(value2) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue scrollnested[] = {{.i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY},
-        {.i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY}};
-    ArkUI_AttributeItem scrollnestedItem = {scrollnested, sizeof(scrollnested) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue constraintSize[] = {{.f32 = distance}, {.f32 = distance}, {.f32 = distance}, {.f32 = distance}};
-    ArkUI_AttributeItem constraintSizeItem = {constraintSize, sizeof(constraintSize) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue indexValue[] = {{.i32 = 0}, {.i32 = 0}, {.i32 = ARKUI_SCROLL_ALIGNMENT_START}};
-    ArkUI_AttributeItem indexItem = {indexValue, sizeof(indexValue) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .f32 = distance } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue value2[] = { { .f32 = distance }, { .f32 = distance } };
+    ArkUI_AttributeItem item2 = { value2, sizeof(value2) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue scrollnested[] = { { .i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY },
+        { .i32 = ARKUI_SCROLL_NESTED_MODE_SELF_ONLY } };
+    ArkUI_AttributeItem scrollnestedItem = { scrollnested, sizeof(scrollnested) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue constraintSize[] = { { .f32 = distance }, { .f32 = distance }, { .f32 = distance },
+        { .f32 = distance } };
+    ArkUI_AttributeItem constraintSizeItem = { constraintSize, sizeof(constraintSize) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue indexValue[] = { { .i32 = 0 }, { .i32 = 0 }, { .i32 = ARKUI_SCROLL_ALIGNMENT_START } };
+    ArkUI_AttributeItem indexItem = { indexValue, sizeof(indexValue) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(rootNode, NODE_SCROLL_FRICTION, &item);
     nodeAPI->setAttribute(rootNode, NODE_SCROLL_BAR_WIDTH, &item);
     nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_COLUMN_GAP, &item);
@@ -3122,8 +3117,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest034, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_GRID);
     ASSERT_NE(rootNode, nullptr);
-    ArkUI_NumberValue value[] = {{.f32 = 1.0f}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), "test"};
+    ArkUI_NumberValue value[] = { { .f32 = 1.0f } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), "test" };
     nodeAPI->setAttribute(rootNode, NODE_GRID_COLUMN_TEMPLATE, &item);
     nodeAPI->setAttribute(rootNode, NODE_GRID_ROW_TEMPLATE, &item);
     nodeAPI->setAttribute(rootNode, NODE_GRID_COLUMN_GAP, &item);
@@ -3155,12 +3150,12 @@ HWTEST_F(NativeNodeTest, NativeNodeTest035, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_RELATIVE_CONTAINER, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_RELATIVE_CONTAINER, nullptr });
     ASSERT_NE(rootNode, nullptr);
 
     auto alignRules = OH_ArkUI_AlignmentRuleOption_Create();
     float baisVal = 10.0f;
-    ArkUI_AttributeItem alignRulesItem = {.size = 0, .object = alignRules};
+    ArkUI_AttributeItem alignRulesItem = { .size = 0, .object = alignRules };
     nodeAPI->setAttribute(rootNode, NODE_ALIGN_RULES, &alignRulesItem);
     OH_ArkUI_AlignmentRuleOption_SetStart(nullptr, nullptr, ARKUI_HORIZONTAL_ALIGNMENT_START);
     OH_ArkUI_AlignmentRuleOption_SetStart(alignRules, nullptr, ARKUI_HORIZONTAL_ALIGNMENT_START);
@@ -3191,8 +3186,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest035, TestSize.Level1)
     OH_ArkUI_AlignmentRuleOption_SetCenterVertical(nullptr, nullptr, ARKUI_VERTICAL_ALIGNMENT_CENTER);
     OH_ArkUI_AlignmentRuleOption_SetCenterVertical(alignRules, nullptr, ARKUI_VERTICAL_ALIGNMENT_CENTER);
     EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetCenterIdVertical(alignRules), nullptr);
-    EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(alignRules),
-        static_cast<ArkUI_VerticalAlignment>(-1));
+    EXPECT_EQ(
+        OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(alignRules), static_cast<ArkUI_VerticalAlignment>(-1));
     OH_ArkUI_AlignmentRuleOption_SetCenterVertical(alignRules, "__container__", ARKUI_VERTICAL_ALIGNMENT_CENTER);
     OH_ArkUI_AlignmentRuleOption_SetBiasHorizontal(nullptr, baisVal);
     OH_ArkUI_AlignmentRuleOption_SetBiasHorizontal(alignRules, baisVal);
@@ -3222,26 +3217,25 @@ HWTEST_F(NativeNodeTest, NativeNodeTest035, TestSize.Level1)
     EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetEndId(nullptr), nullptr);
     EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetEndAlignment(nullptr), static_cast<ArkUI_HorizontalAlignment>(-1));
     EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(nullptr), nullptr);
-    EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(nullptr),
-        static_cast<ArkUI_HorizontalAlignment>(-1));
+    EXPECT_EQ(
+        OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(nullptr), static_cast<ArkUI_HorizontalAlignment>(-1));
     EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetTopId(nullptr), nullptr);
     EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetTopAlignment(nullptr), static_cast<ArkUI_VerticalAlignment>(-1));
     EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetBottomId(nullptr), nullptr);
     EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetBottomAlignment(nullptr), static_cast<ArkUI_VerticalAlignment>(-1));
     EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetCenterIdVertical(nullptr), nullptr);
-    EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(nullptr),
-        static_cast<ArkUI_VerticalAlignment>(-1));
+    EXPECT_EQ(
+        OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(nullptr), static_cast<ArkUI_VerticalAlignment>(-1));
     EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetBiasHorizontal(nullptr), -1.0f);
     EXPECT_EQ(OH_ArkUI_AlignmentRuleOption_GetBiasVertical(nullptr), -1.0f);
-    
 
-    ArkUI_NumberValue chainModeVal[] = {{.i32 = ARKUI_AXIS_HORIZONTAL},
-        {.i32 = ARKUI_RELATIVE_LAYOUT_CHAIN_STYLE_PACKED}};
-    ArkUI_AttributeItem chainModeItem = {chainModeVal, sizeof(chainModeVal) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue chainModeVal[] = { { .i32 = ARKUI_AXIS_HORIZONTAL },
+        { .i32 = ARKUI_RELATIVE_LAYOUT_CHAIN_STYLE_PACKED } };
+    ArkUI_AttributeItem chainModeItem = { chainModeVal, sizeof(chainModeVal) / sizeof(ArkUI_NumberValue) };
     auto chainModRet = nodeAPI->setAttribute(rootNode, NODE_RELATIVE_LAYOUT_CHAIN_MODE, &chainModeItem);
     EXPECT_EQ(chainModRet, ARKUI_ERROR_CODE_NO_ERROR);
-    EXPECT_EQ(nodeAPI->setAttribute(
-        rootNode, NODE_RELATIVE_LAYOUT_CHAIN_MODE, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_RELATIVE_LAYOUT_CHAIN_MODE, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
     auto chainModResult = nodeAPI->getAttribute(rootNode, NODE_RELATIVE_LAYOUT_CHAIN_MODE);
     EXPECT_NE(chainModResult, nullptr);
 
@@ -3265,7 +3259,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest035, TestSize.Level1)
     OH_ArkUI_GuidelineOption_SetPositionEnd(guidelineOption, positionEnd, -1);
     OH_ArkUI_GuidelineOption_SetPositionEnd(guidelineOption, positionEnd, 2);
     OH_ArkUI_GuidelineOption_SetPositionEnd(guidelineOption, positionEnd, 0);
-    ArkUI_AttributeItem guidelineOptItem = {.object = guidelineOption};
+    ArkUI_AttributeItem guidelineOptItem = { .object = guidelineOption };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_RELATIVE_CONTAINER_GUIDE_LINE, &guidelineOptItem),
         ARKUI_ERROR_CODE_NO_ERROR);
     auto guidelineOptResult = nodeAPI->getAttribute(rootNode, NODE_RELATIVE_CONTAINER_GUIDE_LINE);
@@ -3286,7 +3280,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest035, TestSize.Level1)
     EXPECT_EQ(OH_ArkUI_GuidelineOption_GetPositionEnd(nullptr, 0), 0.0f);
     EXPECT_EQ(OH_ArkUI_GuidelineOption_GetPositionEnd(guidelineOption, -1), 0.0f);
     EXPECT_EQ(OH_ArkUI_GuidelineOption_GetPositionEnd(guidelineOption, 2), 0.0f);
-    
+
     auto abnormalBarrierOption = OH_ArkUI_BarrierOption_Create(-1);
     auto barrierOption = OH_ArkUI_BarrierOption_Create(guideLineOptSize);
     OH_ArkUI_BarrierOption_SetId(nullptr, nullptr, 0);
@@ -3301,9 +3295,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest035, TestSize.Level1)
     OH_ArkUI_BarrierOption_SetReferencedId(barrierOption, nullptr, -1);
     OH_ArkUI_BarrierOption_SetReferencedId(barrierOption, nullptr, 2);
     OH_ArkUI_BarrierOption_SetReferencedId(barrierOption, "__container__", 0);
-    ArkUI_AttributeItem barrierOptItem = {.object = barrierOption};
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_RELATIVE_CONTAINER_BARRIER, &barrierOptItem),
-        ARKUI_ERROR_CODE_NO_ERROR);
+    ArkUI_AttributeItem barrierOptItem = { .object = barrierOption };
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_RELATIVE_CONTAINER_BARRIER, &barrierOptItem), ARKUI_ERROR_CODE_NO_ERROR);
     auto barrierOptResult = nodeAPI->getAttribute(rootNode, NODE_RELATIVE_CONTAINER_BARRIER);
     ASSERT_NE(barrierOptResult, nullptr);
     OH_ArkUI_BarrierOption_GetId(barrierOption, 0);
@@ -3329,7 +3323,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest035, TestSize.Level1)
     OH_ArkUI_GuidelineOption_Dispose(guidelineOption);
     OH_ArkUI_BarrierOption_Dispose(barrierOption);
     OH_ArkUI_BarrierOption_Dispose(abnormalBarrierOption);
-    
+
     OH_ArkUI_AlignmentRuleOption_Dispose(nullptr);
     OH_ArkUI_GuidelineOption_Dispose(nullptr);
     OH_ArkUI_BarrierOption_Dispose(nullptr);
@@ -3350,7 +3344,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest036, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_IMAGE_ANIMATOR, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_IMAGE_ANIMATOR, nullptr });
     ASSERT_NE(rootNode, nullptr);
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_IMAGE_ANIMATOR_IMAGES), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_EQ(nodeAPI->resetAttribute(rootNode, NODE_IMAGE_ANIMATOR_STATE), ARKUI_ERROR_CODE_NO_ERROR);
@@ -3379,25 +3373,25 @@ HWTEST_F(NativeNodeTest, NativeNodeTest037, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_STACK, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_STACK, nullptr });
     float negativeFloat = -1.0f;
     int32_t negativeEnum = -1;
     uint32_t color = 0XFFFF0000;
     float val0 = 0.0f;
     float val1 = 1.0f;
     float val10 = 10.0f;
-    ArkUI_NumberValue value[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-    ArkUI_NumberValue value4[] = {{.f32 = negativeFloat}, {.f32 = negativeFloat}, {.f32 = negativeFloat},
-        {.f32 = negativeFloat}};
-    ArkUI_AttributeItem item4 = {value4, sizeof(value4) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
+    ArkUI_NumberValue value4[] = { { .f32 = negativeFloat }, { .f32 = negativeFloat }, { .f32 = negativeFloat },
+        { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item4 = { value4, sizeof(value4) / sizeof(ArkUI_NumberValue) };
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeEnum}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, 1, "test", nullptr};
-    ArkUI_NumberValue valueEnum4[] = {{.i32 = negativeEnum}, {.i32 = negativeEnum}, {.i32 = negativeEnum},
-        {.i32 = negativeEnum}};
-    ArkUI_AttributeItem itemEnum4 = {valueEnum4, sizeof(valueEnum4) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeEnum } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, 1, "test", nullptr };
+    ArkUI_NumberValue valueEnum4[] = { { .i32 = negativeEnum }, { .i32 = negativeEnum }, { .i32 = negativeEnum },
+        { .i32 = negativeEnum } };
+    ArkUI_AttributeItem itemEnum4 = { valueEnum4, sizeof(valueEnum4) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
 
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WIDTH, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WIDTH, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3487,9 +3481,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest037, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_RADIAL_GRADIENT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_RADIAL_GRADIENT, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_MASK, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    ArkUI_NumberValue mask[] = {{.u32 = color}, {.u32 = color}, {.f32 = val10}, {.i32 = ARKUI_MASK_TYPE_RECTANGLE},
-        {.f32 = negativeFloat}, {.f32 = negativeFloat}, {.f32 = negativeFloat}, {.f32 = negativeFloat}};
-    ArkUI_AttributeItem maskItem = {mask, sizeof(mask) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue mask[] = { { .u32 = color }, { .u32 = color }, { .f32 = val10 },
+        { .i32 = ARKUI_MASK_TYPE_RECTANGLE }, { .f32 = negativeFloat }, { .f32 = negativeFloat },
+        { .f32 = negativeFloat }, { .f32 = negativeFloat } };
+    ArkUI_AttributeItem maskItem = { mask, sizeof(mask) / sizeof(ArkUI_NumberValue) };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_MASK, &maskItem), ARKUI_ERROR_CODE_PARAM_INVALID);
     maskItem.size = 5;
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_MASK, &maskItem), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3540,13 +3535,14 @@ HWTEST_F(NativeNodeTest, NativeNodeTest037, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_COLOR_BLEND, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_IMAGE_SIZE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_IMAGE_SIZE, &item4), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_IMAGE_SIZE_WITH_STYLE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_IMAGE_SIZE_WITH_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_IMAGE_SIZE_WITH_STYLE, &itemEnum),
         ARKUI_ERROR_CODE_PARAM_INVALID);
-    ArkUI_NumberValue backgroundBlurVal[] = {{.i32 = ARKUI_BLUR_STYLE_THIN}, {.i32 = ARKUI_COLOR_MODE_SYSTEM},
-        {.i32 = ARKUI_ADAPTIVE_COLOR_DEFAULT}, {.f32 = 0}, {.f32 = 0}, {.f32 = negativeFloat}};
-    ArkUI_AttributeItem backgroundBlurItem = {backgroundBlurVal, sizeof(backgroundBlurVal) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue backgroundBlurVal[] = { { .i32 = ARKUI_BLUR_STYLE_THIN }, { .i32 = ARKUI_COLOR_MODE_SYSTEM },
+        { .i32 = ARKUI_ADAPTIVE_COLOR_DEFAULT }, { .f32 = 0 }, { .f32 = 0 }, { .f32 = negativeFloat } };
+    ArkUI_AttributeItem backgroundBlurItem = { backgroundBlurVal,
+        sizeof(backgroundBlurVal) / sizeof(ArkUI_NumberValue) };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_BLUR_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_FOREGROUND_BLUR_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_BACKGROUND_BLUR_STYLE, &backgroundBlurItem),
@@ -3585,10 +3581,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest037, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_VISIBLE_AREA_CHANGE_RATIO, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TRANSITION, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
 
-    ArkUI_NumberValue opacityTransition[] = {{.f32 = val0}, {.i32 = 1000}, {.i32 = ARKUI_CURVE_LINEAR}, {.i32 = 1000},
-        {.i32 = 1}, {.i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL}, {.f32 = val1}};
-    ArkUI_AttributeItem opacityTransitionItem =
-        {opacityTransition, sizeof(opacityTransition) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue opacityTransition[] = { { .f32 = val0 }, { .i32 = 1000 }, { .i32 = ARKUI_CURVE_LINEAR },
+        { .i32 = 1000 }, { .i32 = 1 }, { .i32 = ARKUI_ANIMATION_PLAY_MODE_NORMAL }, { .f32 = val1 } };
+    ArkUI_AttributeItem opacityTransitionItem = { opacityTransition,
+        sizeof(opacityTransition) / sizeof(ArkUI_NumberValue) };
     opacityTransition[6].f32 = negativeFloat;
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_OPACITY_TRANSITION, &opacityTransitionItem),
         ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3633,7 +3629,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest037, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_AREA_PLACEHOLDER_FONT, &item0), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_AREA_SHOW_COUNTER, &item0), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_ALIGN_RULES, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    
+
     value[0].f32 = 2.0f;
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_OPACITY, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_FONT_SIZE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3650,22 +3646,18 @@ HWTEST_F(NativeNodeTest, NativeNodeTest037, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_FONT_WEIGHT, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_FONT_STYLE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_MAX_LENGTH, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_ENTER_KEY_TYPE, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_TYPE, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_AREA_TYPE, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_ENTER_KEY_TYPE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_TYPE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_AREA_TYPE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_ENABLE_KEYBOARD_ON_FOCUS, &itemEnum),
         ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_SHOW_PASSWORD_ICON, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_EDITING, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_AREA_EDITING, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_CANCEL_BUTTON, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_SHOW_PASSWORD_ICON, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_EDITING, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_AREA_EDITING, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_CANCEL_BUTTON, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_STACK_ALIGN_CONTENT, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_CURVE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_EDGE_EFFECT_MODE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3673,8 +3665,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest037, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_CASE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_ALIGN, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_OVERFLOW, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_SPAN_VERTICAL_ALIGNMENT, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_IMAGE_SPAN_VERTICAL_ALIGNMENT, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_OBJECT_FIT, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_INTERPOLATION, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_OBJECT_REPEAT, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3687,8 +3679,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest037, TestSize.Level1)
     valueEnum[0].u32 = static_cast<int32_t>(MAX_NODE_SCOPE_NUM);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_ACCESSIBILITY_ACTIONS, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_CARET_COLOR, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_PLACEHOLDER_COLOR, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_INPUT_PLACEHOLDER_COLOR, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     valueEnum[0].i32 = true;
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_FOCUS_STATUS, &itemEnum), ARKUI_ERROR_CODE_NO_ERROR);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_FONT_STYLE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3708,18 +3700,18 @@ HWTEST_F(NativeNodeTest, NativeNodeTest038, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_TEXT, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_TEXT, nullptr });
     float negativeFloat = -1.0f;
     int32_t negativeInt = -1;
-    ArkUI_NumberValue value[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_NumberValue value[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value4[] = {{.f32 = negativeFloat}, {.f32 = negativeFloat}, {.f32 = negativeFloat},
-        {.f32 = negativeFloat}};
-    ArkUI_AttributeItem item4 = {value4, sizeof(value4) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value4[] = { { .f32 = negativeFloat }, { .f32 = negativeFloat }, { .f32 = negativeFloat },
+        { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item4 = { value4, sizeof(value4) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_CONTENT, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_FONT_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_FONT_SIZE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3749,10 +3741,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest038, TestSize.Level1)
     value4[1].i32 = 0;
     value4[2].i32 = negativeInt;
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_FONT, &item4), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_HEIGHT_ADAPTIVE_POLICY, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_HEIGHT_ADAPTIVE_POLICY, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_HEIGHT_ADAPTIVE_POLICY, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_HEIGHT_ADAPTIVE_POLICY, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_INDENT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_WORD_BREAK, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_ELLIPSIS_MODE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3760,12 +3752,12 @@ HWTEST_F(NativeNodeTest, NativeNodeTest038, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_LINE_SPACING, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_FONT_FEATURE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_ENABLE_DATA_DETECTOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_SELECTED_BACKGROUND_COLOR, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_CONTENT_WITH_STYLED_STRING, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_CONTENT_WITH_STYLED_STRING, nullptr),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_SELECTED_BACKGROUND_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_CONTENT_WITH_STYLED_STRING, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_CONTENT_WITH_STYLED_STRING, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(rootNode);
 }
 
@@ -3778,36 +3770,36 @@ HWTEST_F(NativeNodeTest, NativeNodeTest039, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto textinput = new ArkUI_Node({ARKUI_NODE_TEXT_INPUT, nullptr});
-    auto textarea = new ArkUI_Node({ARKUI_NODE_TEXT_AREA, nullptr});
+    auto textinput = new ArkUI_Node({ ARKUI_NODE_TEXT_INPUT, nullptr });
+    auto textarea = new ArkUI_Node({ ARKUI_NODE_TEXT_AREA, nullptr });
     float negativeFloat = -1.0f;
     int32_t negativeInt = -1;
-    ArkUI_NumberValue value[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value4[] = {{.f32 = 0.0f}, {.i32 = negativeInt}, {.i32 = negativeInt},
-        {.i32 = negativeInt}};
-    ArkUI_AttributeItem item4 = {value4, sizeof(value4) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value4[] = { { .f32 = 0.0f }, { .i32 = negativeInt }, { .i32 = negativeInt },
+        { .i32 = negativeInt } };
+    ArkUI_AttributeItem item4 = { value4, sizeof(value4) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
 
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_CARET_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_CARET_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_SHOW_UNDERLINE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_SHOW_UNDERLINE, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_SHOW_UNDERLINE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_MAX_LENGTH, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_MAX_LENGTH, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_ENTER_KEY_TYPE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_ENTER_KEY_TYPE, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_PLACEHOLDER_COLOR, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(
-        textinput, NODE_TEXT_INPUT_PLACEHOLDER_FONT, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(
-        textinput, NODE_TEXT_INPUT_PLACEHOLDER_FONT, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_ENTER_KEY_TYPE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_PLACEHOLDER_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_PLACEHOLDER_FONT, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_PLACEHOLDER_FONT, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_ENABLE_KEYBOARD_ON_FOCUS, &item0),
         ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_ENABLE_KEYBOARD_ON_FOCUS, &itemEnum),
@@ -3816,20 +3808,20 @@ HWTEST_F(NativeNodeTest, NativeNodeTest039, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_TYPE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_SELECTED_BACKGROUND_COLOR, &item0),
         ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_SHOW_PASSWORD_ICON, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_SHOW_PASSWORD_ICON, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_SHOW_PASSWORD_ICON, &itemEnum),
         ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_EDITING, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_EDITING, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_CANCEL_BUTTON, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_CANCEL_BUTTON, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_CANCEL_BUTTON, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_TEXT_SELECTION, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_UNDERLINE_COLOR, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_ENABLE_AUTO_FILL, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_UNDERLINE_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_ENABLE_AUTO_FILL, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_CONTENT_TYPE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_SELECT_ALL, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3839,25 +3831,22 @@ HWTEST_F(NativeNodeTest, NativeNodeTest039, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_SELECTION_MENU_HIDDEN, &itemEnum),
         ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_BLUR_ON_SUBMIT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_CUSTOM_KEYBOARD, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_CUSTOM_KEYBOARD, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_WORD_BREAK, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_SHOW_KEYBOARD_ON_FOCUS, &item0),
         ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_NUMBER_OF_LINES, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_NUMBER_OF_LINES, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
 
-    EXPECT_EQ(nodeAPI->setAttribute(
-        textarea, NODE_TEXT_AREA_PLACEHOLDER_FONT, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(
-        textarea, NODE_TEXT_AREA_PLACEHOLDER_FONT, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(
-        textarea, NODE_TEXT_AREA_PLACEHOLDER_FONT, &item4), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textarea, NODE_TEXT_AREA_PLACEHOLDER_FONT, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(textarea, NODE_TEXT_AREA_PLACEHOLDER_FONT, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(textarea, NODE_TEXT_AREA_PLACEHOLDER_FONT, &item4), ARKUI_ERROR_CODE_PARAM_INVALID);
     value4[1].i32 = ARKUI_FONT_STYLE_ITALIC;
-    EXPECT_EQ(nodeAPI->setAttribute(
-        textarea, NODE_TEXT_AREA_PLACEHOLDER_FONT, &item4), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(
-        textinput, NODE_TEXT_INPUT_PLACEHOLDER_FONT, &item4), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(textarea, NODE_TEXT_AREA_PLACEHOLDER_FONT, &item4), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textinput, NODE_TEXT_INPUT_PLACEHOLDER_FONT, &item4), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textarea, NODE_TEXT_AREA_EDITING, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textarea, NODE_TEXT_AREA_TYPE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(textarea, NODE_TEXT_AREA_SHOW_COUNTER, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3869,10 +3858,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest039, TestSize.Level1)
     value4[1].f32 = 1.0f;
     value4[2].i32 = negativeInt;
     EXPECT_EQ(nodeAPI->setAttribute(textarea, NODE_TEXT_AREA_SHOW_COUNTER, &item4), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(
-        textarea, NODE_TEXT_AREA_SELECTION_MENU_HIDDEN, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(
-        textarea, NODE_TEXT_AREA_SELECTION_MENU_HIDDEN, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(textarea, NODE_TEXT_AREA_SELECTION_MENU_HIDDEN, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(textarea, NODE_TEXT_AREA_SELECTION_MENU_HIDDEN, &itemEnum),
+        ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(textinput);
     nodeAPI->disposeNode(textarea);
 }
@@ -3888,8 +3877,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest040, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_WATER_FLOW);
     float negativeFloat = -1.0f;
-    ArkUI_NumberValue value[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_COLUMN_GAP, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_ROW_GAP, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(rootNode);
@@ -3906,8 +3895,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest041, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_GRID);
     float negativeFloat = -1.0f;
-    ArkUI_NumberValue value[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_GRID_COLUMN_GAP, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_GRID_ROW_GAP, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(rootNode);
@@ -3924,13 +3913,13 @@ HWTEST_F(NativeNodeTest, NativeNodeTest042, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_SPAN);
     float negativeFloat = -1.0f;
-    ArkUI_NumberValue value[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_NumberValue value[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value4[] = {{.f32 = negativeFloat}, {.f32 = negativeFloat}, {.f32 = negativeFloat},
-        {.f32 = negativeFloat}};
-    ArkUI_AttributeItem item4 = {value4, sizeof(value4) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value4[] = { { .f32 = negativeFloat }, { .f32 = negativeFloat }, { .f32 = negativeFloat },
+        { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item4 = { value4, sizeof(value4) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SPAN_CONTENT, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SPAN_TEXT_BACKGROUND_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SPAN_TEXT_BACKGROUND_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -3947,17 +3936,17 @@ HWTEST_F(NativeNodeTest, NativeNodeTest043, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_IMAGE_SPAN, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_IMAGE_SPAN, nullptr });
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_SPAN_SRC, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_SPAN_VERTICAL_ALIGNMENT, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_SPAN_VERTICAL_ALIGNMENT, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_IMAGE_SPAN_VERTICAL_ALIGNMENT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_IMAGE_SPAN_VERTICAL_ALIGNMENT, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_SPAN_ALT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(rootNode);
 }
@@ -3971,17 +3960,16 @@ HWTEST_F(NativeNodeTest, NativeNodeTest044, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_IMAGE, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_IMAGE, nullptr });
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_SRC, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_OBJECT_FIT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_OBJECT_FIT, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_INTERPOLATION, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_INTERPOLATION, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_INTERPOLATION, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_OBJECT_REPEAT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_OBJECT_REPEAT, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4009,7 +3997,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest045, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_TOGGLE);
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TOGGLE_SELECTED_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TOGGLE_SWITCH_POINT_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TOGGLE_VALUE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4028,10 +4016,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest046, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_LOADING_PROGRESS);
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_LOADING_PROGRESS_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_LOADING_PROGRESS_ENABLE_LOADING, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_LOADING_PROGRESS_ENABLE_LOADING, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(rootNode);
 }
 
@@ -4044,12 +4032,12 @@ HWTEST_F(NativeNodeTest, NativeNodeTest047, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_BUTTON, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_BUTTON, nullptr });
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_BUTTON_LABEL, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_BUTTON_LABEL, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_BUTTON_TYPE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4068,9 +4056,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest048, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_PROGRESS);
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value[] = {{.f32 = -1.0f}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value[] = { { .f32 = -1.0f } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_PROGRESS_VALUE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_PROGRESS_VALUE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_PROGRESS_TOTAL, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4095,11 +4083,11 @@ HWTEST_F(NativeNodeTest, NativeNodeTest049, TestSize.Level1)
     uint32_t color = 0xFFFF0000;
     float negativeFloat = -1.0f;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value[] = {{.i32 = -1}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
-    ArkUI_NumberValue mark[] = {{.u32 = color}, {.f32 = negativeFloat}, {.f32 = negativeFloat}};
-    ArkUI_AttributeItem markItem = {mark, sizeof(mark) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value[] = { { .i32 = -1 } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
+    ArkUI_NumberValue mark[] = { { .u32 = color }, { .f32 = negativeFloat }, { .f32 = negativeFloat } };
+    ArkUI_AttributeItem markItem = { mark, sizeof(mark) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CHECKBOX_SELECT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CHECKBOX_SELECT, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CHECKBOX_SELECT_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4124,9 +4112,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest050, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_XCOMPONENT);
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value[] = {{.i32 = -1}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value[] = { { .i32 = -1 } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_XCOMPONENT_ID, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_XCOMPONENT_ID, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_XCOMPONENT_TYPE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4148,11 +4136,11 @@ HWTEST_F(NativeNodeTest, NativeNodeTest051, TestSize.Level1)
     float negativeFloat = -1.0f;
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), "test", nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), "test", nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, sizeof(valueEnum) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_LUNAR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_LUNAR, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_START, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4161,25 +4149,24 @@ HWTEST_F(NativeNodeTest, NativeNodeTest051, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_END, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_DISAPPEAR_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_DISAPPEAR_TEXT_STYLE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_DISAPPEAR_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_DISAPPEAR_TEXT_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_TEXT_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     item.string = "test;10;normal;test;italic";
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_NO_ERROR);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item), ARKUI_ERROR_CODE_NO_ERROR);
     item.string = "#ff182431;test;normal;test;italic";
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_SELECTED_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_DISAPPEAR_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_DATE_PICKER_DISAPPEAR_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(rootNode);
 }
 
@@ -4195,32 +4182,29 @@ HWTEST_F(NativeNodeTest, NativeNodeTest052, TestSize.Level1)
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_STACK);
     float negativeFloat = -1.0f;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), "test", nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), "test", nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_SELECTED, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_SELECTED, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_USE_MILITARY_TIME, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_DISAPPEAR_TEXT_STYLE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_DISAPPEAR_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_TEXT_STYLE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_SELECTED_TEXT_STYLE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_SELECTED_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_USE_MILITARY_TIME, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_DISAPPEAR_TEXT_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_DISAPPEAR_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_TEXT_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_SELECTED_TEXT_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_SELECTED_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     item.string = "#ff182431;test;normal;test;italic";
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_SELECTED_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_DISAPPEAR_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_SELECTED_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_DISAPPEAR_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     item.string = "50-60";
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TIME_PICKER_SELECTED, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     item.string = "10-60";
@@ -4239,40 +4223,35 @@ HWTEST_F(NativeNodeTest, NativeNodeTest053, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_STACK);
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value[] = {{.i32 = ARKUI_TEXTPICKER_RANGETYPE_SINGLE}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value[] = { { .i32 = ARKUI_TEXTPICKER_RANGETYPE_SINGLE } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_OPTION_RANGE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_OPTION_RANGE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_OPTION_SELECTED, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_OPTION_VALUE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_DISAPPEAR_TEXT_STYLE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_TEXT_STYLE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_SELECTED_TEXT_STYLE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_SELECTED_INDEX, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_OPTION_SELECTED, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_OPTION_VALUE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_DISAPPEAR_TEXT_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_TEXT_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_SELECTED_TEXT_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_SELECTED_INDEX, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_CAN_LOOP, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_DEFAULT_PICKER_ITEM_HEIGHT, &item0),
         ARKUI_ERROR_CODE_PARAM_INVALID);
     item.string = "test";
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_DISAPPEAR_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_SELECTED_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_DISAPPEAR_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_SELECTED_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     item.string = "#ff182431;test;normal;test;italic";
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_DISAPPEAR_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_SELECTED_TEXT_STYLE, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_DISAPPEAR_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_TEXT_PICKER_SELECTED_TEXT_STYLE, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(rootNode);
 }
 
@@ -4289,37 +4268,33 @@ HWTEST_F(NativeNodeTest, NativeNodeTest054, TestSize.Level1)
     float negativeFloat = -1.0f;
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
-    ArkUI_NumberValue value3[] = {{.u32 = 2024}, {.u32 = 13}, {.u32 = 1}};
-    ArkUI_AttributeItem item3 = {value3, sizeof(value3) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_HINT_RADIUS, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_HINT_RADIUS, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_SELECTED_DATE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_SELECTED_DATE, &item3),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
+    ArkUI_NumberValue value3[] = { { .u32 = 2024 }, { .u32 = 13 }, { .u32 = 1 } };
+    ArkUI_AttributeItem item3 = { value3, sizeof(value3) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_HINT_RADIUS, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_HINT_RADIUS, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_SELECTED_DATE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_SELECTED_DATE, &item3), ARKUI_ERROR_CODE_PARAM_INVALID);
     value3[1].u32 = 12;
     value3[2].u32 = 40;
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_SELECTED_DATE, &item3),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_EDGE_ALIGNMENT, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_SELECTED_DATE, &item3), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_EDGE_ALIGNMENT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     value[0].i32 = negativeInt;
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_EDGE_ALIGNMENT, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_TEXT_STYLE, &item0),
-        ARKUI_ERROR_CODE_NO_ERROR);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_EDGE_ALIGNMENT, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_TEXT_STYLE, &item0), ARKUI_ERROR_CODE_NO_ERROR);
     value3[1].f32 = negativeFloat;
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_TEXT_STYLE, &item3),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_TEXT_STYLE, &item3), ARKUI_ERROR_CODE_PARAM_INVALID);
     value3[1].f32 = 1.0f;
     value3[2].i32 = negativeInt;
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_TEXT_STYLE, &item3),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_CALENDAR_PICKER_TEXT_STYLE, &item3), ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(rootNode);
 }
 
@@ -4335,10 +4310,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest055, TestSize.Level1)
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_SLIDER);
     float negativeFloat = -1.0f;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value[] = {{.i32 = ARKUI_SLIDER_BLOCK_STYLE_IMAGE }, {.i32 = ARKUI_CLIP_TYPE_PATH},
-        {.f32 = negativeFloat}, {.f32 = negativeFloat}, {.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value[] = { { .i32 = ARKUI_SLIDER_BLOCK_STYLE_IMAGE }, { .i32 = ARKUI_CLIP_TYPE_PATH },
+        { .f32 = negativeFloat }, { .f32 = negativeFloat }, { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SLIDER_BLOCK_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SLIDER_TRACK_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SLIDER_SELECTED_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4379,9 +4354,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest056, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_RADIO);
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value[] = {{.i32 = -1 }};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value[] = { { .i32 = -1 } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_RADIO_CHECKED, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_RADIO_CHECKED, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_RADIO_STYLE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4403,7 +4378,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest057, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_STACK);
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_STACK_ALIGN_CONTENT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(rootNode);
 }
@@ -4421,10 +4396,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest058, TestSize.Level1)
     float negativeFloat = -1.0f;
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value[] = {{.i32 = negativeInt }, {.i32 = negativeInt},
-        {.i32 = negativeInt}, {.f32 = negativeFloat}, {.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value[] = { { .i32 = negativeInt }, { .i32 = negativeInt }, { .i32 = negativeInt },
+        { .f32 = negativeFloat }, { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SCROLL_BAR_DISPLAY_MODE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SCROLL_BAR_WIDTH, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SCROLL_BAR_COLOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4432,10 +4407,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest058, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SCROLL_SCROLL_DIRECTION, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SCROLL_EDGE_EFFECT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SCROLL_EDGE_EFFECT, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SCROLL_ENABLE_SCROLL_INTERACTION, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SCROLL_ENABLE_SCROLL_INTERACTION, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_SCROLL_ENABLE_SCROLL_INTERACTION, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_SCROLL_ENABLE_SCROLL_INTERACTION, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SCROLL_FRICTION, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SCROLL_SNAP, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SCROLL_SNAP, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4474,10 +4449,10 @@ HWTEST_F(NativeNodeTest, NativeNodeTest059, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_LIST, nullptr});
-    auto childNode = new ArkUI_Node({ARKUI_NODE_LIST_ITEM, nullptr});
-    auto childNodeNew = new ArkUI_Node({ARKUI_NODE_LIST_ITEM, nullptr});
-    auto groupNode = new ArkUI_Node({ARKUI_NODE_LIST_ITEM_GROUP, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_LIST, nullptr });
+    auto childNode = new ArkUI_Node({ ARKUI_NODE_LIST_ITEM, nullptr });
+    auto childNodeNew = new ArkUI_Node({ ARKUI_NODE_LIST_ITEM, nullptr });
+    auto groupNode = new ArkUI_Node({ ARKUI_NODE_LIST_ITEM_GROUP, nullptr });
 
     nodeAPI->insertChildAt(rootNode, groupNode, 0);
     nodeAPI->insertChildAfter(groupNode, childNodeNew, nullptr);
@@ -4485,12 +4460,12 @@ HWTEST_F(NativeNodeTest, NativeNodeTest059, TestSize.Level1)
     float negativeFloat = -1.0f;
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue value[] = {{.i32 = negativeInt }, {.i32 = negativeInt},
-        {.i32 = negativeInt}, {.f32 = negativeFloat}, {.f32 = negativeFloat}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, 1, nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue value[] = { { .i32 = negativeInt }, { .i32 = negativeInt }, { .i32 = negativeInt },
+        { .f32 = negativeFloat }, { .f32 = negativeFloat } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, 1, nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_LIST_DIRECTION, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_LIST_DIRECTION, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_LIST_STICKY, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4515,26 +4490,26 @@ HWTEST_F(NativeNodeTest, NativeNodeTest059, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_LIST_DIVIDER, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     value[1].f32 = negativeFloat;
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_LIST_DIVIDER, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_DIVIDER, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_DIVIDER, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     value[1].f32 = 0.0f;
     value[2].f32 = negativeFloat;
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_LIST_DIVIDER, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_DIVIDER, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_DIVIDER, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     value[2].f32 = 0.0f;
     value[3].f32 = negativeFloat;
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_LIST_DIVIDER, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_DIVIDER, &item),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_DIVIDER, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(childNode, NODE_LIST_ITEM_SWIPE_ACTION, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(childNode, NODE_LIST_ITEM_SWIPE_ACTION, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_HEADER, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_FOOTER, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_DIVIDER, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_HEADER, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_FOOTER, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_SET_DIVIDER, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_CHILDREN_MAIN_SIZE, nullptr),
         ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(groupNode, NODE_LIST_ITEM_GROUP_CHILDREN_MAIN_SIZE, &item0),
@@ -4554,15 +4529,15 @@ HWTEST_F(NativeNodeTest, NativeNodeTest060, TestSize.Level1)
 {
     auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto rootNode = new ArkUI_Node({ARKUI_NODE_SWIPER, nullptr});
+    auto rootNode = new ArkUI_Node({ ARKUI_NODE_SWIPER, nullptr });
     float negativeFloat = -1.0f;
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, 1, nullptr, nullptr};
-    ArkUI_NumberValue valueFloat[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem itemFloat = {valueFloat, 1, nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, 1, nullptr, nullptr };
+    ArkUI_NumberValue valueFloat[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem itemFloat = { valueFloat, 1, nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_LOOP, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_LOOP, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_AUTO_PLAY, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4585,8 +4560,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest060, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_DISABLE_SWIPE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_DISABLE_SWIPE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_SHOW_DISPLAY_ARROW, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_SHOW_DISPLAY_ARROW, &itemFloat),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_SWIPER_SHOW_DISPLAY_ARROW, &itemFloat), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_EDGE_EFFECT_MODE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_EDGE_EFFECT_MODE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_NODE_ADAPTER, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4600,8 +4575,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest060, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_NEXT_MARGIN, &itemFloat), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_INDICATOR, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_INDICATOR, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_INDICATOR_INTERACTIVE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_SWIPER_INDICATOR_INTERACTIVE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_NESTED_SCROLL, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_NESTED_SCROLL, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_SWIPER_SWIPE_TO_INDEX, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4622,9 +4597,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest061, TestSize.Level1)
     auto rootNode = nodeAPI->createNode(ARKUI_NODE_COLUMN);
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, 1, nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, 1, nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_COLUMN_ALIGN_ITEMS, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_COLUMN_ALIGN_ITEMS, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_COLUMN_JUSTIFY_CONTENT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4645,9 +4620,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest062, TestSize.Level1)
     ASSERT_NE(rootNode, nullptr);
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, 1, nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, 1, nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_ROW_ALIGN_ITEMS, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_ROW_ALIGN_ITEMS, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_ROW_JUSTIFY_CONTENT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4669,24 +4644,24 @@ HWTEST_F(NativeNodeTest, NativeNodeTest063, TestSize.Level1)
     float negativeFloat = -1.0f;
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, 1, nullptr, nullptr};
-    ArkUI_NumberValue valueFloat[] = {{.f32 = negativeFloat}};
-    ArkUI_AttributeItem itemFloat = {valueFloat, 1, nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, 1, nullptr, nullptr };
+    ArkUI_NumberValue valueFloat[] = { { .f32 = negativeFloat } };
+    ArkUI_AttributeItem itemFloat = { valueFloat, 1, nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_REFRESH_REFRESHING, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_REFRESH_REFRESHING, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_REFRESH_CONTENT, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_REFRESH_PULL_DOWN_RATIO, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_REFRESH_PULL_DOWN_RATIO, &itemFloat),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_REFRESH_PULL_DOWN_RATIO, &itemFloat), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_REFRESH_OFFSET, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_REFRESH_OFFSET, &itemFloat), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_REFRESH_PULL_TO_REFRESH, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_REFRESH_PULL_TO_REFRESH, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     valueFloat[0].f32 = 2.0f;
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_REFRESH_PULL_DOWN_RATIO, &itemFloat),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_REFRESH_PULL_DOWN_RATIO, &itemFloat), ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(rootNode);
 }
 
@@ -4704,18 +4679,17 @@ HWTEST_F(NativeNodeTest, NativeNodeTest064, TestSize.Level1)
     float negativeFloat = -1.0f;
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, 1, nullptr, nullptr};
-    ArkUI_NumberValue valueFloat[] = {{.f32 = negativeFloat}, {.f32 = negativeFloat}, {.f32 = negativeFloat},
-        {.f32 = negativeFloat}};
-    ArkUI_AttributeItem itemFloat = {valueFloat, sizeof(valueFloat) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_LAYOUT_DIRECTION, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_LAYOUT_DIRECTION, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_COLUMN_TEMPLATE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, 1, nullptr, nullptr };
+    ArkUI_NumberValue valueFloat[] = { { .f32 = negativeFloat }, { .f32 = negativeFloat }, { .f32 = negativeFloat },
+        { .f32 = negativeFloat } };
+    ArkUI_AttributeItem itemFloat = { valueFloat, sizeof(valueFloat) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_LAYOUT_DIRECTION, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_LAYOUT_DIRECTION, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_COLUMN_TEMPLATE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_ROW_TEMPLATE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_COLUMN_GAP, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_COLUMN_GAP, &itemFloat), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4723,8 +4697,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest064, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_ROW_GAP, &itemFloat), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_SECTION_OPTION, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_SECTION_OPTION, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_SECTION_OPTION, &itemFloat),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_SECTION_OPTION, &itemFloat), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_NODE_ADAPTER, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_NODE_ADAPTER, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_CACHED_COUNT, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4732,8 +4706,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest064, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_CACHED_COUNT, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_FOOTER, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_SCROLL_TO_INDEX, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_ITEM_CONSTRAINT_SIZE, &item0),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_ITEM_CONSTRAINT_SIZE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_ITEM_CONSTRAINT_SIZE, &itemEnum),
         ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_WATER_FLOW_ITEM_CONSTRAINT_SIZE, &itemFloat),
@@ -4755,12 +4729,12 @@ HWTEST_F(NativeNodeTest, NativeNodeTest065, TestSize.Level1)
     float negativeFloat = -1.0f;
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, 1, nullptr, nullptr};
-    ArkUI_NumberValue valueFloat[] = {{.f32 = negativeFloat}, {.f32 = negativeFloat}, {.f32 = negativeFloat},
-        {.f32 = negativeFloat}};
-    ArkUI_AttributeItem itemFloat = {valueFloat, sizeof(valueFloat) / sizeof(ArkUI_NumberValue), nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, 1, nullptr, nullptr };
+    ArkUI_NumberValue valueFloat[] = { { .f32 = negativeFloat }, { .f32 = negativeFloat }, { .f32 = negativeFloat },
+        { .f32 = negativeFloat } };
+    ArkUI_AttributeItem itemFloat = { valueFloat, sizeof(valueFloat) / sizeof(ArkUI_NumberValue), nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_GRID_COLUMN_TEMPLATE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_GRID_ROW_TEMPLATE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_GRID_COLUMN_GAP, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4788,9 +4762,9 @@ HWTEST_F(NativeNodeTest, NativeNodeTest066, TestSize.Level1)
     ASSERT_NE(rootNode, nullptr);
     int32_t negativeInt = -1;
     ArkUI_NumberValue value0[] = {};
-    ArkUI_AttributeItem item0 = {value0, 0, nullptr, nullptr};
-    ArkUI_NumberValue valueEnum[] = {{.i32 = negativeInt}};
-    ArkUI_AttributeItem itemEnum = {valueEnum, 1, nullptr, nullptr};
+    ArkUI_AttributeItem item0 = { value0, 0, nullptr, nullptr };
+    ArkUI_NumberValue valueEnum[] = { { .i32 = negativeInt } };
+    ArkUI_AttributeItem itemEnum = { valueEnum, 1, nullptr, nullptr };
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_IMAGES, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_IMAGES, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_STATE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4799,19 +4773,19 @@ HWTEST_F(NativeNodeTest, NativeNodeTest066, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_REVERSE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_REVERSE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_FIXED_SIZE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_FIXED_SIZE, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_FIXED_SIZE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_FILL_MODE, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_FILL_MODE, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_FILL_MODE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_ITERATION, &item0), ARKUI_ERROR_CODE_PARAM_INVALID);
     valueEnum[0].i32 = 4;
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_STATE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_REVERSE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_FIXED_SIZE, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_FILL_MODE, &itemEnum),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_FIXED_SIZE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setAttribute(rootNode, NODE_IMAGE_ANIMATOR_FILL_MODE, &itemEnum), ARKUI_ERROR_CODE_PARAM_INVALID);
     nodeAPI->disposeNode(rootNode);
 }
 
@@ -4835,13 +4809,13 @@ HWTEST_F(NativeNodeTest, NativeNodeTest067, TestSize.Level1)
     EXPECT_EQ(nodeAPI->setAttribute(nullptr, NODE_WIDTH, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->resetAttribute(nullptr, NODE_WIDTH), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->getAttribute(nullptr, NODE_WIDTH), nullptr);
-    auto abnormalNode = new ArkUI_Node({-1, nullptr});
+    auto abnormalNode = new ArkUI_Node({ -1, nullptr });
     EXPECT_EQ(nodeAPI->addChild(abnormalNode, abnormalNode), ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE);
     EXPECT_EQ(nodeAPI->removeChild(abnormalNode, abnormalNode), ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE);
-    EXPECT_EQ(nodeAPI->insertChildAfter(abnormalNode, abnormalNode, nullptr),
-        ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE);
-    EXPECT_EQ(nodeAPI->insertChildBefore(abnormalNode, abnormalNode, nullptr),
-        ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE);
+    EXPECT_EQ(
+        nodeAPI->insertChildAfter(abnormalNode, abnormalNode, nullptr), ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE);
+    EXPECT_EQ(
+        nodeAPI->insertChildBefore(abnormalNode, abnormalNode, nullptr), ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE);
     EXPECT_EQ(nodeAPI->insertChildAt(abnormalNode, abnormalNode, 0), ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE);
     EXPECT_EQ(nodeAPI->setAttribute(abnormalNode, NODE_WIDTH, nullptr), ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE);
     EXPECT_EQ(nodeAPI->resetAttribute(abnormalNode, NODE_WIDTH), ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE);
@@ -4879,11 +4853,11 @@ HWTEST_F(NativeNodeTest, NativeNodeTest067, TestSize.Level1)
             EXPECT_EQ(nodeAPI->resetAttribute(node, static_cast<ArkUI_NodeAttributeType>(abnormalAttribute)),
                 ARKUI_ERROR_CODE_NO_ERROR);
             if (j == ARKUI_NODE_LIST) {
-                EXPECT_NE(nodeAPI->getAttribute(
-                    node, static_cast<ArkUI_NodeAttributeType>(abnormalAttribute)), nullptr);
+                EXPECT_NE(
+                    nodeAPI->getAttribute(node, static_cast<ArkUI_NodeAttributeType>(abnormalAttribute)), nullptr);
             } else {
-                EXPECT_EQ(nodeAPI->getAttribute(
-                    node, static_cast<ArkUI_NodeAttributeType>(abnormalAttribute)), nullptr);
+                EXPECT_EQ(
+                    nodeAPI->getAttribute(node, static_cast<ArkUI_NodeAttributeType>(abnormalAttribute)), nullptr);
             }
         }
     }
@@ -4903,8 +4877,8 @@ HWTEST_F(NativeNodeTest, NativeNodeTest068, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto node = nodeAPI->createNode(ARKUI_NODE_STACK);
     EXPECT_EQ(nodeAPI->registerNodeEvent(nullptr, NODE_TOUCH_EVENT, 0, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->registerNodeEvent(
-        node, static_cast<ArkUI_NodeEventType>(-1), 0, nullptr), ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED);
+    EXPECT_EQ(nodeAPI->registerNodeEvent(node, static_cast<ArkUI_NodeEventType>(-1), 0, nullptr),
+        ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED);
     nodeAPI->unregisterNodeEvent(nullptr, NODE_TOUCH_EVENT);
     nodeAPI->unregisterNodeEvent(node, NODE_TOUCH_EVENT);
     nodeAPI->disposeNode(node);
@@ -4921,11 +4895,11 @@ HWTEST_F(NativeNodeTest, NativeNodeTest069, TestSize.Level1)
         OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
     auto node = nodeAPI->createNode(ARKUI_NODE_STACK);
     EXPECT_EQ(nodeAPI->setLengthMetricUnit(nullptr, ARKUI_LENGTH_METRIC_UNIT_PX), ARKUI_ERROR_CODE_PARAM_INVALID);
-    EXPECT_EQ(nodeAPI->setLengthMetricUnit(node, static_cast<ArkUI_LengthMetricUnit>(-2)),
-        ARKUI_ERROR_CODE_PARAM_INVALID);
+    EXPECT_EQ(
+        nodeAPI->setLengthMetricUnit(node, static_cast<ArkUI_LengthMetricUnit>(-2)), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(nodeAPI->setLengthMetricUnit(node, ARKUI_LENGTH_METRIC_UNIT_PX), ARKUI_ERROR_CODE_NO_ERROR);
-    ArkUI_NumberValue value[] = {{.f32 = 10.0f}, {.f32 = 10.0f}};
-    ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
+    ArkUI_NumberValue value[] = { { .f32 = 10.0f }, { .f32 = 10.0f } };
+    ArkUI_AttributeItem item = { value, sizeof(value) / sizeof(ArkUI_NumberValue) };
     nodeAPI->setAttribute(node, NODE_WIDTH, &item);
     nodeAPI->setLengthMetricUnit(node, ARKUI_LENGTH_METRIC_UNIT_FP);
     EXPECT_EQ(nodeAPI->setAttribute(node, NODE_SCROLL_BY, &item), ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -4969,7 +4943,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest070, TestSize.Level1)
     EXPECT_EQ(OHOS::Ace::NodeModel::ConvertEvent(&origin, &compatibleEvent), true);
     origin.touchEvent.action = 4;
     EXPECT_EQ(OHOS::Ace::NodeModel::ConvertEvent(&origin, &compatibleEvent), true);
-    
+
     origin.kind = ArkUIEventCategory::MOUSE_INPUT_EVENT;
     origin.mouseEvent.subKind = ArkUIEventSubKind::ON_MOUSE;
     EXPECT_EQ(OHOS::Ace::NodeModel::ConvertEvent(&origin, &event), true);
@@ -5069,7 +5043,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest074, TestSize.Level1)
     EXPECT_EQ(OH_ArkUI_NodeEvent_GetNodeComponentEvent(&event), nullptr);
     event.category = 1;
     EXPECT_EQ(OH_ArkUI_NodeEvent_GetNodeComponentEvent(&event), nullptr);
-    ArkUINodeEvent origin = { 0, 0, 0};
+    ArkUINodeEvent origin = { 0, 0, 0 };
     origin.componentAsyncEvent.subKind = ArkUIEventSubKind::ON_VISIBLE_AREA_CHANGE;
     origin.componentAsyncEvent.data[0].i32 = 0;
     event.origin = &origin;
@@ -5090,7 +5064,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest075, TestSize.Level1)
     EXPECT_EQ(OH_ArkUI_NodeEvent_GetStringAsyncEvent(&event), nullptr);
     event.category = 2;
     EXPECT_EQ(OH_ArkUI_NodeEvent_GetStringAsyncEvent(&event), nullptr);
-    ArkUINodeEvent origin = { 0, 0, 0};
+    ArkUINodeEvent origin = { 0, 0, 0 };
     origin.textInputEvent.subKind = ArkUIEventSubKind::ON_TEXT_INPUT_CHANGE;
     origin.textInputEvent.nativeStringPtr = reinterpret_cast<intptr_t>(str.c_str());
     event.origin = &origin;
@@ -5120,7 +5094,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest077, TestSize.Level1)
     ArkUI_NodeEvent event = { 0, 0 };
     event.origin = nullptr;
     int32_t index = 0;
-    ArkUI_NumberValue value[] = {{.f32 = 10.0f}};
+    ArkUI_NumberValue value[] = { { .f32 = 10.0f } };
     EXPECT_EQ(OH_ArkUI_NodeEvent_GetNumberValue(nullptr, index, value), 106108);
     EXPECT_EQ(OH_ArkUI_NodeEvent_GetNumberValue(&event, index, value), 106108);
     event.category = 3;
@@ -5183,7 +5157,7 @@ HWTEST_F(NativeNodeTest, NativeNodeTest079, TestSize.Level1)
     ArkUI_NodeEvent event = { 0, 0 };
     event.origin = nullptr;
     int32_t size = 1;
-    ArkUI_NumberValue value[] = {{.i32 = 10}};
+    ArkUI_NumberValue value[] = { { .i32 = 10 } };
     EXPECT_EQ(OH_ArkUI_NodeEvent_SetReturnNumberValue(nullptr, value, size), 106108);
     EXPECT_EQ(OH_ArkUI_NodeEvent_SetReturnNumberValue(&event, value, size), 106108);
     event.category = 3;

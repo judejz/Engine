@@ -13,15 +13,15 @@
  * limitations under the License.
  */
 
-#include <cstring>
 #include <cstdint>
-#include <securec.h>
+#include <cstring>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include <securec.h>
 
 #define private public
-#include "ohos_resource_adapter_impl.h"
 #include "application_context.h"
+#include "ohos_resource_adapter_impl.h"
 #undef private
 
 #include "extractor.h"
@@ -38,7 +38,7 @@ constexpr uint32_t MODULE_NAME_SIZE = 32;
 const std::string NWEB_HAP_PATH = "/system/app/com.ohos.nweb/NWeb.hap";
 const std::string NWEB_HAP_PATH_1 = "/system/app/NWeb/NWeb.hap";
 std::shared_ptr<AbilityRuntime::ApplicationContext> g_applicationContext = nullptr;
-}
+} // namespace
 
 namespace AbilityRuntime {
 std::shared_ptr<ApplicationContext> Context::GetApplicationContext()
@@ -56,31 +56,27 @@ public:
     void TearDown();
 };
 
-void OhosResourceAdapterTest::SetUpTestCase(void)
-{}
+void OhosResourceAdapterTest::SetUpTestCase(void) {}
 
-void OhosResourceAdapterTest::TearDownTestCase(void)
-{}
+void OhosResourceAdapterTest::TearDownTestCase(void) {}
 
-void OhosResourceAdapterTest::SetUp(void)
-{}
+void OhosResourceAdapterTest::SetUp(void) {}
 
-void OhosResourceAdapterTest::TearDown(void)
-{}
+void OhosResourceAdapterTest::TearDown(void) {}
 
 class ApplicationContextMock : public ApplicationContext {
 public:
     MOCK_CONST_METHOD0(GetResourceManager, std::shared_ptr<Global::Resource::ResourceManager>());
-    MOCK_METHOD2(CreateModuleContext, std::shared_ptr<Context>(const std::string &, const std::string &));
+    MOCK_METHOD2(CreateModuleContext, std::shared_ptr<Context>(const std::string&, const std::string&));
 };
 
-class ExtractorMock : public Extractor{
+class ExtractorMock : public Extractor {
 public:
     explicit ExtractorMock() : Extractor("web_test") {}
     ~ExtractorMock() override = default;
     MOCK_METHOD0(Init, bool());
     MOCK_METHOD0(IsStageModel, bool());
-    MOCK_METHOD3(ExtractToBufByName, bool(const std::string &, std::unique_ptr<uint8_t[]> &, size_t &));
+    MOCK_METHOD3(ExtractToBufByName, bool(const std::string&, std::unique_ptr<uint8_t[]>&, size_t&));
 };
 
 /**
@@ -120,8 +116,7 @@ HWTEST_F(OhosResourceAdapterTest, OhosResourceAdapterTest_GetRawFileData_002, Te
     result = adapterImpl.GetRawFileData(nullptr, rawFile, len, dest);
     EXPECT_FALSE(result);
     auto mock = std::make_shared<ExtractorMock>();
-    EXPECT_CALL(*mock, IsStageModel())
-        .WillRepeatedly(::testing::Return(false));
+    EXPECT_CALL(*mock, IsStageModel()).WillRepeatedly(::testing::Return(false));
     adapterImpl.GetRawFileData(mock, rawFile, len, dest);
     std::shared_ptr<OhosFileMapper> fileMapper = adapterImpl.GetRawFileMapper(rawFile, true);
     EXPECT_EQ(fileMapper, nullptr);
@@ -218,7 +213,7 @@ HWTEST_F(OhosResourceAdapterTest, OhosResourceAdapterTest_ParseModuleName_004, T
     EXPECT_NE(extractor, nullptr);
     std::string result = adapterImpl.GetModuleName(nullptr, 0);
     EXPECT_EQ(result, "");
-    char *configStr = static_cast<char*>(malloc(MODULE_NAME_SIZE));
+    char* configStr = static_cast<char*>(malloc(MODULE_NAME_SIZE));
     EXPECT_NE(configStr, nullptr);
     (void)memset_s(configStr, MODULE_NAME_SIZE, 0, MODULE_NAME_SIZE);
     result = adapterImpl.GetModuleName(configStr, MODULE_NAME_SIZE);
@@ -333,5 +328,5 @@ HWTEST_F(OhosResourceAdapterTest, OhosResourceAdapterTest_GetResourceString_006,
     result = adapterImpl.GetResourceString("test", "web/webtest", 1, res);
     EXPECT_FALSE(result);
 }
-}
 } // namespace NWeb
+} // namespace OHOS

@@ -17,8 +17,8 @@
 #define FRAMEWORKS_KITS_JS_COMMON_INCLUDE_IMAGE_SOURCE_MDK_KITS_H
 
 #include "common_utils.h"
-#include "image_source_napi.h"
 #include "image_source_mdk.h"
+#include "image_source_napi.h"
 #include "raw_file.h"
 
 namespace OHOS {
@@ -28,52 +28,52 @@ extern "C" {
 #endif
 
 struct DataArray {
-    uint8_t* data = nullptr;
-    uint32_t dataSize = 0;
+  uint8_t *data = nullptr;
+  uint32_t dataSize = 0;
 };
 
 struct ImageSourceArgs {
-    struct OhosImageSource* source;
-    struct OhosImageSourceOps* sourceOps;
-    struct OhosImageDecodingOps* decodingOps;
-    struct OhosImageSourceDelayTimeList* outDelayTimes;
-    struct OhosImageSourceSupportedFormatList* outFormats;
-    struct OhosImageSourceInfo* outInfo;
-    struct OhosImageSourceProperty* inPropertyKey;
-    struct OhosImageSourceProperty* propertyVal;
-    struct OhosImageSourceUpdateData* inUpdateData;
-    DataArray dataArray;
-    std::string uri;
-    int32_t fd = -1;
-    RawFileDescriptor rawFile;
-    ImageSourceNapi* napi;
-    napi_env inEnv;
-    napi_value inVal;
-    int32_t inInt32;
-    napi_value *outVal;
-    uint32_t* outUint32;
+  struct OhosImageSource *source;
+  struct OhosImageSourceOps *sourceOps;
+  struct OhosImageDecodingOps *decodingOps;
+  struct OhosImageSourceDelayTimeList *outDelayTimes;
+  struct OhosImageSourceSupportedFormatList *outFormats;
+  struct OhosImageSourceInfo *outInfo;
+  struct OhosImageSourceProperty *inPropertyKey;
+  struct OhosImageSourceProperty *propertyVal;
+  struct OhosImageSourceUpdateData *inUpdateData;
+  DataArray dataArray;
+  std::string uri;
+  int32_t fd = -1;
+  RawFileDescriptor rawFile;
+  ImageSourceNapi *napi;
+  napi_env inEnv;
+  napi_value inVal;
+  int32_t inInt32;
+  napi_value *outVal;
+  uint32_t *outUint32;
 };
 
 enum {
-    ENV_FUNC_IMAGE_SOURCE_CREATE,
-    ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_URI,
-    ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_FD,
-    ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_DATA,
-    ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_RAW_FILE,
-    ENV_FUNC_IMAGE_SOURCE_CREATE_INCREMENTAL,
-    ENV_FUNC_IMAGE_SOURCE_UNWRAP,
-    STA_FUNC_IMAGE_SOURCE_GET_SUPPORTED_FORMATS,
-    CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP,
-    CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP_LIST,
-    CTX_FUNC_IMAGE_SOURCE_GET_DELAY_TIME,
-    CTX_FUNC_IMAGE_SOURCE_GET_FRAME_COUNT,
-    CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_INFO,
-    CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_PROPERTY,
-    CTX_FUNC_IMAGE_SOURCE_MODIFY_IMAGE_PROPERTY,
-    CTX_FUNC_IMAGE_SOURCE_UPDATE_DATA
+  ENV_FUNC_IMAGE_SOURCE_CREATE,
+  ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_URI,
+  ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_FD,
+  ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_DATA,
+  ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_RAW_FILE,
+  ENV_FUNC_IMAGE_SOURCE_CREATE_INCREMENTAL,
+  ENV_FUNC_IMAGE_SOURCE_UNWRAP,
+  STA_FUNC_IMAGE_SOURCE_GET_SUPPORTED_FORMATS,
+  CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP,
+  CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP_LIST,
+  CTX_FUNC_IMAGE_SOURCE_GET_DELAY_TIME,
+  CTX_FUNC_IMAGE_SOURCE_GET_FRAME_COUNT,
+  CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_INFO,
+  CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_PROPERTY,
+  CTX_FUNC_IMAGE_SOURCE_MODIFY_IMAGE_PROPERTY,
+  CTX_FUNC_IMAGE_SOURCE_UPDATE_DATA
 };
 
-int32_t ImageSourceNativeCall(int32_t mode, struct ImageSourceArgs* args);
+int32_t ImageSourceNativeCall(int32_t mode, struct ImageSourceArgs *args);
 #ifdef __cplusplus
 };
 #endif

@@ -135,7 +135,7 @@ void RenderListItem::PerfLayoutSwiperMode()
             }
             maxMainSize = std::max(maxMainSize, GetMainSize(endSize));
             double startPos = GetCrossSize(childSize) + curOffset_;
-             /* 2:averages */
+            /* 2:averages */
             swiperEnd->SetPosition(MakeValue<Offset>((maxMainSize - GetMainSize(endSize)) / 2, startPos));
         }
         swiperEnd_ = swiperEnd;
@@ -238,7 +238,7 @@ void RenderListItem::CreateDeleteButton()
         auto buttonBox = boxComponent->CreateRenderNode();
         buttonBox->Attach(context_);
         buttonBox->Update(boxComponent);
-        
+
         button->AddChild(buttonBox);
         buttonBox->AddChild(image);
         button_ = button;
@@ -256,8 +256,8 @@ void RenderListItem::UpdateTouchRect()
             double y = GetPxValue(touchRect_.Height(), region.GetOffset().GetY());
             double width = GetPxValue(buttonTouchRect.Width(), region.GetWidth());
             double height = GetPxValue(buttonTouchRect.Height(), region.GetHeight());
-            Rect responseRegion(buttonTouchRect.GetOffset().GetX() + x,
-                buttonTouchRect.GetOffset().GetY() + y, width, height);
+            Rect responseRegion(
+                buttonTouchRect.GetOffset().GetX() + x, buttonTouchRect.GetOffset().GetY() + y, width, height);
             touchRectList.emplace_back(responseRegion);
         }
         button_->ChangeTouchRectList(touchRectList);
@@ -326,7 +326,7 @@ double RenderListItem::CalculateFriction(double gamma)
 double RenderListItem::GetFriction()
 {
     if (GreatNotEqual(curOffset_, 0.0)) {
-        double width =  swiperStart_ ? GetCrossSize(startSize_) : 0.0;
+        double width = swiperStart_ ? GetCrossSize(startSize_) : 0.0;
         double itemWidth = GetCrossSize(child_->GetLayoutSize());
         if (width < curOffset_) {
             return CalculateFriction((curOffset_ - width) / (itemWidth - width));
@@ -379,7 +379,7 @@ void RenderListItem::StartSpringMotion(double start, double end, double velocity
     double stiffness = theme_ ? theme_->GetItemSwipeSpringStiffness() : SWIPE_SPRING_STIFFNESS;
     double damping = theme_ ? theme_->GetItemSwipeSpringDamping() : SWIPE_SPRING_DAMPING;
     const RefPtr<SpringProperty> DEFAULT_OVER_SPRING_PROPERTY =
-    AceType::MakeRefPtr<SpringProperty>(mass, stiffness, damping);
+        AceType::MakeRefPtr<SpringProperty>(mass, stiffness, damping);
 
     springMotion_ = AceType::MakeRefPtr<SpringMotion>(start, end, velocity, DEFAULT_OVER_SPRING_PROPERTY);
     springMotion_->AddListener([weakScroll = AceType::WeakClaim(this), start, end](double position) {
@@ -387,7 +387,7 @@ void RenderListItem::StartSpringMotion(double start, double end, double velocity
         if (listItem) {
             if (listItem->edgeEffect_ == SwipeEdgeEffect::None &&
                 ((GreatNotEqual(end, start) && GreatOrEqual(position, end)) ||
-                (LessNotEqual(end, start) && LessOrEqual(position, end)))) {
+                    (LessNotEqual(end, start) && LessOrEqual(position, end)))) {
                 listItem->springController_->ClearStopListeners();
                 listItem->springController_->Stop();
                 position = end;
@@ -418,7 +418,7 @@ void RenderListItem::HandleDragEnd(const DragEndInfo& info)
         if (swipeIndex == ListItemSwipeIndex::ITEM_CHILD && (curOffset_ > width * threshold || reachRightSpeed)) {
             swipeIndex = ListItemSwipeIndex::SWIPER_START;
         } else if (swipeIndex == ListItemSwipeIndex::SWIPER_START &&
-            (curOffset_ < width * (1 - threshold) || reachLeftSpeed)) {
+                   (curOffset_ < width * (1 - threshold) || reachLeftSpeed)) {
             swipeIndex = ListItemSwipeIndex::ITEM_CHILD;
         } else if (swipeIndex == ListItemSwipeIndex::SWIPER_END) {
             swipeIndex = ListItemSwipeIndex::ITEM_CHILD;
@@ -429,7 +429,7 @@ void RenderListItem::HandleDragEnd(const DragEndInfo& info)
         if (swipeIndex == ListItemSwipeIndex::ITEM_CHILD && (width * threshold < -curOffset_ || reachLeftSpeed)) {
             swipeIndex = ListItemSwipeIndex::SWIPER_END;
         } else if (swipeIndex == ListItemSwipeIndex::SWIPER_END &&
-            (-curOffset_ < width * (1 - threshold) || reachRightSpeed)) {
+                   (-curOffset_ < width * (1 - threshold) || reachRightSpeed)) {
             swipeIndex = ListItemSwipeIndex::ITEM_CHILD;
         } else if (swipeIndex == ListItemSwipeIndex::SWIPER_START) {
             swipeIndex = ListItemSwipeIndex::ITEM_CHILD;

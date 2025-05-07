@@ -12,14 +12,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <iostream>
 #include "crashdump/common/crash_handler_register.h"
+#include <iostream>
 
-int RunTests(int argc, char* argv[]);
+int RunTests(int argc, char *argv[]);
 
-int main(int argc, char* argv[])
-{
-    std::cout << "Running RunTests() from " << __FILE__ << std::endl;
-    crash_handler_register(std::wstring(L"\\dumper.exe"));
-    return RunTests(argc, argv);
+int main(int argc, char *argv[]) {
+  std::cout << "Running RunTests() from " << __FILE__ << std::endl;
+  crash_handler_register(std::wstring(L"\\dumper.exe"));
+  return RunTests(argc, argv);
 }

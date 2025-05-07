@@ -232,7 +232,7 @@ bool NetProxyAdapterImpl::StartListen()
     EventFwk::MatchingSkills skill = EventFwk::MatchingSkills();
     skill.AddEvent(EventFwk::CommonEventSupport::COMMON_EVENT_HTTP_PROXY_CHANGE);
     EventFwk::CommonEventSubscribeInfo info(skill);
-    info.SetPriority(1); //The higher the value, the higher the priority
+    info.SetPriority(1); // The higher the value, the higher the priority
     if (!cb_) {
         WVLOG_E("start netproxy listen, callback is null");
         return false;

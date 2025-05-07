@@ -31,17 +31,14 @@ class Surface;
 namespace OHOS::NWeb {
 class NWebSurfaceAdapter {
 public:
-    static NWebSurfaceAdapter &Instance();
+    static NWebSurfaceAdapter& Instance();
     std::shared_ptr<NWebCreateInfoImpl> GetCreateInfo(sptr<Surface> surface,
-                                 std::shared_ptr<NWebEngineInitArgs> initArgs,
-                                 uint32_t width,
-                                 uint32_t height,
-                                 bool incognitoMode = false);
-    bool OutputFrameCallback(const char *buffer, uint32_t width, uint32_t height, wptr<Surface> surfaceWeak);
+        std::shared_ptr<NWebEngineInitArgs> initArgs, uint32_t width, uint32_t height, bool incognitoMode = false);
+    bool OutputFrameCallback(const char* buffer, uint32_t width, uint32_t height, wptr<Surface> surfaceWeak);
 
 private:
     sptr<SurfaceBuffer> RequestBuffer(sptr<Surface> surface, uint32_t width, uint32_t height);
-    bool CopyFrame(sptr<SurfaceBuffer> surfaceBuffer, const char *src, uint32_t width, uint32_t height);
+    bool CopyFrame(sptr<SurfaceBuffer> surfaceBuffer, const char* src, uint32_t width, uint32_t height);
     bool FlushBuffer(sptr<Surface> surface, sptr<SurfaceBuffer> surfaceBuffer, uint32_t width, uint32_t height);
 };
 } // namespace OHOS::NWeb

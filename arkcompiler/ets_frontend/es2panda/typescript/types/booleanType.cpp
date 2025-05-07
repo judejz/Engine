@@ -17,34 +17,27 @@
 
 namespace panda::es2panda::checker {
 
-void BooleanType::ToString(std::stringstream &ss) const
-{
-    ss << "boolean";
+void BooleanType::ToString(std::stringstream &ss) const { ss << "boolean"; }
+
+void BooleanType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsBooleanType()) {
+    relation->Result(true);
+  }
 }
 
-void BooleanType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsBooleanType()) {
-        relation->Result(true);
-    }
+void BooleanType::AssignmentTarget(TypeRelation *relation, Type *source) {
+  if (source->IsBooleanLiteralType()) {
+    relation->Result(true);
+  }
 }
 
-void BooleanType::AssignmentTarget(TypeRelation *relation, Type *source)
-{
-    if (source->IsBooleanLiteralType()) {
-        relation->Result(true);
-    }
+TypeFacts BooleanType::GetTypeFacts() const { return TypeFacts::BOOLEAN_FACTS; }
+
+Type *
+BooleanType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                         [[maybe_unused]] TypeRelation *relation,
+                         [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
 }
 
-TypeFacts BooleanType::GetTypeFacts() const
-{
-    return TypeFacts::BOOLEAN_FACTS;
-}
-
-Type *BooleanType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                               [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
-}
-
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

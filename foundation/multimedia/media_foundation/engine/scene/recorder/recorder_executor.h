@@ -23,69 +23,44 @@ namespace OHOS {
 namespace Media {
 class RecorderExecutor {
 public:
-    virtual ~RecorderExecutor()
-    {
-    }
+  virtual ~RecorderExecutor() {}
 
-    virtual ErrorCode DoSetVideoSource(const Plugin::Any& param) const
-    {
-        (void)param;
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoSetVideoSource(const Plugin::Any &param) const {
+    (void)param;
+    return ErrorCode::SUCCESS;
+  }
 
-    virtual ErrorCode DoSetAudioSource(const Plugin::Any& param) const
-    {
-        (void)param;
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoSetAudioSource(const Plugin::Any &param) const {
+    (void)param;
+    return ErrorCode::SUCCESS;
+  }
 
-    virtual ErrorCode DoConfigure(const Plugin::Any& param) const
-    {
-        (void)param;
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoConfigure(const Plugin::Any &param) const {
+    (void)param;
+    return ErrorCode::SUCCESS;
+  }
 
-    virtual ErrorCode DoSetOutputFormat(const Plugin::Any& param) const
-    {
-        (void)param;
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoSetOutputFormat(const Plugin::Any &param) const {
+    (void)param;
+    return ErrorCode::SUCCESS;
+  }
 
-    virtual ErrorCode DoPrepare()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoPrepare() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoStart()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoStart() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoPause()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoPause() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoResume()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoResume() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoStop(const Plugin::Any& param)
-    {
-        (void)param;
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoStop(const Plugin::Any &param) {
+    (void)param;
+    return ErrorCode::SUCCESS;
+  }
 
-    virtual ErrorCode DoOnComplete()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoOnComplete() { return ErrorCode::SUCCESS; }
 
-    virtual ErrorCode DoReset()
-    {
-        return ErrorCode::SUCCESS;
-    }
+  virtual ErrorCode DoReset() { return ErrorCode::SUCCESS; }
 };
 } // namespace Media
 } // namespace OHOS

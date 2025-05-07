@@ -18,6 +18,7 @@
 
 #include <functional>
 #include <map>
+
 #include "napi/n_val.h"
 #include "napi/uni_header.h"
 
@@ -76,7 +77,7 @@ private:
     napi_callback_info info_ = nullptr;
     size_t argc_ = 0;
     size_t maxArgc_ = 0;
-    std::unique_ptr<napi_value[]> argv_ = {nullptr};
+    std::unique_ptr<napi_value[]> argv_ = { nullptr };
     napi_value thisVar_ = nullptr;
 };
 } // namespace Rosen

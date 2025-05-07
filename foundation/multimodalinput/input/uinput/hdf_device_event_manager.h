@@ -27,17 +27,17 @@ namespace MMI {
 using namespace OHOS::HDI::Input::V1_0;
 class HdfDeviceEventManager {
 public:
-    HdfDeviceEventManager();
-    virtual ~HdfDeviceEventManager();
-    void ConnectHDFInit();
-    InjectThread injectThread_;
-    std::thread thread_;
+  HdfDeviceEventManager();
+  virtual ~HdfDeviceEventManager();
+  void ConnectHDFInit();
+  InjectThread injectThread_;
+  std::thread thread_;
 
 private:
-    DeviceInfo iDevInfo_;
-    sptr<IInputInterfaces> inputInterface_ { nullptr };
-    sptr<IInputCallback> callback_ { nullptr };
-    const uint32_t TOUCH_DEV_ID { 1 };
+  DeviceInfo iDevInfo_;
+  sptr<IInputInterfaces> inputInterface_{nullptr};
+  sptr<IInputCallback> callback_{nullptr};
+  const uint32_t TOUCH_DEV_ID{1};
 };
 } // namespace MMI
 } // namespace OHOS

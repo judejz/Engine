@@ -14,6 +14,7 @@
  */
 
 #include "node/animate_impl.h"
+
 #include <cstddef>
 
 #include "node/node_model.h"
@@ -322,15 +323,15 @@ ArkUI_CurveHandle SpringMotion(float response, float dampingFraction, float over
     if (!impl) {
         return nullptr;
     }
-    //default
+    // default
     if (response <= 0) {
         response = 0.55f;
     }
-    //default
+    // default
     if (dampingFraction <= 0) {
         dampingFraction = 0.825f;
     }
-    //default
+    // default
     if (overlapDuration < 0) {
         overlapDuration = 0;
     }
@@ -345,15 +346,15 @@ ArkUI_CurveHandle ResponsiveSpringMotion(float response, float dampingFraction, 
     if (!impl) {
         return nullptr;
     }
-    //default
+    // default
     if (response <= 0) {
         response = 0.15f;
     }
-    //default
+    // default
     if (dampingFraction < 0) {
         dampingFraction = 0.86f;
     }
-    //default
+    // default
     if (overlapDuration < 0) {
         overlapDuration = 0.25f;
     }

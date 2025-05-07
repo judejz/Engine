@@ -21,13 +21,12 @@ namespace maplebe {
 int32 RegPressure::maxRegClassNum = 0;
 
 /* print regpressure information */
-void RegPressure::DumpRegPressure() const
-{
-    PRINT_STR_VAL("Priority: ", priority);
-    PRINT_STR_VAL("maxDepth: ", maxDepth);
-    PRINT_STR_VAL("near: ", near);
-    PRINT_STR_VAL("callNum: ", callNum);
+void RegPressure::DumpRegPressure() const {
+  PRINT_STR_VAL("Priority: ", priority);
+  PRINT_STR_VAL("maxDepth: ", maxDepth);
+  PRINT_STR_VAL("near: ", near);
+  PRINT_STR_VAL("callNum: ", callNum);
 
-    LogInfo::MapleLogger() << "\n";
+  LogInfo::MapleLogger() << "\n";
 }
 } /* namespace maplebe */

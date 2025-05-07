@@ -143,7 +143,7 @@ private:
 };
 
 template <class T, class C, class I, class P, class E, class... Args>
-static T *GetOrInsert(C &map, I &items, const P &pos, const E &key, bool is_foreign, Args &&... args)
+static T *GetOrInsert(C &map, I &items, const P &pos, const E &key, bool is_foreign, Args &&...args)
 {
     auto it = map.find(key);
     if (it != map.cend()) {
@@ -292,12 +292,11 @@ void ItemContainer::DeduplicateCodeAndDebugInfo()
 
         auto *class_item = static_cast<ClassItem *>(item);
 
-        class_item->VisitMethods(
-            [this, &debug_deduper, &line_number_program_deduper](BaseItem *param_item) {
-                auto *method_item = static_cast<MethodItem *>(param_item);
-                DeduplicateDebugInfo(method_item, &debug_deduper, &line_number_program_deduper);
-                return true;
-            });
+        class_item->VisitMethods([this, &debug_deduper, &line_number_program_deduper](BaseItem *param_item) {
+            auto *method_item = static_cast<MethodItem *>(param_item);
+            DeduplicateDebugInfo(method_item, &debug_deduper, &line_number_program_deduper);
+            return true;
+        });
     }
 }
 
@@ -714,8 +713,8 @@ std::map<std::string, size_t> ItemContainer::GetStat()
 
     stat["header_item"] = sizeof(File::Header);
     stat["class_idx_item"] = class_map_.size() * ID_SIZE;
-    stat["line_number_program_idx_item"] = line_number_program_index_item_.GetNumItems() * ID_SIZE
-                                           + line_number_item_roundup_size_;
+    stat["line_number_program_idx_item"] =
+        line_number_program_index_item_.GetNumItems() * ID_SIZE + line_number_item_roundup_size_;
     stat["literalarray_idx"] = literalarray_map_.size() * ID_SIZE;
 
     stat["index_section_item"] = index_section_item_.GetSize();

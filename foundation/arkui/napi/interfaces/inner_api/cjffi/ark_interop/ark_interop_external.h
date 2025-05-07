@@ -16,8 +16,8 @@
 #ifndef NAPI_ARK_INTEROP_EXTERNAL_H
 #define NAPI_ARK_INTEROP_EXTERNAL_H
 
-#include "ecmascript/napi/include/jsnapi.h"
 #include "ark_interop_napi.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 // below interface will be export, but not available for user
 

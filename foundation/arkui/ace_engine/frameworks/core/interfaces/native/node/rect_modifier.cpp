@@ -107,5 +107,5 @@ const CJUIRectModifier* GetCJUIRectModifier()
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

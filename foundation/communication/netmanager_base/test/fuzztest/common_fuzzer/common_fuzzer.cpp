@@ -121,7 +121,7 @@ void UpdateNetLinkInfoFuzzTest(const uint8_t *data, size_t size)
     if (netLinkInfo == nullptr) {
         return;
     }
-    
+
     g_netManagerCenter->UpdateNetLinkInfo(supplierId, netLinkInfo);
 }
 

@@ -76,8 +76,8 @@ public:
         if (filter.IsFastFilter()) {
             return;
         }
-        json->PutExtAttr("defaultPickerItemHeight",
-            GetDefaultPickerItemHeightValue(Dimension(0)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "defaultPickerItemHeight", GetDefaultPickerItemHeightValue(Dimension(0)).ToString().c_str(), filter);
         json->Put("gradientHeight", GetGradientHeightValue(Dimension(0)).ToString().c_str());
         json->PutExtAttr("selected", std::to_string(GetSelectedValue(0)).c_str(), filter);
         json->PutExtAttr("value", GetValueValue("").c_str(), filter);
@@ -119,8 +119,8 @@ public:
 
         auto disappearFont = JsonUtil::Create(true);
         disappearFont->Put("size", GetDisappearFontSizeValue(Dimension(0)).ToString().c_str());
-        disappearFont->Put("weight", V2::ConvertWrapFontWeightToStirng(
-            GetDisappearWeight().value_or(FontWeight::NORMAL)).c_str());
+        disappearFont->Put(
+            "weight", V2::ConvertWrapFontWeightToStirng(GetDisappearWeight().value_or(FontWeight::NORMAL)).c_str());
         auto disappearTextStyle = JsonUtil::Create(true);
         disappearTextStyle->Put("color", GetDisappearColor().value_or(Color::BLACK).ColorToString().c_str());
         disappearTextStyle->Put("font", disappearFont);
@@ -136,8 +136,8 @@ public:
 
         auto selectedFont = JsonUtil::Create(true);
         selectedFont->Put("size", GetSelectedFontSizeValue(Dimension(0)).ToString().c_str());
-        selectedFont->Put("weight", V2::ConvertWrapFontWeightToStirng(
-            GetSelectedWeight().value_or(FontWeight::NORMAL)).c_str());
+        selectedFont->Put(
+            "weight", V2::ConvertWrapFontWeightToStirng(GetSelectedWeight().value_or(FontWeight::NORMAL)).c_str());
         auto selectedTextStyle = JsonUtil::Create(true);
         selectedTextStyle->Put("color", GetSelectedColor().value_or(Color::BLACK).ColorToString().c_str());
         selectedTextStyle->Put("font", selectedFont);
@@ -188,6 +188,7 @@ public:
         SelectedTextStyle, FontFamily, SelectedFontFamily, std::vector<std::string>, PROPERTY_UPDATE_MEASURE);
     ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
         SelectedTextStyle, ItalicFontStyle, SelectedFontStyle, Ace::FontStyle, PROPERTY_UPDATE_MEASURE);
+
 private:
     ACE_DISALLOW_COPY_AND_MOVE(TextPickerLayoutProperty);
 };

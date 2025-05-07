@@ -20,8 +20,8 @@
 #include "modifier/rs_modifier_type.h"
 #include "modifier/rs_property_modifier.h"
 #include "pipeline/rs_node_map.h"
-#include "ui/rs_node.h"
 #include "platform/common/rs_log.h"
+#include "ui/rs_node.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -37,15 +37,13 @@ std::optional<T> RSShowingPropertiesFreezer::GetPropertyImpl() const
     std::unique_lock<std::recursive_mutex> lock(node->propertyMutex_);
     auto iter = node->propertyModifiers_.find(Type);
     if (iter == node->propertyModifiers_.end()) {
-        ROSEN_LOGE(
-            "RSShowingPropertiesFreezer::GetPropertyImpl Type %{public}d failed, no such property!",
+        ROSEN_LOGE("RSShowingPropertiesFreezer::GetPropertyImpl Type %{public}d failed, no such property!",
             static_cast<int>(Type));
         return std::nullopt;
     }
     auto property = std::static_pointer_cast<RSAnimatableProperty<T>>(iter->second->GetProperty());
     if (property == nullptr) {
-        ROSEN_LOGE(
-            "RSShowingPropertiesFreezer::GetPropertyImpl Type %{public}d failed, property is null!",
+        ROSEN_LOGE("RSShowingPropertiesFreezer::GetPropertyImpl Type %{public}d failed, property is null!",
             static_cast<int>(Type));
         return std::nullopt;
     }

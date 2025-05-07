@@ -29,25 +29,25 @@ namespace OHOS::ArkCompiler::Toolchain {
 using PtJson = panda::ecmascript::tooling::PtJson;
 using Result = panda::ecmascript::tooling::Result;
 struct Breaklocation {
-    std::string breakpointId;
-    std::string url;
-    std::string lineNumber;
-    std::string columnNumber;
+  std::string breakpointId;
+  std::string url;
+  std::string lineNumber;
+  std::string columnNumber;
 };
 class BreakPointManager {
 public:
-    BreakPointManager(int32_t sessionId) : sessionId_(sessionId) {}
+  BreakPointManager(int32_t sessionId) : sessionId_(sessionId) {}
 
-    void Createbreaklocation(const std::unique_ptr<PtJson> json);
-    void Show();
-    void Deletebreaklist(unsigned int num);
-    std::vector<Breaklocation> Getbreaklist() const;
+  void Createbreaklocation(const std::unique_ptr<PtJson> json);
+  void Show();
+  void Deletebreaklist(unsigned int num);
+  std::vector<Breaklocation> Getbreaklist() const;
 
 private:
-    [[maybe_unused]] int32_t sessionId_;
-    std::vector<Breaklocation> breaklist_ {};
-    BreakPointManager(const BreakPointManager&) = delete;
-    BreakPointManager& operator=(const BreakPointManager&) = delete;
+  [[maybe_unused]] int32_t sessionId_;
+  std::vector<Breaklocation> breaklist_{};
+  BreakPointManager(const BreakPointManager &) = delete;
+  BreakPointManager &operator=(const BreakPointManager &) = delete;
 };
-}
+} // namespace OHOS::ArkCompiler::Toolchain
 #endif

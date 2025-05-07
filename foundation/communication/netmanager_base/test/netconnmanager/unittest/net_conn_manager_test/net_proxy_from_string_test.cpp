@@ -16,7 +16,6 @@
 
 #include "http_proxy.h"
 
-
 namespace OHOS {
 namespace NetManagerStandard {
 using namespace testing::ext;
@@ -39,7 +38,7 @@ void NetProxyFromStringTest::TearDown() {}
 
 HWTEST_F(NetProxyFromStringTest, ProxyToStringAndFromString001, TestSize.Level1)
 {
-    HttpProxy proxy {"192.168.1.1", 8080, {}};
+    HttpProxy proxy{"192.168.1.1", 8080, {}};
     auto proxyStr = proxy.ToString();
     auto newProxyOpt = HttpProxy::FromString(proxyStr);
     ASSERT_TRUE(newProxyOpt.has_value());
@@ -48,7 +47,7 @@ HWTEST_F(NetProxyFromStringTest, ProxyToStringAndFromString001, TestSize.Level1)
 
 HWTEST_F(NetProxyFromStringTest, ProxyToStringAndFromString002, TestSize.Level1)
 {
-    HttpProxy proxy {"192.168.33.15", 8081, {"fake.domen", "another.domen"}};
+    HttpProxy proxy{"192.168.33.15", 8081, {"fake.domen", "another.domen"}};
     auto proxyStr = proxy.ToString();
     auto newProxyOpt = HttpProxy::FromString(proxyStr);
     ASSERT_TRUE(newProxyOpt.has_value());

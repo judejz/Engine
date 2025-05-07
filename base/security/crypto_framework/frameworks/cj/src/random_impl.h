@@ -15,25 +15,25 @@
 #ifndef RANDOM_IMPL_H
 #define RANDOM_IMPL_H
 
+#include "blob.h"
 #include "ffi_remote_data.h"
 #include "rand.h"
-#include "blob.h"
 
 namespace OHOS {
 namespace CryptoFramework {
 class RandomImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(RandomImpl, OHOS::FFI::FFIData)
+  DECL_TYPE(RandomImpl, OHOS::FFI::FFIData)
 public:
-    explicit RandomImpl(HcfRand *randObj);
-    ~RandomImpl();
-    const char *GetAlgName(int32_t* errCode);
-    HcfBlob GenerateRandom(int32_t numBytes, int32_t* errCode);
-    void SetSeed(HcfBlob *seed, int32_t* errCode);
+  explicit RandomImpl(HcfRand *randObj);
+  ~RandomImpl();
+  const char *GetAlgName(int32_t *errCode);
+  HcfBlob GenerateRandom(int32_t numBytes, int32_t *errCode);
+  void SetSeed(HcfBlob *seed, int32_t *errCode);
 
 private:
-    HcfRand *randObj_ = nullptr;
+  HcfRand *randObj_ = nullptr;
 };
-}
-}
+} // namespace CryptoFramework
+} // namespace OHOS
 
 #endif

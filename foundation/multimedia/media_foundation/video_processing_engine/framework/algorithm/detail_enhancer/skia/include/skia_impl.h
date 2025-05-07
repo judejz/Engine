@@ -16,8 +16,8 @@
 #ifndef SKIA_IMPL_H
 #define SKIA_IMPL_H
 
-#include "surface_buffer.h"
 #include "include/core/SkYUVAPixmaps.h"
+#include "surface_buffer.h"
 
 #include "algorithm_types.h"
 
@@ -26,18 +26,19 @@ namespace Media {
 namespace VideoProcessingEngine {
 class Skia {
 public:
-    static AlgoErrorCode Process(const sptr<SurfaceBuffer>& input, sptr<SurfaceBuffer>& output);
+  static AlgoErrorCode Process(const sptr<SurfaceBuffer> &input,
+                               sptr<SurfaceBuffer> &output);
 
 private:
-    Skia() = default;
-    virtual ~Skia() = default;
-    Skia(const Skia&) = delete;
-    Skia& operator=(const Skia&) = delete;
-    Skia(Skia&&) = delete;
-    Skia& operator=(Skia&&) = delete;
+  Skia() = default;
+  virtual ~Skia() = default;
+  Skia(const Skia &) = delete;
+  Skia &operator=(const Skia &) = delete;
+  Skia(Skia &&) = delete;
+  Skia &operator=(Skia &&) = delete;
 };
-} // VideoProcessingEngine
-} // Media
-} // OHOS
+} // namespace VideoProcessingEngine
+} // namespace Media
+} // namespace OHOS
 
 #endif // SKIA_IMPL_H

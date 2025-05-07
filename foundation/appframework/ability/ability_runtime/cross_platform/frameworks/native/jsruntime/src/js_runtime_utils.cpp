@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "js_runtime_utils.h"
 
 #include "hilog.h"
@@ -23,8 +23,7 @@ namespace AbilityRuntime {
 namespace {
 std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(napi_env env, napi_value lastParam,
     std::unique_ptr<NapiAsyncTask::ExecuteCallback>&& execute,
-    std::unique_ptr<NapiAsyncTask::CompleteCallback>&& complete,
-    napi_value* result)
+    std::unique_ptr<NapiAsyncTask::CompleteCallback>&& complete, napi_value* result)
 {
     napi_valuetype type = napi_undefined;
     napi_typeof(env, lastParam, &type);
@@ -49,8 +48,7 @@ napi_value CreateJsError(napi_env env, int32_t errCode, const std::string& messa
     return result;
 }
 
-void BindNativeFunction(napi_env env, napi_value object, const char* name,
-    const char* moduleName, napi_callback func)
+void BindNativeFunction(napi_env env, napi_value object, const char* name, const char* moduleName, napi_callback func)
 {
     std::string fullName(moduleName);
     fullName += ".";
@@ -77,7 +75,7 @@ void BindNativeProperty(napi_env env, napi_value object, const char* name, napi_
 void* GetNativePointerFromCallbackInfo(napi_env env, napi_callback_info info, const char* name)
 {
     size_t argcAsync = ARGC_MAX_COUNT;
-    napi_value args[ARGC_MAX_COUNT] = {nullptr};
+    napi_value args[ARGC_MAX_COUNT] = { nullptr };
     napi_value thisVar = nullptr;
     NAPI_CALL_NO_THROW(napi_get_cb_info(env, info, &argcAsync, args, &thisVar, nullptr), nullptr);
     if (name != nullptr) {
@@ -99,8 +97,7 @@ void* GetCbInfoFromCallbackInfo(napi_env env, napi_callback_info info, size_t* a
 
 void* GetNapiCallbackInfoAndThis(napi_env env, napi_callback_info info, NapiCallbackInfo& napiInfo, const char* name)
 {
-    NAPI_CALL_NO_THROW(napi_get_cb_info(
-        env, info, &napiInfo.argc, napiInfo.argv, &napiInfo.thisVar, nullptr), nullptr);
+    NAPI_CALL_NO_THROW(napi_get_cb_info(env, info, &napiInfo.argc, napiInfo.argv, &napiInfo.thisVar, nullptr), nullptr);
     napi_value value = napiInfo.thisVar;
     if (name != nullptr) {
         napi_get_named_property(env, value, name, &value);
@@ -192,14 +189,14 @@ NapiAsyncTask::NapiAsyncTask(napi_ref callbackRef, std::unique_ptr<NapiAsyncTask
 
 NapiAsyncTask::~NapiAsyncTask() = default;
 
-void NapiAsyncTask::Schedule(const std::string &name, napi_env env, std::unique_ptr<NapiAsyncTask>&& task)
+void NapiAsyncTask::Schedule(const std::string& name, napi_env env, std::unique_ptr<NapiAsyncTask>&& task)
 {
     if (task && task->Start(name, env)) {
         task.release();
     }
 }
 
-void NapiAsyncTask::ScheduleHighQos(const std::string &name, napi_env env, std::unique_ptr<NapiAsyncTask>&& task)
+void NapiAsyncTask::ScheduleHighQos(const std::string& name, napi_env env, std::unique_ptr<NapiAsyncTask>&& task)
 {
     if (task && task->StartHighQos(name, env)) {
         task.release();
@@ -227,7 +224,7 @@ void NapiAsyncTask::Resolve(napi_env env, napi_value value)
     HILOG_INFO("NapiAsyncTask::Resolve is called end.");
 }
 
-bool NapiAsyncTask::StartHighQos(const std::string &name, napi_env env)
+bool NapiAsyncTask::StartHighQos(const std::string& name, napi_env env)
 {
     if (work_) {
         napi_delete_async_work(env, work_);
@@ -237,9 +234,9 @@ bool NapiAsyncTask::StartHighQos(const std::string &name, napi_env env)
         return false;
     }
     NativeEngine* engine = reinterpret_cast<NativeEngine*>(env);
-    work_ = reinterpret_cast<napi_async_work>(engine->CreateAsyncWork(name,
-        reinterpret_cast<NativeAsyncExecuteCallback>(Execute),
-        reinterpret_cast<NativeAsyncCompleteCallback>(Complete), this));
+    work_ = reinterpret_cast<napi_async_work>(
+        engine->CreateAsyncWork(name, reinterpret_cast<NativeAsyncExecuteCallback>(Execute),
+            reinterpret_cast<NativeAsyncCompleteCallback>(Complete), this));
     napi_queue_async_work_with_qos(env, work_, napi_qos_user_initiated);
     return true;
 }
@@ -347,7 +344,7 @@ void NapiAsyncTask::Complete(napi_env env, napi_status status, void* data)
         HandleScope handleScope(env);
         (*me->complete_)(env, *me, static_cast<int32_t>(status));
     }
-    
+
     if (me->work_) {
         HandleScope handleScope(env);
         napi_delete_async_work(env, me->work_);
@@ -355,7 +352,7 @@ void NapiAsyncTask::Complete(napi_env env, napi_status status, void* data)
     }
 }
 
-bool NapiAsyncTask::Start(const std::string &name, napi_env env)
+bool NapiAsyncTask::Start(const std::string& name, napi_env env)
 {
     if (work_) {
         napi_delete_async_work(env, work_);
@@ -365,9 +362,9 @@ bool NapiAsyncTask::Start(const std::string &name, napi_env env)
         return false;
     }
     NativeEngine* engine = reinterpret_cast<NativeEngine*>(env);
-    work_ = reinterpret_cast<napi_async_work>(engine->CreateAsyncWork(name,
-        reinterpret_cast<NativeAsyncExecuteCallback>(Execute),
-        reinterpret_cast<NativeAsyncCompleteCallback>(Complete), this));
+    work_ = reinterpret_cast<napi_async_work>(
+        engine->CreateAsyncWork(name, reinterpret_cast<NativeAsyncExecuteCallback>(Execute),
+            reinterpret_cast<NativeAsyncCompleteCallback>(Complete), this));
     napi_queue_async_work(env, work_);
     return true;
 }
@@ -380,22 +377,22 @@ std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(napi_env env, napi_v
         std::make_unique<NapiAsyncTask::CompleteCallback>(std::move(complete)), result);
 }
 
-std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(napi_env env, napi_value lastParam,
-    NapiAsyncTask::ExecuteCallback&& execute, nullptr_t, napi_value* result)
+std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(
+    napi_env env, napi_value lastParam, NapiAsyncTask::ExecuteCallback&& execute, nullptr_t, napi_value* result)
 {
     return CreateAsyncTaskWithLastParam(
         env, lastParam, std::make_unique<NapiAsyncTask::ExecuteCallback>(std::move(execute)), nullptr, result);
 }
 
-std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(napi_env env, napi_value lastParam,
-    nullptr_t, NapiAsyncTask::CompleteCallback&& complete, napi_value* result)
+std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(
+    napi_env env, napi_value lastParam, nullptr_t, NapiAsyncTask::CompleteCallback&& complete, napi_value* result)
 {
     return CreateAsyncTaskWithLastParam(
         env, lastParam, nullptr, std::make_unique<NapiAsyncTask::CompleteCallback>(std::move(complete)), result);
 }
 
-std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(napi_env env, napi_value lastParam,
-    nullptr_t, nullptr_t, napi_value* result)
+std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(
+    napi_env env, napi_value lastParam, nullptr_t, nullptr_t, napi_value* result)
 {
     return CreateAsyncTaskWithLastParam(env, lastParam, std::unique_ptr<NapiAsyncTask::ExecuteCallback>(),
         std::unique_ptr<NapiAsyncTask::CompleteCallback>(), result);

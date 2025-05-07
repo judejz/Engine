@@ -35,18 +35,18 @@ struct MockVars {
     std::vector<TextStyle> catchedStyles;
 } g_tbMockvars;
 
-void InitMockVars(struct MockVars &&vars)
+void InitMockVars(struct MockVars&& vars)
 {
     g_tbMockvars = std::move(vars);
 }
 
-TypographyImpl::TypographyImpl(TypographyStyle &ys, std::vector<VariantSpan> &spans,
-    std::shared_ptr<FontProviders> providers)
+TypographyImpl::TypographyImpl(
+    TypographyStyle& ys, std::vector<VariantSpan>& spans, std::shared_ptr<FontProviders> providers)
 {
     g_tbMockvars.catchedSpans = spans;
 }
 
-void VariantSpan::SetTextStyle(const TextStyle &style) noexcept(true)
+void VariantSpan::SetTextStyle(const TextStyle& style) noexcept(true)
 {
     g_tbMockvars.catchedStyles.push_back(style);
 }
@@ -59,7 +59,7 @@ TextStyle TypographyStyle::ConvertToTextStyle() const
 class TypographyBuilderImplTest : public testing::Test {
 public:
     std::shared_ptr<TypographyBuilderImpl> builder_ =
-        std::make_shared<TypographyBuilderImpl>(TypographyStyle{}, FontProviders::Create());
+        std::make_shared<TypographyBuilderImpl>(TypographyStyle {}, FontProviders::Create());
 };
 
 /**
@@ -79,25 +79,25 @@ HWTEST_F(TypographyBuilderImplTest, Create, TestSize.Level1)
  */
 HWTEST_F(TypographyBuilderImplTest, PushPopStyle, TestSize.Level1)
 {
-    TextStyle s1 = {.fontSize = 1};
-    TextStyle s2 = {.fontSize = 2};
-    TextStyle s3 = {.fontSize = 3};
+    TextStyle s1 = { .fontSize = 1 };
+    TextStyle s2 = { .fontSize = 2 };
+    TextStyle s3 = { .fontSize = 3 };
     auto normalAnySpan = std::make_shared<MockAnySpan>();
 
-    InitMockVars({.ys = s1});
+    InitMockVars({ .ys = s1 });
     TypographyBuilderImpl builder1({}, FontProviders::Create());
     builder1.AppendSpan(normalAnySpan);
     EXPECT_NE(builder1.Build(), nullptr);
     EXPECT_EQ(g_tbMockvars.catchedStyles[0], s1);
 
-    InitMockVars({.ys = s1});
+    InitMockVars({ .ys = s1 });
     TypographyBuilderImpl builder2({}, FontProviders::Create());
     builder2.PushStyle(s2);
     builder2.AppendSpan(normalAnySpan);
     EXPECT_NE(builder2.Build(), nullptr);
     EXPECT_EQ(g_tbMockvars.catchedStyles[0], s2);
 
-    InitMockVars({.ys = s1});
+    InitMockVars({ .ys = s1 });
     TypographyBuilderImpl builder3({}, FontProviders::Create());
     builder3.PushStyle(s2);
     builder3.PushStyle(s3);
@@ -105,7 +105,7 @@ HWTEST_F(TypographyBuilderImplTest, PushPopStyle, TestSize.Level1)
     EXPECT_NE(builder3.Build(), nullptr);
     EXPECT_EQ(g_tbMockvars.catchedStyles[0], s3);
 
-    InitMockVars({.ys = s1});
+    InitMockVars({ .ys = s1 });
     TypographyBuilderImpl builder4({}, FontProviders::Create());
     builder4.PushStyle(s2);
     builder4.PushStyle(s3);

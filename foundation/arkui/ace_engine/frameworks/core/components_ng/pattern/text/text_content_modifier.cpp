@@ -37,21 +37,14 @@ constexpr float ROUND_VALUE = 0.5f;
 constexpr uint32_t POINT_COUNT = 4;
 constexpr float OBSCURED_ALPHA = 0.2f;
 const FontWeight FONT_WEIGHT_CONVERT_MAP[] = {
-    FontWeight::W100,
-    FontWeight::W200,
-    FontWeight::W300,
-    FontWeight::W400,
-    FontWeight::W500,
-    FontWeight::W600,
-    FontWeight::W700,
-    FontWeight::W800,
-    FontWeight::W900,
-    FontWeight::W700,       // FontWeight::BOLD
-    FontWeight::W400,       // FontWeight::NORMAL
-    FontWeight::W900,       // FontWeight::BOLDER,
-    FontWeight::W100,       // FontWeight::LIGHTER
-    FontWeight::W500,       // FontWeight::MEDIUM
-    FontWeight::W400,       // FontWeight::REGULAR
+    FontWeight::W100, FontWeight::W200, FontWeight::W300, FontWeight::W400, FontWeight::W500, FontWeight::W600,
+    FontWeight::W700, FontWeight::W800, FontWeight::W900,
+    FontWeight::W700, // FontWeight::BOLD
+    FontWeight::W400, // FontWeight::NORMAL
+    FontWeight::W900, // FontWeight::BOLDER,
+    FontWeight::W100, // FontWeight::LIGHTER
+    FontWeight::W500, // FontWeight::MEDIUM
+    FontWeight::W400, // FontWeight::REGULAR
 };
 
 inline FontWeight ConvertFontWeight(FontWeight fontWeight)
@@ -124,8 +117,8 @@ void TextContentModifier::SetDefaultAnimatablePropertyValue(const TextStyle& tex
 
 void TextContentModifier::SetDefaultFontSize(const TextStyle& textStyle)
 {
-    float fontSizeValue = textStyle.GetFontSize().ConvertToPxDistribute(
-        textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+    float fontSizeValue =
+        textStyle.GetFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
     fontSizeFloat_ = MakeRefPtr<AnimatablePropertyFloat>(fontSizeValue);
     AttachProperty(fontSizeFloat_);
 }
@@ -287,8 +280,8 @@ void TextContentModifier::PaintImage(RSCanvas& canvas, float x, float y)
     }
 }
 
-bool TextContentModifier::DrawImage(const RefPtr<FrameNode>& imageNode, RSCanvas& canvas, float x, float y,
-    const RectF& rect)
+bool TextContentModifier::DrawImage(
+    const RefPtr<FrameNode>& imageNode, RSCanvas& canvas, float x, float y, const RectF& rect)
 {
     CHECK_NULL_RETURN(imageNode, false);
     auto imagePattern = DynamicCast<ImagePattern>(imageNode->GetPattern());
@@ -314,8 +307,8 @@ bool TextContentModifier::DrawImage(const RefPtr<FrameNode>& imageNode, RSCanvas
     if (!canvasImage || !geometryNode) {
         return false;
     }
-    RectF imageRect(rect.Left() + x + marginLeft, rect.Top() + y + marginTop,
-        geometryNode->GetFrameSize().Width(), geometryNode->GetFrameSize().Height());
+    RectF imageRect(rect.Left() + x + marginLeft, rect.Top() + y + marginTop, geometryNode->GetFrameSize().Width(),
+        geometryNode->GetFrameSize().Height());
     const auto config = canvasImage->GetPaintConfig();
     SizeF imageSize(canvasImage->GetWidth(), canvasImage->GetHeight());
     SizeF contentSize(geometryNode->GetFrameSize().Width(), geometryNode->GetFrameSize().Height());
@@ -393,7 +386,7 @@ void TextContentModifier::onDraw(DrawingContext& drawingContext)
             auto paintOffsetY = paintOffset_.GetY();
             textPattern->DumpRecord(",Paint id:" + std::to_string(host->GetId()));
             auto paragraphs = pManager->GetParagraphs();
-            for (auto && info : paragraphs) {
+            for (auto&& info : paragraphs) {
                 auto paragraph = info.paragraph;
                 CHECK_NULL_VOID(paragraph);
                 paragraph->Paint(canvas, paintOffset_.GetX(), paintOffsetY);
@@ -782,7 +775,7 @@ void TextContentModifier::SetBaselineOffset(const Dimension& value, const TextSt
     } else {
         baselineOffset_ = std::nullopt;
     }
- 
+
     CHECK_NULL_VOID(baselineOffsetFloat_);
     baselineOffsetFloat_->Set(baselineOffsetValue);
 }
@@ -894,8 +887,8 @@ void TextContentModifier::AddDefaultShadow()
     auto offsetX = MakeRefPtr<AnimatablePropertyFloat>(emptyShadow.GetOffset().GetX());
     auto offsetY = MakeRefPtr<AnimatablePropertyFloat>(emptyShadow.GetOffset().GetY());
     auto color = MakeRefPtr<AnimatablePropertyColor>(LinearColor(emptyShadow.GetColor()));
-    shadows_.emplace_back(ShadowProp {
-        .blurRadius = blurRadius, .offsetX = offsetX, .offsetY = offsetY, .color = color });
+    shadows_.emplace_back(
+        ShadowProp { .blurRadius = blurRadius, .offsetX = offsetX, .offsetY = offsetY, .color = color });
     AttachProperty(blurRadius);
     AttachProperty(offsetX);
     AttachProperty(offsetY);

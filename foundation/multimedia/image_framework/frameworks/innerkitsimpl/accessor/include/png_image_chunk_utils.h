@@ -32,57 +32,65 @@ namespace OHOS {
 namespace Media {
 class PngImageChunkUtils {
 public:
-    // type of png text chunk
-    enum TextChunkType { tEXtChunk = 0, zTXtChunk = 1, iTXtChunk = 2 };
+  // type of png text chunk
+  enum TextChunkType { tEXtChunk = 0, zTXtChunk = 1, iTXtChunk = 2 };
 
-    // parse exif meta data from text type chunk (tEXt/zTXt/iTXt)
-    static int ParseTextChunk(const DataBuf &chunkData, TextChunkType chunkType,
-        DataBuf &tiffData, bool &isCompressed);
+  // parse exif meta data from text type chunk (tEXt/zTXt/iTXt)
+  static int ParseTextChunk(const DataBuf &chunkData, TextChunkType chunkType,
+                            DataBuf &tiffData, bool &isCompressed);
 
-    // lookup text chunk's exif keyword "raw profile xxx"
-    static bool FindExifFromTxt(DataBuf &chunkData);
+  // lookup text chunk's exif keyword "raw profile xxx"
+  static bool FindExifFromTxt(DataBuf &chunkData);
+
 private:
-    // get keyword from png txt chunk
-    static DataBuf GetKeywordFromChunk(const DataBuf &chunkData);
+  // get keyword from png txt chunk
+  static DataBuf GetKeywordFromChunk(const DataBuf &chunkData);
 
-    // get data from zTxt chunk
-    static DataBuf GetRawTextFromZtxtChunk(const DataBuf &chunkData, size_t keySize,
-        DataBuf &rawText, bool &isCompressed);
+  // get data from zTxt chunk
+  static DataBuf GetRawTextFromZtxtChunk(const DataBuf &chunkData,
+                                         size_t keySize, DataBuf &rawText,
+                                         bool &isCompressed);
 
-    // get data from tExt chunk
-    static DataBuf GetRawTextFromTextChunk(const DataBuf &chunkData, size_t keySize, DataBuf &rawText);
+  // get data from tExt chunk
+  static DataBuf GetRawTextFromTextChunk(const DataBuf &chunkData,
+                                         size_t keySize, DataBuf &rawText);
 
-    // get data from iTxt chunk
-    static DataBuf GetRawTextFromItxtChunk(const DataBuf &chunkData, size_t keySize,
-        DataBuf &rawText, bool &isCompressed);
+  // get data from iTxt chunk
+  static DataBuf GetRawTextFromItxtChunk(const DataBuf &chunkData,
+                                         size_t keySize, DataBuf &rawText,
+                                         bool &isCompressed);
 
-    // get text field from png txt chunk
-    static DataBuf GetRawTextFromChunk(const DataBuf &chunkData, size_t keySize,
-        TextChunkType chunkType, bool &isCompressed);
+  // get text field from png txt chunk
+  static DataBuf GetRawTextFromChunk(const DataBuf &chunkData, size_t keySize,
+                                     TextChunkType chunkType,
+                                     bool &isCompressed);
 
-    // lookup exif keyword
-    static bool FindExifKeyword(const byte *keyword, size_t size);
+  // lookup exif keyword
+  static bool FindExifKeyword(const byte *keyword, size_t size);
 
-    // lookup exif marker
-    static size_t VerifyExifIdCode(DataBuf &exifInfo, size_t exifInfoLength);
+  // lookup exif marker
+  static size_t VerifyExifIdCode(DataBuf &exifInfo, size_t exifInfoLength);
 
-    // parse Exif Tiff metadata from data in png txt chunk
-    static int GetTiffDataFromRawText(const DataBuf &rawText, DataBuf &tiffData);
+  // parse Exif Tiff metadata from data in png txt chunk
+  static int GetTiffDataFromRawText(const DataBuf &rawText, DataBuf &tiffData);
 
-    // decompress with zlib
-    static int DecompressText(const byte *sourceData, unsigned int sourceDataLen, DataBuf &textOut);
+  // decompress with zlib
+  static int DecompressText(const byte *sourceData, unsigned int sourceDataLen,
+                            DataBuf &textOut);
 
-    // step over newline character
-    static const char *StepOverNewLine(const char *sourcePtr, const char *endPtr);
+  // step over newline character
+  static const char *StepOverNewLine(const char *sourcePtr, const char *endPtr);
 
-    // get exif length
-    static const char *GetExifInfoLen(const char *sourcePtr, size_t *lengthOut, const char *endPtr);
+  // get exif length
+  static const char *GetExifInfoLen(const char *sourcePtr, size_t *lengthOut,
+                                    const char *endPtr);
 
-    // convert sting to digit
-    static int ConvertAsciiToInt(const char *sourcePtr, size_t exifInfoLength, unsigned char *destPtr);
+  // convert sting to digit
+  static int ConvertAsciiToInt(const char *sourcePtr, size_t exifInfoLength,
+                               unsigned char *destPtr);
 
-    // convert Exif metadata from Ascii char to hex
-    static DataBuf ConvertRawTextToExifInfo(const DataBuf &rawText);
+  // convert Exif metadata from Ascii char to hex
+  static DataBuf ConvertRawTextToExifInfo(const DataBuf &rawText);
 };
 } // namespace Media
 } // namespace OHOS

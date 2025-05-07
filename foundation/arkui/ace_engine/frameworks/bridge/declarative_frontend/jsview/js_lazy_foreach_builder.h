@@ -94,8 +94,8 @@ public:
         }
     }
 
-    void KeepRemovedItemInCache(NG::LazyForEachChild node,
-        std::unordered_map<std::string, NG::LazyForEachCacheChild>& cachedItems) override
+    void KeepRemovedItemInCache(
+        NG::LazyForEachChild node, std::unordered_map<std::string, NG::LazyForEachCacheChild>& cachedItems) override
     {
         if (updateChangedNodeFlag_) {
             cachedItems.try_emplace(node.first, NG::LazyForEachCacheChild(-1, node.second));
@@ -254,7 +254,7 @@ public:
 private:
     std::map<int32_t, RefPtr<NG::UINode>> changedLazyForEachNodes_;
     std::map<RefPtr<NG::UINode>, std::pair<std::set<uint32_t>, std::string>> dependElementIds_;
-    enum paramType {Data = 0, Index, Initialize, ElmtIds, MIN_PARAMS_SIZE = ElmtIds, MAX_PARAMS_SIZE};
+    enum paramType { Data = 0, Index, Initialize, ElmtIds, MIN_PARAMS_SIZE = ElmtIds, MAX_PARAMS_SIZE };
 };
 
 } // namespace OHOS::Ace::Framework

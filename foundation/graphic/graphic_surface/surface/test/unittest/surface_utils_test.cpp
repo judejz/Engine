@@ -12,12 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <securec.h>
-#include <gtest/gtest.h>
-#include <surface.h>
-#include <consumer_surface.h>
-#include <surface_utils.h>
 #include "buffer_consumer_listener.h"
+#include <consumer_surface.h>
+#include <gtest/gtest.h>
+#include <securec.h>
+#include <surface.h>
+#include <surface_utils.h>
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,170 +25,160 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class SurfaceUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 
-    static inline sptr<IConsumerSurface> csurface1 = nullptr;
-    static inline sptr<IBufferProducer> producer1 = nullptr;
-    static inline sptr<Surface> psurface1 = nullptr;
+  static inline sptr<IConsumerSurface> csurface1 = nullptr;
+  static inline sptr<IBufferProducer> producer1 = nullptr;
+  static inline sptr<Surface> psurface1 = nullptr;
 
-    static inline sptr<IConsumerSurface> csurface2 = nullptr;
-    static inline sptr<IBufferProducer> producer2 = nullptr;
-    static inline sptr<Surface> psurface2 = nullptr;
+  static inline sptr<IConsumerSurface> csurface2 = nullptr;
+  static inline sptr<IBufferProducer> producer2 = nullptr;
+  static inline sptr<Surface> psurface2 = nullptr;
 
-    static inline SurfaceUtils *utils = nullptr;
+  static inline SurfaceUtils *utils = nullptr;
 };
 
-void SurfaceUtilsTest::SetUpTestCase()
-{
-    csurface1 = IConsumerSurface::Create();
-    sptr<IBufferConsumerListener> listener1 = new BufferConsumerListener();
-    csurface1->RegisterConsumerListener(listener1);
-    producer1 = csurface1->GetProducer();
-    psurface1 = Surface::CreateSurfaceAsProducer(producer1);
+void SurfaceUtilsTest::SetUpTestCase() {
+  csurface1 = IConsumerSurface::Create();
+  sptr<IBufferConsumerListener> listener1 = new BufferConsumerListener();
+  csurface1->RegisterConsumerListener(listener1);
+  producer1 = csurface1->GetProducer();
+  psurface1 = Surface::CreateSurfaceAsProducer(producer1);
 
-    csurface2 = IConsumerSurface::Create();
-    sptr<IBufferConsumerListener> listener2 = new BufferConsumerListener();
-    csurface2->RegisterConsumerListener(listener2);
-    producer2 = csurface2->GetProducer();
-    psurface2 = Surface::CreateSurfaceAsProducer(producer2);
+  csurface2 = IConsumerSurface::Create();
+  sptr<IBufferConsumerListener> listener2 = new BufferConsumerListener();
+  csurface2->RegisterConsumerListener(listener2);
+  producer2 = csurface2->GetProducer();
+  psurface2 = Surface::CreateSurfaceAsProducer(producer2);
 }
 
-void SurfaceUtilsTest::TearDownTestCase()
-{
-    csurface1 = nullptr;
-    producer1 = nullptr;
-    psurface1 = nullptr;
+void SurfaceUtilsTest::TearDownTestCase() {
+  csurface1 = nullptr;
+  producer1 = nullptr;
+  psurface1 = nullptr;
 
-    csurface2 = nullptr;
-    producer2 = nullptr;
-    psurface2 = nullptr;
-    utils = nullptr;
-}
-
-/*
-* Function: GetInstance
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetInstance
-*                  2. check ret
- */
-HWTEST_F(SurfaceUtilsTest, GetInstance001, Function | MediumTest | Level2)
-{
-    utils = SurfaceUtils::GetInstance();
-    ASSERT_NE(utils, nullptr);
+  csurface2 = nullptr;
+  producer2 = nullptr;
+  psurface2 = nullptr;
+  utils = nullptr;
 }
 
 /*
-* Function: GetInstance
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Add
-*                  2. check ret
+ * Function: GetInstance
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetInstance
+ *                  2. check ret
  */
-HWTEST_F(SurfaceUtilsTest, Add001, Function | MediumTest | Level2)
-{
-    GSError ret = utils->Add(psurface1->GetUniqueId(), nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+HWTEST_F(SurfaceUtilsTest, GetInstance001, Function | MediumTest | Level2) {
+  utils = SurfaceUtils::GetInstance();
+  ASSERT_NE(utils, nullptr);
 }
 
 /*
-* Function: GetInstance
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Add 2 times
-*                  2. check ret
+ * Function: GetInstance
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Add
+ *                  2. check ret
  */
-HWTEST_F(SurfaceUtilsTest, Add002, Function | MediumTest | Level2)
-{
-    GSError ret = utils->Add(psurface1->GetUniqueId(), psurface1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
-
-    ret = utils->Add(psurface1->GetUniqueId(), psurface1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+HWTEST_F(SurfaceUtilsTest, Add001, Function | MediumTest | Level2) {
+  GSError ret = utils->Add(psurface1->GetUniqueId(), nullptr);
+  ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
-* Function: GetSurface
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetSurface by abnormal uniqueId
-*                  2. check ret
+ * Function: GetInstance
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Add 2 times
+ *                  2. check ret
  */
-HWTEST_F(SurfaceUtilsTest, GetSurface001, Function | MediumTest | Level2)
-{
-    sptr<Surface> surface = utils->GetSurface(0);
-    ASSERT_EQ(surface, nullptr);
+HWTEST_F(SurfaceUtilsTest, Add002, Function | MediumTest | Level2) {
+  GSError ret = utils->Add(psurface1->GetUniqueId(), psurface1);
+  ASSERT_EQ(ret, OHOS::GSERROR_OK);
+
+  ret = utils->Add(psurface1->GetUniqueId(), psurface1);
+  ASSERT_EQ(ret, OHOS::GSERROR_OK);
 }
 
 /*
-* Function: GetSurface
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetSurface
-*                  2. check ret
+ * Function: GetSurface
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetSurface by abnormal uniqueId
+ *                  2. check ret
  */
-HWTEST_F(SurfaceUtilsTest, GetSurface002, Function | MediumTest | Level2)
-{
-    sptr<Surface> surface1 = utils->GetSurface(psurface1->GetUniqueId());
-    ASSERT_NE(surface1, nullptr);
+HWTEST_F(SurfaceUtilsTest, GetSurface001, Function | MediumTest | Level2) {
+  sptr<Surface> surface = utils->GetSurface(0);
+  ASSERT_EQ(surface, nullptr);
 }
 
 /*
-* Function: GetSurface
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetSurface
-*                  2. call Add
-*                  3. call GetSurface again
-*                  4. check ret
+ * Function: GetSurface
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetSurface
+ *                  2. check ret
  */
-HWTEST_F(SurfaceUtilsTest, GetSurface003, Function | MediumTest | Level2)
-{
-    sptr<Surface> surface2 = utils->GetSurface(psurface2->GetUniqueId());
-    ASSERT_NE(surface2, nullptr);
-
-    GSError ret = utils->Add(psurface2->GetUniqueId(), psurface2);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
-
-    surface2 = utils->GetSurface(psurface2->GetUniqueId());
-    ASSERT_NE(surface2, nullptr);
+HWTEST_F(SurfaceUtilsTest, GetSurface002, Function | MediumTest | Level2) {
+  sptr<Surface> surface1 = utils->GetSurface(psurface1->GetUniqueId());
+  ASSERT_NE(surface1, nullptr);
 }
 
 /*
-* Function: Remove
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Remove
-*                  2. check ret
+ * Function: GetSurface
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetSurface
+ *                  2. call Add
+ *                  3. call GetSurface again
+ *                  4. check ret
  */
-HWTEST_F(SurfaceUtilsTest, Remove001, Function | MediumTest | Level2)
-{
-    GSError ret = utils->Remove(0);
-    ASSERT_EQ(ret, GSERROR_INVALID_OPERATING);
+HWTEST_F(SurfaceUtilsTest, GetSurface003, Function | MediumTest | Level2) {
+  sptr<Surface> surface2 = utils->GetSurface(psurface2->GetUniqueId());
+  ASSERT_NE(surface2, nullptr);
+
+  GSError ret = utils->Add(psurface2->GetUniqueId(), psurface2);
+  ASSERT_EQ(ret, OHOS::GSERROR_OK);
+
+  surface2 = utils->GetSurface(psurface2->GetUniqueId());
+  ASSERT_NE(surface2, nullptr);
 }
 
 /*
-* Function: Remove
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Remove 2 times
-*                  2. check ret
+ * Function: Remove
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Remove
+ *                  2. check ret
  */
-HWTEST_F(SurfaceUtilsTest, Remove002, Function | MediumTest | Level2)
-{
-    GSError ret = utils->Remove(psurface1->GetUniqueId());
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+HWTEST_F(SurfaceUtilsTest, Remove001, Function | MediumTest | Level2) {
+  GSError ret = utils->Remove(0);
+  ASSERT_EQ(ret, GSERROR_INVALID_OPERATING);
+}
 
-    ret = utils->Remove(psurface1->GetUniqueId());
-    ASSERT_EQ(ret, SURFACE_ERROR_INVALID_OPERATING);
+/*
+ * Function: Remove
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Remove 2 times
+ *                  2. check ret
+ */
+HWTEST_F(SurfaceUtilsTest, Remove002, Function | MediumTest | Level2) {
+  GSError ret = utils->Remove(psurface1->GetUniqueId());
+  ASSERT_EQ(ret, OHOS::GSERROR_OK);
+
+  ret = utils->Remove(psurface1->GetUniqueId());
+  ASSERT_EQ(ret, SURFACE_ERROR_INVALID_OPERATING);
 }
-}
+} // namespace OHOS::Rosen

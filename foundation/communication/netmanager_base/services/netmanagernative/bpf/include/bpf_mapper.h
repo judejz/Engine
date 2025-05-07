@@ -17,13 +17,8 @@
 #define CONNECTIVITY_EXT_BPF_MAPPER_H
 
 #include <cerrno>
-#include <linux/bpf.h>
-#include <linux/unistd.h>
 #include <cstdint>
 #include <fcntl.h>
-#include <sys/stat.h>
-#include <string>
-#include <unistd.h>
 #include <functional>
 #include <linux/bpf.h>
 #include <linux/if_ether.h>

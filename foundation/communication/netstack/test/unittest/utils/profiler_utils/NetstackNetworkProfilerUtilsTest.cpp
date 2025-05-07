@@ -38,142 +38,149 @@ static constexpr const double REQUEST_DNS_TIME = 10;
 
 class MockNetworkMessage : public INetworkMessage {
 public:
-    MockNetworkMessage() = delete;
+  MockNetworkMessage() = delete;
 
-    MockNetworkMessage(std::string requestId, CURL *handle)
-    {
-        requestId_ = requestId;
-        requestBeginTime_ = 0;
-        handle_ = handle;
-    }
+  MockNetworkMessage(std::string requestId, CURL *handle) {
+    requestId_ = requestId;
+    requestBeginTime_ = 0;
+    handle_ = handle;
+  }
 
-    ~MockNetworkMessage() override;
+  ~MockNetworkMessage() override;
 
-    DfxMessage Parse() override;
+  DfxMessage Parse() override;
 
 private:
-    CURL *handle_ = nullptr;
+  CURL *handle_ = nullptr;
 };
 
 MockNetworkMessage::~MockNetworkMessage() = default;
 
-DfxMessage MockNetworkMessage::Parse()
-{
-    DfxMessage msg{};
-    msg.requestId_ = requestId_;
-    msg.requestBeginTime_ = requestBeginTime_;
-    uint32_t ret = 0;
-    ret = GetIpAddressFromCurlHandle(msg.responseIpAddress_, handle_);
-    if (ret == 0) {
-        msg.responseIpAddress_ = REQUEST_IP_ADDRESS;
-    }
-    ret = GetEffectiveUrlFromCurlHandle(msg.responseEffectiveUrl_, handle_);
-    if (ret != 0) {
-        msg.responseEffectiveUrl_ = REQUEST_STRING;
-    }
-    ret = GetHttpVersionFromCurlHandle(msg.responseHttpVersion_, handle_);
-    if (ret == 0) {
-        msg.responseHttpVersion_ = HTTP_VERSION_2;
-    }
-    TimeInfo timeInfo{};
-    ret = GetTimeInfoFromCurlHandle(timeInfo, handle_);
-    if (ret == 0) {
-        msg.dnsEndTime_ = REQUEST_DNS_TIME;
-    }
-    msg.responseReasonPhrase_ = GetReasonParse(REQUEST_HEADERS);
-    return msg;
+DfxMessage MockNetworkMessage::Parse() {
+  DfxMessage msg{};
+  msg.requestId_ = requestId_;
+  msg.requestBeginTime_ = requestBeginTime_;
+  uint32_t ret = 0;
+  ret = GetIpAddressFromCurlHandle(msg.responseIpAddress_, handle_);
+  if (ret == 0) {
+    msg.responseIpAddress_ = REQUEST_IP_ADDRESS;
+  }
+  ret = GetEffectiveUrlFromCurlHandle(msg.responseEffectiveUrl_, handle_);
+  if (ret != 0) {
+    msg.responseEffectiveUrl_ = REQUEST_STRING;
+  }
+  ret = GetHttpVersionFromCurlHandle(msg.responseHttpVersion_, handle_);
+  if (ret == 0) {
+    msg.responseHttpVersion_ = HTTP_VERSION_2;
+  }
+  TimeInfo timeInfo{};
+  ret = GetTimeInfoFromCurlHandle(timeInfo, handle_);
+  if (ret == 0) {
+    msg.dnsEndTime_ = REQUEST_DNS_TIME;
+  }
+  msg.responseReasonPhrase_ = GetReasonParse(REQUEST_HEADERS);
+  return msg;
 }
 
-CURL *GetCurlHandle()
-{
-    CURL *handle = curl_easy_init();
-    curl_easy_setopt(handle, CURLOPT_URL, REQUEST_URL);
-    curl_easy_setopt(handle, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_2_0);
-    return handle;
+CURL *GetCurlHandle() {
+  CURL *handle = curl_easy_init();
+  curl_easy_setopt(handle, CURLOPT_URL, REQUEST_URL);
+  curl_easy_setopt(handle, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_2_0);
+  return handle;
 }
-}
+} // namespace
 
 class NetStackNetworkProfilerUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
+  static void SetUpTestCase() {}
 
-    static void TearDownTestCase() {}
+  static void TearDownTestCase() {}
 
-    virtual void SetUp() {}
+  virtual void SetUp() {}
 
-    virtual void TearDown() {}
+  virtual void TearDown() {}
 };
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, INetworkMessageTest001, TestSize.Level2) {
-    MockNetworkMessage mockInstance(REQUEST_ID, GetCurlHandle());
-    mockInstance.SetRequestBeginTime(REQUEST_BEGIN_TIME);
-    DfxMessage msg = mockInstance.Parse();
-    EXPECT_EQ(msg.requestId_, REQUEST_ID);
-    EXPECT_EQ(msg.requestBeginTime_, REQUEST_BEGIN_TIME);
-    EXPECT_EQ(msg.responseIpAddress_, REQUEST_IP_ADDRESS);
-    EXPECT_EQ(msg.responseHttpVersion_, HTTP_VERSION_2);
-    EXPECT_NE(msg.responseEffectiveUrl_, REQUEST_STRING);
-    EXPECT_EQ(msg.dnsEndTime_, REQUEST_DNS_TIME);
-    EXPECT_EQ(msg.responseReasonPhrase_, REQUEST_REASON_PARSE);
+HWTEST_F(NetStackNetworkProfilerUtilsTest, INetworkMessageTest001,
+         TestSize.Level2) {
+  MockNetworkMessage mockInstance(REQUEST_ID, GetCurlHandle());
+  mockInstance.SetRequestBeginTime(REQUEST_BEGIN_TIME);
+  DfxMessage msg = mockInstance.Parse();
+  EXPECT_EQ(msg.requestId_, REQUEST_ID);
+  EXPECT_EQ(msg.requestBeginTime_, REQUEST_BEGIN_TIME);
+  EXPECT_EQ(msg.responseIpAddress_, REQUEST_IP_ADDRESS);
+  EXPECT_EQ(msg.responseHttpVersion_, HTTP_VERSION_2);
+  EXPECT_NE(msg.responseEffectiveUrl_, REQUEST_STRING);
+  EXPECT_EQ(msg.dnsEndTime_, REQUEST_DNS_TIME);
+  EXPECT_EQ(msg.responseReasonPhrase_, REQUEST_REASON_PARSE);
 }
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest001, TestSize.Level2) {
-    Http::HttpRequestOptions request{};
-    Http::HttpResponse response{};
-    {
-        HttpNetworkMessage httpMsg(REQUEST_ID, request, response, GetCurlHandle());
-        DfxMessage dfxMsg = httpMsg.Parse();
-        EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
-    }
-}
-
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest002, TestSize.Level2) {
-    Http::HttpRequestOptions request{};
-    Http::HttpResponse response{};
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest001,
+         TestSize.Level2) {
+  Http::HttpRequestOptions request{};
+  Http::HttpResponse response{};
+  {
     HttpNetworkMessage httpMsg(REQUEST_ID, request, response, GetCurlHandle());
     DfxMessage dfxMsg = httpMsg.Parse();
     EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
-    EXPECT_EQ(dfxMsg.requestBeginTime_, 0);
+  }
 }
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest003, TestSize.Level2) {
-    Http::HttpRequestOptions request{};
-    Http::HttpResponse response{};
-    HttpNetworkMessage httpMsg(REQUEST_ID, request, response, nullptr);
-    DfxMessage dfxMsg = httpMsg.Parse();
-    EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
-    EXPECT_EQ(dfxMsg.requestBeginTime_, 0);
-    EXPECT_EQ(dfxMsg.dnsEndTime_, 0);
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest002,
+         TestSize.Level2) {
+  Http::HttpRequestOptions request{};
+  Http::HttpResponse response{};
+  HttpNetworkMessage httpMsg(REQUEST_ID, request, response, GetCurlHandle());
+  DfxMessage dfxMsg = httpMsg.Parse();
+  EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
+  EXPECT_EQ(dfxMsg.requestBeginTime_, 0);
 }
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest001, TestSize.Level2) {
-    HttpClient::HttpClientRequest request{};
-    HttpClient::HttpClientResponse response{};
-    {
-        HttpClientNetworkMessage httpClientMsg(REQUEST_ID, request, response, GetCurlHandle());
-        DfxMessage dfxMsg = httpClientMsg.Parse();
-        EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
-    }
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest003,
+         TestSize.Level2) {
+  Http::HttpRequestOptions request{};
+  Http::HttpResponse response{};
+  HttpNetworkMessage httpMsg(REQUEST_ID, request, response, nullptr);
+  DfxMessage dfxMsg = httpMsg.Parse();
+  EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
+  EXPECT_EQ(dfxMsg.requestBeginTime_, 0);
+  EXPECT_EQ(dfxMsg.dnsEndTime_, 0);
 }
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest002, TestSize.Level2) {
-    HttpClient::HttpClientRequest request{};
-    HttpClient::HttpClientResponse response{};
-    HttpClientNetworkMessage httpClientMsg(REQUEST_ID, request, response, GetCurlHandle());
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest001,
+         TestSize.Level2) {
+  HttpClient::HttpClientRequest request{};
+  HttpClient::HttpClientResponse response{};
+  {
+    HttpClientNetworkMessage httpClientMsg(REQUEST_ID, request, response,
+                                           GetCurlHandle());
     DfxMessage dfxMsg = httpClientMsg.Parse();
     EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
-    EXPECT_EQ(dfxMsg.requestBeginTime_, 0);
+  }
 }
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest003, TestSize.Level2) {
-    HttpClient::HttpClientRequest request{};
-    HttpClient::HttpClientResponse response{};
-    HttpClientNetworkMessage httpClientMsg(REQUEST_ID, request, response, nullptr);
-    DfxMessage dfxMsg = httpClientMsg.Parse();
-    EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
-    EXPECT_EQ(dfxMsg.requestBeginTime_, 0);
-    EXPECT_EQ(dfxMsg.dnsEndTime_, 0);
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest002,
+         TestSize.Level2) {
+  HttpClient::HttpClientRequest request{};
+  HttpClient::HttpClientResponse response{};
+  HttpClientNetworkMessage httpClientMsg(REQUEST_ID, request, response,
+                                         GetCurlHandle());
+  DfxMessage dfxMsg = httpClientMsg.Parse();
+  EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
+  EXPECT_EQ(dfxMsg.requestBeginTime_, 0);
 }
+
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest003,
+         TestSize.Level2) {
+  HttpClient::HttpClientRequest request{};
+  HttpClient::HttpClientResponse response{};
+  HttpClientNetworkMessage httpClientMsg(REQUEST_ID, request, response,
+                                         nullptr);
+  DfxMessage dfxMsg = httpClientMsg.Parse();
+  EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
+  EXPECT_EQ(dfxMsg.requestBeginTime_, 0);
+  EXPECT_EQ(dfxMsg.dnsEndTime_, 0);
 }
-}
+} // namespace NetStack
+} // namespace OHOS
 #endif

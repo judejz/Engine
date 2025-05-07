@@ -26,12 +26,13 @@ namespace NetManagerStandard {
 class INetDetectionCallback : public IRemoteBroker {
 public:
     virtual ~INetDetectionCallback() = default;
+
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetDetectionCallback");
 
 public:
-    virtual int32_t OnNetDetectionResultChanged(
-        NetDetectionResultCode detectionResult, const std::string &urlRedirect) = 0;
+    virtual int32_t OnNetDetectionResultChanged(NetDetectionResultCode detectionResult,
+                                                const std::string &urlRedirect) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

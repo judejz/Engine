@@ -28,7 +28,7 @@ constexpr int32_t OPINC_ROOT_TOTAL_MAX = 1;
 constexpr int32_t OPINC_CACHE_HEIGHT_THRESHOLD = 2720;
 constexpr int32_t OPINC_CACHE_WIDTH_MAX = 1460;
 constexpr int32_t OPINC_CACHE_SIZE_MAX = 1314000;
-}
+} // namespace
 
 bool RSRenderNodeDrawable::ShouldPaint() const
 {
@@ -50,8 +50,8 @@ bool RSRenderNodeDrawable::IsAutoCacheDebugEnable()
     return RSSystemProperties::GetAutoCacheDebugEnabled() && RSSystemProperties::IsDdgrOpincEnable();
 }
 
-void RSRenderNodeDrawable::OpincCalculateBefore(Drawing::Canvas& canvas,
-    const RSRenderParams& params, bool& isOpincDropNodeExt)
+void RSRenderNodeDrawable::OpincCalculateBefore(
+    Drawing::Canvas& canvas, const RSRenderParams& params, bool& isOpincDropNodeExt)
 {
     isOpincDropNodeExtTemp_ = isOpincDropNodeExt;
     isOpincCaculateStart_ = false;
@@ -65,8 +65,7 @@ void RSRenderNodeDrawable::OpincCalculateAfter(Drawing::Canvas& canvas, bool& is
 {
     if (isOpincCaculateStart_) {
         isOpincCaculateStart_ = false;
-        auto localBound =
-            Drawing::Rect(0.f, 0.f, (float)(OPINC_CACHE_WIDTH_MAX), (float)OPINC_CACHE_HEIGHT_THRESHOLD);
+        auto localBound = Drawing::Rect(0.f, 0.f, (float)(OPINC_CACHE_WIDTH_MAX), (float)OPINC_CACHE_HEIGHT_THRESHOLD);
         auto drawAreaTemp = canvas.OpCalculateAfter(localBound);
         isDrawAreaEnable_ = DrawAreaEnableState::DRAW_AREA_DISABLE;
         opCanCache_ = false;
@@ -122,13 +121,13 @@ void RSRenderNodeDrawable::DrawableCacheStateReset(RSRenderParams& params)
 bool RSRenderNodeDrawable::IsOpListDrawAreaEnable()
 {
     return (rootNodeStragyType_ == NodeStrategyType::OPINC_AUTOCACHE) &&
-        (recordState_ == NodeRecordState::RECORD_CALCULATE);
+           (recordState_ == NodeRecordState::RECORD_CALCULATE);
 }
 
 bool RSRenderNodeDrawable::IsTranslate(Drawing::Matrix& mat)
 {
     return (mat.Get(Drawing::Matrix::SCALE_X) == 1.0f) && (mat.Get(Drawing::Matrix::SCALE_Y) == 1.0f) &&
-        (mat.Get(Drawing::Matrix::SKEW_X) == 0.0f) && (mat.Get(Drawing::Matrix::SKEW_Y) == 0.0f);
+           (mat.Get(Drawing::Matrix::SKEW_X) == 0.0f) && (mat.Get(Drawing::Matrix::SKEW_Y) == 0.0f);
 }
 
 void RSRenderNodeDrawable::NodeCacheStateDisable()
@@ -143,12 +142,11 @@ void RSRenderNodeDrawable::NodeCacheStateDisable()
     }
 }
 
-bool RSRenderNodeDrawable::BeforeDrawCacheProcessChildNode(NodeStrategyType& cacheStragy,
-    RSRenderParams& params)
+bool RSRenderNodeDrawable::BeforeDrawCacheProcessChildNode(NodeStrategyType& cacheStragy, RSRenderParams& params)
 {
 #ifdef DDGR_ENABLE_FEATURE_OPINC_DFX
-    RS_TRACE_NAME_FMT("BeforeDrawCacheProcessChildNode cs:%d rs:%d csBak:%d",
-        cacheStragy, recordState_, temNodeStragyType_);
+    RS_TRACE_NAME_FMT(
+        "BeforeDrawCacheProcessChildNode cs:%d rs:%d csBak:%d", cacheStragy, recordState_, temNodeStragyType_);
 #endif
     // find root node
     if (cacheStragy != NodeStrategyType::CACHE_NONE || !params.OpincGetRootFlag()) {
@@ -164,8 +162,8 @@ bool RSRenderNodeDrawable::BeforeDrawCacheProcessChildNode(NodeStrategyType& cac
     return true;
 }
 
-void RSRenderNodeDrawable::BeforeDrawCacheFindRootNode(Drawing::Canvas& canvas,
-    const RSRenderParams& params, bool& isOpincDropNodeExt)
+void RSRenderNodeDrawable::BeforeDrawCacheFindRootNode(
+    Drawing::Canvas& canvas, const RSRenderParams& params, bool& isOpincDropNodeExt)
 {
     if (IsOpincRealDrawCacheEnable() && !params.OpincGetRootFlag()) {
         return;
@@ -176,8 +174,7 @@ void RSRenderNodeDrawable::BeforeDrawCacheFindRootNode(Drawing::Canvas& canvas,
         return;
     }
     auto isOffscreen = (canvas.GetCacheType() == RSPaintFilterCanvas::CacheType::OFFSCREEN);
-    if (!isOffscreen &&
-        size.y_ > BITMAP_CACHE_SIZE_MIN && size.x_ > BITMAP_CACHE_SIZE_MIN &&
+    if (!isOffscreen && size.y_ > BITMAP_CACHE_SIZE_MIN && size.x_ > BITMAP_CACHE_SIZE_MIN &&
         size.x_ * size.y_ < OPINC_CACHE_SIZE_MAX) {
         recordState_ = NodeRecordState::RECORD_CALCULATE;
         rootNodeStragyType_ = NodeStrategyType::OPINC_AUTOCACHE;
@@ -188,8 +185,8 @@ void RSRenderNodeDrawable::BeforeDrawCacheFindRootNode(Drawing::Canvas& canvas,
 #endif
 }
 
-void RSRenderNodeDrawable::BeforeDrawCache(NodeStrategyType& cacheStragy,
-    Drawing::Canvas& canvas, RSRenderParams& params, bool& isOpincDropNodeExt)
+void RSRenderNodeDrawable::BeforeDrawCache(
+    NodeStrategyType& cacheStragy, Drawing::Canvas& canvas, RSRenderParams& params, bool& isOpincDropNodeExt)
 {
     if (!autoCacheEnable_) {
         return;
@@ -220,8 +217,8 @@ void RSRenderNodeDrawable::BeforeDrawCache(NodeStrategyType& cacheStragy,
     OpincCalculateBefore(canvas, params, isOpincDropNodeExt);
 }
 
-void RSRenderNodeDrawable::AfterDrawCache(NodeStrategyType& cacheStragy,
-    Drawing::Canvas& canvas, RSRenderParams& params, bool& isOpincDropNodeExt, int& opincRootTotalCount)
+void RSRenderNodeDrawable::AfterDrawCache(NodeStrategyType& cacheStragy, Drawing::Canvas& canvas,
+    RSRenderParams& params, bool& isOpincDropNodeExt, int& opincRootTotalCount)
 {
     if (!autoCacheEnable_) {
         return;
@@ -242,7 +239,7 @@ void RSRenderNodeDrawable::AfterDrawCache(NodeStrategyType& cacheStragy,
             }
         }
     } else if (rootNodeStragyType_ == NodeStrategyType::OPINC_AUTOCACHE &&
-        recordState_ == NodeRecordState::RECORD_CACHING) {
+               recordState_ == NodeRecordState::RECORD_CACHING) {
         if ((opincRootTotalCount < OPINC_ROOT_TOTAL_MAX) && (!OpincGetCachedMark())) {
             opincRootTotalCount++;
             isOpincMarkCached_ = true;
@@ -274,8 +271,8 @@ bool RSRenderNodeDrawable::DrawAutoCache(RSPaintFilterCanvas& canvas, Drawing::I
     return true;
 }
 
-void RSRenderNodeDrawable::DrawAutoCacheDfx(RSPaintFilterCanvas& canvas,
-    std::vector<std::pair<RectI, std::string>>& autoCacheRenderNodeInfos)
+void RSRenderNodeDrawable::DrawAutoCacheDfx(
+    RSPaintFilterCanvas& canvas, std::vector<std::pair<RectI, std::string>>& autoCacheRenderNodeInfos)
 {
 #ifdef DDGR_ENABLE_FEATURE_OPINC_DFX
     if (!IsAutoCacheDebugEnable()) {
@@ -305,15 +302,13 @@ void RSRenderNodeDrawable::DrawAutoCacheDfx(RSPaintFilterCanvas& canvas,
     }
     Drawing::Rect dst;
     canvas.GetTotalMatrix().MapRect(dst, opListDrawAreas_.GetOpInfo().unionRect);
-    RectI dfxRect(static_cast<int>(dst.GetLeft()), static_cast<int>(dst.GetTop()),
-        static_cast<int>(dst.GetWidth()), static_cast<int>(dst.GetHeight()));
+    RectI dfxRect(static_cast<int>(dst.GetLeft()), static_cast<int>(dst.GetTop()), static_cast<int>(dst.GetWidth()),
+        static_cast<int>(dst.GetHeight()));
     auto& info = opListDrawAreas_.GetOpInfo();
-    std::string extra =
-        "Re:" + std::to_string(reuseCount_) +
-        " S:" + (rootNodeStragyType_ == NodeStrategyType::OPINC_AUTOCACHE ? "img" : "op") +
-        " Op" + std::to_string(info.num) +
-        " Pe" + std::to_string(info.percent);
-    autoCacheRenderNodeInfos.push_back({dfxRect, extra});
+    std::string extra = "Re:" + std::to_string(reuseCount_) +
+                        " S:" + (rootNodeStragyType_ == NodeStrategyType::OPINC_AUTOCACHE ? "img" : "op") + " Op" +
+                        std::to_string(info.num) + " Pe" + std::to_string(info.percent);
+    autoCacheRenderNodeInfos.push_back({ dfxRect, extra });
 #endif
 }
 
@@ -327,16 +322,14 @@ std::string RSRenderNodeDrawable::GetNodeDebugInfo()
         return ret;
     }
     auto& unionRect = opListDrawAreas_.GetOpInfo().unionRect;
-    AppendFormat(ret, "%llx, rootF:%d record:%d rootS:%d opCan:%d isRD:%d",
-        params->GetId(), params->OpincGetRootFlag(),
+    AppendFormat(ret, "%llx, rootF:%d record:%d rootS:%d opCan:%d isRD:%d", params->GetId(), params->OpincGetRootFlag(),
         recordState_, rootNodeStragyType_, opCanCache_, isDrawAreaEnable_);
     auto& info = opListDrawAreas_.GetOpInfo();
     AppendFormat(ret, " opNum%d", info.num, info.percent);
     auto bounds = params->GetBounds();
-    AppendFormat(ret, ", rr{%.1f %.1f %.1f %.1f}",
-        0.f, 0.f, bounds.GetWidth(), bounds.GetHeight());
-    AppendFormat(ret, ", ur{%.1f %.1f %.1f %.1f}",
-        unionRect.GetLeft(), unionRect.GetTop(), unionRect.GetWidth(), unionRect.GetHeight());
+    AppendFormat(ret, ", rr{%.1f %.1f %.1f %.1f}", 0.f, 0.f, bounds.GetWidth(), bounds.GetHeight());
+    AppendFormat(ret, ", ur{%.1f %.1f %.1f %.1f}", unionRect.GetLeft(), unionRect.GetTop(), unionRect.GetWidth(),
+        unionRect.GetHeight());
 #endif
     return ret;
 }

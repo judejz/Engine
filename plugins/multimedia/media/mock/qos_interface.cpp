@@ -16,13 +16,12 @@
 #ifndef GNU_SOURCE
 #define GNU_SOURCE
 #endif
-#include <cstdio>
-#include <unistd.h>
-#include <sys/ioctl.h>
-#include <fcntl.h>
-#include <unistd.h>
-
 #include "../include/qos_interface.h"
+
+#include <cstdio>
+#include <fcntl.h>
+#include <sys/ioctl.h>
+#include <unistd.h>
 
 static int TrivalOpenQosCtrlNode(void)
 {
@@ -86,7 +85,7 @@ int QosLeaveForOther(int tid)
     return ret;
 }
 
-int QosGetForOther(int tid, int &level)
+int QosGetForOther(int tid, int& level)
 {
     int fd;
     int ret = 0;

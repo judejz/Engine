@@ -22,80 +22,99 @@
 
 namespace panda::ecmascript {
 void JSSharedMap::Set(JSThread *thread, const JSHandle<JSSharedMap> &map,
-                      const JSHandle<JSTaggedValue> &key, const JSHandle<JSTaggedValue> &value)
-{
-    if (!key->IsSharedType() || !value->IsSharedType()) {
-        auto error = containers::ContainerError::BusinessError(thread, containers::ErrorFlag::TYPE_ERROR,
-                                                               "Parameter error. Only accept sendable value.");
-        THROW_NEW_ERROR_AND_RETURN(thread, error);
-    }
-    [[maybe_unused]] ConcurrentApiScope<JSSharedMap, ModType::WRITE> scope(thread,
-        JSHandle<JSTaggedValue>::Cast(map));
-    RETURN_IF_ABRUPT_COMPLETION(thread);
+                      const JSHandle<JSTaggedValue> &key,
+                      const JSHandle<JSTaggedValue> &value) {
+  if (!key->IsSharedType() || !value->IsSharedType()) {
+    auto error = containers::ContainerError::BusinessError(
+        thread, containers::ErrorFlag::TYPE_ERROR,
+        "Parameter error. Only accept sendable value.");
+    THROW_NEW_ERROR_AND_RETURN(thread, error);
+  }
+  [[maybe_unused]] ConcurrentApiScope<JSSharedMap, ModType::WRITE> scope(
+      thread, JSHandle<JSTaggedValue>::Cast(map));
+  RETURN_IF_ABRUPT_COMPLETION(thread);
 
-    JSHandle<LinkedHashMap> mapHandle(thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
-    JSHandle<LinkedHashMap> newMap = LinkedHashMap::Set(thread, mapHandle, key, value);
-    map->SetLinkedMap(thread, newMap);
+  JSHandle<LinkedHashMap> mapHandle(
+      thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
+  JSHandle<LinkedHashMap> newMap =
+      LinkedHashMap::Set(thread, mapHandle, key, value);
+  map->SetLinkedMap(thread, newMap);
 }
 
-bool JSSharedMap::Delete(JSThread *thread, const JSHandle<JSSharedMap> &map, const JSHandle<JSTaggedValue> &key)
-{
-    [[maybe_unused]] ConcurrentApiScope<JSSharedMap, ModType::WRITE> scope(thread,
-        JSHandle<JSTaggedValue>::Cast(map));
-    RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, false);
-    JSHandle<LinkedHashMap> mapHandle(thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
-    int entry = mapHandle->FindElement(thread, key.GetTaggedValue());
-    if (entry == -1) {
-        return false;
-    }
-    mapHandle->RemoveEntry(thread, entry);
-    return true;
+bool JSSharedMap::Delete(JSThread *thread, const JSHandle<JSSharedMap> &map,
+                         const JSHandle<JSTaggedValue> &key) {
+  [[maybe_unused]] ConcurrentApiScope<JSSharedMap, ModType::WRITE> scope(
+      thread, JSHandle<JSTaggedValue>::Cast(map));
+  RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, false);
+  JSHandle<LinkedHashMap> mapHandle(
+      thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
+  int entry = mapHandle->FindElement(thread, key.GetTaggedValue());
+  if (entry == -1) {
+    return false;
+  }
+  mapHandle->RemoveEntry(thread, entry);
+  return true;
 }
 
-void JSSharedMap::Clear(JSThread *thread, const JSHandle<JSSharedMap> &map)
-{
-    [[maybe_unused]] ConcurrentApiScope<JSSharedMap, ModType::WRITE> scope(thread,
-        JSHandle<JSTaggedValue>::Cast(map));
-    RETURN_IF_ABRUPT_COMPLETION(thread);
-    JSHandle<LinkedHashMap> mapHandle(thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
-    JSHandle<LinkedHashMap> newMap = LinkedHashMap::Clear(thread, mapHandle);
-    map->SetLinkedMap(thread, newMap);
+void JSSharedMap::Clear(JSThread *thread, const JSHandle<JSSharedMap> &map) {
+  [[maybe_unused]] ConcurrentApiScope<JSSharedMap, ModType::WRITE> scope(
+      thread, JSHandle<JSTaggedValue>::Cast(map));
+  RETURN_IF_ABRUPT_COMPLETION(thread);
+  JSHandle<LinkedHashMap> mapHandle(
+      thread, LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject()));
+  JSHandle<LinkedHashMap> newMap = LinkedHashMap::Clear(thread, mapHandle);
+  map->SetLinkedMap(thread, newMap);
 }
 
-bool JSSharedMap::Has(JSThread *thread, const JSHandle<JSSharedMap> &map, JSTaggedValue key)
-{
-    [[maybe_unused]] ConcurrentApiScope<JSSharedMap> scope(thread, JSHandle<JSTaggedValue>::Cast(map));
-    RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, false);
-    return LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject())->Has(thread, key);
+bool JSSharedMap::Has(JSThread *thread, const JSHandle<JSSharedMap> &map,
+                      JSTaggedValue key) {
+  [[maybe_unused]] ConcurrentApiScope<JSSharedMap> scope(
+      thread, JSHandle<JSTaggedValue>::Cast(map));
+  RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, false);
+  return LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject())
+      ->Has(thread, key);
 }
 
-JSTaggedValue JSSharedMap::Get(JSThread *thread, const JSHandle<JSSharedMap> &map, JSTaggedValue key)
-{
-    [[maybe_unused]] ConcurrentApiScope<JSSharedMap> scope(thread, JSHandle<JSTaggedValue>::Cast(map));
-    RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, JSTaggedValue::Undefined());
-    return LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject())->Get(thread, key);
+JSTaggedValue JSSharedMap::Get(JSThread *thread,
+                               const JSHandle<JSSharedMap> &map,
+                               JSTaggedValue key) {
+  [[maybe_unused]] ConcurrentApiScope<JSSharedMap> scope(
+      thread, JSHandle<JSTaggedValue>::Cast(map));
+  RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, JSTaggedValue::Undefined());
+  return LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject())
+      ->Get(thread, key);
 }
 
-uint32_t JSSharedMap::GetSize(JSThread *thread, const JSHandle<JSSharedMap> &map)
-{
-    [[maybe_unused]] ConcurrentApiScope<JSSharedMap> scope(thread, JSHandle<JSTaggedValue>::Cast(map));
-    RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, 0);
-    return LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject())->NumberOfElements();
+uint32_t JSSharedMap::GetSize(JSThread *thread,
+                              const JSHandle<JSSharedMap> &map) {
+  [[maybe_unused]] ConcurrentApiScope<JSSharedMap> scope(
+      thread, JSHandle<JSTaggedValue>::Cast(map));
+  RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, 0);
+  return LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject())
+      ->NumberOfElements();
 }
 
-JSTaggedValue JSSharedMap::GetKey(JSThread *thread, const JSHandle<JSSharedMap> &map, uint32_t entry)
-{
-    [[maybe_unused]] ConcurrentApiScope<JSSharedMap> scope(thread, JSHandle<JSTaggedValue>::Cast(map));
-    ASSERT_PRINT(entry >= 0 && entry < GetSize(thread, map), "entry must be non-negative integer less than capacity");
-    RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, JSTaggedValue::Undefined());
-    return LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject())->GetKey(entry);
+JSTaggedValue JSSharedMap::GetKey(JSThread *thread,
+                                  const JSHandle<JSSharedMap> &map,
+                                  uint32_t entry) {
+  [[maybe_unused]] ConcurrentApiScope<JSSharedMap> scope(
+      thread, JSHandle<JSTaggedValue>::Cast(map));
+  ASSERT_PRINT(entry >= 0 && entry < GetSize(thread, map),
+               "entry must be non-negative integer less than capacity");
+  RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, JSTaggedValue::Undefined());
+  return LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject())
+      ->GetKey(entry);
 }
 
-JSTaggedValue JSSharedMap::GetValue(JSThread *thread, const JSHandle<JSSharedMap> &map, uint32_t entry)
-{
-    [[maybe_unused]] ConcurrentApiScope<JSSharedMap> scope(thread, JSHandle<JSTaggedValue>::Cast(map));
-    ASSERT_PRINT(entry >= 0 && entry < GetSize(thread, map), "entry must be non-negative integer less than capacity");
-    RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, JSTaggedValue::Undefined());
-    return LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject())->GetValue(entry);
+JSTaggedValue JSSharedMap::GetValue(JSThread *thread,
+                                    const JSHandle<JSSharedMap> &map,
+                                    uint32_t entry) {
+  [[maybe_unused]] ConcurrentApiScope<JSSharedMap> scope(
+      thread, JSHandle<JSTaggedValue>::Cast(map));
+  ASSERT_PRINT(entry >= 0 && entry < GetSize(thread, map),
+               "entry must be non-negative integer less than capacity");
+  RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, JSTaggedValue::Undefined());
+  return LinkedHashMap::Cast(map->GetLinkedMap().GetTaggedObject())
+      ->GetValue(entry);
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

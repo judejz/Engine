@@ -111,10 +111,8 @@ shared_ptr<JsValue> AppSetImageCacheCount(const shared_ptr<JsRuntime>& runtime, 
     return runtime->NewNull();
 }
 
-shared_ptr<JsValue> AppSetImageRawDataCacheSize(
-    const shared_ptr<JsRuntime>& runtime,
-    const shared_ptr<JsValue>& thisObj,
-    const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
+shared_ptr<JsValue> AppSetImageRawDataCacheSize(const shared_ptr<JsRuntime>& runtime,
+    const shared_ptr<JsValue>& thisObj, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
 {
     auto container = Container::Current();
     if (!container) {

@@ -21,49 +21,52 @@
 #include "ecmascript/js_promise.h"
 
 namespace panda::ecmascript::builtins {
-JSTaggedValue BuiltinsAsyncIterator::AsyncIteratorConstructor([[maybe_unused]] EcmaRuntimeCallInfo *argv)
-{
-    BUILTINS_API_TRACE(argv->GetThread(), AsyncIterator, Constructor);
-    return JSTaggedValue::Undefined();
+JSTaggedValue BuiltinsAsyncIterator::AsyncIteratorConstructor(
+    [[maybe_unused]] EcmaRuntimeCallInfo *argv) {
+  BUILTINS_API_TRACE(argv->GetThread(), AsyncIterator, Constructor);
+  return JSTaggedValue::Undefined();
 }
 
-JSTaggedValue BuiltinsAsyncIterator::Next([[maybe_unused]] EcmaRuntimeCallInfo *argv)
-{
-    BUILTINS_API_TRACE(argv->GetThread(), AsyncIterator, Next);
-    return JSTaggedValue::Undefined();
+JSTaggedValue
+BuiltinsAsyncIterator::Next([[maybe_unused]] EcmaRuntimeCallInfo *argv) {
+  BUILTINS_API_TRACE(argv->GetThread(), AsyncIterator, Next);
+  return JSTaggedValue::Undefined();
 }
 
-JSTaggedValue BuiltinsAsyncIterator::Throw([[maybe_unused]] EcmaRuntimeCallInfo *argv)
-{
-    BUILTINS_API_TRACE(argv->GetThread(), AsyncIterator, Throw);
-    return JSTaggedValue::Undefined();
+JSTaggedValue
+BuiltinsAsyncIterator::Throw([[maybe_unused]] EcmaRuntimeCallInfo *argv) {
+  BUILTINS_API_TRACE(argv->GetThread(), AsyncIterator, Throw);
+  return JSTaggedValue::Undefined();
 }
 
-JSTaggedValue BuiltinsAsyncIterator::Return(EcmaRuntimeCallInfo *argv)
-{
-    JSThread *thread = argv->GetThread();
-    BUILTINS_API_TRACE(thread, AsyncIterator, Return);
-    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
-    JSHandle<JSTaggedValue> promiseFunc = env->GetPromiseFunction();
-    JSHandle<JSTaggedValue> value = GetCallArg(argv, 0);
-    JSHandle<PromiseCapability> pcap = JSPromise::NewPromiseCapability(thread, promiseFunc);
-    RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
-    JSHandle<JSObject> iterResult = JSIterator::CreateIterResultObject(thread, value, true);
-    JSHandle<JSTaggedValue> iterResultVal(iterResult);
-    JSHandle<JSTaggedValue> resolve(thread, pcap->GetResolve());
-    JSHandle<JSTaggedValue> undefined = thread->GlobalConstants()->GetHandledUndefined();
-    EcmaRuntimeCallInfo* info = EcmaInterpreter::NewRuntimeCallInfo(thread, resolve, undefined, undefined, 1);
-    RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
-    info->SetCallArg(iterResultVal.GetTaggedValue());
-    JSFunction::Call(info);
-    RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
-    return pcap->GetPromise();
+JSTaggedValue BuiltinsAsyncIterator::Return(EcmaRuntimeCallInfo *argv) {
+  JSThread *thread = argv->GetThread();
+  BUILTINS_API_TRACE(thread, AsyncIterator, Return);
+  JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  JSHandle<JSTaggedValue> promiseFunc = env->GetPromiseFunction();
+  JSHandle<JSTaggedValue> value = GetCallArg(argv, 0);
+  JSHandle<PromiseCapability> pcap =
+      JSPromise::NewPromiseCapability(thread, promiseFunc);
+  RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
+  JSHandle<JSObject> iterResult =
+      JSIterator::CreateIterResultObject(thread, value, true);
+  JSHandle<JSTaggedValue> iterResultVal(iterResult);
+  JSHandle<JSTaggedValue> resolve(thread, pcap->GetResolve());
+  JSHandle<JSTaggedValue> undefined =
+      thread->GlobalConstants()->GetHandledUndefined();
+  EcmaRuntimeCallInfo *info = EcmaInterpreter::NewRuntimeCallInfo(
+      thread, resolve, undefined, undefined, 1);
+  RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
+  info->SetCallArg(iterResultVal.GetTaggedValue());
+  JSFunction::Call(info);
+  RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
+  return pcap->GetPromise();
 }
 
-JSTaggedValue BuiltinsAsyncIterator::GetAsyncIteratorObj(EcmaRuntimeCallInfo *argv)
-{
-    BUILTINS_API_TRACE(argv->GetThread(), AsyncIterator, GetObj);
-    return base::BuiltinsBase::GetThis(argv).GetTaggedValue();
+JSTaggedValue
+BuiltinsAsyncIterator::GetAsyncIteratorObj(EcmaRuntimeCallInfo *argv) {
+  BUILTINS_API_TRACE(argv->GetThread(), AsyncIterator, GetObj);
+  return base::BuiltinsBase::GetThis(argv).GetTaggedValue();
 }
-}  // namespace panda::ecmascript::builtins
+} // namespace panda::ecmascript::builtins

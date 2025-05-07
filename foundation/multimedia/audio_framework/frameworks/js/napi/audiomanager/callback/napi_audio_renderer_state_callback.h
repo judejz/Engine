@@ -16,37 +16,39 @@
 #ifndef NAPI_AUDIO_RENDERER_STATE_CALLBACK_H
 #define NAPI_AUDIO_RENDERER_STATE_CALLBACK_H
 
-#include <uv.h>
+#include "audio_stream_manager.h"
+#include "audio_system_manager.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "napi_async_work.h"
-#include "audio_system_manager.h"
-#include "audio_stream_manager.h"
+#include <uv.h>
 
 namespace OHOS {
 namespace AudioStandard {
 class NapiAudioRendererStateCallback : public AudioRendererStateChangeCallback {
 public:
-    explicit NapiAudioRendererStateCallback(napi_env env);
-    virtual ~NapiAudioRendererStateCallback();
-    void SaveCallbackReference(napi_value args);
-    void RemoveCallbackReference();
-    void OnRendererStateChange(
-        const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) override;
+  explicit NapiAudioRendererStateCallback(napi_env env);
+  virtual ~NapiAudioRendererStateCallback();
+  void SaveCallbackReference(napi_value args);
+  void RemoveCallbackReference();
+  void OnRendererStateChange(
+      const std::vector<std::unique_ptr<AudioRendererChangeInfo>>
+          &audioRendererChangeInfos) override;
 
 private:
-    struct AudioRendererStateJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::vector<std::unique_ptr<AudioRendererChangeInfo>> changeInfos;
-    };
+  struct AudioRendererStateJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::vector<std::unique_ptr<AudioRendererChangeInfo>> changeInfos;
+  };
 
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
-    void OnJsCallbackRendererState(std::unique_ptr<AudioRendererStateJsCallback> &jsCb);
+  static void WorkCallbackInterruptDone(uv_work_t *work, int status);
+  void OnJsCallbackRendererState(
+      std::unique_ptr<AudioRendererStateJsCallback> &jsCb);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::shared_ptr<AutoRef> rendererStateCallback_ = nullptr;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::shared_ptr<AutoRef> rendererStateCallback_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_RENDERER_STATE_CALLBACK_H */

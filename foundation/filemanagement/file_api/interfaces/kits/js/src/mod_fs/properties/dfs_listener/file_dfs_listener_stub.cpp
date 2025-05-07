@@ -21,52 +21,51 @@ namespace FileManagement {
 namespace ModuleFileIO {
 using namespace FileManagement;
 namespace {
-    constexpr int NO_ERROR = 0;
-    constexpr int E_INVAL_ARG = 1;
+constexpr int NO_ERROR = 0;
+constexpr int E_INVAL_ARG = 1;
+} // namespace
+
+FileDfsListenerStub::FileDfsListenerStub() {
+  opToInterfaceMap_[static_cast<uint32_t>(
+      Storage::DistributedFile::FileDfsListenerInterfaceCode::
+          FILE_DFS_LISTENER_ON_STATUS)] = &FileDfsListenerStub::HandleOnStatus;
 }
 
-FileDfsListenerStub::FileDfsListenerStub()
-{
-    opToInterfaceMap_[static_cast<uint32_t>
-        (Storage::DistributedFile::FileDfsListenerInterfaceCode::FILE_DFS_LISTENER_ON_STATUS)] =
-        &FileDfsListenerStub::HandleOnStatus;
-}
-
-int32_t FileDfsListenerStub::OnRemoteRequest(uint32_t code,
-                                             MessageParcel &data,
+int32_t FileDfsListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
                                              MessageParcel &reply,
-                                             MessageOption &option)
-{
-    if (data.ReadInterfaceToken() != GetDescriptor()) {
-        return FILE_DFS_LISTENER_DESCRIPTOR_IS_EMPTY;
-    }
-    switch (code) {
-        case static_cast<uint32_t>(Storage::DistributedFile::FileDfsListenerInterfaceCode::FILE_DFS_LISTENER_ON_STATUS):
-            return HandleOnStatus(data, reply);
-        default:
-            HILOGE("Cannot response request %{public}d: unknown tranction", code);
-            return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-    }
+                                             MessageOption &option) {
+  if (data.ReadInterfaceToken() != GetDescriptor()) {
+    return FILE_DFS_LISTENER_DESCRIPTOR_IS_EMPTY;
+  }
+  switch (code) {
+  case static_cast<uint32_t>(
+      Storage::DistributedFile::FileDfsListenerInterfaceCode::
+          FILE_DFS_LISTENER_ON_STATUS):
+    return HandleOnStatus(data, reply);
+  default:
+    HILOGE("Cannot response request %{public}d: unknown tranction", code);
+    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  }
 }
 
-int32_t FileDfsListenerStub::HandleOnStatus(MessageParcel &data, MessageParcel &reply)
-{
-    std::string networkId;
-    if (!data.ReadString(networkId)) {
-        HILOGE("read networkId failed");
-        return E_INVAL_ARG;
-    }
-    int32_t status;
-    if (!data.ReadInt32(status)) {
-        HILOGE("read status failed");
-        return E_INVAL_ARG;
-    }
-    if (networkId.empty() || status < 0) {
-        HILOGE("Invalid arguments");
-        return E_INVAL_ARG;
-    }
-    OnStatus(networkId, status);
-    return NO_ERROR;
+int32_t FileDfsListenerStub::HandleOnStatus(MessageParcel &data,
+                                            MessageParcel &reply) {
+  std::string networkId;
+  if (!data.ReadString(networkId)) {
+    HILOGE("read networkId failed");
+    return E_INVAL_ARG;
+  }
+  int32_t status;
+  if (!data.ReadInt32(status)) {
+    HILOGE("read status failed");
+    return E_INVAL_ARG;
+  }
+  if (networkId.empty() || status < 0) {
+    HILOGE("Invalid arguments");
+    return E_INVAL_ARG;
+  }
+  OnStatus(networkId, status);
+  return NO_ERROR;
 }
 
 } // namespace ModuleFileIO

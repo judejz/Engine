@@ -13,22 +13,22 @@
  * limitations under the License.
  */
 
-
 #ifndef RAW_FORMAT_AGENT_H
 #define RAW_FORMAT_AGENT_H
 
-#include <cstdint>
 #include "abs_image_format_agent.h"
 #include "iosfwd"
 #include "plugin_class_base.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace ImagePlugin {
-class RawFormatAgent : public AbsImageFormatAgent, public OHOS::MultimediaPlugin::PluginClassBase {
+class RawFormatAgent : public AbsImageFormatAgent,
+                       public OHOS::MultimediaPlugin::PluginClassBase {
 public:
-    std::string GetFormatType() override;
-    uint32_t GetHeaderSize() override;
-    bool CheckFormat(const void *headerData, uint32_t dataSize) override;
+  std::string GetFormatType() override;
+  uint32_t GetHeaderSize() override;
+  bool CheckFormat(const void *headerData, uint32_t dataSize) override;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

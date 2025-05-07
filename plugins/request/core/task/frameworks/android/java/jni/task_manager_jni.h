@@ -24,9 +24,9 @@
 #include <vector>
 
 #include "constant.h"
+#include "i_upload_proxy.h"
 #include "inner_api/plugin_utils_inner.h"
 #include "plugin_utils.h"
-#include "i_upload_proxy.h"
 
 namespace OHOS::Plugin::Request {
 class TaskManagerJni final {
@@ -35,29 +35,29 @@ public:
     static bool Register(void* env);
 
     static void NativeInit(JNIEnv* env, jobject jobj);
-    static void OnRequestCallback(JNIEnv *env, jobject obj, jlong taskId, jstring type, jstring info);
-  
-    int64_t Create(const Config &config);
+    static void OnRequestCallback(JNIEnv* env, jobject obj, jlong taskId, jstring type, jstring info);
+
+    int64_t Create(const Config& config);
     int32_t Start(int64_t taskId);
     int32_t Pause(int64_t taskId);
     int32_t Resume(int64_t taskId);
     int32_t Stop(int64_t taskId);
     int32_t Remove(int64_t taskId);
-    int32_t GetMimeType(int64_t taskId, std::string &mimeType);
-    int32_t Show(int64_t taskId, TaskInfo &info);
-    int32_t Touch(int64_t taskId, const std::string &token, TaskInfo &info);
-    int32_t Search(const Filter &filter, std::vector<std::string> &taskList);
-    int32_t ReportTaskInfo(const TaskInfo &info);
+    int32_t GetMimeType(int64_t taskId, std::string& mimeType);
+    int32_t Show(int64_t taskId, TaskInfo& info);
+    int32_t Touch(int64_t taskId, const std::string& token, TaskInfo& info);
+    int32_t Search(const Filter& filter, std::vector<std::string>& taskList);
+    int32_t ReportTaskInfo(const TaskInfo& info);
     int32_t GetDefaultStoragePath(std::string& path);
 
 private:
     TaskManagerJni();
     ~TaskManagerJni();
-    static void UploadCb(int64_t taskId, const std::string &type, const std::string &params);
-    std::string GetRealPath(const Config &config);
-    std::string GetPackageName(const std::string &sandBoxPath, const std::string &prefix);
-    std::string GetUserId(const std::string &sandBoxPath, const std::string &prefix);
-    static bool HandleComplete(const std::string &params);
+    static void UploadCb(int64_t taskId, const std::string& type, const std::string& params);
+    std::string GetRealPath(const Config& config);
+    std::string GetPackageName(const std::string& sandBoxPath, const std::string& prefix);
+    std::string GetUserId(const std::string& sandBoxPath, const std::string& prefix);
+    static bool HandleComplete(const std::string& params);
 
 private:
     std::mutex mutex_;

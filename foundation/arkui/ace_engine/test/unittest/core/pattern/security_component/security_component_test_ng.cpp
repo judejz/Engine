@@ -22,6 +22,12 @@
 
 #define protected public
 #define private public
+#include "security_component_test_ng.h"
+#include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_container.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "base/geometry/dimension.h"
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
@@ -44,12 +50,7 @@
 #include "core/components_ng/pattern/security_component/security_component_pattern.h"
 #include "core/components_ng/pattern/security_component/security_component_theme.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "test/mock/core/common/mock_container.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
-#include "test/mock/base/mock_task_executor.h"
-#include "security_component_test_ng.h"
 #undef protected
 #undef private
 
@@ -75,28 +76,28 @@ constexpr int INDEX_ONE = 1;
 constexpr int INDEX_TWO = 2;
 constexpr int INDEX_SIZE = 3;
 constexpr int ICON_RESOURCE_TABLE = 2;
-}
+} // namespace
 
 namespace {
 class TestNode : public UINode {
     DECLARE_ACE_TYPE(TestNode, UINode);
 
-    public:
-        static RefPtr<TestNode> CreateTestNode(int32_t nodeId)
-        {
-            auto node = MakeRefPtr<TestNode>(nodeId);
-            return node;
-        }
+public:
+    static RefPtr<TestNode> CreateTestNode(int32_t nodeId)
+    {
+        auto node = MakeRefPtr<TestNode>(nodeId);
+        return node;
+    }
 
-        bool IsAtomicNode() const override
-        {
-            return true;
-        }
+    bool IsAtomicNode() const override
+    {
+        return true;
+    }
 
-        explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
-        ~TestNode() override = default;
-    };
-}
+    explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
+    ~TestNode() override = default;
+};
+} // namespace
 
 void SecurityComponentModelTestNg::InitDefaultTheme(RefPtr<SecurityComponentTheme>& theme)
 {
@@ -138,8 +139,8 @@ void SecurityComponentModelTestNg::TearDownTestCase()
     MockContainer::TearDown();
 }
 
-RefPtr<FrameNode> SecurityComponentModelTestNg::CreateSecurityComponent(int32_t text, int32_t icon,
-    int32_t backgroundType, std::string type)
+RefPtr<FrameNode> SecurityComponentModelTestNg::CreateSecurityComponent(
+    int32_t text, int32_t icon, int32_t backgroundType, std::string type)
 {
     if (type == V2::LOCATION_BUTTON_ETS_TAG) {
         LocationButtonModelNG locationSc;
@@ -155,8 +156,8 @@ RefPtr<FrameNode> SecurityComponentModelTestNg::CreateSecurityComponent(int32_t 
     return AceType::DynamicCast<FrameNode>(element);
 }
 
-void SecurityComponentModelTestNg::CreateSecurityComponentNotFinish(int32_t text, int32_t icon,
-    int32_t backgroundType, std::string type)
+void SecurityComponentModelTestNg::CreateSecurityComponentNotFinish(
+    int32_t text, int32_t icon, int32_t backgroundType, std::string type)
 {
     if (type == V2::LOCATION_BUTTON_ETS_TAG) {
         LocationButtonModelNG locationSc;
@@ -186,8 +187,8 @@ void SecurityComponentModelTestNg::SetLocationUserDefinedPropty()
     sc.SetBackgroundBorderColor(Color::GREEN);
     sc.SetBackgroundBorderStyle(BorderStyle::DOTTED);
     sc.SetBackgroundBorderRadius(Dimension(15.0)); // 15.0 vp
-    sc.SetBackgroundPadding(Dimension(25.0)); // 25.0 vp
-    sc.SetTextIconSpace(Dimension(25.0)); // 25.0 vp
+    sc.SetBackgroundPadding(Dimension(25.0));      // 25.0 vp
+    sc.SetTextIconSpace(Dimension(25.0));          // 25.0 vp
     sc.SetTextIconLayoutDirection(SecurityComponentLayoutDirection::VERTICAL);
 }
 
@@ -207,8 +208,8 @@ void SecurityComponentModelTestNg::SetPasteUserDefinedPropty()
     sc.SetBackgroundBorderColor(Color::GREEN);
     sc.SetBackgroundBorderStyle(BorderStyle::DOTTED);
     sc.SetBackgroundBorderRadius(Dimension(15.0)); // 15.0 vp
-    sc.SetBackgroundPadding(Dimension(25.0)); // 25.0 vp
-    sc.SetTextIconSpace(Dimension(25.0)); // 25.0 vp
+    sc.SetBackgroundPadding(Dimension(25.0));      // 25.0 vp
+    sc.SetTextIconSpace(Dimension(25.0));          // 25.0 vp
     sc.SetTextIconLayoutDirection(SecurityComponentLayoutDirection::VERTICAL);
 }
 
@@ -228,8 +229,8 @@ void SecurityComponentModelTestNg::SetSaveUserDefinedPropty()
     sc.SetBackgroundBorderColor(Color::GREEN);
     sc.SetBackgroundBorderStyle(BorderStyle::DOTTED);
     sc.SetBackgroundBorderRadius(Dimension(15.0)); // 15.0 vp
-    sc.SetBackgroundPadding(Dimension(25.0)); // 25.0 vp
-    sc.SetTextIconSpace(Dimension(25.0)); // 25.0 vp
+    sc.SetBackgroundPadding(Dimension(25.0));      // 25.0 vp
+    sc.SetTextIconSpace(Dimension(25.0));          // 25.0 vp
     sc.SetTextIconLayoutDirection(SecurityComponentLayoutDirection::VERTICAL);
 }
 
@@ -300,8 +301,8 @@ void SecurityComponentModelTestNg::CheckSecurityComponentDefaultProp(RefPtr<Fram
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPropertyTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE),
-        V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::LOCATION_BUTTON_ETS_TAG);
 
@@ -356,21 +357,18 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPropertyTest001,
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPropertyTest002, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::LOCATION_BUTTON_ETS_TAG);
 
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_EQ(property->GetBackgroundType().value_or(static_cast<int32_t>(ButtonType::NORMAL)),
-        BUTTON_TYPE_NULL);
+    EXPECT_EQ(property->GetBackgroundType().value_or(static_cast<int32_t>(ButtonType::NORMAL)), BUTTON_TYPE_NULL);
     EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
-    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(),
-        DEFAULT_PADDING_WITHOUT_BG);
+    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
     EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
-    EXPECT_EQ(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(),
-        DEFAULT_PADDING_WITHOUT_BG);
+    EXPECT_EQ(
+        property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
 
     auto textNode = GetSecCompChildNode(frameNode, V2::TEXT_ETS_TAG);
     ASSERT_NE(textNode, nullptr);
@@ -403,8 +401,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPropertyTest002,
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPropertyTest003, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(1, -1,
-        BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(1, -1, BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::LOCATION_BUTTON_ETS_TAG);
 
@@ -432,10 +429,10 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPropertyTest004,
     frameNode->MarkModifyDone();
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
+    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0);           // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);   // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);  // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);    // 25.0 vp
     EXPECT_EQ(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
     EXPECT_EQ(property->GetTextIconLayoutDirection().value_or(SecurityComponentLayoutDirection::HORIZONTAL),
         SecurityComponentLayoutDirection::VERTICAL);
@@ -490,10 +487,10 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPropertyTest005,
     frameNode->MarkModifyDone();
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
+    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0);           // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);   // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);  // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);    // 25.0 vp
     EXPECT_EQ(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
     EXPECT_EQ(property->GetTextIconLayoutDirection().value_or(SecurityComponentLayoutDirection::HORIZONTAL),
         SecurityComponentLayoutDirection::VERTICAL);
@@ -548,16 +545,16 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPropertyTest006,
     locationSc.SetBackgroundBorderColor(Color::GREEN);
     locationSc.SetBackgroundBorderStyle(BorderStyle::DOTTED);
     locationSc.SetBackgroundBorderRadius(Dimension(15.0)); // 15.0 vp
-    locationSc.SetBackgroundPadding(Dimension(25.0)); // 25.0 vp
+    locationSc.SetBackgroundPadding(Dimension(25.0));      // 25.0 vp
 
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(frameNode, nullptr);
     frameNode->MarkModifyDone();
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_NE(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_NE(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_NE(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
+    EXPECT_NE(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);   // 25.0 vp
+    EXPECT_NE(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);  // 25.0 vp
+    EXPECT_NE(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);    // 25.0 vp
     EXPECT_NE(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
 
     auto buttonNode = GetCurSecCompChildNode(V2::BUTTON_ETS_TAG);
@@ -582,8 +579,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPropertyTest006,
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPropertyTest007, TestSize.Level1)
 {
-    CreateSecurityComponentNotFinish(1, -1, static_cast<int32_t>(ButtonType::CAPSULE),
-        V2::LOCATION_BUTTON_ETS_TAG);
+    CreateSecurityComponentNotFinish(1, -1, static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
     LocationButtonModelNG locationSc;
     locationSc.SetTextIconSpace(Dimension(15.0)); // 15.0vp
 
@@ -603,8 +599,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPropertyTest007,
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPatternTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::LOCATION_BUTTON_ETS_TAG);
 
@@ -632,8 +628,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPatternTest001, 
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPatternTest002, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::LOCATION_BUTTON_ETS_TAG);
 
@@ -666,8 +662,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationPatternTest002, 
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationLayoutAlgoTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::LOCATION_BUTTON_ETS_TAG);
     auto pattern = frameNode->GetPattern<SecurityComponentPattern>();
@@ -727,8 +723,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationLayoutAlgoTest00
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationAccessibilityPropertyTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::LOCATION_BUTTON_ETS_TAG);
     auto pattern = frameNode->GetPattern<SecurityComponentPattern>();
@@ -748,8 +744,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLocationAccessibilityPro
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePropertyTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE),
-        V2::SAVE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::SAVE_BUTTON_ETS_TAG);
 
@@ -804,22 +800,19 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePropertyTest001, Tes
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePropertyTest002, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        BUTTON_TYPE_NULL, V2::SAVE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, BUTTON_TYPE_NULL, V2::SAVE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::SAVE_BUTTON_ETS_TAG);
     frameNode->MarkModifyDone();
 
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_EQ(property->GetBackgroundType().value_or(static_cast<int32_t>(ButtonType::NORMAL)),
-        BUTTON_TYPE_NULL);
+    EXPECT_EQ(property->GetBackgroundType().value_or(static_cast<int32_t>(ButtonType::NORMAL)), BUTTON_TYPE_NULL);
     EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
-    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(),
-        DEFAULT_PADDING_WITHOUT_BG);
+    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
     EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
-    EXPECT_EQ(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(),
-        DEFAULT_PADDING_WITHOUT_BG);
+    EXPECT_EQ(
+        property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
 
     auto textNode = GetSecCompChildNode(frameNode, V2::TEXT_ETS_TAG);
     ASSERT_NE(textNode, nullptr);
@@ -852,8 +845,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePropertyTest002, Tes
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePropertyTest003, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(1, -1,
-        BUTTON_TYPE_NULL, V2::SAVE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(1, -1, BUTTON_TYPE_NULL, V2::SAVE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::SAVE_BUTTON_ETS_TAG);
 
@@ -880,10 +872,10 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePropertyTest004, Tes
     ASSERT_NE(frameNode, nullptr);
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
+    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0);           // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);   // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);  // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);    // 25.0 vp
     EXPECT_EQ(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
     EXPECT_EQ(property->GetTextIconLayoutDirection().value_or(SecurityComponentLayoutDirection::HORIZONTAL),
         SecurityComponentLayoutDirection::VERTICAL);
@@ -939,10 +931,10 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePropertyTest005, Tes
     frameNode->MarkModifyDone();
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
+    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0);           // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);   // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);  // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);    // 25.0 vp
     EXPECT_EQ(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
     EXPECT_EQ(property->GetTextIconLayoutDirection().value_or(SecurityComponentLayoutDirection::HORIZONTAL),
         SecurityComponentLayoutDirection::VERTICAL);
@@ -997,16 +989,16 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePropertyTest006, Tes
     saveSc.SetBackgroundBorderColor(Color::GREEN);
     saveSc.SetBackgroundBorderStyle(BorderStyle::DOTTED);
     saveSc.SetBackgroundBorderRadius(Dimension(15.0)); // 15.0 vp
-    saveSc.SetBackgroundPadding(Dimension(25.0)); // 25.0 vp
+    saveSc.SetBackgroundPadding(Dimension(25.0));      // 25.0 vp
 
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(frameNode, nullptr);
     frameNode->MarkModifyDone();
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_NE(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_NE(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_NE(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
+    EXPECT_NE(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);   // 25.0 vp
+    EXPECT_NE(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);  // 25.0 vp
+    EXPECT_NE(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);    // 25.0 vp
     EXPECT_NE(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
 
     auto buttonNode = GetCurSecCompChildNode(V2::BUTTON_ETS_TAG);
@@ -1031,8 +1023,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePropertyTest006, Tes
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePropertyTest007, TestSize.Level1)
 {
-    CreateSecurityComponentNotFinish(1, -1, static_cast<int32_t>(ButtonType::CAPSULE),
-        V2::SAVE_BUTTON_ETS_TAG);
+    CreateSecurityComponentNotFinish(1, -1, static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
     SaveButtonModelNG saveSc;
     saveSc.SetTextIconSpace(Dimension(15.0)); // 15.0vp
 
@@ -1051,8 +1042,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePropertyTest007, Tes
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePatternTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::SAVE_BUTTON_ETS_TAG);
 
@@ -1080,8 +1071,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePatternTest001, Test
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePatternTest002, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::SAVE_BUTTON_ETS_TAG);
 
@@ -1114,8 +1105,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSavePatternTest002, Test
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSaveLayoutAlgoTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::SAVE_BUTTON_ETS_TAG);
     auto pattern = frameNode->GetPattern<SecurityComponentPattern>();
@@ -1155,8 +1146,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSaveLayoutAlgoTest001, T
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSaveAccessibilityPropertyTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::SAVE_BUTTON_ETS_TAG);
     auto pattern = frameNode->GetPattern<SecurityComponentPattern>();
@@ -1176,8 +1167,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentSaveAccessibilityPropert
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePropertyTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE),
-        V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::PASTE_BUTTON_ETS_TAG);
 
@@ -1232,21 +1223,18 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePropertyTest001, Te
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePropertyTest002, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        BUTTON_TYPE_NULL, V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, BUTTON_TYPE_NULL, V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::PASTE_BUTTON_ETS_TAG);
 
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_EQ(property->GetBackgroundType().value_or(static_cast<int32_t>(ButtonType::NORMAL)),
-        BUTTON_TYPE_NULL);
+    EXPECT_EQ(property->GetBackgroundType().value_or(static_cast<int32_t>(ButtonType::NORMAL)), BUTTON_TYPE_NULL);
     EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
-    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(),
-        DEFAULT_PADDING_WITHOUT_BG);
+    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
     EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
-    EXPECT_EQ(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(),
-        DEFAULT_PADDING_WITHOUT_BG);
+    EXPECT_EQ(
+        property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), DEFAULT_PADDING_WITHOUT_BG);
 
     auto textNode = GetSecCompChildNode(frameNode, V2::TEXT_ETS_TAG);
     ASSERT_NE(textNode, nullptr);
@@ -1279,8 +1267,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePropertyTest002, Te
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePropertyTest003, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(1, -1,
-        BUTTON_TYPE_NULL, V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(1, -1, BUTTON_TYPE_NULL, V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::PASTE_BUTTON_ETS_TAG);
 
@@ -1308,10 +1295,10 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePropertyTest004, Te
     frameNode->MarkModifyDone();
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
+    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0);           // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);   // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);  // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);    // 25.0 vp
     EXPECT_EQ(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
     EXPECT_EQ(property->GetTextIconLayoutDirection().value_or(SecurityComponentLayoutDirection::HORIZONTAL),
         SecurityComponentLayoutDirection::VERTICAL);
@@ -1366,10 +1353,10 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePropertyTest005, Te
     frameNode->MarkModifyDone();
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
+    EXPECT_EQ(property->GetTextIconSpace().value_or(Dimension(0.0)).ConvertToVp(), 25.0);           // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);   // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);  // 25.0 vp
+    EXPECT_EQ(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);    // 25.0 vp
     EXPECT_EQ(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
     EXPECT_EQ(property->GetTextIconLayoutDirection().value_or(SecurityComponentLayoutDirection::HORIZONTAL),
         SecurityComponentLayoutDirection::VERTICAL);
@@ -1424,15 +1411,15 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePropertyTest006, Te
     pasteSc.SetBackgroundBorderColor(Color::GREEN);
     pasteSc.SetBackgroundBorderStyle(BorderStyle::DOTTED);
     pasteSc.SetBackgroundBorderRadius(Dimension(15.0)); // 15.0 vp
-    pasteSc.SetBackgroundPadding(Dimension(25.0)); // 25.0 vp
+    pasteSc.SetBackgroundPadding(Dimension(25.0));      // 25.0 vp
 
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(frameNode, nullptr);
     auto property = frameNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
     ASSERT_NE(property, nullptr);
-    EXPECT_NE(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_NE(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
-    EXPECT_NE(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
+    EXPECT_NE(property->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);   // 25.0 vp
+    EXPECT_NE(property->GetBackgroundRightPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);  // 25.0 vp
+    EXPECT_NE(property->GetBackgroundTopPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0);    // 25.0 vp
     EXPECT_NE(property->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ConvertToVp(), 25.0); // 25.0 vp
 
     auto buttonNode = GetCurSecCompChildNode(V2::BUTTON_ETS_TAG);
@@ -1457,8 +1444,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePropertyTest006, Te
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePropertyTest007, TestSize.Level1)
 {
-    CreateSecurityComponentNotFinish(1, -1, static_cast<int32_t>(ButtonType::CAPSULE),
-        V2::PASTE_BUTTON_ETS_TAG);
+    CreateSecurityComponentNotFinish(1, -1, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     PasteButtonModelNG pasteSc;
     pasteSc.SetTextIconSpace(Dimension(15.0)); // 15.0vp
 
@@ -1477,8 +1463,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePropertyTest007, Te
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePatternTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::PASTE_BUTTON_ETS_TAG);
 
@@ -1506,8 +1492,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePatternTest001, Tes
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePatternTest002, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::PASTE_BUTTON_ETS_TAG);
 
@@ -1540,8 +1526,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPastePatternTest002, Tes
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPasteLayoutAlgoTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::PASTE_BUTTON_ETS_TAG);
     auto pattern = frameNode->GetPattern<SecurityComponentPattern>();
@@ -1579,8 +1565,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPasteLayoutAlgoTest001, 
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPasteAccessibilityPropertyTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     ASSERT_EQ(frameNode->GetTag(), V2::PASTE_BUTTON_ETS_TAG);
     auto pattern = frameNode->GetPattern<SecurityComponentPattern>();
@@ -1617,10 +1603,10 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentGetIconResourceTest001, 
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
-    RefPtr<FrameNode> invalidFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), "test");
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> invalidFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), "test");
     int32_t scId;
     GestureEvent info;
 
@@ -1630,16 +1616,19 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest001, TestSize
     EXPECT_EQ(SecurityComponentHandler::UpdateSecurityComponent(invalidFrameNode, noExistId), -1);
     EXPECT_EQ(SecurityComponentHandler::UnregisterSecurityComponent(invalidId), -1);
     EXPECT_EQ(
-        SecurityComponentHandler::ReportSecurityComponentClickEvent(invalidId, frameNode, info, [] (int32_t){}), -1);
-    EXPECT_EQ(SecurityComponentHandler::ReportSecurityComponentClickEvent(
-        noExistId, invalidFrameNode, info, [] (int32_t) {}), -1);
+        SecurityComponentHandler::ReportSecurityComponentClickEvent(invalidId, frameNode, info, [](int32_t) {}), -1);
+    EXPECT_EQ(
+        SecurityComponentHandler::ReportSecurityComponentClickEvent(noExistId, invalidFrameNode, info, [](int32_t) {}),
+        -1);
 
     KeyEvent key;
-    EXPECT_EQ(SecurityComponentHandler::ReportSecurityComponentClickEvent(
-        noExistId, invalidFrameNode, key, [] (int32_t) {}), -1);
+    EXPECT_EQ(
+        SecurityComponentHandler::ReportSecurityComponentClickEvent(noExistId, invalidFrameNode, key, [](int32_t) {}),
+        -1);
     key.enhanceData = { 0 };
-    EXPECT_EQ(SecurityComponentHandler::ReportSecurityComponentClickEvent(
-        noExistId, invalidFrameNode, key, [] (int32_t) {}), -1);
+    EXPECT_EQ(
+        SecurityComponentHandler::ReportSecurityComponentClickEvent(noExistId, invalidFrameNode, key, [](int32_t) {}),
+        -1);
 }
 
 /**
@@ -1650,8 +1639,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest001, TestSize
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest002, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::SAVE_BUTTON_ETS_TAG);
     int32_t scId;
     GestureEvent info;
 
@@ -1659,8 +1648,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest002, TestSize
     ASSERT_EQ(SecurityComponentHandler::RegisterSecurityComponent(frameNode, scId), -1);
     ASSERT_EQ(SecurityComponentHandler::UpdateSecurityComponent(frameNode, noExistId), -1);
     ASSERT_EQ(SecurityComponentHandler::UnregisterSecurityComponent(noExistId), 0);
-    ASSERT_EQ(SecurityComponentHandler::ReportSecurityComponentClickEvent(
-        noExistId, frameNode, info, [] (int32_t) {}), -1);
+    ASSERT_EQ(
+        SecurityComponentHandler::ReportSecurityComponentClickEvent(noExistId, frameNode, info, [](int32_t) {}), -1);
 }
 
 /**
@@ -1671,8 +1660,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest002, TestSize
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest003, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::LOCATION_BUTTON_ETS_TAG);
     int32_t scId;
     GestureEvent info;
 
@@ -1680,8 +1669,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest003, TestSize
     ASSERT_EQ(SecurityComponentHandler::RegisterSecurityComponent(frameNode, scId), -1);
     ASSERT_EQ(SecurityComponentHandler::UpdateSecurityComponent(frameNode, noExistId), -1);
     ASSERT_EQ(SecurityComponentHandler::UnregisterSecurityComponent(noExistId), 0);
-    ASSERT_EQ(SecurityComponentHandler::ReportSecurityComponentClickEvent(
-        noExistId, frameNode, info, [] (int32_t) {}), -1);
+    ASSERT_EQ(
+        SecurityComponentHandler::ReportSecurityComponentClickEvent(noExistId, frameNode, info, [](int32_t) {}), -1);
 }
 
 /**
@@ -1692,8 +1681,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest003, TestSize
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest004, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     int32_t scId;
     GestureEvent info;
 
@@ -1701,8 +1690,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest004, TestSize
     ASSERT_EQ(SecurityComponentHandler::RegisterSecurityComponent(frameNode, scId), -1);
     ASSERT_EQ(SecurityComponentHandler::UpdateSecurityComponent(frameNode, noExistId), -1);
     ASSERT_EQ(SecurityComponentHandler::UnregisterSecurityComponent(noExistId), 0);
-    ASSERT_EQ(SecurityComponentHandler::ReportSecurityComponentClickEvent(
-        noExistId, frameNode, info, [] (int32_t) {}), -1);
+    ASSERT_EQ(
+        SecurityComponentHandler::ReportSecurityComponentClickEvent(noExistId, frameNode, info, [](int32_t) {}), -1);
 }
 
 /**
@@ -1713,8 +1702,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest004, TestSize
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest005, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
 
     ASSERT_EQ(SecurityComponentHandler::CheckComponentCoveredStatus(frameNode->GetId()), false);
 }
@@ -1727,11 +1716,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentHandlerTest005, TestSize
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest001, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -1759,11 +1748,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest002, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -1781,11 +1770,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest003, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 

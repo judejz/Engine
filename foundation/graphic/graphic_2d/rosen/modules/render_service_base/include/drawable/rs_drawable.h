@@ -92,19 +92,19 @@ enum class RSDrawableSlot : int8_t {
     // Annotations: Please remember to update this when new slots are added.
     // properties before Background, not clipped
     TRANSITION_PROPERTIES_BEGIN = SHADOW,
-    TRANSITION_PROPERTIES_END   = OUTLINE,
+    TRANSITION_PROPERTIES_END = OUTLINE,
     // background properties, clipped by bounds by default
-    BG_PROPERTIES_BEGIN         = BLENDER,
-    BG_PROPERTIES_END           = ENV_FOREGROUND_COLOR_STRATEGY,
+    BG_PROPERTIES_BEGIN = BLENDER,
+    BG_PROPERTIES_END = ENV_FOREGROUND_COLOR_STRATEGY,
     // content properties, can be clipped by ClipToFrame and ClipToBounds
-    CONTENT_BEGIN               = FRAME_OFFSET,
-    CONTENT_END                 = FOREGROUND_STYLE,
+    CONTENT_BEGIN = FRAME_OFFSET,
+    CONTENT_END = FOREGROUND_STYLE,
     // foreground properties, clipped by bounds by default
-    FG_PROPERTIES_BEGIN         = BINARIZATION,
-    FG_PROPERTIES_END           = FOREGROUND_COLOR,
+    FG_PROPERTIES_BEGIN = BINARIZATION,
+    FG_PROPERTIES_END = FOREGROUND_COLOR,
     // post-foreground properties, can be clipped by ClipToBounds
-    EXTRA_PROPERTIES_BEGIN      = POINT_LIGHT,
-    EXTRA_PROPERTIES_END        = PIXEL_STRETCH,
+    EXTRA_PROPERTIES_BEGIN = POINT_LIGHT,
+    EXTRA_PROPERTIES_END = PIXEL_STRETCH,
 
     MAX = RESTORE_ALL + 1,
 };

@@ -112,8 +112,8 @@ void SheetPresentationLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
         CHECK_NULL_VOID(scrollNode);
         childConstraint.selfIdealSize.SetWidth(childConstraint.maxSize.Width());
         scrollNode->Measure(childConstraint);
-        if ((sheetType_ == SheetType::SHEET_CENTER || sheetType_ == SheetType::SHEET_POPUP)
-            && (sheetStyle_.sheetMode.value_or(SheetMode::LARGE) == SheetMode::AUTO)) {
+        if ((sheetType_ == SheetType::SHEET_CENTER || sheetType_ == SheetType::SHEET_POPUP) &&
+            (sheetStyle_.sheetMode.value_or(SheetMode::LARGE) == SheetMode::AUTO)) {
             auto&& children = layoutWrapper->GetAllChildrenWithBuild();
             auto secondIter = std::next(children.begin(), 1);
             auto secondChild = *secondIter;
@@ -127,14 +127,13 @@ void SheetPresentationLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
             CHECK_NULL_VOID(operatorGeometryNode);
             auto builderGeometryNode = builder->GetGeometryNode();
             CHECK_NULL_VOID(builderGeometryNode);
-            sheetHeight_ =
-                operatorGeometryNode->GetFrameSize().Height() + builderGeometryNode->GetFrameSize().Height();
+            sheetHeight_ = operatorGeometryNode->GetFrameSize().Height() + builderGeometryNode->GetFrameSize().Height();
             float sheetMaxHeight = sheetMaxHeight_;
             if (SheetInSplitWindow()) {
                 auto pipelineContext = PipelineContext::GetCurrentContext();
                 auto windowGlobalRect = pipelineContext->GetDisplayWindowRectInfo();
-                sheetMaxHeight = windowGlobalRect.Height() - SHEET_SPLIT_STATUS_BAR.ConvertToPx()-
-                    SHEET_SPLIT_AI_BAR.ConvertToPx();
+                sheetMaxHeight =
+                    windowGlobalRect.Height() - SHEET_SPLIT_STATUS_BAR.ConvertToPx() - SHEET_SPLIT_AI_BAR.ConvertToPx();
             }
             auto maxHeight = std::min(sheetMaxHeight, sheetMaxWidth_) * POPUP_LARGE_SIZE;
             if (sheetHeight_ > maxHeight) {
@@ -269,12 +268,10 @@ bool SheetPresentationLayoutAlgorithm::CheckPlacementBottom(const SizeF& targetS
 {
     auto pipelineContext = PipelineContext::GetCurrentContext();
     auto windowGlobalRect = pipelineContext->GetDisplayWindowRectInfo();
-    return GreatOrEqual(
-        windowGlobalRect.Width() - WINDOW_EDGE_SPACE.ConvertToPx(),
-        targetOffset.GetX() + targetSize.Width() / SHEET_HALF_SIZE + sheetWidth_ / SHEET_HALF_SIZE) &&
-        LessOrEqual(
-            WINDOW_EDGE_SPACE.ConvertToPx(),
-            targetOffset.GetX() + targetSize.Width() / SHEET_HALF_SIZE - sheetWidth_ / SHEET_HALF_SIZE);
+    return GreatOrEqual(windowGlobalRect.Width() - WINDOW_EDGE_SPACE.ConvertToPx(),
+               targetOffset.GetX() + targetSize.Width() / SHEET_HALF_SIZE + sheetWidth_ / SHEET_HALF_SIZE) &&
+           LessOrEqual(WINDOW_EDGE_SPACE.ConvertToPx(),
+               targetOffset.GetX() + targetSize.Width() / SHEET_HALF_SIZE - sheetWidth_ / SHEET_HALF_SIZE);
 }
 
 bool SheetPresentationLayoutAlgorithm::CheckPlacementBottomLeft(const SizeF& targetSize, const OffsetF& targetOffset)
@@ -367,8 +364,8 @@ float SheetPresentationLayoutAlgorithm::GetHeightByScreenSizeType(const SizeF& m
     return height;
 }
 
-float SheetPresentationLayoutAlgorithm::GetWidthByScreenSizeType(const SizeF& maxSize,
-    LayoutWrapper* layoutWrapper) const
+float SheetPresentationLayoutAlgorithm::GetWidthByScreenSizeType(
+    const SizeF& maxSize, LayoutWrapper* layoutWrapper) const
 {
     float width = maxSize.Width();
     auto host = layoutWrapper->GetHostNode();
@@ -402,13 +399,12 @@ float SheetPresentationLayoutAlgorithm::GetHeightBySheetStyle() const
     float height = 0.0f;
     bool isMediumOrLargeMode = false;
     if (sheetStyle_.sheetMode == SheetMode::MEDIUM || sheetStyle_.sheetMode == SheetMode::LARGE) {
-        isMediumOrLargeMode =  true;
+        isMediumOrLargeMode = true;
     }
     if (sheetStyle_.height.has_value() || isMediumOrLargeMode) {
         float sheetMaxHeight = sheetMaxHeight_;
         if (SheetInSplitWindow()) {
-            sheetMaxHeight = sheetMaxHeight_ - SHEET_SPLIT_STATUS_BAR.ConvertToPx()-
-                SHEET_SPLIT_AI_BAR.ConvertToPx();
+            sheetMaxHeight = sheetMaxHeight_ - SHEET_SPLIT_STATUS_BAR.ConvertToPx() - SHEET_SPLIT_AI_BAR.ConvertToPx();
         }
         auto maxHeight = std::min(sheetMaxHeight, sheetMaxWidth_) * POPUP_LARGE_SIZE;
         if (sheetStyle_.height->Unit() == DimensionUnit::PERCENT) {
@@ -454,14 +450,14 @@ LayoutConstraintF SheetPresentationLayoutAlgorithm::CreateSheetChildConstraint(
 
 bool SheetPresentationLayoutAlgorithm::SheetInSplitWindow() const
 {
-    //whether window in up and down split mode
+    // whether window in up and down split mode
     auto pipelineContext = PipelineContext::GetCurrentContext();
     auto windowManager = pipelineContext->GetWindowManager();
     auto windowGlobalRect = pipelineContext->GetDisplayWindowRectInfo();
     int32_t deviceHeight = SystemProperties::GetDeviceHeight();
     if (sheetType_ == SheetType::SHEET_CENTER && windowManager && windowGlobalRect.Height() < deviceHeight &&
         (windowManager->GetWindowMode() == WindowMode::WINDOW_MODE_SPLIT_PRIMARY ||
-        windowManager->GetWindowMode() == WindowMode::WINDOW_MODE_SPLIT_SECONDARY)) {
+            windowManager->GetWindowMode() == WindowMode::WINDOW_MODE_SPLIT_SECONDARY)) {
         return true;
     }
     return false;

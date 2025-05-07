@@ -21,30 +21,28 @@
 namespace panda::ecmascript::kungfu {
 class ContainersStackStubBuilder : public StubBuilder {
 public:
-    explicit ContainersStackStubBuilder(StubBuilder *parent)
-        : StubBuilder(parent) {}
-    ~ContainersStackStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(ContainersStackStubBuilder);
-    NO_COPY_SEMANTIC(ContainersStackStubBuilder);
-    void GenerateCircuit() override {}
-    GateRef GetSize(GateRef obj)
-    {
-        GateRef top = Load(VariableType::INT32(), obj, IntPtr(JSAPIStack::TOP_OFFSET));
-        return Int32Add(top, Int32(1));
-    }
+  explicit ContainersStackStubBuilder(StubBuilder *parent)
+      : StubBuilder(parent) {}
+  ~ContainersStackStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(ContainersStackStubBuilder);
+  NO_COPY_SEMANTIC(ContainersStackStubBuilder);
+  void GenerateCircuit() override {}
+  GateRef GetSize(GateRef obj) {
+    GateRef top =
+        Load(VariableType::INT32(), obj, IntPtr(JSAPIStack::TOP_OFFSET));
+    return Int32Add(top, Int32(1));
+  }
 
-    GateRef Get(GateRef obj, GateRef index)
-    {
-        GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
-        GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
-        return GetValueFromTaggedArray(elements, index);
-    }
-    void Set(GateRef glue, GateRef obj, GateRef index, GateRef value)
-    {
-        GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
-        GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
-        SetValueToTaggedArray(VariableType::JS_ANY(), glue, elements, index, value);
-    }
+  GateRef Get(GateRef obj, GateRef index) {
+    GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
+    GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
+    return GetValueFromTaggedArray(elements, index);
+  }
+  void Set(GateRef glue, GateRef obj, GateRef index, GateRef value) {
+    GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
+    GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
+    SetValueToTaggedArray(VariableType::JS_ANY(), glue, elements, index, value);
+  }
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_STACK_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_STACK_STUB_BUILDER_H

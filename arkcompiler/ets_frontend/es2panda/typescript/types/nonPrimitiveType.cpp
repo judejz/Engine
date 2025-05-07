@@ -17,34 +17,29 @@
 
 namespace panda::es2panda::checker {
 
-void NonPrimitiveType::ToString(std::stringstream &ss) const
-{
-    ss << "object";
+void NonPrimitiveType::ToString(std::stringstream &ss) const { ss << "object"; }
+
+void NonPrimitiveType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsNonPrimitiveType()) {
+    relation->Result(true);
+  }
 }
 
-void NonPrimitiveType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsNonPrimitiveType()) {
-        relation->Result(true);
-    }
+void NonPrimitiveType::AssignmentTarget(TypeRelation *relation, Type *source) {
+  if (source->IsObjectType()) {
+    relation->Result(true);
+  }
 }
 
-void NonPrimitiveType::AssignmentTarget(TypeRelation *relation, Type *source)
-{
-    if (source->IsObjectType()) {
-        relation->Result(true);
-    }
+TypeFacts NonPrimitiveType::GetTypeFacts() const {
+  return TypeFacts::OBJECT_FACTS;
 }
 
-TypeFacts NonPrimitiveType::GetTypeFacts() const
-{
-    return TypeFacts::OBJECT_FACTS;
+Type *
+NonPrimitiveType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                              [[maybe_unused]] TypeRelation *relation,
+                              [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
 }
 
-Type *NonPrimitiveType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                                    [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
-}
-
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

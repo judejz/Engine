@@ -24,24 +24,23 @@ namespace panda::ecmascript {
 static const int MAX_STACK_SIZE = 256;
 static const int FRAMES_LEN = 16;
 
-void Backtrace(std::ostringstream &stack, [[maybe_unused]] bool enableCache)
-{
-    void *buffer[MAX_STACK_SIZE];
-    char **stackList = nullptr;
-    int framesLen = backtrace(buffer, MAX_STACK_SIZE);
-    stackList = backtrace_symbols(buffer, framesLen);
-    if (stackList == nullptr) {
-        return;
-    }
+void Backtrace(std::ostringstream &stack, [[maybe_unused]] bool enableCache) {
+  void *buffer[MAX_STACK_SIZE];
+  char **stackList = nullptr;
+  int framesLen = backtrace(buffer, MAX_STACK_SIZE);
+  stackList = backtrace_symbols(buffer, framesLen);
+  if (stackList == nullptr) {
+    return;
+  }
 
-    stack << "=====================Backtrace========================";
-    for (int i = 0; i < FRAMES_LEN; ++i) {
-        if (stackList[i] == nullptr) {
-            break;
-        }
-        stack << stackList[i];
+  stack << "=====================Backtrace========================";
+  for (int i = 0; i < FRAMES_LEN; ++i) {
+    if (stackList[i] == nullptr) {
+      break;
     }
+    stack << stackList[i];
+  }
 
-    free(stackList);
+  free(stackList);
 }
 } // namespace panda::ecmascript

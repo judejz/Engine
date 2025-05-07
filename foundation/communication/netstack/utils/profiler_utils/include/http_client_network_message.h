@@ -16,29 +16,31 @@
 #ifndef NETSTACK_HTTP_CLIENT_NETWORK_MESSAGE_H
 #define NETSTACK_HTTP_CLIENT_NETWORK_MESSAGE_H
 
-#include "i_network_message.h"
 #include "http_client_request.h"
 #include "http_client_response.h"
+#include "i_network_message.h"
 
 namespace OHOS::NetStack {
 class HttpClientNetworkMessage : public INetworkMessage {
 public:
-    HttpClientNetworkMessage() = delete;
+  HttpClientNetworkMessage() = delete;
 #if HAS_NETMANAGER_BASE
-    HttpClientNetworkMessage(std::string requestId, HttpClient::HttpClientRequest &request,
-                             HttpClient::HttpClientResponse &response, CURL *handle);
+  HttpClientNetworkMessage(std::string requestId,
+                           HttpClient::HttpClientRequest &request,
+                           HttpClient::HttpClientResponse &response,
+                           CURL *handle);
 #endif
-    ~HttpClientNetworkMessage() override;
-    DfxMessage Parse() override;
+  ~HttpClientNetworkMessage() override;
+  DfxMessage Parse() override;
 
 private:
 #if HAS_NETMANAGER_BASE
-    CURL *handle_ = nullptr;
+  CURL *handle_ = nullptr;
 #endif
-    TimeInfo timeInfo_;
-    HttpClient::HttpClientRequest request_;
-    HttpClient::HttpClientResponse response_;
+  TimeInfo timeInfo_;
+  HttpClient::HttpClientRequest request_;
+  HttpClient::HttpClientResponse response_;
 };
-}
+} // namespace OHOS::NetStack
 
-#endif //NETSTACK_HTTP_CLIENT_NETWORK_MESSAGE_H
+#endif // NETSTACK_HTTP_CLIENT_NETWORK_MESSAGE_H

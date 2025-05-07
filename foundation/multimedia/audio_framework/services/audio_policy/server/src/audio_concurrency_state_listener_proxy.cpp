@@ -17,54 +17,51 @@
 #endif
 
 #include "audio_concurrency_state_listener_proxy.h"
-#include "audio_system_manager.h"
 #include "audio_policy_log.h"
+#include "audio_system_manager.h"
 
 namespace OHOS {
 namespace AudioStandard {
-AudioConcurrencyStateListenerProxy::AudioConcurrencyStateListenerProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IStandardConcurrencyStateListener>(impl)
-{
-    AUDIO_DEBUG_LOG("instances create");
+AudioConcurrencyStateListenerProxy::AudioConcurrencyStateListenerProxy(
+    const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<IStandardConcurrencyStateListener>(impl) {
+  AUDIO_DEBUG_LOG("instances create");
 }
 
-AudioConcurrencyStateListenerProxy::~AudioConcurrencyStateListenerProxy()
-{
-    AUDIO_DEBUG_LOG("instance destroy");
+AudioConcurrencyStateListenerProxy::~AudioConcurrencyStateListenerProxy() {
+  AUDIO_DEBUG_LOG("instance destroy");
 }
 
-void AudioConcurrencyStateListenerProxy::OnConcedeStream()
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option(MessageOption::TF_ASYNC);
-    if (!data.WriteInterfaceToken(GetDescriptor())) {
-        AUDIO_ERR_LOG("AudioConcurrencyStateListenerProxy: WriteInterfaceToken failed");
-        return;
-    }
+void AudioConcurrencyStateListenerProxy::OnConcedeStream() {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option(MessageOption::TF_ASYNC);
+  if (!data.WriteInterfaceToken(GetDescriptor())) {
+    AUDIO_ERR_LOG(
+        "AudioConcurrencyStateListenerProxy: WriteInterfaceToken failed");
+    return;
+  }
 
-    int error = Remote()->SendRequest(ON_CONCEDE_STREAM, data, reply, option);
-    if (error != ERR_NONE) {
-        AUDIO_ERR_LOG("OnConcedeStream failed, error: %{public}d", error);
-    }
+  int error = Remote()->SendRequest(ON_CONCEDE_STREAM, data, reply, option);
+  if (error != ERR_NONE) {
+    AUDIO_ERR_LOG("OnConcedeStream failed, error: %{public}d", error);
+  }
 }
 
 AudioConcurrencyListenerCallback::AudioConcurrencyListenerCallback(
-    const sptr<IStandardConcurrencyStateListener> &listener) : listener_(listener)
-{
-    AUDIO_DEBUG_LOG("instance create");
+    const sptr<IStandardConcurrencyStateListener> &listener)
+    : listener_(listener) {
+  AUDIO_DEBUG_LOG("instance create");
 }
 
-AudioConcurrencyListenerCallback::~AudioConcurrencyListenerCallback()
-{
-    AUDIO_DEBUG_LOG("instance destroy");
+AudioConcurrencyListenerCallback::~AudioConcurrencyListenerCallback() {
+  AUDIO_DEBUG_LOG("instance destroy");
 }
 
-void AudioConcurrencyListenerCallback::OnConcedeStream()
-{
-    if (listener_ != nullptr) {
-        listener_->OnConcedeStream();
-    }
+void AudioConcurrencyListenerCallback::OnConcedeStream() {
+  if (listener_ != nullptr) {
+    listener_->OnConcedeStream();
+  }
 }
 
 } // namespace AudioStandard

@@ -14,8 +14,9 @@
  */
 
 #include "battery_mgr_client_adapter_impl.h"
-#include "nweb_log.h"
+
 #include "battery_srv_client.h"
+#include "nweb_log.h"
 
 using namespace OHOS::NWeb;
 using namespace OHOS::PowerMgr;
@@ -45,7 +46,7 @@ NWebBatteryEventSubscriber::NWebBatteryEventSubscriber(
     : EventFwk::CommonEventSubscriber(in), eventCallback_(cb)
 {}
 
-void NWebBatteryEventSubscriber::OnReceiveEvent(const EventFwk::CommonEventData &data)
+void NWebBatteryEventSubscriber::OnReceiveEvent(const EventFwk::CommonEventData& data)
 {
     const std::string action = data.GetWant().GetAction();
     WVLOG_I("receive battery action: %{public}s", action.c_str());
@@ -125,4 +126,4 @@ std::shared_ptr<WebBatteryInfo> BatteryMgrClientAdapterImpl::RequestBatteryInfo(
     double changeLevel = capacity / changeFullLevel;
     return std::make_shared<WebBatteryInfoImpl>(changeLevel, ischanging, -1, -1);
 }
-}
+} // namespace OHOS::NWeb

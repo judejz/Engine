@@ -67,7 +67,7 @@ typedef enum ArkWeb_WebMessageType {
     /** The data carried in the ArkWeb_WebMessage is buffer(uint8_t). */
     ARKWEB_BUFFER
 } ArkWeb_WebMessageType;
- 
+
 /**
  * @brief Defines the ArkWeb_WebMessage.
  *
@@ -104,7 +104,7 @@ typedef void (*ArkWeb_OnComponentCallback)(const char* webTag, void* userData);
  * @since 12
  */
 typedef struct ArkWeb_WebMessagePort* ArkWeb_WebMessagePortPtr;
- 
+
 /**
  * @brief Defines the callback to receive message from HTML.
  *
@@ -344,7 +344,7 @@ typedef struct {
 typedef struct {
     /** The ArkWeb_CookieManagerAPI struct size. */
     size_t size;
- 
+
     /**
      * @brief Obtains the cookie value corresponding to a specified URL.
      *
@@ -373,8 +373,8 @@ typedef struct {
      *         {@link ARKWEB_INVALID_URL} invalid url.
      *         {@link ARKWEB_INVALID_COOKIE_VALUE} invalid cookie value.
      */
-    ArkWeb_ErrorCode (*configCookieSync)(const char* url,
-        const char* cookieValue, bool incognito, bool includeHttpOnly);
+    ArkWeb_ErrorCode (*configCookieSync)(
+        const char* url, const char* cookieValue, bool incognito, bool includeHttpOnly);
 
     /**
      * @brief Check whether cookies exist.

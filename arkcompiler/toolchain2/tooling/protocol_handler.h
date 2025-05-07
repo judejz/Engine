@@ -18,52 +18,51 @@
 
 #include <condition_variable>
 #include <functional>
-#include <queue>
 #include <memory>
+#include <queue>
 
 #include "protocol_channel.h"
 
 namespace panda::ecmascript::tooling {
 class ProtocolHandler final : public ProtocolChannel {
 public:
-    enum DispatchStatus : int32_t {
-        UNKNOWN = 0,
-        DISPATCHING,
-        DISPATCHED
-    };
+  enum DispatchStatus : int32_t { UNKNOWN = 0, DISPATCHING, DISPATCHED };
 
-    ProtocolHandler(std::function<void(const void *, const std::string &)> callback, const EcmaVM *vm)
-        : callback_(std::move(callback)), dispatcher_(vm, this), vm_(vm) {}
-    ~ProtocolHandler() override = default;
+  ProtocolHandler(
+      std::function<void(const void *, const std::string &)> callback,
+      const EcmaVM *vm)
+      : callback_(std::move(callback)), dispatcher_(vm, this), vm_(vm) {}
+  ~ProtocolHandler() override = default;
 
-    void WaitForDebugger() override;
-    void RunIfWaitingForDebugger() override;
-    void ProcessCommand();
-    void DispatchCommand(std::string &&msg);
-    int32_t GetDispatchStatus();
+  void WaitForDebugger() override;
+  void RunIfWaitingForDebugger() override;
+  void ProcessCommand();
+  void DispatchCommand(std::string &&msg);
+  int32_t GetDispatchStatus();
 
-    void SendResponse(const DispatchRequest &request, const DispatchResponse &response,
-                      const PtBaseReturns &result) override;
-    void SendNotification(const PtBaseEvents &events) override;
+  void SendResponse(const DispatchRequest &request,
+                    const DispatchResponse &response,
+                    const PtBaseReturns &result) override;
+  void SendNotification(const PtBaseEvents &events) override;
 
-    std::unique_ptr<PtJson> CreateErrorReply(const DispatchResponse &response);
-    void SendReply(const PtJson &reply);
+  std::unique_ptr<PtJson> CreateErrorReply(const DispatchResponse &response);
+  void SendReply(const PtJson &reply);
 
 private:
-    NO_MOVE_SEMANTIC(ProtocolHandler);
-    NO_COPY_SEMANTIC(ProtocolHandler);
+  NO_MOVE_SEMANTIC(ProtocolHandler);
+  NO_COPY_SEMANTIC(ProtocolHandler);
 
-    std::function<void(const void *, const std::string &)> callback_;
-    Dispatcher dispatcher_;
+  std::function<void(const void *, const std::string &)> callback_;
+  Dispatcher dispatcher_;
 
-    bool waitingForDebugger_ {false};
-    const EcmaVM *vm_ {nullptr};
+  bool waitingForDebugger_{false};
+  const EcmaVM *vm_{nullptr};
 
-    std::condition_variable requestQueueCond_;
-    std::queue<std::string> requestQueue_;
-    std::mutex requestLock_;
-    std::atomic<bool> isDispatchingMessage_ {false};
+  std::condition_variable requestQueueCond_;
+  std::queue<std::string> requestQueue_;
+  std::mutex requestLock_;
+  std::atomic<bool> isDispatchingMessage_{false};
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 
 #endif

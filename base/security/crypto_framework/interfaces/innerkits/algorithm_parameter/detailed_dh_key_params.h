@@ -16,33 +16,33 @@
 #ifndef HCF_DETAILED_DH_KEY_PARAMS_H
 #define HCF_DETAILED_DH_KEY_PARAMS_H
 
-#include <stdint.h>
 #include <stdbool.h>
+#include <stdint.h>
 
 #include "asy_key_params.h"
 #include "big_integer.h"
 
 typedef struct HcfDhCommParamsSpec {
-    HcfAsyKeyParamsSpec base;
-    HcfBigInteger p;
-    HcfBigInteger g;
-    int length;
+  HcfAsyKeyParamsSpec base;
+  HcfBigInteger p;
+  HcfBigInteger g;
+  int length;
 } HcfDhCommParamsSpec;
 
 typedef struct HcfDhPubKeyParamsSpec {
-    HcfDhCommParamsSpec base;
-    HcfBigInteger pk;
+  HcfDhCommParamsSpec base;
+  HcfBigInteger pk;
 } HcfDhPubKeyParamsSpec;
 
 typedef struct HcfDhPriKeyParamsSpec {
-    HcfDhCommParamsSpec base;
-    HcfBigInteger sk;
+  HcfDhCommParamsSpec base;
+  HcfBigInteger sk;
 } HcfDhPriKeyParamsSpec;
 
 typedef struct HcfDhKeyPairParamsSpec {
-    HcfDhCommParamsSpec base;
-    HcfBigInteger sk;
-    HcfBigInteger pk;
+  HcfDhCommParamsSpec base;
+  HcfBigInteger sk;
+  HcfBigInteger pk;
 } HcfDhKeyPairParamsSpec;
 #ifdef __cplusplus
 extern "C" {
@@ -55,7 +55,6 @@ void DestroyDhPubKeySpec(HcfDhPubKeyParamsSpec *spec);
 void DestroyDhPriKeySpec(HcfDhPriKeyParamsSpec *spec);
 
 void DestroyDhKeyPairSpec(HcfDhKeyPairParamsSpec *spec);
-
 
 #ifdef __cplusplus
 }

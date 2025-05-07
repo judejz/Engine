@@ -16,6 +16,7 @@
 #include "core/components_ng/pattern/search/search_pattern.h"
 
 #include <cstdint>
+
 #include "core/components_ng/pattern/divider/divider_layout_property.h"
 #if !defined(PREVIEW) && defined(OHOS_PLATFORM)
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
@@ -188,7 +189,7 @@ void SearchPattern::SetAccessibilityClearAction()
     CHECK_NULL_VOID(layoutProperty);
     auto cleanNodeStyle = layoutProperty->GetCleanNodeStyleValue(CleanNodeStyle::INPUT);
     auto hasContent = cleanNodeStyle == CleanNodeStyle::CONSTANT ||
-                        (cleanNodeStyle == CleanNodeStyle::INPUT && textFieldPattern->IsOperation());
+                      (cleanNodeStyle == CleanNodeStyle::INPUT && textFieldPattern->IsOperation());
     textAccessibilityProperty->SetAccessibilityText(hasContent ? textFieldPattern->GetCancelButton() : "");
 }
 
@@ -924,7 +925,7 @@ void SearchPattern::PaintFocusState(bool recoverFlag)
                 textFieldPattern->NeedRequestKeyboard();
                 textFieldPattern->SearchRequestKeyboard();
                 textFieldPattern->HandleOnSelectAll(false); // Select all text
-                textFieldPattern->StopTwinkling();         // Hide caret
+                textFieldPattern->StopTwinkling();          // Hide caret
             } else {
                 textFieldPattern->HandleFocusEvent(); // Show caret
             }
@@ -1732,8 +1733,8 @@ void SearchPattern::CreateOrUpdateSymbol(int32_t index, bool isCreateNode, bool 
                                                                 : SymbolSourceInfo(searchTheme->GetCancelSymbolId()));
     layoutProperty->UpdateFontSize(
         index == IMAGE_INDEX ? GetSearchNode()->GetSearchSymbolIconSize() : GetSearchNode()->GetCancelSymbolIconSize());
-    layoutProperty->UpdateSymbolColorList({index == IMAGE_INDEX ? GetSearchNode()->GetSearchSymbolIconColor()
-                                                                : GetSearchNode()->GetCancelSymbolIconColor()});
+    layoutProperty->UpdateSymbolColorList({ index == IMAGE_INDEX ? GetSearchNode()->GetSearchSymbolIconColor()
+                                                                 : GetSearchNode()->GetCancelSymbolIconColor() });
     layoutProperty->UpdateMaxFontScale(MAX_FONT_SCALE);
     auto parentInspector = GetSearchNode()->GetInspectorIdValue("");
     iconFrameNode->UpdateInspectorId(INSPECTOR_PREFIX + SPECICALIZED_INSPECTOR_INDEXS[index] + parentInspector);
@@ -1771,8 +1772,7 @@ void SearchPattern::CreateOrUpdateImage(int32_t index, bool isCreateNode)
     auto searchTheme = pipeline->GetTheme<SearchTheme>();
     CHECK_NULL_VOID(searchTheme);
     auto iconFrameNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(),
-        []() { return AceType::MakeRefPtr<ImagePattern>(); });
+        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
     UpdateImageIconProperties(iconFrameNode, index);
     if (isCreateNode) {
         iconFrameNode->MountToParent(GetSearchNode());
@@ -1798,7 +1798,7 @@ void SearchPattern::SetSearchSrcPath(
     const std::string& src, const std::string& bundleName, const std::string& moduleName)
 {
     CHECK_NULL_VOID(GetSearchNode());
-    auto &imageIconOptions = GetSearchNode()->GetSearchImageIconOptions();
+    auto& imageIconOptions = GetSearchNode()->GetSearchImageIconOptions();
     imageIconOptions.UpdateSrc(std::string(src), std::string(bundleName), std::string(moduleName));
     UpdateImageIconNode(IMAGE_INDEX);
 }
@@ -1822,11 +1822,11 @@ void SearchPattern::SetSearchIconColor(const Color& color)
         GetSearchNode()->SetSearchSymbolIconColor(Color(color));
         auto symbolLayoutProperty = iconFrameNode->GetLayoutProperty<TextLayoutProperty>();
         CHECK_NULL_VOID(symbolLayoutProperty);
-        symbolLayoutProperty->UpdateSymbolColorList({color});
+        symbolLayoutProperty->UpdateSymbolColorList({ color });
         iconFrameNode->MarkModifyDone();
         iconFrameNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
     } else {
-        auto &imageIconOptions = GetSearchNode()->GetSearchImageIconOptions();
+        auto& imageIconOptions = GetSearchNode()->GetSearchImageIconOptions();
         imageIconOptions.UpdateColor(Color(color));
         auto imageLayoutProperty = iconFrameNode->GetLayoutProperty<ImageLayoutProperty>();
         CHECK_NULL_VOID(imageLayoutProperty);
@@ -1854,8 +1854,7 @@ void SearchPattern::SetSearchImageIcon(IconOptions& iconOptions)
         imageIconOptions.UpdateSize(ConvertImageIconSizeValue(iconOptions.GetSize().value()));
     }
     if (iconOptions.GetSrc().has_value()) {
-        imageIconOptions.UpdateSrc(iconOptions.GetSrc().value_or(""),
-            iconOptions.GetBundleName().value_or(""),
+        imageIconOptions.UpdateSrc(iconOptions.GetSrc().value_or(""), iconOptions.GetBundleName().value_or(""),
             iconOptions.GetModuleName().value_or(""));
     }
     UpdateImageIconNode(IMAGE_INDEX);
@@ -1885,11 +1884,11 @@ void SearchPattern::SetCancelIconColor(const Color& color)
         GetSearchNode()->SetCancelSymbolIconColor(Color(color));
         auto symbolLayoutProperty = cancelIconFrameNode->GetLayoutProperty<TextLayoutProperty>();
         CHECK_NULL_VOID(symbolLayoutProperty);
-        symbolLayoutProperty->UpdateSymbolColorList({color});
+        symbolLayoutProperty->UpdateSymbolColorList({ color });
         cancelIconFrameNode->MarkModifyDone();
         cancelIconFrameNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
     } else {
-        auto &imageIconOptions = GetSearchNode()->GetCancelImageIconOptions();
+        auto& imageIconOptions = GetSearchNode()->GetCancelImageIconOptions();
         imageIconOptions.UpdateColor(Color(color));
         auto imageLayoutProperty = cancelIconFrameNode->GetLayoutProperty<ImageLayoutProperty>();
         CHECK_NULL_VOID(imageLayoutProperty);
@@ -1909,7 +1908,7 @@ void SearchPattern::SetCancelIconColor(const Color& color)
 void SearchPattern::SetRightIconSrcPath(const std::string& src)
 {
     CHECK_NULL_VOID(GetSearchNode());
-    auto &imageIconOptions = GetSearchNode()->GetCancelImageIconOptions();
+    auto& imageIconOptions = GetSearchNode()->GetCancelImageIconOptions();
     imageIconOptions.UpdateSrc(std::string(src), "", "");
     UpdateImageIconNode(CANCEL_IMAGE_INDEX);
 }
@@ -1924,7 +1923,7 @@ void SearchPattern::SetCancelButtonStyle(const CancelButtonStyle& style)
 void SearchPattern::SetCancelImageIcon(IconOptions& iconOptions)
 {
     CHECK_NULL_VOID(GetSearchNode());
-    auto &imageIconOptions = GetSearchNode()->GetCancelImageIconOptions();
+    auto& imageIconOptions = GetSearchNode()->GetCancelImageIconOptions();
     if (iconOptions.GetColor().has_value()) {
         imageIconOptions.UpdateColor(iconOptions.GetColor().value());
     }
@@ -1932,8 +1931,7 @@ void SearchPattern::SetCancelImageIcon(IconOptions& iconOptions)
         imageIconOptions.UpdateSize(ConvertImageIconSizeValue(iconOptions.GetSize().value()));
     }
     if (iconOptions.GetSrc().has_value()) {
-        imageIconOptions.UpdateSrc(iconOptions.GetSrc().value(),
-            iconOptions.GetBundleName().value_or(""),
+        imageIconOptions.UpdateSrc(iconOptions.GetSrc().value(), iconOptions.GetBundleName().value_or(""),
             iconOptions.GetModuleName().value_or(""));
     }
     UpdateImageIconNode(CANCEL_IMAGE_INDEX);

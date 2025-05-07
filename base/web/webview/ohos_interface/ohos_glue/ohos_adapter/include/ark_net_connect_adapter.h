@@ -58,8 +58,7 @@ public:
     virtual int32_t NetUnavailable() = 0;
 
     /*--ark web()--*/
-    virtual int32_t OnNetCapabilitiesChanged(
-        const ArkWebRefPtr<ArkNetCapabilitiesAdapter> capabilites) = 0;
+    virtual int32_t OnNetCapabilitiesChanged(const ArkWebRefPtr<ArkNetCapabilitiesAdapter> capabilites) = 0;
 
     /*--ark web()--*/
     virtual int32_t OnNetConnectionPropertiesChanged(

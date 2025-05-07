@@ -18,53 +18,67 @@
 #ifndef TYPE_CONVERTER_H
 #define TYPE_CONVERTER_H
 
-#include <cstdint>
-#include "av_common.h"  // foundation/multimedia/av_codec/interfaces/inner_api/native/
-#include "avcodec_info.h"
-#include "media_description.h"
-#include "OMX_IVCommon.h"  // third_party/openmax/api/1.1.2
+#include "OMX_IVCommon.h" // third_party/openmax/api/1.1.2
 #include "OMX_Video.h"
 #include "OMX_VideoExt.h"
-#include "codec_omx_ext.h"
-#include "surface_type.h" // foundation/graphic/graphic_2d/interfaces/inner_api/surface/
-#include "meta/video_types.h" // foundation/multimedia/histreamer/interface/inner_api/
-#include "meta/mime_type.h"
+#include "av_common.h" // foundation/multimedia/av_codec/interfaces/inner_api/native/
+#include "avcodec_info.h"
 #include "codec_hdi.h"
+#include "codec_omx_ext.h"
+#include "media_description.h"
+#include "meta/mime_type.h"
+#include "meta/video_types.h" // foundation/multimedia/histreamer/interface/inner_api/
+#include "surface_type.h" // foundation/graphic/graphic_2d/interfaces/inner_api/surface/
+#include <cstdint>
 
 namespace OHOS::MediaAVCodec {
 struct PixelFmt {
-    GraphicPixelFormat graphicFmt;
-    VideoPixelFormat innerFmt;
-    std::string strFmt;
+  GraphicPixelFormat graphicFmt;
+  VideoPixelFormat innerFmt;
+  std::string strFmt;
 };
 
 class TypeConverter {
 public:
-    static std::optional<AVCodecType> HdiCodecTypeToInnerCodecType(CodecHDI::CodecType type);
-    // coding type
-    static std::optional<OMX_VIDEO_CODINGTYPE> HdiRoleToOmxCodingType(CodecHDI::AvCodecRole role);
-    static std::string HdiRoleToMime(CodecHDI::AvCodecRole role);
-    // pixel format
-    static std::optional<PixelFmt> GraphicFmtToFmt(GraphicPixelFormat format);
-    static std::optional<PixelFmt> InnerFmtToFmt(VideoPixelFormat format);
-    static std::optional<GraphicPixelFormat> InnerFmtToDisplayFmt(VideoPixelFormat format);
-    static std::optional<VideoPixelFormat> DisplayFmtToInnerFmt(GraphicPixelFormat format);
-    // rotate
-    static std::optional<GraphicTransformType> InnerRotateToDisplayRotate(VideoRotation rotate);
-    // color aspects
-    static RangeType RangeFlagToOmxRangeType(bool isFullRange) { return isFullRange ? RANGE_FULL : RANGE_LIMITED; }
-    static Primaries InnerPrimaryToOmxPrimary(ColorPrimary primary);
-    static Transfer InnerTransferToOmxTransfer(TransferCharacteristic transfer);
-    static MatrixCoeffs InnerMatrixToOmxMatrix(MatrixCoefficient matrix);
-    // profile
-    static std::optional<AVCProfile> OmxAvcProfileToInnerProfile(OMX_VIDEO_AVCPROFILETYPE profile);
-    static std::optional<AVCLevel> OmxAvcLevelToInnerLevel(OMX_VIDEO_AVCLEVELTYPE level);
-    static std::optional<HEVCProfile> OmxHevcProfileToInnerProfile(CodecHevcProfile profile);
-    static std::optional<HEVCLevel> OmxHevcLevelToInnerLevel(CodecHevcLevel level);
-    static std::optional<OMX_VIDEO_AVCPROFILETYPE> InnerAvcProfileToOmxProfile(AVCProfile profile);
-    static std::optional<CodecHevcProfile> InnerHevcProfileToOmxProfile(HEVCProfile profile);
-    // bitrate mode
-    static std::optional<VideoEncodeBitrateMode> HdiBitrateModeToInnerMode(CodecHDI::BitRateMode mode);
+  static std::optional<AVCodecType>
+  HdiCodecTypeToInnerCodecType(CodecHDI::CodecType type);
+  // coding type
+  static std::optional<OMX_VIDEO_CODINGTYPE>
+  HdiRoleToOmxCodingType(CodecHDI::AvCodecRole role);
+  static std::string HdiRoleToMime(CodecHDI::AvCodecRole role);
+  // pixel format
+  static std::optional<PixelFmt> GraphicFmtToFmt(GraphicPixelFormat format);
+  static std::optional<PixelFmt> InnerFmtToFmt(VideoPixelFormat format);
+  static std::optional<GraphicPixelFormat>
+  InnerFmtToDisplayFmt(VideoPixelFormat format);
+  static std::optional<VideoPixelFormat>
+  DisplayFmtToInnerFmt(GraphicPixelFormat format);
+  // rotate
+  static std::optional<GraphicTransformType>
+  InnerRotateToDisplayRotate(VideoRotation rotate);
+  // color aspects
+  static RangeType RangeFlagToOmxRangeType(bool isFullRange) {
+    return isFullRange ? RANGE_FULL : RANGE_LIMITED;
+  }
+  static Primaries InnerPrimaryToOmxPrimary(ColorPrimary primary);
+  static Transfer InnerTransferToOmxTransfer(TransferCharacteristic transfer);
+  static MatrixCoeffs InnerMatrixToOmxMatrix(MatrixCoefficient matrix);
+  // profile
+  static std::optional<AVCProfile>
+  OmxAvcProfileToInnerProfile(OMX_VIDEO_AVCPROFILETYPE profile);
+  static std::optional<AVCLevel>
+  OmxAvcLevelToInnerLevel(OMX_VIDEO_AVCLEVELTYPE level);
+  static std::optional<HEVCProfile>
+  OmxHevcProfileToInnerProfile(CodecHevcProfile profile);
+  static std::optional<HEVCLevel>
+  OmxHevcLevelToInnerLevel(CodecHevcLevel level);
+  static std::optional<OMX_VIDEO_AVCPROFILETYPE>
+  InnerAvcProfileToOmxProfile(AVCProfile profile);
+  static std::optional<CodecHevcProfile>
+  InnerHevcProfileToOmxProfile(HEVCProfile profile);
+  // bitrate mode
+  static std::optional<VideoEncodeBitrateMode>
+  HdiBitrateModeToInnerMode(CodecHDI::BitRateMode mode);
 };
-}
+} // namespace OHOS::MediaAVCodec
 #endif // TYPE_CONVERTER_H

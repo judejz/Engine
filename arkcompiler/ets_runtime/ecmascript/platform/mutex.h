@@ -16,17 +16,17 @@
 #ifndef ECMASCRIPT_PLATFORM_MUTEX_H
 #define ECMASCRIPT_PLATFORM_MUTEX_H
 
-#include <pthread.h>
 #include <atomic>
+#include <pthread.h>
 
 #include "ecmascript/common.h"
 #ifdef DEBUG
-#define FATAL_IF_ERROR(f, rc)                           \
-    do {                                                \
-        if (rc != 0) {                                  \
-            LOG_ECMA(FATAL)<< f << " failed: " << rc;   \
-        }                                               \
-    } while (false)
+#define FATAL_IF_ERROR(f, rc)                                                  \
+  do {                                                                         \
+    if (rc != 0) {                                                             \
+      LOG_ECMA(FATAL) << f << " failed: " << rc;                               \
+    }                                                                          \
+  } while (false)
 #else
 #define FATAL_IF_ERROR(f, rc) static_cast<void>(0)
 #endif
@@ -34,130 +34,113 @@ namespace panda::ecmascript {
 
 class PUBLIC_API Mutex {
 public:
-    explicit  Mutex(bool is_init = true);
+  explicit Mutex(bool is_init = true);
 
-    ~Mutex();
+  ~Mutex();
 
-    void Lock();
+  void Lock();
 
-    bool TryLock();
+  bool TryLock();
 
-    void Unlock();
+  void Unlock();
 
 protected:
-    void Init(pthread_mutexattr_t *attrs);
+  void Init(pthread_mutexattr_t *attrs);
 
 private:
-    pthread_mutex_t mutex_;
-    friend class ConditionVariable;
+  pthread_mutex_t mutex_;
+  friend class ConditionVariable;
 };
 
 class RecursiveMutex : public Mutex {
 public:
-    RecursiveMutex();
+  RecursiveMutex();
 
-    ~RecursiveMutex() = default;
+  ~RecursiveMutex() = default;
 
-    NO_COPY_SEMANTIC(RecursiveMutex);
-    NO_MOVE_SEMANTIC(RecursiveMutex);
+  NO_COPY_SEMANTIC(RecursiveMutex);
+  NO_MOVE_SEMANTIC(RecursiveMutex);
 };
 
 class RWLock {
 public:
-    RWLock();
+  RWLock();
 
-    ~RWLock();
+  ~RWLock();
 
-    void ReadLock();
+  void ReadLock();
 
-    void WriteLock();
+  void WriteLock();
 
-    bool TryReadLock();
+  bool TryReadLock();
 
-    bool TryWriteLock();
+  bool TryWriteLock();
 
-    void Unlock();
+  void Unlock();
 
 private:
-    pthread_rwlock_t rwlock_;
+  pthread_rwlock_t rwlock_;
 
-    NO_COPY_SEMANTIC(RWLock);
-    NO_MOVE_SEMANTIC(RWLock);
+  NO_COPY_SEMANTIC(RWLock);
+  NO_MOVE_SEMANTIC(RWLock);
 };
 
 class PUBLIC_API ConditionVariable {
 public:
-    ConditionVariable();
+  ConditionVariable();
 
-    ~ConditionVariable();
+  ~ConditionVariable();
 
-    void Signal();
+  void Signal();
 
-    void SignalAll();
+  void SignalAll();
 
-    void Wait(Mutex *mutex);
+  void Wait(Mutex *mutex);
 
-    bool TimedWait(Mutex *mutex, uint64_t ms, uint64_t ns = 0, bool is_absolute = false);
+  bool TimedWait(Mutex *mutex, uint64_t ms, uint64_t ns = 0,
+                 bool is_absolute = false);
 
 private:
-    pthread_cond_t cond_;
+  pthread_cond_t cond_;
 };
 
 class LockHolder {
 public:
-    explicit LockHolder(Mutex &mtx) : lock_(mtx)
-    {
-        lock_.Lock();
-    }
+  explicit LockHolder(Mutex &mtx) : lock_(mtx) { lock_.Lock(); }
 
-    ~LockHolder()
-    {
-        lock_.Unlock();
-    }
+  ~LockHolder() { lock_.Unlock(); }
 
 private:
-    Mutex &lock_;
+  Mutex &lock_;
 
-    NO_COPY_SEMANTIC(LockHolder);
-    NO_MOVE_SEMANTIC(LockHolder);
+  NO_COPY_SEMANTIC(LockHolder);
+  NO_MOVE_SEMANTIC(LockHolder);
 };
 
 class ReadLockHolder {
 public:
-    explicit ReadLockHolder(RWLock &lock) : lock_(lock)
-    {
-        lock_.ReadLock();
-    }
+  explicit ReadLockHolder(RWLock &lock) : lock_(lock) { lock_.ReadLock(); }
 
-    ~ReadLockHolder()
-    {
-        lock_.Unlock();
-    }
+  ~ReadLockHolder() { lock_.Unlock(); }
 
 private:
-    RWLock &lock_;
+  RWLock &lock_;
 
-    NO_COPY_SEMANTIC(ReadLockHolder);
-    NO_MOVE_SEMANTIC(ReadLockHolder);
+  NO_COPY_SEMANTIC(ReadLockHolder);
+  NO_MOVE_SEMANTIC(ReadLockHolder);
 };
 
 class WriteLockHolder {
 public:
-    explicit WriteLockHolder(RWLock &lock) : lock_(lock)
-    {
-        lock_.WriteLock();
-    }
+  explicit WriteLockHolder(RWLock &lock) : lock_(lock) { lock_.WriteLock(); }
 
-    ~WriteLockHolder()
-    {
-        lock_.Unlock();
-    }
+  ~WriteLockHolder() { lock_.Unlock(); }
 
 private:
-    RWLock &lock_;
+  RWLock &lock_;
 
-    NO_COPY_SEMANTIC(WriteLockHolder);
-    NO_MOVE_SEMANTIC(WriteLockHolder);
+  NO_COPY_SEMANTIC(WriteLockHolder);
+  NO_MOVE_SEMANTIC(WriteLockHolder);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_PLATFORM_MUTEX_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_PLATFORM_MUTEX_H

@@ -17,9 +17,9 @@
 #include "bridge/declarative_frontend/jsview/models/progress_model_impl.h"
 
 #include "base/geometry/dimension.h"
+#include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/progress/progress_theme.h"
-#include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 
 namespace OHOS::Ace::Framework {
 namespace {

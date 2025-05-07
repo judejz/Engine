@@ -14,10 +14,10 @@
  */
 
 #include "audio_system_manager_adapter_impl.h"
-#include "audio_device_desc_adapter_impl.h"
 
 #include <unordered_map>
 
+#include "audio_device_desc_adapter_impl.h"
 #include "audio_errors.h"
 #include "audio_renderer_adapter_impl.h"
 #include "nweb_log.h"
@@ -71,19 +71,19 @@ const std::string DEVICE_TYPE_FILE_SOURCE_ZH_CN = "device/file_source";
 const std::string DEVICE_TYPE_MAX_ZH_CN = "device/max";
 
 const std::unordered_map<DeviceType, std::string> DEVICE_TYPE_NAME_ZH_CN_MAP = {
-    { DeviceType::DEVICE_TYPE_NONE, DEVICE_TYPE_NONE_ZH_CN},
-    { DeviceType::DEVICE_TYPE_INVALID, DEVICE_TYPE_INVALID_ZH_CN},
-    { DeviceType::DEVICE_TYPE_EARPIECE, DEVICE_TYPE_EARPIECE_ZH_CN},
-    { DeviceType::DEVICE_TYPE_SPEAKER, DEVICE_TYPE_SPEAKER_ZH_CN},
-    { DeviceType::DEVICE_TYPE_WIRED_HEADSET, DEVICE_TYPE_WIRED_HEADSET_ZH_CN},
-    { DeviceType::DEVICE_TYPE_WIRED_HEADPHONES, DEVICE_TYPE_WIRED_HEADPHONES_ZH_CN},
-    { DeviceType::DEVICE_TYPE_BLUETOOTH_SCO, DEVICE_TYPE_BLUETOOTH_SCO_ZH_CN},
-    { DeviceType::DEVICE_TYPE_BLUETOOTH_A2DP, DEVICE_TYPE_BLUETOOTH_A2DP_ZH_CN},
-    { DeviceType::DEVICE_TYPE_MIC, DEVICE_TYPE_MIC_ZH_CN},
-    { DeviceType::DEVICE_TYPE_USB_HEADSET, DEVICE_TYPE_USB_HEADSET_ZH_CN},
-    { DeviceType::DEVICE_TYPE_FILE_SINK, DEVICE_TYPE_FILE_SINK_ZH_CN},
-    { DeviceType::DEVICE_TYPE_FILE_SOURCE, DEVICE_TYPE_FILE_SOURCE_ZH_CN},
-    { DeviceType::DEVICE_TYPE_MAX, DEVICE_TYPE_MAX_ZH_CN},
+    { DeviceType::DEVICE_TYPE_NONE, DEVICE_TYPE_NONE_ZH_CN },
+    { DeviceType::DEVICE_TYPE_INVALID, DEVICE_TYPE_INVALID_ZH_CN },
+    { DeviceType::DEVICE_TYPE_EARPIECE, DEVICE_TYPE_EARPIECE_ZH_CN },
+    { DeviceType::DEVICE_TYPE_SPEAKER, DEVICE_TYPE_SPEAKER_ZH_CN },
+    { DeviceType::DEVICE_TYPE_WIRED_HEADSET, DEVICE_TYPE_WIRED_HEADSET_ZH_CN },
+    { DeviceType::DEVICE_TYPE_WIRED_HEADPHONES, DEVICE_TYPE_WIRED_HEADPHONES_ZH_CN },
+    { DeviceType::DEVICE_TYPE_BLUETOOTH_SCO, DEVICE_TYPE_BLUETOOTH_SCO_ZH_CN },
+    { DeviceType::DEVICE_TYPE_BLUETOOTH_A2DP, DEVICE_TYPE_BLUETOOTH_A2DP_ZH_CN },
+    { DeviceType::DEVICE_TYPE_MIC, DEVICE_TYPE_MIC_ZH_CN },
+    { DeviceType::DEVICE_TYPE_USB_HEADSET, DEVICE_TYPE_USB_HEADSET_ZH_CN },
+    { DeviceType::DEVICE_TYPE_FILE_SINK, DEVICE_TYPE_FILE_SINK_ZH_CN },
+    { DeviceType::DEVICE_TYPE_FILE_SOURCE, DEVICE_TYPE_FILE_SOURCE_ZH_CN },
+    { DeviceType::DEVICE_TYPE_MAX, DEVICE_TYPE_MAX_ZH_CN },
 };
 
 const std::unordered_map<DeviceType, std::string> DEVICE_TYPE_MAP = {
@@ -388,7 +388,7 @@ std::shared_ptr<AudioDeviceDescAdapter> AudioSystemManagerAdapterImpl::GetDefaul
 
     desc->SetDeviceId(defaultDevice->deviceId_);
     if (defaultDevice->deviceName_.empty()) {
-       desc->SetDeviceName(GetDeviceName(defaultDevice->deviceType_));
+        desc->SetDeviceName(GetDeviceName(defaultDevice->deviceType_));
     } else {
         desc->SetDeviceName(defaultDevice->deviceName_);
     }

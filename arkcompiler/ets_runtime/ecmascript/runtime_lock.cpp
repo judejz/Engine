@@ -20,15 +20,15 @@
 
 namespace panda::ecmascript {
 RuntimeLockHolder::RuntimeLockHolder(JSThread *thread, Mutex &mtx)
-    : thread_(thread), mtx_(mtx)
-{
-    if (mtx_.TryLock()) {
-        return;
-    }
+    : thread_(thread), mtx_(mtx) {
+  if (mtx_.TryLock()) {
+    return;
+  }
 #ifndef NDEBUG
-    SharedHeap::GetInstance()->CollectGarbage<TriggerGCType::SHARED_FULL_GC, GCReason::OTHER>(thread_);
+  SharedHeap::GetInstance()
+      ->CollectGarbage<TriggerGCType::SHARED_FULL_GC, GCReason::OTHER>(thread_);
 #endif
-    ThreadStateTransitionScope<JSThread, ThreadState::WAIT> ts(thread_);
-    mtx.Lock();
+  ThreadStateTransitionScope<JSThread, ThreadState::WAIT> ts(thread_);
+  mtx.Lock();
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

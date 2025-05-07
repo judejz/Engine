@@ -27,94 +27,102 @@ namespace Media {
 namespace Pipeline {
 class VideoEncoderFilter : public CodecFilterBase {
 public:
-    explicit VideoEncoderFilter(const std::string& name);
-    ~VideoEncoderFilter() override;
+  explicit VideoEncoderFilter(const std::string &name);
+  ~VideoEncoderFilter() override;
 
-    virtual ErrorCode SetVideoEncoder(int32_t sourceId, std::shared_ptr<Plugin::Meta> encoderMeta);
+  virtual ErrorCode SetVideoEncoder(int32_t sourceId,
+                                    std::shared_ptr<Plugin::Meta> encoderMeta);
 
-    ErrorCode Prepare() override;
+  ErrorCode Prepare() override;
 
-    ErrorCode Start() override;
+  ErrorCode Start() override;
 
-    ErrorCode Stop() override;
+  ErrorCode Stop() override;
 
-    void FlushStart() override;
+  void FlushStart() override;
 
-    void FlushEnd() override;
+  void FlushEnd() override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+  bool Negotiate(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Capability> &upstreamCap,
+                 Plugin::Capability &negotiatedCap,
+                 const Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+  bool Configure(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Meta> &upstreamMeta,
+                 Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    /**
-     *
-     * @param inPort
-     * @param buffer
-     * @param offset always ignore this parameter
-     * @return
-     */
-    ErrorCode PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset) override;
+  /**
+   *
+   * @param inPort
+   * @param buffer
+   * @param offset always ignore this parameter
+   * @return
+   */
+  ErrorCode PushData(const std::string &inPort, const AVBufferPtr &buffer,
+                     int64_t offset) override;
 
-    void OnInputBufferDone(const std::shared_ptr<Plugin::Buffer>& buffer) override;
+  void
+  OnInputBufferDone(const std::shared_ptr<Plugin::Buffer> &buffer) override;
 
-    void OnOutputBufferDone(const std::shared_ptr<Plugin::Buffer>& buffer) override;
+  void
+  OnOutputBufferDone(const std::shared_ptr<Plugin::Buffer> &buffer) override;
 
 private:
-    class DataCallbackImpl;
+  class DataCallbackImpl;
 
-    struct VideoEncoderFormat {
-        std::string mime;
-        uint32_t width;
-        uint32_t height;
-        int64_t bitRate;
-        uint32_t frameRate;
-        Plugin::VideoPixelFormat format;
-        Plugin::VideoH264Profile profile;
-        uint32_t level;
-        Plugin::CodecConfig codecConfig;
-    };
+  struct VideoEncoderFormat {
+    std::string mime;
+    uint32_t width;
+    uint32_t height;
+    int64_t bitRate;
+    uint32_t frameRate;
+    Plugin::VideoPixelFormat format;
+    Plugin::VideoH264Profile profile;
+    uint32_t level;
+    Plugin::CodecConfig codecConfig;
+  };
 
-    ErrorCode SetVideoEncoderFormat(const std::shared_ptr<const Plugin::Meta>& meta);
+  ErrorCode
+  SetVideoEncoderFormat(const std::shared_ptr<const Plugin::Meta> &meta);
 
-    ErrorCode AllocateOutputBuffers();
+  ErrorCode AllocateOutputBuffers();
 
-    ErrorCode ConfigurePluginOutputBuffers();
+  ErrorCode ConfigurePluginOutputBuffers();
 
-    ErrorCode ConfigurePluginParams();
+  ErrorCode ConfigurePluginParams();
 
-    ErrorCode ConfigurePlugin();
+  ErrorCode ConfigurePlugin();
 
-    ErrorCode ConfigureNoLocked(const std::shared_ptr<const Plugin::Meta>& meta);
+  ErrorCode ConfigureNoLocked(const std::shared_ptr<const Plugin::Meta> &meta);
 
-    void HandleFrame();
+  void HandleFrame();
 
-    void HandleOneFrame(const std::shared_ptr<AVBuffer>& data);
+  void HandleOneFrame(const std::shared_ptr<AVBuffer> &data);
 
-    void FinishFrame();
+  void FinishFrame();
 
-    uint32_t CalculateBufferSize(const std::shared_ptr<const Plugin::Meta>& meta) override;
+  uint32_t
+  CalculateBufferSize(const std::shared_ptr<const Plugin::Meta> &meta) override;
 
-    bool isFlushing_ {false};
-    bool isStop_ {false};
-    Capability capNegWithDownstream_;
-    Capability capNegWithUpstream_;
-    VideoEncoderFormat vencFormat_;
-    std::shared_ptr<Plugin::Meta> codecMeta_ {nullptr};
-    DataCallbackImpl* dataCallback_ {nullptr};
+  bool isFlushing_{false};
+  bool isStop_{false};
+  Capability capNegWithDownstream_;
+  Capability capNegWithUpstream_;
+  VideoEncoderFormat vencFormat_;
+  std::shared_ptr<Plugin::Meta> codecMeta_{nullptr};
+  DataCallbackImpl *dataCallback_{nullptr};
 
-    std::shared_ptr<OHOS::Media::OSAL::Task> handleFrameTask_ {nullptr};
-    std::shared_ptr<OHOS::Media::OSAL::Task> pushTask_ {nullptr};
-    std::shared_ptr<BufferPool<AVBuffer>> outBufPool_ {nullptr};
-    std::shared_ptr<OHOS::Media::BlockingQueue<AVBufferPtr>> inBufQue_ {nullptr};
-    std::shared_ptr<OHOS::Media::BlockingQueue<AVBufferPtr>> outBufQue_ {nullptr};
+  std::shared_ptr<OHOS::Media::OSAL::Task> handleFrameTask_{nullptr};
+  std::shared_ptr<OHOS::Media::OSAL::Task> pushTask_{nullptr};
+  std::shared_ptr<BufferPool<AVBuffer>> outBufPool_{nullptr};
+  std::shared_ptr<OHOS::Media::BlockingQueue<AVBufferPtr>> inBufQue_{nullptr};
+  std::shared_ptr<OHOS::Media::BlockingQueue<AVBufferPtr>> outBufQue_{nullptr};
 };
-}
-}
-}
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // HISTREAMER_PIPELINE_VIDEO_ENCODER_FILTER_H

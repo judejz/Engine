@@ -15,10 +15,10 @@
 #ifndef GLOBAL_I18N_PLURAL_RULES_H
 #define GLOBAL_I18N_PLURAL_RULES_H
 
-#include <vector>
-#include <string>
 #include <map>
 #include <set>
+#include <string>
+#include <vector>
 
 #include "locale_info.h"
 #include "memory"
@@ -31,7 +31,7 @@ namespace Global {
 namespace I18n {
 class PluralRules {
 public:
-    PluralRules(std::vector<std::string> &localeTags, std::map<std::string, std::string> &options);
+    PluralRules(std::vector<std::string>& localeTags, std::map<std::string, std::string>& options);
     ~PluralRules();
     std::string Select(double number);
 
@@ -39,7 +39,7 @@ private:
     std::string localeStr;
     std::unique_ptr<LocaleInfo> localeInfo = nullptr;
     icu::Locale locale;
-    icu::PluralRules *pluralRules = nullptr;
+    icu::PluralRules* pluralRules = nullptr;
     icu::number::LocalizedNumberFormatter numberFormatter;
 
     std::string localeMatcher;
@@ -52,11 +52,11 @@ private:
     bool createSuccess = false;
 
     std::set<std::string> GetValidLocales();
-    std::string ParseOption(std::map<std::string, std::string> &options, const std::string &key);
-    void ParseAllOptions(std::map<std::string, std::string> &options);
-    void InitPluralRules(std::vector<std::string> &localeTags, std::map<std::string, std::string> &options);
+    std::string ParseOption(std::map<std::string, std::string>& options, const std::string& key);
+    void ParseAllOptions(std::map<std::string, std::string>& options);
+    void InitPluralRules(std::vector<std::string>& localeTags, std::map<std::string, std::string>& options);
     void InitNumberFormatter();
-    int GetValidInteger(std::string &integerStr, int minValue, int maxValue, int defaultValue);
+    int GetValidInteger(std::string& integerStr, int minValue, int maxValue, int defaultValue);
 };
 } // namespace I18n
 } // namespace Global

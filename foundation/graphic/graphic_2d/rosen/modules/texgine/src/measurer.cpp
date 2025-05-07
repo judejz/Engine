@@ -18,17 +18,16 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-Measurer::Measurer(const std::vector<uint16_t> &text, const FontCollection &fontCollection)
+Measurer::Measurer(const std::vector<uint16_t>& text, const FontCollection& fontCollection)
     : text_(text), fontCollection_(fontCollection)
-{
-}
+{}
 
-void Measurer::SetFontStyle(const FontStyles &style)
+void Measurer::SetFontStyle(const FontStyles& style)
 {
     style_ = style;
 }
 
-void Measurer::SetLocale(const std::string &locale)
+void Measurer::SetLocale(const std::string& locale)
 {
     locale_ = locale;
 }
@@ -49,7 +48,7 @@ void Measurer::SetRange(size_t start, size_t end)
     endIndex_ = end;
 }
 
-void Measurer::SetFontFeatures(const FontFeatures &features)
+void Measurer::SetFontFeatures(const FontFeatures& features)
 {
     fontFeatures_ = &features;
 }

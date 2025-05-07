@@ -15,28 +15,30 @@
 #ifndef UI_EXTENSION_ABILITY_CONNECTION_H
 #define UI_EXTENSION_ABILITY_CONNECTION_H
 
-#include "ability_connection.h"
 #include "ability_connect_callback_interface.h"
 #include "ability_connect_callback_stub.h"
+#include "ability_connection.h"
 #include "iremote_object.h"
 #include "iremote_proxy.h"
 #include "message_parcel.h"
 #include "nocopyable.h"
 
-
 namespace OHOS {
 namespace Media {
 class UIExtensionAbilityConnection : public AAFwk::AbilityConnectionStub {
 public:
-    explicit UIExtensionAbilityConnection(const std::string &commandStr) : commandStr_(commandStr) {}
-    virtual ~UIExtensionAbilityConnection() = default;
+  explicit UIExtensionAbilityConnection(const std::string &commandStr)
+      : commandStr_(commandStr) {}
+  virtual ~UIExtensionAbilityConnection() = default;
 
-    void OnAbilityConnectDone(const AppExecFwk::ElementName &element,
-        const sptr<IRemoteObject> &remoteObject, int32_t resultCode) override;
-    void OnAbilityDisconnectDone(const AppExecFwk::ElementName &element, int32_t resultCode) override;
+  void OnAbilityConnectDone(const AppExecFwk::ElementName &element,
+                            const sptr<IRemoteObject> &remoteObject,
+                            int32_t resultCode) override;
+  void OnAbilityDisconnectDone(const AppExecFwk::ElementName &element,
+                               int32_t resultCode) override;
 
 private:
-    std::string commandStr_;
+  std::string commandStr_;
 };
 } // namespace Media
 } // namespace OHOS

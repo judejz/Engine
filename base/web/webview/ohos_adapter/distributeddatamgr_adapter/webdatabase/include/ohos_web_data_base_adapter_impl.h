@@ -16,10 +16,9 @@
 #ifndef OHOS_WEB_DATA_BASE_ADAPTER_IMPL_H
 #define OHOS_WEB_DATA_BASE_ADAPTER_IMPL_H
 
-#include "ohos_web_data_base_adapter.h"
-
 #include <string>
 
+#include "ohos_web_data_base_adapter.h"
 #include "rdb_errno.h"
 #include "rdb_helper.h"
 #include "rdb_open_callback.h"
@@ -45,11 +44,11 @@ public:
 
     void DeleteHttpAuthCredentials() override;
 
-    void SaveHttpAuthCredentials(const std::string& host, const std::string& realm,
-        const std::string& username, const char* password) override;
+    void SaveHttpAuthCredentials(
+        const std::string& host, const std::string& realm, const std::string& username, const char* password) override;
 
-    void GetHttpAuthCredentials(const std::string& host, const std::string& realm,
-        std::string& username, char* password, uint32_t passwordSize) override;
+    void GetHttpAuthCredentials(const std::string& host, const std::string& realm, std::string& username,
+        char* password, uint32_t passwordSize) override;
 
 private:
     OhosWebDataBaseAdapterImpl();
@@ -60,5 +59,5 @@ private:
 
     std::shared_ptr<OHOS::NativeRdb::RdbStore> rdbStore_;
 };
-} // namespace
+} // namespace OHOS::NWeb
 #endif // OHOS_WEB_DATA_BASE_ADAPTER_IMPL_H

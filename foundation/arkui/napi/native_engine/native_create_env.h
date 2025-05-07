@@ -23,8 +23,8 @@
 
 class NativeCreateEnv {
 public:
-    using CreateNapiEnvCallback = std::function<napi_status(napi_env *env)>;
-    using DestroyNapiEnvCallback = std::function<napi_status(napi_env *env)>;
+    using CreateNapiEnvCallback = std::function<napi_status(napi_env* env)>;
+    using DestroyNapiEnvCallback = std::function<napi_status(napi_env* env)>;
 
     static std::mutex g_callbackMutex;
     static CreateNapiEnvCallback g_createNapiEnvCallback;

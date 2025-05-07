@@ -21,31 +21,31 @@
 
 namespace panda::es2panda::ir {
 
-void TSImportEqualsDeclaration::Iterate(const NodeTraverser &cb) const
-{
-    cb(id_);
-    cb(moduleReference_);
+void TSImportEqualsDeclaration::Iterate(const NodeTraverser &cb) const {
+  cb(id_);
+  cb(moduleReference_);
 }
 
-void TSImportEqualsDeclaration::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSImportEqualsDeclaration"},
-                 {"id", id_},
-                 {"moduleReference", moduleReference_},
-                 {"isExport", isExport_}});
+void TSImportEqualsDeclaration::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSImportEqualsDeclaration"},
+               {"id", id_},
+               {"moduleReference", moduleReference_},
+               {"isExport", isExport_}});
 }
 
-void TSImportEqualsDeclaration::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSImportEqualsDeclaration::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSImportEqualsDeclaration::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *TSImportEqualsDeclaration::Check(
+    [[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSImportEqualsDeclaration::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    id_ = std::get<ir::AstNode *>(cb(id_))->AsIdentifier();
-    moduleReference_ = std::get<ir::AstNode *>(cb(moduleReference_))->AsExpression();
+void TSImportEqualsDeclaration::UpdateSelf(
+    const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {
+  id_ = std::get<ir::AstNode *>(cb(id_))->AsIdentifier();
+  moduleReference_ =
+      std::get<ir::AstNode *>(cb(moduleReference_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

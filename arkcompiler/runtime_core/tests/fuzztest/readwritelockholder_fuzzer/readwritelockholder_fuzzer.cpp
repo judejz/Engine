@@ -17,26 +17,26 @@
 #include "libpandabase/os/mutex.h"
 
 namespace OHOS {
-    void ReadWriteLockHolderFuzzTest([[maybe_unused]] const uint8_t* data, [[maybe_unused]] size_t size)
+void ReadWriteLockHolderFuzzTest([[maybe_unused]] const uint8_t *data, [[maybe_unused]] size_t size)
+{
+    panda::os::memory::DummyLock lock;
     {
-        panda::os::memory::DummyLock lock;
-        {
-            // test constructor and destructor function of LockHolder
-            panda::os::memory::LockHolder<panda::os::memory::DummyLock> lock_holder(lock);
-        }
-        {
-            // test constructor and destructor function of ReadLockHolder
-            panda::os::memory::ReadLockHolder<panda::os::memory::DummyLock> read_lock_holder(lock);
-        }
-        {
-            // test constructor and destructor function of WriteLockHolder
-            panda::os::memory::WriteLockHolder<panda::os::memory::DummyLock> write_lock_holder(lock);
-        }
+        // test constructor and destructor function of LockHolder
+        panda::os::memory::LockHolder<panda::os::memory::DummyLock> lock_holder(lock);
+    }
+    {
+        // test constructor and destructor function of ReadLockHolder
+        panda::os::memory::ReadLockHolder<panda::os::memory::DummyLock> read_lock_holder(lock);
+    }
+    {
+        // test constructor and destructor function of WriteLockHolder
+        panda::os::memory::WriteLockHolder<panda::os::memory::DummyLock> write_lock_holder(lock);
     }
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::ReadWriteLockHolderFuzzTest(data, size);

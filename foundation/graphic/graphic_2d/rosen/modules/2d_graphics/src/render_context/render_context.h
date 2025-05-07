@@ -18,6 +18,7 @@
 
 #include <memory>
 #include <mutex>
+
 #include "common/rs_rect.h"
 
 #ifdef ROSEN_IOS
@@ -28,10 +29,11 @@
 #include "GLES3/gl32.h"
 #endif
 
-#include "draw/surface.h"
-#include "image/gpu_context.h"
 #include "memory_handler.h"
 #include "surface_type.h"
+
+#include "draw/surface.h"
+#include "image/gpu_context.h"
 
 #define GLES_VERSION 2
 namespace OHOS {
@@ -71,7 +73,7 @@ public:
     void RenderFrame();
     EGLint QueryEglBufferAge();
     void DamageFrame(int32_t left, int32_t top, int32_t width, int32_t height);
-    void DamageFrame(const std::vector<RectI> &rects);
+    void DamageFrame(const std::vector<RectI>& rects);
     void ClearRedundantResources();
     void CreatePbufferSurface();
     void ShareMakeCurrent(EGLContext shareContext);
@@ -136,7 +138,10 @@ public:
 #endif
     EGLContext CreateShareContext();
 #ifdef ROSEN_IOS
-    sk_sp<SkColorSpace> ColorSpace() const { return color_space_; }
+    sk_sp<SkColorSpace> ColorSpace() const
+    {
+        return color_space_;
+    }
     bool UpdateStorageSizeIfNecessary();
     bool ResourceMakeCurrent();
 #endif
@@ -151,10 +156,10 @@ protected:
     EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;
     EGLContext eglContext_ = EGL_NO_CONTEXT;
     EGLSurface eglSurface_ = EGL_NO_SURFACE;
-    EGLSurface pbufferSurface_= EGL_NO_SURFACE;
+    EGLSurface pbufferSurface_ = EGL_NO_SURFACE;
 #ifdef ROSEN_IOS
     sk_sp<SkColorSpace> color_space_ = nullptr;
-    void *layer_ = nullptr;
+    void* layer_ = nullptr;
     EGLContext resource_context_ = EGL_NO_CONTEXT;
     uint32_t framebuffer_ = 0;
     uint32_t colorbuffer_ = 0;
@@ -173,7 +178,7 @@ protected:
     std::mutex shareContextMutex_;
 
 #ifdef RS_ENABLE_GL
-    void InitGrContextOptions(Drawing::GPUContextOptions &options);
+    void InitGrContextOptions(Drawing::GPUContextOptions& options);
 #endif
 };
 

@@ -16,9 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_COMMON_STYLE_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_COMMON_STYLE_H
 
-#include "base/geometry/dimension.h"
 #include "base/geometry/calc_dimension.h"
-
+#include "base/geometry/dimension.h"
 #include "core/animation/animation_pub.h"
 #include "core/animation/shared_transition_effect.h"
 #include "core/components/common/properties/border.h"

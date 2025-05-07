@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_common_shape_bridge.h"
+
 #include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 
 namespace OHOS::Ace::NG {
@@ -58,8 +59,8 @@ ArkUINativeModuleValue CommonShapeBridge::SetStrokeDashArray(ArkUIRuntimeCallInf
             dimUnits.emplace_back(dimUnits[i]);
         }
     }
-    GetArkUINodeModifiers()->getCommonShapeModifier()->setStrokeDashArray(nativeNode, dashArray.data(),
-        dimUnits.data(), dashArray.size());
+    GetArkUINodeModifiers()->getCommonShapeModifier()->setStrokeDashArray(
+        nativeNode, dashArray.data(), dimUnits.data(), dashArray.size());
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -245,7 +246,7 @@ ArkUINativeModuleValue CommonShapeBridge::SetFillOpacity(ArkUIRuntimeCallInfo* r
     if (secondArg->IsUndefined()) {
         GetArkUINodeModifiers()->getCommonShapeModifier()->resetFillOpacity(nativeNode);
     } else {
-        double opacity =  DEFAULT_OPACITY;
+        double opacity = DEFAULT_OPACITY;
         if (!ArkTSUtils::ParseJsDouble(vm, secondArg, opacity)) {
             GetArkUINodeModifiers()->getCommonShapeModifier()->resetFillOpacity(nativeNode);
         } else {
@@ -281,7 +282,7 @@ ArkUINativeModuleValue CommonShapeBridge::SetStrokeOpacity(ArkUIRuntimeCallInfo*
     if (secondArg->IsUndefined()) {
         GetArkUINodeModifiers()->getCommonShapeModifier()->resetStrokeOpacity(nativeNode);
     } else {
-        double opacity =  DEFAULT_OPACITY;
+        double opacity = DEFAULT_OPACITY;
         if (!ArkTSUtils::ParseJsDouble(vm, secondArg, opacity)) {
             GetArkUINodeModifiers()->getCommonShapeModifier()->resetStrokeOpacity(nativeNode);
         } else {

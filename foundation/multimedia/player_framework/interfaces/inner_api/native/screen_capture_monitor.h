@@ -22,34 +22,36 @@ namespace OHOS {
 namespace Media {
 
 enum ScreenCaptureMonitorErrorType : int32_t {
-    SCREEN_CAPTURE_MONITOR_ERROR_INTERNAL,
+  SCREEN_CAPTURE_MONITOR_ERROR_INTERNAL,
 };
 
 class ScreenCaptureMonitor {
 public:
-    static ScreenCaptureMonitor *GetInstance();
-    class ScreenCaptureMonitorListener : public virtual RefBase {
-    public:
-        /**
-         * @brief Notify when screen capture started.
-         * @param pid Indicates the screen capture instance pid.
-         * @since 1.0
-         * @version 1.0
-         */
-        virtual void OnScreenCaptureStarted(int32_t pid) = 0;
-        /**
-         * @brief Notify when screen capture finished.
-         * @param pid Indicates the screen capture instance pid.
-         * @since 1.0
-         * @version 1.0
-         */
-        virtual void OnScreenCaptureFinished(int32_t pid) = 0;
-    };
+  static ScreenCaptureMonitor *GetInstance();
+  class ScreenCaptureMonitorListener : public virtual RefBase {
+  public:
+    /**
+     * @brief Notify when screen capture started.
+     * @param pid Indicates the screen capture instance pid.
+     * @since 1.0
+     * @version 1.0
+     */
+    virtual void OnScreenCaptureStarted(int32_t pid) = 0;
+    /**
+     * @brief Notify when screen capture finished.
+     * @param pid Indicates the screen capture instance pid.
+     * @since 1.0
+     * @version 1.0
+     */
+    virtual void OnScreenCaptureFinished(int32_t pid) = 0;
+  };
 
-    int32_t IsScreenCaptureWorking();
-    void RegisterScreenCaptureMonitorListener(sptr<ScreenCaptureMonitorListener> listener);
-    void UnregisterScreenCaptureMonitorListener(sptr<ScreenCaptureMonitorListener> listener);
-    virtual ~ScreenCaptureMonitor() = default;
+  int32_t IsScreenCaptureWorking();
+  void RegisterScreenCaptureMonitorListener(
+      sptr<ScreenCaptureMonitorListener> listener);
+  void UnregisterScreenCaptureMonitorListener(
+      sptr<ScreenCaptureMonitorListener> listener);
+  virtual ~ScreenCaptureMonitor() = default;
 };
 } // namespace Media
 } // namespace OHOS

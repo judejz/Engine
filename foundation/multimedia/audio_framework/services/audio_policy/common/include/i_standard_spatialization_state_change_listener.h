@@ -25,15 +25,16 @@ namespace OHOS {
 namespace AudioStandard {
 class IStandardSpatializationStateChangeListener : public IRemoteBroker {
 public:
-    virtual ~IStandardSpatializationStateChangeListener() = default;
-    virtual void OnSpatializationStateChange(const AudioSpatializationState &spatializationState) = 0;
+  virtual ~IStandardSpatializationStateChangeListener() = default;
+  virtual void OnSpatializationStateChange(
+      const AudioSpatializationState &spatializationState) = 0;
 
-    enum AudioSpatializationStateChangeListenerMsg {
-        ON_ERROR = 0,
-        ON_SPATIALIZATION_STATE_CHANGE,
-    };
+  enum AudioSpatializationStateChangeListenerMsg {
+    ON_ERROR = 0,
+    ON_SPATIALIZATION_STATE_CHANGE,
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardSpatializationStateChangeListener");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardSpatializationStateChangeListener");
 };
 } // namespace AudioStandard
 } // namespace OHOS

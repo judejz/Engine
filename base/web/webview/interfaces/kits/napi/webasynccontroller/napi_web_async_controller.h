@@ -35,13 +35,13 @@ private:
     static napi_value JS_NapiWebAsyncController(napi_env env, napi_callback_info info);
     static napi_value JS_StoreWebArchive(napi_env env, napi_callback_info cbinfo);
 
-    static napi_value StoreWebArchiveInternal(napi_env env, napi_callback_info cbinfo, const std::string &baseName,
-        bool autoName);
+    static napi_value StoreWebArchiveInternal(
+        napi_env env, napi_callback_info cbinfo, const std::string& baseName, bool autoName);
 
     // Saves the current view as a web archive by way of callback.
-    void StoreWebArchiveCallback(const std::string &baseName, bool autoName, napi_env env, napi_ref jsCallback);
+    void StoreWebArchiveCallback(const std::string& baseName, bool autoName, napi_env env, napi_ref jsCallback);
     // Saves the current view as a web archive by way of promise.
-    void StoreWebArchivePromise(const std::string &baseName, bool autoName, napi_env env, napi_deferred deferred);
+    void StoreWebArchivePromise(const std::string& baseName, bool autoName, napi_env env, napi_deferred deferred);
 
     int32_t nwebId_ { -1 };
 };

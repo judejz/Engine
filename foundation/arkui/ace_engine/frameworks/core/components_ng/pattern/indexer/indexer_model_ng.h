@@ -98,12 +98,10 @@ public:
     static void SetPopupTitleBackground(FrameNode* frameNode, const std::optional<Color>& color);
     static void SetAutoCollapse(FrameNode* frameNode, bool autoCollapse);
     static void SetEnableHapticFeedback(FrameNode* frameNode, bool state);
-    static void SetOnSelected(FrameNode* frameNode,
-        std::function<void(const int32_t selected)>&& onSelect);
-    static void SetOnRequestPopupData(FrameNode* frameNode,
-        std::function<std::vector<std::string>(const int32_t selected)>&& RequestPopupData);
-    static void SetOnPopupSelected(FrameNode* frameNode,
-        std::function<void(const int32_t selected)>&& onPopupSelected);
+    static void SetOnSelected(FrameNode* frameNode, std::function<void(const int32_t selected)>&& onSelect);
+    static void SetOnRequestPopupData(
+        FrameNode* frameNode, std::function<std::vector<std::string>(const int32_t selected)>&& RequestPopupData);
+    static void SetOnPopupSelected(FrameNode* frameNode, std::function<void(const int32_t selected)>&& onPopupSelected);
     static void SetChangeEvent(FrameNode* frameNode, std::function<void(const int32_t selected)>&& changeEvent);
     static void SetCreatChangeEvent(FrameNode* frameNode, std::function<void(const int32_t selected)>&& changeEvent);
 };

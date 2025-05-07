@@ -22,19 +22,19 @@
 namespace OHOS {
 class EGLCore {
 public:
-    explicit EGLCore(){};
+    explicit EGLCore() {};
     ~EGLCore() {}
-    bool EglContextInit(void *window, int width, int height);
+    bool EglContextInit(void* window, int width, int height);
     bool CreateEnvironment();
     void Draw();
     void Release();
 
 private:
-    GLuint LoadShader(GLenum type, const char *shaderSrc);
-    GLuint CreateProgram(const char *vertexShader, const char *fragShader);
+    GLuint LoadShader(GLenum type, const char* shaderSrc);
+    GLuint CreateProgram(const char* vertexShader, const char* fragShader);
     GLint PrepareDraw();
-    static bool ExecuteDraw(GLint position, const GLfloat *color, const GLfloat rectangleVertices[],
-        unsigned long vertSize);
+    static bool ExecuteDraw(
+        GLint position, const GLfloat* color, const GLfloat rectangleVertices[], unsigned long vertSize);
     bool FinishDraw();
 
 private:

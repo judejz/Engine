@@ -20,52 +20,40 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TSQualifiedName : public Expression {
 public:
-    explicit TSQualifiedName(Expression *left, Identifier *right)
-        : Expression(AstNodeType::TS_QUALIFIED_NAME), left_(left), right_(right)
-    {
-    }
+  explicit TSQualifiedName(Expression *left, Identifier *right)
+      : Expression(AstNodeType::TS_QUALIFIED_NAME), left_(left), right_(right) {
+  }
 
-    const Expression *Left() const
-    {
-        return left_;
-    }
+  const Expression *Left() const { return left_; }
 
-    Expression *Left()
-    {
-        return left_;
-    }
+  Expression *Left() { return left_; }
 
-    const Identifier *Right() const
-    {
-        return right_;
-    }
+  const Identifier *Right() const { return right_; }
 
-    Identifier *Right()
-    {
-        return right_;
-    }
+  Identifier *Right() { return right_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *left_;
-    Identifier *right_;
+  Expression *left_;
+  Identifier *right_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

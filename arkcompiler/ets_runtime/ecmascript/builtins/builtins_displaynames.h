@@ -21,17 +21,17 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsDisplayNames : public base::BuiltinsBase {
 public:
-    // 12.2.1 Intl.DisplayNames (locales, options)
-    static JSTaggedValue DisplayNamesConstructor(EcmaRuntimeCallInfo *argv);
+  // 12.2.1 Intl.DisplayNames (locales, options)
+  static JSTaggedValue DisplayNamesConstructor(EcmaRuntimeCallInfo *argv);
 
-    // 12.3.2 Intl.DisplayNames.supportedLocalesOf ( locales [ , options ] )
-    static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
+  // 12.3.2 Intl.DisplayNames.supportedLocalesOf ( locales [ , options ] )
+  static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
 
-    // 12.4.3 get Intl.DisplayNames.prototype.of
-    static JSTaggedValue Of(EcmaRuntimeCallInfo *argv);
+  // 12.4.3 get Intl.DisplayNames.prototype.of
+  static JSTaggedValue Of(EcmaRuntimeCallInfo *argv);
 
-    // 12.4.4 Intl.DisplayNames.prototype.resolvedOptions ()
-    static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
+  // 12.4.4 Intl.DisplayNames.prototype.resolvedOptions ()
+  static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_DISPLAYNAMES_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_DISPLAYNAMES_H

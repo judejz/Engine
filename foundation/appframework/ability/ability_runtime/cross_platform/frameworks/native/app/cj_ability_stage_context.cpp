@@ -14,9 +14,10 @@
  */
 
 #include "cj_ability_stage_context.h"
+
+#include "context.h"
 #include "ffi_remote_data.h"
 #include "hap_module_info.h"
-#include "context.h"
 #include "hilog.h"
 
 namespace OHOS {

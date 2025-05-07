@@ -14,6 +14,7 @@
  */
 
 #include "nweb_create_window.h"
+
 #include <cstring>
 #include <securec.h>
 #include <ui/rs_surface_node.h>
@@ -95,7 +96,7 @@ std::shared_ptr<NWeb> GetNwebForTest()
             return nullptr;
         }
         g_surface = surfaceNode->GetSurface();
-        if (g_surface== nullptr) {
+        if (g_surface == nullptr) {
             return nullptr;
         }
     }

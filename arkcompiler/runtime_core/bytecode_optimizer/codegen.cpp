@@ -199,8 +199,7 @@ void BytecodeGen::VisitConstant(GraphVisitor *visitor, Inst *inst)
     auto type = inst->GetType();
 
     /* Do not emit unused code for Const -> CastValueToAnyType chains */
-    if (!HasUserPredicate(inst,
-                          [](Inst const *i) { return i->GetOpcode() != compiler::Opcode::CastValueToAnyType; })) {
+    if (!HasUserPredicate(inst, [](Inst const *i) { return i->GetOpcode() != compiler::Opcode::CastValueToAnyType; })) {
         return;
     }
 
@@ -386,8 +385,7 @@ void BytecodeGen::VisitLoadString(GraphVisitor *v, Inst *inst_base)
     auto enc = static_cast<BytecodeGen *>(v);
     auto inst = inst_base->CastToLoadString();
     /* Do not emit unused code for Str -> CastValueToAnyType chains */
-    if (!HasUserPredicate(inst,
-                          [](Inst const *i) { return i->GetOpcode() != compiler::Opcode::CastValueToAnyType; })) {
+    if (!HasUserPredicate(inst, [](Inst const *i) { return i->GetOpcode() != compiler::Opcode::CastValueToAnyType; })) {
         return;
     }
 

@@ -88,12 +88,11 @@ int32_t OH_ArkUI_GetNodeContentFromNapiValue(napi_env env, napi_value value, Ark
  *         {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
  * @since 12
  */
-ArkUI_ErrorCode  OH_ArkUI_GetNavigationId(
-    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
+ArkUI_ErrorCode OH_ArkUI_GetNavigationId(ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
 
 /**
  * @brief Obtain the name of the NavDestination component where the node is located.
-*
+ *
  * @param node The node.
  * @param buffer The buffer to which NavDestination name writes to the memory,
  *               memory space needs to be allocated by the developer.
@@ -302,8 +301,7 @@ ArkUI_ErrorCode OH_ArkUI_GetRouterPageState(ArkUI_NodeHandle node, ArkUI_RouterP
  *         {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
  * @since 12
  */
-ArkUI_ErrorCode OH_ArkUI_GetRouterPageId(
-    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
+ArkUI_ErrorCode OH_ArkUI_GetRouterPageId(ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
 
 #ifdef __cplusplus
 };

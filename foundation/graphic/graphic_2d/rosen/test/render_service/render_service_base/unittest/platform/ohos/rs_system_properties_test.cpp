@@ -20,6 +20,7 @@
 #include <unistd.h>
 
 #include "param/sys_param.h"
+
 #include "platform/common/rs_system_properties.h"
 
 using namespace testing;

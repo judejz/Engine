@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "rs_virtual_screen_processor.h"
 
 #include <ctime>
@@ -30,16 +29,12 @@
 
 namespace OHOS {
 namespace Rosen {
-RSVirtualScreenProcessor::RSVirtualScreenProcessor()
-{
-}
+RSVirtualScreenProcessor::RSVirtualScreenProcessor() {}
 
-RSVirtualScreenProcessor::~RSVirtualScreenProcessor() noexcept
-{
-}
+RSVirtualScreenProcessor::~RSVirtualScreenProcessor() noexcept {}
 
 bool RSVirtualScreenProcessor::Init(RSDisplayRenderNode& node, int32_t offsetX, int32_t offsetY, ScreenId mirroredId,
-                                    std::shared_ptr<RSBaseRenderEngine> renderEngine)
+    std::shared_ptr<RSBaseRenderEngine> renderEngine)
 {
     if (!RSProcessor::Init(node, offsetX, offsetY, mirroredId, renderEngine)) {
         return false;

@@ -17,6 +17,7 @@
 
 #include "skia_adapter/skia_static_factory.h"
 #include "src/core/SkUtils.h"
+
 #include "utils/system_properties.h"
 #ifdef ENABLE_DDGR_OPTIMIZE
 #include "ddgr_static_factory.h"
@@ -26,8 +27,8 @@ namespace Rosen {
 namespace Drawing {
 using EngineStaticFactory = SkiaStaticFactory;
 
-std::shared_ptr<TextBlob> StaticFactory::MakeFromText(const void* text, size_t byteLength,
-    const Font& font, TextEncoding encoding)
+std::shared_ptr<TextBlob> StaticFactory::MakeFromText(
+    const void* text, size_t byteLength, const Font& font, TextEncoding encoding)
 {
 #ifdef ENABLE_DDGR_OPTIMIZE
     if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
@@ -37,8 +38,8 @@ std::shared_ptr<TextBlob> StaticFactory::MakeFromText(const void* text, size_t b
     return EngineStaticFactory::MakeFromText(text, byteLength, font, encoding);
 }
 
-std::shared_ptr<TextBlob> StaticFactory::MakeFromPosText(const void* text, size_t byteLength,
-    const Point pos[], const Font& font, TextEncoding encoding)
+std::shared_ptr<TextBlob> StaticFactory::MakeFromPosText(
+    const void* text, size_t byteLength, const Point pos[], const Font& font, TextEncoding encoding)
 {
 #ifdef ENABLE_DDGR_OPTIMIZE
     if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
@@ -48,8 +49,8 @@ std::shared_ptr<TextBlob> StaticFactory::MakeFromPosText(const void* text, size_
     return EngineStaticFactory::MakeFromPosText(text, byteLength, pos, font, encoding);
 }
 
-std::shared_ptr<TextBlob> StaticFactory::MakeFromRSXform(const void* text, size_t byteLength,
-    const RSXform xform[], const Font& font, TextEncoding encoding)
+std::shared_ptr<TextBlob> StaticFactory::MakeFromRSXform(
+    const void* text, size_t byteLength, const RSXform xform[], const Font& font, TextEncoding encoding)
 {
 #ifdef ENABLE_DDGR_OPTIMIZE
     if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
@@ -102,8 +103,8 @@ std::shared_ptr<Typeface> StaticFactory::MakeFromName(const char familyName[], F
 #ifdef ACE_ENABLE_GPU
 #ifdef RS_ENABLE_VK
 std::shared_ptr<Surface> StaticFactory::MakeFromBackendRenderTarget(GPUContext* gpuContext, const TextureInfo& info,
-    TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
-    void (*deleteVkImage)(void *), void* cleanHelper)
+    TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void*),
+    void* cleanHelper)
 {
     if (SystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
         SystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
@@ -111,29 +112,29 @@ std::shared_ptr<Surface> StaticFactory::MakeFromBackendRenderTarget(GPUContext* 
     }
 #ifdef ENABLE_DDGR_OPTIMIZE
     if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRStaticFactory::MakeFromBackendRenderTarget(gpuContext, info, origin,
-            colorType, colorSpace, deleteVkImage, cleanHelper);
+        return DDGRStaticFactory::MakeFromBackendRenderTarget(
+            gpuContext, info, origin, colorType, colorSpace, deleteVkImage, cleanHelper);
     }
 #endif
-    return EngineStaticFactory::MakeFromBackendRenderTarget(gpuContext, info, origin,
-        colorType, colorSpace, deleteVkImage, cleanHelper);
+    return EngineStaticFactory::MakeFromBackendRenderTarget(
+        gpuContext, info, origin, colorType, colorSpace, deleteVkImage, cleanHelper);
 }
 #endif
 std::shared_ptr<Surface> StaticFactory::MakeFromBackendTexture(GPUContext* gpuContext, const TextureInfo& info,
-    TextureOrigin origin, int sampleCnt, ColorType colorType,
-    std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void *), void* cleanHelper)
+    TextureOrigin origin, int sampleCnt, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
+    void (*deleteVkImage)(void*), void* cleanHelper)
 {
 #ifdef ENABLE_DDGR_OPTIMIZE
     if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        return DDGRStaticFactory::MakeFromBackendTexture(gpuContext, info, origin, sampleCnt, colorType,
-            colorSpace, deleteVkImage, cleanHelper);
+        return DDGRStaticFactory::MakeFromBackendTexture(
+            gpuContext, info, origin, sampleCnt, colorType, colorSpace, deleteVkImage, cleanHelper);
     }
 #endif
-    return EngineStaticFactory::MakeFromBackendTexture(gpuContext, info, origin, sampleCnt, colorType,
-        colorSpace, deleteVkImage, cleanHelper);
+    return EngineStaticFactory::MakeFromBackendTexture(
+        gpuContext, info, origin, sampleCnt, colorType, colorSpace, deleteVkImage, cleanHelper);
 }
-std::shared_ptr<Surface> StaticFactory::MakeRenderTarget(GPUContext* gpuContext,
-    bool budgeted, const ImageInfo& imageInfo)
+std::shared_ptr<Surface> StaticFactory::MakeRenderTarget(
+    GPUContext* gpuContext, bool budgeted, const ImageInfo& imageInfo)
 {
 #ifdef ENABLE_DDGR_OPTIMIZE
     if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
@@ -184,8 +185,8 @@ std::shared_ptr<Surface> StaticFactory::MakeRasterN32Premul(int32_t width, int32
     return EngineStaticFactory::MakeRasterN32Premul(width, height);
 }
 
-std::shared_ptr<Image> StaticFactory::MakeFromRaster(const Pixmap& pixmap,
-    RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext)
+std::shared_ptr<Image> StaticFactory::MakeFromRaster(
+    const Pixmap& pixmap, RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext)
 {
 #ifdef ENABLE_DDGR_OPTIMIZE
     if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
@@ -195,8 +196,8 @@ std::shared_ptr<Image> StaticFactory::MakeFromRaster(const Pixmap& pixmap,
     return EngineStaticFactory::MakeFromRaster(pixmap, rasterReleaseProc, releaseContext);
 }
 
-std::shared_ptr<Image> StaticFactory::MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels,
-    size_t rowBytes)
+std::shared_ptr<Image> StaticFactory::MakeRasterData(
+    const ImageInfo& info, std::shared_ptr<Data> pixels, size_t rowBytes)
 {
 #ifdef ENABLE_DDGR_OPTIMIZE
     if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
@@ -286,8 +287,8 @@ void StaticFactory::PathOutlineDecompose(const Path& path, std::vector<Path>& pa
     EngineStaticFactory::PathOutlineDecompose(path, paths);
 }
 
-void StaticFactory::MultilayerPath(const std::vector<std::vector<size_t>>& multMap,
-    const std::vector<Path>& paths, std::vector<Path>& multPaths)
+void StaticFactory::MultilayerPath(
+    const std::vector<std::vector<size_t>>& multMap, const std::vector<Path>& paths, std::vector<Path>& multPaths)
 {
 #ifdef ENABLE_DDGR_OPTIMIZE
     if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {

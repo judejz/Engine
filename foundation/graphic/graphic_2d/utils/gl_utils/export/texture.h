@@ -21,7 +21,7 @@
 class Texture {
 public:
     // from buffer
-    Texture(void *buffer, int32_t width, int32_t height);
+    Texture(void* buffer, int32_t width, int32_t height);
 
     // from texture
     Texture(uint32_t texture);
@@ -42,7 +42,7 @@ public:
 
 private:
     uint32_t rendererID_ = 0;
-    void *buffer_ = nullptr;
+    void* buffer_ = nullptr;
     int32_t width_ = 0;
     int32_t height_ = 0;
 };

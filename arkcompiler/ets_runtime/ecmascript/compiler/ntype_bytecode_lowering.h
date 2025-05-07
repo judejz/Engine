@@ -22,92 +22,76 @@
 namespace panda::ecmascript::kungfu {
 class NTypeBytecodeLowering {
 public:
-    NTypeBytecodeLowering(Circuit *circuit, PassContext *ctx,
-                          bool enableLog, const std::string& name, const CString& recordName)
-        : circuit_(circuit),
-          acc_(circuit),
-          builder_(circuit, ctx->GetCompilerConfig()),
-          ptManager_(ctx->GetPTManager()),
-          jsPandaFile_(ctx->GetJSPandaFile()),
-          enableLog_(enableLog),
-          profiling_(ctx->GetCompilerConfig()->IsProfiling()),
-          traceBc_(ctx->GetCompilerConfig()->IsTraceBC()),
-          methodName_(name),
-          recordName_(recordName),
-          glue_(acc_.GetGlueFromArgList()),
-          argAcc_(circuit),
-          compilationEnv_(ctx->GetCompilationEnv()) {}
+  NTypeBytecodeLowering(Circuit *circuit, PassContext *ctx, bool enableLog,
+                        const std::string &name, const CString &recordName)
+      : circuit_(circuit), acc_(circuit),
+        builder_(circuit, ctx->GetCompilerConfig()),
+        ptManager_(ctx->GetPTManager()), jsPandaFile_(ctx->GetJSPandaFile()),
+        enableLog_(enableLog),
+        profiling_(ctx->GetCompilerConfig()->IsProfiling()),
+        traceBc_(ctx->GetCompilerConfig()->IsTraceBC()), methodName_(name),
+        recordName_(recordName), glue_(acc_.GetGlueFromArgList()),
+        argAcc_(circuit), compilationEnv_(ctx->GetCompilationEnv()) {}
 
-    ~NTypeBytecodeLowering() = default;
+  ~NTypeBytecodeLowering() = default;
 
-    void RunNTypeBytecodeLowering();
+  void RunNTypeBytecodeLowering();
+
 private:
-    void Lower(GateRef gate);
-    void LowerNTypedCreateEmptyArray(GateRef gate);
-    void LowerNTypedCreateArrayWithBuffer(GateRef gate);
-    void LowerNTypedCopyRestArgs(GateRef gate);
-    void LowerNTypedGetUnmappedArgs(GateRef gate);
-    void LowerNTypedStownByIndex(GateRef gate);
-    void LowerLdLexVar(GateRef gate);
-    void LowerStLexVar(GateRef gate);
-    void LowerThrowUndefinedIfHoleWithName(GateRef gate);
-    void LowerLdLocalMoudleVar(GateRef gate);
-    void LowerStModuleVar(GateRef gate);
-    void LowerNTypedStOwnByName(GateRef gate);
-    void LowerThrowIfSuperNotCorrectCall(GateRef gate);
-    void LowerThrowIfNotObject(GateRef gate);
+  void Lower(GateRef gate);
+  void LowerNTypedCreateEmptyArray(GateRef gate);
+  void LowerNTypedCreateArrayWithBuffer(GateRef gate);
+  void LowerNTypedCopyRestArgs(GateRef gate);
+  void LowerNTypedGetUnmappedArgs(GateRef gate);
+  void LowerNTypedStownByIndex(GateRef gate);
+  void LowerLdLexVar(GateRef gate);
+  void LowerStLexVar(GateRef gate);
+  void LowerThrowUndefinedIfHoleWithName(GateRef gate);
+  void LowerLdLocalMoudleVar(GateRef gate);
+  void LowerStModuleVar(GateRef gate);
+  void LowerNTypedStOwnByName(GateRef gate);
+  void LowerThrowIfSuperNotCorrectCall(GateRef gate);
+  void LowerThrowIfNotObject(GateRef gate);
 
-    bool IsLogEnabled() const
-    {
-        return enableLog_;
-    }
+  bool IsLogEnabled() const { return enableLog_; }
 
-    bool IsProfiling() const
-    {
-        return profiling_;
-    }
+  bool IsProfiling() const { return profiling_; }
 
-    bool IsTraceBC() const
-    {
-        return traceBc_;
-    }
+  bool IsTraceBC() const { return traceBc_; }
 
-    const std::string& GetMethodName() const
-    {
-        return methodName_;
-    }
+  const std::string &GetMethodName() const { return methodName_; }
 
-    JSTaggedValue GetConstantpoolValue(uint32_t cpId)
-    {
-        return compilationEnv_->FindConstpool(jsPandaFile_, cpId);
-    }
+  JSTaggedValue GetConstantpoolValue(uint32_t cpId) {
+    return compilationEnv_->FindConstpool(jsPandaFile_, cpId);
+  }
 
-    JSTaggedValue GetArrayLiteralValue(uint32_t cpId, uint32_t cpIdx)
-    {
-        JSTaggedValue cp = GetConstantpoolValue(cpId);
-        JSTaggedValue unsharedCp = compilationEnv_->FindOrCreateUnsharedConstpool(cp);
-        return compilationEnv_->GetArrayLiteralFromCache(unsharedCp, cpIdx, recordName_);
-    }
+  JSTaggedValue GetArrayLiteralValue(uint32_t cpId, uint32_t cpIdx) {
+    JSTaggedValue cp = GetConstantpoolValue(cpId);
+    JSTaggedValue unsharedCp =
+        compilationEnv_->FindOrCreateUnsharedConstpool(cp);
+    return compilationEnv_->GetArrayLiteralFromCache(unsharedCp, cpIdx,
+                                                     recordName_);
+  }
 
-    enum SuperCorrectCallCheck : uint8_t {
-        CALL_SUPER_BEFORE_THIS_CHECK = 0,
-        FORBIDDEN_SUPER_REBIND_THIS_CHECK,
-    };
+  enum SuperCorrectCallCheck : uint8_t {
+    CALL_SUPER_BEFORE_THIS_CHECK = 0,
+    FORBIDDEN_SUPER_REBIND_THIS_CHECK,
+  };
 
-    void AddProfiling(GateRef gate);
-    Circuit *circuit_ {nullptr};
-    GateAccessor acc_;
-    CircuitBuilder builder_;
-    PGOTypeManager *ptManager_ {nullptr};
-    const JSPandaFile *jsPandaFile_ {nullptr};
-    bool enableLog_ {false};
-    bool profiling_ {false};
-    bool traceBc_ {false};
-    std::string methodName_;
-    const CString recordName_;
-    GateRef glue_ {Circuit::NullGate()};
-    ArgumentAccessor argAcc_;
-    const CompilationEnv *compilationEnv_ {nullptr};
+  void AddProfiling(GateRef gate);
+  Circuit *circuit_{nullptr};
+  GateAccessor acc_;
+  CircuitBuilder builder_;
+  PGOTypeManager *ptManager_{nullptr};
+  const JSPandaFile *jsPandaFile_{nullptr};
+  bool enableLog_{false};
+  bool profiling_{false};
+  bool traceBc_{false};
+  std::string methodName_;
+  const CString recordName_;
+  GateRef glue_{Circuit::NullGate()};
+  ArgumentAccessor argAcc_;
+  const CompilationEnv *compilationEnv_{nullptr};
 };
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_NTYPE_BYTECODE_LOWERING_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_NTYPE_BYTECODE_LOWERING_H

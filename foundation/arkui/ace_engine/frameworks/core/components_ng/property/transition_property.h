@@ -27,7 +27,6 @@
 #include "core/components/common/properties/animation_option.h"
 #include "core/components_ng/property/property.h"
 
-
 namespace OHOS::Ace::NG {
 
 struct TranslateOptions {
@@ -82,8 +81,10 @@ struct RotateOptions {
 
     RotateOptions(float xDirection, float yDirection, float zDirection, float angle, const CalcDimension& centerX,
         const CalcDimension& centerY, const CalcDimension& centerZ = CalcDimension(0.0f, DimensionUnit::VP),
-        const float perspective = 0.0f) : xDirection(xDirection), yDirection(yDirection), zDirection(zDirection),
-        angle(angle), centerX(centerX), centerY(centerY), centerZ(centerZ), perspective(perspective) {}
+        const float perspective = 0.0f)
+        : xDirection(xDirection), yDirection(yDirection), zDirection(zDirection), angle(angle), centerX(centerX),
+          centerY(centerY), centerZ(centerZ), perspective(perspective)
+    {}
     RotateOptions() = default;
     bool operator==(const RotateOptions& other) const
     {
@@ -95,9 +96,9 @@ struct RotateOptions {
     std::string ToString() const
     {
         return "rotate:[" + std::to_string(xDirection) + "," + std::to_string(yDirection) + "," +
-               std::to_string(zDirection) + "," + centerX.ToString() + "," + centerY.ToString() +
-               "," + centerZ.ToString() + ", angle:" + std::to_string(angle) + ", perspective:" +
-               std::to_string(perspective) + "]";
+               std::to_string(zDirection) + "," + centerX.ToString() + "," + centerY.ToString() + "," +
+               centerZ.ToString() + ", angle:" + std::to_string(angle) +
+               ", perspective:" + std::to_string(perspective) + "]";
     }
 };
 struct TransitionOptions {

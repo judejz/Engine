@@ -155,4 +155,4 @@ void AbcMethodProcessor::FillConcurrentModuleRequests()
     }
 }
 
-} // namespace panda::abc2program
+}  // namespace panda::abc2program

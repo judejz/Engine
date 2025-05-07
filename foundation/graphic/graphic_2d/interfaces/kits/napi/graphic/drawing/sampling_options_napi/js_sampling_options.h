@@ -26,8 +26,7 @@ namespace OHOS::Rosen {
 namespace Drawing {
 class JsSamplingOptions final {
 public:
-    explicit JsSamplingOptions(std::shared_ptr<SamplingOptions> SamplingOptions)
-        : m_samplingOptions(SamplingOptions) {}
+    explicit JsSamplingOptions(std::shared_ptr<SamplingOptions> SamplingOptions) : m_samplingOptions(SamplingOptions) {}
     ~JsSamplingOptions();
 
     static napi_value Init(napi_env env, napi_value exportObj);

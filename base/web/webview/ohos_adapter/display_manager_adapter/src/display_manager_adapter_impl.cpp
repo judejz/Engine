@@ -23,8 +23,9 @@ using namespace OHOS::Rosen;
 using namespace OHOS::NWeb;
 
 namespace OHOS::NWeb {
-DisplayListenerAdapterImpl::DisplayListenerAdapterImpl(
-    std::shared_ptr<DisplayListenerAdapter> listener) : listener_(listener) {}
+DisplayListenerAdapterImpl::DisplayListenerAdapterImpl(std::shared_ptr<DisplayListenerAdapter> listener)
+    : listener_(listener)
+{}
 
 void DisplayListenerAdapterImpl::OnCreate(DisplayId id)
 {
@@ -45,8 +46,7 @@ void DisplayListenerAdapterImpl::OnChange(DisplayId id)
     }
 }
 
-DisplayAdapterImpl::DisplayAdapterImpl(sptr<OHOS::Rosen::Display> display)
-    : display_(display) {}
+DisplayAdapterImpl::DisplayAdapterImpl(sptr<OHOS::Rosen::Display> display) : display_(display) {}
 
 OHOS::NWeb::RotationType DisplayAdapterImpl::ConvertRotationType(OHOS::Rosen::Rotation type)
 {
@@ -182,12 +182,10 @@ std::shared_ptr<DisplayAdapter> DisplayManagerAdapterImpl::GetDefaultDisplay()
     return std::make_shared<DisplayAdapterImpl>(display);
 }
 
-uint32_t DisplayManagerAdapterImpl::RegisterDisplayListener(
-    std::shared_ptr<DisplayListenerAdapter> listener)
+uint32_t DisplayManagerAdapterImpl::RegisterDisplayListener(std::shared_ptr<DisplayListenerAdapter> listener)
 {
     static uint32_t count = 1;
-    sptr<DisplayListenerAdapterImpl> reg =
-        new (std::nothrow) DisplayListenerAdapterImpl(listener);
+    sptr<DisplayListenerAdapterImpl> reg = new (std::nothrow) DisplayListenerAdapterImpl(listener);
     if (reg == nullptr) {
         return false;
     }
@@ -223,4 +221,4 @@ bool DisplayManagerAdapterImpl::IsDefaultPortrait()
     std::string deviceType = OHOS::system::GetDeviceType();
     return deviceType == "phone" || deviceType == "default";
 }
-}
+} // namespace OHOS::NWeb

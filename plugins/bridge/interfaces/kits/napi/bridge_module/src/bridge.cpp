@@ -23,6 +23,7 @@
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "napi_utils.h"
+
 #include "plugins/interfaces/native/inner_api/plugin_utils_inner.h"
 
 using namespace OHOS::Ace::Platform;
@@ -72,19 +73,17 @@ ErrorCode Bridge::RegisterBridge(const std::string& bridgeName)
     receiver->bridgeName_ = bridgeName;
 
     if (codecType_ == CodecType::JSON_CODEC) {
-        receiver->callMethodCallback_ = std::bind(
-            &Bridge::OnPlatformCallMethod, this, std::placeholders::_1, std::placeholders::_2);
-        receiver->methodResultCallback_ = std::bind(
-            &Bridge::OnPlatformMethodResult, this, std::placeholders::_1, std::placeholders::_2);
-        receiver->sendMessageCallback_ =
-            std::bind(&Bridge::OnPlatformSendMessage, this, std::placeholders::_1);
+        receiver->callMethodCallback_ =
+            std::bind(&Bridge::OnPlatformCallMethod, this, std::placeholders::_1, std::placeholders::_2);
+        receiver->methodResultCallback_ =
+            std::bind(&Bridge::OnPlatformMethodResult, this, std::placeholders::_1, std::placeholders::_2);
+        receiver->sendMessageCallback_ = std::bind(&Bridge::OnPlatformSendMessage, this, std::placeholders::_1);
     } else if (codecType_ == CodecType::BINARY_CODEC) {
-        receiver->callMethodBinaryCallback_ = std::bind(
-            &Bridge::OnPlatformCallMethodBinary, this, std::placeholders::_1, std::placeholders::_2);
+        receiver->callMethodBinaryCallback_ =
+            std::bind(&Bridge::OnPlatformCallMethodBinary, this, std::placeholders::_1, std::placeholders::_2);
         receiver->sendMessageBinaryCallback_ =
             std::bind(&Bridge::OnPlatformSendMessageBinary, this, std::placeholders::_1);
-        receiver->methodResultBinaryCallback_ = std::bind(
-            &Bridge::OnPlatformMethodResultBinary, this,
+        receiver->methodResultBinaryCallback_ = std::bind(&Bridge::OnPlatformMethodResultBinary, this,
             std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, std::placeholders::_4);
     }
     // only send message response callback by json string results.
@@ -149,8 +148,8 @@ ErrorCode Bridge::CallMethod(const std::string& methodName, const std::shared_pt
         };
         PluginUtilsInner::RunTaskOnPlatform(task);
     }
-    LOGI("JSCallMethod task on platform, instanceId is %{public}d bridgeName is %{public}s,",
-        this->instanceId_, this->bridgeName_.c_str());
+    LOGI("JSCallMethod task on platform, instanceId is %{public}d bridgeName is %{public}s,", this->instanceId_,
+        this->bridgeName_.c_str());
 
     return ErrorCode::BRIDGE_ERROR_NO;
 }
@@ -381,8 +380,8 @@ void Bridge::OnPlatformCallMethodBinary(const std::string& methodName, std::uniq
             result.SetErrorCodeInfo(static_cast<int>(ErrorCode::BRIDGE_METHOD_UNIMPL));
             result.SetMethodName(methodName);
             result.CreateMethodResultForError();
-            BridgeManager::JSSendMethodResultBinary(instanceId, bridgeName,
-                methodName, result.GetErrorCode(), result.GetErrorMessage(), nullptr);
+            BridgeManager::JSSendMethodResultBinary(
+                instanceId, bridgeName, methodName, result.GetErrorCode(), result.GetErrorMessage(), nullptr);
         };
         PluginUtilsInner::RunTaskOnPlatform(task);
         return;
@@ -412,8 +411,8 @@ void Bridge::OnPlatformMethodResult(const std::string& methodName, const std::st
     EraseJSMethodData(methodName);
 }
 
-void Bridge::OnPlatformMethodResultBinary(const std::string& methodName, int errorCode,
-    const std::string& errorMessage, std::unique_ptr<BufferMapping> result)
+void Bridge::OnPlatformMethodResultBinary(const std::string& methodName, int errorCode, const std::string& errorMessage,
+    std::unique_ptr<BufferMapping> result)
 {
     LOGI("OnPlatformMethodResultBinary methodName=%{public}s", methodName.c_str());
     std::lock_guard<std::mutex> lock(jsMethodDataListLock_);
@@ -425,8 +424,8 @@ void Bridge::OnPlatformMethodResultBinary(const std::string& methodName, int err
             result.SetErrorCodeInfo(static_cast<int>(ErrorCode::BRIDGE_METHOD_UNIMPL));
             result.SetMethodName(methodName);
             result.CreateMethodResultForError();
-            BridgeManager::JSSendMethodResultBinary(instanceId, bridgeName,
-                methodName, result.GetErrorCode(), result.GetErrorMessage(), nullptr);
+            BridgeManager::JSSendMethodResultBinary(
+                instanceId, bridgeName, methodName, result.GetErrorCode(), result.GetErrorMessage(), nullptr);
         };
         PluginUtilsInner::RunTaskOnPlatform(task);
         return;

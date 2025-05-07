@@ -15,11 +15,11 @@
 
 #include "net_policy_service_stub.h"
 
+#include "ipc_skeleton.h"
 #include "net_mgr_log_wrapper.h"
 #include "net_policy_core.h"
 #include "net_quota_policy.h"
 #include "netmanager_base_permission.h"
-#include "ipc_skeleton.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -160,9 +160,9 @@ int32_t NetPolicyServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data
         int32_t result = NETMANAGER_SUCCESS;
         auto requestFunc = itFunc->second;
         if (requestFunc != nullptr) {
-            auto task = ffrtQueue_.submit_h([this, &data, &reply, &requestFunc, &result]() {
-                          result = (this->*requestFunc)(data, reply);
-            }, ffrt::task_attr().name("FfrtOnRemoteRequest"));
+            auto task = ffrtQueue_.submit_h(
+                [this, &data, &reply, &requestFunc, &result]() { result = (this->*requestFunc)(data, reply); },
+                ffrt::task_attr().name("FfrtOnRemoteRequest"));
             ffrtQueue_.wait(task);
             NETMGR_LOG_D("stub call end, code = [%{public}d], ret = [%{public}d]", code, result);
             return result;
@@ -776,7 +776,7 @@ int32_t NetPolicyServiceStub::OnNotifyNetAccessPolicyDiag(MessageParcel &data, M
 int32_t NetPolicyServiceStub::OnSetNicTrafficAllowed(MessageParcel &data, MessageParcel &reply)
 {
     if (!NetManagerStandard::NetManagerPermission::CheckNetSysInternalPermission(
-        NetManagerStandard::Permission::NETSYS_INTERNAL)) {
+            NetManagerStandard::Permission::NETSYS_INTERNAL)) {
         NETMGR_LOG_E("OnSetNicTrafficAllowed CheckNetSysInternalPermission failed");
         return NETMANAGER_ERR_PERMISSION_DENIED;
     }

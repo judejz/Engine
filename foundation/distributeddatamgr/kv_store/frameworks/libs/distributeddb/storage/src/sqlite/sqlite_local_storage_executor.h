@@ -16,49 +16,50 @@
 #ifndef SQLITE_LOCAL_DB_HANDLE_H
 #define SQLITE_LOCAL_DB_HANDLE_H
 
-#include "sqlite_import.h"
-#include "macro_utils.h"
 #include "db_types.h"
+#include "macro_utils.h"
+#include "sqlite_import.h"
 #include "sqlite_storage_executor.h"
 
 namespace DistributedDB {
 class SQLiteLocalStorageExecutor : public SQLiteStorageExecutor {
 public:
-    SQLiteLocalStorageExecutor(sqlite3 *dbHandle, bool writable, bool isMemDb);
-    ~SQLiteLocalStorageExecutor() override;
+  SQLiteLocalStorageExecutor(sqlite3 *dbHandle, bool writable, bool isMemDb);
+  ~SQLiteLocalStorageExecutor() override;
 
-    // Delete the copy and assign constructors
-    DISABLE_COPY_ASSIGN_MOVE(SQLiteLocalStorageExecutor);
+  // Delete the copy and assign constructors
+  DISABLE_COPY_ASSIGN_MOVE(SQLiteLocalStorageExecutor);
 
-    int Get(const Key &key, Value &value) const;
+  int Get(const Key &key, Value &value) const;
 
-    // Put the value to the sqlite database
-    int Put(const Key &key, const Value &value);
+  // Put the value to the sqlite database
+  int Put(const Key &key, const Value &value);
 
-    // Delete the value from the sqlite database
-    int Delete(const Key &key);
+  // Delete the value from the sqlite database
+  int Delete(const Key &key);
 
-    // Clear all the data from the sqlite database
-    int Clear();
+  // Clear all the data from the sqlite database
+  int Clear();
 
-    // Get all the data which have the prefix key from the sqlite database
-    int GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const;
+  // Get all the data which have the prefix key from the sqlite database
+  int GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const;
 
-    // Put the batch data to the sqlite database
-    int PutBatch(const std::vector<Entry> &entries);
+  // Put the batch data to the sqlite database
+  int PutBatch(const std::vector<Entry> &entries);
 
-    // Delete the batch data from the sqlite database according to the key from the set
-    int DeleteBatch(const std::vector<Key> &keys);
+  // Delete the batch data from the sqlite database according to the key from
+  // the set
+  int DeleteBatch(const std::vector<Key> &keys);
 
-    // Next step interface
-    // Start the transaction
-    int StartTransaction();
+  // Next step interface
+  // Start the transaction
+  int StartTransaction();
 
-    // Commit the transaction
-    int Commit();
+  // Commit the transaction
+  int Commit();
 
-    // Roll back the transaction
-    int RollBack();
+  // Roll back the transaction
+  int RollBack();
 };
 } // namespace DistributedDB
 #endif // SQLITE_LOCAL_DB_HANDLE_H

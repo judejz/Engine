@@ -23,13 +23,13 @@ namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
 struct SampleContext {
-    std::shared_ptr<SampleInfo> sampleInfo = nullptr;
-    std::shared_ptr<VideoCodecBase> videoCodec_ = nullptr;
-    SampleBufferQueue inputBufferQueue;
-    SampleBufferQueue outputBufferQueue;
+  std::shared_ptr<SampleInfo> sampleInfo = nullptr;
+  std::shared_ptr<VideoCodecBase> videoCodec_ = nullptr;
+  SampleBufferQueue inputBufferQueue;
+  SampleBufferQueue outputBufferQueue;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 
 #endif // AVCODEC_SAMPLE_SAMPLE_CONTEXT_H

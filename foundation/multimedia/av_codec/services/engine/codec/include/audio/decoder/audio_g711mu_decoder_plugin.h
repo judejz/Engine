@@ -16,38 +16,40 @@
 #ifndef AUDIO_G711MU_DECODER_PLUGIN_H
 #define AUDIO_G711MU_DECODER_PLUGIN_H
 
-#include <mutex>
 #include "audio_base_codec.h"
 #include "avcodec_codec_name.h"
+#include <mutex>
 
 namespace OHOS {
 namespace MediaAVCodec {
-class AudioG711muDecoderPlugin : public AudioBaseCodec::CodecRegister<AudioG711muDecoderPlugin> {
+class AudioG711muDecoderPlugin
+    : public AudioBaseCodec::CodecRegister<AudioG711muDecoderPlugin> {
 public:
-    AudioG711muDecoderPlugin();
-    ~AudioG711muDecoderPlugin() override;
+  AudioG711muDecoderPlugin();
+  ~AudioG711muDecoderPlugin() override;
 
-    int32_t Init(const Format &format) override;
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
-    int32_t Reset() override;
-    int32_t Release() override;
-    int32_t Flush() override;
-    int32_t GetInputBufferSize() const override;
-    int32_t GetOutputBufferSize() const override;
-    Format GetFormat() const noexcept override;
-    std::string_view GetCodecType() const noexcept override;
-    const static std::string Identify()
-    {
-        return std::string(AVCodecCodecName::AUDIO_DECODER_G711MU_NAME);
-    }
+  int32_t Init(const Format &format) override;
+  int32_t
+  ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
+  int32_t
+  ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
+  int32_t Reset() override;
+  int32_t Release() override;
+  int32_t Flush() override;
+  int32_t GetInputBufferSize() const override;
+  int32_t GetOutputBufferSize() const override;
+  Format GetFormat() const noexcept override;
+  std::string_view GetCodecType() const noexcept override;
+  const static std::string Identify() {
+    return std::string(AVCodecCodecName::AUDIO_DECODER_G711MU_NAME);
+  }
 
 private:
-    int32_t CheckInit(const Format &format);
-    int16_t G711MuLawDecode(uint8_t muLawValue);
-    Format format_;
-    std::mutex avMutext_;  // mutable
-    std::vector<int16_t> decodeResult_;
+  int32_t CheckInit(const Format &format);
+  int16_t G711MuLawDecode(uint8_t muLawValue);
+  Format format_;
+  std::mutex avMutext_; // mutable
+  std::vector<int16_t> decodeResult_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

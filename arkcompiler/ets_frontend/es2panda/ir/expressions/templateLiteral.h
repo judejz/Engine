@@ -21,43 +21,38 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TemplateLiteral : public Expression {
 public:
-    explicit TemplateLiteral(ArenaVector<TemplateElement *> &&quasis, ArenaVector<Expression *> &&expressions)
-        : Expression(AstNodeType::TEMPLATE_LITERAL), quasis_(std::move(quasis)), expressions_(std::move(expressions))
-    {
-    }
+  explicit TemplateLiteral(ArenaVector<TemplateElement *> &&quasis,
+                           ArenaVector<Expression *> &&expressions)
+      : Expression(AstNodeType::TEMPLATE_LITERAL), quasis_(std::move(quasis)),
+        expressions_(std::move(expressions)) {}
 
-    const ArenaVector<TemplateElement *> &Quasis() const
-    {
-        return quasis_;
-    }
+  const ArenaVector<TemplateElement *> &Quasis() const { return quasis_; }
 
-    const ArenaVector<Expression *> &Expressions() const
-    {
-        return expressions_;
-    }
+  const ArenaVector<Expression *> &Expressions() const { return expressions_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 protected:
-    ArenaVector<TemplateElement *> quasis_;
-    ArenaVector<Expression *> expressions_;
+  ArenaVector<TemplateElement *> quasis_;
+  ArenaVector<Expression *> expressions_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

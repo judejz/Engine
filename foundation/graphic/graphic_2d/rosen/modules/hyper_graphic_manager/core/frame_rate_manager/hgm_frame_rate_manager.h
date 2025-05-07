@@ -22,8 +22,6 @@
 #include <unordered_set>
 #include <vector>
 
-#include "animation/rs_frame_rate_range.h"
-#include "common/rs_common_def.h"
 #include "hgm_command.h"
 #include "hgm_idle_detector.h"
 #include "hgm_multi_app_strategy.h"
@@ -32,20 +30,20 @@
 #include "hgm_task_handle_thread.h"
 #include "hgm_touch_manager.h"
 #include "hgm_vsync_generator_controller.h"
+#include "variable_frame_rate/rs_variable_frame_rate.h"
+
+#include "animation/rs_frame_rate_range.h"
+#include "common/rs_common_def.h"
 #include "modifier/rs_modifier_type.h"
 #include "pipeline/rs_render_frame_rate_linker.h"
 #include "screen_manager/screen_types.h"
-#include "variable_frame_rate/rs_variable_frame_rate.h"
 
 namespace OHOS {
 namespace Rosen {
 using VoteRange = std::pair<uint32_t, uint32_t>;
 using FrameRateLinkerMap = std::unordered_map<FrameRateLinkerId, std::shared_ptr<RSRenderFrameRateLinker>>;
 
-enum VoteType : bool {
-    REMOVE_VOTE = false,
-    ADD_VOTE = true
-};
+enum VoteType : bool { REMOVE_VOTE = false, ADD_VOTE = true };
 
 enum TouchStatus : uint32_t {
     TOUCH_CANCEL = 1,
@@ -103,8 +101,8 @@ struct VoteInfo {
 
     bool operator==(const VoteInfo& other) const
     {
-        return this->max == other.max && this->voterName == other.voterName &&
-            this->extInfo == other.extInfo && this->pid == other.pid && this->bundleName == other.bundleName;
+        return this->max == other.max && this->voterName == other.voterName && this->extInfo == other.extInfo &&
+               this->pid == other.pid && this->bundleName == other.bundleName;
     }
 
     bool operator!=(const VoteInfo& other) const
@@ -125,12 +123,24 @@ public:
     void HandleDynamicModeEvent(bool enableDynamicModeEvent);
 
     void CleanVote(pid_t pid);
-    int32_t GetCurRefreshRateMode() const { return curRefreshRateMode_; };
-    ScreenId GetCurScreenId() const { return curScreenId_; };
-    std::string GetCurScreenStrategyId() const { return curScreenStrategyId_; };
+    int32_t GetCurRefreshRateMode() const
+    {
+        return curRefreshRateMode_;
+    };
+    ScreenId GetCurScreenId() const
+    {
+        return curScreenId_;
+    };
+    std::string GetCurScreenStrategyId() const
+    {
+        return curScreenStrategyId_;
+    };
     void HandleRefreshRateMode(int32_t refreshRateMode);
     void HandleScreenPowerStatus(ScreenId id, ScreenPowerStatus status);
-    bool IsLtpo() const { return isLtpo_; };
+    bool IsLtpo() const
+    {
+        return isLtpo_;
+    };
     void UniProcessDataForLtpo(uint64_t timestamp, std::shared_ptr<RSRenderFrameRateLinker> rsFrameRateLinker,
         const FrameRateLinkerMap& appFrameRateLinkers, bool idleTimerExpired, const DvsyncInfo& dvsyncInfo);
     void UniProcessDataForLtps(bool idleTimerExpired);
@@ -138,22 +148,28 @@ public:
     int32_t GetExpectedFrameRate(const RSPropertyUnit unit, float velocity) const;
     std::shared_ptr<HgmOneShotTimer> GetScreenTimer(ScreenId screenId) const;
     void ResetScreenTimer(ScreenId screenId) const;
-    void StartScreenTimer(ScreenId screenId, int32_t interval,
-        std::function<void()> resetCallback, std::function<void()> expiredCallback);
+    void StartScreenTimer(ScreenId screenId, int32_t interval, std::function<void()> resetCallback,
+        std::function<void()> expiredCallback);
     void StopScreenTimer(ScreenId screenId);
     void SetForceUpdateCallback(std::function<void(bool, bool)> forceUpdateCallback)
     {
         forceUpdateCallback_ = forceUpdateCallback;
     }
 
-    void Init(sptr<VSyncController> rsController,
-        sptr<VSyncController> appController, sptr<VSyncGenerator> vsyncGenerator);
+    void Init(
+        sptr<VSyncController> rsController, sptr<VSyncController> appController, sptr<VSyncGenerator> vsyncGenerator);
     void InitTouchManager();
     std::shared_ptr<uint32_t> GetPendingRefreshRate();
     void ResetPendingRefreshRate();
     void ProcessPendingRefreshRate(uint64_t timestamp, uint32_t rsRate, const DvsyncInfo& dvsyncInfo);
-    HgmMultiAppStrategy& GetMultiAppStrategy() { return multiAppStrategy_; }
-    HgmTouchManager& GetTouchManager() { return touchManager_; }
+    HgmMultiAppStrategy& GetMultiAppStrategy()
+    {
+        return multiAppStrategy_;
+    }
+    HgmTouchManager& GetTouchManager()
+    {
+        return touchManager_;
+    }
     void UpdateSurfaceTime(const std::string& surfaceName, uint64_t timestamp, pid_t pid);
     void SetSchedulerPreferredFps(uint32_t schedulePreferredFps)
     {
@@ -169,6 +185,7 @@ public:
     }
 
     static std::pair<bool, bool> MergeRangeByPriority(VoteRange& rangeRes, const VoteRange& curVoteRange);
+
 private:
     void Reset();
     void UpdateAppSupportedState();
@@ -204,8 +221,8 @@ private:
     void EnterEnergyConsumptionAssuranceMode();
     void ExitEnergyConsumptionAssuranceMode();
     static void ProcessVoteLog(const VoteInfo& curVoteInfo, bool isSkip);
-    void RegisterCoreCallbacksAndInitController(sptr<VSyncController> rsController,
-        sptr<VSyncController> appController, sptr<VSyncGenerator> vsyncGenerator);
+    void RegisterCoreCallbacksAndInitController(
+        sptr<VSyncController> rsController, sptr<VSyncController> appController, sptr<VSyncGenerator> vsyncGenerator);
 
     uint32_t currRefreshRate_ = 0;
     uint32_t controllerRate_ = 0;

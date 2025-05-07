@@ -14,8 +14,9 @@
  */
 
 #include "native_module_ohos_effect.h"
-#include "hilog/log.h"
+
 #include "effect_utils.h"
+#include "hilog/log.h"
 
 using OHOS::HiviewDFX::HiLog;
 namespace OHOS {
@@ -34,15 +35,13 @@ static napi_value Export(napi_env env, napi_value exports)
 /*
  * module define
  */
-static napi_module g_module = {
-    .nm_version = 1,
+static napi_module g_module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Export,
     .nm_modname = "effectKit",
     .nm_priv = ((void*)0),
-    .reserved = {0}
-};
+    .reserved = { 0 } };
 
 /*
  * module register

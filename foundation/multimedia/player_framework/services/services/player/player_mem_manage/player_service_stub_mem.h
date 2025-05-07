@@ -16,26 +16,26 @@
 #ifndef PLAYER_SERVICE_STUB_MEM_H
 #define PLAYER_SERVICE_STUB_MEM_H
 
-#include "player_service_stub.h"
 #include "player_mem_manage.h"
+#include "player_service_stub.h"
 
 namespace OHOS {
 namespace Media {
 class PlayerServiceStubMem : public PlayerServiceStub {
 public:
-    static sptr<PlayerServiceStub> Create();
-    virtual ~PlayerServiceStubMem();
-    int32_t DestroyStub() override;
-    int32_t Release() override;
-    void ResetFrontGroundForMemManageRecall();
-    void ResetBackGroundForMemManageRecall();
-    void ResetMemmgrForMemManageRecall();
-    void RecoverByMemManageRecall();
+  static sptr<PlayerServiceStub> Create();
+  virtual ~PlayerServiceStubMem();
+  int32_t DestroyStub() override;
+  int32_t Release() override;
+  void ResetFrontGroundForMemManageRecall();
+  void ResetBackGroundForMemManageRecall();
+  void ResetMemmgrForMemManageRecall();
+  void RecoverByMemManageRecall();
 
 private:
-    PlayerServiceStubMem();
-    int32_t Init() override;
-    MemManageRecall memRecallStruct_;
+  PlayerServiceStubMem();
+  int32_t Init() override;
+  MemManageRecall memRecallStruct_;
 };
 } // namespace Media
 } // namespace OHOS

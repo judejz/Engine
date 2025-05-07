@@ -114,8 +114,8 @@ void RSDisplayNode::SetScreenId(uint64_t screenId)
 void RSDisplayNode::OnBoundsSizeChanged() const
 {
     auto bounds = GetStagingProperties().GetBounds();
-    ROSEN_LOGD("RSDisplayNode::OnBoundsSizeChanged, w: %{public}d, h: %{public}d.",
-        (uint32_t)bounds.z_, (uint32_t)bounds.w_);
+    ROSEN_LOGD(
+        "RSDisplayNode::OnBoundsSizeChanged, w: %{public}d, h: %{public}d.", (uint32_t)bounds.z_, (uint32_t)bounds.w_);
     std::unique_ptr<RSCommand> command = std::make_unique<RSDisplayNodeSetRogSize>(GetId(), bounds.z_, bounds.w_);
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy != nullptr) {
@@ -142,7 +142,8 @@ void RSDisplayNode::SetSecurityDisplay(bool isSecurityDisplay)
         transactionProxy->AddCommand(command, true);
     }
     ROSEN_LOGD("RSDisplayNode::SetSecurityDisplay, displayNodeId:[%{public}" PRIu64 "]"
-        " isSecurityDisplay:[%{public}s]", GetId(), isSecurityDisplay ? "true" : "false");
+               " isSecurityDisplay:[%{public}s]",
+        GetId(), isSecurityDisplay ? "true" : "false");
 }
 
 bool RSDisplayNode::GetSecurityDisplay() const
@@ -159,7 +160,8 @@ void RSDisplayNode::SetDisplayNodeMirrorConfig(const RSDisplayNodeConfig& displa
         transactionProxy->AddCommand(command, true);
     }
     ROSEN_LOGD("RSDisplayNode::SetDisplayNodeMirrorConfig, displayNodeId:[%{public}" PRIu64 "]"
-        " isMirrored:[%{public}s]", GetId(), displayNodeConfig.isMirrored ? "true" : "false");
+               " isMirrored:[%{public}s]",
+        GetId(), displayNodeConfig.isMirrored ? "true" : "false");
 }
 
 void RSDisplayNode::SetScreenRotation(const uint32_t& rotation)
@@ -188,7 +190,8 @@ void RSDisplayNode::SetScreenRotation(const uint32_t& rotation)
         transactionProxy->AddCommand(command, true);
     }
     ROSEN_LOGI("RSDisplayNode::SetScreenRotation, displayNodeId:[%{public}" PRIu64 "]"
-               " screenRotation:[%{public}d]", GetId(), rotation);
+               " screenRotation:[%{public}d]",
+        GetId(), rotation);
 }
 
 bool RSDisplayNode::IsMirrorDisplay() const

@@ -16,27 +16,24 @@
 #ifndef MAPLEBE_INCLUDE_CG_LABEL_CREATION_H
 #define MAPLEBE_INCLUDE_CG_LABEL_CREATION_H
 
-#include "cgfunc.h"
 #include "cg_phase.h"
+#include "cgfunc.h"
 #include "mir_builder.h"
 
 namespace maplebe {
 class LabelCreation {
 public:
-    explicit LabelCreation(CGFunc &func) : cgFunc(&func) {}
+  explicit LabelCreation(CGFunc &func) : cgFunc(&func) {}
 
-    ~LabelCreation() = default;
+  ~LabelCreation() = default;
 
-    void Run() const;
+  void Run() const;
 
-    std::string PhaseName() const
-    {
-        return "createlabel";
-    }
+  std::string PhaseName() const { return "createlabel"; }
 
 private:
-    CGFunc *cgFunc;
-    void CreateStartEndLabel() const;
+  CGFunc *cgFunc;
+  void CreateStartEndLabel() const;
 };
 
 MAPLE_FUNC_PHASE_DECLARE_BEGIN(CgCreateLabel, maplebe::CGFunc)

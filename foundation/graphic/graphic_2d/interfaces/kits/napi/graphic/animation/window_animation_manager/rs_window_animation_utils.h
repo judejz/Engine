@@ -17,10 +17,9 @@
 #define INTERFACES_KITS_NAPI_GRAPHIC_ANIMATION_RS_WINDOW_ANIMATION_UTILS_H
 
 #include <functional>
-
 #include <native_engine/native_engine.h>
-#include "napi/native_api.h"
 
+#include "napi/native_api.h"
 #include "rs_window_animation_finished_callback.h"
 #include "rs_window_animation_target.h"
 
@@ -28,11 +27,10 @@ namespace OHOS {
 namespace Rosen {
 class RSWindowAnimationUtils {
 public:
-    static napi_value CreateJsWindowAnimationTarget(napi_env env,
-        const sptr<RSWindowAnimationTarget>& target);
+    static napi_value CreateJsWindowAnimationTarget(napi_env env, const sptr<RSWindowAnimationTarget>& target);
 
-    static napi_value CreateJsWindowAnimationTargetArray(napi_env env,
-        const std::vector<sptr<RSWindowAnimationTarget>>& targets);
+    static napi_value CreateJsWindowAnimationTargetArray(
+        napi_env env, const std::vector<sptr<RSWindowAnimationTarget>>& targets);
 
     static napi_value CreateJsWindowAnimationFinishedCallback(
         napi_env env, const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback);

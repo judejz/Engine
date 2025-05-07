@@ -1,25 +1,25 @@
 /*
-* Copyright (c) 2022 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2022 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #ifndef OHOS_ABILITY_RUNTIME_CJ_ENVIRONMENT_H
 #define OHOS_ABILITY_RUNTIME_CJ_ENVIRONMENT_H
 
-#include "cj_envsetup.h"
-
-#include <string>
 #include <functional>
+#include <string>
+
+#include "cj_envsetup.h"
 
 #ifdef WINDOWS_PLATFORM
 #define CJ_EXPORT __declspec(dllexport)
@@ -30,7 +30,7 @@
 namespace OHOS {
 struct CJRuntimeAPI;
 
-using TaskFuncType = void(*)();
+using TaskFuncType = void (*)();
 
 class CJ_EXPORT CJEnvironment final {
 public:
@@ -78,20 +78,21 @@ public:
     bool PostTask(TaskFuncType task);
     bool HasHigherPriorityTask();
 
-    static const char *cjAppNSName;
-    static const char *cjSDKNSName;
-    static const char *cjSysNSName;
-    static const char *cjChipSDKNSName;
+    static const char* cjAppNSName;
+    static const char* cjSDKNSName;
+    static const char* cjSysNSName;
+    static const char* cjChipSDKNSName;
+
 private:
     bool LoadRuntimeApis();
     static CJRuntimeAPI lazyApis_;
-    bool isRuntimeStarted_{false};
-    bool isUISchedulerStarted_{false};
-    void* uiScheduler_ {nullptr};
-    SanitizerKind sanitizerKind_ {SanitizerKind::NONE};
+    bool isRuntimeStarted_ { false };
+    bool isUISchedulerStarted_ { false };
+    void* uiScheduler_ { nullptr };
+    SanitizerKind sanitizerKind_ { SanitizerKind::NONE };
 };
 
 CJEnvMethods* OHOS_GetCJEnvInstance();
-}
+} // namespace OHOS
 
-#endif //OHOS_ABILITY_RUNTIME_CJ_ENVIRONMENT_H
+#endif // OHOS_ABILITY_RUNTIME_CJ_ENVIRONMENT_H

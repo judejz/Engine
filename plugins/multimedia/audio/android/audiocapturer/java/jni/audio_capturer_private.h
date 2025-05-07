@@ -36,11 +36,20 @@ public:
 
     int32_t CreateAudioRecord(const AudioCapturerOptions& capturerOptions);
     int32_t CheckParams(const AudioCapturerOptions& capturerOptions);
-    int32_t GetFrameCount(uint32_t& frameCount) const override { return 0; }
-    int32_t SetParams(const AudioCapturerParams params) override { return 0; }
-    int32_t UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config) override;
+    int32_t GetFrameCount(uint32_t& frameCount) const override
+    {
+        return 0;
+    }
+    int32_t SetParams(const AudioCapturerParams params) override
+    {
+        return 0;
+    }
+    int32_t UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig& config) override;
     int32_t SetCapturerCallback(const std::shared_ptr<AudioCapturerCallback>& callback) override;
-    int32_t GetParams(AudioCapturerParams& params) const override { return 0; }
+    int32_t GetParams(AudioCapturerParams& params) const override
+    {
+        return 0;
+    }
     int32_t GetCapturerInfo(AudioCapturerInfo& capturerInfo) const override;
     int32_t GetStreamInfo(AudioStreamInfo& streamInfo) const override;
     bool Start() const override;
@@ -59,17 +68,35 @@ public:
     int32_t SetCapturerPeriodPositionCallback(
         int64_t frameNumber, const std::shared_ptr<CapturerPeriodPositionCallback>& callback) override;
     void UnsetCapturerPeriodPositionCallback() override;
-    int32_t SetBufferDuration(uint64_t bufferDuration) const override { return 0; }
-    int32_t SetCaptureMode(AudioCaptureMode captureMode) override { return 0; }
-    AudioCaptureMode GetCaptureMode() const override { return CAPTURE_MODE_NORMAL; }
+    int32_t SetBufferDuration(uint64_t bufferDuration) const override
+    {
+        return 0;
+    }
+    int32_t SetCaptureMode(AudioCaptureMode captureMode) override
+    {
+        return 0;
+    }
+    AudioCaptureMode GetCaptureMode() const override
+    {
+        return CAPTURE_MODE_NORMAL;
+    }
     int32_t SetCapturerReadCallback(const std::shared_ptr<AudioCapturerReadCallback>& callback) override;
     int32_t GetBufferDesc(BufferDesc& bufDesc) const override;
     int32_t Enqueue(const BufferDesc& bufDesc) const override;
-    int32_t Clear() const override { return 0; }
-    int32_t GetBufQueueState(BufferQueueState& bufState) const override { return 0; }
+    int32_t Clear() const override
+    {
+        return 0;
+    }
+    int32_t GetBufQueueState(BufferQueueState& bufState) const override
+    {
+        return 0;
+    }
     void SetApplicationCachePath(const std::string cachePath) override {}
     void SetValid(bool valid) override {}
-    int64_t GetFramesRead() const override { return 0; }
+    int64_t GetFramesRead() const override
+    {
+        return 0;
+    }
     int32_t GetCurrentInputDevices(DeviceInfo& deviceInfo) const override;
     int32_t GetCurrentCapturerChangeInfo(AudioCapturerChangeInfo& changeInfo) const override;
     int32_t SetAudioCapturerDeviceChangeCallback(
@@ -80,16 +107,31 @@ public:
         const std::shared_ptr<AudioCapturerInfoChangeCallback>& callback) override;
     int32_t RemoveAudioCapturerInfoChangeCallback(
         const std::shared_ptr<AudioCapturerInfoChangeCallback>& callback) override;
-    int32_t RegisterAudioCapturerEventListener() override { return SUCCESS; }
-    int32_t UnregisterAudioCapturerEventListener() override { return SUCCESS; }
+    int32_t RegisterAudioCapturerEventListener() override
+    {
+        return SUCCESS;
+    }
+    int32_t UnregisterAudioCapturerEventListener() override
+    {
+        return SUCCESS;
+    }
     std::vector<sptr<MicrophoneDescriptor>> GetCurrentMicrophones() const override
     {
         std::vector<sptr<MicrophoneDescriptor>> emptyVector;
         return emptyVector;
     }
-    int32_t SetCaptureSilentState(bool state) override { return 0; }
-    uint32_t GetOverflowCount() const override { return 0; }
-    int32_t SetAudioSourceConcurrency(const std::vector<SourceType> &targetSources) override { return 0; }
+    int32_t SetCaptureSilentState(bool state) override
+    {
+        return 0;
+    }
+    uint32_t GetOverflowCount() const override
+    {
+        return 0;
+    }
+    int32_t SetAudioSourceConcurrency(const std::vector<SourceType>& targetSources) override
+    {
+        return 0;
+    }
 
 private:
     std::shared_ptr<AudioCapturerImpl> capturerImpl_ = nullptr;

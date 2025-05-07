@@ -16,30 +16,33 @@
 #ifndef ECMASCRIPT_DEBUGGER_HOT_RELOAD_MANAGER_H
 #define ECMASCRIPT_DEBUGGER_HOT_RELOAD_MANAGER_H
 
-#include "ecmascript/jspandafile/js_pandafile.h"
 #include "ecmascript/jspandafile/debug_info_extractor.h"
+#include "ecmascript/jspandafile/js_pandafile.h"
 
 namespace panda::ecmascript::tooling {
 class HotReloadManager {
 public:
-    explicit HotReloadManager(const EcmaVM *vm) : vm_(vm) {}
-    ~HotReloadManager() = default;
+  explicit HotReloadManager(const EcmaVM *vm) : vm_(vm) {}
+  ~HotReloadManager() = default;
 
-    NO_COPY_SEMANTIC(HotReloadManager);
-    NO_MOVE_SEMANTIC(HotReloadManager);
+  NO_COPY_SEMANTIC(HotReloadManager);
+  NO_MOVE_SEMANTIC(HotReloadManager);
 
-    void NotifyPatchLoaded(const JSPandaFile *baseFile, const JSPandaFile *patchFile);
-    void NotifyPatchUnloaded(const JSPandaFile *patchFile);
+  void NotifyPatchLoaded(const JSPandaFile *baseFile,
+                         const JSPandaFile *patchFile);
+  void NotifyPatchUnloaded(const JSPandaFile *patchFile);
 
-    std::vector<DebugInfoExtractor *> GetPatchExtractors(const std::string &url) const;
-    const JSPandaFile *GetBaseJSPandaFile(const JSPandaFile *jsPandaFile) const;
+  std::vector<DebugInfoExtractor *>
+  GetPatchExtractors(const std::string &url) const;
+  const JSPandaFile *GetBaseJSPandaFile(const JSPandaFile *jsPandaFile) const;
 
 private:
-    void ExtractPatch(const JSPandaFile *jsPandaFile);
+  void ExtractPatch(const JSPandaFile *jsPandaFile);
 
-    const EcmaVM *vm_;
-    CUnorderedMap<const JSPandaFile *, const JSPandaFile *> baseJSPandaFiles_ {};
-    CUnorderedMap<std::string, std::vector<DebugInfoExtractor *>> patchExtractors_ {};
+  const EcmaVM *vm_;
+  CUnorderedMap<const JSPandaFile *, const JSPandaFile *> baseJSPandaFiles_{};
+  CUnorderedMap<std::string, std::vector<DebugInfoExtractor *>>
+      patchExtractors_{};
 };
-}  // namespace panda::ecmascript::tooling
-#endif  // ECMASCRIPT_DEBUGGER_HOT_RELOAD_MANAGER_H
+} // namespace panda::ecmascript::tooling
+#endif // ECMASCRIPT_DEBUGGER_HOT_RELOAD_MANAGER_H

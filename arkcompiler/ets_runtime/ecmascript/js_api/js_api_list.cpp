@@ -28,300 +28,331 @@
 namespace panda::ecmascript {
 using ContainerError = containers::ContainerError;
 using ErrorFlag = containers::ErrorFlag;
-void JSAPIList::Add(JSThread *thread, const JSHandle<JSAPIList> &list, const JSHandle<JSTaggedValue> &value)
-{
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    JSTaggedValue newList = TaggedSingleList::Add(thread, singleList, value);
-    list->SetSingleList(thread, newList);
+void JSAPIList::Add(JSThread *thread, const JSHandle<JSAPIList> &list,
+                    const JSHandle<JSTaggedValue> &value) {
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  JSTaggedValue newList = TaggedSingleList::Add(thread, singleList, value);
+  list->SetSingleList(thread, newList);
 }
 
-JSTaggedValue JSAPIList::GetFirst()
-{
-    JSTaggedValue res = TaggedSingleList::Cast(GetSingleList().GetTaggedObject())->GetFirst();
-    if (res.IsHole()) {
-        return JSTaggedValue::Undefined();
-    }
-    return res;
+JSTaggedValue JSAPIList::GetFirst() {
+  JSTaggedValue res =
+      TaggedSingleList::Cast(GetSingleList().GetTaggedObject())->GetFirst();
+  if (res.IsHole()) {
+    return JSTaggedValue::Undefined();
+  }
+  return res;
 }
 
-JSTaggedValue JSAPIList::GetLast()
-{
-    JSTaggedValue res = TaggedSingleList::Cast(GetSingleList().GetTaggedObject())->GetLast();
-    if (res.IsHole()) {
-        return JSTaggedValue::Undefined();
-    }
-    return res;
+JSTaggedValue JSAPIList::GetLast() {
+  JSTaggedValue res =
+      TaggedSingleList::Cast(GetSingleList().GetTaggedObject())->GetLast();
+  if (res.IsHole()) {
+    return JSTaggedValue::Undefined();
+  }
+  return res;
 }
 
-JSTaggedValue JSAPIList::Insert(JSThread *thread, const JSHandle<JSAPIList> &list, const JSHandle<JSTaggedValue> &value,
-                                const int index)
-{
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    int nodeLength = singleList->Length();
-    if (index < 0 || index > nodeLength) {
-        std::ostringstream oss;
-        oss << "The value of \"index\" is out of range. It must be >= 0 && <= " << nodeLength
-            << ". Received value is: " << index;
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    JSTaggedValue newList = TaggedSingleList::Insert(thread, singleList, value, index);
-    list->SetSingleList(thread, newList);
-    if (index != nodeLength) {
-        list->SetIsOrderedList(false);
-    }
-    return JSTaggedValue::True();
+JSTaggedValue JSAPIList::Insert(JSThread *thread,
+                                const JSHandle<JSAPIList> &list,
+                                const JSHandle<JSTaggedValue> &value,
+                                const int index) {
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  int nodeLength = singleList->Length();
+  if (index < 0 || index > nodeLength) {
+    std::ostringstream oss;
+    oss << "The value of \"index\" is out of range. It must be >= 0 && <= "
+        << nodeLength << ". Received value is: " << index;
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  JSTaggedValue newList =
+      TaggedSingleList::Insert(thread, singleList, value, index);
+  list->SetSingleList(thread, newList);
+  if (index != nodeLength) {
+    list->SetIsOrderedList(false);
+  }
+  return JSTaggedValue::True();
 }
 
 JSTaggedValue JSAPIList::Set(JSThread *thread, const JSHandle<JSAPIList> &list,
-                             const int index, const JSHandle<JSTaggedValue> &value)
-{
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    int nodeLength = singleList->Length();
-    if (nodeLength <= 0) {
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::RANGE_ERROR, "Container is empty");
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+                             const int index,
+                             const JSHandle<JSTaggedValue> &value) {
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  int nodeLength = singleList->Length();
+  if (nodeLength <= 0) {
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::RANGE_ERROR, "Container is empty");
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  if (index < 0 || index >= nodeLength) {
+    std::ostringstream oss;
+    oss << "The value of \"index\" is out of range. It must be >= 0 && <= "
+        << (nodeLength - 1) << ". Received value is: " << index;
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  TaggedSingleList::Set(thread, singleList, index, value);
+  RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
+  return value.GetTaggedValue();
+}
+
+bool JSAPIList::Has(const JSTaggedValue &element) {
+  TaggedSingleList *singleList =
+      TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
+  return singleList->Has(element);
+}
+
+bool JSAPIList::IsEmpty() {
+  return TaggedSingleList::Cast(GetSingleList().GetTaggedObject())->IsEmpty();
+}
+
+JSTaggedValue JSAPIList::Get(const int index) {
+  TaggedSingleList *singleList =
+      TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
+  int nodeLength = singleList->Length();
+  if (index < 0 || index >= nodeLength) {
+    return JSTaggedValue::Undefined();
+  }
+  return singleList->Get(index);
+}
+
+JSTaggedValue JSAPIList::FastGet(JSThread *thread, const int index,
+                                 const JSHandle<JSAPIList> &list) {
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  if (index < 0 || index >= singleList->Length()) {
+    return JSTaggedValue::Undefined();
+  }
+  int dataIndex = TaggedSingleList::ELEMENTS_START_INDEX +
+                  (index + 1) * TaggedSingleList::ENTRY_SIZE;
+  if (!list->IsOrderedList()) {
+    auto newSingleList = TaggedSingleList::SortByNodeOrder(thread, singleList);
+    TaggedSingleList *newList =
+        TaggedSingleList::Cast(newSingleList.GetTaggedObject());
+    if (newList == nullptr) {
+      return JSTaggedValue::Undefined();
     }
-    if (index < 0 || index >= nodeLength) {
-        std::ostringstream oss;
-        oss << "The value of \"index\" is out of range. It must be >= 0 && <= " << (nodeLength - 1)
-            << ". Received value is: " << index;
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    TaggedSingleList::Set(thread, singleList, index, value);
-    RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
-    return value.GetTaggedValue();
+    list->SetSingleList(thread, newSingleList);
+    list->SetIsOrderedList(true);
+    return newList->GetElement(dataIndex);
+  }
+  return singleList->GetElement(dataIndex);
 }
 
-bool JSAPIList::Has(const JSTaggedValue &element)
-{
-    TaggedSingleList *singleList = TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
-    return singleList->Has(element);
+JSTaggedValue JSAPIList::GetIndexOf(const JSTaggedValue &element) {
+  TaggedSingleList *singleList =
+      TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
+  return JSTaggedValue(singleList->GetIndexOf(element));
 }
 
-bool JSAPIList::IsEmpty()
-{
-    return TaggedSingleList::Cast(GetSingleList().GetTaggedObject())->IsEmpty();
+JSTaggedValue JSAPIList::GetLastIndexOf(const JSTaggedValue &element) {
+  TaggedSingleList *singleList =
+      TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
+  return JSTaggedValue(singleList->GetLastIndexOf(element));
 }
 
-JSTaggedValue JSAPIList::Get(const int index)
-{
-    TaggedSingleList *singleList = TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
-    int nodeLength = singleList->Length();
-    if (index < 0 || index >= nodeLength) {
-        return JSTaggedValue::Undefined();
-    }
-    return singleList->Get(index);
+void JSAPIList::Clear(JSThread *thread) {
+  TaggedSingleList *singleList =
+      TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
+  if (singleList->NumberOfNodes() > 0) {
+    singleList->Clear(thread);
+  }
+  SetIsOrderedList(true);
 }
 
-JSTaggedValue JSAPIList::FastGet(JSThread *thread, const int index, const JSHandle<JSAPIList> &list)
-{
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    if (index < 0 || index >= singleList->Length()) {
-        return JSTaggedValue::Undefined();
-    }
-    int dataIndex = TaggedSingleList::ELEMENTS_START_INDEX + (index + 1) * TaggedSingleList::ENTRY_SIZE;
-    if (!list->IsOrderedList()) {
-        auto newSingleList = TaggedSingleList::SortByNodeOrder(thread, singleList);
-        TaggedSingleList *newList = TaggedSingleList::Cast(newSingleList.GetTaggedObject());
-        if (newList == nullptr) {
-            return JSTaggedValue::Undefined();
-        }
-        list->SetSingleList(thread, newSingleList);
-        list->SetIsOrderedList(true);
-        return newList->GetElement(dataIndex);
-    }
-    return singleList->GetElement(dataIndex);
+JSTaggedValue JSAPIList::RemoveByIndex(JSThread *thread,
+                                       const JSHandle<JSAPIList> &list,
+                                       const int &index) {
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  int nodeLength = singleList->Length();
+  if (nodeLength <= 0) {
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::RANGE_ERROR, "Container is empty");
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  if (index < 0 || index >= nodeLength) {
+    int size = (nodeLength > 0) ? (nodeLength - 1) : 0;
+    std::ostringstream oss;
+    oss << "The value of \"index\" is out of range. It must be >= 0 && <= "
+        << size << ". Received value is: " << index;
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  list->SetIsOrderedList(false);
+  return singleList->RemoveByIndex(thread, index);
 }
 
-JSTaggedValue JSAPIList::GetIndexOf(const JSTaggedValue &element)
-{
-    TaggedSingleList *singleList = TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
-    return JSTaggedValue(singleList->GetIndexOf(element));
+JSTaggedValue JSAPIList::Remove(JSThread *thread,
+                                const JSTaggedValue &element) {
+  TaggedSingleList *singleList =
+      TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
+  SetIsOrderedList(false);
+  return singleList->Remove(thread, element);
 }
 
-JSTaggedValue JSAPIList::GetLastIndexOf(const JSTaggedValue &element)
-{
-    TaggedSingleList *singleList = TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
-    return JSTaggedValue(singleList->GetLastIndexOf(element));
+JSTaggedValue
+JSAPIList::ReplaceAllElements(JSThread *thread,
+                              const JSHandle<JSTaggedValue> &thisHandle,
+                              const JSHandle<JSTaggedValue> &callbackFn,
+                              const JSHandle<JSTaggedValue> &thisArg) {
+  JSHandle<JSAPIList> list = JSHandle<JSAPIList>::Cast(thisHandle);
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  return TaggedSingleList::ReplaceAllElements(thread, thisHandle, callbackFn,
+                                              thisArg, singleList);
 }
 
-void JSAPIList::Clear(JSThread *thread)
-{
-    TaggedSingleList *singleList = TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
-    if (singleList->NumberOfNodes() > 0) {
-        singleList->Clear(thread);
-    }
-    SetIsOrderedList(true);
+JSTaggedValue JSAPIList::Sort(JSThread *thread,
+                              const JSHandle<JSTaggedValue> &thisHandle,
+                              const JSHandle<JSTaggedValue> &callbackFn) {
+  JSHandle<JSAPIList> list = JSHandle<JSAPIList>::Cast(thisHandle);
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  list->SetIsOrderedList(false);
+  return TaggedSingleList::Sort(thread, callbackFn, singleList);
 }
 
-JSTaggedValue JSAPIList::RemoveByIndex(JSThread *thread, const JSHandle<JSAPIList> &list, const int &index)
-{
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    int nodeLength = singleList->Length();
-    if (nodeLength <= 0) {
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::RANGE_ERROR, "Container is empty");
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    if (index < 0 || index >= nodeLength) {
-        int size = (nodeLength > 0) ? (nodeLength - 1) : 0;
-        std::ostringstream oss;
-        oss << "The value of \"index\" is out of range. It must be >= 0 && <= " << size
-            << ". Received value is: " << index;
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    list->SetIsOrderedList(false);
-    return singleList->RemoveByIndex(thread, index);
+JSTaggedValue JSAPIList::Equal(JSThread *thread,
+                               const JSHandle<JSAPIList> &list) {
+  JSHandle<TaggedSingleList> compareList(thread, list->GetSingleList());
+  return TaggedSingleList::Cast(GetSingleList().GetTaggedObject())
+      ->Equal(compareList);
 }
 
-JSTaggedValue JSAPIList::Remove(JSThread *thread, const JSTaggedValue &element)
-{
-    TaggedSingleList *singleList = TaggedSingleList::Cast(GetSingleList().GetTaggedObject());
-    SetIsOrderedList(false);
-    return singleList->Remove(thread, element);
+JSTaggedValue JSAPIList::ConvertToArray(const JSThread *thread,
+                                        const JSHandle<JSAPIList> &list) {
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  return TaggedSingleList::ConvertToArray(thread, singleList);
 }
 
-JSTaggedValue JSAPIList::ReplaceAllElements(JSThread *thread, const JSHandle<JSTaggedValue> &thisHandle,
-                                            const JSHandle<JSTaggedValue> &callbackFn,
-                                            const JSHandle<JSTaggedValue> &thisArg)
-{
-    JSHandle<JSAPIList> list = JSHandle<JSAPIList>::Cast(thisHandle);
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    return TaggedSingleList::ReplaceAllElements(thread, thisHandle, callbackFn, thisArg, singleList);
+JSTaggedValue JSAPIList::GetSubList(JSThread *thread,
+                                    const JSHandle<JSAPIList> &list,
+                                    const int fromIndex, const int toIndex) {
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  int nodeLength = singleList->Length();
+  if (nodeLength <= 0) {
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::RANGE_ERROR, "Container is empty");
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  int32_t size = nodeLength > toIndex ? toIndex : nodeLength;
+  if (fromIndex < 0 || fromIndex >= size) {
+    std::ostringstream oss;
+    oss << "The value of \"fromIndex\" is out of range. It must be >= 0 && <= "
+        << (size - 1) << ". Received value is: " << fromIndex;
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  if (toIndex < 0 || toIndex <= fromIndex || toIndex > nodeLength) {
+    std::ostringstream oss;
+    oss << "The value of \"toIndex\" is out of range. It must be >= 0 && <= "
+        << nodeLength << ". Received value is: " << toIndex;
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  uint32_t len = TaggedSingleList::ELEMENTS_START_INDEX +
+                 (toIndex - fromIndex + 1) * TaggedSingleList::ENTRY_SIZE;
+  JSHandle<TaggedArray> newElement =
+      thread->GetEcmaVM()->GetFactory()->NewTaggedArray(len);
+  JSHandle<TaggedSingleList> subSingleList =
+      JSHandle<TaggedSingleList>::Cast(newElement);
+  JSHandle<JSAPIList> sublist =
+      thread->GetEcmaVM()->GetFactory()->NewJSAPIList();
+  TaggedSingleList::GetSubList(thread, singleList, fromIndex, toIndex,
+                               subSingleList);
+  sublist->SetSingleList(thread, subSingleList);
+  sublist->SetIsOrderedList(true);
+  return sublist.GetTaggedValue();
 }
 
-JSTaggedValue JSAPIList::Sort(JSThread *thread, const JSHandle<JSTaggedValue> &thisHandle,
-                              const JSHandle<JSTaggedValue> &callbackFn)
-{
-    JSHandle<JSAPIList> list = JSHandle<JSAPIList>::Cast(thisHandle);
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    list->SetIsOrderedList(false);
-    return TaggedSingleList::Sort(thread, callbackFn, singleList);
+JSHandle<TaggedArray> JSAPIList::OwnKeys(JSThread *thread,
+                                         const JSHandle<JSAPIList> &list) {
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  return TaggedSingleList::OwnKeys(thread, singleList);
 }
 
-JSTaggedValue JSAPIList::Equal(JSThread *thread, const JSHandle<JSAPIList> &list)
-{
-    JSHandle<TaggedSingleList> compareList(thread, list->GetSingleList());
-    return TaggedSingleList::Cast(GetSingleList().GetTaggedObject())->Equal(compareList);
+bool JSAPIList::GetOwnProperty(JSThread *thread,
+                               const JSHandle<JSAPIList> &list,
+                               const JSHandle<JSTaggedValue> &key) {
+  uint32_t index = 0;
+  if (UNLIKELY(!JSTaggedValue::ToElementIndex(key.GetTaggedValue(), &index))) {
+    JSHandle<EcmaString> result =
+        JSTaggedValue::ToString(thread, key.GetTaggedValue());
+    RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, false);
+    CString errorMsg = "The type of \"index\" can not obtain attributes of "
+                       "no-number type. Received value is: " +
+                       ConvertToString(*result);
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::TYPE_ERROR, errorMsg.c_str());
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, false);
+  }
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  uint32_t length = static_cast<uint32_t>(singleList->Length());
+  if (index >= length) {
+    std::ostringstream oss;
+    oss << "The value of \"index\" is out of range. It must be > "
+        << (length - 1) << ". Received value is: " << index;
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, false);
+  }
+  list->Get(index);
+  return true;
 }
 
-JSTaggedValue JSAPIList::ConvertToArray(const JSThread *thread, const JSHandle<JSAPIList> &list)
-{
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    return TaggedSingleList::ConvertToArray(thread, singleList);
-}
+OperationResult JSAPIList::GetProperty(JSThread *thread,
+                                       const JSHandle<JSAPIList> &list,
+                                       const JSHandle<JSTaggedValue> &key) {
+  JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
+  int nodeLength = singleList->Length();
+  JSHandle<JSTaggedValue> indexKey = key;
+  if (indexKey->IsDouble()) {
+    // Math.floor(1) will produce TaggedDouble, we need to cast into TaggedInt
+    // For integer which is greater than INT32_MAX, it will remain TaggedDouble
+    indexKey = JSHandle<JSTaggedValue>(
+        thread, JSTaggedValue::TryCastDoubleToInt32(indexKey->GetDouble()));
+  }
+  if (!indexKey->IsInt()) {
+    CString errorMsg = "The type of \"index\" must be small integer.";
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::TYPE_ERROR, errorMsg.c_str());
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error,
+                                     OperationResult(thread,
+                                                     JSTaggedValue::Exception(),
+                                                     PropertyMetaData(false)));
+  }
 
-JSTaggedValue JSAPIList::GetSubList(JSThread *thread, const JSHandle<JSAPIList> &list,
-                                    const int fromIndex, const int toIndex)
-{
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    int nodeLength = singleList->Length();
-    if (nodeLength <= 0) {
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::RANGE_ERROR, "Container is empty");
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    int32_t size = nodeLength > toIndex ? toIndex : nodeLength;
-    if (fromIndex < 0 || fromIndex >= size) {
-        std::ostringstream oss;
-        oss << "The value of \"fromIndex\" is out of range. It must be >= 0 && <= "
-            << (size - 1) << ". Received value is: " << fromIndex;
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    if (toIndex < 0 || toIndex <= fromIndex || toIndex > nodeLength) {
-        std::ostringstream oss;
-        oss << "The value of \"toIndex\" is out of range. It must be >= 0 && <= "
-            << nodeLength << ". Received value is: " << toIndex;
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    uint32_t len = TaggedSingleList::ELEMENTS_START_INDEX + (toIndex - fromIndex + 1) * TaggedSingleList::ENTRY_SIZE;
-    JSHandle<TaggedArray> newElement = thread->GetEcmaVM()->GetFactory()->NewTaggedArray(len);
-    JSHandle<TaggedSingleList> subSingleList = JSHandle<TaggedSingleList>::Cast(newElement);
-    JSHandle<JSAPIList> sublist = thread->GetEcmaVM()->GetFactory()->NewJSAPIList();
-    TaggedSingleList::GetSubList(thread, singleList, fromIndex, toIndex, subSingleList);
-    sublist->SetSingleList(thread, subSingleList);
-    sublist->SetIsOrderedList(true);
-    return sublist.GetTaggedValue();
-}
+  int index = indexKey->GetInt();
+  if (index < 0 || index >= nodeLength) {
+    std::ostringstream oss;
+    oss << "The value of \"index\" is out of range. It must be >= 0 && <= "
+        << (nodeLength - 1) << ". Received value is: " << index;
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error,
+                                     OperationResult(thread,
+                                                     JSTaggedValue::Exception(),
+                                                     PropertyMetaData(false)));
+  }
 
-JSHandle<TaggedArray> JSAPIList::OwnKeys(JSThread *thread, const JSHandle<JSAPIList> &list)
-{
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    return TaggedSingleList::OwnKeys(thread, singleList);
-}
-
-bool JSAPIList::GetOwnProperty(JSThread *thread, const JSHandle<JSAPIList> &list, const JSHandle<JSTaggedValue> &key)
-{
-    uint32_t index = 0;
-    if (UNLIKELY(!JSTaggedValue::ToElementIndex(key.GetTaggedValue(), &index))) {
-        JSHandle<EcmaString> result = JSTaggedValue::ToString(thread, key.GetTaggedValue());
-        RETURN_VALUE_IF_ABRUPT_COMPLETION(thread, false);
-        CString errorMsg =
-            "The type of \"index\" can not obtain attributes of no-number type. Received value is: "
-            + ConvertToString(*result);
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::TYPE_ERROR, errorMsg.c_str());
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, false);
-    }
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    uint32_t length = static_cast<uint32_t>(singleList->Length());
-    if (index >= length) {
-        std::ostringstream oss;
-        oss << "The value of \"index\" is out of range. It must be > " << (length - 1)
-            << ". Received value is: " << index;
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, false);
-    }
-    list->Get(index);
-    return true;
-}
-
-OperationResult JSAPIList::GetProperty(JSThread *thread, const JSHandle<JSAPIList> &list,
-                                       const JSHandle<JSTaggedValue> &key)
-{
-    JSHandle<TaggedSingleList> singleList(thread, list->GetSingleList());
-    int nodeLength = singleList->Length();
-    JSHandle<JSTaggedValue> indexKey = key;
-    if (indexKey->IsDouble()) {
-        // Math.floor(1) will produce TaggedDouble, we need to cast into TaggedInt
-        // For integer which is greater than INT32_MAX, it will remain TaggedDouble
-        indexKey = JSHandle<JSTaggedValue>(thread, JSTaggedValue::TryCastDoubleToInt32(indexKey->GetDouble()));
-    }
-    if (!indexKey->IsInt()) {
-        CString errorMsg = "The type of \"index\" must be small integer.";
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::TYPE_ERROR, errorMsg.c_str());
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error,
-                                         OperationResult(thread, JSTaggedValue::Exception(), PropertyMetaData(false)));
-    }
-
-    int index = indexKey->GetInt();
-    if (index < 0 || index >= nodeLength) {
-        std::ostringstream oss;
-        oss << "The value of \"index\" is out of range. It must be >= 0 && <= " << (nodeLength - 1)
-            << ". Received value is: " << index;
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::RANGE_ERROR, oss.str().c_str());
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, OperationResult(thread,
-                                                                        JSTaggedValue::Exception(),
-                                                                        PropertyMetaData(false)));
-    }
-
-    return OperationResult(thread, singleList->Get(index), PropertyMetaData(false));
+  return OperationResult(thread, singleList->Get(index),
+                         PropertyMetaData(false));
 }
 
 bool JSAPIList::SetProperty(JSThread *thread, const JSHandle<JSAPIList> &obj,
                             const JSHandle<JSTaggedValue> &key,
-                            const JSHandle<JSTaggedValue> &value)
-{
-    JSHandle<TaggedSingleList> singleList(thread, obj->GetSingleList());
-    int nodeLength = singleList->Length();
-    int index = static_cast<int>(key->GetNumber());
-    if (index < 0 || index >= nodeLength) {
-        return false;
-    }
+                            const JSHandle<JSTaggedValue> &value) {
+  JSHandle<TaggedSingleList> singleList(thread, obj->GetSingleList());
+  int nodeLength = singleList->Length();
+  int index = static_cast<int>(key->GetNumber());
+  if (index < 0 || index >= nodeLength) {
+    return false;
+  }
 
-    TaggedSingleList::Set(thread, singleList, index, value);
-    return true;
+  TaggedSingleList::Set(thread, singleList, index, value);
+  return true;
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

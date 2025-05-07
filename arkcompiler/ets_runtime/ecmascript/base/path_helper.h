@@ -15,8 +15,8 @@
 #ifndef ECMASCRIPT_BASE_PATH_HELPER_H
 #define ECMASCRIPT_BASE_PATH_HELPER_H
 
-#include "ecmascript/compiler/aot_file/aot_file_manager.h"
 #include "ecmascript/base/string_helper.h"
+#include "ecmascript/compiler/aot_file/aot_file_manager.h"
 #include "ecmascript/ecma_macros.h"
 #include "ecmascript/ecma_string.h"
 #include "ecmascript/ecma_vm.h"
@@ -27,84 +27,81 @@
 namespace panda::ecmascript::base {
 class PathHelper {
 public:
-    static constexpr char COLON_TAG[] = ":";
-    static constexpr char CURRENT_DIREATORY_TAG[] = "./";
-    static constexpr char DOUBLE_POINT_TAG[] = "..";
-    static constexpr char DOUBLE_SLASH_TAG[] = "//";
-    static constexpr char NAME_SPACE_TAG = '@';
-    static constexpr char NORMALIZED_OHMURL_TAG = '&';
-    static constexpr char POINT_STRING_TAG[] = ".";
-    static constexpr char POINT_TAG = '.';
-    static constexpr char SLASH_TAG = '/';
+  static constexpr char COLON_TAG[] = ":";
+  static constexpr char CURRENT_DIREATORY_TAG[] = "./";
+  static constexpr char DOUBLE_POINT_TAG[] = "..";
+  static constexpr char DOUBLE_SLASH_TAG[] = "//";
+  static constexpr char NAME_SPACE_TAG = '@';
+  static constexpr char NORMALIZED_OHMURL_TAG = '&';
+  static constexpr char POINT_STRING_TAG[] = ".";
+  static constexpr char POINT_TAG = '.';
+  static constexpr char SLASH_TAG = '/';
 
-    static CString NormalizePath(const CString &fileName);
-    static CString ResolveDirPath(const CString &fileName);
+  static CString NormalizePath(const CString &fileName);
+  static CString ResolveDirPath(const CString &fileName);
 
-    /*
-     * Before: moduleName@nameSpace
-     * After:  moduleName
-     */
-    inline static void DeleteNamespace(CString &moduleName)
-    {
-        size_t pos = moduleName.find(NAME_SPACE_TAG);
-        if (pos == CString::npos) {
-            return;
-        }
-        moduleName.erase(pos, moduleName.size() - pos);
+  /*
+   * Before: moduleName@nameSpace
+   * After:  moduleName
+   */
+  inline static void DeleteNamespace(CString &moduleName) {
+    size_t pos = moduleName.find(NAME_SPACE_TAG);
+    if (pos == CString::npos) {
+      return;
     }
+    moduleName.erase(pos, moduleName.size() - pos);
+  }
 
-    /*
-     * Before: moduleName@nameSpace
-     * After:  nameSpace
-     */
-    inline static CString GetHarName(const CString &moduleName)
-    {
-        size_t pos = moduleName.find(NAME_SPACE_TAG);
-        ASSERT(pos != CString::npos);
-        return moduleName.substr(pos + 1);
-    }
+  /*
+   * Before: moduleName@nameSpace
+   * After:  nameSpace
+   */
+  inline static CString GetHarName(const CString &moduleName) {
+    size_t pos = moduleName.find(NAME_SPACE_TAG);
+    ASSERT(pos != CString::npos);
+    return moduleName.substr(pos + 1);
+  }
 
-    /*
-     * Before: bundleName/moduleName@namespace/moduleName/xxx/xxx
-     * After:  moduleName/xxx/xxx
-     */
-    inline static void AdaptOldIsaRecord(CString &recordName)
-    {
-        size_t pos = recordName.find(SLASH_TAG);
-        if (pos != CString::npos) {
-            pos = recordName.find(SLASH_TAG, pos + 1);
-            if (pos != CString::npos) {
-                recordName = recordName.substr(pos + 1);
-            }
-        }
+  /*
+   * Before: bundleName/moduleName@namespace/moduleName/xxx/xxx
+   * After:  moduleName/xxx/xxx
+   */
+  inline static void AdaptOldIsaRecord(CString &recordName) {
+    size_t pos = recordName.find(SLASH_TAG);
+    if (pos != CString::npos) {
+      pos = recordName.find(SLASH_TAG, pos + 1);
+      if (pos != CString::npos) {
+        recordName = recordName.substr(pos + 1);
+      }
     }
+  }
 
-    /*
-     * Before: @***:xxxx
-     * After:  xxxx
-     */
-    inline static CString GetStrippedModuleName(const CString &moduleRequestName)
-    {
-        size_t pos = moduleRequestName.find(COLON_TAG);
-        if (pos == CString::npos) {
-            LOG_FULL(FATAL) << "Unknown format " << moduleRequestName;
-        }
-        return moduleRequestName.substr(pos + 1);
+  /*
+   * Before: @***:xxxx
+   * After:  xxxx
+   */
+  inline static CString
+  GetStrippedModuleName(const CString &moduleRequestName) {
+    size_t pos = moduleRequestName.find(COLON_TAG);
+    if (pos == CString::npos) {
+      LOG_FULL(FATAL) << "Unknown format " << moduleRequestName;
     }
+    return moduleRequestName.substr(pos + 1);
+  }
 
-    /*
-     * Before: @xxx:****
-     * After:  xxx
-     */
-    inline static CString GetInternalModulePrefix(const CString &moduleRequestName)
-    {
-        size_t pos = moduleRequestName.find(COLON_TAG);
-        if (pos == CString::npos) {
-            LOG_FULL(FATAL) << "Unknown format " << moduleRequestName;
-        }
-        ASSERT(pos != 0);
-        return moduleRequestName.substr(1, pos - 1);
+  /*
+   * Before: @xxx:****
+   * After:  xxx
+   */
+  inline static CString
+  GetInternalModulePrefix(const CString &moduleRequestName) {
+    size_t pos = moduleRequestName.find(COLON_TAG);
+    if (pos == CString::npos) {
+      LOG_FULL(FATAL) << "Unknown format " << moduleRequestName;
     }
+    ASSERT(pos != 0);
+    return moduleRequestName.substr(1, pos - 1);
+  }
 };
-}  // namespace panda::ecmascript::base
-#endif  // ECMASCRIPT_BASE_PATH_HELPER_H
+} // namespace panda::ecmascript::base
+#endif // ECMASCRIPT_BASE_PATH_HELPER_H

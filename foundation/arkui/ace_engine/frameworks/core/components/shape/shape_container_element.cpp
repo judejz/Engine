@@ -41,8 +41,8 @@ void ShapeContainerElement::UpdateChildStyle()
     }
 }
 
-void ShapeContainerElement::UpdateChildStyle(const RefPtr<ShapeContainerComponent>& selfComponent,
-    const RefPtr<Component>& component)
+void ShapeContainerElement::UpdateChildStyle(
+    const RefPtr<ShapeContainerComponent>& selfComponent, const RefPtr<Component>& component)
 {
     auto child = component;
     auto inspectorComposedComponent = AceType::DynamicCast<V2::InspectorComposedComponent>(child);
@@ -52,14 +52,14 @@ void ShapeContainerElement::UpdateChildStyle(const RefPtr<ShapeContainerComponen
     while (child) {
         auto shapeComponent = AceType::DynamicCast<ShapeComponent>(child);
         if (shapeComponent) {
-            shapeComponent->InheritShapeStyle(selfComponent->GetFillState(), selfComponent->GetStrokeState(),
-                selfComponent->GetAntiAlias().second);
+            shapeComponent->InheritShapeStyle(
+                selfComponent->GetFillState(), selfComponent->GetStrokeState(), selfComponent->GetAntiAlias().second);
             break;
         }
         auto shapeContainerComponent = AceType::DynamicCast<ShapeContainerComponent>(child);
         if (shapeContainerComponent) {
-            shapeContainerComponent->InheritShapeStyle(selfComponent->GetFillState(), selfComponent->GetStrokeState(),
-                selfComponent->GetAntiAlias().second);
+            shapeContainerComponent->InheritShapeStyle(
+                selfComponent->GetFillState(), selfComponent->GetStrokeState(), selfComponent->GetAntiAlias().second);
             break;
         }
         auto soleChildComponent = AceType::DynamicCast<SoleChildComponent>(child);

@@ -16,51 +16,51 @@
 #ifndef HCF_DETAILED_ECC_KEY_PARAMS_H
 #define HCF_DETAILED_ECC_KEY_PARAMS_H
 
-#include <stdint.h>
 #include <stdbool.h>
+#include <stdint.h>
 
 #include "asy_key_params.h"
 #include "big_integer.h"
 
 typedef struct HcfECField {
-    char *fieldType;
+  char *fieldType;
 } HcfECField;
 
 typedef struct HcfECFieldFp {
-    HcfECField base;
-    HcfBigInteger p;
+  HcfECField base;
+  HcfBigInteger p;
 } HcfECFieldFp;
 
 typedef struct HcfPoint HcfPoint;
 struct HcfPoint {
-    HcfBigInteger x;
-    HcfBigInteger y;
+  HcfBigInteger x;
+  HcfBigInteger y;
 };
 
 typedef struct HcfEccCommParamsSpec {
-    HcfAsyKeyParamsSpec base;
-    HcfECField *field;
-    HcfBigInteger a;
-    HcfBigInteger b;
-    HcfPoint g;
-    HcfBigInteger n;
-    int32_t h;
+  HcfAsyKeyParamsSpec base;
+  HcfECField *field;
+  HcfBigInteger a;
+  HcfBigInteger b;
+  HcfPoint g;
+  HcfBigInteger n;
+  int32_t h;
 } HcfEccCommParamsSpec;
 
 typedef struct HcfEccPubKeyParamsSpec {
-    HcfEccCommParamsSpec base;
-    HcfPoint pk;
+  HcfEccCommParamsSpec base;
+  HcfPoint pk;
 } HcfEccPubKeyParamsSpec;
 
 typedef struct HcfEccPriKeyParamsSpec {
-    HcfEccCommParamsSpec base;
-    HcfBigInteger sk;
+  HcfEccCommParamsSpec base;
+  HcfBigInteger sk;
 } HcfEccPriKeyParamsSpec;
 
 typedef struct HcfEccKeyPairParamsSpec {
-    HcfEccCommParamsSpec base;
-    HcfBigInteger sk;
-    HcfPoint pk;
+  HcfEccCommParamsSpec base;
+  HcfBigInteger sk;
+  HcfPoint pk;
 } HcfEccKeyPairParamsSpec;
 #ifdef __cplusplus
 extern "C" {

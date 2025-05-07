@@ -37,9 +37,8 @@ bool Abc2ProgramCompiler::OpenAbcFile(const std::string &file_path)
     return true;
 }
 
-bool Abc2ProgramCompiler::IsVersionLessEqual(
-    const std::array<uint8_t, panda_file::File::VERSION_SIZE> &version_1,
-    const std::array<uint8_t, panda_file::File::VERSION_SIZE> &version_2) const
+bool Abc2ProgramCompiler::IsVersionLessEqual(const std::array<uint8_t, panda_file::File::VERSION_SIZE> &version_1,
+                                             const std::array<uint8_t, panda_file::File::VERSION_SIZE> &version_2) const
 {
     for (size_t i = 0; i < panda_file::File::VERSION_SIZE; ++i) {
         if (version_1[i] != version_2[i]) {
@@ -58,8 +57,7 @@ bool Abc2ProgramCompiler::CheckFileVersionIsSupported(std::array<uint8_t, panda_
         return false;
     }
     const auto &file_version = file_->GetHeader()->version;
-    return IsVersionLessEqual(min_version, file_version) &&
-        IsVersionLessEqual(file_version, target_version.value());
+    return IsVersionLessEqual(min_version, file_version) && IsVersionLessEqual(file_version, target_version.value());
 }
 
 const panda_file::File &Abc2ProgramCompiler::GetAbcFile() const
@@ -87,8 +85,7 @@ pandasm::Program *Abc2ProgramCompiler::CompileAbcFile()
     return prog_;
 }
 
-void Abc2ProgramCompiler::CompileAbcClass(const panda_file::File::EntityId &record_id,
-                                          pandasm::Program &program)
+void Abc2ProgramCompiler::CompileAbcClass(const panda_file::File::EntityId &record_id, pandasm::Program &program)
 {
     ASSERT(!file_->IsExternal(record_id));
     Abc2ProgramEntityContainer entity_container(*file_, program, *debug_info_extractor_, record_id.GetOffset());
@@ -101,11 +98,11 @@ bool Abc2ProgramCompiler::CheckClassId(uint32_t class_id, size_t offset) const
     auto *header = file_->GetHeader();
     auto class_off = header->class_idx_off + sizeof(uint32_t) * offset;
     if (class_id > header->file_size) {
-        LOG(FATAL, ABC2PROGRAM) << "> error encountered in record at " << class_off << " (0x" << std::hex
-                                << class_off << "). binary file corrupted. record offset (0x" << class_id
-                                << ") out of bounds (0x" << header->file_size << ")!";
+        LOG(FATAL, ABC2PROGRAM) << "> error encountered in record at " << class_off << " (0x" << std::hex << class_off
+                                << "). binary file corrupted. record offset (0x" << class_id << ") out of bounds (0x"
+                                << header->file_size << ")!";
     }
     return !file_->IsExternal(panda_file::File::EntityId(class_id));
 }
 
-} // namespace panda::abc2program
+}  // namespace panda::abc2program

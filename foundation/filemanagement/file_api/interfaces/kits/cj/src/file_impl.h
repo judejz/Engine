@@ -16,15 +16,15 @@
 #ifndef OHOS_FILE_FS_FILE_IMPL_H
 #define OHOS_FILE_FS_FILE_IMPL_H
 
-#include <sys/file.h>
-#include <sys/stat.h>
-#include "macro.h"
+#include "cj_common_ffi.h"
 #include "fd_guard.h"
 #include "ffi_remote_data.h"
-#include "cj_common_ffi.h"
+#include "macro.h"
 #include <cinttypes>
-#include <string>
 #include <memory>
+#include <string>
+#include <sys/file.h>
+#include <sys/stat.h>
 
 namespace OHOS {
 namespace CJSystemapi {
@@ -32,50 +32,51 @@ namespace FileFs {
 
 class FileEntity : public OHOS::FFI::FFIData {
 public:
-    std::unique_ptr<DistributedFS::FDGuard> fd_ = { nullptr };
-    std::string path_;
-    std::string uri_;
-    ~FileEntity() override
-    {
-        if (!fd_.get()) {
-            return;
-        }
-        int32_t fd = fd_.get()->GetFD();
-        int ret = flock(fd, LOCK_UN);
-        if (ret == 0) {
-            struct stat buf;
-            if (fstat(fd, &buf) == 0) {
-                LOGI("Unlock succeeded inode = %{public}" PRIu64, buf.st_ino);
-            } else {
-                LOGI("Failed to get inode number");
-            }
-        }
+  std::unique_ptr<DistributedFS::FDGuard> fd_ = {nullptr};
+  std::string path_;
+  std::string uri_;
+  ~FileEntity() override {
+    if (!fd_.get()) {
+      return;
     }
-    FileEntity(std::unique_ptr<DistributedFS::FDGuard> fd, const std::string& path, const std::string& uri)
-        : fd_(std::move(fd)), path_(path), uri_(uri) {}
-    FileEntity() {};
-    static std::tuple<int32_t, sptr<FileEntity>> Open(const char* path, int64_t mode);
-    static std::tuple<int32_t, sptr<FileEntity>> Dup(int32_t fd);
-    static int GetFD(int64_t id);
-    static const char* GetPath(int64_t id);
-    static const char* GetName(int64_t id);
-    int TryLock(int64_t id, bool exclusive);
-    int UnLock(int64_t id);
-    RetDataCString GetParent();
+    int32_t fd = fd_.get()->GetFD();
+    int ret = flock(fd, LOCK_UN);
+    if (ret == 0) {
+      struct stat buf;
+      if (fstat(fd, &buf) == 0) {
+        LOGI("Unlock succeeded inode = %{public}" PRIu64, buf.st_ino);
+      } else {
+        LOGI("Failed to get inode number");
+      }
+    }
+  }
+  FileEntity(std::unique_ptr<DistributedFS::FDGuard> fd,
+             const std::string &path, const std::string &uri)
+      : fd_(std::move(fd)), path_(path), uri_(uri) {}
+  FileEntity(){};
+  static std::tuple<int32_t, sptr<FileEntity>> Open(const char *path,
+                                                    int64_t mode);
+  static std::tuple<int32_t, sptr<FileEntity>> Dup(int32_t fd);
+  static int GetFD(int64_t id);
+  static const char *GetPath(int64_t id);
+  static const char *GetName(int64_t id);
+  int TryLock(int64_t id, bool exclusive);
+  int UnLock(int64_t id);
+  RetDataCString GetParent();
 
-    OHOS::FFI::RuntimeType* GetRuntimeType() override { return GetClassType(); }
+  OHOS::FFI::RuntimeType *GetRuntimeType() override { return GetClassType(); }
 
 private:
-    friend class OHOS::FFI::RuntimeType;
-    friend class OHOS::FFI::TypeBase;
-    static OHOS::FFI::RuntimeType* GetClassType()
-    {
-        static OHOS::FFI::RuntimeType runtimeType = OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("FileEntity");
-        return &runtimeType;
-    }
+  friend class OHOS::FFI::RuntimeType;
+  friend class OHOS::FFI::TypeBase;
+  static OHOS::FFI::RuntimeType *GetClassType() {
+    static OHOS::FFI::RuntimeType runtimeType =
+        OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("FileEntity");
+    return &runtimeType;
+  }
 };
 
-}
-}
-}
+} // namespace FileFs
+} // namespace CJSystemapi
+} // namespace OHOS
 #endif // OHOS_FILE_FS_FILE_IMPL_H

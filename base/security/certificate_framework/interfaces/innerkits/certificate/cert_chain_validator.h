@@ -16,30 +16,31 @@
 #ifndef CF_CERT_CHAIN_VALIDATOR_H
 #define CF_CERT_CHAIN_VALIDATOR_H
 
-#include <stddef.h>
-#include <stdint.h>
 #include "cf_blob.h"
 #include "cf_object_base.h"
 #include "cf_result.h"
+#include <stddef.h>
+#include <stdint.h>
 
 typedef struct HcfCertChainValidator HcfCertChainValidator;
 
 typedef struct {
-    /* data format: len-value-len-value..., size of len is 2 bytes. */
-    uint8_t *data;
-    uint32_t dataLen;
-    uint8_t count;
-    enum CfEncodingFormat format;
+  /* data format: len-value-len-value..., size of len is 2 bytes. */
+  uint8_t *data;
+  uint32_t dataLen;
+  uint8_t count;
+  enum CfEncodingFormat format;
 } HcfCertChainData;
 
 struct HcfCertChainValidator {
-    struct CfObjectBase base;
+  struct CfObjectBase base;
 
-    /** verify the cert chain. */
-    CfResult (*validate)(HcfCertChainValidator *self, const HcfCertChainData *certChainData);
+  /** verify the cert chain. */
+  CfResult (*validate)(HcfCertChainValidator *self,
+                       const HcfCertChainData *certChainData);
 
-    /** Get algorithm name. */
-    const char *(*getAlgorithm)(HcfCertChainValidator *self);
+  /** Get algorithm name. */
+  const char *(*getAlgorithm)(HcfCertChainValidator *self);
 };
 
 #ifdef __cplusplus
@@ -49,7 +50,8 @@ extern "C" {
 /**
  * @brief Generate cert chain validator instance.
  */
-CfResult HcfCertChainValidatorCreate(const char *algorithm, HcfCertChainValidator **pathValidator);
+CfResult HcfCertChainValidatorCreate(const char *algorithm,
+                                     HcfCertChainValidator **pathValidator);
 
 #ifdef __cplusplus
 }

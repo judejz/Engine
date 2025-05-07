@@ -25,7 +25,6 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-
 namespace OHOS::Ace::NG {
 namespace {
 constexpr bool DEFAULT_CHECKED = false;
@@ -131,11 +130,11 @@ void ResetRadioSize(ArkUINodeHandle node)
     CHECK_NULL_VOID(radioTheme);
     auto defaultWidth = radioTheme->GetDefaultWidth();
     auto horizontalPadding = radioTheme->GetHotZoneHorizontalPadding();
-    auto width = defaultWidth - horizontalPadding * 2; //2 is Calculate the parameters of the formula
+    auto width = defaultWidth - horizontalPadding * 2; // 2 is Calculate the parameters of the formula
 
     auto defaultHeight = radioTheme->GetDefaultHeight();
     auto verticalPadding = radioTheme->GetHotZoneVerticalPadding();
-    auto height = defaultHeight - verticalPadding * 2; //2 is Calculate the parameters of the formula
+    auto height = defaultHeight - verticalPadding * 2; // 2 is Calculate the parameters of the formula
     RadioModelNG::SetWidth(frameNode, width);
     RadioModelNG::SetHeight(frameNode, height);
 }
@@ -211,15 +210,15 @@ void SetRadioResponseRegion(
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::vector<DimensionRect> region;
-    for (uint32_t i = 0; i < length / 4; i++) { //4 is 4 different parameters
+    for (uint32_t i = 0; i < length / 4; i++) { // 4 is 4 different parameters
         CalcDimension xDimen =
-            CalcDimension(values[i * 4 + 0], static_cast<DimensionUnit>(units[i * 4 + 0])); //4：parameters
+            CalcDimension(values[i * 4 + 0], static_cast<DimensionUnit>(units[i * 4 + 0])); // 4：parameters
         CalcDimension yDimen =
-            CalcDimension(values[i * 4 + 1], static_cast<DimensionUnit>(units[i * 4 + 1])); //4：parameters
+            CalcDimension(values[i * 4 + 1], static_cast<DimensionUnit>(units[i * 4 + 1])); // 4：parameters
         CalcDimension widthDimen =
-            CalcDimension(values[i * 4 + 2], static_cast<DimensionUnit>(units[i * 4 + 2])); //4：parameters, 2：width
+            CalcDimension(values[i * 4 + 2], static_cast<DimensionUnit>(units[i * 4 + 2])); // 4：parameters, 2：width
         CalcDimension heightDimen =
-            CalcDimension(values[i * 4 + 3], static_cast<DimensionUnit>(units[i * 4 + 3])); //4：parameters, 3：height
+            CalcDimension(values[i * 4 + 3], static_cast<DimensionUnit>(units[i * 4 + 3])); // 4：parameters, 3：height
         DimensionOffset offsetDimen(xDimen, yDimen);
         DimensionRect dimenRect(widthDimen, heightDimen, offsetDimen);
         region.emplace_back(dimenRect);

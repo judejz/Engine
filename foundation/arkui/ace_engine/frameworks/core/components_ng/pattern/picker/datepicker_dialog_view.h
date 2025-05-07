@@ -20,12 +20,12 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/picker/picker_base_component.h"
 #include "core/components_ng/pattern/button/button_layout_property.h"
+#include "core/components_ng/pattern/picker/date_time_animation_controller.h"
 #include "core/components_ng/pattern/picker/datepicker_event_hub.h"
 #include "core/components_ng/pattern/picker/datepicker_layout_property.h"
 #include "core/components_ng/pattern/picker/datepicker_pattern.h"
 #include "core/components_ng/pattern/picker/picker_type_define.h"
 #include "core/components_ng/pattern/time_picker/timepicker_row_pattern.h"
-#include "core/components_ng/pattern/picker/date_time_animation_controller.h"
 
 namespace OHOS::Ace::NG {
 class DateTimeAnimationController;
@@ -121,17 +121,15 @@ private:
         const RefPtr<ButtonLayoutProperty>& buttonLayoutProperty, const RefPtr<RenderContext>& buttonRenderContext,
         const RefPtr<ButtonTheme>& buttonTheme);
     static void UpdateContentPadding(const RefPtr<FrameNode>& contentColumn);
-    static void UpdateButtonDefaultFocus(const std::vector<ButtonInfo>& buttonInfos,
-        const RefPtr<FrameNode>& buttonNode, bool isConfirm);
-    static RefPtr<FrameNode> CreateNextPrevButtonNode(
-        std::function<void()> & switchEvent,
-        const RefPtr<FrameNode>& dateNode, const std::vector<ButtonInfo> &buttonInfos,
+    static void UpdateButtonDefaultFocus(
+        const std::vector<ButtonInfo>& buttonInfos, const RefPtr<FrameNode>& buttonNode, bool isConfirm);
+    static RefPtr<FrameNode> CreateNextPrevButtonNode(std::function<void()>& switchEvent,
+        const RefPtr<FrameNode>& dateNode, const std::vector<ButtonInfo>& buttonInfos,
         const RefPtr<FrameNode>& contentRow);
-    static void BuildDialogAcceptAndCancelButtonForAging(
-        const std::vector<ButtonInfo> &buttonInfos, const DatePickerSettingData &settingData,
-        const RefPtr<FrameNode> &timePickerNode, const RefPtr<FrameNode> &acceptNode,
-        const RefPtr<FrameNode> &dateNode, const RefPtr<FrameNode> &dialogNode,
-        const RefPtr<FrameNode> &contentColumn, std::map<std::string, NG::DialogEvent> dialogEvent,
+    static void BuildDialogAcceptAndCancelButtonForAging(const std::vector<ButtonInfo>& buttonInfos,
+        const DatePickerSettingData& settingData, const RefPtr<FrameNode>& timePickerNode,
+        const RefPtr<FrameNode>& acceptNode, const RefPtr<FrameNode>& dateNode, const RefPtr<FrameNode>& dialogNode,
+        const RefPtr<FrameNode>& contentColumn, std::map<std::string, NG::DialogEvent> dialogEvent,
         std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent);
     static bool NeedAdaptForAging();
     static RefPtr<FrameNode> CreateButtonNodeForAging(const DatePickerSettingData& settingData,
@@ -139,25 +137,22 @@ private:
         const RefPtr<FrameNode>& datePickerNode, const std::vector<ButtonInfo>& buttonInfos,
         std::map<std::string, NG::DialogEvent> dialogEvent,
         std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent);
-    static std::function<void()> CreateAndSetTimePickerSwitchEvent(
-        const RefPtr<FrameNode>& monthAndDayPickerNode, const RefPtr<FrameNode>& timePickerNode,
-        const RefPtr<FrameNode>& contentRow);
-    static std::function<void(const GestureEvent&)> CreateNextPrevClickEvent(
-        const RefPtr<FrameNode>& textNextPrevNode, const RefPtr<FrameNode>& nextPrevButtonNode,
-        const RefPtr<DialogTheme>& dialogTheme, const RefPtr<FrameNode>& dateNode,
-        std::function<void()>& switchEvent, const RefPtr<FrameNode>& contentRow);
-    static void SwitchTimePickerPage(
-        const RefPtr<FrameNode> &monthAndDayPickerNode, const RefPtr<FrameNode> &timePickerNode,
-        const RefPtr<FrameNode> &contentRow);
+    static std::function<void()> CreateAndSetTimePickerSwitchEvent(const RefPtr<FrameNode>& monthAndDayPickerNode,
+        const RefPtr<FrameNode>& timePickerNode, const RefPtr<FrameNode>& contentRow);
+    static std::function<void(const GestureEvent&)> CreateNextPrevClickEvent(const RefPtr<FrameNode>& textNextPrevNode,
+        const RefPtr<FrameNode>& nextPrevButtonNode, const RefPtr<DialogTheme>& dialogTheme,
+        const RefPtr<FrameNode>& dateNode, std::function<void()>& switchEvent, const RefPtr<FrameNode>& contentRow);
+    static void SwitchTimePickerPage(const RefPtr<FrameNode>& monthAndDayPickerNode,
+        const RefPtr<FrameNode>& timePickerNode, const RefPtr<FrameNode>& contentRow);
     static bool GetIsUserSetTextProperties(const PickerTextProperties& properties);
-    static void SetAnimationProperty(const RefPtr<FrameNode>& pickerStack,
-        const RefPtr<FrameNode>& contentColumn, const RefPtr<DateTimeAnimationController>& animationController);
-    static std::function<void()> CloseDiaglogEvent(const RefPtr<FrameNode>& dateNode,
-        const RefPtr<FrameNode>& dialogNode);
-    static const Dimension ConvertFontSizeLimit(const Dimension& fontSizeValue,
-        const Dimension& fontSizeLimit, bool isUserSetFont = false);
-    static const Dimension ConvertFontScaleValue(const Dimension& fontSizeValue,
-        const Dimension& fontSizeLimit = 0.0_vp, bool isUserSetFont = false);
+    static void SetAnimationProperty(const RefPtr<FrameNode>& pickerStack, const RefPtr<FrameNode>& contentColumn,
+        const RefPtr<DateTimeAnimationController>& animationController);
+    static std::function<void()> CloseDiaglogEvent(
+        const RefPtr<FrameNode>& dateNode, const RefPtr<FrameNode>& dialogNode);
+    static const Dimension ConvertFontSizeLimit(
+        const Dimension& fontSizeValue, const Dimension& fontSizeLimit, bool isUserSetFont = false);
+    static const Dimension ConvertFontScaleValue(
+        const Dimension& fontSizeValue, const Dimension& fontSizeLimit = 0.0_vp, bool isUserSetFont = false);
     static const Dimension ConvertTitleFontScaleValue(const Dimension& fontSizeValue);
     static const Dimension AdjustFontSizeScale(const Dimension& fontSizeValue, double fontScale);
     static void GetUserSettingLimit();

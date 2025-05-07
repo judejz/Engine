@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include <gtest/gtest.h>
 
@@ -33,29 +33,28 @@ GRD_DB *g_db = nullptr;
 
 class DocumentDBCollectionTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
 void DocumentDBCollectionTest::SetUpTestCase(void) {}
 
 void DocumentDBCollectionTest::TearDownTestCase(void) {}
 
-void DocumentDBCollectionTest::SetUp(void)
-{
-    EXPECT_EQ(GRD_DBOpen(g_path.c_str(), nullptr, GRD_DB_OPEN_CREATE, &g_db), GRD_OK);
-    EXPECT_NE(g_db, nullptr);
+void DocumentDBCollectionTest::SetUp(void) {
+  EXPECT_EQ(GRD_DBOpen(g_path.c_str(), nullptr, GRD_DB_OPEN_CREATE, &g_db),
+            GRD_OK);
+  EXPECT_NE(g_db, nullptr);
 }
 
-void DocumentDBCollectionTest::TearDown(void)
-{
-    if (g_db != nullptr) {
-        EXPECT_EQ(GRD_DBClose(g_db, GRD_DB_CLOSE), GRD_OK);
-        g_db = nullptr;
-    }
-    DocumentDBTestUtils::RemoveTestDbFiles(g_path);
+void DocumentDBCollectionTest::TearDown(void) {
+  if (g_db != nullptr) {
+    EXPECT_EQ(GRD_DBClose(g_db, GRD_DB_CLOSE), GRD_OK);
+    g_db = nullptr;
+  }
+  DocumentDBTestUtils::RemoveTestDbFiles(g_path);
 }
 
 /**
@@ -65,9 +64,8 @@ void DocumentDBCollectionTest::TearDown(void)
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DocumentDBCollectionTest, CollectionTest001, TestSize.Level0)
-{
-    EXPECT_EQ(GRD_CreateCollection(nullptr, "student", "", 0), GRD_INVALID_ARGS);
+HWTEST_F(DocumentDBCollectionTest, CollectionTest001, TestSize.Level0) {
+  EXPECT_EQ(GRD_CreateCollection(nullptr, "student", "", 0), GRD_INVALID_ARGS);
 }
 
 namespace {
@@ -81,30 +79,31 @@ const int MAX_COLLECTION_LEN = 512;
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DocumentDBCollectionTest, CollectionTest002, TestSize.Level0)
-{
-    string overLenName(MAX_COLLECTION_LEN, 'a');
-    EXPECT_EQ(GRD_CreateCollection(g_db, overLenName.c_str(), "", 0), GRD_OVER_LIMIT);
-    EXPECT_EQ(GRD_DropCollection(g_db, overLenName.c_str(), 0), GRD_OVER_LIMIT);
+HWTEST_F(DocumentDBCollectionTest, CollectionTest002, TestSize.Level0) {
+  string overLenName(MAX_COLLECTION_LEN, 'a');
+  EXPECT_EQ(GRD_CreateCollection(g_db, overLenName.c_str(), "", 0),
+            GRD_OVER_LIMIT);
+  EXPECT_EQ(GRD_DropCollection(g_db, overLenName.c_str(), 0), GRD_OVER_LIMIT);
 
-    std::vector<const char *> invalidName = {
-        nullptr,
-        "",
-    };
+  std::vector<const char *> invalidName = {
+      nullptr,
+      "",
+  };
 
-    for (auto *it : invalidName) {
-        GLOGD("CollectionTest002: create collection with name: %s", it);
-        EXPECT_EQ(GRD_CreateCollection(g_db, it, "", 0), GRD_INVALID_ARGS);
-        EXPECT_EQ(GRD_DropCollection(g_db, it, 0), GRD_INVALID_ARGS);
-    }
+  for (auto *it : invalidName) {
+    GLOGD("CollectionTest002: create collection with name: %s", it);
+    EXPECT_EQ(GRD_CreateCollection(g_db, it, "", 0), GRD_INVALID_ARGS);
+    EXPECT_EQ(GRD_DropCollection(g_db, it, 0), GRD_INVALID_ARGS);
+  }
 
-    std::vector<const char *> invalidNameFormat = { "GRD_123", "grd_123", "GM_SYS_123", "gm_sys_123" };
+  std::vector<const char *> invalidNameFormat = {"GRD_123", "grd_123",
+                                                 "GM_SYS_123", "gm_sys_123"};
 
-    for (auto *it : invalidNameFormat) {
-        GLOGD("CollectionTest002: create collection with name: %s", it);
-        EXPECT_EQ(GRD_CreateCollection(g_db, it, "", 0), GRD_INVALID_FORMAT);
-        EXPECT_EQ(GRD_DropCollection(g_db, it, 0), GRD_INVALID_FORMAT);
-    }
+  for (auto *it : invalidNameFormat) {
+    GLOGD("CollectionTest002: create collection with name: %s", it);
+    EXPECT_EQ(GRD_CreateCollection(g_db, it, "", 0), GRD_INVALID_FORMAT);
+    EXPECT_EQ(GRD_DropCollection(g_db, it, 0), GRD_INVALID_FORMAT);
+  }
 }
 
 /**
@@ -114,18 +113,19 @@ HWTEST_F(DocumentDBCollectionTest, CollectionTest002, TestSize.Level0)
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DocumentDBCollectionTest, CollectionTest003, TestSize.Level0)
-{
-    string overLenName(MAX_COLLECTION_LEN - 1, 'a');
-    std::vector<const char *> validName = { "123", "&^%@", "中文字符", "sqlite_master", "NULL", "SELECT", "CREATE",
-        "student/", "student'", "student\"", "student[", "student]", "student%", "student&", "student_", "student(",
-        "student)", overLenName.c_str() };
+HWTEST_F(DocumentDBCollectionTest, CollectionTest003, TestSize.Level0) {
+  string overLenName(MAX_COLLECTION_LEN - 1, 'a');
+  std::vector<const char *> validName = {
+      "123",      "&^%@",     "中文字符",         "sqlite_master", "NULL",
+      "SELECT",   "CREATE",   "student/",         "student'",      "student\"",
+      "student[", "student]", "student%",         "student&",      "student_",
+      "student(", "student)", overLenName.c_str()};
 
-    for (auto *it : validName) {
-        GLOGD("CollectionTest003: create collection with name: %s", it);
-        EXPECT_EQ(GRD_CreateCollection(g_db, it, "", 0), GRD_OK);
-        EXPECT_EQ(GRD_DropCollection(g_db, it, 0), GRD_OK);
-    }
+  for (auto *it : validName) {
+    GLOGD("CollectionTest003: create collection with name: %s", it);
+    EXPECT_EQ(GRD_CreateCollection(g_db, it, "", 0), GRD_OK);
+    EXPECT_EQ(GRD_DropCollection(g_db, it, 0), GRD_OK);
+  }
 }
 
 /**
@@ -135,11 +135,11 @@ HWTEST_F(DocumentDBCollectionTest, CollectionTest003, TestSize.Level0)
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DocumentDBCollectionTest, CollectionTest004, TestSize.Level0)
-{
-    EXPECT_EQ(GRD_CreateCollection(g_db, "student", "", 0), GRD_OK);
-    EXPECT_EQ(GRD_CreateCollection(g_db, "student", "", 0), GRD_OK);
-    EXPECT_EQ(GRD_CreateCollection(g_db, "Student", "", CHK_EXIST_COLLECTION), GRD_DATA_CONFLICT);
+HWTEST_F(DocumentDBCollectionTest, CollectionTest004, TestSize.Level0) {
+  EXPECT_EQ(GRD_CreateCollection(g_db, "student", "", 0), GRD_OK);
+  EXPECT_EQ(GRD_CreateCollection(g_db, "student", "", 0), GRD_OK);
+  EXPECT_EQ(GRD_CreateCollection(g_db, "Student", "", CHK_EXIST_COLLECTION),
+            GRD_DATA_CONFLICT);
 }
 
 /**
@@ -149,22 +149,22 @@ HWTEST_F(DocumentDBCollectionTest, CollectionTest004, TestSize.Level0)
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DocumentDBCollectionTest, CollectionTest005, TestSize.Level0)
-{
-    EXPECT_EQ(GRD_CreateCollection(g_db, "student", R""({aa})"", 0), GRD_INVALID_FORMAT);
+HWTEST_F(DocumentDBCollectionTest, CollectionTest005, TestSize.Level0) {
+  EXPECT_EQ(GRD_CreateCollection(g_db, "student", R""({aa})"", 0),
+            GRD_INVALID_FORMAT);
 
-    std::vector<const char *> invalidOption = {
-        R""({"maxDoc":0})"",
-        R""({"maxDoc":"123"})"",
-        R""({"maxDoc":{"value":1024}})"",
-        R""({"maxDoc":[1, 2, 4, 8]})"",
-        R""({"minDoc":1024})"",
-    };
+  std::vector<const char *> invalidOption = {
+      R""({"maxDoc":0})"",
+      R""({"maxDoc":"123"})"",
+      R""({"maxDoc":{"value":1024}})"",
+      R""({"maxDoc":[1, 2, 4, 8]})"",
+      R""({"minDoc":1024})"",
+  };
 
-    for (auto opt : invalidOption) {
-        GLOGD("CollectionTest005: create collection with option: %s", opt);
-        EXPECT_EQ(GRD_CreateCollection(g_db, "student", opt, 0), GRD_INVALID_ARGS);
-    }
+  for (auto opt : invalidOption) {
+    GLOGD("CollectionTest005: create collection with option: %s", opt);
+    EXPECT_EQ(GRD_CreateCollection(g_db, "student", opt, 0), GRD_INVALID_ARGS);
+  }
 }
 
 /**
@@ -174,18 +174,23 @@ HWTEST_F(DocumentDBCollectionTest, CollectionTest005, TestSize.Level0)
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DocumentDBCollectionTest, CollectionTest006, TestSize.Level0)
-{
-    EXPECT_EQ(GRD_CreateCollection(g_db, "student", R""({"maxDoc":1024})"", 0), GRD_OK);
-    EXPECT_EQ(GRD_CreateCollection(g_db, "student", R""({"maxDoc":2048})"", 0), GRD_OK);
-    EXPECT_EQ(GRD_CreateCollection(g_db, "student", R""({"maxDoc":2048})"", CHK_EXIST_COLLECTION), GRD_DATA_CONFLICT);
+HWTEST_F(DocumentDBCollectionTest, CollectionTest006, TestSize.Level0) {
+  EXPECT_EQ(GRD_CreateCollection(g_db, "student", R""({"maxDoc":1024})"", 0),
+            GRD_OK);
+  EXPECT_EQ(GRD_CreateCollection(g_db, "student", R""({"maxDoc":2048})"", 0),
+            GRD_OK);
+  EXPECT_EQ(GRD_CreateCollection(g_db, "student", R""({"maxDoc":2048})"",
+                                 CHK_EXIST_COLLECTION),
+            GRD_DATA_CONFLICT);
 
-    EXPECT_EQ(GRD_DropCollection(g_db, "student", 0), GRD_OK);
-    EXPECT_EQ(GRD_DropCollection(g_db, "student", 0), GRD_OK);
-    EXPECT_EQ(GRD_DropCollection(g_db, "student", CHK_NON_EXIST_COLLECTION), GRD_INVALID_ARGS);
+  EXPECT_EQ(GRD_DropCollection(g_db, "student", 0), GRD_OK);
+  EXPECT_EQ(GRD_DropCollection(g_db, "student", 0), GRD_OK);
+  EXPECT_EQ(GRD_DropCollection(g_db, "student", CHK_NON_EXIST_COLLECTION),
+            GRD_INVALID_ARGS);
 
-    // Create collection with different option return OK after drop collection
-    EXPECT_EQ(GRD_CreateCollection(g_db, "student", R""({"maxDoc":2048})"", 0), GRD_OK);
+  // Create collection with different option return OK after drop collection
+  EXPECT_EQ(GRD_CreateCollection(g_db, "student", R""({"maxDoc":2048})"", 0),
+            GRD_OK);
 }
 
 /**
@@ -195,12 +200,12 @@ HWTEST_F(DocumentDBCollectionTest, CollectionTest006, TestSize.Level0)
  * @tc.require:
  * @tc.author: lianhuix
  */
-HWTEST_F(DocumentDBCollectionTest, CollectionTest007, TestSize.Level0)
-{
-    for (int flag : std::vector<unsigned int> { 2, 4, 8, 1024, UINT32_MAX }) {
-        EXPECT_EQ(GRD_CreateCollection(g_db, "student", "", flag), GRD_INVALID_ARGS);
-        EXPECT_EQ(GRD_DropCollection(g_db, "student", flag), GRD_INVALID_ARGS);
-    }
+HWTEST_F(DocumentDBCollectionTest, CollectionTest007, TestSize.Level0) {
+  for (int flag : std::vector<unsigned int>{2, 4, 8, 1024, UINT32_MAX}) {
+    EXPECT_EQ(GRD_CreateCollection(g_db, "student", "", flag),
+              GRD_INVALID_ARGS);
+    EXPECT_EQ(GRD_DropCollection(g_db, "student", flag), GRD_INVALID_ARGS);
+  }
 }
 
 /**
@@ -210,8 +215,8 @@ HWTEST_F(DocumentDBCollectionTest, CollectionTest007, TestSize.Level0)
  * @tc.require:
  * @tc.author: mazhao
  */
-HWTEST_F(DocumentDBCollectionTest, CollectionTest008, TestSize.Level0)
-{
-    EXPECT_EQ(GRD_CreateCollection(g_db, "student", "{\"mode\" : \"kv\"}", 0), GRD_NOT_SUPPORT);
+HWTEST_F(DocumentDBCollectionTest, CollectionTest008, TestSize.Level0) {
+  EXPECT_EQ(GRD_CreateCollection(g_db, "student", "{\"mode\" : \"kv\"}", 0),
+            GRD_NOT_SUPPORT);
 }
 } // namespace

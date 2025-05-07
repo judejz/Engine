@@ -18,65 +18,74 @@
 #include "common/log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "CachedPluginPackage" };
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION,
+                                               "CachedPluginPackage"};
 }
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
-std::shared_ptr<PluginBase> CachedPluginPackage::CreatePlugin(PluginDescription pluginDescription)
-{
-    MEDIA_LOG_I("CreatePlugin " PUBLIC_LOG_S, pluginDescription.pluginName.c_str());
-    std::shared_ptr<PluginDefBase> pluginDef = GetPluginDef(pluginDescription);
-    if (pluginDef != nullptr) {
-        auto plugin = pluginDef->GetCreator()(pluginDef->name);
-        if (!plugin) {
-            return {};
-        }
-        return std::shared_ptr<PluginBase>(plugin);
-    } else {
-        MEDIA_LOG_I("pluginDef is nullptr");
-        return nullptr;
+std::shared_ptr<PluginBase>
+CachedPluginPackage::CreatePlugin(PluginDescription pluginDescription) {
+  MEDIA_LOG_I("CreatePlugin " PUBLIC_LOG_S,
+              pluginDescription.pluginName.c_str());
+  std::shared_ptr<PluginDefBase> pluginDef = GetPluginDef(pluginDescription);
+  if (pluginDef != nullptr) {
+    auto plugin = pluginDef->GetCreator()(pluginDef->name);
+    if (!plugin) {
+      return {};
     }
+    return std::shared_ptr<PluginBase>(plugin);
+  } else {
+    MEDIA_LOG_I("pluginDef is nullptr");
+    return nullptr;
+  }
 }
 
-std::shared_ptr<PluginDefBase> CachedPluginPackage::GetPluginDef(PluginDescription pluginDescription)
-{
-    AutoLock lock(pluginMutex_);
-    std::vector<std::shared_ptr<PluginPackage>>::iterator itPluginPackage;
-    for (itPluginPackage = pluginPackageList_.begin();
-        itPluginPackage != pluginPackageList_.end(); itPluginPackage++) {
-        if (*itPluginPackage == nullptr) {
-            return nullptr;
-        }
-        std::vector<std::shared_ptr<PluginDefBase>> pluginDefList = (*itPluginPackage)->GetAllPlugins();
-        std::vector<std::shared_ptr<PluginDefBase>>::iterator itPluginDef;
-        for (itPluginDef = pluginDefList.begin(); itPluginDef != pluginDefList.end(); itPluginDef++) {
-            if (*itPluginDef == nullptr) {
-                return nullptr;
-            }
-            if (strcmp((*itPluginDef)->name.c_str(), pluginDescription.pluginName.c_str()) == 0) {
-                return (*itPluginDef);
-            }
-        }
+std::shared_ptr<PluginDefBase>
+CachedPluginPackage::GetPluginDef(PluginDescription pluginDescription) {
+  AutoLock lock(pluginMutex_);
+  std::vector<std::shared_ptr<PluginPackage>>::iterator itPluginPackage;
+  for (itPluginPackage = pluginPackageList_.begin();
+       itPluginPackage != pluginPackageList_.end(); itPluginPackage++) {
+    if (*itPluginPackage == nullptr) {
+      return nullptr;
     }
-    std::shared_ptr<PluginPackage> pluginPackage = std::make_shared<PluginPackage>();
-    bool ret = pluginPackage->LoadPluginPackage(pluginDescription.packageName);
-    if (!ret) {
-        return nullptr;
-    }
-    pluginPackageList_.push_back(pluginPackage);
-    std::vector<std::shared_ptr<PluginDefBase>> pluginDefList = pluginPackage->GetAllPlugins();
+    std::vector<std::shared_ptr<PluginDefBase>> pluginDefList =
+        (*itPluginPackage)->GetAllPlugins();
     std::vector<std::shared_ptr<PluginDefBase>>::iterator itPluginDef;
-    for (itPluginDef = pluginDefList.begin(); itPluginDef != pluginDefList.end(); itPluginDef++) {
-        if (*itPluginDef == nullptr) {
-            return nullptr;
-        }
-        if (strcmp((*itPluginDef)->name.c_str(), pluginDescription.pluginName.c_str()) == 0) {
-            return (*itPluginDef);
-        }
+    for (itPluginDef = pluginDefList.begin();
+         itPluginDef != pluginDefList.end(); itPluginDef++) {
+      if (*itPluginDef == nullptr) {
+        return nullptr;
+      }
+      if (strcmp((*itPluginDef)->name.c_str(),
+                 pluginDescription.pluginName.c_str()) == 0) {
+        return (*itPluginDef);
+      }
     }
+  }
+  std::shared_ptr<PluginPackage> pluginPackage =
+      std::make_shared<PluginPackage>();
+  bool ret = pluginPackage->LoadPluginPackage(pluginDescription.packageName);
+  if (!ret) {
     return nullptr;
+  }
+  pluginPackageList_.push_back(pluginPackage);
+  std::vector<std::shared_ptr<PluginDefBase>> pluginDefList =
+      pluginPackage->GetAllPlugins();
+  std::vector<std::shared_ptr<PluginDefBase>>::iterator itPluginDef;
+  for (itPluginDef = pluginDefList.begin(); itPluginDef != pluginDefList.end();
+       itPluginDef++) {
+    if (*itPluginDef == nullptr) {
+      return nullptr;
+    }
+    if (strcmp((*itPluginDef)->name.c_str(),
+               pluginDescription.pluginName.c_str()) == 0) {
+      return (*itPluginDef);
+    }
+  }
+  return nullptr;
 }
 
 } // namespace Plugins

@@ -16,12 +16,12 @@
 #ifndef RSPROXYNODE_FUZZER_H
 #define RSPROXYNODE_FUZZER_H
 
-#include <cstdint>
-#include <unistd.h>
 #include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fcntl.h>
+#include <unistd.h>
 
 #define FUZZ_PROJECT_NAME "rsproxynode_fuzzer"
 

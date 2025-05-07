@@ -20,36 +20,35 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class MetaProperty : public Expression {
 public:
-    enum class MetaPropertyKind { NEW_TARGET, IMPORT_META };
+  enum class MetaPropertyKind { NEW_TARGET, IMPORT_META };
 
-    explicit MetaProperty(MetaPropertyKind kind) : Expression(AstNodeType::META_PROPERTY_EXPRESSION), kind_(kind) {}
+  explicit MetaProperty(MetaPropertyKind kind)
+      : Expression(AstNodeType::META_PROPERTY_EXPRESSION), kind_(kind) {}
 
-    MetaPropertyKind Kind() const
-    {
-        return kind_;
-    }
+  MetaPropertyKind Kind() const { return kind_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    MetaPropertyKind kind_;
+  MetaPropertyKind kind_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

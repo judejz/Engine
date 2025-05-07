@@ -16,53 +16,47 @@
 #ifndef MAPLEBE_CG_INCLUDE_CG_STACKMAP_COMPUTATION_H
 #define MAPLEBE_CG_INCLUDE_CG_STACKMAP_COMPUTATION_H
 
-#include "cgfunc.h"
 #include "cg_phase.h"
+#include "cgfunc.h"
 #include "stackmap.h"
 
 namespace maplebe {
 class StackmapComputation {
 public:
-    explicit StackmapComputation(CGFunc &func, MemPool &memPool)
-        : cgFunc(func),
-          alloc(&memPool),
-          derivedRef2Base(alloc.Adapter()),
-          regInfo(func.GetTargetRegInfo())
-    {
-        regInfo->Init();
-    }
+  explicit StackmapComputation(CGFunc &func, MemPool &memPool)
+      : cgFunc(func), alloc(&memPool), derivedRef2Base(alloc.Adapter()),
+        regInfo(func.GetTargetRegInfo()) {
+    regInfo->Init();
+  }
 
-    ~StackmapComputation() {};
-    void run();
-    void SpillOperand(Insn &insn, regno_t regNO);
-    void SetStackmapDerivedInfo();
-    void RelocateStackmapInfo();
-    void CollectReferenceMap();
-    void CollectDeoptInfo();
-    void SolveMemOpndDeoptInfo(const MemOperand &memOpnd, DeoptInfo &deoptInfo, int32 deoptVregNO) const;
-    void SolveRegOpndDeoptInfo(const RegOperand &regOpnd, DeoptInfo &deoptInfo, int32 deoptVregNO) const;
-    void LoadOperand(Insn &insn, regno_t);
-    MemOperand *GetSpillMem(uint32 vRegNO, bool isDest, Insn &insn, regno_t regNO, bool &isOutOfRange, uint32 bitSize);
+  ~StackmapComputation(){};
+  void run();
+  void SpillOperand(Insn &insn, regno_t regNO);
+  void SetStackmapDerivedInfo();
+  void RelocateStackmapInfo();
+  void CollectReferenceMap();
+  void CollectDeoptInfo();
+  void SolveMemOpndDeoptInfo(const MemOperand &memOpnd, DeoptInfo &deoptInfo,
+                             int32 deoptVregNO) const;
+  void SolveRegOpndDeoptInfo(const RegOperand &regOpnd, DeoptInfo &deoptInfo,
+                             int32 deoptVregNO) const;
+  void LoadOperand(Insn &insn, regno_t);
+  MemOperand *GetSpillMem(uint32 vRegNO, bool isDest, Insn &insn, regno_t regNO,
+                          bool &isOutOfRange, uint32 bitSize);
 
-    std::string PhaseName() const
-    {
-        return "stackmapcomputation";
-    }
+  std::string PhaseName() const { return "stackmapcomputation"; }
 
-    void SetNeedDump(bool dump)
-    {
-        needDump = dump;
-    }
+  void SetNeedDump(bool dump) { needDump = dump; }
 
 protected:
-    CGFunc &cgFunc;
-    MapleAllocator alloc;
-    MapleUnorderedMap<regno_t, RegOperand*> derivedRef2Base;
-    bool needDump = false;
-    RegisterInfo *regInfo = nullptr;
+  CGFunc &cgFunc;
+  MapleAllocator alloc;
+  MapleUnorderedMap<regno_t, RegOperand *> derivedRef2Base;
+  bool needDump = false;
+  RegisterInfo *regInfo = nullptr;
 };
 
 MAPLE_FUNC_PHASE_DECLARE(CgStackmapComputation, maplebe::CGFunc)
-}  // namespace maplebe
+} // namespace maplebe
 
-#endif  // MAPLEBE_CG_INCLUDE_CG_STACKMAP_COMPUTATION_H
+#endif // MAPLEBE_CG_INCLUDE_CG_STACKMAP_COMPUTATION_H

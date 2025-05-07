@@ -40,8 +40,8 @@
 #define DBM_CONFIG_H
 
 /**
- * @brief Indicates the number of data items that can be stored for each application.
- * It depends on the remaining capacity limit of the file system.
+ * @brief Indicates the number of data items that can be stored for each
+ * application. It depends on the remaining capacity limit of the file system.
  * It is recommended to be set to 90 percent of the remaining capacity
  *
  * Default value: 45
@@ -50,5 +50,5 @@
 #define DBM_MAX_KV_SUM 45
 #endif
 
-#endif  // DBM_CONFIG_H
+#endif // DBM_CONFIG_H
 /** @} */

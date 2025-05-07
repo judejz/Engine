@@ -48,8 +48,8 @@ HWTEST_F(RSWaterRippleShaderFilterTest, GenerateGEVisualEffectTest, TestSize.Lev
     float rippleCenterY = 0.5f;
     uint32_t rippleMode = 1;
 
-    auto rsWaterRippleShaderFilter = std::make_shared<RSWaterRippleShaderFilter>(progress, waveCount, rippleCenterX,
-                                                                                rippleCenterY, rippleMode);
+    auto rsWaterRippleShaderFilter =
+        std::make_shared<RSWaterRippleShaderFilter>(progress, waveCount, rippleCenterX, rippleCenterY, rippleMode);
     auto visualEffectContainer = std::make_shared<Drawing::GEVisualEffectContainer>();
     rsWaterRippleShaderFilter->GenerateGEVisualEffect(visualEffectContainer);
     EXPECT_FALSE(visualEffectContainer->filterVec_.empty());

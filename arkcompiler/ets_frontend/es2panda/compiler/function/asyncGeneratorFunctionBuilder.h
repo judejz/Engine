@@ -25,28 +25,28 @@ class PandaGen;
 
 class AsyncGeneratorFunctionBuilder : public FunctionBuilder {
 public:
-    explicit AsyncGeneratorFunctionBuilder(PandaGen *pg, CatchTable *catchTable) : FunctionBuilder(pg, catchTable) {}
-    ~AsyncGeneratorFunctionBuilder() override = default;
-    NO_COPY_SEMANTIC(AsyncGeneratorFunctionBuilder);
-    NO_MOVE_SEMANTIC(AsyncGeneratorFunctionBuilder);
+  explicit AsyncGeneratorFunctionBuilder(PandaGen *pg, CatchTable *catchTable)
+      : FunctionBuilder(pg, catchTable) {}
+  ~AsyncGeneratorFunctionBuilder() override = default;
+  NO_COPY_SEMANTIC(AsyncGeneratorFunctionBuilder);
+  NO_MOVE_SEMANTIC(AsyncGeneratorFunctionBuilder);
 
-    void Prepare(const ir::ScriptFunction *node) override;
-    void CleanUp(const ir::ScriptFunction *node) const override;
+  void Prepare(const ir::ScriptFunction *node) override;
+  void CleanUp(const ir::ScriptFunction *node) const override;
 
-    void DirectReturn(const ir::AstNode *node) const override;
-    void ImplicitReturn(const ir::AstNode *node) const override;
-    void ExplicitReturn(const ir::AstNode *node) const override;
+  void DirectReturn(const ir::AstNode *node) const override;
+  void ImplicitReturn(const ir::AstNode *node) const override;
+  void ExplicitReturn(const ir::AstNode *node) const override;
 
-    void Yield(const ir::AstNode *node) override;
+  void Yield(const ir::AstNode *node) override;
 
 protected:
-    BuilderType BuilderKind() const override
-    {
-        return BuilderType::ASYNC_GENERATOR;
-    }
+  BuilderType BuilderKind() const override {
+    return BuilderType::ASYNC_GENERATOR;
+  }
 
-    IteratorType GeneratorKind() const override;
+  IteratorType GeneratorKind() const override;
 };
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

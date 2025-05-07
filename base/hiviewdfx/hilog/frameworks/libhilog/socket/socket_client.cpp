@@ -28,19 +28,21 @@
 
 namespace OHOS {
 namespace HiviewDFX {
-SocketClient::SocketClient(std::string serverPath, uint32_t socketType) : Socket(socketType)
-{
-    serverAddr.sun_family = AF_UNIX;
-    std::string sockPath(SOCKET_FILE_DIR);
-    sockPath += serverPath;
-    if (strcpy_s(serverAddr.sun_path, sizeof(serverAddr.sun_path), sockPath.c_str()) != EOK) {
-        return;
-    }
+SocketClient::SocketClient(std::string serverPath, uint32_t socketType)
+    : Socket(socketType) {
+  serverAddr.sun_family = AF_UNIX;
+  std::string sockPath(SOCKET_FILE_DIR);
+  sockPath += serverPath;
+  if (strcpy_s(serverAddr.sun_path, sizeof(serverAddr.sun_path),
+               sockPath.c_str()) != EOK) {
+    return;
+  }
 }
 
-int SocketClient::Connect()
-{
-    return TEMP_FAILURE_RETRY(connect(socketHandler, reinterpret_cast<sockaddr*>(&serverAddr), sizeof(serverAddr)));
+int SocketClient::Connect() {
+  return TEMP_FAILURE_RETRY(connect(socketHandler,
+                                    reinterpret_cast<sockaddr *>(&serverAddr),
+                                    sizeof(serverAddr)));
 }
 } // namespace HiviewDFX
 } // namespace OHOS

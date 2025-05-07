@@ -19,32 +19,31 @@
 #include "protocol_channel.h"
 
 namespace panda::ecmascript::tooling {
-void CssImpl::DispatcherImpl::Dispatch(const DispatchRequest &request)
-{
-    Method method = GetMethodEnum(request.GetMethod());
-    LOG_DEBUGGER(INFO) << "dispatch [" << request.GetMethod() << "] to CssImpl";
-    switch (method) {
-        case Method::DISABLE:
-            Disable(request);
-            break;
-        default:
-            SendResponse(request, DispatchResponse::Fail("Unknown method: " + request.GetMethod()));
-            break;
-    }
+void CssImpl::DispatcherImpl::Dispatch(const DispatchRequest &request) {
+  Method method = GetMethodEnum(request.GetMethod());
+  LOG_DEBUGGER(INFO) << "dispatch [" << request.GetMethod() << "] to CssImpl";
+  switch (method) {
+  case Method::DISABLE:
+    Disable(request);
+    break;
+  default:
+    SendResponse(request, DispatchResponse::Fail("Unknown method: " +
+                                                 request.GetMethod()));
+    break;
+  }
 }
 
-CssImpl::DispatcherImpl::Method CssImpl::DispatcherImpl::GetMethodEnum(const std::string& method)
-{
-    if (method == "disable") {
-        return Method::DISABLE;
-    } else {
-        return Method::UNKNOWN;
-    }
+CssImpl::DispatcherImpl::Method
+CssImpl::DispatcherImpl::GetMethodEnum(const std::string &method) {
+  if (method == "disable") {
+    return Method::DISABLE;
+  } else {
+    return Method::UNKNOWN;
+  }
 }
 
-void CssImpl::DispatcherImpl::Disable(const DispatchRequest &request)
-{
-    DispatchResponse response = DispatchResponse::Ok();
-    SendResponse(request, response);
+void CssImpl::DispatcherImpl::Disable(const DispatchRequest &request) {
+  DispatchResponse response = DispatchResponse::Ok();
+  SendResponse(request, response);
 }
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling

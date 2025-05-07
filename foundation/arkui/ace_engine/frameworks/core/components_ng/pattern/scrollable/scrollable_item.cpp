@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+#include "core/components_ng/pattern/scrollable/scrollable_item.h"
+
 #include "base/utils/system_properties.h"
 #include "core/components_ng/pattern/pattern.h"
-#include "core/components_ng/pattern/scrollable/scrollable_item.h"
 
 namespace OHOS::Ace::NG {
 RefPtr<ScrollableItem> ScrollableItem::GetOrCreateScrollableItem(

@@ -24,105 +24,108 @@
 
 namespace panda::es2panda::compiler {
 
-static void StoreModuleVarOrLocalVar(PandaGen *pg, binder::ScopeFindResult &result, const binder::Decl *decl)
-{
-    if (decl->IsImportOrExportDecl()) {
-        ASSERT(pg->Scope()->IsModuleScope());
-        auto *var = pg->Scope()->FindLocal(decl->Name());
-        CHECK_NOT_NULL(var);
-        ASSERT(var->IsModuleVariable());
-        pg->StoreModuleVariable(decl->Node(), var->AsModuleVariable());
-    } else {
-        pg->StoreAccToLexEnv(decl->Node(), result, true);
-    }
+static void StoreModuleVarOrLocalVar(PandaGen *pg,
+                                     binder::ScopeFindResult &result,
+                                     const binder::Decl *decl) {
+  if (decl->IsImportOrExportDecl()) {
+    ASSERT(pg->Scope()->IsModuleScope());
+    auto *var = pg->Scope()->FindLocal(decl->Name());
+    CHECK_NOT_NULL(var);
+    ASSERT(var->IsModuleVariable());
+    pg->StoreModuleVariable(decl->Node(), var->AsModuleVariable());
+  } else {
+    pg->StoreAccToLexEnv(decl->Node(), result, true);
+  }
 }
 
-static void HoistVar(PandaGen *pg, binder::Variable *var, const binder::VarDecl *decl)
-{
-    if (decl->IsDeclare()) {
-        return;
-    }
+static void HoistVar(PandaGen *pg, binder::Variable *var,
+                     const binder::VarDecl *decl) {
+  if (decl->IsDeclare()) {
+    return;
+  }
 
-    auto *scope = pg->Scope();
-    if (scope->IsGlobalScope()) {
-        pg->LoadConst(decl->Node(), Constant::JS_UNDEFINED);
-        pg->StoreGlobalVar(decl->Node(), decl->Name());
-        return;
-    }
-
-    auto *funcScope = scope->EnclosingFunctionVariableScope();
-    CHECK_NOT_NULL(funcScope);
-    if (scope->HasParamScope() && funcScope->ParamScope()->HasParam(decl->Name())) {
-        return;
-    }
-
-    binder::ScopeFindResult result(decl->Name(), scope, 0, var);
-
+  auto *scope = pg->Scope();
+  if (scope->IsGlobalScope()) {
     pg->LoadConst(decl->Node(), Constant::JS_UNDEFINED);
-    StoreModuleVarOrLocalVar(pg, result, decl);
+    pg->StoreGlobalVar(decl->Node(), decl->Name());
+    return;
+  }
+
+  auto *funcScope = scope->EnclosingFunctionVariableScope();
+  CHECK_NOT_NULL(funcScope);
+  if (scope->HasParamScope() &&
+      funcScope->ParamScope()->HasParam(decl->Name())) {
+    return;
+  }
+
+  binder::ScopeFindResult result(decl->Name(), scope, 0, var);
+
+  pg->LoadConst(decl->Node(), Constant::JS_UNDEFINED);
+  StoreModuleVarOrLocalVar(pg, result, decl);
 }
 
-static void HoistFunction(PandaGen *pg, binder::Variable *var, const binder::FunctionDecl *decl)
-{
-    const ir::ScriptFunction *scriptFunction = decl->Node()->AsScriptFunction();
-    if (scriptFunction->Declare()) {
-        return;
-    }
+static void HoistFunction(PandaGen *pg, binder::Variable *var,
+                          const binder::FunctionDecl *decl) {
+  const ir::ScriptFunction *scriptFunction = decl->Node()->AsScriptFunction();
+  if (scriptFunction->Declare()) {
+    return;
+  }
 
-    const auto &internalName = scriptFunction->Scope()->InternalName();
-    auto *scope = pg->Scope();
-    if (scope->IsGlobalScope()) {
-        pg->DefineFunction(decl->Node(), scriptFunction, internalName);
-        pg->StoreGlobalVar(decl->Node(), var->Declaration()->Name());
-        return;
-    }
-
-    ASSERT(scope->IsFunctionScope() || scope->IsCatchScope() || scope->IsLocalScope() ||
-           scope->IsModuleScope() || scope->IsTSModuleScope() || scope->IsTSEnumScope() ||
-           scope->IsStaticBlockScope());
-    binder::ScopeFindResult result(decl->Name(), scope, 0, var);
-
+  const auto &internalName = scriptFunction->Scope()->InternalName();
+  auto *scope = pg->Scope();
+  if (scope->IsGlobalScope()) {
     pg->DefineFunction(decl->Node(), scriptFunction, internalName);
-    StoreModuleVarOrLocalVar(pg, result, decl);
+    pg->StoreGlobalVar(decl->Node(), var->Declaration()->Name());
+    return;
+  }
+
+  ASSERT(scope->IsFunctionScope() || scope->IsCatchScope() ||
+         scope->IsLocalScope() || scope->IsModuleScope() ||
+         scope->IsTSModuleScope() || scope->IsTSEnumScope() ||
+         scope->IsStaticBlockScope());
+  binder::ScopeFindResult result(decl->Name(), scope, 0, var);
+
+  pg->DefineFunction(decl->Node(), scriptFunction, internalName);
+  StoreModuleVarOrLocalVar(pg, result, decl);
 }
 
-static void HoistNameSpaceImports(PandaGen *pg)
-{
-    if (pg->Scope()->IsModuleScope()) {
-        parser::SourceTextModuleRecord *moduleRecord = pg->Binder()->Program()->ModuleRecord();
-        ASSERT(moduleRecord != nullptr);
-        for (auto nameSpaceEntry : moduleRecord->GetNamespaceImportEntries()) {
-            auto *var = pg->TopScope()->FindLocal(nameSpaceEntry->localName_);
-            CHECK_NOT_NULL(var);
-            auto *node = var->Declaration()->Node();
-            CHECK_NOT_NULL(node);
-            pg->GetModuleNamespace(node, nameSpaceEntry->moduleRequestIdx_);
-            pg->StoreVar(node, {nameSpaceEntry->localName_, pg->TopScope(), 0, var}, true);
-        }
+static void HoistNameSpaceImports(PandaGen *pg) {
+  if (pg->Scope()->IsModuleScope()) {
+    parser::SourceTextModuleRecord *moduleRecord =
+        pg->Binder()->Program()->ModuleRecord();
+    ASSERT(moduleRecord != nullptr);
+    for (auto nameSpaceEntry : moduleRecord->GetNamespaceImportEntries()) {
+      auto *var = pg->TopScope()->FindLocal(nameSpaceEntry->localName_);
+      CHECK_NOT_NULL(var);
+      auto *node = var->Declaration()->Node();
+      CHECK_NOT_NULL(node);
+      pg->GetModuleNamespace(node, nameSpaceEntry->moduleRequestIdx_);
+      pg->StoreVar(node, {nameSpaceEntry->localName_, pg->TopScope(), 0, var},
+                   true);
     }
+  }
 }
 
-void Hoisting::Hoist(PandaGen *pg)
-{
-    const auto *scope = pg->Scope();
+void Hoisting::Hoist(PandaGen *pg) {
+  const auto *scope = pg->Scope();
 
-    for (const auto &[_, var] : scope->Bindings()) {
-        (void)_;
-        if (!var->HasFlag(binder::VariableFlags::HOIST)) {
-            continue;
-        }
-
-        const auto *decl = var->Declaration();
-
-        if (decl->IsVarDecl()) {
-            HoistVar(pg, var, decl->AsVarDecl());
-        } else {
-            ASSERT(decl->IsFunctionDecl());
-            HoistFunction(pg, var, decl->AsFunctionDecl());
-        }
+  for (const auto &[_, var] : scope->Bindings()) {
+    (void)_;
+    if (!var->HasFlag(binder::VariableFlags::HOIST)) {
+      continue;
     }
 
-    HoistNameSpaceImports(pg);
+    const auto *decl = var->Declaration();
+
+    if (decl->IsVarDecl()) {
+      HoistVar(pg, var, decl->AsVarDecl());
+    } else {
+      ASSERT(decl->IsFunctionDecl());
+      HoistFunction(pg, var, decl->AsFunctionDecl());
+    }
+  }
+
+  HoistNameSpaceImports(pg);
 }
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

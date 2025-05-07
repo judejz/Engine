@@ -21,10 +21,10 @@
 #include "base/memory/referenced.h"
 #include "base/utils/macros.h"
 #include "base/utils/utils.h"
-#include "core/components_ng/render/divider_painter.h"
-#include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/pattern/list/list_item_group_layout_algorithm.h"
 #include "core/components_ng/pattern/list/list_item_group_pattern.h"
+#include "core/components_ng/render/divider_painter.h"
+#include "core/components_ng/render/node_paint_method.h"
 
 namespace OHOS::Ace::NG {
 struct DividerGroupInfo {
@@ -64,8 +64,8 @@ public:
 
     void PaintDivider(PaintWrapper* paintWrapper, RSCanvas& canvas);
 
-    void UpdateDividerList(const DividerGroupInfo& dividerInfo,
-        DividerPainter dividerPainter, OffsetF paddingOffset, RSCanvas& canvas);
+    void UpdateDividerList(
+        const DividerGroupInfo& dividerInfo, DividerPainter dividerPainter, OffsetF paddingOffset, RSCanvas& canvas);
 
 private:
     V2::ItemDivider divider_;

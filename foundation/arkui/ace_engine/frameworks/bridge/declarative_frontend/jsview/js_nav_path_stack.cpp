@@ -15,6 +15,8 @@
 
 #include "bridge/declarative_frontend/jsview/js_nav_path_stack.h"
 
+#include "interfaces/napi/kits/utils/napi_utils.h"
+
 #include "base/log/ace_scoring_log.h"
 #include "base/memory/ace_type.h"
 #include "base/utils/utils.h"
@@ -24,10 +26,9 @@
 #include "bridge/declarative_frontend/engine/js_ref_ptr.h"
 #include "bridge/declarative_frontend/engine/js_types.h"
 #include "bridge/declarative_frontend/jsview/js_utils.h"
-#include "core/components_ng/pattern/navigation/navigation_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_group_node.h"
+#include "core/components_ng/pattern/navigation/navigation_pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "interfaces/napi/kits/utils/napi_utils.h"
 
 namespace OHOS::Ace::Framework {
 namespace {
@@ -99,7 +100,7 @@ void ReturnPromise(const JSCallbackInfo& info, napi_value result)
     }
     info.SetReturnValue(JSRef<JSObject>::Cast(jsPromise));
 }
-}
+} // namespace
 
 void JSNavPathStack::JSBind(BindingTarget globalObj)
 {

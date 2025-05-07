@@ -22,5 +22,5 @@ namespace DistributedDB {
 namespace OS {
 void SetOffsetBySecond(int64_t inSecond);
 }
-}
+} // namespace DistributedDB
 #endif // SYSTEM_TIME_H

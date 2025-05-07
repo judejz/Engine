@@ -55,8 +55,8 @@ void MatrixConcat::OnTestPerformance(OH_Drawing_Canvas* canvas)
     OH_Drawing_Matrix* matrix_b = OH_Drawing_MatrixCreate();
     OH_Drawing_Matrix* total = OH_Drawing_MatrixCreate();
     OH_Drawing_PathAddRect(path, 0, 0, 100, 100, OH_Drawing_PathDirection::PATH_DIRECTION_CW); // 100 宽高
-    OH_Drawing_MatrixSetMatrix(matrix_a, 50, 0, 0, 0, 50, 0, 0, 0, 50); // 50 matrix值
-    OH_Drawing_MatrixSetMatrix(matrix_b, 60, 0, 0, 0, 60, 0, 0, 0, 60); // 60 matrix值
+    OH_Drawing_MatrixSetMatrix(matrix_a, 50, 0, 0, 0, 50, 0, 0, 0, 50);                        // 50 matrix值
+    OH_Drawing_MatrixSetMatrix(matrix_b, 60, 0, 0, 0, 60, 0, 0, 0, 60);                        // 60 matrix值
 
     for (int i = 0; i < testCount_; i++) {
         OH_Drawing_MatrixConcat(total, matrix_a, matrix_b);
@@ -75,7 +75,7 @@ void MatrixInvert::OnTestPerformance(OH_Drawing_Canvas* canvas)
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     OH_Drawing_Matrix* inverse = OH_Drawing_MatrixCreate();
     OH_Drawing_PathAddRect(path, 0, 0, 100, 100, OH_Drawing_PathDirection::PATH_DIRECTION_CW); // 100 宽高
-    OH_Drawing_MatrixSetMatrix(matrix, 50, 0, 0, 0, 50, 0, 0, 0, 50); // 50 matrix值
+    OH_Drawing_MatrixSetMatrix(matrix, 50, 0, 0, 0, 50, 0, 0, 0, 50);                          // 50 matrix值
 
     for (int i = 0; i < testCount_; i++) {
         OH_Drawing_MatrixInvert(matrix, inverse);
@@ -93,7 +93,7 @@ void MatrixSetPolyToPoly::OnTestPerformance(OH_Drawing_Canvas* canvas)
     OH_Drawing_Path* path = OH_Drawing_PathCreate();
     OH_Drawing_PathAddRect(path, 0, 0, 100, 100, OH_Drawing_PathDirection::PATH_DIRECTION_CW); // 100 宽高
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_Point2D src[] = { { 0, 0 }, { 100, 0 }, { 0, 100 }, { 100, 100 } }; // 0, 100 坐标值
+    OH_Drawing_Point2D src[] = { { 0, 0 }, { 100, 0 }, { 0, 100 }, { 100, 100 } };     // 0, 100 坐标值
     OH_Drawing_Point2D dst[] = { { 20, 20 }, { 20, 200 }, { 200, 20 }, { 200, 200 } }; // 20, 200 坐标值
     for (int i = 0; i < testCount_; i++) {
         OH_Drawing_MatrixSetPolyToPoly(matrix, src, dst, count);

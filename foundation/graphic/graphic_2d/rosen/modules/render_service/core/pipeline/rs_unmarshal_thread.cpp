@@ -15,12 +15,13 @@
 
 #include "pipeline/rs_unmarshal_thread.h"
 
+#include "rs_frame_report.h"
+#include "rs_profiler.h"
+
 #include "pipeline/rs_base_render_util.h"
 #include "pipeline/rs_main_thread.h"
 #include "platform/common/rs_log.h"
 #include "transaction/rs_transaction_data.h"
-#include "rs_frame_report.h"
-#include "rs_profiler.h"
 
 #ifdef RES_SCHED_ENABLE
 #include "qos.h"
@@ -28,12 +29,12 @@
 
 namespace OHOS::Rosen {
 namespace {
-    constexpr int REQUEST_FRAME_AWARE_ID = 100001;
-    constexpr int REQUEST_SET_FRAME_LOAD_ID = 100006;
-    constexpr int REQUEST_FRAME_AWARE_LOAD = 85;
-    constexpr int REQUEST_FRAME_AWARE_NUM = 4;
-    constexpr int REQUEST_FRAME_STANDARD_LOAD = 50;
-}
+constexpr int REQUEST_FRAME_AWARE_ID = 100001;
+constexpr int REQUEST_SET_FRAME_LOAD_ID = 100006;
+constexpr int REQUEST_FRAME_AWARE_LOAD = 85;
+constexpr int REQUEST_FRAME_AWARE_NUM = 4;
+constexpr int REQUEST_FRAME_STANDARD_LOAD = 50;
+} // namespace
 
 RSUnmarshalThread& RSUnmarshalThread::Instance()
 {
@@ -64,8 +65,8 @@ void RSUnmarshalThread::PostTask(const std::function<void()>& task)
 void RSUnmarshalThread::RecvParcel(std::shared_ptr<MessageParcel>& parcel, bool isNonSystemAppCalling, pid_t callingPid)
 {
     if (!handler_ || !parcel) {
-        RS_LOGE("RSUnmarshalThread::RecvParcel has nullptr, handler: %{public}d, parcel: %{public}d",
-            (!handler_), (!parcel));
+        RS_LOGE("RSUnmarshalThread::RecvParcel has nullptr, handler: %{public}d, parcel: %{public}d", (!handler_),
+            (!parcel));
         return;
     }
     bool isPendingUnmarshal = (parcel->GetDataSize() > MIN_PENDING_REQUEST_SYNC_DATA_SIZE);
@@ -84,7 +85,7 @@ void RSUnmarshalThread::RecvParcel(std::shared_ptr<MessageParcel>& parcel, bool 
             if (!transData->IsCallingPidValid(callingPid, nodeMap, conflictCommandPid, commandMapDesc)) {
                 RS_LOGE("RSUnmarshalThread::RecvParcel non-system callingPid %{public}d"
                         " is denied to access commandPid %{public}d, commandMap = %{public}s",
-                        callingPid, conflictCommandPid, commandMapDesc.c_str());
+                    callingPid, conflictCommandPid, commandMapDesc.c_str());
             }
         }
         RS_PROFILER_ON_PARCEL_RECEIVE(parcel.get(), transData.get());
@@ -163,4 +164,4 @@ void RSUnmarshalThread::Wait()
     }
     ffrt::wait(deps);
 }
-}
+} // namespace OHOS::Rosen

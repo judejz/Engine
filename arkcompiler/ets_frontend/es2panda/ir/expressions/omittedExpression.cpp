@@ -15,25 +15,26 @@
 
 #include "omittedExpression.h"
 
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void OmittedExpression::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
+void OmittedExpression::Iterate(
+    [[maybe_unused]] const NodeTraverser &cb) const {}
 
-void OmittedExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "OmittedExpression"}});
+void OmittedExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "OmittedExpression"}});
 }
 
-void OmittedExpression::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
-
-checker::Type *OmittedExpression::Check(checker::Checker *checker) const
-{
-    return checker->GlobalUndefinedType();
+void OmittedExpression::Compile([[maybe_unused]] compiler::PandaGen *pg) const {
 }
 
-void OmittedExpression::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+checker::Type *OmittedExpression::Check(checker::Checker *checker) const {
+  return checker->GlobalUndefinedType();
+}
 
-}  // namespace panda::es2panda::ir
+void OmittedExpression::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                                   [[maybe_unused]] binder::Binder *binder) {}
+
+} // namespace panda::es2panda::ir

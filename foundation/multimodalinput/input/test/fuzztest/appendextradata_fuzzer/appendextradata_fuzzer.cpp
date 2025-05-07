@@ -22,44 +22,42 @@
 
 namespace OHOS {
 namespace MMI {
-template <class T> size_t GetObject(T &object, const uint8_t *data, size_t size)
-{
-    size_t objectSize = sizeof(object);
-    if (objectSize > size) {
-        return 0;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
-    if (ret != EOK) {
-        return 0;
-    }
-    return objectSize;
+template <class T>
+size_t GetObject(T &object, const uint8_t *data, size_t size) {
+  size_t objectSize = sizeof(object);
+  if (objectSize > size) {
+    return 0;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
+  if (ret != EOK) {
+    return 0;
+  }
+  return objectSize;
 }
 
-void AppendExtraDataFuzzTest(const uint8_t *data, size_t size)
-{
-    ExtraData extraData;
-    size_t startPos = 0;
-    int32_t random;
-    GetObject<int32_t>(random, data + startPos, size - startPos);
-    bool appended = (random % 2) ? false : true;
-    extraData.appended = appended;
-    int32_t sourceType;
-    GetObject<int32_t>(sourceType, data + startPos, size - startPos);
-    extraData.sourceType = sourceType;
-    int32_t pointerId;
-    GetObject<int32_t>(pointerId, data + startPos, size - startPos);
-    extraData.pointerId = pointerId;
-    std::vector<uint8_t> dataBuffer(512, 1);
-    extraData.buffer = dataBuffer;
-    InputManager::GetInstance()->AppendExtraData(extraData);
+void AppendExtraDataFuzzTest(const uint8_t *data, size_t size) {
+  ExtraData extraData;
+  size_t startPos = 0;
+  int32_t random;
+  GetObject<int32_t>(random, data + startPos, size - startPos);
+  bool appended = (random % 2) ? false : true;
+  extraData.appended = appended;
+  int32_t sourceType;
+  GetObject<int32_t>(sourceType, data + startPos, size - startPos);
+  extraData.sourceType = sourceType;
+  int32_t pointerId;
+  GetObject<int32_t>(pointerId, data + startPos, size - startPos);
+  extraData.pointerId = pointerId;
+  std::vector<uint8_t> dataBuffer(512, 1);
+  extraData.buffer = dataBuffer;
+  InputManager::GetInstance()->AppendExtraData(extraData);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::AppendExtraDataFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::AppendExtraDataFuzzTest(data, size);
+  return 0;
 }

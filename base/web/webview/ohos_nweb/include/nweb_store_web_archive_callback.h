@@ -24,13 +24,13 @@ public:
     NWebStoreWebArchiveCallback() = default;
     ~NWebStoreWebArchiveCallback() = default;
 
-    void OnReceiveValue(const std::string &result) override
+    void OnReceiveValue(const std::string& result) override
     {
         if (callback_) {
             callback_(result);
         }
     }
-    void SetCallBack(const std::function<void(std::string)> &&callback)
+    void SetCallBack(const std::function<void(std::string)>&& callback)
     {
         callback_ = callback;
     }

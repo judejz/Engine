@@ -14,6 +14,7 @@
  */
 
 #include "surface_capture_callback_stub.h"
+
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
@@ -48,7 +49,7 @@ int RSSurfaceCaptureCallbackStub::OnRemoteRequest(
     return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSSurfaceCaptureCallbackStub::securityManager_ = \
+const RSInterfaceCodeSecurityManager RSSurfaceCaptureCallbackStub::securityManager_ =
     RSInterfaceCodeSecurityManager::CreateInstance<RSISurfaceCaptureCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

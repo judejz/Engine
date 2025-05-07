@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -88,7 +88,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_002, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -140,7 +140,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_004, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func5";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -179,7 +179,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_005, TestSize.Level1)
 {
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&](Graph *graph, std::string &method_name) {
         auto constInst = graph->GetFirstConstInst();
         auto same = constInst->InSameBlockOrDominate(constInst);
         EXPECT_TRUE(same);
@@ -207,7 +207,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_006, TestSize.Level1)
 {
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&](Graph *graph, std::string &method_name) {
         const auto constInst = graph->GetFirstConstInst();
         auto same = constInst->InSameBlockOrDominate(constInst);
         EXPECT_TRUE(same);
@@ -238,7 +238,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_007, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -316,7 +316,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_011, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -347,7 +347,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_012, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -378,7 +378,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_013, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func4";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -415,7 +415,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_014, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -447,7 +447,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_015, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -459,7 +459,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_015, TestSize.Level1)
                     continue;
                 }
                 status = true;
-                auto catch_phi_inst =inst->CastToCatchPhi();
+                auto catch_phi_inst = inst->CastToCatchPhi();
                 catch_phi_inst->AppendThrowableInst(graph->GetFirstConstInst());
 
                 auto catch_inst = catch_phi_inst->GetThrowableInsts();
@@ -486,7 +486,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_016, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -518,7 +518,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_017, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -561,7 +561,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_018, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -595,7 +595,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_019, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -748,7 +748,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_026, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -777,7 +777,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_027, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -826,7 +826,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_029, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -857,7 +857,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_030, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -902,7 +902,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_032, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -926,7 +926,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_033, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -961,7 +961,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_034, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -988,7 +988,7 @@ HWTEST_F(CompilerInstTest, compiler_inst_test_035, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }

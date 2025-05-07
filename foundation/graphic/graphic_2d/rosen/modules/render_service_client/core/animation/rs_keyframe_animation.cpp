@@ -18,20 +18,19 @@
 #include "animation/rs_render_keyframe_animation.h"
 #include "command/rs_animation_command.h"
 #include "modifier/rs_property.h"
+#include "platform/common/rs_log.h"
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_node.h"
-#include "platform/common/rs_log.h"
 
 static constexpr int DURATION_MIN = 0;
 static constexpr int DURATION_VALUE_INDEX = 2;
 
 namespace OHOS {
 namespace Rosen {
-RSKeyframeAnimation::RSKeyframeAnimation(std::shared_ptr<RSPropertyBase> property) : RSPropertyAnimation(property)
-{}
+RSKeyframeAnimation::RSKeyframeAnimation(std::shared_ptr<RSPropertyBase> property) : RSPropertyAnimation(property) {}
 
-void RSKeyframeAnimation::AddKeyFrame(float fraction, const std::shared_ptr<RSPropertyBase>& value,
-    const RSAnimationTimingCurve& timingCurve)
+void RSKeyframeAnimation::AddKeyFrame(
+    float fraction, const std::shared_ptr<RSPropertyBase>& value, const RSAnimationTimingCurve& timingCurve)
 {
     if (fraction < FRACTION_MIN || fraction > FRACTION_MAX) {
         return;
@@ -54,8 +53,8 @@ void RSKeyframeAnimation::AddKeyFrames(
     keyframes_ = keyframes;
 }
 
-void RSKeyframeAnimation::AddKeyFrame(int startDuration, int endDuration,
-    const std::shared_ptr<RSPropertyBase>& value, const RSAnimationTimingCurve& timingCurve)
+void RSKeyframeAnimation::AddKeyFrame(int startDuration, int endDuration, const std::shared_ptr<RSPropertyBase>& value,
+    const RSAnimationTimingCurve& timingCurve)
 {
     if (startDuration > endDuration) {
         return;
@@ -136,15 +135,15 @@ void RSKeyframeAnimation::OnStart()
         ROSEN_LOGE("Failed to start keyframe animation, keyframes is null!");
         return;
     }
-    auto animation = std::make_shared<RSRenderKeyframeAnimation>(GetId(), GetPropertyId(),
-        originValue_->GetRenderProperty());
+    auto animation =
+        std::make_shared<RSRenderKeyframeAnimation>(GetId(), GetPropertyId(), originValue_->GetRenderProperty());
     animation->SetDurationKeyframe(isDurationKeyframe_);
     animation->SetAdditive(GetAdditive());
     UpdateParamToRenderAnimation(animation);
     if (isDurationKeyframe_) {
         for (const auto& [startDuration, endDuration, value, curve] : durationKeyframes_) {
-            animation->AddKeyframe(startDuration, endDuration, value->GetRenderProperty(),
-                curve.GetInterpolator(GetDuration()));
+            animation->AddKeyframe(
+                startDuration, endDuration, value->GetRenderProperty(), curve.GetInterpolator(GetDuration()));
         }
     } else {
         for (const auto& [fraction, value, curve] : keyframes_) {

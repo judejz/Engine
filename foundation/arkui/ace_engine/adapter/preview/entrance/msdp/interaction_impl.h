@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_INTERACTION_MANAGER_IMPL_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_INTERACTION_MANAGER_IMPL_H
 
@@ -21,7 +20,7 @@
 
 namespace OHOS::Ace {
 class InteractionImpl : public InteractionInterface {
-DECLARE_ACE_TYPE(InteractionImpl, InteractionInterface);
+    DECLARE_ACE_TYPE(InteractionImpl, InteractionInterface);
 
 public:
     int32_t UpdateShadowPic(const ShadowInfoCore& shadowInfo) override;
@@ -30,15 +29,15 @@ public:
 
     int32_t SetMouseDragMonitorState(bool state) override;
 
-    int32_t StartDrag(const DragDataCore& dragData,
-        std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback) override;
+    int32_t StartDrag(
+        const DragDataCore& dragData, std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback) override;
 
     int32_t UpdateDragStyle(DragCursorStyleCore style, const int32_t eventId = -1) override;
 
     int32_t UpdatePreviewStyle(const PreviewStyle& previewStyle) override;
 
-    int32_t UpdatePreviewStyleWithAnimation(const PreviewStyle& previewStyle,
-        const PreviewAnimation& animation) override;
+    int32_t UpdatePreviewStyleWithAnimation(
+        const PreviewStyle& previewStyle, const PreviewAnimation& animation) override;
 
     int32_t StopDrag(DragDropRet result) override;
 

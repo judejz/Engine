@@ -13,10 +13,9 @@
  * limitations under the License.
  */
 
-#include "native_engine/native_engine.h"
-
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
+#include "native_engine/native_engine.h"
 
 extern const char _binary_composelistitem_abc_start[];
 extern const char _binary_composelistitem_abc_end[];

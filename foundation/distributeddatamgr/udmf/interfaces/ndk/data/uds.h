@@ -17,9 +17,10 @@
  * @addtogroup UDMF
  * @{
  *
- * @brief The Unified Data Management Framework(UDMF) aims to define various standards
- * for data across applications, devices, and platforms, providing a unified OpenHarmony
- * data language and standardized data access and reading paths.
+ * @brief The Unified Data Management Framework(UDMF) aims to define various
+ * standards for data across applications, devices, and platforms, providing a
+ * unified OpenHarmony data language and standardized data access and reading
+ * paths.
  *
  * @syscap SystemCapability.DistributedDataManager.UDMF.Core
  *
@@ -75,12 +76,13 @@ typedef struct OH_UdsAppItem OH_UdsAppItem;
 /**
  * @brief Creation a pointer to the instance of the {@link OH_UdsPlainText}.
  *
- * @return If the operation is successful, a pointer to the instance of the {@link OH_UdsPlainText}
- * structure is returned. If the operation is failed, nullptr is returned.
+ * @return If the operation is successful, a pointer to the instance of the
+ * {@link OH_UdsPlainText} structure is returned. If the operation is failed,
+ * nullptr is returned.
  * @see OH_UdsPlainText
  * @since 12
  */
-OH_UdsPlainText* OH_UdsPlainText_Create();
+OH_UdsPlainText *OH_UdsPlainText_Create();
 
 /**
  * @brief Destroy a pointer that points to the {@link OH_UdsPlainText} instance.
@@ -89,37 +91,40 @@ OH_UdsPlainText* OH_UdsPlainText_Create();
  * @see OH_UdsPlainText
  * @since 12
  */
-void OH_UdsPlainText_Destroy(OH_UdsPlainText* pThis);
+void OH_UdsPlainText_Destroy(OH_UdsPlainText *pThis);
 
 /**
  * @brief Get type id from the {@link OH_UdsPlainText}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsPlainText}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsPlainText
  * @since 12
  */
-const char* OH_UdsPlainText_GetType(OH_UdsPlainText* pThis);
+const char *OH_UdsPlainText_GetType(OH_UdsPlainText *pThis);
 
 /**
  * @brief Get content from the {@link OH_UdsPlainText}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsPlainText}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsPlainText
  * @since 12
  */
-const char* OH_UdsPlainText_GetContent(OH_UdsPlainText* pThis);
+const char *OH_UdsPlainText_GetContent(OH_UdsPlainText *pThis);
 
 /**
  * @brief Get abstract from the {@link OH_UdsPlainText}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsPlainText}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsPlainText
  * @since 12
  */
-const char* OH_UdsPlainText_GetAbstract(OH_UdsPlainText* pThis);
+const char *OH_UdsPlainText_GetAbstract(OH_UdsPlainText *pThis);
 
 /**
  * @brief Set content to the {@link OH_UdsPlainText}.
@@ -132,7 +137,7 @@ const char* OH_UdsPlainText_GetAbstract(OH_UdsPlainText* pThis);
  * @see OH_UdsPlainText Udmf_ErrCode
  * @since 12
  */
-int OH_UdsPlainText_SetContent(OH_UdsPlainText* pThis, const char* content);
+int OH_UdsPlainText_SetContent(OH_UdsPlainText *pThis, const char *content);
 
 /**
  * @brief Set abstract to the {@link OH_UdsPlainText}.
@@ -145,17 +150,18 @@ int OH_UdsPlainText_SetContent(OH_UdsPlainText* pThis, const char* content);
  * @see OH_UdsPlainText Udmf_ErrCode
  * @since 12
  */
-int OH_UdsPlainText_SetAbstract(OH_UdsPlainText* pThis, const char* abstract);
+int OH_UdsPlainText_SetAbstract(OH_UdsPlainText *pThis, const char *abstract);
 
 /**
  * @brief Creation a pointer to the instance of the {@link OH_UdsHyperlink}.
  *
- * @return If the operation is successful, a pointer to the instance of {@link OH_UdsHyperlink}
- * structure is returned. If the operation is failed, nullptr is returned.
+ * @return If the operation is successful, a pointer to the instance of {@link
+ * OH_UdsHyperlink} structure is returned. If the operation is failed, nullptr
+ * is returned.
  * @see OH_UdsHyperlink
  * @since 12
  */
-OH_UdsHyperlink* OH_UdsHyperlink_Create();
+OH_UdsHyperlink *OH_UdsHyperlink_Create();
 
 /**
  * @brief Destroy a pointer that points to the {@link OH_UdsHyperlink} instance.
@@ -164,37 +170,40 @@ OH_UdsHyperlink* OH_UdsHyperlink_Create();
  * @see OH_UdsHyperlink
  * @since 12
  */
-void OH_UdsHyperlink_Destroy(OH_UdsHyperlink* pThis);
+void OH_UdsHyperlink_Destroy(OH_UdsHyperlink *pThis);
 
 /**
  * @brief Get type from the {@link OH_UdsHyperlink}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsHyperlink}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsHyperlink
  * @since 12
  */
-const char* OH_UdsHyperlink_GetType(OH_UdsHyperlink* pThis);
+const char *OH_UdsHyperlink_GetType(OH_UdsHyperlink *pThis);
 
 /**
  * @brief Get url from the {@link OH_UdsHyperlink}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsHyperlink}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsHyperlink
  * @since 12
  */
-const char* OH_UdsHyperlink_GetUrl(OH_UdsHyperlink* pThis);
+const char *OH_UdsHyperlink_GetUrl(OH_UdsHyperlink *pThis);
 
 /**
  * @brief Get description from the {@link OH_UdsHyperlink}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsHyperlink}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsHyperlink
  * @since 12
  */
-const char* OH_UdsHyperlink_GetDescription(OH_UdsHyperlink* pThis);
+const char *OH_UdsHyperlink_GetDescription(OH_UdsHyperlink *pThis);
 
 /**
  * @brief Set url to the {@link OH_UdsHyperlink}.
@@ -207,7 +216,7 @@ const char* OH_UdsHyperlink_GetDescription(OH_UdsHyperlink* pThis);
  * @see OH_UdsHyperlink Udmf_ErrCode
  * @since 12
  */
-int OH_UdsHyperlink_SetUrl(OH_UdsHyperlink* pThis, const char* url);
+int OH_UdsHyperlink_SetUrl(OH_UdsHyperlink *pThis, const char *url);
 
 /**
  * @brief Set description to the {@link OH_UdsHyperlink}.
@@ -220,17 +229,19 @@ int OH_UdsHyperlink_SetUrl(OH_UdsHyperlink* pThis, const char* url);
  * @see OH_UdsHyperlink Udmf_ErrCode
  * @since 12
  */
-int OH_UdsHyperlink_SetDescription(OH_UdsHyperlink* pThis, const char* description);
+int OH_UdsHyperlink_SetDescription(OH_UdsHyperlink *pThis,
+                                   const char *description);
 
 /**
  * @brief Creation a pointer to the instance of the {@link OH_UdsHtml}.
  *
- * @return If the operation is successful, a pointer to the instance of the {@link OH_UdsHtml}
- * structure is returned. If the operation is failed, nullptr is returned.
+ * @return If the operation is successful, a pointer to the instance of the
+ * {@link OH_UdsHtml} structure is returned. If the operation is failed, nullptr
+ * is returned.
  * @see OH_UdsHtml
  * @since 12
  */
-OH_UdsHtml* OH_UdsHtml_Create();
+OH_UdsHtml *OH_UdsHtml_Create();
 
 /**
  * @brief Destroy a pointer that points to the {@link OH_UdsHtml} instance.
@@ -239,37 +250,40 @@ OH_UdsHtml* OH_UdsHtml_Create();
  * @see OH_UdsHtml
  * @since 12
  */
-void OH_UdsHtml_Destroy(OH_UdsHtml* pThis);
+void OH_UdsHtml_Destroy(OH_UdsHtml *pThis);
 
 /**
  * @brief Get html from the {@link OH_UdsHtml}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsHtml}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsHtml
  * @since 12
  */
-const char* OH_UdsHtml_GetType(OH_UdsHtml* pThis);
+const char *OH_UdsHtml_GetType(OH_UdsHtml *pThis);
 
 /**
  * @brief Get content from the {@link OH_UdsHtml}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsHtml}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsHtml
  * @since 12
  */
-const char* OH_UdsHtml_GetContent(OH_UdsHtml* pThis);
+const char *OH_UdsHtml_GetContent(OH_UdsHtml *pThis);
 
 /**
  * @brief Get plain content from the {@link OH_UdsHtml}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsHtml}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsHtml
  * @since 12
  */
-const char* OH_UdsHtml_GetPlainContent(OH_UdsHtml* pThis);
+const char *OH_UdsHtml_GetPlainContent(OH_UdsHtml *pThis);
 
 /**
  * @brief Set content to the {@link OH_UdsHtml}.
@@ -282,7 +296,7 @@ const char* OH_UdsHtml_GetPlainContent(OH_UdsHtml* pThis);
  * @see OH_UdsHtml Udmf_ErrCode
  * @since 12
  */
-int OH_UdsHtml_SetContent(OH_UdsHtml* pThis, const char* content);
+int OH_UdsHtml_SetContent(OH_UdsHtml *pThis, const char *content);
 
 /**
  * @brief Set plain content to the {@link OH_UdsHtml}.
@@ -295,17 +309,18 @@ int OH_UdsHtml_SetContent(OH_UdsHtml* pThis, const char* content);
  * @see OH_UdsHtml Udmf_ErrCode
  * @since 12
  */
-int OH_UdsHtml_SetPlainContent(OH_UdsHtml* pThis, const char* plainContent);
+int OH_UdsHtml_SetPlainContent(OH_UdsHtml *pThis, const char *plainContent);
 
 /**
  * @brief Creation a pointer to the instance of the {@link OH_UdsAppItem}.
  *
- * @return If the operation is successful, a pointer to the instance of the {@link OH_UdsAppItem}
- * structure is returned. sIf the operation is failed, nullptr is returned.
+ * @return If the operation is successful, a pointer to the instance of the
+ * {@link OH_UdsAppItem} structure is returned. sIf the operation is failed,
+ * nullptr is returned.
  * @see OH_UdsAppItem
  * @since 12
  */
-OH_UdsAppItem* OH_UdsAppItem_Create();
+OH_UdsAppItem *OH_UdsAppItem_Create();
 
 /**
  * @brief Destroy a pointer that points to the {@link OH_UdsAppItem} instance.
@@ -314,77 +329,84 @@ OH_UdsAppItem* OH_UdsAppItem_Create();
  * @see OH_UdsAppItem
  * @since 12
  */
-void OH_UdsAppItem_Destroy(OH_UdsAppItem* pThis);
+void OH_UdsAppItem_Destroy(OH_UdsAppItem *pThis);
 
 /**
  * @brief Get type from the {@link OH_UdsAppItem}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsAppItem}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsAppItem
  * @since 12
  */
-const char* OH_UdsAppItem_GetType(OH_UdsAppItem* pThis);
+const char *OH_UdsAppItem_GetType(OH_UdsAppItem *pThis);
 
 /**
  * @brief Get app id from the {@link OH_UdsAppItem}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsAppItem}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsAppItem
  * @since 12
  */
-const char* OH_UdsAppItem_GetId(OH_UdsAppItem* pThis);
+const char *OH_UdsAppItem_GetId(OH_UdsAppItem *pThis);
 
 /**
  * @brief Get app name from the {@link OH_UdsAppItem}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsAppItem}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsAppItem
  * @since 12
  */
-const char* OH_UdsAppItem_GetName(OH_UdsAppItem* pThis);
+const char *OH_UdsAppItem_GetName(OH_UdsAppItem *pThis);
 
 /**
  * @brief Get app icon id from the {@link OH_UdsAppItem}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsAppItem}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsAppItem
  * @since 12
  */
-const char* OH_UdsAppItem_GetIconId(OH_UdsAppItem* pThis);
+const char *OH_UdsAppItem_GetIconId(OH_UdsAppItem *pThis);
 
 /**
  * @brief Get app label id from the {@link OH_UdsAppItem}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsAppItem}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsAppItem
  * @since 12
  */
-const char* OH_UdsAppItem_GetLabelId(OH_UdsAppItem* pThis);
+const char *OH_UdsAppItem_GetLabelId(OH_UdsAppItem *pThis);
 
 /**
  * @brief Get bundle name from the {@link OH_UdsAppItem}.
  *
  * @param pThis Represents a pointer to an instance of {@link OH_UdsAppItem}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsAppItem
  * @since 12
  */
-const char* OH_UdsAppItem_GetBundleName(OH_UdsAppItem* pThis);
+const char *OH_UdsAppItem_GetBundleName(OH_UdsAppItem *pThis);
 
 /**
  * @brief Get ability name from the {@link OH_UdsAppItem}.
  *
  * @param pThis Represents a pointer to an instance {@link OH_UdsAppItem}.
- * @return Returns a pointer of the value string when input args normally, otherwise return nullptr.
+ * @return Returns a pointer of the value string when input args normally,
+ * otherwise return nullptr.
  * @see OH_UdsAppItem
  * @since 12
  */
-const char* OH_UdsAppItem_GetAbilityName(OH_UdsAppItem* pThis);
+const char *OH_UdsAppItem_GetAbilityName(OH_UdsAppItem *pThis);
 
 /**
  * @brief Set application id to the {@link OH_UdsAppItem}.
@@ -397,7 +419,7 @@ const char* OH_UdsAppItem_GetAbilityName(OH_UdsAppItem* pThis);
  * @see OH_UdsAppItem Udmf_ErrCode
  * @since 12
  */
-int OH_UdsAppItem_SetId(OH_UdsAppItem* pThis, const char* appId);
+int OH_UdsAppItem_SetId(OH_UdsAppItem *pThis, const char *appId);
 
 /**
  * @brief Set application name to the {@link OH_UdsAppItem}.
@@ -410,7 +432,7 @@ int OH_UdsAppItem_SetId(OH_UdsAppItem* pThis, const char* appId);
  * @see OH_UdsAppItem Udmf_ErrCode
  * @since 12
  */
-int OH_UdsAppItem_SetName(OH_UdsAppItem* pThis, const char* appName);
+int OH_UdsAppItem_SetName(OH_UdsAppItem *pThis, const char *appName);
 
 /**
  * @brief Set application icon id to the {@link OH_UdsAppItem}.
@@ -423,7 +445,7 @@ int OH_UdsAppItem_SetName(OH_UdsAppItem* pThis, const char* appName);
  * @see OH_UdsAppItem Udmf_ErrCode
  * @since 12
  */
-int OH_UdsAppItem_SetIconId(OH_UdsAppItem* pThis, const char* appIconId);
+int OH_UdsAppItem_SetIconId(OH_UdsAppItem *pThis, const char *appIconId);
 
 /**
  * @brief Set application label id to the {@link OH_UdsAppItem}.
@@ -436,7 +458,7 @@ int OH_UdsAppItem_SetIconId(OH_UdsAppItem* pThis, const char* appIconId);
  * @see OH_UdsAppItem Udmf_ErrCode
  * @since 12
  */
-int OH_UdsAppItem_SetLabelId(OH_UdsAppItem* pThis, const char* appLabelId);
+int OH_UdsAppItem_SetLabelId(OH_UdsAppItem *pThis, const char *appLabelId);
 
 /**
  * @brief Set bundle name to the {@link OH_UdsAppItem}.
@@ -449,7 +471,7 @@ int OH_UdsAppItem_SetLabelId(OH_UdsAppItem* pThis, const char* appLabelId);
  * @see OH_UdsAppItem Udmf_ErrCode
  * @since 12
  */
-int OH_UdsAppItem_SetBundleName(OH_UdsAppItem* pThis, const char* bundleName);
+int OH_UdsAppItem_SetBundleName(OH_UdsAppItem *pThis, const char *bundleName);
 
 /**
  * @brief Set ability name to the {@link OH_UdsAppItem}.
@@ -462,7 +484,7 @@ int OH_UdsAppItem_SetBundleName(OH_UdsAppItem* pThis, const char* bundleName);
  * @see OH_UdsAppItem Udmf_ErrCode
  * @since 12
  */
-int OH_UdsAppItem_SetAbilityName(OH_UdsAppItem* pThis, const char* abilityName);
+int OH_UdsAppItem_SetAbilityName(OH_UdsAppItem *pThis, const char *abilityName);
 
 #ifdef __cplusplus
 };

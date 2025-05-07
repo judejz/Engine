@@ -30,82 +30,78 @@
 #endif
 
 namespace DistributedDB {
-IKvDB *DefaultFactory::CreateKvDb(KvDBType kvDbType, int &errCode)
-{
-    switch (kvDbType) {
+IKvDB *DefaultFactory::CreateKvDb(KvDBType kvDbType, int &errCode) {
+  switch (kvDbType) {
 #ifndef OMIT_MULTI_VER
-        case LOCAL_KVDB_SQLITE:
-            return CreateLocalKvDB(errCode);
+  case LOCAL_KVDB_SQLITE:
+    return CreateLocalKvDB(errCode);
 #endif
-        case SINGER_VER_KVDB_SQLITE:
-            return CreateSingleVerNaturalStore(errCode);
-        case SINGLE_VER_KVDB_RD:
-            return CreateRdSingleVerNaturalStore(errCode);
+  case SINGER_VER_KVDB_SQLITE:
+    return CreateSingleVerNaturalStore(errCode);
+  case SINGLE_VER_KVDB_RD:
+    return CreateRdSingleVerNaturalStore(errCode);
 #ifndef OMIT_MULTI_VER
-        case MULTI_VER_KVDB_SQLITE:
-            return CreateMultiVerNaturalStore(errCode);
+  case MULTI_VER_KVDB_SQLITE:
+    return CreateMultiVerNaturalStore(errCode);
 #endif
-        default:
-            errCode = -E_INVALID_ARGS;
-            return nullptr;
-    }
+  default:
+    errCode = -E_INVALID_ARGS;
+    return nullptr;
+  }
 }
 
 #ifndef OMIT_MULTI_VER
-IKvDB *DefaultFactory::CreateLocalKvDB(int &errCode)
-{
-    IKvDB *kvDb = new (std::nothrow) SQLiteLocalKvDB();
-    errCode = ((kvDb == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
-    return kvDb;
+IKvDB *DefaultFactory::CreateLocalKvDB(int &errCode) {
+  IKvDB *kvDb = new (std::nothrow) SQLiteLocalKvDB();
+  errCode = ((kvDb == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
+  return kvDb;
 }
 
-// Create the multi-version natural store, it contains a commit version and commit storage kvdb.
-IKvDB *DefaultFactory::CreateMultiVerNaturalStore(int &errCode)
-{
-    IKvDB *kvDb = new (std::nothrow) MultiVerNaturalStore();
-    errCode = ((kvDb == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
-    return kvDb;
+// Create the multi-version natural store, it contains a commit version and
+// commit storage kvdb.
+IKvDB *DefaultFactory::CreateMultiVerNaturalStore(int &errCode) {
+  IKvDB *kvDb = new (std::nothrow) MultiVerNaturalStore();
+  errCode = ((kvDb == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
+  return kvDb;
 }
 #endif
 
 // Create the single version natural store.
-IKvDB *DefaultFactory::CreateSingleVerNaturalStore(int &errCode)
-{
-    IKvDB *kvDb = new (std::nothrow) SQLiteSingleVerNaturalStore();
-    errCode = ((kvDb == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
-    return kvDb;
+IKvDB *DefaultFactory::CreateSingleVerNaturalStore(int &errCode) {
+  IKvDB *kvDb = new (std::nothrow) SQLiteSingleVerNaturalStore();
+  errCode = ((kvDb == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
+  return kvDb;
 }
 
 // Create the single version natural store with gaussdb_rd
-IKvDB *DefaultFactory::CreateRdSingleVerNaturalStore(int &errCode)
-{
-    IKvDB *kvDb = new (std::nothrow) RdSingleVerNaturalStore();
-    errCode = ((kvDb == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
-    return kvDb;
+IKvDB *DefaultFactory::CreateRdSingleVerNaturalStore(int &errCode) {
+  IKvDB *kvDb = new (std::nothrow) RdSingleVerNaturalStore();
+  errCode = ((kvDb == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
+  return kvDb;
 }
 
 #ifndef OMIT_MULTI_VER
 // Create a key-value database for commit storage module.
-IKvDB *DefaultFactory::CreateCommitStorageDB(int &errCode)
-{
-    return CreateLocalKvDB(errCode);
+IKvDB *DefaultFactory::CreateCommitStorageDB(int &errCode) {
+  return CreateLocalKvDB(errCode);
 }
 #endif
 
 #ifndef OMIT_MULTI_VER
-IKvDBMultiVerDataStorage *DefaultFactory::CreateMultiVerStorage(int &errCode)
-{
-    IKvDBMultiVerDataStorage *multiStorage = new (std::nothrow) SQLiteMultiVerDataStorage();
-    errCode = ((multiStorage == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
-    return multiStorage;
+IKvDBMultiVerDataStorage *DefaultFactory::CreateMultiVerStorage(int &errCode) {
+  IKvDBMultiVerDataStorage *multiStorage =
+      new (std::nothrow) SQLiteMultiVerDataStorage();
+  errCode = ((multiStorage == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
+  return multiStorage;
 }
 
-// Create the commit storage. The object can be deleted directly when it is not needed.
-IKvDBCommitStorage *DefaultFactory::CreateMultiVerCommitStorage(int &errCode)
-{
-    IKvDBCommitStorage *commitStorage = new (std::nothrow) MultiVerNaturalStoreCommitStorage();
-    errCode = ((commitStorage == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
-    return commitStorage;
+// Create the commit storage. The object can be deleted directly when it is not
+// needed.
+IKvDBCommitStorage *DefaultFactory::CreateMultiVerCommitStorage(int &errCode) {
+  IKvDBCommitStorage *commitStorage =
+      new (std::nothrow) MultiVerNaturalStoreCommitStorage();
+  errCode = ((commitStorage == nullptr) ? -E_OUT_OF_MEMORY : E_OK);
+  return commitStorage;
 }
 #endif
 } // namespace DistributedDB

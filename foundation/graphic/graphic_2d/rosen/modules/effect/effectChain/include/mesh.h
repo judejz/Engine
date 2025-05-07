@@ -16,21 +16,14 @@
 #ifndef MESH_H
 #define MESH_H
 
-#include <iostream>
 #include <GLES3/gl32.h>
+#include <iostream>
 
 namespace OHOS {
 namespace Rosen {
-const float VERTICES[] = {
-    1.0f, 1.0f, 0.0f, 1.0f, 1.0f,
-    1.0f, -1.0f, 0.0f, 1.0f, 0.0f,
-    -1.0f, -1.0f, 0.0f, 0.0f, 0.0f,
-    -1.0f, 1.0f, 0.0f, 0.0f, 1.0f
-};
-const unsigned int INDICES[] = {
-    0, 1, 3,
-    1, 2, 3
-};
+const float VERTICES[] = { 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, -1.0f, 0.0f, 1.0f, 0.0f, -1.0f, -1.0f, 0.0f, 0.0f, 0.0f,
+    -1.0f, 1.0f, 0.0f, 0.0f, 1.0f };
+const unsigned int INDICES[] = { 0, 1, 3, 1, 2, 3 };
 
 class Mesh {
 public:
@@ -52,4 +45,3 @@ private:
 } // namespace Rosen
 } // namespace OHOS
 #endif // MESH_H
-

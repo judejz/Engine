@@ -14,6 +14,7 @@
  */
 
 #include "core/pipeline/base/render_element.h"
+
 #include <string>
 
 #include "base/log/log.h"

@@ -29,11 +29,11 @@ namespace OHOS::BackgroundTaskMgr {
 namespace {
 ErrCode g_errCode = 0;
 } // namespace
-ErrCode BackgroundTaskMgrHelper::RequestBackgroundRunningForInner(const ContinuousTaskParamForInner &taskParam)
+ErrCode BackgroundTaskMgrHelper::RequestBackgroundRunningForInner(const ContinuousTaskParamForInner& taskParam)
 {
     return g_errCode;
 }
-}
+} // namespace OHOS::BackgroundTaskMgr
 
 namespace OHOS::NWeb {
 class BackgroundTaskImplTest : public testing::Test {
@@ -44,17 +44,13 @@ public:
     void TearDown();
 };
 
-void BackgroundTaskImplTest::SetUpTestCase(void)
-{}
+void BackgroundTaskImplTest::SetUpTestCase(void) {}
 
-void BackgroundTaskImplTest::TearDownTestCase(void)
-{}
+void BackgroundTaskImplTest::TearDownTestCase(void) {}
 
-void BackgroundTaskImplTest::SetUp(void)
-{}
+void BackgroundTaskImplTest::SetUp(void) {}
 
-void BackgroundTaskImplTest::TearDown(void)
-{}
+void BackgroundTaskImplTest::TearDown(void) {}
 
 /**
  * @tc.name: BackgroundTaskImplTest_BackgroundTaskAdapter_001
@@ -86,4 +82,4 @@ HWTEST_F(BackgroundTaskImplTest, BackgroundTaskImplTest_BackgroundTaskAdapter_00
     result = taskAdapter->RequestBackgroundRunning(true, BackgroundModeAdapter::TASK_KEEPING);
     EXPECT_FALSE(result);
 }
-} // namespace OHOS
+} // namespace OHOS::NWeb

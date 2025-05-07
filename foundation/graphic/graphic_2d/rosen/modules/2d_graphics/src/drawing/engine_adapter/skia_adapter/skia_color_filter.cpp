@@ -14,10 +14,10 @@
  */
 
 #include "skia_color_filter.h"
-#include "skia_helper.h"
 
 #include "include/effects/SkLumaColorFilter.h"
 #include "include/effects/SkOverdrawColorFilter.h"
+#include "skia_helper.h"
 #include "src/core/SkColorFilterBase.h"
 
 #include "effect/color_filter.h"

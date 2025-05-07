@@ -20,8 +20,8 @@
 #include <map>
 #include <memory>
 #include <mutex>
-#include <shared_mutex>
 #include <refbase.h>
+#include <shared_mutex>
 #include <surface_type.h>
 #ifndef ROSEN_CROSS_PLATFORM
 #include <surface.h>
@@ -38,22 +38,23 @@
 #else
 #include "platform/drawing/rs_surface.h"
 #endif
+#include "info_collection/rs_gpu_dirty_region_collection.h"
+#include "info_collection/rs_hardware_compose_disabled_reason_collection.h"
+#include "info_collection/rs_layer_compose_collection.h"
+#include "rs_hgm_config_data.h"
 #include "rs_irender_client.h"
+#include "rs_occlusion_data.h"
+#include "rs_uiextension_data.h"
 #include "variable_frame_rate/rs_variable_frame_rate.h"
+#include "vsync_receiver.h"
+
+#include "ipc_callbacks/rs_iocclusion_change_callback.h"
 #include "screen_manager/rs_screen_capability.h"
 #include "screen_manager/rs_screen_data.h"
 #include "screen_manager/rs_screen_hdr_capability.h"
 #include "screen_manager/rs_screen_mode_info.h"
-#include "screen_manager/screen_types.h"
 #include "screen_manager/rs_virtual_screen_resolution.h"
-#include "vsync_receiver.h"
-#include "ipc_callbacks/rs_iocclusion_change_callback.h"
-#include "rs_hgm_config_data.h"
-#include "rs_occlusion_data.h"
-#include "rs_uiextension_data.h"
-#include "info_collection/rs_gpu_dirty_region_collection.h"
-#include "info_collection/rs_hardware_compose_disabled_reason_collection.h"
-#include "info_collection/rs_layer_compose_collection.h"
+#include "screen_manager/screen_types.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -128,19 +129,17 @@ public:
 #else
     std::shared_ptr<RSSurface> CreateNodeAndSurface(const RSSurfaceRenderNodeConfig& config);
 #endif
-    std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(
-        const std::string& name,
-        const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper = nullptr,
-        uint64_t id = 0,
+    std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(const std::string& name,
+        const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper = nullptr, uint64_t id = 0,
         NodeId windowNodeId = 0);
 
-    std::shared_ptr<Media::PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceid, const Rect &srcRect);
+    std::shared_ptr<Media::PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceid, const Rect& srcRect);
 
     bool TakeSurfaceCapture(
         NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback, const RSSurfaceCaptureConfig& captureConfig);
 
-    int32_t SetFocusAppInfo(int32_t pid, int32_t uid, const std::string &bundleName, const std::string &abilityName,
-        uint64_t focusNodeId);
+    int32_t SetFocusAppInfo(
+        int32_t pid, int32_t uid, const std::string& bundleName, const std::string& abilityName, uint64_t focusNodeId);
 
     ScreenId GetDefaultScreenId();
     ScreenId GetActiveScreenId();
@@ -149,9 +148,9 @@ public:
 
 #ifndef ROSEN_CROSS_PLATFORM
 #if defined(NEW_RENDER_CONTEXT)
-    std::shared_ptr<RSRenderSurface> CreateRSSurface(const sptr<Surface> &surface);
+    std::shared_ptr<RSRenderSurface> CreateRSSurface(const sptr<Surface>& surface);
 #else
-    std::shared_ptr<RSSurface> CreateRSSurface(const sptr<Surface> &surface);
+    std::shared_ptr<RSSurface> CreateRSSurface(const sptr<Surface>& surface);
 #endif
     ScreenId CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height, sptr<Surface> surface,
         ScreenId mirrorId, int32_t flags, std::vector<NodeId> whiteList = {});
@@ -176,8 +175,7 @@ public:
 
     void SetRefreshRateMode(int32_t refreshRateMode);
 
-    void SyncFrameRateRange(FrameRateLinkerId id, const FrameRateRange& range,
-        int32_t animatorExpectedFrameRate);
+    void SyncFrameRateRange(FrameRateLinkerId id, const FrameRateRange& range, int32_t animatorExpectedFrameRate);
 
     uint32_t GetScreenCurrentRefreshRate(ScreenId id);
 
@@ -223,10 +221,9 @@ public:
     void SetScreenBacklight(ScreenId id, uint32_t level);
 
     bool RegisterBufferAvailableListener(
-        NodeId id, const BufferAvailableCallback &callback, bool isFromRenderThread = false);
+        NodeId id, const BufferAvailableCallback& callback, bool isFromRenderThread = false);
 
-    bool RegisterBufferClearListener(
-        NodeId id, const BufferClearCallback &callback);
+    bool RegisterBufferClearListener(NodeId id, const BufferClearCallback& callback);
 
     bool UnregisterBufferAvailableListener(NodeId id);
 
@@ -271,8 +268,8 @@ public:
     int32_t GetScreenType(ScreenId id, RSScreenType& screenType);
 
     bool GetBitmap(NodeId id, Drawing::Bitmap& bitmap);
-    bool GetPixelmap(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap,
-        const Drawing::Rect* rect, std::shared_ptr<Drawing::DrawCmdList> drawCmdList);
+    bool GetPixelmap(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap, const Drawing::Rect* rect,
+        std::shared_ptr<Drawing::DrawCmdList> drawCmdList);
     bool RegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface);
     bool UnRegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface);
 
@@ -295,7 +292,7 @@ public:
 
     bool SetSystemAnimatedScenes(SystemAnimatedScenes systemAnimatedScenes);
 
-    void ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool isShow);
+    void ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool isShow);
 
     int32_t ResizeVirtualScreen(ScreenId id, uint32_t width, uint32_t height);
 
@@ -328,7 +325,7 @@ public:
     void SetOnRemoteDiedCallback(const OnRemoteDiedCallback& callback);
 
     std::vector<ActiveDirtyRegionInfo> GetActiveDirtyRegionInfo();
- 
+
     GlobalDirtyRegionInfo GetGlobalDirtyRegionInfo();
 
     LayerComposeInfo GetLayerComposeInfo();
@@ -344,10 +341,10 @@ public:
 #endif
     void SetVirtualScreenUsingStatus(bool isVirtualScreenUsingStatus);
     void SetCurtainScreenUsingStatus(bool isCurtainScreenOn);
-    bool RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid,
-        std::shared_ptr<SurfaceBufferCallback> callback);
+    bool RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid, std::shared_ptr<SurfaceBufferCallback> callback);
 
     bool UnregisterSurfaceBufferCallback(pid_t pid, uint64_t uid);
+
 private:
     void TriggerSurfaceCaptureCallback(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap);
     void TriggerSurfaceBufferCallback(uint64_t uid, const std::vector<uint32_t>& surfaceBufferIds) const;

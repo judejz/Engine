@@ -27,18 +27,21 @@ namespace panda::ecmascript {
 class EcmaString;
 class JSTaggedValue;
 
-using CString = std::basic_string<char, std::char_traits<char>, CAddressAllocator<char>>;
-using CS16tring = std::basic_string<char16_t, std::char_traits<char16_t>, CAddressAllocator<char16_t>>;
-using CStringStream = std::basic_stringstream<char, std::char_traits<char>, CAddressAllocator<char>>;
+using CString =
+    std::basic_string<char, std::char_traits<char>, CAddressAllocator<char>>;
+using CS16tring = std::basic_string<char16_t, std::char_traits<char16_t>,
+                                    CAddressAllocator<char16_t>>;
+using CStringStream = std::basic_stringstream<char, std::char_traits<char>,
+                                              CAddressAllocator<char>>;
 
 struct CStringHash {
-    using argument_type = panda::ecmascript::CString;
-    using result_type = std::size_t;
+  using argument_type = panda::ecmascript::CString;
+  using result_type = std::size_t;
 
-    size_t operator()(const CString &str) const noexcept
-    {
-        return std::hash<std::string_view>()(std::string_view(str.data(), str.size()));
-    }
+  size_t operator()(const CString &str) const noexcept {
+    return std::hash<std::string_view>()(
+        std::string_view(str.data(), str.size()));
+  }
 };
 
 constexpr int BASE = 10;
@@ -56,53 +59,52 @@ CString ConvertToString(const std::string &str);
 std::string PUBLIC_API ConvertToStdString(const CString &str);
 
 // '\u0000' is skip according to holdZero
-CString PUBLIC_API ConvertToString(const ecmascript::EcmaString *s,
-    StringConvertedUsage usage = StringConvertedUsage::PRINT);
+CString PUBLIC_API
+ConvertToString(const ecmascript::EcmaString *s,
+                StringConvertedUsage usage = StringConvertedUsage::PRINT);
 CString ConvertToString(ecmascript::JSTaggedValue key);
 
-template<class T>
-std::enable_if_t<std::is_floating_point_v<T>, CString> FloatToCString(T number)
-{
-    CStringStream strStream;
-    strStream << number;
-    return strStream.str();
+template <class T>
+std::enable_if_t<std::is_floating_point_v<T>, CString>
+FloatToCString(T number) {
+  CStringStream strStream;
+  strStream << number;
+  return strStream.str();
 }
 
-template<class T>
-std::enable_if_t<std::is_integral_v<T>, CString> ToCString(T number)
-{
-    static constexpr uint32_t BUFF_SIZE = std::numeric_limits<T>::digits10 + 3;  // 3: Reserved for sign bit and '\0'.
-    int64_t n = static_cast<int64_t>(number);
-    char buf[BUFF_SIZE];
-    uint32_t position = BUFF_SIZE - 1;
-    buf[position] = '\0';
-    bool isNeg = true;
-    if (n >= 0) {
-        n = -n;
-        isNeg = false;
-    }
-    do {
-        buf[--position] = static_cast<int8_t>('0' - (n % 10)); // 10 : decimal
-        n /= 10; // 10 : decimal
-    } while (n);
-    if (isNeg) {
-        buf[--position] = '-';
-    }
-    return CString(&buf[position]);
+template <class T>
+std::enable_if_t<std::is_integral_v<T>, CString> ToCString(T number) {
+  static constexpr uint32_t BUFF_SIZE = std::numeric_limits<T>::digits10 +
+                                        3; // 3: Reserved for sign bit and '\0'.
+  int64_t n = static_cast<int64_t>(number);
+  char buf[BUFF_SIZE];
+  uint32_t position = BUFF_SIZE - 1;
+  buf[position] = '\0';
+  bool isNeg = true;
+  if (n >= 0) {
+    n = -n;
+    isNeg = false;
+  }
+  do {
+    buf[--position] = static_cast<int8_t>('0' - (n % 10)); // 10 : decimal
+    n /= 10;                                               // 10 : decimal
+  } while (n);
+  if (isNeg) {
+    buf[--position] = '-';
+  }
+  return CString(&buf[position]);
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
 namespace std {
-template <>
-struct hash<panda::ecmascript::CString> {
-    using argument_type = panda::ecmascript::CStringHash::argument_type;
-    using result_type = panda::ecmascript::CStringHash::result_type;
+template <> struct hash<panda::ecmascript::CString> {
+  using argument_type = panda::ecmascript::CStringHash::argument_type;
+  using result_type = panda::ecmascript::CStringHash::result_type;
 
-    size_t operator()(const panda::ecmascript::CString &str) const noexcept
-    {
-        return panda::ecmascript::CStringHash()(str);
-    }
+  size_t operator()(const panda::ecmascript::CString &str) const noexcept {
+    return panda::ecmascript::CStringHash()(str);
+  }
 };
-}  // namespace std
+} // namespace std
 
-#endif  // ECMASCRIPT_MEM_C_STRING_H
+#endif // ECMASCRIPT_MEM_C_STRING_H

@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "frameworks/bridge/declarative_frontend/jsview/js_dump_log.h"
+
 #include "base/log/dump_log.h"
 #include "base/log/log_wrapper.h"
 #include "bridge/declarative_frontend/engine/js_execution_scope_defines.h"

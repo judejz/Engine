@@ -21,8 +21,8 @@
 #endif
 
 #include "common_event_support.h"
-#include "net_stats_listener.h"
 #include "net_stats_constants.h"
+#include "net_stats_listener.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

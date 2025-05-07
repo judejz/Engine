@@ -369,9 +369,8 @@ void SequencedRecognizer::CleanRecognizerState()
             child->CleanRecognizerState();
         }
     }
-    if ((refereeState_ == RefereeState::SUCCEED ||
-        refereeState_ == RefereeState::FAIL ||
-        refereeState_ == RefereeState::DETECTING) &&
+    if ((refereeState_ == RefereeState::SUCCEED || refereeState_ == RefereeState::FAIL ||
+            refereeState_ == RefereeState::DETECTING) &&
         currentFingers_ == 0) {
         refereeState_ = RefereeState::READY;
         disposal_ = GestureDisposal::NONE;

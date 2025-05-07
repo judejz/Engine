@@ -16,51 +16,49 @@
 #ifndef ECMASCRIPT_COMPILER_LATER_ELIMINATION_H
 #define ECMASCRIPT_COMPILER_LATER_ELIMINATION_H
 
+#include "ecmascript/compiler/base/depend_chain_helper.h"
 #include "ecmascript/compiler/circuit_builder.h"
 #include "ecmascript/compiler/combined_pass_visitor.h"
 #include "ecmascript/compiler/gate_accessor.h"
-#include "ecmascript/compiler/base/depend_chain_helper.h"
 #include "ecmascript/mem/chunk_containers.h"
 
 namespace panda::ecmascript::kungfu {
 class DependChains;
 class LaterElimination : public PassVisitor {
 public:
-    LaterElimination(Circuit* circuit, RPOVisitor* visitor, Chunk* chunk)
-        : PassVisitor(circuit, chunk, visitor), dependChains_(chunk) {}
+  LaterElimination(Circuit *circuit, RPOVisitor *visitor, Chunk *chunk)
+      : PassVisitor(circuit, chunk, visitor), dependChains_(chunk) {}
 
-    ~LaterElimination() = default;
+  ~LaterElimination() = default;
 
-    void Initialize() override;
-    GateRef VisitGate(GateRef gate) override;
-    bool CheckReplacement(GateRef lhs, GateRef rhs);
+  void Initialize() override;
+  GateRef VisitGate(GateRef gate) override;
+  bool CheckReplacement(GateRef lhs, GateRef rhs);
+
 private:
+  DependChains *GetDependChain(GateRef dependIn) {
+    size_t idx = acc_.GetId(dependIn);
+    ASSERT(idx <= circuit_->GetMaxGateId());
+    return dependChains_[idx];
+  }
 
-    DependChains* GetDependChain(GateRef dependIn)
-    {
-        size_t idx = acc_.GetId(dependIn);
-        ASSERT(idx <= circuit_->GetMaxGateId());
-        return dependChains_[idx];
+  GateRef LookupNode(DependChains *dependChain, GateRef gate) {
+    for (auto iter = dependChain->begin(); iter != dependChain->end(); ++iter) {
+      GateRef curGate = iter.GetCurrentGate();
+      if (CheckReplacement(curGate, gate)) {
+        return curGate;
+      }
     }
+    return Circuit::NullGate();
+  }
 
-    GateRef LookupNode(DependChains* dependChain, GateRef gate)
-    {
-        for (auto iter = dependChain->begin(); iter != dependChain->end(); ++iter) {
-            GateRef curGate = iter.GetCurrentGate();
-            if (CheckReplacement(curGate, gate)) {
-                return curGate;
-            }
-        }
-        return Circuit::NullGate();
-    }
+  GateRef VisitDependEntry(GateRef gate);
+  GateRef UpdateDependChain(GateRef gate, DependChains *dependInfo);
+  GateRef TryEliminateGate(GateRef gate);
+  GateRef TryEliminateOther(GateRef gate);
+  GateRef TryEliminateDependSelector(GateRef gate);
 
-    GateRef VisitDependEntry(GateRef gate);
-    GateRef UpdateDependChain(GateRef gate, DependChains* dependInfo);
-    GateRef TryEliminateGate(GateRef gate);
-    GateRef TryEliminateOther(GateRef gate);
-    GateRef TryEliminateDependSelector(GateRef gate);
-
-    ChunkVector<DependChains*> dependChains_;
+  ChunkVector<DependChains *> dependChains_;
 };
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_LATER_ELIMINATION_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_LATER_ELIMINATION_H

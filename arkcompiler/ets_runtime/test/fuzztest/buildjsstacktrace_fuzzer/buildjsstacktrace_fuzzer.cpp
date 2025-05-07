@@ -16,31 +16,29 @@
 #include "buildjsstacktrace_fuzzer.h"
 
 #include "ecmascript/base/string_helper.h"
-#include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/napi/include/dfx_jsnapi.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void BuildJsStackTraceFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        std::string filePath(data, data + size);
-        DFXJSNApi::BuildJsStackTrace(vm, filePath);
-        JSNApi::DestroyJSVM(vm);
-    }
+void BuildJsStackTraceFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  std::string filePath(data, data + size);
+  DFXJSNApi::BuildJsStackTrace(vm, filePath);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BuildJsStackTraceFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BuildJsStackTraceFuzzTest(data, size);
+  return 0;
 }

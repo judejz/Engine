@@ -18,10 +18,10 @@
 
 #include "ecmascript/common.h"
 #include "ecmascript/log_wrapper.h"
-#include "ecmascript/mem/ecma_list.h"
 #include "ecmascript/mem/area.h"
-#include "ecmascript/mem/chunk.h"
 #include "ecmascript/mem/c_containers.h"
+#include "ecmascript/mem/chunk.h"
+#include "ecmascript/mem/ecma_list.h"
 #include "ecmascript/platform/mutex.h"
 
 namespace panda::ecmascript {
@@ -29,39 +29,35 @@ class NativeAreaAllocator;
 
 class PUBLIC_API WorkSpaceChunk {
 public:
-    static constexpr size_t MEM_ALIGN = 8U;
+  static constexpr size_t MEM_ALIGN = 8U;
 
-    explicit WorkSpaceChunk(NativeAreaAllocator *allocator);
-    WorkSpaceChunk() = default;
-    ~WorkSpaceChunk()
-    {
-        ReleaseMemory();
+  explicit WorkSpaceChunk(NativeAreaAllocator *allocator);
+  WorkSpaceChunk() = default;
+  ~WorkSpaceChunk() { ReleaseMemory(); }
+
+  NO_COPY_SEMANTIC(WorkSpaceChunk);
+  NO_MOVE_SEMANTIC(WorkSpaceChunk);
+
+  void *Allocate(size_t size) {
+    LockHolder lock(mtx_);
+    if (size != WORKNODE_SPACE_SIZE) {
+      LOG_ECMA_MEM(FATAL) << "WorkNode size is illegal, size:" << size;
+      UNREACHABLE();
     }
+    size = AlignUp(size, MEM_ALIGN);
+    uintptr_t result = NewArea(size);
 
-    NO_COPY_SEMANTIC(WorkSpaceChunk);
-    NO_MOVE_SEMANTIC(WorkSpaceChunk);
+    return reinterpret_cast<void *>(result);
+  }
 
-    void *Allocate(size_t size)
-    {
-        LockHolder lock(mtx_);
-        if (size != WORKNODE_SPACE_SIZE) {
-            LOG_ECMA_MEM(FATAL) << "WorkNode size is illegal, size:" << size;
-            UNREACHABLE();
-        }
-        size = AlignUp(size, MEM_ALIGN);
-        uintptr_t result = NewArea(size);
-
-        return reinterpret_cast<void *>(result);
-    }
-
-    void Free([[maybe_unused]] void *mem);
+  void Free([[maybe_unused]] void *mem);
 
 private:
-    uintptr_t NewArea(size_t size);
-    void ReleaseMemory();
-    NativeAreaAllocator *allocator_ {nullptr};
-    Mutex mtx_;
-    CUnorderedMap<uintptr_t, uintptr_t> areaList_ {};
+  uintptr_t NewArea(size_t size);
+  void ReleaseMemory();
+  NativeAreaAllocator *allocator_{nullptr};
+  Mutex mtx_;
+  CUnorderedMap<uintptr_t, uintptr_t> areaList_{};
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_WORK_SPACE_CHUNK_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_WORK_SPACE_CHUNK_H

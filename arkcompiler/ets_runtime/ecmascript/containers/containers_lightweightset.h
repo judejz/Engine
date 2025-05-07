@@ -22,27 +22,27 @@
 namespace panda::ecmascript::containers {
 class ContainersLightWeightSet : public base::BuiltinsBase {
 public:
-    static JSTaggedValue LightWeightSetConstructor(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue AddAll(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue IsEmpty(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetValueAt(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue HasAll(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue HasHash(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Equal(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue IncreaseCapacityTo(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetIndexOf(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Remove(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue RemoveAt(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Clear(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ToArray(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetSize(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Values(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Entries(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue LightWeightSetConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue AddAll(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue IsEmpty(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetValueAt(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue HasAll(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue HasHash(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Equal(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue IncreaseCapacityTo(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIndexOf(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Remove(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue RemoveAt(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Clear(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToString(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ToArray(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetSize(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Values(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Entries(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::containers
-#endif  // ECMASCRIPT_CONTAINERS_CONTAINERS_LIGHT_WEIGHT_SET_H
+} // namespace panda::ecmascript::containers
+#endif // ECMASCRIPT_CONTAINERS_CONTAINERS_LIGHT_WEIGHT_SET_H

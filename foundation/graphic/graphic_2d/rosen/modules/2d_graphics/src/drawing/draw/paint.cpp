@@ -18,8 +18,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-Paint::Paint() noexcept
-    : filter_() {}
+Paint::Paint() noexcept : filter_() {}
 
 Paint::Paint(const Paint& other) noexcept
 {
@@ -48,7 +47,8 @@ Paint::Paint(const Paint& other) noexcept
 }
 
 Paint::Paint(const Color& c, std::shared_ptr<ColorSpace> colorSpace) noexcept
-    : color_(c), filter_(), colorSpace_(colorSpace) {}
+    : color_(c), filter_(), colorSpace_(colorSpace)
+{}
 
 Paint& Paint::operator=(const Paint& other)
 {
@@ -79,16 +79,10 @@ Paint& Paint::operator=(const Paint& other)
 
 bool Paint::CanCombinePaint(const Paint& pen, const Paint& brush)
 {
-    return pen.antiAlias_ == brush.antiAlias_ &&
-        pen.color_ == brush.color_ &&
-        pen.blendMode_ == brush.blendMode_ &&
-        pen.hasFilter_ == brush.hasFilter_ &&
-        pen.filter_ == brush.filter_ &&
-        pen.colorSpace_ == brush.colorSpace_ &&
-        pen.shaderEffect_ == brush.shaderEffect_ &&
-        pen.blender_ == brush.blender_ &&
-        pen.blenderEnabled_ == brush.blenderEnabled_ &&
-        pen.blurDrawLooper_ == brush.blurDrawLooper_;
+    return pen.antiAlias_ == brush.antiAlias_ && pen.color_ == brush.color_ && pen.blendMode_ == brush.blendMode_ &&
+        pen.hasFilter_ == brush.hasFilter_ && pen.filter_ == brush.filter_ && pen.colorSpace_ == brush.colorSpace_ &&
+        pen.shaderEffect_ == brush.shaderEffect_ && pen.blender_ == brush.blender_ &&
+        pen.blenderEnabled_ == brush.blenderEnabled_ && pen.blurDrawLooper_ == brush.blurDrawLooper_;
 }
 
 void Paint::AttachBrush(const Brush& brush)
@@ -272,39 +266,21 @@ void Paint::Disable()
 
 bool operator==(const Paint& p1, const Paint& p2)
 {
-    return p1.antiAlias_ == p2.antiAlias_ &&
-        p1.color_ == p2.color_ &&
-        p1.blendMode_ == p2.blendMode_ &&
-        p1.style_ == p2.style_ &&
-        IsScalarAlmostEqual(p1.width_, p2.width_) &&
-        IsScalarAlmostEqual(p1.miterLimit_, p2.miterLimit_) &&
-        p1.join_ == p2.join_ &&
-        p1.cap_ == p2.cap_ &&
-        p1.filter_ == p2.filter_ &&
-        p1.colorSpace_ == p2.colorSpace_ &&
-        p1.shaderEffect_ == p2.shaderEffect_ &&
-        p1.pathEffect_ == p2.pathEffect_ &&
-        p1.blender_ == p2.blender_ &&
-        p1.blenderEnabled_ == p2.blenderEnabled_ &&
+    return p1.antiAlias_ == p2.antiAlias_ && p1.color_ == p2.color_ && p1.blendMode_ == p2.blendMode_ &&
+        p1.style_ == p2.style_ && IsScalarAlmostEqual(p1.width_, p2.width_) &&
+        IsScalarAlmostEqual(p1.miterLimit_, p2.miterLimit_) && p1.join_ == p2.join_ && p1.cap_ == p2.cap_ &&
+        p1.filter_ == p2.filter_ && p1.colorSpace_ == p2.colorSpace_ && p1.shaderEffect_ == p2.shaderEffect_ &&
+        p1.pathEffect_ == p2.pathEffect_ && p1.blender_ == p2.blender_ && p1.blenderEnabled_ == p2.blenderEnabled_ &&
         p1.blurDrawLooper_ == p2.blurDrawLooper_;
 }
 
 bool operator!=(const Paint& p1, const Paint& p2)
 {
-    return p1.antiAlias_ != p2.antiAlias_ ||
-        p1.color_ != p2.color_ ||
-        p1.blendMode_ != p2.blendMode_ ||
-        p1.style_ != p2.style_ ||
-        !IsScalarAlmostEqual(p1.width_, p2.width_) ||
-        !IsScalarAlmostEqual(p1.miterLimit_, p2.miterLimit_) ||
-        p1.join_ != p2.join_ ||
-        p1.cap_ != p2.cap_ ||
-        p1.filter_ != p2.filter_ ||
-        p1.colorSpace_ != p2.colorSpace_ ||
-        p1.shaderEffect_ != p2.shaderEffect_ ||
-        p1.pathEffect_ != p2.pathEffect_ ||
-        p1.blender_ != p2.blender_ ||
-        p1.blenderEnabled_ != p2.blenderEnabled_ ||
+    return p1.antiAlias_ != p2.antiAlias_ || p1.color_ != p2.color_ || p1.blendMode_ != p2.blendMode_ ||
+        p1.style_ != p2.style_ || !IsScalarAlmostEqual(p1.width_, p2.width_) ||
+        !IsScalarAlmostEqual(p1.miterLimit_, p2.miterLimit_) || p1.join_ != p2.join_ || p1.cap_ != p2.cap_ ||
+        p1.filter_ != p2.filter_ || p1.colorSpace_ != p2.colorSpace_ || p1.shaderEffect_ != p2.shaderEffect_ ||
+        p1.pathEffect_ != p2.pathEffect_ || p1.blender_ != p2.blender_ || p1.blenderEnabled_ != p2.blenderEnabled_ ||
         p1.blurDrawLooper_ != p2.blurDrawLooper_;
 }
 } // namespace Drawing

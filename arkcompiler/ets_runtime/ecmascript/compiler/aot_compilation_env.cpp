@@ -18,96 +18,97 @@
 #include "ecmascript/jspandafile/program_object.h"
 
 namespace panda::ecmascript {
-AOTCompilationEnv::AOTCompilationEnv(EcmaVM *vm) : CompilationEnv(vm)
-{
-    ptManager_ = thread_->GetCurrentEcmaContext()->GetPTManager();
+AOTCompilationEnv::AOTCompilationEnv(EcmaVM *vm) : CompilationEnv(vm) {
+  ptManager_ = thread_->GetCurrentEcmaContext()->GetPTManager();
 }
 
-JSRuntimeOptions &AOTCompilationEnv::GetJSOptions()
-{
-    return vm_->GetJSOptions();
+JSRuntimeOptions &AOTCompilationEnv::GetJSOptions() {
+  return vm_->GetJSOptions();
 }
 
-JSHandle<GlobalEnv> AOTCompilationEnv::GetGlobalEnv() const
-{
-    return vm_->GetGlobalEnv();
+JSHandle<GlobalEnv> AOTCompilationEnv::GetGlobalEnv() const {
+  return vm_->GetGlobalEnv();
 }
 
-const CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>> &AOTCompilationEnv::GetArrayHClassIndexMap() const
-{
-    return thread_->GetArrayHClassIndexMap();
+const CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>> &
+AOTCompilationEnv::GetArrayHClassIndexMap() const {
+  return thread_->GetArrayHClassIndexMap();
 }
 
-const BuiltinHClassEntries &AOTCompilationEnv::GetBuiltinHClassEntries() const
-{
-    return thread_->GetBuiltinHClassEntries();
+const BuiltinHClassEntries &AOTCompilationEnv::GetBuiltinHClassEntries() const {
+  return thread_->GetBuiltinHClassEntries();
 }
 
-JSHClass *AOTCompilationEnv::GetBuiltinPrototypeHClass(BuiltinTypeId type) const
-{
-    return thread_->GetBuiltinPrototypeHClass(type);
+JSHClass *
+AOTCompilationEnv::GetBuiltinPrototypeHClass(BuiltinTypeId type) const {
+  return thread_->GetBuiltinPrototypeHClass(type);
 }
 
-JSTaggedValue AOTCompilationEnv::FindConstpool(const JSPandaFile *jsPandaFile, panda_file::File::EntityId id) const
-{
-    return thread_->GetCurrentEcmaContext()->FindConstpool(jsPandaFile, id);
+JSTaggedValue
+AOTCompilationEnv::FindConstpool(const JSPandaFile *jsPandaFile,
+                                 panda_file::File::EntityId id) const {
+  return thread_->GetCurrentEcmaContext()->FindConstpool(jsPandaFile, id);
 }
 
-JSTaggedValue AOTCompilationEnv::FindConstpool(const JSPandaFile *jsPandaFile, int32_t index) const
-{
-    return thread_->GetCurrentEcmaContext()->FindConstpool(jsPandaFile, index);
+JSTaggedValue AOTCompilationEnv::FindConstpool(const JSPandaFile *jsPandaFile,
+                                               int32_t index) const {
+  return thread_->GetCurrentEcmaContext()->FindConstpool(jsPandaFile, index);
 }
 
-JSTaggedValue AOTCompilationEnv::FindOrCreateUnsharedConstpool(const uint32_t methodOffset) const
-{
-    JSTaggedValue cp = ptManager_->GetConstantPoolByMethodOffset(methodOffset);
-    return thread_->GetCurrentEcmaContext()->FindOrCreateUnsharedConstpool(cp);
+JSTaggedValue AOTCompilationEnv::FindOrCreateUnsharedConstpool(
+    const uint32_t methodOffset) const {
+  JSTaggedValue cp = ptManager_->GetConstantPoolByMethodOffset(methodOffset);
+  return thread_->GetCurrentEcmaContext()->FindOrCreateUnsharedConstpool(cp);
 }
 
-JSTaggedValue AOTCompilationEnv::FindOrCreateUnsharedConstpool(JSTaggedValue sharedConstpool) const
-{
-    return thread_->GetCurrentEcmaContext()->FindOrCreateUnsharedConstpool(sharedConstpool);
+JSTaggedValue AOTCompilationEnv::FindOrCreateUnsharedConstpool(
+    JSTaggedValue sharedConstpool) const {
+  return thread_->GetCurrentEcmaContext()->FindOrCreateUnsharedConstpool(
+      sharedConstpool);
 }
 
-JSHandle<ConstantPool> AOTCompilationEnv::FindOrCreateConstPool(const JSPandaFile *jsPandaFile,
-    panda_file::File::EntityId id)
-{
-    return thread_->GetCurrentEcmaContext()->FindOrCreateConstPool(jsPandaFile, id);
+JSHandle<ConstantPool>
+AOTCompilationEnv::FindOrCreateConstPool(const JSPandaFile *jsPandaFile,
+                                         panda_file::File::EntityId id) {
+  return thread_->GetCurrentEcmaContext()->FindOrCreateConstPool(jsPandaFile,
+                                                                 id);
 }
 
-JSTaggedValue AOTCompilationEnv::GetConstantPoolByMethodOffset(const uint32_t methodOffset) const
-{
-    return ptManager_->GetConstantPoolByMethodOffset(methodOffset);
+JSTaggedValue AOTCompilationEnv::GetConstantPoolByMethodOffset(
+    const uint32_t methodOffset) const {
+  return ptManager_->GetConstantPoolByMethodOffset(methodOffset);
 }
 
-const GlobalEnvConstants *AOTCompilationEnv::GlobalConstants() const
-{
-    return thread_->GlobalConstants();
+const GlobalEnvConstants *AOTCompilationEnv::GlobalConstants() const {
+  return thread_->GlobalConstants();
 }
 
-JSTaggedValue AOTCompilationEnv::GetArrayLiteralFromCache(JSTaggedValue constpool, uint32_t index, CString entry) const
-{
-    return ConstantPool::GetLiteralFromCache<ConstPoolType::ARRAY_LITERAL>(thread_, constpool, index, entry);
+JSTaggedValue AOTCompilationEnv::GetArrayLiteralFromCache(
+    JSTaggedValue constpool, uint32_t index, CString entry) const {
+  return ConstantPool::GetLiteralFromCache<ConstPoolType::ARRAY_LITERAL>(
+      thread_, constpool, index, entry);
 }
 
-JSTaggedValue AOTCompilationEnv::GetObjectLiteralFromCache(JSTaggedValue constpool, uint32_t index, CString entry) const
-{
-    return ConstantPool::GetLiteralFromCache<ConstPoolType::OBJECT_LITERAL>(thread_, constpool, index, entry);
+JSTaggedValue AOTCompilationEnv::GetObjectLiteralFromCache(
+    JSTaggedValue constpool, uint32_t index, CString entry) const {
+  return ConstantPool::GetLiteralFromCache<ConstPoolType::OBJECT_LITERAL>(
+      thread_, constpool, index, entry);
 }
 
-JSTaggedValue AOTCompilationEnv::GetMethodFromCache(JSTaggedValue constpool, uint32_t index) const
-{
-    return ConstantPool::GetMethodFromCache(thread_, constpool, index);
+JSTaggedValue AOTCompilationEnv::GetMethodFromCache(JSTaggedValue constpool,
+                                                    uint32_t index) const {
+  return ConstantPool::GetMethodFromCache(thread_, constpool, index);
 }
 
-panda_file::File::EntityId AOTCompilationEnv::GetIdFromCache(JSTaggedValue constpool, uint32_t index) const
-{
-    return ConstantPool::GetIdFromCache(constpool, index);
+panda_file::File::EntityId
+AOTCompilationEnv::GetIdFromCache(JSTaggedValue constpool,
+                                  uint32_t index) const {
+  return ConstantPool::GetIdFromCache(constpool, index);
 }
 
-JSTaggedValue AOTCompilationEnv::GetStringFromConstantPool(const uint32_t methodOffset, const uint16_t cpIdx,
-    [[maybe_unused]] bool allowAlloc) const
-{
-    return ptManager_->GetStringFromConstantPool(methodOffset, cpIdx);
+JSTaggedValue AOTCompilationEnv::GetStringFromConstantPool(
+    const uint32_t methodOffset, const uint16_t cpIdx,
+    [[maybe_unused]] bool allowAlloc) const {
+  return ptManager_->GetStringFromConstantPool(methodOffset, cpIdx);
 }
 } // namespace panda::ecmascript

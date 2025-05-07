@@ -19,22 +19,20 @@
 
 #include "form_renderer.h"
 #include "form_renderer_hilog.h"
+
 #include "core/components_ng/gestures/gesture_group.h"
 
 namespace OHOS {
 namespace Ace {
 constexpr int32_t PROCESS_WAIT_TIME = 20;
 constexpr float DOUBLE = 2.0;
-FormRendererDispatcherImpl::FormRendererDispatcherImpl(
-    const std::shared_ptr<UIContent> uiContent,
-    const std::shared_ptr<FormRenderer> formRenderer,
-    std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler)
+FormRendererDispatcherImpl::FormRendererDispatcherImpl(const std::shared_ptr<UIContent> uiContent,
+    const std::shared_ptr<FormRenderer> formRenderer, std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler)
     : uiContent_(uiContent), formRenderer_(formRenderer), eventHandler_(eventHandler)
 {}
 
 void FormRendererDispatcherImpl::DispatchPointerEvent(
-    const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent,
-    SerializedGesture& serializedGesture)
+    const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture)
 {
     auto handler = eventHandler_.lock();
     if (!handler) {
@@ -159,7 +157,7 @@ void FormRendererDispatcherImpl::OnAccessibilityChildTreeRegister(
         }
         HILOG_INFO("OnAccessibilityChildTreeRegister: %{public}d %{public}" PRId64, treeId, accessibilityId);
         uiContent->RegisterAccessibilityChildTree(windowId, treeId, accessibilityId);
-        uiContent->SetAccessibilityGetParentRectHandler([formRenderer](int32_t &top, int32_t &left) {
+        uiContent->SetAccessibilityGetParentRectHandler([formRenderer](int32_t& top, int32_t& left) {
             auto formRendererPtr = formRenderer.lock();
             if (!formRendererPtr) {
                 HILOG_ERROR("formRenderer is nullptr");
@@ -207,8 +205,8 @@ void FormRendererDispatcherImpl::OnAccessibilityDumpChildInfo(
     });
 }
 
-void FormRendererDispatcherImpl::OnAccessibilityTransferHoverEvent(float pointX, float pointY, int32_t sourceType,
-    int32_t eventType, int64_t timeMs)
+void FormRendererDispatcherImpl::OnAccessibilityTransferHoverEvent(
+    float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
 {
     auto handler = eventHandler_.lock();
     if (!handler) {

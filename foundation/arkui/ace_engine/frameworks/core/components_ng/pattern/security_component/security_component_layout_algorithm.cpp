@@ -15,6 +15,8 @@
 
 #include "core/components_ng/pattern/security_component/security_component_layout_algorithm.h"
 
+#include "unicode/uchar.h"
+
 #include "base/log/ace_scoring_log.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
@@ -26,18 +28,17 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "unicode/uchar.h"
 
 namespace {
 constexpr float HALF = 2.0f;
 constexpr float TEXT_OUT_OF_RANGE_PERCENT = 0.3f; // 30%
 constexpr float TEXT_OUT_OF_WIDTH_PERCENT = 0.1f; // 10%
 constexpr float RANGE_RATIO = 1.414f;
-}
+} // namespace
 
 namespace OHOS::Ace::NG {
-RefPtr<LayoutWrapper> SecurityComponentLayoutAlgorithm::GetChildWrapper(LayoutWrapper* layoutWrapper,
-    const std::string& tag)
+RefPtr<LayoutWrapper> SecurityComponentLayoutAlgorithm::GetChildWrapper(
+    LayoutWrapper* layoutWrapper, const std::string& tag)
 {
     int32_t count = layoutWrapper->GetTotalChildCount();
     for (int32_t i = 0; i < count; i++) {
@@ -52,15 +53,14 @@ RefPtr<LayoutWrapper> SecurityComponentLayoutAlgorithm::GetChildWrapper(LayoutWr
     return nullptr;
 }
 
-void SecurityComponentLayoutAlgorithm::UpdateChildPosition(LayoutWrapper* layoutWrapper, const std::string& tag,
-    OffsetF& offset)
+void SecurityComponentLayoutAlgorithm::UpdateChildPosition(
+    LayoutWrapper* layoutWrapper, const std::string& tag, OffsetF& offset)
 {
     auto childWrapper = GetChildWrapper(layoutWrapper, tag);
     CHECK_NULL_VOID(childWrapper);
     auto childNode = childWrapper->GetHostNode();
     CHECK_NULL_VOID(childNode);
-    childNode->GetGeometryNode()->SetMarginFrameOffset(
-        OffsetF(std::round(offset.GetX()), std::round(offset.GetY())));
+    childNode->GetGeometryNode()->SetMarginFrameOffset(OffsetF(std::round(offset.GetX()), std::round(offset.GetY())));
 }
 
 static LayoutConstraintF CreateDefaultChildConstraint(
@@ -72,8 +72,8 @@ static LayoutConstraintF CreateDefaultChildConstraint(
     return constraint;
 }
 
-void SecurityComponentLayoutAlgorithm::MeasureButton(LayoutWrapper* layoutWrapper,
-    RefPtr<SecurityComponentLayoutProperty>& securityComponentProperty)
+void SecurityComponentLayoutAlgorithm::MeasureButton(
+    LayoutWrapper* layoutWrapper, RefPtr<SecurityComponentLayoutProperty>& securityComponentProperty)
 {
     auto buttonWrapper = GetChildWrapper(layoutWrapper, V2::BUTTON_ETS_TAG);
     CHECK_NULL_VOID(buttonWrapper);
@@ -81,8 +81,8 @@ void SecurityComponentLayoutAlgorithm::MeasureButton(LayoutWrapper* layoutWrappe
     CHECK_NULL_VOID(buttonLayoutProperty);
     auto buttonConstraint = CreateDefaultChildConstraint(securityComponentProperty);
     if (securityComponentProperty->GetBackgroundType() == static_cast<int32_t>(ButtonType::CIRCLE)) {
-        buttonConstraint.selfIdealSize.SetSize(SizeF(std::min(componentWidth_, componentHeight_),
-            std::min(componentWidth_, componentHeight_)));
+        buttonConstraint.selfIdealSize.SetSize(
+            SizeF(std::min(componentWidth_, componentHeight_), std::min(componentWidth_, componentHeight_)));
         if (GreatNotEqual(componentWidth_, componentHeight_)) {
             left_.ShrinkWidth((componentWidth_ / HALF) - (componentHeight_ / HALF));
         } else if (GreatNotEqual(componentHeight_, componentWidth_)) {
@@ -105,25 +105,20 @@ void SecurityComponentLayoutAlgorithm::InitPadding(RefPtr<SecurityComponentLayou
     CHECK_NULL_VOID(theme);
 
     double borderWidth = property->GetBackgroundBorderWidth().value_or(Dimension(0.0)).ConvertToPx();
-    double size = property->GetBackgroundLeftPadding().value_or(theme->GetBackgroundLeftPadding()).ConvertToPx() +
-        borderWidth;
-    left_.Init(false,
-        property->GetBackgroundLeftPadding().has_value(), size, borderWidth);
+    double size =
+        property->GetBackgroundLeftPadding().value_or(theme->GetBackgroundLeftPadding()).ConvertToPx() + borderWidth;
+    left_.Init(false, property->GetBackgroundLeftPadding().has_value(), size, borderWidth);
 
-    size = property->GetBackgroundTopPadding().value_or(theme->GetBackgroundTopPadding()).ConvertToPx() +
-        borderWidth;
-    top_.Init(true,
-        property->GetBackgroundTopPadding().has_value(), size, borderWidth);
+    size = property->GetBackgroundTopPadding().value_or(theme->GetBackgroundTopPadding()).ConvertToPx() + borderWidth;
+    top_.Init(true, property->GetBackgroundTopPadding().has_value(), size, borderWidth);
 
-    size = property->GetBackgroundRightPadding().value_or(theme->GetBackgroundRightPadding()).ConvertToPx() +
-        borderWidth;
-    right_.Init(false,
-        property->GetBackgroundRightPadding().has_value(), size, borderWidth);
+    size =
+        property->GetBackgroundRightPadding().value_or(theme->GetBackgroundRightPadding()).ConvertToPx() + borderWidth;
+    right_.Init(false, property->GetBackgroundRightPadding().has_value(), size, borderWidth);
 
     size = property->GetBackgroundBottomPadding().value_or(theme->GetBackgroundBottomPadding()).ConvertToPx() +
-        borderWidth;
-    bottom_.Init(true,
-        property->GetBackgroundBottomPadding().has_value(), size, borderWidth);
+           borderWidth;
+    bottom_.Init(true, property->GetBackgroundBottomPadding().has_value(), size, borderWidth);
 
     size = property->GetTextIconSpace().value_or(theme->GetTextIconSpace()).ConvertToPx();
     middle_.Init(isVertical_, property->GetTextIconSpace().has_value(), size, 0.0);
@@ -225,7 +220,7 @@ double SecurityComponentLayoutAlgorithm::ShrinkHeight(double diff)
     double iconHeight = icon_.height_;
     double textHeight = text_.height_;
     if (!isVertical_) {
-         // Shrink max width, then shrink another proportionally if horizontal
+        // Shrink max width, then shrink another proportionally if horizontal
         if (GreatNotEqual(textHeight, iconHeight)) {
             double textRemain = text_.ShrinkHeight(remain);
             double iconRemain = (remain - textRemain) * iconHeight / textHeight;
@@ -302,19 +297,16 @@ void SecurityComponentLayoutAlgorithm::MeasureIntegralSize()
 {
     if (isVertical_) {
         double contextWidth = std::max(text_.width_, icon_.width_);
-        componentHeight_ = top_.height_ + text_.height_ +
-            middle_.height_ + icon_.height_ + bottom_.height_;
+        componentHeight_ = top_.height_ + text_.height_ + middle_.height_ + icon_.height_ + bottom_.height_;
         componentWidth_ = left_.width_ + contextWidth + right_.width_;
     } else {
         double contextHeight = std::max(text_.height_, icon_.height_);
         componentHeight_ = top_.height_ + contextHeight + bottom_.height_;
-        componentWidth_ = left_.width_ + icon_.width_ +
-            middle_.width_ + text_.width_ + right_.width_;
+        componentWidth_ = left_.width_ + icon_.width_ + middle_.width_ + text_.width_ + right_.width_;
     }
 }
 
-void SecurityComponentLayoutAlgorithm::UpdateVerticalOffset(OffsetF& offsetIcon,
-    OffsetF& offsetText)
+void SecurityComponentLayoutAlgorithm::UpdateVerticalOffset(OffsetF& offsetIcon, OffsetF& offsetText)
 {
     offsetText = offsetIcon + OffsetF(0.0, icon_.height_ + middle_.height_);
     if (icon_.width_ > text_.width_) {
@@ -324,22 +316,18 @@ void SecurityComponentLayoutAlgorithm::UpdateVerticalOffset(OffsetF& offsetIcon,
     }
 }
 
-void SecurityComponentLayoutAlgorithm::UpdateHorizontalOffset(LayoutWrapper* layoutWrapper,
-    OffsetF& offsetIcon, OffsetF& offsetText)
+void SecurityComponentLayoutAlgorithm::UpdateHorizontalOffset(
+    LayoutWrapper* layoutWrapper, OffsetF& offsetIcon, OffsetF& offsetText)
 {
     if (GetTextDirection(layoutWrapper) == TextDirection::RTL) {
-        offsetIcon = offsetText +
-            OffsetF(text_.width_ + middle_.width_, 0.0);
+        offsetIcon = offsetText + OffsetF(text_.width_ + middle_.width_, 0.0);
     } else {
-        offsetText = offsetIcon +
-            OffsetF(icon_.width_ + middle_.width_, 0.0);
+        offsetText = offsetIcon + OffsetF(icon_.width_ + middle_.width_, 0.0);
     }
     if (icon_.height_ > text_.height_) {
-        offsetText +=
-            OffsetF(0.0, (icon_.height_ - text_.height_) / HALF);
+        offsetText += OffsetF(0.0, (icon_.height_ - text_.height_) / HALF);
     } else {
-        offsetIcon +=
-            OffsetF(0.0, (text_.height_ - icon_.height_) / HALF);
+        offsetIcon += OffsetF(0.0, (text_.height_ - icon_.height_) / HALF);
     }
 }
 
@@ -403,8 +391,8 @@ void SecurityComponentLayoutAlgorithm::FillBlank()
     MeasureIntegralSize();
 }
 
-RefPtr<FrameNode> SecurityComponentLayoutAlgorithm::GetSecCompChildNode(RefPtr<FrameNode>& parent,
-    const std::string& tag)
+RefPtr<FrameNode> SecurityComponentLayoutAlgorithm::GetSecCompChildNode(
+    RefPtr<FrameNode>& parent, const std::string& tag)
 {
     for (const auto& child : parent->GetChildren()) {
         auto node = AceType::DynamicCast<FrameNode, UINode>(child);
@@ -423,20 +411,20 @@ void SecurityComponentLayoutAlgorithm::UpdateTextRectPoint()
         textLeftTopPoint_ = SizeF(left_.width_, top_.height_ + icon_.height_ + middle_.height_);
         textRightTopPoint_ = SizeF(left_.width_ + contextWidth, top_.height_ + icon_.height_ + middle_.height_);
         textLeftBottomPoint_ = SizeF(left_.width_, top_.height_ + icon_.height_ + middle_.height_ + text_.height_);
-        textRightBottomPoint_ = SizeF(left_.width_ + contextWidth, top_.height_ + icon_.height_ + middle_.height_ +
-            text_.height_);
+        textRightBottomPoint_ =
+            SizeF(left_.width_ + contextWidth, top_.height_ + icon_.height_ + middle_.height_ + text_.height_);
     } else {
         double contextHeight = std::max(text_.height_, icon_.height_);
         textLeftTopPoint_ = SizeF(left_.width_ + icon_.width_ + middle_.width_, top_.height_);
         textRightTopPoint_ = SizeF(left_.width_ + icon_.width_ + middle_.width_ + text_.width_, top_.height_);
         textLeftBottomPoint_ = SizeF(left_.width_ + icon_.width_ + middle_.width_, top_.height_ + contextHeight);
-        textRightBottomPoint_ = SizeF(left_.width_ + icon_.width_ + middle_.width_ + text_.width_, top_.height_ +
-            contextHeight);
+        textRightBottomPoint_ =
+            SizeF(left_.width_ + icon_.width_ + middle_.width_ + text_.width_, top_.height_ + contextHeight);
     }
 }
 
-bool SecurityComponentLayoutAlgorithm::IsTextAdaptOutOfRange(SizeF& leftPoint, SizeF& rightPoint, SizeF& circlePoint,
-    float maxDistance)
+bool SecurityComponentLayoutAlgorithm::IsTextAdaptOutOfRange(
+    SizeF& leftPoint, SizeF& rightPoint, SizeF& circlePoint, float maxDistance)
 {
     if (LessOrEqual(rightPoint.Width(), circlePoint.Width())) {
         return true;
@@ -459,26 +447,26 @@ bool SecurityComponentLayoutAlgorithm::IsTextOutOfRangeInCircle()
     auto circlePoint = SizeF(componentWidth_ / HALF, componentHeight_ / HALF);
     auto threshold = TEXT_OUT_OF_RANGE_PERCENT * RANGE_RATIO * currentFontSize_.ConvertToPx();
     auto maxDistance = pow(circlePoint.Width() + threshold);
-    auto leftTopDistance = pow(textLeftTopPoint_.Width() - circlePoint.Width()) +
-        pow(textLeftTopPoint_.Height() - circlePoint.Height());
+    auto leftTopDistance =
+        pow(textLeftTopPoint_.Width() - circlePoint.Width()) + pow(textLeftTopPoint_.Height() - circlePoint.Height());
     if (GreatNotEqual(leftTopDistance, maxDistance)) {
         return true;
     }
     auto leftBottomDistance = pow(textLeftBottomPoint_.Width() - circlePoint.Width()) +
-        pow(textLeftBottomPoint_.Height() - circlePoint.Height());
+                              pow(textLeftBottomPoint_.Height() - circlePoint.Height());
     if (GreatNotEqual(leftBottomDistance, maxDistance)) {
         return true;
     }
-    auto rightTopDistance = pow(textRightTopPoint_.Width() - circlePoint.Width()) +
-        pow(textRightTopPoint_.Height() - circlePoint.Height());
-    if (GreatNotEqual(rightTopDistance, maxDistance) && IsTextAdaptOutOfRange(textLeftTopPoint_,
-        textRightTopPoint_, circlePoint, maxDistance)) {
+    auto rightTopDistance =
+        pow(textRightTopPoint_.Width() - circlePoint.Width()) + pow(textRightTopPoint_.Height() - circlePoint.Height());
+    if (GreatNotEqual(rightTopDistance, maxDistance) &&
+        IsTextAdaptOutOfRange(textLeftTopPoint_, textRightTopPoint_, circlePoint, maxDistance)) {
         return true;
     }
     auto rightBottomDistance = pow(textRightBottomPoint_.Width() - circlePoint.Width()) +
-        pow(textRightBottomPoint_.Height() - circlePoint.Height());
-    if (GreatNotEqual(rightBottomDistance, maxDistance) && IsTextAdaptOutOfRange(textLeftBottomPoint_,
-        textRightBottomPoint_, circlePoint, maxDistance)) {
+                               pow(textRightBottomPoint_.Height() - circlePoint.Height());
+    if (GreatNotEqual(rightBottomDistance, maxDistance) &&
+        IsTextAdaptOutOfRange(textLeftBottomPoint_, textRightBottomPoint_, circlePoint, maxDistance)) {
         return true;
     }
     return false;
@@ -493,8 +481,8 @@ bool SecurityComponentLayoutAlgorithm::CompareDistance(SizeF& point, SizeF& circ
     return false;
 }
 
-bool SecurityComponentLayoutAlgorithm::IsOutOfRangeInHoriCapsule(SizeF& leftCirclePoint, SizeF& rightCirclePoint,
-    float maxDistance)
+bool SecurityComponentLayoutAlgorithm::IsOutOfRangeInHoriCapsule(
+    SizeF& leftCirclePoint, SizeF& rightCirclePoint, float maxDistance)
 {
     if (GreatNotEqual(textRightTopPoint_.Width(), rightCirclePoint.Width()) &&
         LessNotEqual(textRightTopPoint_.Height(), rightCirclePoint.Height())) {
@@ -512,8 +500,8 @@ bool SecurityComponentLayoutAlgorithm::IsOutOfRangeInHoriCapsule(SizeF& leftCirc
     return false;
 }
 
-bool SecurityComponentLayoutAlgorithm::IsOutOfRangeInVertiCapsule(SizeF& topCirclePoint, SizeF& bottomCirclePoint,
-    float maxDistance)
+bool SecurityComponentLayoutAlgorithm::IsOutOfRangeInVertiCapsule(
+    SizeF& topCirclePoint, SizeF& bottomCirclePoint, float maxDistance)
 {
     if (GreatNotEqual(textRightTopPoint_.Width(), topCirclePoint.Width()) &&
         LessNotEqual(textRightTopPoint_.Height(), topCirclePoint.Height())) {
@@ -573,7 +561,7 @@ bool SecurityComponentLayoutAlgorithm::TopLeftCompDistance(float obtainedRadius,
     if (LessNotEqual(textLeftTopPoint_.Width(), circlePoint.Width()) &&
         LessNotEqual(textLeftTopPoint_.Height(), circlePoint.Height())) {
         auto distance = pow(textLeftTopPoint_.Width() - circlePoint.Width()) +
-            pow(textLeftTopPoint_.Height() - circlePoint.Height());
+                        pow(textLeftTopPoint_.Height() - circlePoint.Height());
         auto maxDistance = pow(radius + threshold);
         if (GreatNotEqual(distance, maxDistance)) {
             return true;
@@ -589,7 +577,7 @@ bool SecurityComponentLayoutAlgorithm::BottomLeftCompDistance(float obtainedRadi
     if (LessNotEqual(textLeftBottomPoint_.Width(), circlePoint.Width()) &&
         GreatNotEqual(textLeftBottomPoint_.Height(), circlePoint.Height())) {
         auto distance = pow(textLeftBottomPoint_.Width() - circlePoint.Width()) +
-            pow(textLeftBottomPoint_.Height() - circlePoint.Height());
+                        pow(textLeftBottomPoint_.Height() - circlePoint.Height());
         auto maxDistance = pow(radius + threshold);
         if (GreatNotEqual(distance, maxDistance)) {
             return true;
@@ -605,10 +593,10 @@ bool SecurityComponentLayoutAlgorithm::TopRightCompDistance(float obtainedRadius
     if (GreatNotEqual(textRightTopPoint_.Width(), circlePoint.Width()) &&
         LessNotEqual(textRightTopPoint_.Height(), circlePoint.Height())) {
         auto distance = pow(textRightTopPoint_.Width() - circlePoint.Width()) +
-            pow(textRightTopPoint_.Height() - circlePoint.Height());
+                        pow(textRightTopPoint_.Height() - circlePoint.Height());
         auto maxDistance = pow(radius + threshold);
-        if (GreatNotEqual(distance, maxDistance) && IsTextAdaptOutOfRange(textLeftTopPoint_,
-            textRightTopPoint_, circlePoint, maxDistance)) {
+        if (GreatNotEqual(distance, maxDistance) &&
+            IsTextAdaptOutOfRange(textLeftTopPoint_, textRightTopPoint_, circlePoint, maxDistance)) {
             return true;
         }
     }
@@ -622,10 +610,10 @@ bool SecurityComponentLayoutAlgorithm::BottomRightCompDistance(float obtainedRad
     if (GreatNotEqual(textRightBottomPoint_.Width(), circlePoint.Width()) &&
         GreatNotEqual(textRightBottomPoint_.Height(), circlePoint.Height())) {
         auto distance = pow(textRightBottomPoint_.Width() - circlePoint.Width()) +
-            pow(textRightBottomPoint_.Height() - circlePoint.Height());
+                        pow(textRightBottomPoint_.Height() - circlePoint.Height());
         auto maxDistance = pow(radius + threshold);
-        if (GreatNotEqual(distance, maxDistance) && IsTextAdaptOutOfRange(textLeftBottomPoint_,
-            textRightBottomPoint_, circlePoint, maxDistance)) {
+        if (GreatNotEqual(distance, maxDistance) &&
+            IsTextAdaptOutOfRange(textLeftBottomPoint_, textRightBottomPoint_, circlePoint, maxDistance)) {
             return true;
         }
     }
@@ -682,8 +670,8 @@ bool SecurityComponentLayoutAlgorithm::IsTextOutOfOneColumn(RefPtr<FrameNode>& f
     return false;
 }
 
-bool SecurityComponentLayoutAlgorithm::GetTextLimitExceededFlag(RefPtr<SecurityComponentLayoutProperty>& property,
-    LayoutWrapper* layoutWrapper)
+bool SecurityComponentLayoutAlgorithm::GetTextLimitExceededFlag(
+    RefPtr<SecurityComponentLayoutProperty>& property, LayoutWrapper* layoutWrapper)
 {
     CHECK_NULL_RETURN(layoutWrapper, false);
     auto frameNode = layoutWrapper->GetHostNode();
@@ -735,7 +723,7 @@ void SecurityComponentLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     constraint_ = securityComponentLayoutProperty->GetContentLayoutConstraint();
     CHECK_NULL_VOID(constraint_);
     isVertical_ = (securityComponentLayoutProperty->GetTextIconLayoutDirection().value() ==
-        SecurityComponentLayoutDirection::VERTICAL);
+                   SecurityComponentLayoutDirection::VERTICAL);
     isNobg_ = (securityComponentLayoutProperty->GetBackgroundType().value() == BUTTON_TYPE_NULL);
     idealWidth_ = constraint_->selfIdealSize.Width().value_or(0.0);
     idealHeight_ = constraint_->selfIdealSize.Height().value_or(0.0);
@@ -766,8 +754,8 @@ void SecurityComponentLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     icon_.DoMeasure();
     MeasureButton(layoutWrapper, securityComponentLayoutProperty);
     layoutWrapper->GetGeometryNode()->SetFrameSize(SizeF(componentWidth_, componentHeight_));
-    securityComponentLayoutProperty->UpdateIsTextLimitExceeded(GetTextLimitExceededFlag(securityComponentLayoutProperty,
-        layoutWrapper));
+    securityComponentLayoutProperty->UpdateIsTextLimitExceeded(
+        GetTextLimitExceededFlag(securityComponentLayoutProperty, layoutWrapper));
 }
 
 TextDirection SecurityComponentLayoutAlgorithm::GetTextDirection(LayoutWrapper* layoutWrapper)

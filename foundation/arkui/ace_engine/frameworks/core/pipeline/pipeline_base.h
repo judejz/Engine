@@ -26,6 +26,8 @@
 #include <unordered_map>
 #include <utility>
 
+#include "interfaces/inner_api/ace/serialized_gesture.h"
+
 #include "base/geometry/dimension.h"
 #include "base/resource/asset_manager.h"
 #include "base/resource/data_provider_manager.h"
@@ -45,18 +47,17 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/animation_option.h"
 #include "core/components/theme/theme_manager.h"
+#include "core/components_ng/manager/display_sync/ui_display_sync_manager.h"
 #include "core/components_ng/property/safe_area_insets.h"
 #include "core/event/axis_event.h"
 #include "core/event/key_event.h"
 #include "core/event/mouse_event.h"
+#include "core/event/pointer_event.h"
 #include "core/event/rotation_event.h"
 #include "core/event/touch_event.h"
-#include "core/event/pointer_event.h"
 #include "core/gestures/gesture_info.h"
 #include "core/image/image_cache.h"
 #include "core/pipeline/container_window_manager.h"
-#include "core/components_ng/manager/display_sync/ui_display_sync_manager.h"
-#include "interfaces/inner_api/ace/serialized_gesture.h"
 
 namespace OHOS::Rosen {
 class RSTransaction;
@@ -95,8 +96,7 @@ enum class KeyboardAction {
 };
 using SharePanelCallback = std::function<void(const std::string& bundleName, const std::string& abilityName)>;
 using AceVsyncCallback = std::function<void(uint64_t, uint32_t)>;
-using EtsCardTouchEventCallback = std::function<void(const TouchEvent&,
-    SerializedGesture& serializedGesture)>;
+using EtsCardTouchEventCallback = std::function<void(const TouchEvent&, SerializedGesture& serializedGesture)>;
 
 class ACE_FORCE_EXPORT PipelineBase : public AceType {
     DECLARE_ACE_TYPE(PipelineBase, AceType);
@@ -211,8 +211,8 @@ public:
     virtual void OnVsyncEvent(uint64_t nanoTimestamp, uint32_t frameCount);
 
     // Called by viewr
-    virtual void OnDragEvent(const PointerEvent& pointerEvent, DragEventAction action,
-        const RefPtr<NG::FrameNode>& node = nullptr) = 0;
+    virtual void OnDragEvent(
+        const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNode>& node = nullptr) = 0;
 
     // Called by view when idle event.
     virtual void OnIdle(int64_t deadline) = 0;
@@ -849,8 +849,8 @@ public:
 
     RefPtr<OffscreenCanvas> CreateOffscreenCanvas(int32_t width, int32_t height);
 
-    void PostAsyncEvent(TaskExecutor::Task&& task, const std::string& name,
-        TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);
+    void PostAsyncEvent(
+        TaskExecutor::Task&& task, const std::string& name, TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);
 
     void PostAsyncEvent(const TaskExecutor::Task& task, const std::string& name,
         TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);
@@ -969,7 +969,8 @@ public:
 
     virtual void SetEnableKeyBoardAvoidMode(bool value) {}
 
-    virtual bool IsEnableKeyBoardAvoidMode() {
+    virtual bool IsEnableKeyBoardAvoidMode()
+    {
         return false;
     }
 
@@ -1072,7 +1073,7 @@ public:
 
     void AddEtsCardTouchEventCallback(int32_t ponitId, EtsCardTouchEventCallback&& callback);
 
-    void HandleEtsCardTouchEvent(const TouchEvent& point, SerializedGesture &serializedGesture);
+    void HandleEtsCardTouchEvent(const TouchEvent& point, SerializedGesture& serializedGesture);
 
     void RemoveEtsCardTouchEventCallback(int32_t ponitId);
 
@@ -1211,7 +1212,10 @@ public:
 
     virtual void UpdateCurrentActiveNode(const WeakPtr<NG::FrameNode>& node) {}
 
-    virtual std::string GetCurrentExtraInfo() { return ""; }
+    virtual std::string GetCurrentExtraInfo()
+    {
+        return "";
+    }
 
     virtual void UpdateTitleInTargetPos(bool isShow = true, int32_t height = 0) {}
 
@@ -1251,7 +1255,6 @@ public:
     {
         return false;
     }
-
 
     virtual void StartWindowAnimation() {}
 
@@ -1315,8 +1318,8 @@ public:
 
 #if defined(SUPPORT_TOUCH_TARGET_TEST)
     // Called by hittest to find touch node is equal target.
-    virtual bool OnTouchTargetHitTest(const TouchEvent& point, bool isSubPipe = false,
-        const std::string& target = "") = 0;
+    virtual bool OnTouchTargetHitTest(
+        const TouchEvent& point, bool isSubPipe = false, const std::string& target = "") = 0;
 #endif
     virtual bool IsWindowFocused() const
     {
@@ -1342,6 +1345,7 @@ public:
     {
         return isOpenInvisibleFreeze_;
     }
+
 protected:
     virtual bool MaybeRelease() override;
     void TryCallNextFrameLayoutCallback()
@@ -1481,6 +1485,7 @@ protected:
     RefPtr<UIDisplaySyncManager> uiDisplaySyncManager_;
 
     SerializedGesture serializedGesture_;
+
 private:
     void DumpFrontend() const;
     double ModifyKeyboardHeight(double keyboardHeight) const;

@@ -18,24 +18,23 @@
 #include "utils/murmur3_hash.h"
 
 namespace OHOS {
-    void Murmur3FuzzTest(const uint8_t* data, size_t size)
-    {
-        const uint32_t seed = 0xCC9E2D51U;
-        panda::MurmurHash32<seed>::GetHash32WithSeedImpl(data, size, seed);
+void Murmur3FuzzTest(const uint8_t *data, size_t size)
+{
+    const uint32_t seed = 0xCC9E2D51U;
+    panda::MurmurHash32<seed>::GetHash32WithSeedImpl(data, size, seed);
 
-        panda::MurmurHash32<seed>::GetHash32Impl(data, size);
+    panda::MurmurHash32<seed>::GetHash32Impl(data, size);
 
-        std::string str(data, data + size);
-        uint8_t* string_data = reinterpret_cast<uint8_t*>(const_cast<char*>(str.c_str()));
-        panda::MurmurHash32<seed>::GetHash32StringImpl(string_data);
-    }
+    std::string str(data, data + size);
+    uint8_t *string_data = reinterpret_cast<uint8_t *>(const_cast<char *>(str.c_str()));
+    panda::MurmurHash32<seed>::GetHash32StringImpl(string_data);
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::Murmur3FuzzTest(data, size);
     return 0;
 }
-

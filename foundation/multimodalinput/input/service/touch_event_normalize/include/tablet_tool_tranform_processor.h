@@ -23,21 +23,21 @@ namespace OHOS {
 namespace MMI {
 class TabletToolTransformProcessor final : public TransformProcessor {
 public:
-    explicit TabletToolTransformProcessor(int32_t deviceId);
-    DISALLOW_COPY_AND_MOVE(TabletToolTransformProcessor);
-    ~TabletToolTransformProcessor() = default;
-    std::shared_ptr<PointerEvent> OnEvent(struct libinput_event *event) override;
+  explicit TabletToolTransformProcessor(int32_t deviceId);
+  DISALLOW_COPY_AND_MOVE(TabletToolTransformProcessor);
+  ~TabletToolTransformProcessor() = default;
+  std::shared_ptr<PointerEvent> OnEvent(struct libinput_event *event) override;
 
 private:
-    int32_t GetToolType(struct libinput_event_tablet_tool* tabletEvent);
-    bool OnTip(struct libinput_event* event);
-    bool OnTipDown(struct libinput_event_tablet_tool* event);
-    bool OnTipMotion(struct libinput_event* event);
-    bool OnTipUp(struct libinput_event_tablet_tool* event);
+  int32_t GetToolType(struct libinput_event_tablet_tool *tabletEvent);
+  bool OnTip(struct libinput_event *event);
+  bool OnTipDown(struct libinput_event_tablet_tool *event);
+  bool OnTipMotion(struct libinput_event *event);
+  bool OnTipUp(struct libinput_event_tablet_tool *event);
 
 private:
-    const int32_t deviceId_ { -1 };
-    std::shared_ptr<PointerEvent> pointerEvent_  { nullptr };
+  const int32_t deviceId_{-1};
+  std::shared_ptr<PointerEvent> pointerEvent_{nullptr};
 };
 } // namespace MMI
 } // namespace OHOS

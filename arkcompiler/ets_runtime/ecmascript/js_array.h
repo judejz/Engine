@@ -26,136 +26,165 @@ enum class ArrayMode : uint8_t { UNDEFINED = 0, DICTIONARY, LITERAL };
 // ecma6 9.4.2 Array Exotic Object
 class JSArray : public JSObject {
 public:
-    static constexpr int LENGTH_INLINE_PROPERTY_INDEX = 0;
+  static constexpr int LENGTH_INLINE_PROPERTY_INDEX = 0;
 
-    CAST_CHECK(JSArray, IsJSArray);
+  CAST_CHECK(JSArray, IsJSArray);
 
-    static PUBLIC_API JSHandle<JSTaggedValue> ArrayCreate(JSThread *thread, JSTaggedNumber length,
-                                                          ArrayMode mode = ArrayMode::UNDEFINED);
-    static JSHandle<JSTaggedValue> ArrayCreate(JSThread *thread, JSTaggedNumber length,
-                                               const JSHandle<JSTaggedValue> &newTarget,
-                                               ArrayMode mode = ArrayMode::UNDEFINED);
-    static JSTaggedValue ArraySpeciesCreate(JSThread *thread, const JSHandle<JSObject> &originalArray,
-                                            JSTaggedNumber length);
-    static bool ArraySetLength(JSThread *thread, const JSHandle<JSObject> &array, const PropertyDescriptor &desc);
-    static bool DefineOwnProperty(JSThread *thread, const JSHandle<JSObject> &array, const JSHandle<JSTaggedValue> &key,
-                                  const PropertyDescriptor &desc);
-    static bool DefineOwnProperty(JSThread *thread, const JSHandle<JSObject> &array, uint32_t index,
-                                  const PropertyDescriptor &desc);
+  static PUBLIC_API JSHandle<JSTaggedValue>
+  ArrayCreate(JSThread *thread, JSTaggedNumber length,
+              ArrayMode mode = ArrayMode::UNDEFINED);
+  static JSHandle<JSTaggedValue>
+  ArrayCreate(JSThread *thread, JSTaggedNumber length,
+              const JSHandle<JSTaggedValue> &newTarget,
+              ArrayMode mode = ArrayMode::UNDEFINED);
+  static JSTaggedValue
+  ArraySpeciesCreate(JSThread *thread, const JSHandle<JSObject> &originalArray,
+                     JSTaggedNumber length);
+  static bool ArraySetLength(JSThread *thread, const JSHandle<JSObject> &array,
+                             const PropertyDescriptor &desc);
+  static bool DefineOwnProperty(JSThread *thread,
+                                const JSHandle<JSObject> &array,
+                                const JSHandle<JSTaggedValue> &key,
+                                const PropertyDescriptor &desc);
+  static bool DefineOwnProperty(JSThread *thread,
+                                const JSHandle<JSObject> &array, uint32_t index,
+                                const PropertyDescriptor &desc);
 
-    static bool IsLengthString(JSThread *thread, const JSHandle<JSTaggedValue> &key);
-    // ecma6 7.3 Operations on Objects
-    static JSHandle<JSArray> CreateArrayFromList(JSThread *thread, const JSHandle<TaggedArray> &elements);
-    // use first inlined property slot for array length
-    inline uint32_t GetArrayLength() const
-    {
-        return GetLength();
+  static bool IsLengthString(JSThread *thread,
+                             const JSHandle<JSTaggedValue> &key);
+  // ecma6 7.3 Operations on Objects
+  static JSHandle<JSArray>
+  CreateArrayFromList(JSThread *thread, const JSHandle<TaggedArray> &elements);
+  // use first inlined property slot for array length
+  inline uint32_t GetArrayLength() const { return GetLength(); }
+
+  inline void SetArrayLength([[maybe_unused]] const JSThread *thread,
+                             uint32_t length) {
+    SetLength(length);
+  }
+
+  inline uint32_t GetHintLength() const {
+    auto trackInfo = GetTrackInfo();
+    if (trackInfo.IsInt()) {
+      int hint = trackInfo.GetInt();
+      return hint > 0 ? hint : 0;
     }
+    return 0;
+  }
 
-    inline void SetArrayLength([[maybe_unused]]const JSThread *thread, uint32_t length)
-    {
-        SetLength(length);
-    }
+  static constexpr size_t LENGTH_OFFSET = JSObject::SIZE;
+  ACCESSORS_PRIMITIVE_FIELD(Length, uint32_t, LENGTH_OFFSET, TRACE_INDEX_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(TraceIndex, uint32_t, TRACE_INDEX_OFFSET,
+                            TRACK_INFO_OFFSET)
+  ACCESSORS(TrackInfo, TRACK_INFO_OFFSET, SIZE)
 
-    inline uint32_t GetHintLength() const
-    {
-        auto trackInfo = GetTrackInfo();
-        if (trackInfo.IsInt()) {
-            int hint = trackInfo.GetInt();
-            return hint > 0 ? hint : 0;
-        }
-        return 0;
-    }
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, TRACK_INFO_OFFSET, SIZE)
 
-    static constexpr size_t LENGTH_OFFSET = JSObject::SIZE;
-    ACCESSORS_PRIMITIVE_FIELD(Length, uint32_t, LENGTH_OFFSET, TRACE_INDEX_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(TraceIndex, uint32_t, TRACE_INDEX_OFFSET, TRACK_INFO_OFFSET)
-    ACCESSORS(TrackInfo, TRACK_INFO_OFFSET, SIZE)
+  static const uint32_t MAX_ARRAY_INDEX = MAX_ELEMENT_INDEX;
+  DECL_DUMP()
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, TRACK_INFO_OFFSET, SIZE)
+  static int32_t GetArrayLengthOffset() { return LENGTH_OFFSET; }
 
-    static const uint32_t MAX_ARRAY_INDEX = MAX_ELEMENT_INDEX;
-    DECL_DUMP()
+  static bool PropertyKeyToArrayIndex(JSThread *thread,
+                                      const JSHandle<JSTaggedValue> &key,
+                                      uint32_t *output);
 
-    static int32_t GetArrayLengthOffset()
-    {
-        return LENGTH_OFFSET;
-    }
+  static JSTaggedValue LengthGetter(JSThread *thread,
+                                    const JSHandle<JSObject> &self);
 
-    static bool PropertyKeyToArrayIndex(JSThread *thread, const JSHandle<JSTaggedValue> &key, uint32_t *output);
+  static bool LengthSetter(JSThread *thread, const JSHandle<JSObject> &self,
+                           const JSHandle<JSTaggedValue> &value,
+                           bool mayThrow = false);
 
-    static JSTaggedValue LengthGetter(JSThread *thread, const JSHandle<JSObject> &self);
+  static JSHandle<JSTaggedValue>
+  FastGetPropertyByValue(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
+                         uint32_t index);
 
-    static bool LengthSetter(JSThread *thread, const JSHandle<JSObject> &self, const JSHandle<JSTaggedValue> &value,
-                             bool mayThrow = false);
+  static JSHandle<JSTaggedValue>
+  FastGetPropertyByValue(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
+                         const JSHandle<JSTaggedValue> &key);
 
-    static JSHandle<JSTaggedValue> FastGetPropertyByValue(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
-                                                          uint32_t index);
-
-    static JSHandle<JSTaggedValue> FastGetPropertyByValue(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
-                                                          const JSHandle<JSTaggedValue> &key);
-
-    static bool FastSetPropertyByValue(JSThread *thread, const JSHandle<JSTaggedValue> &obj, uint32_t index,
-                                       const JSHandle<JSTaggedValue> &value);
-
-    static bool FastSetPropertyByValue(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
-                                       const JSHandle<JSTaggedValue> &key, const JSHandle<JSTaggedValue> &value);
-
-    static JSTaggedValue Sort(JSThread *thread, const JSHandle<JSTaggedValue> &obj, const JSHandle<JSTaggedValue> &fn);
-    static bool IncludeInSortedValue(JSThread *thread, const JSHandle<JSTaggedValue> &obj,
+  static bool FastSetPropertyByValue(JSThread *thread,
+                                     const JSHandle<JSTaggedValue> &obj,
+                                     uint32_t index,
                                      const JSHandle<JSTaggedValue> &value);
-    static JSHandle<TaggedArray> ToTaggedArray(JSThread *thread, const JSHandle<JSTaggedValue> &obj);
-    static void PUBLIC_API CheckAndCopyArray(const JSThread *thread, JSHandle<JSArray> obj);
-    static void SetCapacity(JSThread *thread, const JSHandle<JSObject> &array, uint32_t oldLen, uint32_t newLen,
-                            bool isNew = false);
-    static void SortElements(JSThread *thread, const JSHandle<TaggedArray> &elements,
-                             const JSHandle<JSTaggedValue> &fn);
-    static void SortElementsByObject(JSThread *thread, const JSHandle<JSObject> &thisObjHandle,
-                                     const JSHandle<JSTaggedValue> &fn);
-    static void SortElementsByInsertionSort(JSThread *thread, const JSHandle<TaggedArray> &elements, uint32_t len,
-        const JSHandle<JSTaggedValue> &fn);
-    static void SortElementsByMergeSort(JSThread *thread, const JSHandle<TaggedArray> &elements,
-        const JSHandle<JSTaggedValue> &fn, int64_t startIdx, int64_t endIdx);
-    static void MergeSortedElements(JSThread *thread, const JSHandle<TaggedArray> &elements,
-        const JSHandle<JSTaggedValue> &fn, int64_t startIdx, int64_t middleIdx, int64_t endIdx);
 
-    template <class Callback>
-    static JSTaggedValue ArrayCreateWithInit(JSThread *thread, uint32_t length, const Callback &cb)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        JSHandle<TaggedArray> newElements(factory->NewTaggedArray(length));
-        RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
-        JSHandle<JSTaggedValue> array(JSArray::CreateArrayFromList(thread, newElements));
-        cb(newElements, length);
-        return array.GetTaggedValue();
-    }
+  static bool FastSetPropertyByValue(JSThread *thread,
+                                     const JSHandle<JSTaggedValue> &obj,
+                                     const JSHandle<JSTaggedValue> &key,
+                                     const JSHandle<JSTaggedValue> &value);
+
+  static JSTaggedValue Sort(JSThread *thread,
+                            const JSHandle<JSTaggedValue> &obj,
+                            const JSHandle<JSTaggedValue> &fn);
+  static bool IncludeInSortedValue(JSThread *thread,
+                                   const JSHandle<JSTaggedValue> &obj,
+                                   const JSHandle<JSTaggedValue> &value);
+  static JSHandle<TaggedArray>
+  ToTaggedArray(JSThread *thread, const JSHandle<JSTaggedValue> &obj);
+  static void PUBLIC_API CheckAndCopyArray(const JSThread *thread,
+                                           JSHandle<JSArray> obj);
+  static void SetCapacity(JSThread *thread, const JSHandle<JSObject> &array,
+                          uint32_t oldLen, uint32_t newLen, bool isNew = false);
+  static void SortElements(JSThread *thread,
+                           const JSHandle<TaggedArray> &elements,
+                           const JSHandle<JSTaggedValue> &fn);
+  static void SortElementsByObject(JSThread *thread,
+                                   const JSHandle<JSObject> &thisObjHandle,
+                                   const JSHandle<JSTaggedValue> &fn);
+  static void SortElementsByInsertionSort(JSThread *thread,
+                                          const JSHandle<TaggedArray> &elements,
+                                          uint32_t len,
+                                          const JSHandle<JSTaggedValue> &fn);
+  static void SortElementsByMergeSort(JSThread *thread,
+                                      const JSHandle<TaggedArray> &elements,
+                                      const JSHandle<JSTaggedValue> &fn,
+                                      int64_t startIdx, int64_t endIdx);
+  static void MergeSortedElements(JSThread *thread,
+                                  const JSHandle<TaggedArray> &elements,
+                                  const JSHandle<JSTaggedValue> &fn,
+                                  int64_t startIdx, int64_t middleIdx,
+                                  int64_t endIdx);
+
+  template <class Callback>
+  static JSTaggedValue ArrayCreateWithInit(JSThread *thread, uint32_t length,
+                                           const Callback &cb) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    JSHandle<TaggedArray> newElements(factory->NewTaggedArray(length));
+    RETURN_EXCEPTION_IF_ABRUPT_COMPLETION(thread);
+    JSHandle<JSTaggedValue> array(
+        JSArray::CreateArrayFromList(thread, newElements));
+    cb(newElements, length);
+    return array.GetTaggedValue();
+  }
 };
 
 class TrackInfo : public TaggedObject {
 public:
-    static TrackInfo *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsTrackInfoObject());
-        return static_cast<TrackInfo *>(object);
-    }
+  static TrackInfo *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsTrackInfoObject());
+    return static_cast<TrackInfo *>(object);
+  }
 
-    static constexpr size_t CACHED_HCLASS_OFFSET = TaggedObjectSize();
-    ACCESSORS(CachedHClass, CACHED_HCLASS_OFFSET, CACHED_FUNC_OFFSET);
-    ACCESSORS(CachedFunc, CACHED_FUNC_OFFSET, BIT_FIELD_OFFSET);
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, ARRAY_LENGTH_OFFSET);
-    ACCESSORS_PRIMITIVE_FIELD(ArrayLength, uint32_t, ARRAY_LENGTH_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t CACHED_HCLASS_OFFSET = TaggedObjectSize();
+  ACCESSORS(CachedHClass, CACHED_HCLASS_OFFSET, CACHED_FUNC_OFFSET);
+  ACCESSORS(CachedFunc, CACHED_FUNC_OFFSET, BIT_FIELD_OFFSET);
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, ARRAY_LENGTH_OFFSET);
+  ACCESSORS_PRIMITIVE_FIELD(ArrayLength, uint32_t, ARRAY_LENGTH_OFFSET,
+                            LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    // define BitField
-    static constexpr size_t ELEMENTS_KIND_BITS = 8;
-    static constexpr size_t SPACE_FALG_BITS = 8;
-    FIRST_BIT_FIELD(BitField, ElementsKind, ElementsKind, ELEMENTS_KIND_BITS);
-    NEXT_BIT_FIELD(BitField, SpaceFlag, RegionSpaceFlag, SPACE_FALG_BITS, ElementsKind);
+  // define BitField
+  static constexpr size_t ELEMENTS_KIND_BITS = 8;
+  static constexpr size_t SPACE_FALG_BITS = 8;
+  FIRST_BIT_FIELD(BitField, ElementsKind, ElementsKind, ELEMENTS_KIND_BITS);
+  NEXT_BIT_FIELD(BitField, SpaceFlag, RegionSpaceFlag, SPACE_FALG_BITS,
+                 ElementsKind);
 
-    DECL_DUMP()
+  DECL_DUMP()
 
-    DECL_VISIT_OBJECT(CACHED_HCLASS_OFFSET, BIT_FIELD_OFFSET);
+  DECL_VISIT_OBJECT(CACHED_HCLASS_OFFSET, BIT_FIELD_OFFSET);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JSARRAY_H
+#endif // ECMASCRIPT_JSARRAY_H

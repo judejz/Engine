@@ -22,11 +22,11 @@
 typedef struct HcfKeyPair HcfKeyPair;
 
 struct HcfKeyPair {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfPriKey *priKey;
+  HcfPriKey *priKey;
 
-    HcfPubKey *pubKey;
+  HcfPubKey *pubKey;
 };
 
 #endif

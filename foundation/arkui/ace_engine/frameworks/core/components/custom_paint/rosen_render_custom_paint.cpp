@@ -651,8 +651,7 @@ double RosenRenderCustomPaint::MeasureTextInner(const MeasureContext& context)
     txtStyle.fontStyle = ConvertTxtFontStyle(context.fontStyle);
     FontWeight fontWeightStr = StringUtils::StringToFontWeight(context.fontWeight);
     txtStyle.fontWeight = ConvertTxtFontWeight(fontWeightStr);
-    auto fontWeightValue = (static_cast<int32_t>(
-            ConvertTxtFontWeight(fontWeightStr)) + 1) * 100;
+    auto fontWeightValue = (static_cast<int32_t>(ConvertTxtFontWeight(fontWeightStr)) + 1) * 100;
     auto pipelineContext = PipelineBase::GetCurrentContextSafely();
     if (pipelineContext) {
         fontWeightValue = fontWeightValue * pipelineContext->GetFontWeightScale();
@@ -785,8 +784,7 @@ Size RosenRenderCustomPaint::MeasureTextSizeInner(const MeasureContext& context)
     txtStyle.font_weight = ConvertTxtFontWeight(fontWeightStr);
 #else
     txtStyle.fontWeight = ConvertTxtFontWeight(fontWeightStr);
-    auto fontWeightValue = (static_cast<int32_t>(
-            ConvertTxtFontWeight(fontWeightStr)) + 1) * 100;
+    auto fontWeightValue = (static_cast<int32_t>(ConvertTxtFontWeight(fontWeightStr)) + 1) * 100;
     auto pipelineContext = PipelineBase::GetCurrentContext();
     if (pipelineContext) {
         fontWeightValue = fontWeightValue * pipelineContext->GetFontWeightScale();
@@ -2248,8 +2246,8 @@ void RosenRenderCustomPaint::UpdatePaintShader(
                 RSShaderEffect::CreateRadialGradient(pts.at(1), gradient.GetOuterRadius(), colors, pos, mode);
         } else {
             RSMatrix matrix;
-            shaderEffect = RSShaderEffect::CreateTwoPointConical(pts.at(0), gradient.GetInnerRadius(), pts.at(1),
-                gradient.GetOuterRadius(), colors, pos, mode, &matrix);
+            shaderEffect = RSShaderEffect::CreateTwoPointConical(
+                pts.at(0), gradient.GetInnerRadius(), pts.at(1), gradient.GetOuterRadius(), colors, pos, mode, &matrix);
         }
     }
     if (pen != nullptr) {

@@ -17,24 +17,22 @@
 #include "emitter_log.h"
 
 namespace OHOS::EventsEmitter {
-    EventHandlerImpl::EventHandlerImpl(const std::shared_ptr<EventRunner>& runner): EventHandler(runner)
-    {
-        LOGI("EventHandlerImpl constructed");
-    }
-
-    EventHandlerImpl::~EventHandlerImpl()
-    {
-        LOGI("EventHandlerImpl de-constructed");
-    }
-
-    std::shared_ptr<EventHandlerImpl> EventHandlerImpl::GetEventHandler()
-    {
-        static auto runner = EventRunner::Create("OS_eventsEmtr");
-        if (runner.get() == nullptr) {
-            LOGE("failed to create EventRunner events_emitter");
-            return nullptr;
-        }
-        static auto instance = std::make_shared<EventHandlerImpl>(runner);
-        return instance;
-    }
+EventHandlerImpl::EventHandlerImpl(const std::shared_ptr<EventRunner> &runner)
+    : EventHandler(runner) {
+  LOGI("EventHandlerImpl constructed");
 }
+
+EventHandlerImpl::~EventHandlerImpl() {
+  LOGI("EventHandlerImpl de-constructed");
+}
+
+std::shared_ptr<EventHandlerImpl> EventHandlerImpl::GetEventHandler() {
+  static auto runner = EventRunner::Create("OS_eventsEmtr");
+  if (runner.get() == nullptr) {
+    LOGE("failed to create EventRunner events_emitter");
+    return nullptr;
+  }
+  static auto instance = std::make_shared<EventHandlerImpl>(runner);
+  return instance;
+}
+} // namespace OHOS::EventsEmitter

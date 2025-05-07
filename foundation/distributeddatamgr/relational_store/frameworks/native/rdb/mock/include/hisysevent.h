@@ -17,23 +17,21 @@
 
 namespace OHOS::HiviewDFX {
 
-inline void HiSysEventWrite(...)
-{
-}
+inline void HiSysEventWrite(...) {}
 
 class HiSysEvent {
 public:
-    class Domain {
-    public:
-        static constexpr char DISTRIBUTED_DATAMGR[] = "DISTDATAMGR";
-    };
+  class Domain {
+  public:
+    static constexpr char DISTRIBUTED_DATAMGR[] = "DISTDATAMGR";
+  };
 
-    enum EventType {
-        FAULT = 1,     // system fault event
-        STATISTIC = 2, // system statistic event
-        SECURITY = 3,  // system security event
-        BEHAVIOR = 4   // system behavior event
-    };
+  enum EventType {
+    FAULT = 1,     // system fault event
+    STATISTIC = 2, // system statistic event
+    SECURITY = 3,  // system security event
+    BEHAVIOR = 4   // system behavior event
+  };
 };
 } // namespace OHOS::HiviewDFX
 

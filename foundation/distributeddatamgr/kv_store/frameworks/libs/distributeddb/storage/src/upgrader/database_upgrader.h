@@ -19,8 +19,8 @@
 namespace DistributedDB {
 class DatabaseUpgrader {
 public:
-    virtual ~DatabaseUpgrader() {};
-    virtual int Upgrade() = 0;
+  virtual ~DatabaseUpgrader(){};
+  virtual int Upgrade() = 0;
 };
 } // namespace DistributedDB
 #endif // DATABASE_UPGRADER_H

@@ -22,17 +22,17 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsBoolean : public base::BuiltinsBase {
 public:
-    // ecma 19.3.1
-    static JSTaggedValue BooleanConstructor(EcmaRuntimeCallInfo *argv);
+  // ecma 19.3.1
+  static JSTaggedValue BooleanConstructor(EcmaRuntimeCallInfo *argv);
 
-    // ecma 19.3.3 abstract operation thisBooleanValue(value)
-    static JSTaggedValue ThisBooleanValue(JSThread *thread, JSTaggedValue value);
+  // ecma 19.3.3 abstract operation thisBooleanValue(value)
+  static JSTaggedValue ThisBooleanValue(JSThread *thread, JSTaggedValue value);
 
-    // ecma 19.3.3.2
-    static JSTaggedValue BooleanPrototypeToString(EcmaRuntimeCallInfo *argv);
+  // ecma 19.3.3.2
+  static JSTaggedValue BooleanPrototypeToString(EcmaRuntimeCallInfo *argv);
 
-    // ecma 19.3.3.3
-    static JSTaggedValue BooleanPrototypeValueOf(EcmaRuntimeCallInfo *argv);
+  // ecma 19.3.3.3
+  static JSTaggedValue BooleanPrototypeValueOf(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_BOOLEAN_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_BOOLEAN_H

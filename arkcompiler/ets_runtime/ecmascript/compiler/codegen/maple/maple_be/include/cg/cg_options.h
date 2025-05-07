@@ -133,6 +133,6 @@ extern maplecl::Option<uint32_t> funcAlignPow;
 extern maplecl::Option<bool> optimizedFrameLayout;
 extern maplecl::Option<bool> supportFuncSymbol;
 
-}  // namespace opts::cg
+} // namespace opts::cg
 
 #endif /* MAPLE_BE_INCLUDE_CG_OPTIONS_H */

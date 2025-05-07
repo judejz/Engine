@@ -19,26 +19,26 @@
 #include "cf_log.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
-#include "pub_key.h"
 #include "napi_key.h"
+#include "pub_key.h"
 
 namespace OHOS {
 namespace CertFramework {
 class NapiPubKey : public NapiKey {
 public:
-    explicit NapiPubKey(HcfPubKey *pubKey);
-    ~NapiPubKey() override;
+  explicit NapiPubKey(HcfPubKey *pubKey);
+  ~NapiPubKey() override;
 
-    HcfPubKey *GetPubKey();
-    napi_value ConvertToJsPubKey(napi_env env);
+  HcfPubKey *GetPubKey();
+  napi_value ConvertToJsPubKey(napi_env env);
 
-    static void DefinePubKeyJSClass(napi_env env);
-    static napi_value PubKeyConstructor(napi_env env, napi_callback_info info);
+  static void DefinePubKeyJSClass(napi_env env);
+  static napi_value PubKeyConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value JsGetEncoded(napi_env env, napi_callback_info info);
+  static napi_value JsGetEncoded(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 };
-}  // namespace CertFramework
-}  // namespace OHOS
+} // namespace CertFramework
+} // namespace OHOS
 #endif

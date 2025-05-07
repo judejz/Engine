@@ -34,6 +34,7 @@ public:
     static std::string Get(const std::string& key);
     static void Clear();
     static void Delete(const std::string& key);
+
 private:
     ACE_DISALLOW_COPY_AND_MOVE(StorageJni);
 

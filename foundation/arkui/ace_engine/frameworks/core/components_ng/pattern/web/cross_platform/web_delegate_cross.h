@@ -29,6 +29,7 @@
 namespace OHOS::Ace {
 class WebResourceRequsetImpl : public AceType {
     DECLARE_ACE_TYPE(WebResourceRequsetImpl, AceType);
+
 public:
     explicit WebResourceRequsetImpl(void* object) : object_(object) {}
     std::map<std::string, std::string> GetRequestHeader() const;
@@ -37,32 +38,38 @@ public:
     bool IsRequestGesture() const;
     bool IsMainFrame() const;
     bool IsRedirect() const;
+
 private:
     void* object_ = nullptr;
 };
 
 class WebOffsetImpl : public AceType {
     DECLARE_ACE_TYPE(WebOffsetImpl, AceType);
+
 public:
     explicit WebOffsetImpl(void* object) : object_(object) {}
     double GetX() const;
     double GetY() const;
+
 private:
     void* object_ = nullptr;
 };
 
 class WebScaleChangeImpl : public AceType {
     DECLARE_ACE_TYPE(WebScaleChangeImpl, AceType);
+
 public:
     explicit WebScaleChangeImpl(void* object) : object_(object) {}
     float GetNewScale() const;
     float GetOldScale() const;
+
 private:
     void* object_ = nullptr;
 };
 
 class WebResourceResponseImpl : public AceType {
     DECLARE_ACE_TYPE(WebResourceResponseImpl, AceType);
+
 public:
     explicit WebResourceResponseImpl(void* object) : object_(object) {}
     std::map<std::string, std::string> GetResponseHeader() const;
@@ -71,24 +78,28 @@ public:
     std::string GetMimeType() const;
     std::string GetReason() const;
     int GetStatusCode() const;
+
 private:
     void* object_ = nullptr;
 };
 
 class WebConsoleMessage : public AceType {
     DECLARE_ACE_TYPE(WebConsoleMessage, AceType);
+
 public:
     explicit WebConsoleMessage(void* object) : object_(object) {}
     std::string GetMessage() const;
     int GetMessageLevel() const;
     std::string GetSourceId() const;
     int GetLineNumber() const;
+
 private:
     void* object_ = nullptr;
 };
 
 class DialogResult : public Result {
     DECLARE_ACE_TYPE(DialogResult, Result);
+
 public:
     DialogResult(void* object, DialogEventType dialogEventType) : object_(object), dialogEventType_(dialogEventType)
     {
@@ -112,6 +123,7 @@ private:
 
 class WebAuthResult : public AuthResult {
     DECLARE_ACE_TYPE(WebAuthResult, AuthResult);
+
 public:
     explicit WebAuthResult(void* object) : object_(object)
     {
@@ -134,6 +146,7 @@ private:
 
 class WebCommonDialogImpl : public AceType {
     DECLARE_ACE_TYPE(WebCommonDialogImpl, AceType);
+
 public:
     explicit WebCommonDialogImpl(void* object) : object_(object) {}
     std::string GetUrl() const;
@@ -146,6 +159,7 @@ private:
 
 class PermissionRequestImpl : public WebPermissionRequest {
     DECLARE_ACE_TYPE(PermissionRequestImpl, WebPermissionRequest);
+
 public:
     explicit PermissionRequestImpl(void* object) : object_(object)
     {
@@ -174,6 +188,7 @@ private:
 
 class WebFileSelectorResult : public FileSelectorResult {
     DECLARE_ACE_TYPE(WebFileSelectorResult, FileSelectorResult);
+
 public:
     explicit WebFileSelectorResult(void* object) : object_(object)
     {
@@ -195,6 +210,7 @@ private:
 
 class WebFileChooserImpl : public AceType {
     DECLARE_ACE_TYPE(WebFileChooserImpl, AceType);
+
 public:
     explicit WebFileChooserImpl(void* object) : object_(object) {}
     std::string GetTitle() const;
@@ -209,6 +225,7 @@ private:
 
 class FileSelectorParam : public WebFileSelectorParam {
     DECLARE_ACE_TYPE(FileSelectorParam, AceType);
+
 public:
     FileSelectorParam(
         std::string title, int mode, std::string defaultFileName, std::vector<std::string> acceptType, bool isCapture)
@@ -247,6 +264,7 @@ private:
 
 class Geolocation : public WebGeolocation {
     DECLARE_ACE_TYPE(Geolocation, WebGeolocation);
+
 public:
     explicit Geolocation(void* object) : object_(object)
     {
@@ -267,6 +285,7 @@ private:
 
 class WebAuthRequestImpl : public AceType {
     DECLARE_ACE_TYPE(WebAuthRequestImpl, AceType);
+
 public:
     explicit WebAuthRequestImpl(void* object) : object_(object) {}
     std::string GetHost() const;
@@ -282,12 +301,14 @@ class WebGeolocationImpl : public AceType {
 public:
     explicit WebGeolocationImpl(void* object) : object_(object) {}
     std::string GetOrigin() const;
+
 private:
     void* object_ = nullptr;
 };
 
 class WebDownloadResponseImpl : public AceType {
     DECLARE_ACE_TYPE(WebDownloadResponseImpl, AceType);
+
 public:
     explicit WebDownloadResponseImpl(void* object) : object_(object) {}
     std::string GetUrl() const;
@@ -302,17 +323,19 @@ private:
 
 class WebResourceErrorImpl : public AceType {
     DECLARE_ACE_TYPE(WebResourceErrorImpl, AceType);
+
 public:
     explicit WebResourceErrorImpl(void* object) : object_(object) {}
     std::string GetErrorInfo() const;
     int GetErrorCode() const;
+
 private:
     void* object_ = nullptr;
 };
 
-class WebDelegateCross : public WebDelegateInterface,
-                         public WebResource {
+class WebDelegateCross : public WebDelegateInterface, public WebResource {
     DECLARE_ACE_TYPE(WebDelegateCross, WebResource);
+
 public:
     using CreatedCallback = std::function<void()>;
     using ReleasedCallback = std::function<void(bool)>;
@@ -331,8 +354,8 @@ public:
         : WebResource(type, context, std::move(onError)), context_(context), instanceId_(Container::CurrentId())
     {}
 
-    void CreatePlatformResource(const Size& size, const Offset& position,
-        const WeakPtr<NG::PipelineContext>& context) override;
+    void CreatePlatformResource(
+        const Size& size, const Offset& position, const WeakPtr<NG::PipelineContext>& context) override;
     void SetNGWebPattern(const RefPtr<NG::WebPattern>& webPattern) override
     {
         webPattern_ = webPattern;
@@ -406,6 +429,7 @@ public:
     bool LoadDataWithRichText() override;
 
     void SetBoundsOrResize(const Size& drawSize, const Offset& offset) override;
+
 private:
     void ReleasePlatformResource();
     void CreatePluginResource(const Size& size, const Offset& position, const WeakPtr<NG::PipelineContext>& context);

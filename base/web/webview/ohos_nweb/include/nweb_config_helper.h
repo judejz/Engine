@@ -18,33 +18,33 @@
 
 #include "libxml/parser.h"
 #include "libxml/tree.h"
-#include "nweb_init_params.h"
 #include "nweb_helper.h"
+#include "nweb_init_params.h"
 namespace OHOS::NWeb {
 
 class OHOS_NWEB_EXPORT NWebConfigHelper {
 public:
-    static NWebConfigHelper &Instance();
+    static NWebConfigHelper& Instance();
     ~NWebConfigHelper() = default;
 
     void ParseConfig(std::shared_ptr<NWebEngineInitArgsImpl> initArgs);
     void ReadConfigIfNeeded();
-    std::string ParsePerfConfig(const std::string &configNodeName, const std::string &argsNodeName);
+    std::string ParsePerfConfig(const std::string& configNodeName, const std::string& argsNodeName);
     std::vector<FrameRateSetting> GetPerfConfig(const std::string& settingName);
 
 private:
     NWebConfigHelper() = default;
-    std::string GetConfigPath(const std::string &configFileName);
+    std::string GetConfigPath(const std::string& configFileName);
     void ParseNWebLTPOConfig(xmlNodePtr nodePtr);
-    void ReadConfig(const xmlNodePtr &rootPtr, std::shared_ptr<NWebEngineInitArgsImpl> initArgs);
-    xmlNodePtr GetChildrenNode(xmlNodePtr NodePtr, const std::string &childrenNodeName);
+    void ReadConfig(const xmlNodePtr& rootPtr, std::shared_ptr<NWebEngineInitArgsImpl> initArgs);
+    xmlNodePtr GetChildrenNode(xmlNodePtr NodePtr, const std::string& childrenNodeName);
     void ParsePerfConfig(xmlNodePtr NodePtr);
-    void ParseWebConfigXml(const std::string &configFilePath, std::shared_ptr<NWebEngineInitArgsImpl> initArgs);
-    void WriteConfigValueToSysPara(const std::string &configName, const std::string &value);
-    void ParseDeleteConfig(const xmlNodePtr &rootPtr, std::shared_ptr<NWebEngineInitArgsImpl> initArgs);
+    void ParseWebConfigXml(const std::string& configFilePath, std::shared_ptr<NWebEngineInitArgsImpl> initArgs);
+    void WriteConfigValueToSysPara(const std::string& configName, const std::string& value);
+    void ParseDeleteConfig(const xmlNodePtr& rootPtr, std::shared_ptr<NWebEngineInitArgsImpl> initArgs);
     std::map<std::string, std::string> perfConfig_;
     std::map<std::string, std::vector<FrameRateSetting>> ltpoConfig_;
 };
-} // namespace OHOS
+} // namespace OHOS::NWeb
 
 #endif // NWEB_CONFIG_HELPER_H

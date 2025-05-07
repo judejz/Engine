@@ -20,21 +20,21 @@ namespace OHOS::ImagePlugin {
 using namespace std;
 
 vector<PixelFmt> g_pixelFmtTable = {
-    {GRAPHIC_PIXEL_FMT_YCBCR_420_SP,    "NV12"},
-    {GRAPHIC_PIXEL_FMT_YCRCB_420_SP,    "NV21"},
-    {GRAPHIC_PIXEL_FMT_YCBCR_P010,      "NV12_10bit"},
-    {GRAPHIC_PIXEL_FMT_YCRCB_P010,      "NV21_10bit"},
+    {GRAPHIC_PIXEL_FMT_YCBCR_420_SP, "NV12"},
+    {GRAPHIC_PIXEL_FMT_YCRCB_420_SP, "NV21"},
+    {GRAPHIC_PIXEL_FMT_YCBCR_P010, "NV12_10bit"},
+    {GRAPHIC_PIXEL_FMT_YCRCB_P010, "NV21_10bit"},
 };
 
-std::optional<PixelFmt> TypeConverter::GraphicFmtToFmt(GraphicPixelFormat format)
-{
-    auto it = find_if(g_pixelFmtTable.begin(), g_pixelFmtTable.end(), [format](const PixelFmt& p) {
-        return p.graphicFmt == format;
-    });
-    if (it != g_pixelFmtTable.end()) {
-        return *it;
-    }
-    LOGW("unknown GraphicPixelFormat %{public}d", format);
-    return nullopt;
+std::optional<PixelFmt>
+TypeConverter::GraphicFmtToFmt(GraphicPixelFormat format) {
+  auto it =
+      find_if(g_pixelFmtTable.begin(), g_pixelFmtTable.end(),
+              [format](const PixelFmt &p) { return p.graphicFmt == format; });
+  if (it != g_pixelFmtTable.end()) {
+    return *it;
+  }
+  LOGW("unknown GraphicPixelFormat %{public}d", format);
+  return nullopt;
 }
 } // namespace OHOS::ImagePlugin

@@ -70,8 +70,8 @@ public:
      * @param families  A family vector for selecting fonts from FontProviders
      * @return          FontCollection from selected fonts
      */
-    std::shared_ptr<FontCollection> GenerateFontCollection(
-        const std::vector<std::string>& families) const noexcept(true);
+    std::shared_ptr<FontCollection> GenerateFontCollection(const std::vector<std::string>& families) const
+        noexcept(true);
 
     void Clear()
     {

@@ -32,8 +32,8 @@ public:
     RSScreenModeInfo(const RSScreenModeInfo& other);
     RSScreenModeInfo& operator=(const RSScreenModeInfo& other);
 
-    bool Marshalling(Parcel &parcel) const override;
-    static RSScreenModeInfo *Unmarshalling(Parcel &parcel);
+    bool Marshalling(Parcel& parcel) const override;
+    static RSScreenModeInfo* Unmarshalling(Parcel& parcel);
 
     int32_t GetScreenWidth() const;
     int32_t GetScreenHeight() const;

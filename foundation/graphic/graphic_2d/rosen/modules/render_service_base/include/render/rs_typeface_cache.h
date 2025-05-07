@@ -17,12 +17,12 @@
 #define RENDER_SERVICE_CLIENT_CORE_RENDER_RS_TYPEFACE_CACHE_H
 
 #include <cstdint>
-#include <unordered_map>
 #include <list>
-#include "text/typeface.h"
+#include <unordered_map>
 
 #include "memory/rs_dfx_string.h"
 #include "memory/rs_memory_track.h"
+#include "text/typeface.h"
 
 namespace OHOS {
 
@@ -34,14 +34,14 @@ public:
     static pid_t GetTypefacePid(uint64_t globalUniqueId);
     static uint32_t GetTypefaceId(uint64_t globalUniqueId);
     /**
-      * Calculate unique id by combining process id and local unique id
-      * uniqueId = pid(high 32bit) | typefaceId(low 32bit)
-      */
+     * Calculate unique id by combining process id and local unique id
+     * uniqueId = pid(high 32bit) | typefaceId(low 32bit)
+     */
     static uint64_t GenGlobalUniqueId(uint32_t typefaceId);
     /**
-      * Checks if the given hash exists in the cache already
-      * provided by someone else. If so, increases ref count to reduce registration cost.
-      */
+     * Checks if the given hash exists in the cache already
+     * provided by someone else. If so, increases ref count to reduce registration cost.
+     */
     bool HasTypeface(uint64_t globalUniqueId, uint32_t hash);
     void CacheDrawingTypeface(uint64_t globalUniqueId, std::shared_ptr<Drawing::Typeface> typeface);
     std::shared_ptr<Drawing::Typeface> GetDrawingTypefaceCache(uint64_t globalUniqueId) const;

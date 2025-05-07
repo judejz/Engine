@@ -33,6 +33,7 @@ public:
     void PaintStickyItem(RenderContext& context, const Offset& offset);
 
     void SyncGeometryProperties() override;
+
 private:
 };
 

@@ -25,33 +25,30 @@
 namespace panda::ecmascript::tooling {
 class PageImpl final {
 public:
-    PageImpl() = default;
-    ~PageImpl() = default;
+  PageImpl() = default;
+  ~PageImpl() = default;
 
-    class DispatcherImpl final : public DispatcherBase {
-    public:
-        DispatcherImpl(ProtocolChannel *channel, std::unique_ptr<PageImpl> page)
-            : DispatcherBase(channel), page_(std::move(page)) {}
-        ~DispatcherImpl() override = default;
-        void GetNavigationHistory(const DispatchRequest &request);
-        void Dispatch(const DispatchRequest &request) override;
+  class DispatcherImpl final : public DispatcherBase {
+  public:
+    DispatcherImpl(ProtocolChannel *channel, std::unique_ptr<PageImpl> page)
+        : DispatcherBase(channel), page_(std::move(page)) {}
+    ~DispatcherImpl() override = default;
+    void GetNavigationHistory(const DispatchRequest &request);
+    void Dispatch(const DispatchRequest &request) override;
 
-        enum class Method {
-            GET_NAVIGATION_HISTORY,
-            UNKNOWN
-        };
-        Method GetMethodEnum(const std::string& method);
+    enum class Method { GET_NAVIGATION_HISTORY, UNKNOWN };
+    Method GetMethodEnum(const std::string &method);
 
-    private:
-        NO_COPY_SEMANTIC(DispatcherImpl);
-        NO_MOVE_SEMANTIC(DispatcherImpl);
+  private:
+    NO_COPY_SEMANTIC(DispatcherImpl);
+    NO_MOVE_SEMANTIC(DispatcherImpl);
 
-        std::unique_ptr<PageImpl> page_ {};
-    };
+    std::unique_ptr<PageImpl> page_{};
+  };
 
 private:
-    NO_COPY_SEMANTIC(PageImpl);
-    NO_MOVE_SEMANTIC(PageImpl);
+  NO_COPY_SEMANTIC(PageImpl);
+  NO_MOVE_SEMANTIC(PageImpl);
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 #endif

@@ -17,10 +17,10 @@
 #include <cstddef>
 #include <cstdint>
 #include <map>
-#include <unordered_map>
 #include <regex>
 #include <string>
-#include "securec.h"
+#include <unordered_map>
+
 #include "drawable_descriptor.h"
 #include "frame_information.h"
 #include "native_node.h"
@@ -28,6 +28,7 @@
 #include "node_extened.h"
 #include "node_model.h"
 #include "node_transition.h"
+#include "securec.h"
 #include "styled_string.h"
 #include "waterflow_section_option.h"
 
@@ -122,7 +123,7 @@ constexpr int32_t PROGRESS_TYPE_SCALE = 3;
 constexpr int32_t PROGRESS_TYPE_MOON = 7;
 constexpr int32_t PROGRESS_TYPE_CAPSULE = 9;
 const std::vector<int32_t> PROGRESS_TYPE_ARRAY = { PROGRESS_TYPE_LINEAR, PROGRESS_TYPE_RING, PROGRESS_TYPE_MOON,
-    PROGRESS_TYPE_SCALE, PROGRESS_TYPE_CAPSULE};
+    PROGRESS_TYPE_SCALE, PROGRESS_TYPE_CAPSULE };
 constexpr int32_t OBJECT_FIT_FILL = 0;
 constexpr int32_t OBJECT_FIT_CONTAIN = 1;
 constexpr int32_t OBJECT_FIT_COVER = 2;
@@ -138,10 +139,9 @@ constexpr int32_t OBJECT_FIT_NONE_ALIGN_END = 12;
 constexpr int32_t OBJECT_FIT_NONE_ALIGN_BOTTOM_START = 13;
 constexpr int32_t OBJECT_FIT_NONE_ALIGN_BOTTOM = 14;
 constexpr int32_t OBJECT_FIT_NONE_ALIGN_BOTTOM_END = 15;
-const std::vector<int32_t> OBJECT_FIT_ARRAY = { OBJECT_FIT_CONTAIN, OBJECT_FIT_COVER, OBJECT_FIT_AUTO,
-    OBJECT_FIT_FILL, OBJECT_FIT_SCALE_DOWN, OBJECT_FIT_NONE,
-    OBJECT_FIT_NONE_ALIGN_TOP_START, OBJECT_FIT_NONE_ALIGN_TOP, OBJECT_FIT_NONE_ALIGN_TOP_END,
-    OBJECT_FIT_NONE_ALIGN_START, OBJECT_FIT_NONE_ALIGN_CENTER, OBJECT_FIT_NONE_ALIGN_END,
+const std::vector<int32_t> OBJECT_FIT_ARRAY = { OBJECT_FIT_CONTAIN, OBJECT_FIT_COVER, OBJECT_FIT_AUTO, OBJECT_FIT_FILL,
+    OBJECT_FIT_SCALE_DOWN, OBJECT_FIT_NONE, OBJECT_FIT_NONE_ALIGN_TOP_START, OBJECT_FIT_NONE_ALIGN_TOP,
+    OBJECT_FIT_NONE_ALIGN_TOP_END, OBJECT_FIT_NONE_ALIGN_START, OBJECT_FIT_NONE_ALIGN_CENTER, OBJECT_FIT_NONE_ALIGN_END,
     OBJECT_FIT_NONE_ALIGN_BOTTOM_START, OBJECT_FIT_NONE_ALIGN_BOTTOM, OBJECT_FIT_NONE_ALIGN_BOTTOM_END };
 constexpr int32_t IMAGE_SPAN_ALIGNMENT_BASELINE = 4;
 constexpr int32_t IMAGE_SPAN_ALIGNMENT_BOTTOM = 3;
@@ -512,7 +512,7 @@ bool IsValidDate(uint32_t year, uint32_t month, uint32_t day)
     if (month < NUM_1 || month > NUM_12) {
         return false;
     }
-    uint32_t daysInMonth[] = { 31, IsLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    uint32_t daysInMonth[] = { 31, IsLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
     if (day < 1 || day > daysInMonth[month - 1]) {
         return false;
     }
@@ -618,8 +618,7 @@ bool CheckAttributeIsCheckboxShape(int32_t value)
 bool CheckAttributeIsListItemAlign(int32_t value)
 {
     int32_t minEnumValue = static_cast<int32_t>(ArkUI_ListItemAlignment::ARKUI_LIST_ITEM_ALIGNMENT_START);
-    int32_t maxEnumValue =
-        static_cast<int32_t>(ArkUI_ListItemAlignment::ARKUI_LIST_ITEM_ALIGNMENT_END);
+    int32_t maxEnumValue = static_cast<int32_t>(ArkUI_ListItemAlignment::ARKUI_LIST_ITEM_ALIGNMENT_END);
     return value >= minEnumValue && value <= maxEnumValue;
 }
 
@@ -643,8 +642,7 @@ bool CheckAttributeIsChainStyle(int32_t value)
 bool CheckAttributeIsAxis(int32_t value)
 {
     int32_t minEnumValue = static_cast<int32_t>(ArkUI_Axis::ARKUI_AXIS_VERTICAL);
-    int32_t maxEnumValue =
-        static_cast<int32_t>(ArkUI_Axis::ARKUI_AXIS_HORIZONTAL);
+    int32_t maxEnumValue = static_cast<int32_t>(ArkUI_Axis::ARKUI_AXIS_HORIZONTAL);
     return value >= minEnumValue && value <= maxEnumValue;
 }
 
@@ -962,8 +960,7 @@ int32_t SetPadding(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
         fullImpl->getNodeModifiers()->getTextAreaModifier()->setTextAreaPadding(
             node->uiNodeHandle, &top, &right, &bottom, &left);
     } else {
-        fullImpl->getNodeModifiers()->getCommonModifier()->setPadding(
-            node->uiNodeHandle, &top, &right, &bottom, &left);
+        fullImpl->getNodeModifiers()->getCommonModifier()->setPadding(node->uiNodeHandle, &top, &right, &bottom, &left);
     }
     return ERROR_CODE_NO_ERROR;
 }
@@ -1320,7 +1317,7 @@ int32_t SetLinearGradient(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item
     if (item->object == nullptr) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    //save direction value in node;
+    // save direction value in node;
     node->linearGradientDirection = item->value[NUM_1].i32;
     auto* fullImpl = GetFullImpl();
     const ArkUI_ColorStop* colorStop = reinterpret_cast<ArkUI_ColorStop*>(item->object);
@@ -1334,10 +1331,10 @@ int32_t SetLinearGradient(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item
 
     auto isCustomDirection = item->value[NUM_1].i32 == static_cast<ArkUI_Int32>(ARKUI_LINEAR_GRADIENT_DIRECTION_CUSTOM);
     ArkUIInt32orFloat32 values[NUM_4] = {
-        {.i32 = static_cast<ArkUI_Int32>(isCustomDirection)}, //angleHasValue
-        {.f32 = item->value[NUM_0].f32}, //angleValue
-        {.i32 = item->value[NUM_1].i32}, //directionValue
-        {.i32 = item->value[NUM_2].i32}  //repeating
+        { .i32 = static_cast<ArkUI_Int32>(isCustomDirection) }, // angleHasValue
+        { .f32 = item->value[NUM_0].f32 },                      // angleValue
+        { .i32 = item->value[NUM_1].i32 },                      // directionValue
+        { .i32 = item->value[NUM_2].i32 }                       // repeating
     };
 
     fullImpl->getNodeModifiers()->getCommonModifier()->setLinearGradient(
@@ -1347,21 +1344,21 @@ int32_t SetLinearGradient(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item
 
 const ArkUI_AttributeItem* GetLinearGradient(ArkUI_NodeHandle node)
 {
-    //default size 3
+    // default size 3
     ArkUI_Float32 values[NUM_3];
-    //default size 10
+    // default size 10
     ArkUI_Uint32 colors[NUM_10];
-    //default size 10
+    // default size 10
     ArkUI_Float32 stops[NUM_10];
     auto resultValue = GetFullImpl()->getNodeModifiers()->getCommonModifier()->getLinearGradient(
         node->uiNodeHandle, &values, &colors, &stops);
-    //angle
+    // angle
     g_numberValues[0].f32 = values[0];
-    //direction
+    // direction
     g_numberValues[1].i32 = node->linearGradientDirection > -1 ? node->linearGradientDirection : values[1];
-    //repeated
+    // repeated
     g_numberValues[2].i32 = values[2];
-    //size
+    // size
     g_attributeItem.size = NUM_3;
     if (resultValue < NUM_1) {
         return &g_attributeItem;
@@ -2050,7 +2047,7 @@ int32_t SetShadow(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    ArkUIInt32orFloat32 shadows[NUM_1] = { {.i32 = ArkUI_ShadowStyle::ARKUI_SHADOW_STYLE_OUTER_DEFAULT_XS} };
+    ArkUIInt32orFloat32 shadows[NUM_1] = { { .i32 = ArkUI_ShadowStyle::ARKUI_SHADOW_STYLE_OUTER_DEFAULT_XS } };
     shadows[NUM_0].i32 = item->value[0].i32;
     fullImpl->getNodeModifiers()->getCommonModifier()->setBackShadow(node->uiNodeHandle, shadows, ALLOW_SIZE_1);
     return ERROR_CODE_NO_ERROR;
@@ -2218,8 +2215,8 @@ int32_t SetAccessibilityLevel(ArkUI_NodeHandle node, const ArkUI_AttributeItem* 
 
 const ArkUI_AttributeItem* GetAccessibilityLevel(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getCommonModifier()->getAccessibilityLevel(
-        node->uiNodeHandle);
+    auto resultValue =
+        GetFullImpl()->getNodeModifiers()->getCommonModifier()->getAccessibilityLevel(node->uiNodeHandle);
     std::string levelString(resultValue);
     g_numberValues[0].i32 = ACCESSIBILITY_LEVEL_MAP[levelString];
     return &g_attributeItem;
@@ -2266,8 +2263,7 @@ int32_t SetAccessibilityActions(ArkUI_NodeHandle node, const ArkUI_AttributeItem
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getCommonModifier()->setAccessibilityActions(
-        node->uiNodeHandle, item->value[0].u32);
+    fullImpl->getNodeModifiers()->getCommonModifier()->setAccessibilityActions(node->uiNodeHandle, item->value[0].u32);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -2280,8 +2276,8 @@ void ResetAccessibilityActions(ArkUI_NodeHandle node)
 const ArkUI_AttributeItem* GetAccessibilityActions(ArkUI_NodeHandle node)
 {
     auto* fullImpl = GetFullImpl();
-    g_numberValues[0].u32 = fullImpl->getNodeModifiers()->getCommonModifier()->getAccessibilityActions(
-        node->uiNodeHandle);
+    g_numberValues[0].u32 =
+        fullImpl->getNodeModifiers()->getCommonModifier()->getAccessibilityActions(node->uiNodeHandle);
     g_attributeItem.size = REQUIRED_ONE_PARAM;
     return &g_attributeItem;
 }
@@ -2297,8 +2293,7 @@ int32_t SetAccessibilityRole(ArkUI_NodeHandle node, const ArkUI_AttributeItem* i
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getCommonModifier()->setAccessibilityRole(
-        node->uiNodeHandle, nodeTypeString.c_str());
+    fullImpl->getNodeModifiers()->getCommonModifier()->setAccessibilityRole(node->uiNodeHandle, nodeTypeString.c_str());
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -2311,8 +2306,8 @@ void ResetAccessibilityRole(ArkUI_NodeHandle node)
 const ArkUI_AttributeItem* GetAccessibilityRole(ArkUI_NodeHandle node)
 {
     auto* fullImpl = GetFullImpl();
-    std::string nodeTypeString = fullImpl->getNodeModifiers()->getCommonModifier()->getAccessibilityRole(
-        node->uiNodeHandle);
+    std::string nodeTypeString =
+        fullImpl->getNodeModifiers()->getCommonModifier()->getAccessibilityRole(node->uiNodeHandle);
     g_numberValues[0].u32 = static_cast<uint32_t>(UnConvertAccessibilityRole(nodeTypeString));
     g_attributeItem.size = REQUIRED_ONE_PARAM;
     return &g_attributeItem;
@@ -2370,7 +2365,7 @@ const ArkUI_AttributeItem* GetResponseRegion(ArkUI_NodeHandle node)
     for (int i = 0; i < valueSize; i++) {
         g_numberValues[i].f32 = values[i];
     }
-    
+
     g_attributeItem.size = valueSize;
     return &g_attributeItem;
 }
@@ -2420,15 +2415,15 @@ const ArkUI_AttributeItem* GetOverlay(ArkUI_NodeHandle node)
 {
     ArkUIOverlayOptions options;
     ArkUI_Int32 unit = GetDefaultUnit(node, UNIT_VP);
-    auto contentStr = GetFullImpl()->getNodeModifiers()->getCommonModifier()->getOverlay(
-        node->uiNodeHandle, &options, unit);
+    auto contentStr =
+        GetFullImpl()->getNodeModifiers()->getCommonModifier()->getOverlay(node->uiNodeHandle, &options, unit);
     g_attributeItem.string = contentStr;
     int index = 0;
-    //index 0 : align
+    // index 0 : align
     g_numberValues[index++].i32 = options.align;
-    //index 1 : offset x
+    // index 1 : offset x
     g_numberValues[index++].f32 = options.x;
-    //index 2 : offset y
+    // index 2 : offset y
     g_numberValues[index++].f32 = options.y;
     g_attributeItem.size = index;
     return &g_attributeItem;
@@ -2468,8 +2463,8 @@ const ArkUI_AttributeItem* GetBackgroundImagePosition(ArkUI_NodeHandle node)
     auto fullImpl = GetFullImpl();
     ArkUIPositionOptions positionOption = { 0.0f, 0.0f };
     ArkUI_Int32 unit = GetDefaultUnit(node, UNIT_PX);
-    fullImpl->getNodeModifiers()->getCommonModifier()->getBackgroundImagePosition(node->uiNodeHandle,
-        &positionOption, unit);
+    fullImpl->getNodeModifiers()->getCommonModifier()->getBackgroundImagePosition(
+        node->uiNodeHandle, &positionOption, unit);
     g_numberValues[NUM_0].f32 = positionOption.x;
     g_numberValues[NUM_1].f32 = positionOption.y;
     g_attributeItem.size = NUM_2;
@@ -2494,20 +2489,13 @@ int32_t SetSweepGradient(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
         colors[i * NUM_3 + NUM_2].f32 = colorStop->stops[i];
     }
     int32_t unit = GetDefaultUnit(node, UNIT_VP);
-    ArkUIInt32orFloat32 values[NUM_13] = {
-        {.i32 = static_cast<ArkUI_Int32>(false)},
-        {.f32 = static_cast<ArkUI_Float32>(DEFAULT_X)},
-        {.i32 = static_cast<ArkUI_Int32>(unit)},
-        {.i32 = static_cast<ArkUI_Int32>(false)},
-        {.f32 = static_cast<ArkUI_Float32>(DEFAULT_Y)},
-        {.i32 = static_cast<ArkUI_Int32>(unit)},
-        {.i32 = static_cast<ArkUI_Int32>(false)},
-        {.f32 = static_cast<ArkUI_Float32>(NUM_0)},
-        {.i32 = static_cast<ArkUI_Int32>(false)},
-        {.f32 = static_cast<ArkUI_Float32>(NUM_0)},
-        {.i32 = static_cast<ArkUI_Int32>(false)},
-        {.f32 = static_cast<ArkUI_Float32>(NUM_0)},
-        {.i32 = static_cast<ArkUI_Int32>(false)}};
+    ArkUIInt32orFloat32 values[NUM_13] = { { .i32 = static_cast<ArkUI_Int32>(false) },
+        { .f32 = static_cast<ArkUI_Float32>(DEFAULT_X) }, { .i32 = static_cast<ArkUI_Int32>(unit) },
+        { .i32 = static_cast<ArkUI_Int32>(false) }, { .f32 = static_cast<ArkUI_Float32>(DEFAULT_Y) },
+        { .i32 = static_cast<ArkUI_Int32>(unit) }, { .i32 = static_cast<ArkUI_Int32>(false) },
+        { .f32 = static_cast<ArkUI_Float32>(NUM_0) }, { .i32 = static_cast<ArkUI_Int32>(false) },
+        { .f32 = static_cast<ArkUI_Float32>(NUM_0) }, { .i32 = static_cast<ArkUI_Int32>(false) },
+        { .f32 = static_cast<ArkUI_Float32>(NUM_0) }, { .i32 = static_cast<ArkUI_Int32>(false) } };
 
     if (item->size > NUM_0) {
         values[NUM_0].i32 = static_cast<ArkUI_Int32>(true);
@@ -2549,28 +2537,28 @@ void ResetSweepGradient(ArkUI_NodeHandle node)
 
 const ArkUI_AttributeItem* GetSweepGradient(ArkUI_NodeHandle node)
 {
-    //default size 6
+    // default size 6
     ArkUI_Float32 values[NUM_6];
-    //default size 10
+    // default size 10
     ArkUI_Uint32 colors[NUM_10];
-    //default size 10
+    // default size 10
     ArkUI_Float32 stops[NUM_10];
     ArkUI_Int32 unit = GetDefaultUnit(node, UNIT_VP);
     auto resultValue = GetFullImpl()->getNodeModifiers()->getCommonModifier()->getSweepGradient(
         node->uiNodeHandle, &values, &colors, &stops, unit);
-    //centerX
+    // centerX
     g_numberValues[NUM_0].f32 = values[NUM_0];
-    //centerY
+    // centerY
     g_numberValues[NUM_1].f32 = values[NUM_1];
-    //startAngle
+    // startAngle
     g_numberValues[NUM_2].f32 = values[NUM_2];
-    //endAngle
+    // endAngle
     g_numberValues[NUM_3].f32 = values[NUM_3];
-    //rotation
+    // rotation
     g_numberValues[NUM_4].f32 = values[NUM_4];
-    //repeating
+    // repeating
     g_numberValues[NUM_5].i32 = values[NUM_5];
-    //size
+    // size
     g_attributeItem.size = NUM_6;
     if (resultValue < NUM_1) {
         return &g_attributeItem;
@@ -2608,18 +2596,12 @@ int32_t SetRadialGradient(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item
         colors[i * NUM_3 + NUM_2].f32 = colorStop->stops[i];
     }
     int32_t unit = GetDefaultUnit(node, UNIT_VP);
-    ArkUIInt32orFloat32 values[NUM_10] = {
-        {.i32 = static_cast<ArkUI_Int32>(false) },
-        {.f32 = static_cast<ArkUI_Float32>(DEFAULT_X) },
-        {.i32 = static_cast<ArkUI_Float32>(unit) },
-        {.i32 = static_cast<ArkUI_Int32>(false) },
-        {.f32 = static_cast<ArkUI_Float32>(DEFAULT_Y) },
-        {.i32 = static_cast<ArkUI_Float32>(unit) },
-        {.i32 = static_cast<ArkUI_Int32>(false) },
-        {.f32 = static_cast<ArkUI_Float32>(NUM_0) },
-        {.i32 = static_cast<ArkUI_Float32>(unit) },
-        {.i32 = static_cast<ArkUI_Int32>(false) }
-    };
+    ArkUIInt32orFloat32 values[NUM_10] = { { .i32 = static_cast<ArkUI_Int32>(false) },
+        { .f32 = static_cast<ArkUI_Float32>(DEFAULT_X) }, { .i32 = static_cast<ArkUI_Float32>(unit) },
+        { .i32 = static_cast<ArkUI_Int32>(false) }, { .f32 = static_cast<ArkUI_Float32>(DEFAULT_Y) },
+        { .i32 = static_cast<ArkUI_Float32>(unit) }, { .i32 = static_cast<ArkUI_Int32>(false) },
+        { .f32 = static_cast<ArkUI_Float32>(NUM_0) }, { .i32 = static_cast<ArkUI_Float32>(unit) },
+        { .i32 = static_cast<ArkUI_Int32>(false) } };
 
     if (item->size > NUM_0) {
         values[NUM_0].i32 = static_cast<ArkUI_Int32>(true);
@@ -2650,25 +2632,25 @@ void ResetRadialGradient(ArkUI_NodeHandle node)
 
 const ArkUI_AttributeItem* GetRadialGradient(ArkUI_NodeHandle node)
 {
-    //default size 4
+    // default size 4
     ArkUI_Float32 values[NUM_4];
-    //default size 10
+    // default size 10
     ArkUI_Uint32 colors[NUM_10];
-    //default size 10
+    // default size 10
     ArkUI_Float32 stops[NUM_10];
 
     ArkUI_Int32 unit = GetDefaultUnit(node, UNIT_VP);
     auto resultValue = GetFullImpl()->getNodeModifiers()->getCommonModifier()->getRadialGradient(
         node->uiNodeHandle, &values, &colors, &stops, unit);
-    //centerX
+    // centerX
     g_numberValues[NUM_0].f32 = values[NUM_0];
-    //centerY
+    // centerY
     g_numberValues[NUM_1].f32 = values[NUM_1];
-    //radius
+    // radius
     g_numberValues[NUM_2].f32 = values[NUM_2];
-    //repeating
+    // repeating
     g_numberValues[NUM_3].i32 = values[NUM_3];
-    //size
+    // size
     g_attributeItem.size = NUM_3;
     if (resultValue < NUM_1) {
         return &g_attributeItem;
@@ -2806,7 +2788,7 @@ const ArkUI_AttributeItem* GetMask(ArkUI_NodeHandle node)
             break;
     }
     if (!InRegion(static_cast<ArkUI_Int32>(ArkUI_MaskType::ARKUI_MASK_TYPE_RECTANGLE),
-        static_cast<ArkUI_Int32>(ArkUI_MaskType::ARKUI_MASK_TYPE_PATH), g_numberValues[NUM_3].i32)) {
+            static_cast<ArkUI_Int32>(ArkUI_MaskType::ARKUI_MASK_TYPE_PATH), g_numberValues[NUM_3].i32)) {
         return nullptr;
     }
 
@@ -3165,8 +3147,7 @@ int32_t SetNeedFocus(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     if (item->size == 0 || !CheckAttributeIsBool(item->value[0].i32)) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    GetFullImpl()->getNodeModifiers()->getCommonModifier()->setNeedFocus(
-        node->uiNodeHandle, item->value[0].i32);
+    GetFullImpl()->getNodeModifiers()->getCommonModifier()->setNeedFocus(node->uiNodeHandle, item->value[0].i32);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -3270,8 +3251,7 @@ int32_t SetOutlineWidth(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 void ResetOutlineWidth(ArkUI_NodeHandle node)
 {
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getCommonModifier()->setOutlineWidthFloat(node->uiNodeHandle,
-        0.0f, 0.0f, 0.0f, 0.0f);
+    fullImpl->getNodeModifiers()->getCommonModifier()->setOutlineWidthFloat(node->uiNodeHandle, 0.0f, 0.0f, 0.0f, 0.0f);
 }
 
 const ArkUI_AttributeItem* GetOutlineWidth(ArkUI_NodeHandle node)
@@ -3304,8 +3284,8 @@ int32_t SetGeometryTransition(ArkUI_NodeHandle node, const ArkUI_AttributeItem* 
     options.hierarchyStrategy = static_cast<int32_t>(TransitionHierarchyStrategy::ADAPTIVE);
 
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getCommonModifier()->setGeometryTransition(node->uiNodeHandle, item->string,
-        &options);
+    fullImpl->getNodeModifiers()->getCommonModifier()->setGeometryTransition(
+        node->uiNodeHandle, item->string, &options);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -3336,7 +3316,7 @@ int32_t SetChainMode(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    //index 0 direction  index 1 style
+    // index 0 direction  index 1 style
     fullImpl->getNodeModifiers()->getCommonModifier()->setChainStyle(
         node->uiNodeHandle, item->value[0].i32, item->value[1].i32);
     return ERROR_CODE_NO_ERROR;
@@ -3350,15 +3330,15 @@ void ResetChainMode(ArkUI_NodeHandle node)
 
 const ArkUI_AttributeItem* GetChainMode(ArkUI_NodeHandle node)
 {
-    //size = 2; direction and style
+    // size = 2; direction and style
     ArkUI_Int32 values[ALLOW_SIZE_2];
     GetFullImpl()->getNodeModifiers()->getCommonModifier()->getChainStyle(node->uiNodeHandle, &values);
-    //index 0 direction
+    // index 0 direction
     g_numberValues[0].i32 = values[0];
-    //index 1 style
+    // index 1 style
     g_numberValues[1].i32 = values[1];
     g_attributeItem.size = ALLOW_SIZE_2;
-    
+
     return &g_attributeItem;
 }
 
@@ -3498,8 +3478,7 @@ const ArkUI_AttributeItem* GetMarginPercent(ArkUI_NodeHandle node)
 int32_t SetRenderFit(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 {
     auto actualSize = CheckAttributeItemArray(item, REQUIRED_ONE_PARAM);
-    if (actualSize < 0 ||
-        item->value[NUM_0].i32 < ArkUI_RenderFit::ARKUI_RENDER_FIT_CENTER ||
+    if (actualSize < 0 || item->value[NUM_0].i32 < ArkUI_RenderFit::ARKUI_RENDER_FIT_CENTER ||
         item->value[NUM_0].i32 > ArkUI_RenderFit::ARKUI_RENDER_FIT_RESIZE_COVER_BOTTOM_RIGHT) {
         return ERROR_CODE_PARAM_INVALID;
     }
@@ -3528,8 +3507,8 @@ int32_t SetOutlineColor(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     }
     // already check in entry point.
     auto* fullImpl = GetFullImpl();
-    uint32_t colors[ALLOW_SIZE_8] = { DEFAULT_TRUE, DEFAULT_COLOR, DEFAULT_TRUE, DEFAULT_COLOR,
-        DEFAULT_TRUE, DEFAULT_COLOR, DEFAULT_TRUE, DEFAULT_COLOR };
+    uint32_t colors[ALLOW_SIZE_8] = { DEFAULT_TRUE, DEFAULT_COLOR, DEFAULT_TRUE, DEFAULT_COLOR, DEFAULT_TRUE,
+        DEFAULT_COLOR, DEFAULT_TRUE, DEFAULT_COLOR };
     if (item->size == 1) {
         for (int i = 0; i < ALLOW_SIZE_4; ++i) {
             colors[NUM_2 * i + NUM_1] = item->value[0].u32;
@@ -3542,8 +3521,7 @@ int32_t SetOutlineColor(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
         return ERROR_CODE_PARAM_INVALID;
     }
 
-    fullImpl->getNodeModifiers()->getCommonModifier()->setOutlineColor(
-        node->uiNodeHandle, colors, ALLOW_SIZE_8);
+    fullImpl->getNodeModifiers()->getCommonModifier()->setOutlineColor(node->uiNodeHandle, colors, ALLOW_SIZE_8);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -3580,8 +3558,7 @@ int32_t SetSize(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     // already check in entry point.
     auto* fullImpl = GetFullImpl();
     // 1 for vp. check in DimensionUnit.
-    fullImpl->getNodeModifiers()->getCommonModifier()->setSize(
-        node->uiNodeHandle, size, unit, nullptr);
+    fullImpl->getNodeModifiers()->getCommonModifier()->setSize(node->uiNodeHandle, size, unit, nullptr);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -3608,8 +3585,7 @@ int32_t SetRenderGroup(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getCommonModifier()->setRenderGroup(
-        node->uiNodeHandle, item->value[NUM_0].i32);
+    fullImpl->getNodeModifiers()->getCommonModifier()->setRenderGroup(node->uiNodeHandle, item->value[NUM_0].i32);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -3632,8 +3608,7 @@ int32_t SetColorBlend(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getCommonModifier()->setColorBlend(
-        node->uiNodeHandle, item->value[NUM_0].u32);
+    fullImpl->getNodeModifiers()->getCommonModifier()->setColorBlend(node->uiNodeHandle, item->value[NUM_0].u32);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -3850,11 +3825,10 @@ int32_t SetFontSize(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     } else if (node->type == ARKUI_NODE_TEXT) {
         fullImpl->getNodeModifiers()->getTextModifier()->setFontSize(node->uiNodeHandle, item->value[0].f32, unit);
     } else if (node->type == ARKUI_NODE_SPAN) {
-        fullImpl->getNodeModifiers()->getSpanModifier()->setSpanFontSize(
-            node->uiNodeHandle, item->value[0].f32, unit);
+        fullImpl->getNodeModifiers()->getSpanModifier()->setSpanFontSize(node->uiNodeHandle, item->value[0].f32, unit);
     } else if (node->type == ARKUI_NODE_BUTTON) {
-        fullImpl->getNodeModifiers()->getButtonModifier()->setButtonFontSize(node->uiNodeHandle,
-            item->value[0].f32, unit);
+        fullImpl->getNodeModifiers()->getButtonModifier()->setButtonFontSize(
+            node->uiNodeHandle, item->value[0].f32, unit);
     } else if (node->type == ARKUI_NODE_TEXT_AREA) {
         struct ArkUIResourceLength fontSize = { item->value[0].f32, unit, nullptr };
         fullImpl->getNodeModifiers()->getTextAreaModifier()->setTextAreaFontSize(node->uiNodeHandle, &fontSize);
@@ -3932,15 +3906,14 @@ int32_t SetTextInputPlaceholder(ArkUI_NodeHandle node, const ArkUI_AttributeItem
     if (!itemString) {
         itemString = "";
     }
-    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputPlaceholderString(
-        node->uiNodeHandle, itemString);
+    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputPlaceholderString(node->uiNodeHandle, itemString);
     return ERROR_CODE_NO_ERROR;
 }
 
 const ArkUI_AttributeItem* GetTextInputPlaceholder(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputPlaceholder(
-        node->uiNodeHandle);
+    auto resultValue =
+        GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputPlaceholder(node->uiNodeHandle);
     g_attributeItem.string = resultValue;
     return &g_attributeItem;
 }
@@ -3959,15 +3932,13 @@ int32_t SetTextInputText(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     if (!itemString) {
         itemString = "";
     }
-    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputTextString(
-        node->uiNodeHandle, itemString);
+    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputTextString(node->uiNodeHandle, itemString);
     return ERROR_CODE_NO_ERROR;
 }
 
 const ArkUI_AttributeItem* GetTextInputText(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputText(
-        node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputText(node->uiNodeHandle);
     g_attributeItem.string = resultValue;
     return &g_attributeItem;
 }
@@ -4002,11 +3973,11 @@ const ArkUI_AttributeItem* GetCaretColor(ArkUI_NodeHandle node)
 {
     uint32_t resultValue = DEFAULT_COLOR;
     if (node->type == ARKUI_NODE_TEXT_INPUT) {
-        resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputCaretColor(
-            node->uiNodeHandle);
+        resultValue =
+            GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputCaretColor(node->uiNodeHandle);
     } else if (node->type == ARKUI_NODE_TEXT_AREA) {
-        resultValue = GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaCaretColor(
-            node->uiNodeHandle);
+        resultValue =
+            GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaCaretColor(node->uiNodeHandle);
     }
     g_numberValues[0].u32 = resultValue;
     return &g_attributeItem;
@@ -4044,8 +4015,8 @@ int32_t SetCaretStyle(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 const ArkUI_AttributeItem* GetCaretStyle(ArkUI_NodeHandle node)
 {
     ArkUI_Int32 unit = GetDefaultUnit(node, UNIT_VP);
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputCaretStyle(
-        node->uiNodeHandle, unit);
+    auto resultValue =
+        GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputCaretStyle(node->uiNodeHandle, unit);
     g_numberValues[0].f32 = resultValue;
     return &g_attributeItem;
 }
@@ -4070,8 +4041,8 @@ int32_t SetShowUnderline(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 
 const ArkUI_AttributeItem* GetShowUnderline(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputShowUnderline(
-        node->uiNodeHandle);
+    auto resultValue =
+        GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputShowUnderline(node->uiNodeHandle);
     g_numberValues[0].i32 = resultValue;
     return &g_attributeItem;
 }
@@ -4106,11 +4077,11 @@ const ArkUI_AttributeItem* GetMaxLength(ArkUI_NodeHandle node)
 {
     float resultValue = NUM_0;
     if (node->type == ARKUI_NODE_TEXT_INPUT) {
-        resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputMaxLength(
-            node->uiNodeHandle);
+        resultValue =
+            GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputMaxLength(node->uiNodeHandle);
     } else if (node->type == ARKUI_NODE_TEXT_AREA) {
-        resultValue = GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaMaxLength(
-            node->uiNodeHandle);
+        resultValue =
+            GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaMaxLength(node->uiNodeHandle);
     }
     g_numberValues[0].i32 = resultValue;
     return &g_attributeItem;
@@ -4147,8 +4118,8 @@ int32_t SetEnterKeyType(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 
 const ArkUI_AttributeItem* GetEnterKeyType(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputEnterKeyType(
-        node->uiNodeHandle);
+    auto resultValue =
+        GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputEnterKeyType(node->uiNodeHandle);
     g_numberValues[0].i32 = resultValue;
     return &g_attributeItem;
 }
@@ -4183,11 +4154,11 @@ const ArkUI_AttributeItem* GetPlaceholderColor(ArkUI_NodeHandle node)
 {
     uint32_t resultValue = DEFAULT_COLOR;
     if (node->type == ARKUI_NODE_TEXT_INPUT) {
-        resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputPlaceholderColor(
-            node->uiNodeHandle);
+        resultValue =
+            GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputPlaceholderColor(node->uiNodeHandle);
     } else if (node->type == ARKUI_NODE_TEXT_AREA) {
-        resultValue = GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaPlaceholderColor(
-            node->uiNodeHandle);
+        resultValue =
+            GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaPlaceholderColor(node->uiNodeHandle);
     }
     g_numberValues[0].u32 = resultValue;
     return &g_attributeItem;
@@ -4244,8 +4215,7 @@ const ArkUI_AttributeItem* GetTextInputPlaceholderFont(ArkUI_NodeHandle node)
 {
     ArkUITextFont font;
     font.fontSizeUnit = GetDefaultUnit(node, UNIT_FP);
-    GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputPlaceholderFont(
-        node->uiNodeHandle, &font);
+    GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputPlaceholderFont(node->uiNodeHandle, &font);
     int index = 0;
     g_numberValues[index++].f32 = font.fontSize;
     g_numberValues[index++].i32 = font.fontStyle;
@@ -4297,15 +4267,13 @@ int32_t SetTextInputType(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     }
     // already check in entry point.
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputType(
-        node->uiNodeHandle, item->value[NUM_0].i32);
+    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputType(node->uiNodeHandle, item->value[NUM_0].i32);
     return ERROR_CODE_NO_ERROR;
 }
 
 const ArkUI_AttributeItem* GetTextInputType(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputType(
-        node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputType(node->uiNodeHandle);
     g_numberValues[0].i32 = resultValue;
     return &g_attributeItem;
 }
@@ -4358,8 +4326,8 @@ int32_t SetShowPasswordIcon(ArkUI_NodeHandle node, const ArkUI_AttributeItem* it
 
 const ArkUI_AttributeItem* GetShowPasswordIcon(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputShowPasswordIcon(
-        node->uiNodeHandle);
+    auto resultValue =
+        GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputShowPasswordIcon(node->uiNodeHandle);
     g_numberValues[0].i32 = resultValue;
     return &g_attributeItem;
 }
@@ -4386,8 +4354,8 @@ int32_t StopTextInputEditing(ArkUI_NodeHandle node, const ArkUI_AttributeItem* i
 
 const ArkUI_AttributeItem* GetTextInputEditing(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputEditing(
-        node->uiNodeHandle);
+    auto resultValue =
+        GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputEditing(node->uiNodeHandle);
     g_numberValues[0].i32 = resultValue;
     return &g_attributeItem;
 }
@@ -4396,7 +4364,7 @@ int32_t SetTextInputCancelButton(ArkUI_NodeHandle node, const ArkUI_AttributeIte
 {
     auto actualSize = CheckAttributeItemArray(item, REQUIRED_ONE_PARAM);
     if (actualSize < 0 || !InRegion(static_cast<int32_t>(ARKUI_CANCELBUTTON_STYLE_CONSTANT),
-        static_cast<int32_t>(ARKUI_CANCELBUTTON_STYLE_INPUT), item->value[NUM_0].i32)) {
+                              static_cast<int32_t>(ARKUI_CANCELBUTTON_STYLE_INPUT), item->value[NUM_0].i32)) {
         return ERROR_CODE_PARAM_INVALID;
     }
     struct ArkUISizeType size = { -1.0f, GetDefaultUnit(node, UNIT_VP) };
@@ -4412,8 +4380,8 @@ int32_t SetTextInputCancelButton(ArkUI_NodeHandle node, const ArkUI_AttributeIte
         str.assign(item->string);
     }
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputCancelButton(node->uiNodeHandle,
-        item->value[NUM_0].i32, &size, color, str.c_str());
+    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputCancelButton(
+        node->uiNodeHandle, item->value[NUM_0].i32, &size, color, str.c_str());
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -4422,9 +4390,8 @@ const ArkUI_AttributeItem* GetTextInputCancelButton(ArkUI_NodeHandle node)
     int index = 0;
     g_numberValues[index++].i32 =
         GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputCancelButtonStyle(node->uiNodeHandle);
-    g_numberValues[index++].f32 =
-        GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputCancelIconSize(
-            node->uiNodeHandle, GetDefaultUnit(node, UNIT_VP));
+    g_numberValues[index++].f32 = GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputCancelIconSize(
+        node->uiNodeHandle, GetDefaultUnit(node, UNIT_VP));
     g_numberValues[index++].u32 =
         GetFullImpl()->getNodeModifiers()->getTextInputModifier()->getTextInputTextCancelIconColor(node->uiNodeHandle);
     g_attributeItem.size = index;
@@ -4547,8 +4514,8 @@ int32_t SetTextInputEnableAutoFill(ArkUI_NodeHandle node, const ArkUI_AttributeI
 const ArkUI_AttributeItem* GetTextInputEnableAutoFill(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    g_numberValues[0].i32 = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputEnableAutoFill(
-        node->uiNodeHandle);
+    g_numberValues[0].i32 =
+        fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputEnableAutoFill(node->uiNodeHandle);
     g_attributeItem.size = REQUIRED_ONE_PARAM;
     return &g_attributeItem;
 }
@@ -4568,20 +4535,18 @@ int32_t SetTextInputContentType(ArkUI_NodeHandle node, const ArkUI_AttributeItem
     }
     // The enum values of native_type.h are different from those of text_content_type.h. Convert the enum values.
     auto value = static_cast<uint32_t>(item->value[0].i32);
-    if (value >= static_cast<uint32_t>(ARKUI_TEXTINPUT_CONTENT_TYPE_NICKNAME)
-        && value <= static_cast<uint32_t>(ARKUI_TEXTINPUT_CONTENT_TYPE_FORMAT_ADDRESS)) {
+    if (value >= static_cast<uint32_t>(ARKUI_TEXTINPUT_CONTENT_TYPE_NICKNAME) &&
+        value <= static_cast<uint32_t>(ARKUI_TEXTINPUT_CONTENT_TYPE_FORMAT_ADDRESS)) {
         value += CONVERT_CONTENT_TYPE;
     }
-    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputContentType(
-        node->uiNodeHandle, value);
+    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputContentType(node->uiNodeHandle, value);
     return ERROR_CODE_NO_ERROR;
 }
 
 const ArkUI_AttributeItem* GetTextInputContentType(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    auto value = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputContentType(
-        node->uiNodeHandle);
+    auto value = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputContentType(node->uiNodeHandle);
     if (value >= static_cast<int32_t>(
                      static_cast<uint32_t>(ARKUI_TEXTINPUT_CONTENT_TYPE_FORMAT_ADDRESS) + CONVERT_CONTENT_TYPE) &&
         value <= static_cast<int32_t>(
@@ -4602,16 +4567,15 @@ void ResetTextInputContentType(ArkUI_NodeHandle node)
 int32_t SetTextInputPasswordRules(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 {
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputPasswordRules(
-        node->uiNodeHandle, item->string);
+    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputPasswordRules(node->uiNodeHandle, item->string);
     return ERROR_CODE_NO_ERROR;
 }
 
 const ArkUI_AttributeItem* GetTextInputPasswordRules(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    g_attributeItem.string = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputPasswordRules(
-        node->uiNodeHandle);
+    g_attributeItem.string =
+        fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputPasswordRules(node->uiNodeHandle);
     return &g_attributeItem;
 }
 
@@ -4636,8 +4600,8 @@ int32_t SetTextInputSelectAll(ArkUI_NodeHandle node, const ArkUI_AttributeItem* 
 const ArkUI_AttributeItem* GetTextInputSelectAll(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    g_numberValues[NUM_0].i32 = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputSelectAll(
-        node->uiNodeHandle);
+    g_numberValues[NUM_0].i32 =
+        fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputSelectAll(node->uiNodeHandle);
     g_attributeItem.size = REQUIRED_ONE_PARAM;
     return &g_attributeItem;
 }
@@ -4660,12 +4624,11 @@ int32_t SetTextInputCaretOffset(ArkUI_NodeHandle node, const ArkUI_AttributeItem
     return ERROR_CODE_NO_ERROR;
 }
 
-
 const ArkUI_AttributeItem* GetTextInputCaretOffset(ArkUI_NodeHandle node)
 {
     auto* fullImpl = GetFullImpl();
-    g_numberValues[NUM_0].i32 = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputCaretIndex(
-        node->uiNodeHandle);
+    g_numberValues[NUM_0].i32 =
+        fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputCaretIndex(node->uiNodeHandle);
     ArkUI_Float32 values[NUM_2];
     fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputCaretOffset(node->uiNodeHandle, &values);
     g_numberValues[NUM_1].f32 = values[NUM_0];
@@ -4683,16 +4646,15 @@ void ResetTextInputCaretOffset(ArkUI_NodeHandle node)
 int32_t SetInputFilter(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 {
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputInputFilter(
-        node->uiNodeHandle, item->string);
+    fullImpl->getNodeModifiers()->getTextInputModifier()->setTextInputInputFilter(node->uiNodeHandle, item->string);
     return ERROR_CODE_NO_ERROR;
 }
 
 const ArkUI_AttributeItem* GetInputFilter(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    g_attributeItem.string = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputInputFilter(
-        node->uiNodeHandle);
+    g_attributeItem.string =
+        fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputInputFilter(node->uiNodeHandle);
     return &g_attributeItem;
 }
 
@@ -4744,8 +4706,8 @@ const ArkUI_AttributeItem* GetTextInputContentRect(ArkUI_NodeHandle node)
 const ArkUI_AttributeItem* GetTextInputContentLineCount(ArkUI_NodeHandle node)
 {
     auto* fullImpl = GetFullImpl();
-    g_numberValues[NUM_0].i32 = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputContentLinesNum(
-        node->uiNodeHandle);
+    g_numberValues[NUM_0].i32 =
+        fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputContentLinesNum(node->uiNodeHandle);
     g_attributeItem.size = REQUIRED_ONE_PARAM;
     return &g_attributeItem;
 }
@@ -4769,14 +4731,13 @@ int32_t SetInputCustomKeyboard(ArkUI_NodeHandle node, const ArkUI_AttributeItem*
 const ArkUI_AttributeItem* GetInputCustomKeyboard(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    auto* value = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputCustomKeyboard(
-        node->uiNodeHandle);
+    auto* value = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputCustomKeyboard(node->uiNodeHandle);
     void* attachNode = fullImpl->getExtendedAPI()->getAttachNodePtr(value);
     if (attachNode) {
         g_attributeItem.object = reinterpret_cast<ArkUI_NodeHandle>(attachNode);
     }
-    g_numberValues[NUM_0].i32 = fullImpl->getNodeModifiers()->getTextInputModifier()->
-        getTextInputCustomKeyboardOption(node->uiNodeHandle);
+    g_numberValues[NUM_0].i32 =
+        fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputCustomKeyboardOption(node->uiNodeHandle);
     g_attributeItem.size = REQUIRED_ONE_PARAM;
     return &g_attributeItem;
 }
@@ -4802,8 +4763,8 @@ int32_t SetTextInputWordBreak(ArkUI_NodeHandle node, const ArkUI_AttributeItem* 
 const ArkUI_AttributeItem* GetTextInputWordBreak(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    g_numberValues[0].i32 = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputWordBreak(
-        node->uiNodeHandle);
+    g_numberValues[0].i32 =
+        fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputWordBreak(node->uiNodeHandle);
     g_attributeItem.size = REQUIRED_ONE_PARAM;
     return &g_attributeItem;
 }
@@ -4829,8 +4790,8 @@ int32_t SetTextInputNumberOfLines(ArkUI_NodeHandle node, const ArkUI_AttributeIt
 const ArkUI_AttributeItem* GetTextInputNumberOfLines(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    g_numberValues[0].i32 = fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputNumberOfLines(
-        node->uiNodeHandle);
+    g_numberValues[0].i32 =
+        fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputNumberOfLines(node->uiNodeHandle);
     g_attributeItem.size = REQUIRED_ONE_PARAM;
     return &g_attributeItem;
 }
@@ -4897,8 +4858,7 @@ void ResetTextInputShowKeyBoardOnFocus(ArkUI_NodeHandle node)
 const ArkUI_AttributeItem* GetBlurOnSubmit(ArkUI_NodeHandle node)
 {
     auto* fullImpl = GetFullImpl();
-    g_numberValues[0].i32 =
-        fullImpl->getNodeModifiers()->getTextInputModifier()->getBlurOnSubmit(node->uiNodeHandle);
+    g_numberValues[0].i32 = fullImpl->getNodeModifiers()->getTextInputModifier()->getBlurOnSubmit(node->uiNodeHandle);
     g_attributeItem.size = REQUIRED_ONE_PARAM;
     return &g_attributeItem;
 }
@@ -4985,7 +4945,7 @@ const ArkUI_AttributeItem* GetScrollScrollSnap(ArkUI_NodeHandle node)
     auto size =
         GetFullImpl()->getNodeModifiers()->getScrollModifier()->getScrollScrollSnap(node->uiNodeHandle, &values);
 
-    //size index
+    // size index
     g_numberValues[NUM_0].i32 = values[NUM_0];
     g_numberValues[NUM_1].i32 = values[NUM_1];
     g_numberValues[NUM_2].i32 = values[NUM_2];
@@ -5260,8 +5220,7 @@ int32_t SetScrollEdgeEffect(ArkUI_NodeHandle node, const ArkUI_AttributeItem* it
         fullImpl->getNodeModifiers()->getScrollModifier()->setScrollEdgeEffect(
             node->uiNodeHandle, attrVal, alwaysEnabled);
     } else if (node->type == ARKUI_NODE_WATER_FLOW) {
-        fullImpl->getNodeModifiers()->getWaterFlowModifier()->setEdgeEffect(
-            node->uiNodeHandle, attrVal, alwaysEnabled);
+        fullImpl->getNodeModifiers()->getWaterFlowModifier()->setEdgeEffect(node->uiNodeHandle, attrVal, alwaysEnabled);
     }
     return ERROR_CODE_NO_ERROR;
 }
@@ -5364,7 +5323,7 @@ const ArkUI_AttributeItem* GetScrollNestedScroll(ArkUI_NodeHandle node)
     } else {
         GetFullImpl()->getNodeModifiers()->getScrollModifier()->getScrollNestedScroll(node->uiNodeHandle, &values);
     }
-    //size index
+    // size index
     g_numberValues[0].i32 = values[0];
     g_numberValues[1].i32 = values[1];
     g_attributeItem.size = ALLOW_SIZE_2;
@@ -5417,7 +5376,7 @@ const ArkUI_AttributeItem* GetScrollOffset(ArkUI_NodeHandle node)
 {
     ArkUI_Float32 values[2];
     GetFullImpl()->getNodeModifiers()->getScrollModifier()->getScrollOffset(node->uiNodeHandle, &values);
-    //size index
+    // size index
     g_numberValues[0].f32 = values[0];
     g_numberValues[1].f32 = values[1];
     g_attributeItem.size = ALLOW_SIZE_2;
@@ -5444,7 +5403,7 @@ int32_t SetScrollEdge(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 const ArkUI_AttributeItem* GetScrollEdge(ArkUI_NodeHandle node)
 {
     auto resultValue = GetFullImpl()->getNodeModifiers()->getScrollModifier()->getScrollEdge(node->uiNodeHandle);
-    //size index
+    // size index
     g_numberValues[0].i32 = resultValue;
     return &g_attributeItem;
 }
@@ -5458,7 +5417,7 @@ void ResetScrollEdge(ArkUI_NodeHandle node)
 const ArkUI_AttributeItem* GetScrollEnablePaging(ArkUI_NodeHandle node)
 {
     auto value = GetFullImpl()->getNodeModifiers()->getScrollModifier()->getScrollEnablePaging(node->uiNodeHandle);
-    //ScrollPagingStatus::VALID is true and VALID value is 2, others is false
+    // ScrollPagingStatus::VALID is true and VALID value is 2, others is false
     g_numberValues[0].i32 = value == NUM_2 ? true : false;
     return &g_attributeItem;
 }
@@ -5755,8 +5714,8 @@ const ArkUI_AttributeItem* GetListInitialIndex(ArkUI_NodeHandle node)
 int32_t SetListDivider(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 {
     auto actualSize = CheckAttributeItemArray(item, REQUIRED_FOUR_PARAM);
-    if (actualSize < 0 || LessNotEqual(item->value[NUM_1].f32, NUM_0) ||
-        LessNotEqual(item->value[NUM_2].f32, NUM_0) || LessNotEqual(item->value[NUM_3].f32, NUM_0)) {
+    if (actualSize < 0 || LessNotEqual(item->value[NUM_1].f32, NUM_0) || LessNotEqual(item->value[NUM_2].f32, NUM_0) ||
+        LessNotEqual(item->value[NUM_3].f32, NUM_0)) {
         return ERROR_CODE_PARAM_INVALID;
     }
     auto fullImpl = GetFullImpl();
@@ -5781,7 +5740,7 @@ const ArkUI_AttributeItem* GetListDivider(ArkUI_NodeHandle node)
     ArkUIdividerOptions option;
     GetFullImpl()->getNodeModifiers()->getListModifier()->getlistDivider(
         node->uiNodeHandle, &option, GetDefaultUnit(node, UNIT_VP));
-    //size index
+    // size index
     g_numberValues[NUM_0].u32 = option.color;
     g_numberValues[NUM_1].f32 = option.strokeWidth;
     g_numberValues[NUM_2].f32 = option.startMargin;
@@ -5827,8 +5786,7 @@ const ArkUI_AttributeItem* GetTextAreaPlaceholderFont(ArkUI_NodeHandle node)
 {
     ArkUITextFont font;
     font.fontSizeUnit = GetDefaultUnit(node, UNIT_FP);
-    GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaPlaceholderFont(
-        node->uiNodeHandle, &font);
+    GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaPlaceholderFont(node->uiNodeHandle, &font);
     int index = 0;
     g_numberValues[index++].f32 = font.fontSize;
     g_numberValues[index++].i32 = font.fontStyle;
@@ -5852,15 +5810,14 @@ int32_t SetTextAreaPlaceholder(ArkUI_NodeHandle node, const ArkUI_AttributeItem*
     if (!itemString) {
         itemString = "";
     }
-    fullImpl->getNodeModifiers()->getTextAreaModifier()->setTextAreaPlaceholderString(
-        node->uiNodeHandle, itemString);
+    fullImpl->getNodeModifiers()->getTextAreaModifier()->setTextAreaPlaceholderString(node->uiNodeHandle, itemString);
     return ERROR_CODE_NO_ERROR;
 }
 
 const ArkUI_AttributeItem* GetTextAreaPlaceholder(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaPlaceholder(
-        node->uiNodeHandle);
+    auto resultValue =
+        GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaPlaceholder(node->uiNodeHandle);
     g_attributeItem.string = resultValue;
     return &g_attributeItem;
 }
@@ -5879,15 +5836,13 @@ int32_t SetTextAreaText(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     if (!itemString) {
         itemString = "";
     }
-    fullImpl->getNodeModifiers()->getTextAreaModifier()->setTextAreaTextString(
-        node->uiNodeHandle, itemString);
+    fullImpl->getNodeModifiers()->getTextAreaModifier()->setTextAreaTextString(node->uiNodeHandle, itemString);
     return ERROR_CODE_NO_ERROR;
 }
 
 const ArkUI_AttributeItem* GetTextAreaText(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaText(
-        node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaText(node->uiNodeHandle);
     g_attributeItem.string = resultValue;
     return &g_attributeItem;
 }
@@ -5914,8 +5869,7 @@ int32_t StopTextAreaEditing(ArkUI_NodeHandle node, const ArkUI_AttributeItem* it
 
 const ArkUI_AttributeItem* GetTextAreaEditing(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaEditing(
-        node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaEditing(node->uiNodeHandle);
     g_numberValues[0].i32 = resultValue;
     return &g_attributeItem;
 }
@@ -5934,8 +5888,7 @@ int32_t SetTextAreaType(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 
 const ArkUI_AttributeItem* GetTextAreaType(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaType(
-        node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getTextAreaModifier()->getTextAreaType(node->uiNodeHandle);
     g_numberValues[0].i32 = resultValue;
     return &g_attributeItem;
 }
@@ -6036,8 +5989,7 @@ int32_t SetButtonLabel(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 
 const ArkUI_AttributeItem* GetButtonLabel(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getButtonModifier()->getButtonLabel(
-        node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getButtonModifier()->getButtonLabel(node->uiNodeHandle);
     g_attributeItem.string = resultValue;
     return &g_attributeItem;
 }
@@ -6087,8 +6039,7 @@ int32_t SetProgressValue(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 
 const ArkUI_AttributeItem* GetProgressValue(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getProgressModifier()->getProgressValue(
-        node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getProgressModifier()->getProgressValue(node->uiNodeHandle);
     g_numberValues[0].f32 = resultValue;
     return &g_attributeItem;
 }
@@ -6112,8 +6063,7 @@ int32_t SetProgressTotal(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 
 const ArkUI_AttributeItem* GetProgressTotal(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getProgressModifier()->getProgressTotal(
-        node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getProgressModifier()->getProgressTotal(node->uiNodeHandle);
     g_numberValues[0].f32 = resultValue;
     return &g_attributeItem;
 }
@@ -6137,8 +6087,7 @@ int32_t SetProgressColor(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 
 const ArkUI_AttributeItem* GetProgressColor(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getProgressModifier()->getProgressColor(
-        node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getProgressModifier()->getProgressColor(node->uiNodeHandle);
     g_numberValues[0].u32 = resultValue;
     return &g_attributeItem;
 }
@@ -6153,19 +6102,18 @@ int32_t SetProgressType(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 {
     auto actualSize = CheckAttributeItemArray(item, REQUIRED_ONE_PARAM);
     if (actualSize < 0 || !InRegion(static_cast<int32_t>(ARKUI_PROGRESS_TYPE_LINEAR),
-        static_cast<int32_t>(ARKUI_PROGRESS_TYPE_CAPSULE), item->value[NUM_0].i32)) {
+                              static_cast<int32_t>(ARKUI_PROGRESS_TYPE_CAPSULE), item->value[NUM_0].i32)) {
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getProgressModifier()->setProgressType(node->uiNodeHandle,
-        PROGRESS_TYPE_ARRAY[item->value[NUM_0].i32]);
+    fullImpl->getNodeModifiers()->getProgressModifier()->setProgressType(
+        node->uiNodeHandle, PROGRESS_TYPE_ARRAY[item->value[NUM_0].i32]);
     return ERROR_CODE_NO_ERROR;
 }
 
 const ArkUI_AttributeItem* GetProgressType(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getProgressModifier()->getProgressType(
-        node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getProgressModifier()->getProgressType(node->uiNodeHandle);
     auto it = std::find(PROGRESS_TYPE_ARRAY.begin(), PROGRESS_TYPE_ARRAY.end(), resultValue);
     if (it != PROGRESS_TYPE_ARRAY.end()) {
         g_numberValues[0].i32 = std::distance(PROGRESS_TYPE_ARRAY.begin(), it);
@@ -6192,8 +6140,7 @@ int32_t SetXComponentId(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 
 const ArkUI_AttributeItem* GetXComponentId(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getXComponentModifier()->getXComponentId(
-        node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getXComponentModifier()->getXComponentId(node->uiNodeHandle);
     g_attributeItem.string = resultValue;
     return &g_attributeItem;
 }
@@ -6201,8 +6148,8 @@ const ArkUI_AttributeItem* GetXComponentId(ArkUI_NodeHandle node)
 int32_t SetXComponentType(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 {
     auto actualSize = CheckAttributeItemArray(item, REQUIRED_ONE_PARAM);
-    if (actualSize < 0 || (item->value[NUM_0].i32 != static_cast<int32_t>(ARKUI_XCOMPONENT_TYPE_SURFACE) && 
-        item->value[NUM_0].i32 != static_cast<int32_t>(ARKUI_XCOMPONENT_TYPE_TEXTURE))) {
+    if (actualSize < 0 || (item->value[NUM_0].i32 != static_cast<int32_t>(ARKUI_XCOMPONENT_TYPE_SURFACE) &&
+                              item->value[NUM_0].i32 != static_cast<int32_t>(ARKUI_XCOMPONENT_TYPE_TEXTURE))) {
         return ERROR_CODE_PARAM_INVALID;
     }
     // already check in entry point.
@@ -6214,8 +6161,8 @@ int32_t SetXComponentType(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item
 
 const ArkUI_AttributeItem* GetXComponentType(ArkUI_NodeHandle node)
 {
-    auto resultValue = GetFullImpl()->getNodeModifiers()->getXComponentModifier()->getXComponentType(
-        node->uiNodeHandle);
+    auto resultValue =
+        GetFullImpl()->getNodeModifiers()->getXComponentModifier()->getXComponentType(node->uiNodeHandle);
     g_numberValues[0].i32 = resultValue;
     return &g_attributeItem;
 }
@@ -6266,11 +6213,11 @@ int32_t SetBaseLineOffset(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item
     // already check in entry point.
     auto* fullImpl = GetFullImpl();
     if (node->type == ARKUI_NODE_SPAN) {
-        fullImpl->getNodeModifiers()->getSpanModifier()->setSpanBaselineOffset(node->uiNodeHandle,
-            item->value[0].f32, GetDefaultUnit(node, UNIT_FP));
+        fullImpl->getNodeModifiers()->getSpanModifier()->setSpanBaselineOffset(
+            node->uiNodeHandle, item->value[0].f32, GetDefaultUnit(node, UNIT_FP));
     } else {
-        fullImpl->getNodeModifiers()->getTextModifier()->setTextBaselineOffset(node->uiNodeHandle,
-            item->value[0].f32, GetDefaultUnit(node, UNIT_FP));
+        fullImpl->getNodeModifiers()->getTextModifier()->setTextBaselineOffset(
+            node->uiNodeHandle, item->value[0].f32, GetDefaultUnit(node, UNIT_FP));
     }
     return ERROR_CODE_NO_ERROR;
 }
@@ -6561,15 +6508,13 @@ int32_t SetToggleValue(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getToggleModifier()->setToggleIsOn(
-        node->uiNodeHandle, item->value[0].i32);
+    fullImpl->getNodeModifiers()->getToggleModifier()->setToggleIsOn(node->uiNodeHandle, item->value[0].i32);
     return ERROR_CODE_NO_ERROR;
 }
 
 const ArkUI_AttributeItem* GetToggleValue(ArkUI_NodeHandle node)
 {
-    auto resultValue =
-        GetFullImpl()->getNodeModifiers()->getToggleModifier()->getToggleIsOn(node->uiNodeHandle);
+    auto resultValue = GetFullImpl()->getNodeModifiers()->getToggleModifier()->getToggleIsOn(node->uiNodeHandle);
     g_numberValues[0].i32 = resultValue;
     return &g_attributeItem;
 }
@@ -7103,7 +7048,7 @@ int32_t SetSwiperNestedScroll(ArkUI_NodeHandle node, const ArkUI_AttributeItem* 
     if (actualSize < 0 || !InRegion(NUM_0, NUM_1, item->value[0].i32)) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    ArkUI_Int32 values[ALLOW_SIZE_1] = {0};
+    ArkUI_Int32 values[ALLOW_SIZE_1] = { 0 };
     values[0] = item->value[0].i32;
 
     auto* fullImpl = GetFullImpl();
@@ -7252,7 +7197,7 @@ int32_t SetSwiperIndicator(ArkUI_NodeHandle node, const ArkUI_AttributeItem* ite
         indicatorProp.selectedColorValue =
             ArkUIOptionalUint { indicator->selectedColorValue.isSet, indicator->selectedColorValue.value };
         indicatorProp.maxDisplayCount =
-        ArkUIOptionalInt { indicator->maxDisplayCount.isSet, indicator->maxDisplayCount.value };
+            ArkUIOptionalInt { indicator->maxDisplayCount.isSet, indicator->maxDisplayCount.value };
     } else {
         return ERROR_CODE_PARAM_INVALID;
     }
@@ -7308,8 +7253,8 @@ int32_t SetSwiperIndicatorInteractive(ArkUI_NodeHandle node, const ArkUI_Attribu
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getSwiperModifier()->setIndicatorInteractive(node->uiNodeHandle,
-        static_cast<bool>(item->value[0].i32));
+    fullImpl->getNodeModifiers()->getSwiperModifier()->setIndicatorInteractive(
+        node->uiNodeHandle, static_cast<bool>(item->value[0].i32));
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -7321,8 +7266,8 @@ void ResetSwiperIndicatorInteractive(ArkUI_NodeHandle node)
 
 const ArkUI_AttributeItem* GetSwiperIndicatorInteractive(ArkUI_NodeHandle node)
 {
-    ArkUI_Int32 value = GetFullImpl()->getNodeModifiers()->getSwiperModifier()->
-        getIndicatorInteractive(node->uiNodeHandle);
+    ArkUI_Int32 value =
+        GetFullImpl()->getNodeModifiers()->getSwiperModifier()->getIndicatorInteractive(node->uiNodeHandle);
     g_numberValues[0].i32 = value;
     return &g_attributeItem;
 }
@@ -7410,11 +7355,11 @@ const ArkUI_AttributeItem* GetBaseLineOffset(ArkUI_NodeHandle node)
 {
     auto* fullImpl = GetFullImpl();
     if (node->type == ARKUI_NODE_SPAN) {
-        g_numberValues[0].f32 = fullImpl->getNodeModifiers()->getSpanModifier()->getSpanBaselineOffset(
-            node->uiNodeHandle);
+        g_numberValues[0].f32 =
+            fullImpl->getNodeModifiers()->getSpanModifier()->getSpanBaselineOffset(node->uiNodeHandle);
     } else {
-        g_numberValues[0].f32 = fullImpl->getNodeModifiers()->getTextModifier()->getTextBaselineOffset(
-            node->uiNodeHandle);
+        g_numberValues[0].f32 =
+            fullImpl->getNodeModifiers()->getTextModifier()->getTextBaselineOffset(node->uiNodeHandle);
     }
     g_attributeItem.size = REQUIRED_ONE_PARAM;
     return &g_attributeItem;
@@ -7897,8 +7842,7 @@ void ResetTimePickerDisappearTextStyle(ArkUI_NodeHandle node)
 
 const ArkUI_AttributeItem* GetTimePickerTextStyle(ArkUI_NodeHandle node)
 {
-    auto value =
-        GetFullImpl()->getNodeModifiers()->getTimepickerModifier()->getTimepickerTextStyle(node->uiNodeHandle);
+    auto value = GetFullImpl()->getNodeModifiers()->getTimepickerModifier()->getTimepickerTextStyle(node->uiNodeHandle);
     g_attributeItem.string = value;
     return &g_attributeItem;
 }
@@ -8022,8 +7966,7 @@ void ResetTextPickerDisappearTextStyle(ArkUI_NodeHandle node)
 
 const ArkUI_AttributeItem* GetTextPickerTextStyle(ArkUI_NodeHandle node)
 {
-    auto value =
-        GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerTextStyle(node->uiNodeHandle);
+    auto value = GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerTextStyle(node->uiNodeHandle);
     g_attributeItem.string = value;
     return &g_attributeItem;
 }
@@ -8106,8 +8049,8 @@ void ResetTextPickerSelectedTextStyle(ArkUI_NodeHandle node)
 
 const ArkUI_AttributeItem* GetTextPickerSelectedIndex(ArkUI_NodeHandle node)
 {
-    int32_t size = GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerSelectedSize(
-        node->uiNodeHandle);
+    int32_t size =
+        GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerSelectedSize(node->uiNodeHandle);
     ArkUI_Uint32 values[size];
     GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerSelectedIndex(
         node->uiNodeHandle, values, size);
@@ -8144,7 +8087,7 @@ int32_t SetTextPickerRange(ArkUI_NodeHandle node, const ArkUI_AttributeItem* ite
 {
     auto actualSize = CheckAttributeItemArray(item, REQUIRED_ONE_PARAM);
     if (actualSize < 0 || !InRegion(static_cast<int32_t>(ARKUI_TEXTPICKER_RANGETYPE_SINGLE),
-        static_cast<int32_t>(ARKUI_TEXTPICKER_RANGETYPE_MULTI), item->value[NUM_0].i32)) {
+                              static_cast<int32_t>(ARKUI_TEXTPICKER_RANGETYPE_MULTI), item->value[NUM_0].i32)) {
         return ERROR_CODE_PARAM_INVALID;
     }
     bool isSingleRange = false;
@@ -8167,8 +8110,7 @@ void ResetTextPickerRange(ArkUI_NodeHandle node)
 const ArkUI_AttributeItem* GetTextPickerRange(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    auto value =
-        fullImpl->getNodeModifiers()->getTextPickerModifier()->getTextPickerRangeStr(node->uiNodeHandle);
+    auto value = fullImpl->getNodeModifiers()->getTextPickerModifier()->getTextPickerRangeStr(node->uiNodeHandle);
     g_numberValues[0].i32 =
         fullImpl->getNodeModifiers()->getTextPickerModifier()->getTextPickerSingleRange(node->uiNodeHandle);
     g_attributeItem.string = value;
@@ -8181,9 +8123,8 @@ int32_t SetTextPickerValue(ArkUI_NodeHandle node, const ArkUI_AttributeItem* ite
         return ERROR_CODE_PARAM_INVALID;
     }
     auto fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getTextPickerModifier()->setTextPickerValue(
-        node->uiNodeHandle, item->string);
-    
+    fullImpl->getNodeModifiers()->getTextPickerModifier()->setTextPickerValue(node->uiNodeHandle, item->string);
+
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -8196,16 +8137,15 @@ void ResetTextPickerValue(ArkUI_NodeHandle node)
 
 const ArkUI_AttributeItem* GetTextPickerValue(ArkUI_NodeHandle node)
 {
-    auto value =
-        GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerValue(node->uiNodeHandle);
+    auto value = GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerValue(node->uiNodeHandle);
     g_attributeItem.string = value;
     return &g_attributeItem;
 }
 
 const ArkUI_AttributeItem* GetTextPickerSelected(ArkUI_NodeHandle node)
 {
-    int32_t size = GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerSelectedSize(
-        node->uiNodeHandle);
+    int32_t size =
+        GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerSelectedSize(node->uiNodeHandle);
     ArkUI_Uint32 values[size];
     GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerSelectedIndex(
         node->uiNodeHandle, values, size);
@@ -8238,15 +8178,14 @@ int32_t SetTextPickerCanLoop(ArkUI_NodeHandle node, const ArkUI_AttributeItem* i
         return ERROR_CODE_PARAM_INVALID;
     }
     auto fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getTextPickerModifier()->setTextPickerCanLoop(
-        node->uiNodeHandle, item->value[0].i32);
+    fullImpl->getNodeModifiers()->getTextPickerModifier()->setTextPickerCanLoop(node->uiNodeHandle, item->value[0].i32);
     return ERROR_CODE_NO_ERROR;
 }
 
 const ArkUI_AttributeItem* GetTextPickerCanLoop(ArkUI_NodeHandle node)
 {
-    int32_t result = GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerCanLoop(
-        node->uiNodeHandle);
+    int32_t result =
+        GetFullImpl()->getNodeModifiers()->getTextPickerModifier()->getTextPickerCanLoop(node->uiNodeHandle);
     g_numberValues[0].i32 = result;
     return &g_attributeItem;
 }
@@ -8254,8 +8193,7 @@ const ArkUI_AttributeItem* GetTextPickerCanLoop(ArkUI_NodeHandle node)
 void ResetTextPickerCanLoop(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getTextPickerModifier()->setTextPickerCanLoop(
-        node->uiNodeHandle, true);
+    fullImpl->getNodeModifiers()->getTextPickerModifier()->setTextPickerCanLoop(node->uiNodeHandle, true);
 }
 
 int32_t SetTextPickerDefaultPickerItemHeight(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
@@ -8523,14 +8461,12 @@ bool CheckBackgroundBlurStyleInput(const ArkUI_AttributeItem* item, int32_t size
         (LessNotEqual(item->value[SCALE_INDEX].f32, 0.0f) || GreatNotEqual(item->value[SCALE_INDEX].f32, 1.0f))) {
         return false;
     }
-    if (GRAY_SCALE_START < size &&
-        (LessNotEqual(item->value[GRAY_SCALE_START].f32, 0.0f) ||
-        GreatNotEqual(item->value[GRAY_SCALE_START].f32, MAX_GRAYSCALE))) {
+    if (GRAY_SCALE_START < size && (LessNotEqual(item->value[GRAY_SCALE_START].f32, 0.0f) ||
+                                       GreatNotEqual(item->value[GRAY_SCALE_START].f32, MAX_GRAYSCALE))) {
         return false;
     }
-    if (GRAY_SCALE_END < size &&
-        (LessNotEqual(item->value[GRAY_SCALE_END].f32, 0.0f) ||
-        GreatNotEqual(item->value[GRAY_SCALE_END].f32, MAX_GRAYSCALE))) {
+    if (GRAY_SCALE_END < size && (LessNotEqual(item->value[GRAY_SCALE_END].f32, 0.0f) ||
+                                     GreatNotEqual(item->value[GRAY_SCALE_END].f32, MAX_GRAYSCALE))) {
         return false;
     }
     return true;
@@ -8573,8 +8509,8 @@ int32_t SetBackgroundBlurStyle(ArkUI_NodeHandle node, const ArkUI_AttributeItem*
     }
     uint32_t grayScaleEnd = 0;
     if (GRAY_SCALE_END < actualSize) {
-        if (GreatOrEqual(item->value[GRAY_SCALE_END].f32, 0.0f)
-            && GreatOrEqual(item->value[GRAY_SCALE_END].f32, item->value[GRAY_SCALE_START].f32)) {
+        if (GreatOrEqual(item->value[GRAY_SCALE_END].f32, 0.0f) &&
+            GreatOrEqual(item->value[GRAY_SCALE_END].f32, item->value[GRAY_SCALE_START].f32)) {
             grayScaleEnd = static_cast<uint32_t>(item->value[GRAY_SCALE_END].f32);
         } else {
             return ERROR_CODE_PARAM_INVALID;
@@ -8627,8 +8563,8 @@ int32_t SetForegroundBlurStyle(ArkUI_NodeHandle node, const ArkUI_AttributeItem*
     intArray[NUM_0] = blurStyle;
     intArray[NUM_1] = colorMode;
     intArray[NUM_2] = adaptiveColor;
-    BlurOption blurOption = {{grayScaleStart, grayScaleEnd}};
-    
+    BlurOption blurOption = { { grayScaleStart, grayScaleEnd } };
+
     fullImpl->getNodeModifiers()->getCommonModifier()->setForegroundBlurStyle(
         node->uiNodeHandle, &intArray, scale, blurOption.grayscale.data(), blurOption.grayscale.size());
     return ERROR_CODE_NO_ERROR;
@@ -8702,8 +8638,7 @@ int32_t SetFocusOnTouch(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getCommonModifier()->setFocusOnTouch(
-        node->uiNodeHandle, item->value[NUM_0].i32);
+    fullImpl->getNodeModifiers()->getCommonModifier()->setFocusOnTouch(node->uiNodeHandle, item->value[NUM_0].i32);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -8844,7 +8779,7 @@ int32_t SetAreaChangeRatio(ArkUI_NodeHandle node, const ArkUI_AttributeItem* ite
     if (node->areaChangeRadio) {
         ResetAreaChangeRatio(node);
     }
-    node->areaChangeRadio = new ArkUI_AttributeItem { .value = radioList, .size = radioLength};
+    node->areaChangeRadio = new ArkUI_AttributeItem { .value = radioList, .size = radioLength };
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -9070,8 +9005,8 @@ int32_t SetMarkAnchor(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     xDimension.SetValue(item->value[NUM_0].f32);
     CalcDimension yDimension(0, static_cast<DimensionUnit>(unit));
     yDimension.SetValue(item->value[NUM_1].f32);
-    fullImpl->getNodeModifiers()->getCommonModifier()->setMarkAnchor(node->uiNodeHandle, xDimension.Value(),
-       unit, yDimension.Value(), unit);
+    fullImpl->getNodeModifiers()->getCommonModifier()->setMarkAnchor(
+        node->uiNodeHandle, xDimension.Value(), unit, yDimension.Value(), unit);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -9180,8 +9115,9 @@ int32_t SetDecoration(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     if (item->value[0].i32 < 0 || item->value[0].i32 > static_cast<int32_t>(ARKUI_TEXT_DECORATION_TYPE_LINE_THROUGH)) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    if (DECORATION_STYLE_INDEX < actualSize && (item->value[DECORATION_STYLE_INDEX].i32 < 0 ||
-        item->value[DECORATION_STYLE_INDEX].i32 > static_cast<int32_t>(ARKUI_TEXT_DECORATION_STYLE_WAVY))) {
+    if (DECORATION_STYLE_INDEX < actualSize &&
+        (item->value[DECORATION_STYLE_INDEX].i32 < 0 ||
+            item->value[DECORATION_STYLE_INDEX].i32 > static_cast<int32_t>(ARKUI_TEXT_DECORATION_STYLE_WAVY))) {
         return ERROR_CODE_PARAM_INVALID;
     }
     int32_t decoration = item->value[0].i32;
@@ -9328,16 +9264,15 @@ int32_t SetTextIndent(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     if (actualSize < 0) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    fullImpl->getNodeModifiers()->getTextModifier()->setTextIndent(node->uiNodeHandle,
-        item->value[0].f32, GetDefaultUnit(node, UNIT_FP));
+    fullImpl->getNodeModifiers()->getTextModifier()->setTextIndent(
+        node->uiNodeHandle, item->value[0].f32, GetDefaultUnit(node, UNIT_FP));
     return ERROR_CODE_NO_ERROR;
 }
 
 void ResetTextIndent(ArkUI_NodeHandle node)
 {
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getTextModifier()->setTextIndent(node->uiNodeHandle,
-        0.0f, UNIT_FP);
+    fullImpl->getNodeModifiers()->getTextModifier()->setTextIndent(node->uiNodeHandle, 0.0f, UNIT_FP);
 }
 
 int32_t SetTextWordBreak(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
@@ -9380,8 +9315,8 @@ int32_t SetTextSelectedBackgroundColor(ArkUI_NodeHandle node, const ArkUI_Attrib
 
 const ArkUI_AttributeItem* GetTextSelectedBackgroundColor(ArkUI_NodeHandle node)
 {
-    g_numberValues[0].u32 = GetFullImpl()->getNodeModifiers()->getTextModifier()->getTextSelectedBackgroundColor(
-        node->uiNodeHandle);
+    g_numberValues[0].u32 =
+        GetFullImpl()->getNodeModifiers()->getTextModifier()->getTextSelectedBackgroundColor(node->uiNodeHandle);
     return &g_attributeItem;
 }
 
@@ -9441,8 +9376,7 @@ int32_t SetHalfLeading(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     }
     // already check in entry point.
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getTextModifier()->setTextHalfLeading(
-        node->uiNodeHandle, item->value[NUM_0].i32);
+    fullImpl->getNodeModifiers()->getTextModifier()->setTextHalfLeading(node->uiNodeHandle, item->value[NUM_0].i32);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -9519,8 +9453,7 @@ int32_t SetTextDataDetectorConfig(ArkUI_NodeHandle node, const ArkUI_AttributeIt
     for (int i = 0; i < item->size; i++) {
         values[i] = item->value[i].i32;
     }
-    fullImpl->getNodeModifiers()->getTextModifier()->setTextDataDetectorConfig(
-        node->uiNodeHandle, values, item->size);
+    fullImpl->getNodeModifiers()->getTextModifier()->setTextDataDetectorConfig(node->uiNodeHandle, values, item->size);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -9528,8 +9461,7 @@ const ArkUI_AttributeItem* GetTextDataDetectorConfig(ArkUI_NodeHandle node)
 {
     ArkUI_Int32 values[32];
     auto* fullImpl = GetFullImpl();
-    auto size = fullImpl->getNodeModifiers()->getTextModifier()->getTextDataDetectorConfig(
-        node->uiNodeHandle, &values);
+    auto size = fullImpl->getNodeModifiers()->getTextModifier()->getTextDataDetectorConfig(node->uiNodeHandle, &values);
     for (auto i = 0; i < size; i++) {
         g_numberValues[i].i32 = values[i];
     }
@@ -9749,8 +9681,8 @@ int32_t SetObjectFit(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     if (actualSize < 0) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    if (item->value[0].i32 < 0 || item->value[0].i32 >
-        static_cast<int32_t>(ARKUI_OBJECT_FIT_NONE_AND_ALIGN_BOTTOM_END)) {
+    if (item->value[0].i32 < 0 ||
+        item->value[0].i32 > static_cast<int32_t>(ARKUI_OBJECT_FIT_NONE_AND_ALIGN_BOTTOM_END)) {
         return ERROR_CODE_PARAM_INVALID;
     }
     fullImpl->getNodeModifiers()->getImageModifier()->setObjectFit(
@@ -9851,26 +9783,22 @@ int32_t SetResizable(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getImageModifier()->setImageResizable(
-        node->uiNodeHandle, item->value[NUM_0].f32, item->value[NUM_1].f32,
-        item->value[NUM_2].f32, item->value[NUM_3].f32);
+    fullImpl->getNodeModifiers()->getImageModifier()->setImageResizable(node->uiNodeHandle, item->value[NUM_0].f32,
+        item->value[NUM_1].f32, item->value[NUM_2].f32, item->value[NUM_3].f32);
     return ERROR_CODE_NO_ERROR;
 }
 
 void ResetResizable(ArkUI_NodeHandle node)
 {
     auto* fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getImageModifier()->setImageResizable(
-        node->uiNodeHandle, 0.0f, 0.0f,
-        0.0f, 0.0f);
+    fullImpl->getNodeModifiers()->getImageModifier()->setImageResizable(node->uiNodeHandle, 0.0f, 0.0f, 0.0f, 0.0f);
 }
 
 const ArkUI_AttributeItem* GetResizable(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
     std::array<float, NUM_4> resizableArray;
-    fullImpl->getNodeModifiers()->getImageModifier()->getImageResizable(
-        node->uiNodeHandle, &resizableArray[0], NUM_4);
+    fullImpl->getNodeModifiers()->getImageModifier()->getImageResizable(node->uiNodeHandle, &resizableArray[0], NUM_4);
     g_numberValues[NUM_0].f32 = resizableArray[NUM_0];
     g_numberValues[NUM_1].f32 = resizableArray[NUM_1];
     g_numberValues[NUM_2].f32 = resizableArray[NUM_2];
@@ -10005,8 +9933,8 @@ int32_t SetSelectedDate(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     if (actualSize < 0) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    if (!IsValidDate(item->value[SELECTED_YEAR_INDEX].u32,
-        item->value[SELECTED_MONTH_INDEX].u32, item->value[SELECTED_DAY_INDEX].u32)) {
+    if (!IsValidDate(item->value[SELECTED_YEAR_INDEX].u32, item->value[SELECTED_MONTH_INDEX].u32,
+            item->value[SELECTED_DAY_INDEX].u32)) {
         return ERROR_CODE_PARAM_INVALID;
     }
     uint32_t selectedYear = item->value[SELECTED_YEAR_INDEX].u32;
@@ -10212,9 +10140,8 @@ void ResetTranslateTransition(ArkUI_NodeHandle node)
     ResetAnimation(animationOption);
     fullImpl->getNodeModifiers()->getCommonModifier()->setScaleTransition(
         node->uiNodeHandle, &scaleFloatArray[0], scaleFloatArray.size(), &animationOption);
-    fullImpl->getNodeModifiers()->getCommonModifier()->setTranslateTransition(node->uiNodeHandle, 0.0f,
-        UNIT_VP, 0.0f, UNIT_VP, 0.0f,
-        UNIT_VP, &animationOption);
+    fullImpl->getNodeModifiers()->getCommonModifier()->setTranslateTransition(
+        node->uiNodeHandle, 0.0f, UNIT_VP, 0.0f, UNIT_VP, 0.0f, UNIT_VP, &animationOption);
 }
 
 void ResetMoveTransition(ArkUI_NodeHandle node)
@@ -10373,8 +10300,7 @@ void ResetImageSpanSrc(ArkUI_NodeHandle node)
 void ResetVerticalAlign(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    fullImpl->getNodeModifiers()->getImageSpanModifier()->resetImageSpanVerticalAlign(
-        node->uiNodeHandle);
+    fullImpl->getNodeModifiers()->getImageSpanModifier()->resetImageSpanVerticalAlign(node->uiNodeHandle);
 }
 
 void ResetImageSrc(ArkUI_NodeHandle node)
@@ -10428,9 +10354,8 @@ void ResetImageDraggable(ArkUI_NodeHandle node)
 const ArkUI_AttributeItem* GetBackgroundImageSize(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    auto backGroundImageSize =
-        fullImpl->getNodeModifiers()->getCommonModifier()->getBackgroundImageSize(
-            node->uiNodeHandle, GetDefaultUnit(node, UNIT_VP));
+    auto backGroundImageSize = fullImpl->getNodeModifiers()->getCommonModifier()->getBackgroundImageSize(
+        node->uiNodeHandle, GetDefaultUnit(node, UNIT_VP));
     g_numberValues[BACKGROUND_IMAGE_WIDTH_INDEX].f32 = backGroundImageSize.xValue;
     g_numberValues[BACKGROUND_IMAGE_HEIGHT_INDEX].f32 = backGroundImageSize.yValue;
     g_attributeItem.size = REQUIRED_TWO_PARAM;
@@ -10488,7 +10413,7 @@ const ArkUI_AttributeItem* GetOpacityTransition(ArkUI_NodeHandle node)
     g_numberValues[animationCurveIndex].i32 = opacityTransition.animation.curve;
     g_numberValues[animationDelayIndex].i32 = opacityTransition.animation.delay;
     g_numberValues[animationIterationsIndex].i32 = opacityTransition.animation.iteration;
-    g_numberValues[animationPlayModeIndex].i32 =UnConvertAnimationDirection(opacityTransition.animation.playMode);
+    g_numberValues[animationPlayModeIndex].i32 = UnConvertAnimationDirection(opacityTransition.animation.playMode);
     g_numberValues[animationTempoIndex].f32 = opacityTransition.animation.tempo;
     g_attributeItem.size = REQUIRED_SEVEN_PARAM;
     return &g_attributeItem;
@@ -10568,8 +10493,7 @@ const ArkUI_AttributeItem* GetTranslateTransition(ArkUI_NodeHandle node)
 const ArkUI_AttributeItem* GetMoveTransition(ArkUI_NodeHandle node)
 {
     auto fullImpl = GetFullImpl();
-    auto moveTransition =
-        fullImpl->getNodeModifiers()->getCommonModifier()->getMoveTransition(node->uiNodeHandle);
+    auto moveTransition = fullImpl->getNodeModifiers()->getCommonModifier()->getMoveTransition(node->uiNodeHandle);
     const int32_t animationDurationIndex = MOVE_ANIMATION_BASE + ANIMATION_DURATION_INDEX;
     const int32_t animationCurveIndex = MOVE_ANIMATION_BASE + ANIMATION_CURVE_INDEX;
     const int32_t animationDelayIndex = MOVE_ANIMATION_BASE + ANIMATION_DELAY_INDEX;
@@ -10586,7 +10510,6 @@ const ArkUI_AttributeItem* GetMoveTransition(ArkUI_NodeHandle node)
     g_attributeItem.size = REQUIRED_SEVEN_PARAM;
     return &g_attributeItem;
 }
-
 
 const ArkUI_AttributeItem* GetOffset(ArkUI_NodeHandle node)
 {
@@ -10627,24 +10550,23 @@ const ArkUI_AttributeItem* GetFontColor(ArkUI_NodeHandle node)
     auto fullImpl = GetFullImpl();
     switch (node->type) {
         case ARKUI_NODE_TEXT:
-            g_numberValues[0].u32 = fullImpl->getNodeModifiers()->getTextModifier()->
-                getFontColor(node->uiNodeHandle);
+            g_numberValues[0].u32 = fullImpl->getNodeModifiers()->getTextModifier()->getFontColor(node->uiNodeHandle);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         case ARKUI_NODE_SPAN:
-            g_numberValues[0].u32 = fullImpl->getNodeModifiers()->getSpanModifier()->
-                getSpanFontColor(node->uiNodeHandle);
+            g_numberValues[0].u32 =
+                fullImpl->getNodeModifiers()->getSpanModifier()->getSpanFontColor(node->uiNodeHandle);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         case ARKUI_NODE_TEXT_INPUT:
         case ARKUI_NODE_TEXT_AREA:
-            g_numberValues[0].u32 = fullImpl->getNodeModifiers()->getTextInputModifier()->
-                getTextInputFontColor(node->uiNodeHandle);
+            g_numberValues[0].u32 =
+                fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputFontColor(node->uiNodeHandle);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         case ARKUI_NODE_BUTTON:
-            g_numberValues[0].u32 = fullImpl->getNodeModifiers()->getButtonModifier()->
-                getButtonFontColor(node->uiNodeHandle);
+            g_numberValues[0].u32 =
+                fullImpl->getNodeModifiers()->getButtonModifier()->getButtonFontColor(node->uiNodeHandle);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         default:
@@ -10659,24 +10581,24 @@ const ArkUI_AttributeItem* GetFontSize(ArkUI_NodeHandle node)
     auto unit = GetDefaultUnit(node, UNIT_FP);
     switch (node->type) {
         case ARKUI_NODE_TEXT:
-            g_numberValues[0].f32 = fullImpl->getNodeModifiers()->getTextModifier()->
-                getFontSize(node->uiNodeHandle, unit);
+            g_numberValues[0].f32 =
+                fullImpl->getNodeModifiers()->getTextModifier()->getFontSize(node->uiNodeHandle, unit);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         case ARKUI_NODE_SPAN:
-            g_numberValues[0].f32 = fullImpl->getNodeModifiers()->getSpanModifier()->
-                getSpanFontSize(node->uiNodeHandle, unit);
+            g_numberValues[0].f32 =
+                fullImpl->getNodeModifiers()->getSpanModifier()->getSpanFontSize(node->uiNodeHandle, unit);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         case ARKUI_NODE_TEXT_INPUT:
         case ARKUI_NODE_TEXT_AREA:
-            g_numberValues[0].f32 = fullImpl->getNodeModifiers()->getTextInputModifier()->
-                getTextInputFontSize(node->uiNodeHandle, unit);
+            g_numberValues[0].f32 =
+                fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputFontSize(node->uiNodeHandle, unit);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         case ARKUI_NODE_BUTTON:
-            g_numberValues[0].f32 = fullImpl->getNodeModifiers()->getButtonModifier()->
-                getButtonFontSize(node->uiNodeHandle, unit);
+            g_numberValues[0].f32 =
+                fullImpl->getNodeModifiers()->getButtonModifier()->getButtonFontSize(node->uiNodeHandle, unit);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         default:
@@ -10690,19 +10612,19 @@ const ArkUI_AttributeItem* GetFontStyle(ArkUI_NodeHandle node)
     auto fullImpl = GetFullImpl();
     switch (node->type) {
         case ARKUI_NODE_TEXT:
-            g_numberValues[0].i32 = fullImpl->getNodeModifiers()->getTextModifier()->
-                getItalicFontStyle(node->uiNodeHandle);
+            g_numberValues[0].i32 =
+                fullImpl->getNodeModifiers()->getTextModifier()->getItalicFontStyle(node->uiNodeHandle);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         case ARKUI_NODE_SPAN:
-            g_numberValues[0].i32 = fullImpl->getNodeModifiers()->getSpanModifier()->
-                getSpanFontStyle(node->uiNodeHandle);
+            g_numberValues[0].i32 =
+                fullImpl->getNodeModifiers()->getSpanModifier()->getSpanFontStyle(node->uiNodeHandle);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         case ARKUI_NODE_TEXT_INPUT:
         case ARKUI_NODE_TEXT_AREA:
-            g_numberValues[0].i32 = fullImpl->getNodeModifiers()->getTextInputModifier()->
-                getTextInputFontStyle(node->uiNodeHandle);
+            g_numberValues[0].i32 =
+                fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputFontStyle(node->uiNodeHandle);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         default:
@@ -10720,19 +10642,19 @@ const ArkUI_AttributeItem* GetFontWeight(ArkUI_NodeHandle node)
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         case ARKUI_NODE_SPAN:
-            g_numberValues[0].i32 = fullImpl->getNodeModifiers()->getSpanModifier()->
-                getSpanFontWeight(node->uiNodeHandle);
+            g_numberValues[0].i32 =
+                fullImpl->getNodeModifiers()->getSpanModifier()->getSpanFontWeight(node->uiNodeHandle);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         case ARKUI_NODE_TEXT_INPUT:
         case ARKUI_NODE_TEXT_AREA:
-            g_numberValues[0].i32 = fullImpl->getNodeModifiers()->getTextInputModifier()->
-                getTextInputFontWeight(node->uiNodeHandle);
+            g_numberValues[0].i32 =
+                fullImpl->getNodeModifiers()->getTextInputModifier()->getTextInputFontWeight(node->uiNodeHandle);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         case ARKUI_NODE_BUTTON:
-            g_numberValues[0].i32 = fullImpl->getNodeModifiers()->getButtonModifier()->
-                getButtonFontWeight(node->uiNodeHandle);
+            g_numberValues[0].i32 =
+                fullImpl->getNodeModifiers()->getButtonModifier()->getButtonFontWeight(node->uiNodeHandle);
             g_attributeItem.size = REQUIRED_ONE_PARAM;
             break;
         default:
@@ -10776,7 +10698,7 @@ const ArkUI_AttributeItem* GetDecoration(ArkUI_NodeHandle node)
     auto fullImpl = GetFullImpl();
     switch (node->type) {
         case ARKUI_NODE_SPAN: {
-            ArkUITextDecorationType spanDecorationType = { 0, Color::BLACK.GetValue()};
+            ArkUITextDecorationType spanDecorationType = { 0, Color::BLACK.GetValue() };
             fullImpl->getNodeModifiers()->getSpanModifier()->getSpanDecoration(node->uiNodeHandle, &spanDecorationType);
             g_numberValues[0].i32 = spanDecorationType.decorationType;
             g_numberValues[DECORATION_COLOR_INDEX].u32 = spanDecorationType.color;
@@ -10785,7 +10707,7 @@ const ArkUI_AttributeItem* GetDecoration(ArkUI_NodeHandle node)
             break;
         }
         case ARKUI_NODE_TEXT: {
-            ArkUITextDecorationType textDecorationType = { 0, Color::BLACK.GetValue()};
+            ArkUITextDecorationType textDecorationType = { 0, Color::BLACK.GetValue() };
             fullImpl->getNodeModifiers()->getTextModifier()->getTextDecoration(node->uiNodeHandle, &textDecorationType);
             g_numberValues[0].i32 = textDecorationType.decorationType;
             g_numberValues[DECORATION_COLOR_INDEX].u32 = textDecorationType.color;
@@ -11106,21 +11028,21 @@ int32_t SetCheckboxMark(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     int strokeColor = item->value[0].u32;
     double size = -1;
     if (item->size > 1) {
-        //check 2 for size
+        // check 2 for size
         if (LessNotEqual(item->value[1].f32, 0.0f)) {
             return ERROR_CODE_PARAM_INVALID;
         }
-        //set 2 for size
+        // set 2 for size
         size = item->value[1].f32;
     }
     // defalut 2
     double strokeWidth = 2;
     if (item->size > ALLOW_SIZE_2) {
-        //check 2 for strokeWidth
+        // check 2 for strokeWidth
         if (LessNotEqual(item->value[2].f32, 0.0f)) {
             return ERROR_CODE_PARAM_INVALID;
         }
-        //set 2 for strokeWidth
+        // set 2 for strokeWidth
         strokeWidth = item->value[2].f32;
     }
     int32_t unit = GetDefaultUnit(node, UNIT_VP);
@@ -11173,7 +11095,7 @@ int32_t SetSliderBlockColor(ArkUI_NodeHandle node, const ArkUI_AttributeItem* it
     if (item->size == 0) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    
+
     GetFullImpl()->getNodeModifiers()->getSliderModifier()->setBlockColor(node->uiNodeHandle, item->value[0].u32);
     return ERROR_CODE_NO_ERROR;
 }
@@ -11305,7 +11227,7 @@ int32_t SetSliderBlockStyle(ArkUI_NodeHandle node, const ArkUI_AttributeItem* it
 const ArkUI_AttributeItem* GetSliderBlockStyle(ArkUI_NodeHandle node)
 {
     auto resultValue = GetFullImpl()->getNodeModifiers()->getSliderModifier()->getBlockType(node->uiNodeHandle);
-    //index 0 style
+    // index 0 style
     g_numberValues[0].i32 = resultValue;
     switch (resultValue) {
         case NUM_1: {
@@ -11318,18 +11240,18 @@ const ArkUI_AttributeItem* GetSliderBlockStyle(ArkUI_NodeHandle node)
             ArkUI_Float32 values[NUM_5];
             auto pathCommands = GetFullImpl()->getNodeModifiers()->getSliderModifier()->getSliderBlockShape(
                 node->uiNodeHandle, &values);
-            //index 1 shapeType
+            // index 1 shapeType
             g_numberValues[1].i32 = values[0];
-            //index 2 width
+            // index 2 width
             g_numberValues[2].f32 = values[1];
-            //index 3 height
+            // index 3 height
             g_numberValues[3].f32 = values[2];
             g_attributeItem.size = NUM_3;
             ArkUI_ShapeType shapeType = static_cast<ArkUI_ShapeType>(values[0]);
             if (shapeType == ArkUI_ShapeType::ARKUI_SHAPE_TYPE_RECTANGLE) {
-                //index 4 width
+                // index 4 width
                 g_numberValues[4].f32 = values[3];
-                //index 5 height
+                // index 5 height
                 g_numberValues[5].f32 = values[4];
                 g_attributeItem.size = NUM_6;
             } else if (shapeType == ArkUI_ShapeType::ARKUI_SHAPE_TYPE_PATH) {
@@ -11562,8 +11484,7 @@ int32_t SetRefreshRefreshing(ArkUI_NodeHandle node, const ArkUI_AttributeItem* i
     if (item->size == 0 || !CheckAttributeIsBool(item->value[0].i32)) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    GetFullImpl()->getNodeModifiers()->getRefreshModifier()->setRefreshing(
-        node->uiNodeHandle, item->value[0].i32);
+    GetFullImpl()->getNodeModifiers()->getRefreshModifier()->setRefreshing(node->uiNodeHandle, item->value[0].i32);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -11653,8 +11574,7 @@ int32_t SetPullToRefresh(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     if (item->size == 0 || !CheckAttributeIsBool(item->value[0].i32)) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    GetFullImpl()->getNodeModifiers()->getRefreshModifier()->setPullToRefresh(
-        node->uiNodeHandle, item->value[0].i32);
+    GetFullImpl()->getNodeModifiers()->getRefreshModifier()->setPullToRefresh(node->uiNodeHandle, item->value[0].i32);
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -11752,7 +11672,7 @@ int32_t SetWaterFlowColumnsGap(ArkUI_NodeHandle node, const ArkUI_AttributeItem*
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* fullImpl = GetFullImpl();
-    
+
     fullImpl->getNodeModifiers()->getWaterFlowModifier()->setColumnsGap(
         node->uiNodeHandle, item->value[NUM_0].f32, GetDefaultUnit(node, UNIT_VP), nullptr);
     return ERROR_CODE_NO_ERROR;
@@ -12114,8 +12034,8 @@ const ArkUI_AttributeItem* GetImageAnimatorSrc(ArkUI_NodeHandle node)
         g_attributeItem.size = 0;
     } else {
         auto* fullImpl = GetFullImpl();
-        g_attributeItem.size = fullImpl->getNodeModifiers()->getImageAnimatorModifier()->getImagesSize(
-            node->uiNodeHandle);
+        g_attributeItem.size =
+            fullImpl->getNodeModifiers()->getImageAnimatorModifier()->getImagesSize(node->uiNodeHandle);
         g_attributeItem.object = reinterpret_cast<ArkUI_ImageAnimatorFrameInfo**>(node->imageFrameInfos);
     }
     return &g_attributeItem;
@@ -12888,8 +12808,8 @@ const ArkUI_AttributeItem* GetTextAttribute(ArkUI_NodeHandle node, int32_t subTy
         GetDecoration, GetTextCase, GetLetterSpacing, GetMaxLines, GetTextAlign, GetTextOverflow, GetTextFontFamily,
         GetTextCopyOption, GetBaseLineOffset, GetTextShadow, GetTextMinFontSize, GetTextMaxFontSize, GetTextFont,
         GetTextHeightAdaptivePolicy, GetTextIndent, GetTextWordBreak, GetTextEllipsisMode, GetLineSpacing,
-        GetFontFeature, GetTextEnableDateDetector, GetTextDataDetectorConfig, GetTextSelectedBackgroundColor,
-        nullptr, GetHalfLeading };
+        GetFontFeature, GetTextEnableDateDetector, GetTextDataDetectorConfig, GetTextSelectedBackgroundColor, nullptr,
+        GetHalfLeading };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(getters) / sizeof(Getter*) || !getters[subTypeId]) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "text node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return nullptr;
@@ -12905,7 +12825,8 @@ void ResetTextAttribute(ArkUI_NodeHandle node, int32_t subTypeId)
         ResetTextOverflow, ResetTextFontFamily, ResetTextCopyOption, ResetBaselineOffset, ResetTextShadow,
         ResetTextMinFontSize, ResetTextMaxFontSize, ResetTextFont, ResetTextHeightAdaptivePolicy, ResetTextIndent,
         ResetTextWordBreak, ResetTextEllipsisMode, ResetLineSpacing, ResetFontFeature, ResetTextEnableDateDetector,
-        ResetTextDataDetectorConfig, ResetTextSelectedBackgroundColor, ResetTextContentWithStyledString, ResetHalfLeading };
+        ResetTextDataDetectorConfig, ResetTextSelectedBackgroundColor, ResetTextContentWithStyledString,
+        ResetHalfLeading };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(resetters) / sizeof(Resetter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "text node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return;
@@ -12998,8 +12919,8 @@ const ArkUI_AttributeItem* GetImageAttribute(ArkUI_NodeHandle node, int32_t subT
 void ResetImageAttribute(ArkUI_NodeHandle node, int32_t subTypeId)
 {
     static Resetter* resetters[] = { ResetImageSrc, ResetObjectFit, ResetInterpolation, ResetObjectRepeat,
-        ResetColorFilter, ResetAutoResize, ResetAlt, ResetImageDraggable, ResetRenderMode,
-        ResetFitOriginalSize, ResetFillColor, ResetResizable };
+        ResetColorFilter, ResetAutoResize, ResetAlt, ResetImageDraggable, ResetRenderMode, ResetFitOriginalSize,
+        ResetFillColor, ResetResizable };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(resetters) / sizeof(Resetter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "image node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return;
@@ -13078,9 +12999,9 @@ int32_t SetTextInputAttribute(ArkUI_NodeHandle node, int32_t subTypeId, const Ar
         SetEnableKeyboardOnFocus, SetTextInputType, SetSelectedBackgroundColor, SetShowPasswordIcon,
         StopTextInputEditing, SetTextInputCancelButton, SetTextInputTextSelection, SetTextInputUnderlineColor,
         SetTextInputEnableAutoFill, SetTextInputContentType, SetTextInputPasswordRules, SetTextInputSelectAll,
-        SetInputFilter, SetTextInputStyle, SetTextInputCaretOffset, nullptr, nullptr,
-        SetTextInputSelectionMenuHidden, SetBlurOnSubmit, SetInputCustomKeyboard, SetTextInputWordBreak,
-        SetTextInputShowKeyBoardOnFocus, SetTextInputNumberOfLines };
+        SetInputFilter, SetTextInputStyle, SetTextInputCaretOffset, nullptr, nullptr, SetTextInputSelectionMenuHidden,
+        SetBlurOnSubmit, SetInputCustomKeyboard, SetTextInputWordBreak, SetTextInputShowKeyBoardOnFocus,
+        SetTextInputNumberOfLines };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(setters) / sizeof(Setter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "textinput node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED;
@@ -13092,12 +13013,12 @@ const ArkUI_AttributeItem* GetTextInputAttribute(ArkUI_NodeHandle node, int32_t 
 {
     static Getter* getters[] = { GetTextInputPlaceholder, GetTextInputText, GetCaretColor, GetCaretStyle,
         GetShowUnderline, GetMaxLength, GetEnterKeyType, GetPlaceholderColor, GetTextInputPlaceholderFont,
-        GetEnableKeyboardOnFocus, GetTextInputType, GetSelectedBackgroundColor, GetShowPasswordIcon, GetTextInputEditing,
-        GetTextInputCancelButton, GetTextInputTextSelection, GetTextInputUnderlineColor, GetTextInputEnableAutoFill,
-        GetTextInputContentType, GetTextInputPasswordRules, GetTextInputSelectAll, GetInputFilter,
-        GetTextInputStyle, GetTextInputCaretOffset, GetTextInputContentRect, GetTextInputContentLineCount,
-        GetTextInputSelectionMenuHidden, GetBlurOnSubmit, GetInputCustomKeyboard, GetTextInputWordBreak,
-        GetTextInputShowKeyBoardOnFocus, GetTextInputNumberOfLines};
+        GetEnableKeyboardOnFocus, GetTextInputType, GetSelectedBackgroundColor, GetShowPasswordIcon,
+        GetTextInputEditing, GetTextInputCancelButton, GetTextInputTextSelection, GetTextInputUnderlineColor,
+        GetTextInputEnableAutoFill, GetTextInputContentType, GetTextInputPasswordRules, GetTextInputSelectAll,
+        GetInputFilter, GetTextInputStyle, GetTextInputCaretOffset, GetTextInputContentRect,
+        GetTextInputContentLineCount, GetTextInputSelectionMenuHidden, GetBlurOnSubmit, GetInputCustomKeyboard,
+        GetTextInputWordBreak, GetTextInputShowKeyBoardOnFocus, GetTextInputNumberOfLines };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(getters) / sizeof(Getter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "textinput node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return nullptr;
@@ -13128,10 +13049,10 @@ int32_t SetTextAreaAttribute(ArkUI_NodeHandle node, int32_t subTypeId, const Ark
 {
     static Setter* setters[] = { SetTextAreaPlaceholder, SetTextAreaText, SetMaxLength, SetPlaceholderColor,
         SetTextAreaPlaceholderFont, SetCaretColor, StopTextAreaEditing, SetTextAreaType, SetTextAreaShowCounter,
-        SetTextAreaSelectionMenuHidden, SetBlurOnSubmit, SetInputFilter, SetSelectedBackgroundColor,
-        SetEnterKeyType, SetEnableKeyboardOnFocus, SetTextInputCaretOffset, nullptr, nullptr,
-        SetTextInputTextSelection, SetTextInputEnableAutoFill, SetTextInputContentType,
-        SetTextInputShowKeyBoardOnFocus, SetTextInputNumberOfLines};
+        SetTextAreaSelectionMenuHidden, SetBlurOnSubmit, SetInputFilter, SetSelectedBackgroundColor, SetEnterKeyType,
+        SetEnableKeyboardOnFocus, SetTextInputCaretOffset, nullptr, nullptr, SetTextInputTextSelection,
+        SetTextInputEnableAutoFill, SetTextInputContentType, SetTextInputShowKeyBoardOnFocus,
+        SetTextInputNumberOfLines };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(setters) / sizeof(Setter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "textarea node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED;
@@ -13143,10 +13064,10 @@ const ArkUI_AttributeItem* GetTextAreaAttribute(ArkUI_NodeHandle node, int32_t s
 {
     static Getter* getters[] = { GetTextAreaPlaceholder, GetTextAreaText, GetMaxLength, GetPlaceholderColor,
         GetTextAreaPlaceholderFont, GetCaretColor, GetTextAreaEditing, GetTextAreaType, GetTextAreaShowCounter,
-        GetTextAreaSelectionMenuHidden, GetBlurOnSubmit, GetInputFilter, GetSelectedBackgroundColor,
-        GetEnterKeyType, GetEnableKeyboardOnFocus, GetTextInputCaretOffset, GetTextInputContentRect,
-        GetTextInputContentLineCount, GetTextInputTextSelection, GetTextInputEnableAutoFill, GetTextInputContentType,
-        GetTextInputShowKeyBoardOnFocus, GetTextInputNumberOfLines};
+        GetTextAreaSelectionMenuHidden, GetBlurOnSubmit, GetInputFilter, GetSelectedBackgroundColor, GetEnterKeyType,
+        GetEnableKeyboardOnFocus, GetTextInputCaretOffset, GetTextInputContentRect, GetTextInputContentLineCount,
+        GetTextInputTextSelection, GetTextInputEnableAutoFill, GetTextInputContentType, GetTextInputShowKeyBoardOnFocus,
+        GetTextInputNumberOfLines };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(getters) / sizeof(Getter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "textarea span node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return nullptr;
@@ -13164,7 +13085,7 @@ void ResetTextAreaAttribute(ArkUI_NodeHandle node, int32_t subTypeId)
         ResetTextAreaSelectionMenuHidden, ResetBlurOnSubmit, ResetInputFilter, ResetSelectedBackgroundColor,
         ResetEnterKeyType, ResetEnableKeyboardOnFocus, ResetTextInputCaretOffset, nullptr, nullptr,
         ResetTextInputTextSelection, ResetTextInputEnableAutoFill, ResetTextInputContentType,
-        ResetTextInputShowKeyBoardOnFocus, ResetTextInputNumberOfLines};
+        ResetTextInputShowKeyBoardOnFocus, ResetTextInputNumberOfLines };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(setters) / sizeof(Resetter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "textarea node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return;
@@ -13286,7 +13207,11 @@ int32_t SetXComponentAttribute(ArkUI_NodeHandle node, int32_t subTypeId, const A
 
 const ArkUI_AttributeItem* GetXComponentAttribute(ArkUI_NodeHandle node, int32_t subTypeId)
 {
-    static Getter* getters[] = { GetXComponentId, GetXComponentType, GetXComponentSurfaceSize, };
+    static Getter* getters[] = {
+        GetXComponentId,
+        GetXComponentType,
+        GetXComponentSurfaceSize,
+    };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(getters) / sizeof(Getter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "xcomponent node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return nullptr;
@@ -13343,8 +13268,8 @@ void ResetDatePickerAttribute(ArkUI_NodeHandle node, int32_t subTypeId)
 
 int32_t SetTimePickerAttribute(ArkUI_NodeHandle node, int32_t subTypeId, const ArkUI_AttributeItem* item)
 {
-    static Setter* setters[] = { SetTimePickerSelected, SetTimePickerUseMilitaryTime,
-        SetTimePickerDisappearTextStyle, SetTimePickerTextStyle, SetTimePickerSelectedTextStyle };
+    static Setter* setters[] = { SetTimePickerSelected, SetTimePickerUseMilitaryTime, SetTimePickerDisappearTextStyle,
+        SetTimePickerTextStyle, SetTimePickerSelectedTextStyle };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(setters) / sizeof(Setter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "timepicker node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED;
@@ -13660,8 +13585,8 @@ int32_t SetScrollAttribute(ArkUI_NodeHandle node, int32_t subTypeId, const ArkUI
 {
     static Setter* setters[] = { SetScrollScrollBar, SetScrollScrollBarWidth, SetScrollScrollBarColor,
         SetScrollScrollable, SetScrollEdgeEffect, SetScrollEnableScrollInteraction, SetScrollFriction,
-        SetScrollScrollSnap, SetScrollNestedScroll, SetScrollTo, SetScrollEdge, SetScrollEnablePaging,
-        SetScrollPage, SetScrollBy };
+        SetScrollScrollSnap, SetScrollNestedScroll, SetScrollTo, SetScrollEdge, SetScrollEnablePaging, SetScrollPage,
+        SetScrollBy };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(setters) / sizeof(Setter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "scroll node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED;
@@ -13673,8 +13598,8 @@ const ArkUI_AttributeItem* GetScrollAttribute(ArkUI_NodeHandle node, int32_t sub
 {
     static Getter* getters[] = { GetScrollScrollBar, GetScrollScrollBarWidth, GetScrollScrollBarColor,
         GetScrollScrollable, GetScrollEdgeEffect, GetScrollEnableScrollInteraction, GetScrollFriction,
-        GetScrollScrollSnap, GetScrollNestedScroll, GetScrollOffset, GetScrollEdge, GetScrollEnablePaging,
-        nullptr, nullptr };
+        GetScrollScrollSnap, GetScrollNestedScroll, GetScrollOffset, GetScrollEdge, GetScrollEnablePaging, nullptr,
+        nullptr };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(getters) / sizeof(Getter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "slider node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return nullptr;
@@ -13945,8 +13870,8 @@ void ResetWaterFlowAttribute(ArkUI_NodeHandle node, int32_t subTypeId)
 const ArkUI_AttributeItem* GetWaterFlowAttribute(ArkUI_NodeHandle node, int32_t subTypeId)
 {
     static Getter* getters[] = { GetLayoutDirection, GetColumnsTemplate, GetRowsTemplate, GetWaterFlowColumnsGap,
-        GetWaterFlowRowsGap, GetWaterFlowSectionOption, GetWaterFlowNodeAdapter, GetWaterFlowCachedCount,
-        nullptr, nullptr, GetItemConstraintSize };
+        GetWaterFlowRowsGap, GetWaterFlowSectionOption, GetWaterFlowNodeAdapter, GetWaterFlowCachedCount, nullptr,
+        nullptr, GetItemConstraintSize };
     if (static_cast<uint32_t>(subTypeId) >= sizeof(getters) / sizeof(Getter*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "waterFlow node attribute: %{public}d NOT IMPLEMENT", subTypeId);
         return nullptr;
@@ -14024,42 +13949,14 @@ const ArkUI_AttributeItem* GetGridAttribute(ArkUI_NodeHandle node, int32_t subTy
 int32_t SetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type, const ArkUI_AttributeItem* item)
 {
     using AttributeSetterClass = int32_t(ArkUI_NodeHandle node, int32_t subTypeId, const ArkUI_AttributeItem* item);
-    static AttributeSetterClass* setterClasses[] = {
-        SetCommonAttribute,
-        SetTextAttribute,
-        SetSpanAttribute,
-        SetImageSpanAttribute,
-        SetImageAttribute,
-        SetToggleAttribute,
-        SetLoadingProgressAttribute,
-        SetTextInputAttribute,
-        SetTextAreaAttribute,
-        SetButtonAttribute,
-        SetProgressAttribute,
-        SetCheckboxAttribute,
-        SetXComponentAttribute,
-        SetDatePickerAttribute,
-        SetTimePickerAttribute,
-        SetTextPickerAttribute,
-        SetCalendarPickerAttribute,
-        SetSliderAttribute,
-        SetRadioAttribute,
-        SetImageAnimatorAttribute,
-        SetStackAttribute,
-        SetSwiperAttribute,
-        SetScrollAttribute,
-        SetListAttribute,
-        SetListItemAttribute,
-        SetListItemGroupAttribute,
-        SetColumnAttribute,
-        SetRowAttribute,
-        SetFlexAttribute,
-        SetRefreshAttribute,
-        SetWaterFlowAttribute,
-        nullptr,
-        SetRelativeContainerAttribute,
-        SetGridAttribute
-    };
+    static AttributeSetterClass* setterClasses[] = { SetCommonAttribute, SetTextAttribute, SetSpanAttribute,
+        SetImageSpanAttribute, SetImageAttribute, SetToggleAttribute, SetLoadingProgressAttribute,
+        SetTextInputAttribute, SetTextAreaAttribute, SetButtonAttribute, SetProgressAttribute, SetCheckboxAttribute,
+        SetXComponentAttribute, SetDatePickerAttribute, SetTimePickerAttribute, SetTextPickerAttribute,
+        SetCalendarPickerAttribute, SetSliderAttribute, SetRadioAttribute, SetImageAnimatorAttribute, SetStackAttribute,
+        SetSwiperAttribute, SetScrollAttribute, SetListAttribute, SetListItemAttribute, SetListItemGroupAttribute,
+        SetColumnAttribute, SetRowAttribute, SetFlexAttribute, SetRefreshAttribute, SetWaterFlowAttribute, nullptr,
+        SetRelativeContainerAttribute, SetGridAttribute };
     int32_t subTypeClass = type / MAX_NODE_SCOPE_NUM;
     int32_t subTypeId = type % MAX_NODE_SCOPE_NUM;
     int32_t nodeSubTypeClass =
@@ -14108,42 +14005,15 @@ const ArkUI_AttributeItem* GetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAtt
 int32_t ResetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type)
 {
     using AttributeResetterClass = void(ArkUI_NodeHandle node, int32_t subTypeId);
-    static AttributeResetterClass* resetterClasses[] = {
-        ResetCommonAttribute,
-        ResetTextAttribute,
-        ResetSpanAttribute,
-        ResetImageSpanAttribute,
-        ResetImageAttribute,
-        ResetToggleAttribute,
-        ResetLoadingProgressAttribute,
-        ResetTextInputAttribute,
-        ResetTextAreaAttribute,
-        ResetButtonAttribute,
-        ResetProgressAttribute,
-        ResetCheckboxAttribute,
-        ResetXComponentAttribute,
-        ResetDatePickerAttribute,
-        ResetTimePickerAttribute,
-        ResetTextPickerAttribute,
-        ResetCalendarPickerAttribute,
-        ResetSliderAttribute,
-        ResetRadioAttribute,
-        ResetImageAnimatorAttribute,
-        ResetStackAttribute,
-        ResetSwiperAttribute,
-        ResetScrollAttribute,
-        ResetListAttribute,
-        ResetListItemAttribute,
-        ResetListItemGroupAttribute,
-        ResetColumnAttribute,
-        ResetRowAttribute,
-        ResetFlexAttribute,
-        ResetRefreshAttribute,
-        ResetWaterFlowAttribute,
-        nullptr,
-        ResetRelativeContainerAttribute,
-        ResetGridAttribute
-    };
+    static AttributeResetterClass* resetterClasses[] = { ResetCommonAttribute, ResetTextAttribute, ResetSpanAttribute,
+        ResetImageSpanAttribute, ResetImageAttribute, ResetToggleAttribute, ResetLoadingProgressAttribute,
+        ResetTextInputAttribute, ResetTextAreaAttribute, ResetButtonAttribute, ResetProgressAttribute,
+        ResetCheckboxAttribute, ResetXComponentAttribute, ResetDatePickerAttribute, ResetTimePickerAttribute,
+        ResetTextPickerAttribute, ResetCalendarPickerAttribute, ResetSliderAttribute, ResetRadioAttribute,
+        ResetImageAnimatorAttribute, ResetStackAttribute, ResetSwiperAttribute, ResetScrollAttribute,
+        ResetListAttribute, ResetListItemAttribute, ResetListItemGroupAttribute, ResetColumnAttribute,
+        ResetRowAttribute, ResetFlexAttribute, ResetRefreshAttribute, ResetWaterFlowAttribute, nullptr,
+        ResetRelativeContainerAttribute, ResetGridAttribute };
     int32_t subTypeClass = type / MAX_NODE_SCOPE_NUM;
     int32_t subTypeId = type % MAX_NODE_SCOPE_NUM;
     int32_t nodeSubTypeClass =

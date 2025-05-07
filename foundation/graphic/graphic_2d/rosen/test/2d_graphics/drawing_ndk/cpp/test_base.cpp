@@ -17,8 +17,8 @@
 
 #include <fcntl.h>
 #include <memory>
-#include <multimedia/image_framework/image/pixelmap_native.h>
 #include <multimedia/image_framework/image/image_packer_native.h>
+#include <multimedia/image_framework/image/pixelmap_native.h>
 #include <native_drawing/drawing_brush.h>
 #include <native_drawing/drawing_color.h>
 #include <native_drawing/drawing_filter.h>
@@ -36,11 +36,12 @@
 #include <sstream>
 #include <string>
 #include <sys/stat.h>
-#include <sys/types.h>
 #include <sys/time.h>
 #include <sys/timerfd.h>
+#include <sys/types.h>
 #include <unistd.h>
 #include <unordered_map>
+
 #include "common/log_common.h"
 
 const int SECOND_TO_NANO = 1000000000;
@@ -65,9 +66,9 @@ uint32_t TestBase::GetTime()
     return usedTime_;
 }
 
-void TestBase::ClipCanvasToDrawSize(OH_Drawing_Canvas *canvas)
+void TestBase::ClipCanvasToDrawSize(OH_Drawing_Canvas* canvas)
 {
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0, 0, bitmapWidth_, bitmapHeight_);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, bitmapWidth_, bitmapHeight_);
     OH_Drawing_CanvasClipRect(canvas, rect, OH_Drawing_CanvasClipOp::INTERSECT, false);
     OH_Drawing_RectDestroy(rect);
 }
@@ -94,7 +95,10 @@ void TestBase::TestStabilityCpu()
     BitmapCanvasToFile();
 }
 
-void TestBase::TestFunctionGpu(OH_Drawing_Canvas *canvas) { OnTestFunction(canvas); }
+void TestBase::TestFunctionGpu(OH_Drawing_Canvas* canvas)
+{
+    OnTestFunction(canvas);
+}
 
 unsigned long long TestBase::LogStart()
 {
@@ -119,7 +123,7 @@ void TestBase::LogEnd(unsigned long long start)
     DRAWING_LOGE("DrawingApiTest TotalApiCallTime: [%{public}u]", usedTime_);
 }
 
-void TestBase::TestPerformanceGpu(OH_Drawing_Canvas *canvas)
+void TestBase::TestPerformanceGpu(OH_Drawing_Canvas* canvas)
 {
     StyleSettings(canvas, styleType_);
     auto start = LogStart();
@@ -162,7 +166,7 @@ void TestBase::CreateBitmapCanvas()
     }
     bitmap_ = OH_Drawing_BitmapCreate();
     // 定义bitmap的像素格式
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_PREMUL};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_PREMUL };
     // 构造对应格式的bitmap
     OH_Drawing_BitmapBuild(bitmap_, bitmapWidth_, bitmapHeight_, &cFormat);
 
@@ -174,15 +178,15 @@ void TestBase::CreateBitmapCanvas()
     // 将画布与bitmap绑定，画布画的内容会输出到绑定的bitmap内存中
     OH_Drawing_CanvasBind(bitmapCanvas_, bitmap_);
     // 使用白色清除画布内容
-    OH_Drawing_CanvasClear(bitmapCanvas_, OH_Drawing_ColorSetArgb(backgroundA_,
-        backgroundR_, backgroundG_, backgroundB_));
+    OH_Drawing_CanvasClear(
+        bitmapCanvas_, OH_Drawing_ColorSetArgb(backgroundA_, backgroundR_, backgroundG_, backgroundB_));
 }
 
 void TestBase::CreateGpuCanvas()
 {
-    OH_Drawing_GpuContextOptions options{false};
-    imageInfo_ = {static_cast<int32_t>(bitmapWidth_), static_cast<int32_t>(bitmapHeight_),
-        COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_PREMUL};
+    OH_Drawing_GpuContextOptions options { false };
+    imageInfo_ = { static_cast<int32_t>(bitmapWidth_), static_cast<int32_t>(bitmapHeight_), COLOR_FORMAT_RGBA_8888,
+        ALPHA_FORMAT_PREMUL };
     gpuContext_ = OH_Drawing_GpuContextCreateFromGL(options);
     surface_ = OH_Drawing_SurfaceCreateFromGpuContext(gpuContext_, true, imageInfo_);
     gpuCanvas_ = OH_Drawing_SurfaceGetCanvas(surface_);
@@ -193,7 +197,7 @@ void TestBase::BitmapCanvasToFile()
 {
     DRAWING_LOGE("BitmapCanvasToFile");
     //创建pixmap
-    OH_Pixelmap_InitializationOptions *createOps = nullptr;
+    OH_Pixelmap_InitializationOptions* createOps = nullptr;
     auto ret = OH_PixelmapInitializationOptions_Create(&createOps);
     if (ret != IMAGE_SUCCESS || !createOps) {
         DRAWING_LOGE("BitmapCanvasToFile OH_PixelmapInitializationOptions_Create failed %{public}d", ret);
@@ -202,17 +206,17 @@ void TestBase::BitmapCanvasToFile()
 
     OH_PixelmapInitializationOptions_SetWidth(createOps, bitmapWidth_);
     OH_PixelmapInitializationOptions_SetHeight(createOps, bitmapHeight_);
-    OH_PixelmapInitializationOptions_SetPixelFormat(createOps, 3); // 3 is RGBA fromat
+    OH_PixelmapInitializationOptions_SetPixelFormat(createOps, 3);    // 3 is RGBA fromat
     OH_PixelmapInitializationOptions_SetSrcPixelFormat(createOps, 3); // 3 is RGBA fromat
-    OH_PixelmapInitializationOptions_SetAlphaType(createOps, 2); // 2 is ALPHA_FORMAT_PREMUL
+    OH_PixelmapInitializationOptions_SetAlphaType(createOps, 2);      // 2 is ALPHA_FORMAT_PREMUL
 
     size_t bufferSize = bitmapWidth_ * bitmapHeight_ * 4;
-    void *bitmapAddr = OH_Drawing_BitmapGetPixels(bitmap_);
-    OH_PixelmapNative *pixelMap = nullptr;
-    ret = OH_PixelmapNative_CreatePixelmap((uint8_t *)bitmapAddr, bufferSize, createOps, &pixelMap);
+    void* bitmapAddr = OH_Drawing_BitmapGetPixels(bitmap_);
+    OH_PixelmapNative* pixelMap = nullptr;
+    ret = OH_PixelmapNative_CreatePixelmap((uint8_t*)bitmapAddr, bufferSize, createOps, &pixelMap);
     if (ret != IMAGE_SUCCESS || pixelMap == nullptr) {
-        DRAWING_LOGE(" failed to OH_PixelMap_CreatePixelMap width = %{public}u, height = %{public}u",
-            bitmapWidth_, bitmapHeight_);
+        DRAWING_LOGE(" failed to OH_PixelMap_CreatePixelMap width = %{public}u, height = %{public}u", bitmapWidth_,
+            bitmapHeight_);
         OH_PixelmapInitializationOptions_Release(createOps);
         return;
     }
@@ -228,7 +232,7 @@ void TestBase::GpuCanvasToFile(napi_env env, bool saveFile)
 {
     DRAWING_LOGI("GpuCanvasToFile");
     //创建pixmap
-    OH_Pixelmap_InitializationOptions *createOps = nullptr;
+    OH_Pixelmap_InitializationOptions* createOps = nullptr;
     auto ret = OH_PixelmapInitializationOptions_Create(&createOps);
     if (ret != IMAGE_SUCCESS || !createOps) {
         DRAWING_LOGE("GpuCanvasToFile OH_PixelmapInitializationOptions_Create failed %{public}d", ret);
@@ -237,9 +241,9 @@ void TestBase::GpuCanvasToFile(napi_env env, bool saveFile)
 
     OH_PixelmapInitializationOptions_SetWidth(createOps, bitmapWidth_);
     OH_PixelmapInitializationOptions_SetHeight(createOps, bitmapHeight_);
-    OH_PixelmapInitializationOptions_SetPixelFormat(createOps, 3);  // 3 is RGBA fromat
+    OH_PixelmapInitializationOptions_SetPixelFormat(createOps, 3);    // 3 is RGBA fromat
     OH_PixelmapInitializationOptions_SetSrcPixelFormat(createOps, 3); // 3 is RGBA fromat
-    OH_PixelmapInitializationOptions_SetAlphaType(createOps, 2); // 2 is ALPHA_FORMAT_PREMUL
+    OH_PixelmapInitializationOptions_SetAlphaType(createOps, 2);      // 2 is ALPHA_FORMAT_PREMUL
 
     size_t bufferSize = bitmapWidth_ * bitmapHeight_ * 4;
     if (dstPixels_) {
@@ -263,8 +267,8 @@ void TestBase::GpuCanvasToFile(napi_env env, bool saveFile)
     }
     bitmap_ = OH_Drawing_BitmapCreateFromPixels(&imageInfo_, dstPixels_, 4 * bitmapWidth_); // 4 for rgba
 
-    OH_PixelmapNative *pixelMap = nullptr;
-    ret = OH_PixelmapNative_CreatePixelmap((uint8_t *)dstPixels_, bufferSize, createOps, &pixelMap);
+    OH_PixelmapNative* pixelMap = nullptr;
+    ret = OH_PixelmapNative_CreatePixelmap((uint8_t*)dstPixels_, bufferSize, createOps, &pixelMap);
     if (ret != IMAGE_SUCCESS || pixelMap == nullptr) {
         DRAWING_LOGE("failed to CreatePixelMap width = %{public}u, height = %{public}u", bitmapWidth_, bitmapHeight_);
         return;
@@ -276,7 +280,7 @@ void TestBase::GpuCanvasToFile(napi_env env, bool saveFile)
     }
 }
 
-void TestBase::Pixmap2RawFile(void *pixelmap, uint32_t pixelMapSize)
+void TestBase::Pixmap2RawFile(void* pixelmap, uint32_t pixelMapSize)
 {
     // 打开需要输出的文件（请确保应用有权限访问这个路径）
     std::string path = "/data/storage/el2/base/files/" + fileName_ + ".dat";
@@ -300,14 +304,14 @@ void TestBase::Pixmap2RawFile(void *pixelmap, uint32_t pixelMapSize)
 
 void TestBase::Pixmap2ImageFile(OH_PixelmapNative* pixelMap)
 {
-    OH_ImagePackerNative *packer = nullptr;
+    OH_ImagePackerNative* packer = nullptr;
     auto result = OH_ImagePackerNative_Create(&packer);
     if (result != IMAGE_SUCCESS || !packer) {
         DRAWING_LOGE("failed to OH_ImagePackerNative_Create");
         return;
     }
 
-    OH_PackingOptions *opts = nullptr;
+    OH_PackingOptions* opts = nullptr;
     result = OH_PackingOptions_Create(&opts);
     if (result != IMAGE_SUCCESS || !opts) {
         DRAWING_LOGE("failed to OH_PackingOptions_Create");
@@ -375,7 +379,7 @@ void TestBase::StyleSettings(OH_Drawing_Canvas* canvas, int32_t type)
     }
 }
 
-void TestBase::StyleSettingsDestroy(OH_Drawing_Canvas *canvas)
+void TestBase::StyleSettingsDestroy(OH_Drawing_Canvas* canvas)
 {
     if (canvas != nullptr) {
         OH_Drawing_CanvasDetachPen(canvas);

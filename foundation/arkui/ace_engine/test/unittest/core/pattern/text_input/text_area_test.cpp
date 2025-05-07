@@ -57,11 +57,11 @@
 #include "core/components/theme/theme_manager.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
+#include "core/components_ng/pattern/text_field/text_field_event_hub.h"
 #include "core/components_ng/pattern/text_field/text_field_manager.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "core/components_ng/pattern/text_field/text_field_model_ng.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
-#include "core/components_ng/pattern/text_field/text_field_event_hub.h"
 #include "core/event/key_event.h"
 #include "core/event/touch_event.h"
 #include "core/gestures/gesture_info.h"
@@ -87,8 +87,8 @@ const std::string DEFAULT_PLACE_HOLDER = "please input text here";
 const std::string LOWERCASE_FILTER = "[a-z]";
 const std::string NUMBER_FILTER = "^[0-9]*$";
 const std::string DEFAULT_INPUT_FILTER = "[a-z]";
-const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_1 = {{ "subs", 1 }};
-const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_0 = {{ "subs", 0 }};
+const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_1 = { { "subs", 1 } };
+const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_0 = { { "subs", 0 } };
 
 template<typename CheckItem, typename Expected>
 struct TestItem {
@@ -518,9 +518,7 @@ HWTEST_F(TextFieldUXTest, TextAreaLetterSpacing001, TestSize.Level1)
     /**
      * @tc.steps: Create Text filed node with default text and placeholder
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetLetterSpacing(1.0_fp);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetLetterSpacing(1.0_fp); });
 
     /**
      * @tc.expected: Current caret position is end of text
@@ -555,9 +553,7 @@ HWTEST_F(TextFieldUXTest, TextAreaLineHeight001, TestSize.Level1)
     /**
      * @tc.steps: Create Text filed node with default text and placeholder
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetLineHeight(2.0_fp);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetLineHeight(2.0_fp); });
 
     /**
      * @tc.expected: Current caret position is end of text
@@ -671,7 +667,6 @@ HWTEST_F(TextFieldUXTest, OnHandleMove004, TestSize.Level1)
     RectF handleRect;
     pattern_->selectOverlay_->OnHandleMove(handleRect, true);
 }
-
 
 /**
  * @tc.name: HandleSelect001
@@ -900,9 +895,7 @@ HWTEST_F(TextFieldUXTest, TextAreaMinFontSize001, TestSize.Level1)
     /**
      * @tc.steps: Create Text field node with default text and placeholder
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetAdaptMinFontSize(1.0_fp);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetAdaptMinFontSize(1.0_fp); });
 
     /**
      * @tc.expected: Current caret position is end of text
@@ -937,9 +930,7 @@ HWTEST_F(TextFieldUXTest, TextAreaMaxFontSize001, TestSize.Level1)
     /**
      * @tc.steps: Create Text field node with default text and placeholder
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetAdaptMaxFontSize(2.0_fp);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetAdaptMaxFontSize(2.0_fp); });
 
     /**
      * @tc.expected: Current caret position is end of text
@@ -974,9 +965,8 @@ HWTEST_F(TextFieldUXTest, TextAreaHeightAdaptivePolicy001, TestSize.Level1)
     /**
      * @tc.steps: Create Text field node with default text and placeholder
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetHeightAdaptivePolicy(TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST);
-    });
+    CreateTextField(DEFAULT_TEXT, "",
+        [](TextFieldModelNG model) { model.SetHeightAdaptivePolicy(TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST); });
 
     /**
      * @tc.expected: Current caret position is end of text
@@ -1015,9 +1005,7 @@ HWTEST_F(TextFieldUXTest, TextInputTypeToString001, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize show number icon text input.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::NUMBER);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetType(TextInputType::NUMBER); });
 
     /**
      * @tc.steps: step2. Call TextInputTypeToString.
@@ -1035,9 +1023,7 @@ HWTEST_F(TextFieldUXTest, TextInputTypeToString002, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize show number icon text input.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::EMAIL_ADDRESS);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetType(TextInputType::EMAIL_ADDRESS); });
 
     /**
      * @tc.steps: step2. Call TextInputTypeToString.
@@ -1055,9 +1041,7 @@ HWTEST_F(TextFieldUXTest, TextInputTypeToString003, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize show number icon text input.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::VISIBLE_PASSWORD);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetType(TextInputType::VISIBLE_PASSWORD); });
 
     /**
      * @tc.steps: step2. Call TextInputTypeToString.
@@ -1075,9 +1059,7 @@ HWTEST_F(TextFieldUXTest, TextInputTypeToString004, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize show number icon text input.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::USER_NAME);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetType(TextInputType::USER_NAME); });
 
     /**
      * @tc.steps: step2. Call TextInputTypeToString.
@@ -1095,9 +1077,7 @@ HWTEST_F(TextFieldUXTest, TextInputTypeToString005, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize show number icon text input.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::NEW_PASSWORD);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetType(TextInputType::NEW_PASSWORD); });
 
     /**
      * @tc.steps: step2. Call TextInputTypeToString.
@@ -1115,9 +1095,7 @@ HWTEST_F(TextFieldUXTest, TextInputTypeToString006, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize show number icon text input.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::URL);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetType(TextInputType::URL); });
 
     /**
      * @tc.steps: step2. Call TextInputTypeToString.
@@ -1548,9 +1526,7 @@ HWTEST_F(TextFieldUXTest, TextAreaLineSpacing001, TestSize.Level1)
     /**
      * @tc.steps: Create Text filed node with default text and placeholder
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetLineSpacing(2.0_fp);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetLineSpacing(2.0_fp); });
 
     /**
      * @tc.expected: Current caret position is end of text
@@ -1609,7 +1585,6 @@ HWTEST_F(TextFieldUXTest, TextAreaLineBreakStrategy001, TestSize.Level1)
     EXPECT_EQ(layoutProperty_->GetLineBreakStrategy(), LineBreakStrategy::BALANCED);
 }
 
-
 /**
  * @tc.name: TextAreaTextAlign001
  * @tc.desc: test testArea text align
@@ -1618,9 +1593,8 @@ HWTEST_F(TextFieldUXTest, TextAreaLineBreakStrategy001, TestSize.Level1)
 HWTEST_F(TextFieldUXTest, TextAreaTextAlign001, TestSize.Level1)
 {
     CreateTextField(DEFAULT_TEXT);
-    TextAlign textAligns[] = {TextAlign::CENTER, TextAlign::JUSTIFY, TextAlign::START,
-        TextAlign::END};
-    TextDirection textDirectoins[] = {TextDirection::LTR, TextDirection::RTL, TextDirection::AUTO};
+    TextAlign textAligns[] = { TextAlign::CENTER, TextAlign::JUSTIFY, TextAlign::START, TextAlign::END };
+    TextDirection textDirectoins[] = { TextDirection::LTR, TextDirection::RTL, TextDirection::AUTO };
     for (auto textAlign : textAligns) {
         for (auto textDirectoin : textDirectoins) {
             layoutProperty_->UpdateTextAlign(textAlign);
@@ -1631,4 +1605,4 @@ HWTEST_F(TextFieldUXTest, TextAreaTextAlign001, TestSize.Level1)
         }
     }
 }
-}
+} // namespace OHOS::Ace::NG

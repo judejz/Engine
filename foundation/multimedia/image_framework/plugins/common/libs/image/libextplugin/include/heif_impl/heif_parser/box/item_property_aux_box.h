@@ -22,22 +22,22 @@ namespace OHOS {
 namespace ImagePlugin {
 class HeifAuxcBox : public HeifFullBox {
 public:
-    HeifAuxcBox() : HeifFullBox(BOX_TYPE_AUXC) {}
+  HeifAuxcBox() : HeifFullBox(BOX_TYPE_AUXC) {}
 
-    const std::string &GetAuxType() const { return auxType_; }
+  const std::string &GetAuxType() const { return auxType_; }
 
-    void SetAuxType(const std::string &type) { auxType_ = type; }
+  void SetAuxType(const std::string &type) { auxType_ = type; }
 
-    const std::vector<uint8_t> &GetAuxSubtypes() const { return auxSubtypes_; }
+  const std::vector<uint8_t> &GetAuxSubtypes() const { return auxSubtypes_; }
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
 private:
-    std::string auxType_;
-    std::vector<uint8_t> auxSubtypes_;
+  std::string auxType_;
+  std::vector<uint8_t> auxSubtypes_;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

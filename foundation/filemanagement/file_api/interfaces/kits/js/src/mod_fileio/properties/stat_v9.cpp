@@ -34,119 +34,124 @@ namespace ModuleFileIO {
 using namespace std;
 
 struct FileInfo {
-    bool isPath = false;
-    unique_ptr<char[]> path;
-    FDGuard fdg;
+  bool isPath = false;
+  unique_ptr<char[]> path;
+  FDGuard fdg;
 };
 
-static tuple<bool, FileInfo> ParseJsFile(napi_env env, napi_value pathOrFdFromJsArg)
-{
-    auto [isPath, path, ignore] = NVal(env, pathOrFdFromJsArg).ToUTF8StringPath();
-    if (isPath) {
-        return { true, FileInfo { true, move(path), {} } };
+static tuple<bool, FileInfo> ParseJsFile(napi_env env,
+                                         napi_value pathOrFdFromJsArg) {
+  auto [isPath, path, ignore] = NVal(env, pathOrFdFromJsArg).ToUTF8StringPath();
+  if (isPath) {
+    return {true, FileInfo{true, move(path), {}}};
+  }
+  auto [isFd, fd] = NVal(env, pathOrFdFromJsArg).ToInt32();
+  if (isFd) {
+    if (fd < 0) {
+      UniError(EINVAL, true).ThrowErr(env);
+      return {false, FileInfo{false, {}, {}}};
     }
-    auto [isFd, fd] = NVal(env, pathOrFdFromJsArg).ToInt32();
-    if (isFd) {
-        if (fd < 0) {
-            UniError(EINVAL, true).ThrowErr(env);
-            return { false, FileInfo { false, {}, {} } };
-        }
-        return { true, FileInfo { false, {}, { fd, false } } };
-    }
+    return {true, FileInfo{false, {}, {fd, false}}};
+  }
+  UniError(EINVAL, true).ThrowErr(env);
+  return {false, FileInfo{false, {}, {}}};
+};
+
+napi_value StatV9::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE)) {
     UniError(EINVAL, true).ThrowErr(env);
-    return { false, FileInfo { false, {}, {} } };
-};
+    return nullptr;
+  }
+  auto [succ, fileInfo] = ParseJsFile(env, funcArg[NARG_POS::FIRST]);
+  if (!succ) {
+    return nullptr;
+  }
 
-napi_value StatV9::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE)) {
-        UniError(EINVAL, true).ThrowErr(env);
-        return nullptr;
+  struct stat buf;
+  if (fileInfo.isPath) {
+    if (stat(fileInfo.path.get(), &buf) != 0) {
+      UniError(errno, true).ThrowErr(env);
+      return nullptr;
     }
-    auto [succ, fileInfo] = ParseJsFile(env, funcArg[NARG_POS::FIRST]);
-    if (!succ) {
-        return nullptr;
+  } else {
+    if (fstat(fileInfo.fdg.GetFD(), &buf) != 0) {
+      UniError(errno, true).ThrowErr(env);
+      return nullptr;
     }
+  }
 
-    struct stat buf;
-    if (fileInfo.isPath) {
-        if (stat(fileInfo.path.get(), &buf) != 0) {
-            UniError(errno, true).ThrowErr(env);
-            return nullptr;
-        }
-    } else {
-        if (fstat(fileInfo.fdg.GetFD(), &buf) != 0) {
-            UniError(errno, true).ThrowErr(env);
-            return nullptr;
-        }
-    }
-
-    napi_value objStat = NClass::InstantiateClass(env, StatNExporterV9::className_, {});
-    if (!objStat) {
-        UniError(EIO, true).ThrowErr(env);
-        return nullptr;
-    }
-    auto statEntity = NClass::GetEntityOf<StatEntityV9>(env, objStat);
-    if (!statEntity) {
-        UniError(EIO, true).ThrowErr(env);
-        return nullptr;
-    }
-    statEntity->stat_ = buf;
-    return objStat;
+  napi_value objStat =
+      NClass::InstantiateClass(env, StatNExporterV9::className_, {});
+  if (!objStat) {
+    UniError(EIO, true).ThrowErr(env);
+    return nullptr;
+  }
+  auto statEntity = NClass::GetEntityOf<StatEntityV9>(env, objStat);
+  if (!statEntity) {
+    UniError(EIO, true).ThrowErr(env);
+    return nullptr;
+  }
+  statEntity->stat_ = buf;
+  return objStat;
 }
 
 struct AsyncStatArg {
-    struct stat stat_;
+  struct stat stat_;
 };
 
-napi_value StatV9::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
-        UniError(EINVAL, true).ThrowErr(env);
-        return nullptr;
-    }
-    auto [succ, fileInfo] = ParseJsFile(env, funcArg[NARG_POS::FIRST]);
-    if (!succ) {
-        return nullptr;
-    }
+napi_value StatV9::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
+    UniError(EINVAL, true).ThrowErr(env);
+    return nullptr;
+  }
+  auto [succ, fileInfo] = ParseJsFile(env, funcArg[NARG_POS::FIRST]);
+  if (!succ) {
+    return nullptr;
+  }
 
-    auto arg = make_shared<AsyncStatArg>();
-    auto cbExec = [arg, fileInfo = make_shared<FileInfo>(move(fileInfo))](napi_env env) -> UniError {
-        if (fileInfo->isPath) {
-            if (stat(fileInfo->path.get(), &arg->stat_) != 0) {
-                return UniError(errno, true);
-            }
-        } else {
-            if (fstat(fileInfo->fdg.GetFD(), &arg->stat_) != 0) {
-                return UniError(errno, true);
-            }
-        }
-        return UniError(ERRNO_NOERR);
-    };
-    auto cbCompl = [arg](napi_env env, UniError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        }
-        napi_value objStat = NClass::InstantiateClass(env, StatNExporterV9::className_, {});
-        if (!objStat) {
-            return { env, UniError(EIO, true).GetNapiErr(env) };
-        }
-        auto statEntity = NClass::GetEntityOf<StatEntityV9>(env, objStat);
-        if (!statEntity) {
-            return { env, UniError(EIO, true).GetNapiErr(env) };
-        }
-        statEntity->stat_ = arg->stat_;
-        return { env, objStat };
-    };
-    NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl).val_;
+  auto arg = make_shared<AsyncStatArg>();
+  auto cbExec = [arg, fileInfo = make_shared<FileInfo>(move(fileInfo))](
+                    napi_env env) -> UniError {
+    if (fileInfo->isPath) {
+      if (stat(fileInfo->path.get(), &arg->stat_) != 0) {
+        return UniError(errno, true);
+      }
     } else {
-        NVal cb(env, funcArg[NARG_POS::SECOND]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl).val_;
+      if (fstat(fileInfo->fdg.GetFD(), &arg->stat_) != 0) {
+        return UniError(errno, true);
+      }
     }
+    return UniError(ERRNO_NOERR);
+  };
+  auto cbCompl = [arg](napi_env env, UniError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
+    }
+    napi_value objStat =
+        NClass::InstantiateClass(env, StatNExporterV9::className_, {});
+    if (!objStat) {
+      return {env, UniError(EIO, true).GetNapiErr(env)};
+    }
+    auto statEntity = NClass::GetEntityOf<StatEntityV9>(env, objStat);
+    if (!statEntity) {
+      return {env, UniError(EIO, true).GetNapiErr(env)};
+    }
+    statEntity->stat_ = arg->stat_;
+    return {env, objStat};
+  };
+  NVal thisVar(env, funcArg.GetThisVar());
+  if (funcArg.GetArgc() == NARG_CNT::ONE) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl)
+        .val_;
+  } else {
+    NVal cb(env, funcArg[NARG_POS::SECOND]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace DistributedFS

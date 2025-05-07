@@ -21,17 +21,18 @@
 namespace OHOS::NWeb {
 class OHOS_NWEB_EXPORT NWebCacheOptionsImpl : public CacheOptions {
 public:
-    NWebCacheOptionsImpl(const std::map<std::string, std::string> &responseHeaders)
-        : responseHeaders_(responseHeaders) {}
+    NWebCacheOptionsImpl(const std::map<std::string, std::string>& responseHeaders) : responseHeaders_(responseHeaders)
+    {}
     ~NWebCacheOptionsImpl() = default;
 
-    std::map<std::string, std::string> GetResponseHeaders() override {
+    std::map<std::string, std::string> GetResponseHeaders() override
+    {
         return responseHeaders_;
     }
 
 private:
     std::map<std::string, std::string> responseHeaders_;
 };
-}
+} // namespace OHOS::NWeb
 
 #endif // NWEB_CACHE_OPTIONS_IMPL_H

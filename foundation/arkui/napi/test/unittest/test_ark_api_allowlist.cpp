@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
+#include "ark_native_engine.h"
+#include "form_module_checker.h"
 #include "gtest/gtest.h"
+#include "module_checker_delegate.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
-#include "napi/native_node_api.h"
-#include "module_checker_delegate.h"
-#include "form_module_checker.h"
-#include "ark_native_engine.h"
 #include "napi/native_engine/native_utils.h"
+#include "napi/native_node_api.h"
 #include "securec.h"
 #include "test.h"
 #include "test_common.h"
@@ -47,17 +47,16 @@ public:
     void TearDown() override {}
 };
 
-
 napi_value TestFunction(napi_env env, napi_callback_info info)
 {
     HILOG_INFO("this is TestFunction");
     return nullptr;
 }
 
-void CheckPropertyNames(Local<ObjectRef> &obj,
+void CheckPropertyNames(Local<ObjectRef>& obj,
                         const EcmaVM* vm,
-                        uint32_t &filter,
-                        std::unordered_map<std::string, bool> &keyToCond)
+                        uint32_t& filter,
+                        std::unordered_map<std::string, bool>& keyToCond)
 {
     Local<ArrayRef> propertyNamesArrayVal = obj->GetAllPropertyNames(vm, filter);
     for (uint32_t i = 0; i < propertyNamesArrayVal->Length(vm); ++i) {
@@ -70,7 +69,7 @@ void CheckPropertyNames(Local<ObjectRef> &obj,
     }
 }
 
-bool Test001(const EcmaVM* vm, Local<ObjectRef> &exportCopy, uint32_t &filter)
+bool Test001(const EcmaVM* vm, Local<ObjectRef>& exportCopy, uint32_t& filter)
 {
     bool condition1 = false;
     bool condition2 = false;
@@ -95,7 +94,7 @@ bool Test001(const EcmaVM* vm, Local<ObjectRef> &exportCopy, uint32_t &filter)
     return condition1 && condition2 && condition3;
 }
 
-bool Test002(const EcmaVM* vm, Local<ObjectRef> &exportCopy, uint32_t &filter)
+bool Test002(const EcmaVM* vm, Local<ObjectRef>& exportCopy, uint32_t& filter)
 {
     bool condition1 = false;
     bool condition2 = false;
@@ -180,11 +179,10 @@ HWTEST_F(ArkApiAllowlistTest, CopyPropertyApiFilterTest001, testing::ext::TestSi
     Local<ArrayRef> propertyNamesArrayVal = i18nObj->GetAllPropertyNames(vm, filter);
     for (uint32_t i = 0; i < propertyNamesArrayVal->Length(vm); ++i) {
         HILOG_INFO("exportObj->function:%{public}s",
-            ArrayRef::GetValueAt(vm, propertyNamesArrayVal, i)->ToString(vm)->ToString(vm).c_str());
+                   ArrayRef::GetValueAt(vm, propertyNamesArrayVal, i)->ToString(vm)->ToString(vm).c_str());
     }
     ASSERT_EQ(Test001(vm, exportCopy, filter), true);
 }
-
 
 /**
  * @tc.name: CopyPropertyApiFilterTest001
@@ -234,7 +232,7 @@ HWTEST_F(ArkApiAllowlistTest, CopyPropertyApiFilterTest002, testing::ext::TestSi
     Local<ArrayRef> propertyNamesArrayVal = intlObj->GetAllPropertyNames(vm, filter);
     for (uint32_t i = 0; i < propertyNamesArrayVal->Length(vm); ++i) {
         HILOG_INFO("exportObj->function:%{public}s",
-            ArrayRef::GetValueAt(vm, propertyNamesArrayVal, i)->ToString(vm)->ToString(vm).c_str());
+                   ArrayRef::GetValueAt(vm, propertyNamesArrayVal, i)->ToString(vm)->ToString(vm).c_str());
     }
     ASSERT_EQ(Test002(vm, exportCopy, filter), true);
 }

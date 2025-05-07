@@ -27,10 +27,7 @@ namespace panda::compiler {
  * Condition can be resolved in the following ways:
  * - Condition is constant;
  */
-BranchElimination::BranchElimination(Graph *graph)
-    : Optimization(graph)
-{
-}
+BranchElimination::BranchElimination(Graph *graph) : Optimization(graph) {}
 
 bool BranchElimination::RunImpl()
 {

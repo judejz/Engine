@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
-#include <iostream>
-#include "aw_common.h"
-#include "string_ex.h"
-#include "media_errors.h"
-#include "directory_ex.h"
-#include "window_option.h"
-#include "image_type.h"
 #include "avmetadatasetsource_fuzzer.h"
+#include "aw_common.h"
+#include "directory_ex.h"
+#include "image_type.h"
+#include "media_errors.h"
+#include "string_ex.h"
+#include "window_option.h"
+#include <iostream>
 
 using namespace std;
 using namespace OHOS;
@@ -29,78 +29,75 @@ using namespace PlayerTestParam;
 
 namespace OHOS {
 namespace Media {
-AVMetadataSetSourceFuzzer::AVMetadataSetSourceFuzzer()
-{
-}
+AVMetadataSetSourceFuzzer::AVMetadataSetSourceFuzzer() {}
 
-AVMetadataSetSourceFuzzer::~AVMetadataSetSourceFuzzer()
-{
-}
+AVMetadataSetSourceFuzzer::~AVMetadataSetSourceFuzzer() {}
 
-bool AVMetadataSetSourceFuzzer::FuzzAVMetadataSetSource(uint8_t *data, size_t size)
-{
-    constexpr int32_t USAGE_LIST = 2;
-    std::shared_ptr<AVMetadataHelper> avmetadata = AVMetadataHelperFactory::CreateAVMetadataHelper();
-    if (avmetadata == nullptr) {
-        return false;
-    }
+bool AVMetadataSetSourceFuzzer::FuzzAVMetadataSetSource(uint8_t *data,
+                                                        size_t size) {
+  constexpr int32_t USAGE_LIST = 2;
+  std::shared_ptr<AVMetadataHelper> avmetadata =
+      AVMetadataHelperFactory::CreateAVMetadataHelper();
+  if (avmetadata == nullptr) {
+    return false;
+  }
 
-    const string path = "/data/test/media/H264_AAC.mp4";
-    int32_t setsourcefd = open(path.c_str(), O_RDONLY);
-    if (setsourcefd < 0) {
-        (void)close(setsourcefd);
-        avmetadata->Release();
-        return false;
-    }
-
-    struct stat64 buffer;
-    if (fstat64(setsourcefd, &buffer) != 0) {
-        (void)close(setsourcefd);
-        avmetadata->Release();
-        return false;
-    }
-    int64_t setsourcesize = static_cast<int64_t>(buffer.st_size);
-    AVMetadataUsage usage[USAGE_LIST] {AVMetadataUsage::AV_META_USAGE_META_ONLY,
-                                    AVMetadataUsage::AV_META_USAGE_PIXEL_MAP};
-    int32_t setsourceusage = usage[ProduceRandomNumberCrypt() % USAGE_LIST];
-    int32_t retSetsource = avmetadata->SetSource(setsourcefd,
-        *reinterpret_cast<int64_t *>(data), setsourcesize, setsourceusage);
-    if (retSetsource != 0) {
-        (void)close(setsourcefd);
-        avmetadata->Release();
-        return true;
-    }
+  const string path = "/data/test/media/H264_AAC.mp4";
+  int32_t setsourcefd = open(path.c_str(), O_RDONLY);
+  if (setsourcefd < 0) {
     (void)close(setsourcefd);
-    std::unordered_map<int32_t, std::string> retResolvenetadata = avmetadata->ResolveMetadata();
+    avmetadata->Release();
+    return false;
+  }
 
-    if (retResolvenetadata.empty()) {
-        avmetadata->Release();
-        return true;
-    }
-    
+  struct stat64 buffer;
+  if (fstat64(setsourcefd, &buffer) != 0) {
+    (void)close(setsourcefd);
+    avmetadata->Release();
+    return false;
+  }
+  int64_t setsourcesize = static_cast<int64_t>(buffer.st_size);
+  AVMetadataUsage usage[USAGE_LIST]{AVMetadataUsage::AV_META_USAGE_META_ONLY,
+                                    AVMetadataUsage::AV_META_USAGE_PIXEL_MAP};
+  int32_t setsourceusage = usage[ProduceRandomNumberCrypt() % USAGE_LIST];
+  int32_t retSetsource =
+      avmetadata->SetSource(setsourcefd, *reinterpret_cast<int64_t *>(data),
+                            setsourcesize, setsourceusage);
+  if (retSetsource != 0) {
+    (void)close(setsourcefd);
     avmetadata->Release();
     return true;
-}
-}
+  }
+  (void)close(setsourcefd);
+  std::unordered_map<int32_t, std::string> retResolvenetadata =
+      avmetadata->ResolveMetadata();
 
-bool FuzzTestAVMetadataSetSource(uint8_t *data, size_t size)
-{
-    if (data == nullptr) {
-        return 0;
-    }
+  if (retResolvenetadata.empty()) {
+    avmetadata->Release();
+    return true;
+  }
 
-    if (size < sizeof(int64_t)) {
-        return 0;
-    }
-    AVMetadataSetSourceFuzzer metadata;
-    return metadata.FuzzAVMetadataSetSource(data, size);
+  avmetadata->Release();
+  return true;
 }
+} // namespace Media
+
+bool FuzzTestAVMetadataSetSource(uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return 0;
+  }
+
+  if (size < sizeof(int64_t)) {
+    return 0;
+  }
+  AVMetadataSetSourceFuzzer metadata;
+  return metadata.FuzzAVMetadataSetSource(data, size);
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::FuzzTestAVMetadataSetSource(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::FuzzTestAVMetadataSetSource(data, size);
+  return 0;
 }

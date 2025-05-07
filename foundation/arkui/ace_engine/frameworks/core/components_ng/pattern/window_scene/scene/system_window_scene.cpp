@@ -159,45 +159,45 @@ void SystemWindowScene::OnDetachFromMainTree()
 void SystemWindowScene::RegisterEventCallback()
 {
     CHECK_NULL_VOID(session_);
-    auto pointerEventCallback =
-        [weakThis = WeakClaim(this), instanceId = instanceId_](std::shared_ptr<MMI::PointerEvent> PointerEvent) {
-            ContainerScope Scope(instanceId);
-            auto pipelineContext = PipelineContext::GetCurrentContext();
-            if (!pipelineContext) {
-                TAG_LOGE(AceLogTag::ACE_INPUTTRACKING,
-                    "PipelineContext GetCurrentContext null,id:%{public}d", PointerEvent->GetId());
-                PointerEvent->MarkProcessed();
-                return;
-            }
-            auto taskExecutor = pipelineContext->GetTaskExecutor();
-            if (!taskExecutor) {
-                TAG_LOGE(AceLogTag::ACE_INPUTTRACKING, "taskExecutor is null,id:%{public}d", PointerEvent->GetId());
-                PointerEvent->MarkProcessed();
-                return;
-            }
-            taskExecutor->PostTask([weakThis, PointerEvent]() {
+    auto pointerEventCallback = [weakThis = WeakClaim(this), instanceId = instanceId_](
+                                    std::shared_ptr<MMI::PointerEvent> PointerEvent) {
+        ContainerScope Scope(instanceId);
+        auto pipelineContext = PipelineContext::GetCurrentContext();
+        if (!pipelineContext) {
+            TAG_LOGE(AceLogTag::ACE_INPUTTRACKING, "PipelineContext GetCurrentContext null,id:%{public}d",
+                PointerEvent->GetId());
+            PointerEvent->MarkProcessed();
+            return;
+        }
+        auto taskExecutor = pipelineContext->GetTaskExecutor();
+        if (!taskExecutor) {
+            TAG_LOGE(AceLogTag::ACE_INPUTTRACKING, "taskExecutor is null,id:%{public}d", PointerEvent->GetId());
+            PointerEvent->MarkProcessed();
+            return;
+        }
+        taskExecutor->PostTask(
+            [weakThis, PointerEvent]() {
                 auto self = weakThis.Upgrade();
-            if (!self) {
-                TAG_LOGE(AceLogTag::ACE_INPUTTRACKING,
-                    "weakThis Upgrade null,id:%{public}d", PointerEvent->GetId());
-                PointerEvent->MarkProcessed();
-                return;
-            }
+                if (!self) {
+                    TAG_LOGE(
+                        AceLogTag::ACE_INPUTTRACKING, "weakThis Upgrade null,id:%{public}d", PointerEvent->GetId());
+                    PointerEvent->MarkProcessed();
+                    return;
+                }
                 auto host = self->GetHost();
-            if (!host) {
-                TAG_LOGE(AceLogTag::ACE_INPUTTRACKING,
-                    "GetHost null,id:%{public}d", PointerEvent->GetId());
-                PointerEvent->MarkProcessed();
-                return;
-            }
+                if (!host) {
+                    TAG_LOGE(AceLogTag::ACE_INPUTTRACKING, "GetHost null,id:%{public}d", PointerEvent->GetId());
+                    PointerEvent->MarkProcessed();
+                    return;
+                }
                 WindowSceneHelper::InjectPointerEvent(host, PointerEvent);
             },
-                TaskExecutor::TaskType::UI, "ArkUIWindowInjectPointerEvent", PriorityType::VIP);
+            TaskExecutor::TaskType::UI, "ArkUIWindowInjectPointerEvent", PriorityType::VIP);
     };
     session_->SetNotifySystemSessionPointerEventFunc(std::move(pointerEventCallback));
 
-    auto keyEventCallback = [instanceId = instanceId_](std::shared_ptr<MMI::KeyEvent> KeyEvent,
-        bool isPreImeEvent) -> bool {
+    auto keyEventCallback = [instanceId = instanceId_](
+                                std::shared_ptr<MMI::KeyEvent> KeyEvent, bool isPreImeEvent) -> bool {
         ContainerScope Scope(instanceId);
         return WindowSceneHelper::InjectKeyEvent(KeyEvent, isPreImeEvent);
     };
@@ -221,7 +221,7 @@ void SystemWindowScene::RegisterResponseRegionCallback()
     gestureHub->SetTouchEvent(std::move(touchCallback));
 
     auto responseRegionCallback = [weakThis = WeakClaim(this), weakSession = wptr(session_)](
-        const std::vector<DimensionRect>& responseRegion) {
+                                      const std::vector<DimensionRect>& responseRegion) {
         auto self = weakThis.Upgrade();
         CHECK_NULL_VOID(self);
         auto session = weakSession.promote();
@@ -252,14 +252,16 @@ void SystemWindowScene::RegisterFocusCallback()
         auto pattern = weakThis.Upgrade();
         auto frameNode = pattern ? pattern->GetHost() : nullptr;
         pipelineContext->SetFocusedWindowSceneNode(frameNode);
-        pipelineContext->PostAsyncEvent([weakThis]() {
-            auto pipeline = PipelineContext::GetCurrentContext();
-            CHECK_NULL_VOID(pipeline);
-            pipeline->SetIsFocusActive(false);
-            auto self = weakThis.Upgrade();
-            CHECK_NULL_VOID(self);
-            self->FocusViewShow();
-        }, "ArkUIWindowFocusViewShow", TaskExecutor::TaskType::UI);
+        pipelineContext->PostAsyncEvent(
+            [weakThis]() {
+                auto pipeline = PipelineContext::GetCurrentContext();
+                CHECK_NULL_VOID(pipeline);
+                pipeline->SetIsFocusActive(false);
+                auto self = weakThis.Upgrade();
+                CHECK_NULL_VOID(self);
+                self->FocusViewShow();
+            },
+            "ArkUIWindowFocusViewShow", TaskExecutor::TaskType::UI);
     };
     session_->SetNotifyUIRequestFocusFunc(requestFocusCallback);
 
@@ -267,14 +269,16 @@ void SystemWindowScene::RegisterFocusCallback()
         ContainerScope scope(instanceId);
         auto pipelineContext = PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(pipelineContext);
-        pipelineContext->PostAsyncEvent([weakThis]() {
-            auto pipeline = PipelineContext::GetCurrentContext();
-            CHECK_NULL_VOID(pipeline);
-            auto self = weakThis.Upgrade();
-            CHECK_NULL_VOID(self);
-            CHECK_NULL_VOID(self->GetSession());
-            pipeline->RestoreDefault(self->GetSession()->GetPersistentId());
-        }, "ArkUIWindowLostFocus", TaskExecutor::TaskType::UI);
+        pipelineContext->PostAsyncEvent(
+            [weakThis]() {
+                auto pipeline = PipelineContext::GetCurrentContext();
+                CHECK_NULL_VOID(pipeline);
+                auto self = weakThis.Upgrade();
+                CHECK_NULL_VOID(self);
+                CHECK_NULL_VOID(self->GetSession());
+                pipeline->RestoreDefault(self->GetSession()->GetPersistentId());
+            },
+            "ArkUIWindowLostFocus", TaskExecutor::TaskType::UI);
     };
     session_->SetNotifyUILostFocusFunc(lostFocusCallback);
 }
@@ -312,8 +316,8 @@ void SystemWindowScene::PostCheckContextTransparentTask()
     CHECK_NULL_VOID(pipelineContext);
     auto taskExecutor = pipelineContext->GetTaskExecutor();
     CHECK_NULL_VOID(taskExecutor);
-    taskExecutor->PostDelayedTask(std::move(checkContextTransparentTask_), TaskExecutor::TaskType::UI,
-        DELAY_TIME, "ArkUIWindowCheckContextTransparent");
+    taskExecutor->PostDelayedTask(std::move(checkContextTransparentTask_), TaskExecutor::TaskType::UI, DELAY_TIME,
+        "ArkUIWindowCheckContextTransparent");
 }
 
 void SystemWindowScene::PostFaultInjectTask()
@@ -332,7 +336,6 @@ void SystemWindowScene::PostFaultInjectTask()
     CHECK_NULL_VOID(pipelineContext);
     auto taskExecutor = pipelineContext->GetTaskExecutor();
     CHECK_NULL_VOID(taskExecutor);
-    taskExecutor->PostDelayedTask(
-        std::move(task), TaskExecutor::TaskType::UI, DELAY_TIME, "ArkUIWindowFaultInject");
+    taskExecutor->PostDelayedTask(std::move(task), TaskExecutor::TaskType::UI, DELAY_TIME, "ArkUIWindowFaultInject");
 }
 } // namespace OHOS::Ace::NG

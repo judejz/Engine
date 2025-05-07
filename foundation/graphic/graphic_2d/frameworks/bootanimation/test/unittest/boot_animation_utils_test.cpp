@@ -43,8 +43,7 @@ void BootAnimationUtilsTest::TearDown() {}
 HWTEST_F(BootAnimationUtilsTest, SetBootAnimationSoundEnabled, TestSize.Level1)
 {
     BootAnimationUtils::SetBootAnimationSoundEnabled(false);
-    bool soundEnabled =
-        std::atoi((system::GetParameter("persist.graphic.bootsound.enabled", "1")).c_str()) != 0;
+    bool soundEnabled = std::atoi((system::GetParameter("persist.graphic.bootsound.enabled", "1")).c_str()) != 0;
     EXPECT_EQ(soundEnabled, false);
 }
 
@@ -56,8 +55,7 @@ HWTEST_F(BootAnimationUtilsTest, SetBootAnimationSoundEnabled, TestSize.Level1)
 HWTEST_F(BootAnimationUtilsTest, GetBootAnimationSoundEnabled, TestSize.Level1)
 {
     bool isEnabled = BootAnimationUtils::GetBootAnimationSoundEnabled();
-    bool soundEnabled =
-        std::atoi((system::GetParameter("persist.graphic.bootsound.enabled", "1")).c_str()) != 0;
+    bool soundEnabled = std::atoi((system::GetParameter("persist.graphic.bootsound.enabled", "1")).c_str()) != 0;
     EXPECT_EQ(soundEnabled, isEnabled);
 }
-}
+} // namespace OHOS::Rosen

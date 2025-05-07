@@ -31,9 +31,9 @@ public:
     static void Preload(NativeEngine& runtime);
 
     // ArkTsCard start
-    static void PreloadCard(NativeEngine& runtime, const std::string &bundleName,
-        const std::map<std::string, std::string>& hapPathMap);
-    static void ReloadCard(NativeEngine& runtime, const std::string &bundleName,
+    static void PreloadCard(
+        NativeEngine& runtime, const std::string& bundleName, const std::map<std::string, std::string>& hapPathMap);
+    static void ReloadCard(NativeEngine& runtime, const std::string& bundleName,
         const std::map<std::string, std::string>& hapPathMap); // For card upgrade condition
     // ArkTsCard end
 

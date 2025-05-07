@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NODE_CONTAINER_EVENT_HUB_H
 
 #include <utility>
+
 #include "core/components_ng/event/event_hub.h"
 
 namespace OHOS::Ace::NG {

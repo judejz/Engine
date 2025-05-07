@@ -22,30 +22,25 @@ using namespace panda::ecmascript;
 using namespace OHOS::ArkCompiler::Toolchain;
 
 namespace OHOS {
-    void TestFun([[maybe_unused]]std::string &&message)
-    {
-        return;
-    }
-    void WsServerFuzzTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        if (size <= 0) {
-            return;
-        }
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        std::function<void(std::string&&)> fun = TestFun;
-        int32_t instanceId = 10001; // 10001:test instanceId
-        int port = 9230; // 9230:connection port for test
-        int fd = -2; // -2 : old debug process
-        DebugInfo debugInfo = {fd, "toolchain", instanceId, port};
-        WsServer wsServer(debugInfo, fun);
-    }
+void TestFun([[maybe_unused]] std::string &&message) { return; }
+void WsServerFuzzTest([[maybe_unused]] const uint8_t *data, size_t size) {
+  if (size <= 0) {
+    return;
+  }
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  std::function<void(std::string &&)> fun = TestFun;
+  int32_t instanceId = 10001; // 10001:test instanceId
+  int port = 9230;            // 9230:connection port for test
+  int fd = -2;                // -2 : old debug process
+  DebugInfo debugInfo = {fd, "toolchain", instanceId, port};
+  WsServer wsServer(debugInfo, fun);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::WsServerFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::WsServerFuzzTest(data, size);
+  return 0;
 }

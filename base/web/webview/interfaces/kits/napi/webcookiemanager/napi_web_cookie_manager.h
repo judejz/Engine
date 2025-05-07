@@ -104,12 +104,14 @@ private:
 class NWebSaveCookieCallbackImpl : public NWebBoolValueCallback {
 public:
     NWebSaveCookieCallbackImpl(napi_env env, napi_ref callback, napi_deferred deferred)
-        : env_(env), callback_(callback), deferred_(deferred) {}
+        : env_(env), callback_(callback), deferred_(deferred)
+    {}
     ~NWebSaveCookieCallbackImpl() = default;
 
     void OnReceiveValue(bool result) override;
 
-    static void UvJsCallbackThreadWoker(uv_work_t *work, int status);
+    static void UvJsCallbackThreadWoker(uv_work_t* work, int status);
+
 private:
     napi_env env_;
     napi_ref callback_;
@@ -119,12 +121,14 @@ private:
 class NWebCookieCallbackImpl : public NWebBoolValueCallback {
 public:
     NWebCookieCallbackImpl(napi_env env, napi_ref callback, napi_deferred deferred)
-        : env_(env), callback_(callback), deferred_(deferred) {}
+        : env_(env), callback_(callback), deferred_(deferred)
+    {}
     ~NWebCookieCallbackImpl() = default;
 
     void OnReceiveValue(bool result) override;
 
-    static void UvJsCallbackThreadWoker(uv_work_t *work, int status);
+    static void UvJsCallbackThreadWoker(uv_work_t* work, int status);
+
 private:
     napi_env env_;
     napi_ref callback_;
@@ -134,12 +138,14 @@ private:
 class NWebFetchCookieCallbackImpl : public NWebStringValueCallback {
 public:
     NWebFetchCookieCallbackImpl(napi_env env, napi_ref callback, napi_deferred deferred)
-        : env_(env), callback_(callback), deferred_(deferred) {}
+        : env_(env), callback_(callback), deferred_(deferred)
+    {}
     ~NWebFetchCookieCallbackImpl() = default;
 
-    void OnReceiveValue(const std::string &result) override;
+    void OnReceiveValue(const std::string& result) override;
 
-    static void UvJsCallbackThreadWoker(uv_work_t *work, int status);
+    static void UvJsCallbackThreadWoker(uv_work_t* work, int status);
+
 private:
     napi_env env_;
     napi_ref callback_;
@@ -149,12 +155,14 @@ private:
 class NWebConfigCookieCallbackImpl : public NWebLongValueCallback {
 public:
     NWebConfigCookieCallbackImpl(napi_env env, napi_ref callback, napi_deferred deferred)
-        : env_(env), callback_(callback), deferred_(deferred) {}
+        : env_(env), callback_(callback), deferred_(deferred)
+    {}
     ~NWebConfigCookieCallbackImpl() = default;
 
     void OnReceiveValue(long result) override;
 
-    static void UvJsCallbackThreadWoker(uv_work_t *work, int status);
+    static void UvJsCallbackThreadWoker(uv_work_t* work, int status);
+
 private:
     napi_env env_;
     napi_ref callback_;

@@ -303,8 +303,8 @@ std::optional<Metadata::Error> AnnotationMetadata::MeetExpElementNameAttribute(c
     return {};
 }
 
-std::optional<Metadata::Error> AnnotationMetadata::MeetExpElementTypeAttribute(
-    const std::string_view &attribute, const std::string_view &value)
+std::optional<Metadata::Error> AnnotationMetadata::MeetExpElementTypeAttribute(const std::string_view &attribute,
+                                                                               const std::string_view &value)
 {
     if (!IsParseAnnotationElement()) {
         return Error(std::string("Unexpected attribute '").append(attribute) +

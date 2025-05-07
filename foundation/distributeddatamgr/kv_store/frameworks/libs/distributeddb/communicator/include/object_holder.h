@@ -19,7 +19,7 @@
 namespace DistributedDB {
 class ObjectHolder {
 public:
-    virtual ~ObjectHolder() {};
+  virtual ~ObjectHolder(){};
 };
 } // namespace DistributedDB
 

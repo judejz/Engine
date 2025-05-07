@@ -14,6 +14,7 @@
  */
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_circle.h"
+
 #include <memory>
 
 #include "bridge/declarative_frontend/jsview/models/circle_model_impl.h"

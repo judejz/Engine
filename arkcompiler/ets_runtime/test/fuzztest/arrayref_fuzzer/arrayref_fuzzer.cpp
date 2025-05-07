@@ -22,72 +22,72 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void ArrayRefNewFuzzerTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        ArrayRef::New(vm, (uint32_t)size);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void ArrayRefGetValueAtFuzzerTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        Local<ObjectRef> globalObject = JSNApi::GetGlobalObject(vm);
-        Local<ArrayRef> property = ArrayRef::New(vm, (uint32_t)size);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        [[maybe_unused]]Local<JSValueRef> value = property->GetValueAt(vm, globalObject, (uint32_t)size);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void ArrayRefLengthFuzzerTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        Local<ArrayRef> property = ArrayRef::New(vm, (uint32_t)size);
-        property->Length(vm);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void ArrayRefSetValueAtFuzzerTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        Local<ObjectRef> globalObject = JSNApi::GetGlobalObject(vm);
-        Local<ArrayRef> property = ArrayRef::New(vm, (uint32_t)size);
-        Local<JSValueRef> value = ObjectRef::New(vm);
-        [[maybe_unused]]bool result = property->SetValueAt(vm, globalObject, (uint32_t)size, value);
-        JSNApi::DestroyJSVM(vm);
-    }
+void ArrayRefNewFuzzerTest([[maybe_unused]] const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  ArrayRef::New(vm, (uint32_t)size);
+  JSNApi::DestroyJSVM(vm);
 }
 
+void ArrayRefGetValueAtFuzzerTest([[maybe_unused]] const uint8_t *data,
+                                  size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  Local<ObjectRef> globalObject = JSNApi::GetGlobalObject(vm);
+  Local<ArrayRef> property = ArrayRef::New(vm, (uint32_t)size);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  [[maybe_unused]] Local<JSValueRef> value =
+      property->GetValueAt(vm, globalObject, (uint32_t)size);
+  JSNApi::DestroyJSVM(vm);
+}
+
+void ArrayRefLengthFuzzerTest([[maybe_unused]] const uint8_t *data,
+                              size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<ArrayRef> property = ArrayRef::New(vm, (uint32_t)size);
+  property->Length(vm);
+  JSNApi::DestroyJSVM(vm);
+}
+
+void ArrayRefSetValueAtFuzzerTest([[maybe_unused]] const uint8_t *data,
+                                  size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<ObjectRef> globalObject = JSNApi::GetGlobalObject(vm);
+  Local<ArrayRef> property = ArrayRef::New(vm, (uint32_t)size);
+  Local<JSValueRef> value = ObjectRef::New(vm);
+  [[maybe_unused]] bool result =
+      property->SetValueAt(vm, globalObject, (uint32_t)size, value);
+  JSNApi::DestroyJSVM(vm);
+}
+} // namespace OHOS
+
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::ArrayRefNewFuzzerTest(data, size);
-    OHOS::ArrayRefGetValueAtFuzzerTest(data, size);
-    OHOS::ArrayRefLengthFuzzerTest(data, size);
-    OHOS::ArrayRefSetValueAtFuzzerTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::ArrayRefNewFuzzerTest(data, size);
+  OHOS::ArrayRefGetValueAtFuzzerTest(data, size);
+  OHOS::ArrayRefLengthFuzzerTest(data, size);
+  OHOS::ArrayRefSetValueAtFuzzerTest(data, size);
+  return 0;
 }

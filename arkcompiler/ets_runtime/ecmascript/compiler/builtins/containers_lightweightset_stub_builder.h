@@ -21,29 +21,25 @@
 namespace panda::ecmascript::kungfu {
 class ContainersLightWeightSetStubBuilder : public StubBuilder {
 public:
-    explicit ContainersLightWeightSetStubBuilder(StubBuilder *parent)
-        : StubBuilder(parent) {}
-    ~ContainersLightWeightSetStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(ContainersLightWeightSetStubBuilder);
-    NO_COPY_SEMANTIC(ContainersLightWeightSetStubBuilder);
-    void GenerateCircuit() override {}
+  explicit ContainersLightWeightSetStubBuilder(StubBuilder *parent)
+      : StubBuilder(parent) {}
+  ~ContainersLightWeightSetStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(ContainersLightWeightSetStubBuilder);
+  NO_COPY_SEMANTIC(ContainersLightWeightSetStubBuilder);
+  void GenerateCircuit() override {}
 
-    GateRef GetSize(GateRef obj)
-    {
-        return Load(VariableType::INT32(), obj, IntPtr(JSAPILightWeightSet::LENGTH_OFFSET));
-    }
+  GateRef GetSize(GateRef obj) {
+    return Load(VariableType::INT32(), obj,
+                IntPtr(JSAPILightWeightSet::LENGTH_OFFSET));
+  }
 
-    GateRef GetKey(GateRef obj, GateRef index)
-    {
-        return GetValue(obj, index);
-    }
+  GateRef GetKey(GateRef obj, GateRef index) { return GetValue(obj, index); }
 
-    GateRef GetValue(GateRef obj, GateRef index)
-    {
-        GateRef valuesOffset = IntPtr(JSAPILightWeightSet::VALUES_OFFSET);
-        GateRef values = Load(VariableType::JS_POINTER(), obj, valuesOffset);
-        return GetValueFromTaggedArray(values, index);
-    }
+  GateRef GetValue(GateRef obj, GateRef index) {
+    GateRef valuesOffset = IntPtr(JSAPILightWeightSet::VALUES_OFFSET);
+    GateRef values = Load(VariableType::JS_POINTER(), obj, valuesOffset);
+    return GetValueFromTaggedArray(values, index);
+  }
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_LIGHTWEIGHTSET_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_LIGHTWEIGHTSET_STUB_BUILDER_H

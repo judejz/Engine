@@ -18,21 +18,20 @@
 
 #include <map>
 
-#include "display_manager_adapter.h"
-
 #include "display.h"
 #include "display_manager.h"
+#include "display_manager_adapter.h"
 #include "dm_common.h"
 
 namespace OHOS::NWeb {
-class DisplayListenerAdapterImpl
-    : public OHOS::Rosen::DisplayManager::IDisplayListener {
+class DisplayListenerAdapterImpl : public OHOS::Rosen::DisplayManager::IDisplayListener {
 public:
     explicit DisplayListenerAdapterImpl(std::shared_ptr<DisplayListenerAdapter> listener);
     ~DisplayListenerAdapterImpl() override = default;
     void OnCreate(DisplayId id) override;
     void OnDestroy(DisplayId id) override;
     void OnChange(DisplayId id) override;
+
 private:
     std::shared_ptr<DisplayListenerAdapter> listener_;
 };
@@ -50,6 +49,7 @@ public:
     OrientationType GetOrientation() override;
     int32_t GetDpi() override;
     DisplayOrientation GetDisplayOrientation() override;
+
 private:
     sptr<OHOS::Rosen::Display> display_;
     OHOS::NWeb::RotationType ConvertRotationType(OHOS::Rosen::Rotation type);
@@ -57,8 +57,7 @@ private:
     OHOS::NWeb::DisplayOrientation ConvertDisplayOrientationType(OHOS::Rosen::DisplayOrientation type);
 };
 
-using ListenerMap =
-    std::map<int32_t, sptr<DisplayListenerAdapterImpl>>;
+using ListenerMap = std::map<int32_t, sptr<DisplayListenerAdapterImpl>>;
 class DisplayManagerAdapterImpl : public DisplayManagerAdapter {
 public:
     DisplayManagerAdapterImpl() = default;
@@ -68,9 +67,10 @@ public:
     uint32_t RegisterDisplayListener(std::shared_ptr<DisplayListenerAdapter> listener) override;
     bool UnregisterDisplayListener(uint32_t id) override;
     bool IsDefaultPortrait() override;
+
 private:
     ListenerMap reg_;
 };
-}
+} // namespace OHOS::NWeb
 
 #endif

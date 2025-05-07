@@ -16,28 +16,29 @@
 #ifndef ECMASCRIPT_TOOLING_PROTOCOL_CHANNEL_H
 #define ECMASCRIPT_TOOLING_PROTOCOL_CHANNEL_H
 
+#include "dispatcher.h"
 #include "tooling/base/pt_events.h"
 #include "tooling/base/pt_returns.h"
-#include "dispatcher.h"
 
 #include "libpandabase/macros.h"
 
 namespace panda::ecmascript::tooling {
 class ProtocolChannel {
 public:
-    ProtocolChannel() = default;
-    virtual ~ProtocolChannel() = default;
+  ProtocolChannel() = default;
+  virtual ~ProtocolChannel() = default;
 
-    virtual void WaitForDebugger() = 0;
-    virtual void RunIfWaitingForDebugger() = 0;
-    virtual void SendResponse(const DispatchRequest &request, const DispatchResponse &response,
-                              const PtBaseReturns &result) = 0;
-    virtual void SendNotification(const PtBaseEvents &events) = 0;
+  virtual void WaitForDebugger() = 0;
+  virtual void RunIfWaitingForDebugger() = 0;
+  virtual void SendResponse(const DispatchRequest &request,
+                            const DispatchResponse &response,
+                            const PtBaseReturns &result) = 0;
+  virtual void SendNotification(const PtBaseEvents &events) = 0;
 
 private:
-    NO_COPY_SEMANTIC(ProtocolChannel);
-    NO_MOVE_SEMANTIC(ProtocolChannel);
+  NO_COPY_SEMANTIC(ProtocolChannel);
+  NO_MOVE_SEMANTIC(ProtocolChannel);
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 
-#endif  // ECMASCRIPT_TOOLING_PROTOCOL_CHANNEL_H
+#endif // ECMASCRIPT_TOOLING_PROTOCOL_CHANNEL_H

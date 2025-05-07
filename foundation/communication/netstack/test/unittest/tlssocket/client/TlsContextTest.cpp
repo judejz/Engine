@@ -20,9 +20,9 @@
 #include <openssl/ssl.h>
 
 #define private public
-#include "tls_context.h"
-#include "tls.h"
 #include "TlsTest.h"
+#include "tls.h"
+#include "tls_context.h"
 
 namespace OHOS {
 namespace NetStack {
@@ -38,149 +38,161 @@ constexpr const char *SIGNATURE_ALGORITHMS = "rsa_pss_rsae_sha256:ECDSA+SHA256";
 
 class TlsContextTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
+  static void SetUpTestCase() {}
 
-    static void TearDownTestCase() {}
+  static void TearDownTestCase() {}
 
-    virtual void SetUp() {}
+  virtual void SetUp() {}
 
-    virtual void TearDown() {}
+  virtual void TearDown() {}
 };
 
-HWTEST_F(TlsContextTest, ContextTest1, TestSize.Level2)
-{
-    TLSConfiguration configuration;
-    configuration.SetCipherSuite(CIPHER_SUITE);
-    configuration.SetSignatureAlgorithms(SIGNATURE_ALGORITHMS);
-    std::unique_ptr<TLSContext> tlsContext = TLSContext::CreateConfiguration(configuration);
+HWTEST_F(TlsContextTest, ContextTest1, TestSize.Level2) {
+  TLSConfiguration configuration;
+  configuration.SetCipherSuite(CIPHER_SUITE);
+  configuration.SetSignatureAlgorithms(SIGNATURE_ALGORITHMS);
+  std::unique_ptr<TLSContext> tlsContext =
+      TLSContext::CreateConfiguration(configuration);
 
-    EXPECT_NE(tlsContext, nullptr);
-    tlsContext->CloseCtx();
+  EXPECT_NE(tlsContext, nullptr);
+  tlsContext->CloseCtx();
 }
 
-HWTEST_F(TlsContextTest, ContextTest2, TestSize.Level2)
-{
-    std::vector<std::string> protocol;
-    protocol.push_back(PROTOCOL13);
-    protocol.push_back(PROTOCOL12);
-    protocol.push_back(PROTOCOL11);
-    TLSConfiguration configuration;
-    std::vector<std::string> caVec = {CA_CRT_FILE};
-    configuration.SetCaCertificate(caVec);
-    configuration.SetProtocol(protocol);
-    configuration.SetCipherSuite(CIPHER_SUITE);
-    configuration.SetSignatureAlgorithms(SIGNATURE_ALGORITHMS);
-    configuration.SetLocalCertificate(CLIENT_FILE);
-    std::unique_ptr<TLSContext> tlsContext = TLSContext::CreateConfiguration(configuration);
-    EXPECT_NE(tlsContext, nullptr);
-    TLSContext::SetMinAndMaxProtocol(tlsContext.get());
-    bool isInitTlsContext = TLSContext::InitTlsContext(tlsContext.get(), configuration);
-    EXPECT_TRUE(isInitTlsContext);
-    bool isSetCipherList = TLSContext::SetCipherList(tlsContext.get(), configuration);
-    EXPECT_TRUE(isSetCipherList);
-    bool isSetSignatureAlgorithms = TLSContext::SetSignatureAlgorithms(tlsContext.get(), configuration);
-    EXPECT_TRUE(isSetSignatureAlgorithms);
-    TLSContext::GetCiphers(tlsContext.get());
-    TLSContext::UseRemoteCipher(tlsContext.get());
-    bool setCaAndVerify = TLSContext::SetCaAndVerify(tlsContext.get(), configuration);
-    EXPECT_TRUE(setCaAndVerify);
-    bool setLocalCert = TLSContext::SetLocalCertificate(tlsContext.get(), configuration);
-    EXPECT_TRUE(setLocalCert);
-    bool setKeyAndCheck = TLSContext::SetKeyAndCheck(tlsContext.get(), configuration);
-    EXPECT_FALSE(setKeyAndCheck);
-    TLSContext::SetVerify(tlsContext.get());
-    SSL *ssl = tlsContext->CreateSsl();
-    EXPECT_NE(ssl, nullptr);
-    SSL_free(ssl);
-    ssl = nullptr;
-    tlsContext->CloseCtx();
+HWTEST_F(TlsContextTest, ContextTest2, TestSize.Level2) {
+  std::vector<std::string> protocol;
+  protocol.push_back(PROTOCOL13);
+  protocol.push_back(PROTOCOL12);
+  protocol.push_back(PROTOCOL11);
+  TLSConfiguration configuration;
+  std::vector<std::string> caVec = {CA_CRT_FILE};
+  configuration.SetCaCertificate(caVec);
+  configuration.SetProtocol(protocol);
+  configuration.SetCipherSuite(CIPHER_SUITE);
+  configuration.SetSignatureAlgorithms(SIGNATURE_ALGORITHMS);
+  configuration.SetLocalCertificate(CLIENT_FILE);
+  std::unique_ptr<TLSContext> tlsContext =
+      TLSContext::CreateConfiguration(configuration);
+  EXPECT_NE(tlsContext, nullptr);
+  TLSContext::SetMinAndMaxProtocol(tlsContext.get());
+  bool isInitTlsContext =
+      TLSContext::InitTlsContext(tlsContext.get(), configuration);
+  EXPECT_TRUE(isInitTlsContext);
+  bool isSetCipherList =
+      TLSContext::SetCipherList(tlsContext.get(), configuration);
+  EXPECT_TRUE(isSetCipherList);
+  bool isSetSignatureAlgorithms =
+      TLSContext::SetSignatureAlgorithms(tlsContext.get(), configuration);
+  EXPECT_TRUE(isSetSignatureAlgorithms);
+  TLSContext::GetCiphers(tlsContext.get());
+  TLSContext::UseRemoteCipher(tlsContext.get());
+  bool setCaAndVerify =
+      TLSContext::SetCaAndVerify(tlsContext.get(), configuration);
+  EXPECT_TRUE(setCaAndVerify);
+  bool setLocalCert =
+      TLSContext::SetLocalCertificate(tlsContext.get(), configuration);
+  EXPECT_TRUE(setLocalCert);
+  bool setKeyAndCheck =
+      TLSContext::SetKeyAndCheck(tlsContext.get(), configuration);
+  EXPECT_FALSE(setKeyAndCheck);
+  TLSContext::SetVerify(tlsContext.get());
+  SSL *ssl = tlsContext->CreateSsl();
+  EXPECT_NE(ssl, nullptr);
+  SSL_free(ssl);
+  ssl = nullptr;
+  tlsContext->CloseCtx();
 }
 
-HWTEST_F(TlsContextTest, ContextTest3, TestSize.Level2)
-{
-    TLSConfiguration configuration;
-    std::vector<std::string> caVec = {};
-    configuration.SetCaCertificate(caVec);
-    std::unique_ptr<TLSContext> tlsContext = TLSContext::CreateConfiguration(configuration);
-    EXPECT_NE(tlsContext, nullptr);
-    bool setCaAndVerify = TLSContext::SetCaAndVerify(tlsContext.get(), configuration);
-    tlsContext->CloseCtx();
-    EXPECT_TRUE(setCaAndVerify);
+HWTEST_F(TlsContextTest, ContextTest3, TestSize.Level2) {
+  TLSConfiguration configuration;
+  std::vector<std::string> caVec = {};
+  configuration.SetCaCertificate(caVec);
+  std::unique_ptr<TLSContext> tlsContext =
+      TLSContext::CreateConfiguration(configuration);
+  EXPECT_NE(tlsContext, nullptr);
+  bool setCaAndVerify =
+      TLSContext::SetCaAndVerify(tlsContext.get(), configuration);
+  tlsContext->CloseCtx();
+  EXPECT_TRUE(setCaAndVerify);
 }
 
-HWTEST_F(TlsContextTest, InitTlsContext3, TestSize.Level2)
-{
-    TLSConfiguration configuration;
-    std::string cipherSuite = "";
-    configuration.SetCipherSuite(cipherSuite);
-    std::unique_ptr<TLSContext> tlsContext = TLSContext::CreateConfiguration(configuration);
+HWTEST_F(TlsContextTest, InitTlsContext3, TestSize.Level2) {
+  TLSConfiguration configuration;
+  std::string cipherSuite = "";
+  configuration.SetCipherSuite(cipherSuite);
+  std::unique_ptr<TLSContext> tlsContext =
+      TLSContext::CreateConfiguration(configuration);
 
-    EXPECT_NE(tlsContext, nullptr);
-    tlsContext->CloseCtx();
+  EXPECT_NE(tlsContext, nullptr);
+  tlsContext->CloseCtx();
 }
 
-HWTEST_F(TlsContextTest, InitTlsContext4, TestSize.Level2)
-{
-    TLSConfiguration configuration;
-    std::string signatureAlgorithms = "";
-    configuration.SetCipherSuite(CIPHER_SUITE);
-    configuration.SetSignatureAlgorithms(signatureAlgorithms);
-    std::unique_ptr<TLSContext> tlsContext = TLSContext::CreateConfiguration(configuration);
+HWTEST_F(TlsContextTest, InitTlsContext4, TestSize.Level2) {
+  TLSConfiguration configuration;
+  std::string signatureAlgorithms = "";
+  configuration.SetCipherSuite(CIPHER_SUITE);
+  configuration.SetSignatureAlgorithms(signatureAlgorithms);
+  std::unique_ptr<TLSContext> tlsContext =
+      TLSContext::CreateConfiguration(configuration);
 
-    EXPECT_NE(tlsContext, nullptr);
-    tlsContext->CloseCtx();
+  EXPECT_NE(tlsContext, nullptr);
+  tlsContext->CloseCtx();
 }
 
-HWTEST_F(TlsContextTest, ContextNullTest, TestSize.Level2)
-{
-    std::vector<std::string> protocol;
-    protocol.push_back(PROTOCOL13);
-    protocol.push_back(PROTOCOL12);
-    protocol.push_back(PROTOCOL11);
-    TLSConfiguration configuration;
-    std::vector<std::string> caVec = {CA_CRT_FILE};
-    configuration.SetCaCertificate(caVec);
-    configuration.SetProtocol(protocol);
-    configuration.SetCipherSuite(CIPHER_SUITE);
-    configuration.SetSignatureAlgorithms(SIGNATURE_ALGORITHMS);
-    configuration.SetLocalCertificate(CLIENT_FILE);
-    std::unique_ptr<TLSContext> tlsContext = nullptr;
-    EXPECT_EQ(tlsContext, nullptr);
-    TLSContext::SetMinAndMaxProtocol(tlsContext.get());
-    bool isInitTlsContext = TLSContext::InitTlsContext(tlsContext.get(), configuration);
-    EXPECT_FALSE(isInitTlsContext);
-    bool isSetCipherList = TLSContext::SetCipherList(tlsContext.get(), configuration);
-    EXPECT_FALSE(isSetCipherList);
-    bool isSetSignatureAlgorithms = TLSContext::SetSignatureAlgorithms(tlsContext.get(), configuration);
-    EXPECT_FALSE(isSetSignatureAlgorithms);
-    TLSContext::GetCiphers(tlsContext.get());
-    TLSContext::UseRemoteCipher(tlsContext.get());
-    bool setCaAndVerify = TLSContext::SetCaAndVerify(tlsContext.get(), configuration);
-    EXPECT_FALSE(setCaAndVerify);
-    bool setLocalCert = TLSContext::SetLocalCertificate(tlsContext.get(), configuration);
-    EXPECT_FALSE(setLocalCert);
-    bool setKeyAndCheck = TLSContext::SetKeyAndCheck(tlsContext.get(), configuration);
-    EXPECT_FALSE(setKeyAndCheck);
-    TLSContext::SetVerify(tlsContext.get());
+HWTEST_F(TlsContextTest, ContextNullTest, TestSize.Level2) {
+  std::vector<std::string> protocol;
+  protocol.push_back(PROTOCOL13);
+  protocol.push_back(PROTOCOL12);
+  protocol.push_back(PROTOCOL11);
+  TLSConfiguration configuration;
+  std::vector<std::string> caVec = {CA_CRT_FILE};
+  configuration.SetCaCertificate(caVec);
+  configuration.SetProtocol(protocol);
+  configuration.SetCipherSuite(CIPHER_SUITE);
+  configuration.SetSignatureAlgorithms(SIGNATURE_ALGORITHMS);
+  configuration.SetLocalCertificate(CLIENT_FILE);
+  std::unique_ptr<TLSContext> tlsContext = nullptr;
+  EXPECT_EQ(tlsContext, nullptr);
+  TLSContext::SetMinAndMaxProtocol(tlsContext.get());
+  bool isInitTlsContext =
+      TLSContext::InitTlsContext(tlsContext.get(), configuration);
+  EXPECT_FALSE(isInitTlsContext);
+  bool isSetCipherList =
+      TLSContext::SetCipherList(tlsContext.get(), configuration);
+  EXPECT_FALSE(isSetCipherList);
+  bool isSetSignatureAlgorithms =
+      TLSContext::SetSignatureAlgorithms(tlsContext.get(), configuration);
+  EXPECT_FALSE(isSetSignatureAlgorithms);
+  TLSContext::GetCiphers(tlsContext.get());
+  TLSContext::UseRemoteCipher(tlsContext.get());
+  bool setCaAndVerify =
+      TLSContext::SetCaAndVerify(tlsContext.get(), configuration);
+  EXPECT_FALSE(setCaAndVerify);
+  bool setLocalCert =
+      TLSContext::SetLocalCertificate(tlsContext.get(), configuration);
+  EXPECT_FALSE(setLocalCert);
+  bool setKeyAndCheck =
+      TLSContext::SetKeyAndCheck(tlsContext.get(), configuration);
+  EXPECT_FALSE(setKeyAndCheck);
+  TLSContext::SetVerify(tlsContext.get());
 }
 
-HWTEST_F(TlsContextTest, ContextFailTest1, TestSize.Level2)
-{
-    std::vector<std::string> protocol;
-    protocol.push_back("1.3");
-    protocol.push_back("1.2");
-    TLSConfiguration configuration;
-    std::vector<std::string> caVec = {CA_CRT_FILE};
-    configuration.SetCaCertificate(caVec);
-    configuration.SetProtocol(protocol);
-    configuration.SetCipherSuite(CIPHER_SUITE);
-    configuration.SetSignatureAlgorithms(SIGNATURE_ALGORITHMS);
-    configuration.SetLocalCertificate("certificate");
-    SecureData key("key");
-    SecureData keyPass("123456");
-    configuration.SetPrivateKey(key, keyPass);
-    std::unique_ptr<TLSContext> tlsContext = TLSContext::CreateConfiguration(configuration);
-    EXPECT_NE(tlsContext, nullptr);
+HWTEST_F(TlsContextTest, ContextFailTest1, TestSize.Level2) {
+  std::vector<std::string> protocol;
+  protocol.push_back("1.3");
+  protocol.push_back("1.2");
+  TLSConfiguration configuration;
+  std::vector<std::string> caVec = {CA_CRT_FILE};
+  configuration.SetCaCertificate(caVec);
+  configuration.SetProtocol(protocol);
+  configuration.SetCipherSuite(CIPHER_SUITE);
+  configuration.SetSignatureAlgorithms(SIGNATURE_ALGORITHMS);
+  configuration.SetLocalCertificate("certificate");
+  SecureData key("key");
+  SecureData keyPass("123456");
+  configuration.SetPrivateKey(key, keyPass);
+  std::unique_ptr<TLSContext> tlsContext =
+      TLSContext::CreateConfiguration(configuration);
+  EXPECT_NE(tlsContext, nullptr);
 }
 } // namespace TlsSocket
 } // namespace NetStack

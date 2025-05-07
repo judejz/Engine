@@ -67,8 +67,8 @@ public:
                 ArenaAllocator allocator {SpaceType::SPACE_TYPE_COMPILER};
                 ArenaAllocator local_allocator {SpaceType::SPACE_TYPE_COMPILER, nullptr, true};
 
-                auto method_ptr = reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(
-                    mda.GetMethodId().GetOffset());
+                auto method_ptr =
+                    reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(mda.GetMethodId().GetOffset());
                 panda::BytecodeOptimizerRuntimeAdapter adapter(mda.GetPandaFile());
                 auto *graph = allocator.New<Graph>(&allocator, &local_allocator, Arch::NONE, method_ptr, &adapter,
                                                    false, nullptr, true, true);
@@ -95,8 +95,8 @@ public:
                     ArenaAllocator allocator {SpaceType::SPACE_TYPE_COMPILER};
                     ArenaAllocator local_allocator {SpaceType::SPACE_TYPE_COMPILER, nullptr, true};
 
-                    auto method_ptr = reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(
-                        mda.GetMethodId().GetOffset());
+                    auto method_ptr =
+                        reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(mda.GetMethodId().GetOffset());
                     panda::BytecodeOptimizerRuntimeAdapter adapter(mda.GetPandaFile());
                     auto *graph = allocator.New<Graph>(&allocator, &local_allocator, Arch::NONE, method_ptr, &adapter,
                                                        false, nullptr, true, true);
@@ -153,7 +153,7 @@ HWTEST_F(IrBuilderTest, simpleTryCatchAsm, testing::ext::TestSize.Level1)
         catchBlock.catch_end_label = "catch_end";
     }
 
-    TestBuildGraphFromFunc(prog, "foo:(any,any,any)", [](Graph* graph) {
+    TestBuildGraphFromFunc(prog, "foo:(any,any,any)", [](Graph *graph) {
         EXPECT_NE(graph, nullptr);
         for (auto bb : graph->GetBlocksRPO()) {
             EXPECT_NE(bb, nullptr);
@@ -292,7 +292,7 @@ HWTEST_F(IrBuilderTest, nestedTryCatchAsm, testing::ext::TestSize.Level1)
         catchBlock3.catch_end_label = "LABEL_6";
     }
 
-    TestBuildGraphFromFunc(prog, "foo:(any,any,any)", [](Graph* graph) {
+    TestBuildGraphFromFunc(prog, "foo:(any,any,any)", [](Graph *graph) {
         EXPECT_NE(graph, nullptr);
         int32_t numOfTry = 0;
         for (auto bb : graph->GetBlocksRPO()) {
@@ -323,7 +323,6 @@ HWTEST_F(IrBuilderTest, nestedTryCatchAsm, testing::ext::TestSize.Level1)
                                 RuntimeInterface::IntrinsicId::TRYLDGLOBALBYNAME_IMM8_ID16);
                     continue;
                 }
-
 
                 EXPECT_TRUE(bb->GetPredecessor(0)->GetTryId() == bb->GetTryId());
                 EXPECT_TRUE(bb->GetPredecessor(0)->GetGuestPc() == bb->GetGuestPc());
@@ -447,7 +446,7 @@ HWTEST_F(IrBuilderTest, simpleTryCatchAbc, testing::ext::TestSize.Level1)
 {
     std::string pFile = GRAPH_TEST_ABC_DIR "simpleTryCatch.abc";
     const char *testMethodName = "func_main_0";
-    TestBuildGraphFromFile(pFile, [&testMethodName](Graph* graph, std::string &methodName) {
+    TestBuildGraphFromFile(pFile, [&testMethodName](Graph *graph, std::string &methodName) {
         if (testMethodName != methodName) {
             return;
         }
@@ -525,7 +524,7 @@ HWTEST_F(IrBuilderTest, nestedTryCatchAbc, testing::ext::TestSize.Level1)
 {
     std::string pFile = GRAPH_TEST_ABC_DIR "nestedTryCatch.abc";
     const char *testMethodName = "func_main_0";
-    TestBuildGraphFromFile(pFile, [testMethodName](Graph* graph, std::string &methodName) {
+    TestBuildGraphFromFile(pFile, [testMethodName](Graph *graph, std::string &methodName) {
         if (testMethodName != methodName) {
             return;
         }
@@ -692,4 +691,4 @@ HWTEST_F(IrBuilderTest, nestedTryCatchAbc, testing::ext::TestSize.Level1)
         EXPECT_EQ(numOfTry, 2);
     });
 }
-} // namespace panda::compiler
+}  // namespace panda::compiler

@@ -39,12 +39,11 @@ public:
 
 void HgmEnergyConsumptionPolicyTest::SetConfigEnable(std::string isEnable)
 {
-    std::unordered_map<std::string, std::string> animationPowerConfig = {
-        { "animation_energy_assurance_enable", isEnable },
-        { "animation_idle_fps", "60" },
-        { "animation_idle_duration", "2000" } };
+    std::unordered_map<std::string, std::string> animationPowerConfig = { { "animation_energy_assurance_enable",
+                                                                              isEnable },
+        { "animation_idle_fps", "60" }, { "animation_idle_duration", "2000" } };
     std::unordered_map<std::string, std::string> uiPowerConfig = { { "ui_animation", "30" }, { "display_sync", "31" },
-    { "ace_component", "32" }, { "display_soloist", "33" } };
+        { "ace_component", "32" }, { "display_soloist", "33" } };
 
     HgmEnergyConsumptionPolicy::Instance().SetEnergyConsumptionConfig(animationPowerConfig);
     if (isEnable != "true") {

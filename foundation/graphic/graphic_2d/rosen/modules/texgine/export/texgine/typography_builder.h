@@ -38,8 +38,8 @@ public:
      * @param fontProviders  the font providers used by Typography.
      * @return TypographyBuilder
      */
-    static std::unique_ptr<TypographyBuilder> Create(const TypographyStyle& ys = {},
-        std::shared_ptr<FontProviders> fontProviders = FontProviders::SystemFontOnly());
+    static std::unique_ptr<TypographyBuilder> Create(
+        const TypographyStyle& ys = {}, std::shared_ptr<FontProviders> fontProviders = FontProviders::SystemFontOnly());
 
     virtual ~TypographyBuilder() = default;
 

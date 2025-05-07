@@ -19,23 +19,23 @@
 
 namespace panda::es2panda::ir {
 
-void DebuggerStatement::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
+void DebuggerStatement::Iterate(
+    [[maybe_unused]] const NodeTraverser &cb) const {}
 
-void DebuggerStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "DebuggerStatement"}});
+void DebuggerStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "DebuggerStatement"}});
 }
 
-void DebuggerStatement::Compile(compiler::PandaGen *pg) const
-{
-    pg->GenDebugger(this);
+void DebuggerStatement::Compile(compiler::PandaGen *pg) const {
+  pg->GenDebugger(this);
 }
 
-checker::Type *DebuggerStatement::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+DebuggerStatement::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void DebuggerStatement::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void DebuggerStatement::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                                   [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

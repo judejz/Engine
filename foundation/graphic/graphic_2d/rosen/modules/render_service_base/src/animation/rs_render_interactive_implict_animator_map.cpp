@@ -14,14 +14,13 @@
  */
 
 #include "animation/rs_render_interactive_implict_animator_map.h"
+
 #include "animation/rs_render_interactive_implict_animator.h"
 
 namespace OHOS {
 namespace Rosen {
 using AnimatorPtr = std::shared_ptr<RSRenderInteractiveImplictAnimator>;
-RSRenderInteractiveImplictAnimatorMap::RSRenderInteractiveImplictAnimatorMap()
-{
-}
+RSRenderInteractiveImplictAnimatorMap::RSRenderInteractiveImplictAnimatorMap() {}
 
 bool RSRenderInteractiveImplictAnimatorMap::RegisterInteractiveImplictAnimator(const AnimatorPtr& animatorPtr)
 {

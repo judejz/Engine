@@ -41,8 +41,8 @@ public:
         if (selfNode->HasTop()) {
             deltaY = selfNode->NormalizePercentToPx(selfNode->GetTop(), true);
         } else if (selfNode->HasBottom()) {
-            deltaY = parentNode->GetLayoutSize().Height() - selfNode->NormalizePercentToPx(selfNode->GetBottom(), true)
-                - selfNode->GetLayoutSize().Height();
+            deltaY = parentNode->GetLayoutSize().Height() -
+                     selfNode->NormalizePercentToPx(selfNode->GetBottom(), true) - selfNode->GetLayoutSize().Height();
         } else {
             deltaY = 0.0;
         }

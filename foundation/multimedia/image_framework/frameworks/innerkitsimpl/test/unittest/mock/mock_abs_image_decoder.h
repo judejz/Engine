@@ -24,35 +24,31 @@ using namespace Media;
 
 class MockAbsImageDecoder : public AbsImageDecoder {
 public:
-    MockAbsImageDecoder() = default;
-    ~MockAbsImageDecoder() {}
+  MockAbsImageDecoder() = default;
+  ~MockAbsImageDecoder() {}
 
-    void SetSource(InputDataStream &sourceStream) {}
+  void SetSource(InputDataStream &sourceStream) {}
 
-    void Reset() {}
+  void Reset() {}
 
-    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
-    {
-        return Media::SUCCESS;
-    }
+  uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts,
+                            PlImageInfo &info) {
+    return Media::SUCCESS;
+  }
 
-    uint32_t Decode(uint32_t index, DecodeContext &context)
-    {
-        return Media::SUCCESS;
-    }
+  uint32_t Decode(uint32_t index, DecodeContext &context) {
+    return Media::SUCCESS;
+  }
 
-    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context)
-    {
-        return returnValue_;
-    }
+  uint32_t PromoteIncrementalDecode(uint32_t index,
+                                    ProgDecodeContext &context) {
+    return returnValue_;
+  }
 
-    uint32_t GetImageSize(uint32_t index, Size &size)
-    {
-        return Media::SUCCESS;
-    }
+  uint32_t GetImageSize(uint32_t index, Size &size) { return Media::SUCCESS; }
 
 private:
-    uint32_t returnValue_;
+  uint32_t returnValue_;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

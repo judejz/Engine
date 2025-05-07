@@ -26,8 +26,7 @@ namespace OHOS::Rosen {
 namespace Drawing {
 class JsRoundRect final {
 public:
-    explicit JsRoundRect(const Drawing::Rect& rect, float x, float y)
-        : m_roundRect(rect, x, y) {};
+    explicit JsRoundRect(const Drawing::Rect& rect, float x, float y) : m_roundRect(rect, x, y) {};
     ~JsRoundRect() {};
 
     static napi_value Init(napi_env env, napi_value exportObj);
@@ -39,6 +38,7 @@ public:
     static napi_value Offset(napi_env env, napi_callback_info info);
 
     const RoundRect& GetRoundRect();
+
 private:
     napi_value OnSetCorner(napi_env env, napi_callback_info info);
     napi_value OnGetCorner(napi_env env, napi_callback_info info);

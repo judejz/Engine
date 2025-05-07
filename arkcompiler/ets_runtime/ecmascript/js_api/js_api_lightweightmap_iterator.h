@@ -22,30 +22,32 @@
 namespace panda::ecmascript {
 class JSAPILightWeightMapIterator : public JSObject {
 public:
-    static JSAPILightWeightMapIterator *Cast(TaggedObject *obj)
-    {
-        ASSERT(JSTaggedValue(obj).IsJSAPILightWeightMapIterator());
-        return static_cast<JSAPILightWeightMapIterator *>(obj);
-    }
-    static JSHandle<JSTaggedValue> CreateLightWeightMapIterator(JSThread *thread,
-                                                                JSHandle<JSTaggedValue> &obj,
-                                                                IterationKind kind);
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static JSAPILightWeightMapIterator *Cast(TaggedObject *obj) {
+    ASSERT(JSTaggedValue(obj).IsJSAPILightWeightMapIterator());
+    return static_cast<JSAPILightWeightMapIterator *>(obj);
+  }
+  static JSHandle<JSTaggedValue>
+  CreateLightWeightMapIterator(JSThread *thread, JSHandle<JSTaggedValue> &obj,
+                               IterationKind kind);
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
 
-    static constexpr size_t ITERATED_LIGHT_WEIGHT_MAP_OFFSET = JSObject::SIZE;
-    ACCESSORS(IteratedLightWeightMap, ITERATED_LIGHT_WEIGHT_MAP_OFFSET, NEXT_INDEX_OFFSET);
-    ACCESSORS_PRIMITIVE_FIELD(NextIndex, int32_t, NEXT_INDEX_OFFSET, BIT_FIELD_OFFSET)
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t ITERATED_LIGHT_WEIGHT_MAP_OFFSET = JSObject::SIZE;
+  ACCESSORS(IteratedLightWeightMap, ITERATED_LIGHT_WEIGHT_MAP_OFFSET,
+            NEXT_INDEX_OFFSET);
+  ACCESSORS_PRIMITIVE_FIELD(NextIndex, int32_t, NEXT_INDEX_OFFSET,
+                            BIT_FIELD_OFFSET)
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    // define BitField
-    static constexpr size_t ITERATION_KIND_BITS = 2;
-    FIRST_BIT_FIELD(BitField, IterationKind, IterationKind, ITERATION_KIND_BITS)
+  // define BitField
+  static constexpr size_t ITERATION_KIND_BITS = 2;
+  FIRST_BIT_FIELD(BitField, IterationKind, IterationKind, ITERATION_KIND_BITS)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_LIGHT_WEIGHT_MAP_OFFSET, NEXT_INDEX_OFFSET)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_LIGHT_WEIGHT_MAP_OFFSET,
+                                  NEXT_INDEX_OFFSET)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_API_JS_API_LIGHT_WEIGHT_MAP_ITERATOR_H
+#endif // ECMASCRIPT_JS_API_JS_API_LIGHT_WEIGHT_MAP_ITERATOR_H

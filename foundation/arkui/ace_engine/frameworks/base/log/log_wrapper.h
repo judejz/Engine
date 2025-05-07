@@ -38,14 +38,14 @@
 constexpr uint32_t ACE_DOMAIN = 0xD003900;
 constexpr uint32_t APP_DOMAIN = 0xC0D0;
 #ifdef IS_RELEASE_VERSION
-#define PRINT_LOG(level, tag, fmt, ...) \
-    HILOG_IMPL(LOG_CORE, LOG_##level, (tag + ACE_DOMAIN), (OHOS::Ace::g_DOMAIN_CONTENTS_MAP.at(tag)),         \
-            "[(%{public}s)] " fmt, OHOS::Ace::LogWrapper::GetIdWithReason().c_str(), ##__VA_ARGS__)
+#define PRINT_LOG(level, tag, fmt, ...)                                                               \
+    HILOG_IMPL(LOG_CORE, LOG_##level, (tag + ACE_DOMAIN), (OHOS::Ace::g_DOMAIN_CONTENTS_MAP.at(tag)), \
+        "[(%{public}s)] " fmt, OHOS::Ace::LogWrapper::GetIdWithReason().c_str(), ##__VA_ARGS__)
 #else
-#define PRINT_LOG(level, tag, fmt, ...) \
-    HILOG_IMPL(LOG_CORE, LOG_##level, (tag + ACE_DOMAIN), (OHOS::Ace::g_DOMAIN_CONTENTS_MAP.at(tag)),         \
-            ACE_FMT_PREFIX fmt, OHOS::Ace::LogWrapper::GetBriefFileName(__FILE__),                            \
-            __LINE__ ACE_LOG_ID_WITH_REASON, ##__VA_ARGS__)
+#define PRINT_LOG(level, tag, fmt, ...)                                                                         \
+    HILOG_IMPL(LOG_CORE, LOG_##level, (tag + ACE_DOMAIN), (OHOS::Ace::g_DOMAIN_CONTENTS_MAP.at(tag)),           \
+        ACE_FMT_PREFIX fmt, OHOS::Ace::LogWrapper::GetBriefFileName(__FILE__), __LINE__ ACE_LOG_ID_WITH_REASON, \
+        ##__VA_ARGS__)
 #endif
 #define PRINT_APP_LOG(level, fmt, ...) HILOG_IMPL(LOG_APP, LOG_##level, APP_DOMAIN, "JSAPP", fmt, ##__VA_ARGS__)
 #else
@@ -54,14 +54,13 @@ constexpr uint32_t APP_DOMAIN = 0xC0D0;
         if (OHOS::Ace::LogWrapper::JudgeLevel(OHOS::Ace::LogLevel::level)) {                                  \
             OHOS::Ace::LogWrapper::PrintLog(OHOS::Ace::LogDomain::FRAMEWORK, OHOS::Ace::LogLevel::level, tag, \
                 ACE_FMT_PREFIX fmt, OHOS::Ace::LogWrapper::GetBriefFileName(__FILE__),                        \
-                __LINE__ ACE_LOG_ID_WITH_REASON, ##__VA_ARGS__);                                          \
+                __LINE__ ACE_LOG_ID_WITH_REASON, ##__VA_ARGS__);                                              \
         }                                                                                                     \
     } while (0)
 
-#define PRINT_APP_LOG(level, fmt, ...) \
-    OHOS::Ace::LogWrapper::PrintLog(   \
-        OHOS::Ace::LogDomain::JS_APP, OHOS::Ace::LogLevel::level, OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN,   \
-        fmt, ##__VA_ARGS__)
+#define PRINT_APP_LOG(level, fmt, ...)                                                        \
+    OHOS::Ace::LogWrapper::PrintLog(OHOS::Ace::LogDomain::JS_APP, OHOS::Ace::LogLevel::level, \
+        OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
 #endif
 
 #define LOGD(fmt, ...) TAG_LOGD(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
@@ -90,28 +89,26 @@ constexpr uint32_t APP_DOMAIN = 0xC0D0;
 #define JSON_STRING_PUT_STRING(jsonValue, var) (jsonValue)->Put(#var, (var).c_str())
 #define JSON_STRING_PUT_STRINGABLE(jsonValue, var) (jsonValue)->Put(#var, (var).ToString().c_str())
 
-#define JSON_STRING_PUT_OPTIONAL_INT(jsonValue, var)          \
-    do {                                                      \
-        if (var) {                                            \
+#define JSON_STRING_PUT_OPTIONAL_INT(jsonValue, var)              \
+    do {                                                          \
+        if (var) {                                                \
             (jsonValue)->Put(#var, static_cast<int64_t>(*(var))); \
-        }                                                     \
-    } while (0)                                               \
+        }                                                         \
+    } while (0)
 
 #define JSON_STRING_PUT_OPTIONAL_STRING(jsonValue, var) \
     do {                                                \
         if (var) {                                      \
-            (jsonValue)->Put(#var, (var)->c_str());         \
+            (jsonValue)->Put(#var, (var)->c_str());     \
         }                                               \
-    } while (0)                                         \
+    } while (0)
 
-
-#define JSON_STRING_PUT_OPTIONAL_STRINGABLE(jsonValue, var) \
-    do {                                                    \
-        if (var) {                                          \
-            (jsonValue)->Put(#var, (var)->ToString().c_str());  \
-        }                                                   \
-    } while (0)                                             \
-
+#define JSON_STRING_PUT_OPTIONAL_STRINGABLE(jsonValue, var)    \
+    do {                                                       \
+        if (var) {                                             \
+            (jsonValue)->Put(#var, (var)->ToString().c_str()); \
+        }                                                      \
+    } while (0)
 
 namespace OHOS::Ace {
 enum AceLogTag : uint8_t {
@@ -177,7 +174,7 @@ enum AceLogTag : uint8_t {
     ACE_WINDOW_SCENE,         // C0393B
     ACE_NODE_CONTAINER,       // C0393C
     ACE_NATIVE_NODE,          // C0393D
-    ACE_ISOLATED_COMPONENT,    // C0393E
+    ACE_ISOLATED_COMPONENT,   // C0393E
     ACE_MARQUEE,              // C0393F
     ACE_OBSERVER,             // C03940
     ACE_EMBEDDED_COMPONENT,   // C03941

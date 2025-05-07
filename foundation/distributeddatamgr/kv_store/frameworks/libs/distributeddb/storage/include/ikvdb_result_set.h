@@ -16,58 +16,58 @@
 #ifndef I_KV_DB_RESULT_SET_H
 #define I_KV_DB_RESULT_SET_H
 
-#include "macro_utils.h"
 #include "db_types.h"
+#include "macro_utils.h"
 
 namespace DistributedDB {
 
 enum class ResultSetType : int {
-    KEYPREFIX = 0,
-    QUERY = 1,
+  KEYPREFIX = 0,
+  QUERY = 1,
 };
 
 constexpr int INIT_POSITION = -1;
 
 class IKvDBResultSet {
 public:
-    IKvDBResultSet() = default;
-    virtual ~IKvDBResultSet() {}
+  IKvDBResultSet() = default;
+  virtual ~IKvDBResultSet() {}
 
-    DISABLE_COPY_ASSIGN_MOVE(IKvDBResultSet);
+  DISABLE_COPY_ASSIGN_MOVE(IKvDBResultSet);
 
-    // Initialize logic
-    virtual int Open(bool isMemDb) = 0;
+  // Initialize logic
+  virtual int Open(bool isMemDb) = 0;
 
-    // Get total entries count.
-    // >= 0: count, < 0: errCode.
-    virtual int GetCount() const = 0;
+  // Get total entries count.
+  // >= 0: count, < 0: errCode.
+  virtual int GetCount() const = 0;
 
-    // Get current read position.
-    // >= 0: position, < 0: errCode
-    virtual int GetPosition() const = 0;
+  // Get current read position.
+  // >= 0: position, < 0: errCode
+  virtual int GetPosition() const = 0;
 
-    virtual int Move(int offset) const = 0;
+  virtual int Move(int offset) const = 0;
 
-    // Move the read position to an absolute position value.
-    virtual int MoveTo(int position) const = 0;
+  // Move the read position to an absolute position value.
+  virtual int MoveTo(int position) const = 0;
 
-    virtual int MoveToFirst() = 0;
+  virtual int MoveToFirst() = 0;
 
-    virtual int MoveToLast() = 0;
+  virtual int MoveToLast() = 0;
 
-    virtual bool IsFirst() const = 0;
+  virtual bool IsFirst() const = 0;
 
-    virtual bool IsLast() const = 0;
+  virtual bool IsLast() const = 0;
 
-    virtual bool IsBeforeFirst() const = 0;
+  virtual bool IsBeforeFirst() const = 0;
 
-    virtual bool IsAfterLast() const = 0;
+  virtual bool IsAfterLast() const = 0;
 
-    // Get the entry of current position.
-    virtual int GetEntry(Entry &entry) const = 0;
+  // Get the entry of current position.
+  virtual int GetEntry(Entry &entry) const = 0;
 
-    // Finalize logic
-    virtual int Close() = 0;
+  // Finalize logic
+  virtual int Close() = 0;
 };
 } // namespace DistributedDB
 

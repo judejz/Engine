@@ -44,9 +44,12 @@ public:
     void QuickPrepare(const std::shared_ptr<RSNodeVisitor>& visitor) override;
     void Prepare(const std::shared_ptr<RSNodeVisitor>& visitor) override;
     void Process(const std::shared_ptr<RSNodeVisitor>& visitor) override;
-    void CheckBlurFilterCacheNeedForceClearOrSave(bool rotationChanged = false,
-        bool rotationStatusChanged = false) override;
-    std::optional<Drawing::RectI> InitializeEffectRegion() const { return Drawing::RectI(); }
+    void CheckBlurFilterCacheNeedForceClearOrSave(
+        bool rotationChanged = false, bool rotationStatusChanged = false) override;
+    std::optional<Drawing::RectI> InitializeEffectRegion() const
+    {
+        return Drawing::RectI();
+    }
     void SetEffectRegion(const std::optional<Drawing::RectI>& effectRegion);
     // record if there is filter cache for occlusion before this effect node
     void SetVisitedFilterCacheStatus(bool isEmpty)
@@ -86,10 +89,10 @@ protected:
     void UpdateFilterCacheWithSelfDirty() override;
     void MarkFilterCacheFlags(std::shared_ptr<DrawableV2::RSFilterDrawable>& filterDrawable,
         RSDirtyRegionManager& dirtyManager, bool needRequestNextVsync) override;
-    
+
 private:
-    explicit RSEffectRenderNode(NodeId id, const std::weak_ptr<RSContext>& context = {},
-        bool isTextureExportNode = false);
+    explicit RSEffectRenderNode(
+        NodeId id, const std::weak_ptr<RSContext>& context = {}, bool isTextureExportNode = false);
     bool FirstFrameHasNoEffectChildren() const;
 
     bool isVisitedOcclusionFilterCacheEmpty_ = true;
@@ -98,7 +101,7 @@ private:
     bool preStaticStatus_ = false;
 
     uint64_t currentAttachedScreenId_ = INVALID_SCREEN_ID; // the current screen this node attached.
-    bool foldStatusChanged_ = false; // fold or expand screen.
+    bool foldStatusChanged_ = false;                       // fold or expand screen.
 
     friend class EffectNodeCommandHelper;
 };

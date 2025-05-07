@@ -23,19 +23,24 @@ namespace panda::ecmascript::ohos {
 #endif
 #define DEV_APP_CRYPTO_PATH "/dev/code_decrypt"
 
-#define CODE_DECRYPT_CMD_SET_KEY  _IOW('c', 0x01, struct code_decrypto_arg)
-#define CODE_DECRYPT_CMD_REMOVE_KEY  _IOW('c', 0x02, struct code_decrypto_arg)
-#define CODE_DECRYPT_CMD_SET_ASSOCIATE_KEY  _IOW('c', 0x03, struct code_decrypto_arg)
-#define CODE_DECRYPT_CMD_REMOVE_ASSOCIATE_KEY  _IOW('c', 0x04, struct code_decrypto_arg)
-#define CODE_DECRYPT_CMD_CLEAR_CACHE_BY_KEY  _IOW('c', 0x05, struct code_decrypto_arg)
-#define CODE_DECRYPT_CMD_CLEAR_CACHE_BY_FILE  _IOW('c', 0x06, struct code_decrypto_arg)
-#define CODE_DECRYPT_CMD_CLEAR_SPECIFIC_CACHE  _IOW('c', 0x07, struct code_decrypto_arg)
+#define CODE_DECRYPT_CMD_SET_KEY _IOW('c', 0x01, struct code_decrypto_arg)
+#define CODE_DECRYPT_CMD_REMOVE_KEY _IOW('c', 0x02, struct code_decrypto_arg)
+#define CODE_DECRYPT_CMD_SET_ASSOCIATE_KEY                                     \
+  _IOW('c', 0x03, struct code_decrypto_arg)
+#define CODE_DECRYPT_CMD_REMOVE_ASSOCIATE_KEY                                  \
+  _IOW('c', 0x04, struct code_decrypto_arg)
+#define CODE_DECRYPT_CMD_CLEAR_CACHE_BY_KEY                                    \
+  _IOW('c', 0x05, struct code_decrypto_arg)
+#define CODE_DECRYPT_CMD_CLEAR_CACHE_BY_FILE                                   \
+  _IOW('c', 0x06, struct code_decrypto_arg)
+#define CODE_DECRYPT_CMD_CLEAR_SPECIFIC_CACHE                                  \
+  _IOW('c', 0x07, struct code_decrypto_arg)
 
 struct code_decrypto_arg {
-    int arg1_len;
-    int arg2_len;
-    void *arg1;
-    void *arg2;
+  int arg1_len;
+  int arg2_len;
+  void *arg1;
+  void *arg2;
 };
 #if defined(CODE_ENCRYPTION_ENABLE)
 int PUBLIC_API DecryptSetKey(int fd, int srcAppId);
@@ -43,5 +48,5 @@ int PUBLIC_API DecrypRemoveKey(int fd, int srcAppId);
 int PUBLIC_API DecryptAssociateKey(int fd, int dstAppId, int srcAppId);
 int DecrypRemoveAssociateKey(int fd, int dstAppId, int srcAppId);
 #endif
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_APP_CRYPTO_H
+} // namespace panda::ecmascript::ohos
+#endif // ECMASCRIPT_COMPILER_APP_CRYPTO_H

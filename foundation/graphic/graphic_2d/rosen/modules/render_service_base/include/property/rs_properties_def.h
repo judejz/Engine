@@ -16,12 +16,11 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_PROPERTY_RS_PROPERTIES_DEF_H
 #define RENDER_SERVICE_CLIENT_CORE_PROPERTY_RS_PROPERTIES_DEF_H
 
-#include "common/rs_common_def.h"
-#include "utils/matrix.h"
-
 #include "common/rs_color_palette.h"
+#include "common/rs_common_def.h"
 #include "common/rs_rect.h"
 #include "common/rs_vector4.h"
+#include "utils/matrix.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -58,11 +57,7 @@ enum class ForegroundColorStrategyType {
     INVERT_BACKGROUNDCOLOR,
 };
 
-enum class OutOfParentType {
-    WITHIN = 0,
-    OUTSIDE,
-    UNKNOWN
-};
+enum class OutOfParentType { WITHIN = 0, OUTSIDE, UNKNOWN };
 
 // color blend mode, add NONE based on SkBlendMode
 enum class RSColorBlendMode : int16_t {
@@ -107,10 +102,10 @@ enum class RSColorBlendMode : int16_t {
 
 // color blend apply mode
 enum class RSColorBlendApplyType : int16_t {
-    FAST,        // Apply blending by drawing the content with the blend mode, without using an offscreen buffer
+    FAST, // Apply blending by drawing the content with the blend mode, without using an offscreen buffer
 
-    SAVE_LAYER,  // Apply blending by drawing the content onto an offscreen buffer and blend it when drawing it back to
-                 // the screen
+    SAVE_LAYER, // Apply blending by drawing the content onto an offscreen buffer and blend it when drawing it back to
+                // the screen
     MAX = SAVE_LAYER
 };
 
@@ -123,8 +118,8 @@ struct RSDynamicBrightnessPara {
 
     RSDynamicBrightnessPara() = default;
 
-    RSDynamicBrightnessPara(float rate, float lightUpDegree, float cubicCoeff, float quadCoeff,
-        float saturation, std::array<float, RGB_NUM> posRGB, std::array<float, RGB_NUM> negRGB)
+    RSDynamicBrightnessPara(float rate, float lightUpDegree, float cubicCoeff, float quadCoeff, float saturation,
+        std::array<float, RGB_NUM> posRGB, std::array<float, RGB_NUM> negRGB)
     {
         constexpr size_t INDEX_0 = 0;
         constexpr size_t INDEX_1 = 1;
@@ -132,14 +127,14 @@ struct RSDynamicBrightnessPara {
         rates_ = Vector4f(cubicCoeff, quadCoeff, rate, lightUpDegree);
         saturation_ = saturation;
         posCoeff_ = Vector4f(posRGB[INDEX_0], posRGB[INDEX_1], posRGB[INDEX_2], 0.0f);
-        negCoeff_ =  Vector4f(negRGB[INDEX_0], negRGB[INDEX_1], negRGB[INDEX_2], 0.0f);
+        negCoeff_ = Vector4f(negRGB[INDEX_0], negRGB[INDEX_1], negRGB[INDEX_2], 0.0f);
         fraction_ = 1.0f;
     }
 
     bool operator==(const RSDynamicBrightnessPara& other) const
     {
         return (rates_ == other.rates_ && saturation_ == other.saturation_ && posCoeff_ == other.posCoeff_ &&
-            negCoeff_ == other.negCoeff_ && fraction_ == other.fraction_);
+                negCoeff_ == other.negCoeff_ && fraction_ == other.fraction_);
     }
 };
 
@@ -151,7 +146,7 @@ struct RSWaterRipplePara {
     bool operator==(const RSWaterRipplePara& other) const
     {
         return (waveCount == other.waveCount && ROSEN_EQ(rippleCenterX, other.rippleCenterX) &&
-        ROSEN_EQ(rippleCenterY, other.rippleCenterY) && rippleMode == other.rippleMode);
+                ROSEN_EQ(rippleCenterY, other.rippleCenterY) && rippleMode == other.rippleMode);
     }
 };
 

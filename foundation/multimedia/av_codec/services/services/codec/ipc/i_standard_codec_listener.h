@@ -16,8 +16,6 @@
 #ifndef I_STANDARD_CODEC_LISTENER_H
 #define I_STANDARD_CODEC_LISTENER_H
 
-#include <atomic>
-#include <limits>
 #include "av_codec_service_ipc_interface_code.h"
 #include "avcodec_common.h"
 #include "buffer/avbuffer.h"
@@ -25,38 +23,36 @@
 #include "iremote_broker.h"
 #include "iremote_proxy.h"
 #include "iremote_stub.h"
+#include <atomic>
+#include <limits>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class IStandardCodecListener : public IRemoteBroker {
 public:
-    virtual ~IStandardCodecListener() = default;
-    virtual void OnError(AVCodecErrorType errorType, int32_t errorCode) = 0;
-    virtual void OnOutputFormatChanged(const Format &format) = 0;
-    virtual void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) = 0;
-    virtual void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) = 0;
+  virtual ~IStandardCodecListener() = default;
+  virtual void OnError(AVCodecErrorType errorType, int32_t errorCode) = 0;
+  virtual void OnOutputFormatChanged(const Format &format) = 0;
+  virtual void OnInputBufferAvailable(uint32_t index,
+                                      std::shared_ptr<AVBuffer> buffer) = 0;
+  virtual void OnOutputBufferAvailable(uint32_t index,
+                                       std::shared_ptr<AVBuffer> buffer) = 0;
 
-    uint64_t UpdateGeneration()
-    {
-        return ++generation_;
-    }
+  uint64_t UpdateGeneration() { return ++generation_; }
 
-    uint64_t RestoreGeneration()
-    {
-        uint64_t expected = std::numeric_limits<uint64_t>::max();
-        uint64_t desired = generation_--;
-        return generation_.compare_exchange_strong(expected, desired) ? desired : expected;
-    }
+  uint64_t RestoreGeneration() {
+    uint64_t expected = std::numeric_limits<uint64_t>::max();
+    uint64_t desired = generation_--;
+    return generation_.compare_exchange_strong(expected, desired) ? desired
+                                                                  : expected;
+  }
 
-    uint64_t GetGeneration() const
-    {
-        return generation_.load();
-    }
+  uint64_t GetGeneration() const { return generation_.load(); }
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardCodecListener");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardCodecListener");
 
 private:
-    std::atomic<uint64_t> generation_ { 0 };
+  std::atomic<uint64_t> generation_{0};
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

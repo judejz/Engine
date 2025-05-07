@@ -24,10 +24,11 @@
 
 namespace OHOS {
 namespace CertFramework {
-    constexpr int32_t OPERATION_TYPE_GET = 1;
-    constexpr int32_t OPERATION_TYPE_CHECK = 2;
-    napi_value CommonOperation(napi_env env, napi_callback_info info, const CfObject *obj,
-        int32_t opType, int32_t typeValue);
-}  // namespace CertFramework
-}  // namespace OHOS
+constexpr int32_t OPERATION_TYPE_GET = 1;
+constexpr int32_t OPERATION_TYPE_CHECK = 2;
+napi_value CommonOperation(napi_env env, napi_callback_info info,
+                           const CfObject *obj, int32_t opType,
+                           int32_t typeValue);
+} // namespace CertFramework
+} // namespace OHOS
 #endif

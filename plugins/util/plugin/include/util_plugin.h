@@ -26,6 +26,7 @@ public:
     virtual ~UtilPlugin() = default;
     static std::string EncodeIntoChinese(std::string input, std::string encoding);
     static std::string Decode(std::string input, std::string encoding);
+
 private:
     static std::unique_ptr<Plugin::Util> plugin;
 };

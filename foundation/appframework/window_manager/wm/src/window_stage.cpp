@@ -25,56 +25,55 @@ namespace Rosen {
 WindowStage::~WindowStage() {}
 
 #ifdef IOS_PLATFORM
-void WindowStage::Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, void* windowView)
-{
-    mainWindow_ = Window::Create(context, windowView);
-    context_ = context;
-    return;
+void WindowStage::Init(
+    const std::shared_ptr<AbilityRuntime::Platform::Context> &context,
+    void *windowView) {
+  mainWindow_ = Window::Create(context, windowView);
+  context_ = context;
+  return;
 }
 #else
 void WindowStage::Init(
-    const std::shared_ptr<AbilityRuntime::Platform::Context>& context, jobject windowStageView, JNIEnv* env)
-{
-    mainWindow_ = Window::Create(context, env, windowStageView);
-    context_ = context;
-    return;
+    const std::shared_ptr<AbilityRuntime::Platform::Context> &context,
+    jobject windowStageView, JNIEnv *env) {
+  mainWindow_ = Window::Create(context, env, windowStageView);
+  context_ = context;
+  return;
 }
 #endif
 
-const std::shared_ptr<Window>& WindowStage::GetMainWindow() const
-{
-    return mainWindow_;
+const std::shared_ptr<Window> &WindowStage::GetMainWindow() const {
+  return mainWindow_;
 }
 
-std::shared_ptr<Window> WindowStage::CreateSubWindow(const std::string& windowName)
-{
-    if (windowName.empty() || mainWindow_ == nullptr) {
-        return nullptr;
-    }
-    std::shared_ptr<WindowOption> option = std::make_shared<WindowOption>();
-    option->SetParentId(mainWindow_->GetWindowId());
-    option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
-    option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
-    option->SetWindowName(windowName);
-    std::shared_ptr<Window> subWindow = Window::CreateSubWindow(context_, option);
-    return subWindow;
+std::shared_ptr<Window>
+WindowStage::CreateSubWindow(const std::string &windowName) {
+  if (windowName.empty() || mainWindow_ == nullptr) {
+    return nullptr;
+  }
+  std::shared_ptr<WindowOption> option = std::make_shared<WindowOption>();
+  option->SetParentId(mainWindow_->GetWindowId());
+  option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
+  option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
+  option->SetWindowName(windowName);
+  std::shared_ptr<Window> subWindow = Window::CreateSubWindow(context_, option);
+  return subWindow;
 }
 
-std::vector<std::shared_ptr<Window>> WindowStage::GetSubWindow()
-{
-    if (mainWindow_ == nullptr) {
-        LOGE("Get sub window failed, because main window is null");
-        return std::vector<std::shared_ptr<Window>>();
-    }
-    return Window::GetSubWindow(mainWindow_->GetWindowId());
+std::vector<std::shared_ptr<Window>> WindowStage::GetSubWindow() {
+  if (mainWindow_ == nullptr) {
+    LOGE("Get sub window failed, because main window is null");
+    return std::vector<std::shared_ptr<Window>>();
+  }
+  return Window::GetSubWindow(mainWindow_->GetWindowId());
 }
 
 void WindowStage::UpdateConfigurationForAll(
-    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config)
-{
-    if (mainWindow_ != nullptr) {
-        mainWindow_->UpdateConfiguration(config);
-    }
+    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>
+        &config) {
+  if (mainWindow_ != nullptr) {
+    mainWindow_->UpdateConfiguration(config);
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

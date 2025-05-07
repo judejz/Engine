@@ -17,9 +17,9 @@
 #define DGRAM_SOCKET_SERVER_H
 
 #include <cstdint>
-#include <vector>
 #include <iosfwd>
 #include <sys/socket.h>
+#include <vector>
 
 #include "socket_server.h"
 
@@ -27,11 +27,12 @@ namespace OHOS {
 namespace HiviewDFX {
 class DgramSocketServer : public SocketServer {
 public:
-    DgramSocketServer(const std::string& socketName, uint16_t maxLength)
-        : SocketServer(socketName, SOCK_DGRAM), maxPacketLength(maxLength) {}
-    int RecvPacket(std::vector<char>& buffer, struct ucred *cred = nullptr);
+  DgramSocketServer(const std::string &socketName, uint16_t maxLength)
+      : SocketServer(socketName, SOCK_DGRAM), maxPacketLength(maxLength) {}
+  int RecvPacket(std::vector<char> &buffer, struct ucred *cred = nullptr);
+
 protected:
-    uint16_t maxPacketLength;
+  uint16_t maxPacketLength;
 };
 } // namespace HiviewDFX
 } // namespace OHOS

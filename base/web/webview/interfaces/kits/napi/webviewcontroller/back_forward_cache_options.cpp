@@ -17,9 +17,9 @@
 
 #include <securec.h>
 
+#include "business_error.h"
 #include "napi_parse_utils.h"
 #include "nweb_log.h"
-#include "business_error.h"
 #include "web_errors.h"
 
 namespace OHOS::NWeb {
@@ -28,12 +28,12 @@ BackForwardCacheOptions::BackForwardCacheOptions()
     WVLOG_D("Created a BackForwardCacheOptions class.");
 }
 
-int32_t BackForwardCacheOptions::GetSize() 
+int32_t BackForwardCacheOptions::GetSize()
 {
     return size_;
 }
 
-int32_t BackForwardCacheOptions::GetTimeToLive() 
+int32_t BackForwardCacheOptions::GetTimeToLive()
 {
     return timeToLive_;
 }
@@ -43,14 +43,14 @@ BackForwardCacheSupportedFeatures::BackForwardCacheSupportedFeatures()
     WVLOG_D("Created a BackForwardCacheSupportedFeatures class.");
 }
 
-bool BackForwardCacheSupportedFeatures::IsEnableNativeEmbed() 
+bool BackForwardCacheSupportedFeatures::IsEnableNativeEmbed()
 {
     return nativeEmbed_;
 }
 
-bool BackForwardCacheSupportedFeatures::IsEnableMediaTakeOver() 
+bool BackForwardCacheSupportedFeatures::IsEnableMediaTakeOver()
 {
     return mediaTakeOver_;
 }
 
-}
+} // namespace OHOS::NWeb

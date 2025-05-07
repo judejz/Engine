@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "crypto_common.h"
 #include "crypto_digest.h"
 #include "log.h"
 #include "memory.h"
 #include "memory_mock.h"
+#include <gtest/gtest.h>
 
 using namespace std;
 using namespace testing::ext;
@@ -28,67 +28,65 @@ constexpr uint32_t SHA1_LEN = 20;
 namespace {
 class NativeDigestTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void NativeDigestTest::SetUpTestCase() {}
 void NativeDigestTest::TearDownTestCase() {}
 
-void NativeDigestTest::SetUp() // add init here, this will be called before test.
-{
+void NativeDigestTest::SetUp() // add init here, this will be called before
+                               // test.
+{}
+
+void NativeDigestTest::TearDown() // add destroy here, this will be called when
+                                  // test case done.
+{}
+
+HWTEST_F(NativeDigestTest, NativeDigestTest001, TestSize.Level0) {
+  OH_CryptoDigest *mdObj = nullptr;
+  OH_Crypto_ErrCode ret = OH_CryptoDigest_Create("SHA1", &mdObj);
+  ASSERT_EQ(ret, CRYPTO_SUCCESS);
+  // set input and output buf
+  uint8_t testData[] = "My test data";
+  // define input and output data in blob form
+  Crypto_DataBlob inBlob = {.data = reinterpret_cast<uint8_t *>(testData),
+                            .len = sizeof(testData)};
+  Crypto_DataBlob outBlob = {.data = nullptr, .len = 0};
+  // test api functions
+  ret = OH_CryptoDigest_Update(mdObj, &inBlob);
+  EXPECT_EQ(ret, CRYPTO_SUCCESS);
+  ret = OH_CryptoDigest_Final(mdObj, &outBlob);
+  EXPECT_EQ(ret, CRYPTO_SUCCESS);
+  // destroy the API obj and blob data
+  OH_Crypto_FreeDataBlob(&outBlob);
+  OH_DigestCrypto_Destroy(mdObj);
 }
 
-void NativeDigestTest::TearDown() // add destroy here, this will be called when test case done.
-{
+HWTEST_F(NativeDigestTest, NativeDigestTest002, TestSize.Level0) {
+  // create a API obj with SHA1
+  OH_CryptoDigest *mdObj = nullptr;
+  OH_Crypto_ErrCode ret = OH_CryptoDigest_Create("SHA1", &mdObj);
+  ASSERT_EQ(ret, CRYPTO_SUCCESS);
+  // test api functions
+  uint32_t len = OH_CryptoDigest_GetLength(mdObj);
+  EXPECT_EQ(len, SHA1_LEN);
+  OH_DigestCrypto_Destroy(mdObj);
 }
 
-HWTEST_F(NativeDigestTest, NativeDigestTest001, TestSize.Level0)
-{
-    OH_CryptoDigest *mdObj = nullptr;
-    OH_Crypto_ErrCode ret = OH_CryptoDigest_Create("SHA1", &mdObj);
-    ASSERT_EQ(ret, CRYPTO_SUCCESS);
-    // set input and output buf
-    uint8_t testData[] = "My test data";
-    // define input and output data in blob form
-    Crypto_DataBlob inBlob = {.data = reinterpret_cast<uint8_t *>(testData), .len = sizeof(testData)};
-    Crypto_DataBlob outBlob = { .data = nullptr, .len = 0 };
-    // test api functions
-    ret = OH_CryptoDigest_Update(mdObj, &inBlob);
-    EXPECT_EQ(ret, CRYPTO_SUCCESS);
-    ret = OH_CryptoDigest_Final(mdObj, &outBlob);
-    EXPECT_EQ(ret, CRYPTO_SUCCESS);
-    // destroy the API obj and blob data
-    OH_Crypto_FreeDataBlob(&outBlob);
-    OH_DigestCrypto_Destroy(mdObj);
+HWTEST_F(NativeDigestTest, NativeDigestTest003, TestSize.Level0) {
+  // create a SHA1 obj
+  OH_CryptoDigest *mdObj = nullptr;
+  OH_Crypto_ErrCode ret = OH_CryptoDigest_Create("SHA1", &mdObj);
+  ASSERT_EQ(ret, CRYPTO_SUCCESS);
+  ASSERT_NE(mdObj, nullptr);
+  // test api functions
+  const char *algoName = OH_CryptoDigest_GetAlgoName(mdObj);
+  int32_t cmpRes = strcmp(algoName, "SHA1");
+  EXPECT_EQ(cmpRes, CRYPTO_SUCCESS);
+  OH_DigestCrypto_Destroy(mdObj);
 }
 
-HWTEST_F(NativeDigestTest, NativeDigestTest002, TestSize.Level0)
-{
-    // create a API obj with SHA1
-    OH_CryptoDigest *mdObj = nullptr;
-    OH_Crypto_ErrCode ret = OH_CryptoDigest_Create("SHA1", &mdObj);
-    ASSERT_EQ(ret, CRYPTO_SUCCESS);
-    // test api functions
-    uint32_t len = OH_CryptoDigest_GetLength(mdObj);
-    EXPECT_EQ(len, SHA1_LEN);
-    OH_DigestCrypto_Destroy(mdObj);
-}
-
-HWTEST_F(NativeDigestTest, NativeDigestTest003, TestSize.Level0)
-{
-    // create a SHA1 obj
-    OH_CryptoDigest *mdObj = nullptr;
-    OH_Crypto_ErrCode ret = OH_CryptoDigest_Create("SHA1", &mdObj);
-    ASSERT_EQ(ret, CRYPTO_SUCCESS);
-    ASSERT_NE(mdObj, nullptr);
-    // test api functions
-    const char *algoName =  OH_CryptoDigest_GetAlgoName(mdObj);
-    int32_t cmpRes = strcmp(algoName, "SHA1");
-    EXPECT_EQ(cmpRes, CRYPTO_SUCCESS);
-    OH_DigestCrypto_Destroy(mdObj);
-}
-
-}
+} // namespace

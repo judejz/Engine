@@ -17,21 +17,17 @@
 
 #include <cstring>
 
+#include "napi_web_download_item.h"
 #include "nweb_c_api.h"
 #include "nweb_log.h"
-#include "napi_web_download_item.h"
-#include "web_download_manager.h"
 #include "nweb_napi_scope.h"
+#include "web_download_manager.h"
 
 namespace OHOS {
 namespace NWeb {
 WebDownloadDelegate::WebDownloadDelegate(napi_env env)
-    : delegate_(nullptr),
-      download_before_start_callback_(nullptr),
-      download_did_update_callback_(nullptr),
-      download_did_finish_callback_(nullptr),
-      download_did_fail_callback_(nullptr),
-      env_(env)
+    : delegate_(nullptr), download_before_start_callback_(nullptr), download_did_update_callback_(nullptr),
+      download_did_finish_callback_(nullptr), download_did_fail_callback_(nullptr), env_(env)
 {
     WVLOG_D("WebDownloadDelegate::WebDownloadDelegate");
 }
@@ -62,7 +58,7 @@ void WebDownloadDelegate::RemoveSelfRef()
     }
 }
 
-void WebDownloadDelegate::DownloadBeforeStart(WebDownloadItem *webDownloadItem)
+void WebDownloadDelegate::DownloadBeforeStart(WebDownloadItem* webDownloadItem)
 {
     WVLOG_D("[DOWNLOAD] WebDownloadDelegate::DownloadBeforeStart");
     if (!env_) {
@@ -90,8 +86,8 @@ void WebDownloadDelegate::DownloadBeforeStart(WebDownloadItem *webDownloadItem)
     napi_create_object(env_, &webDownloadItemValue);
     napi_wrap(
         env_, webDownloadItemValue, webDownloadItem,
-        [](napi_env                             /* env */, void *data, void * /* hint */) {
-            WebDownloadItem *downloadItem = (WebDownloadItem *)data;
+        [](napi_env /* env */, void* data, void* /* hint */) {
+            WebDownloadItem* downloadItem = (WebDownloadItem*)data;
             delete downloadItem;
         },
         nullptr, nullptr);
@@ -103,7 +99,7 @@ void WebDownloadDelegate::DownloadBeforeStart(WebDownloadItem *webDownloadItem)
         WVLOG_E("[DOWNLOAD] call downloadBeforeStart failed.");
     }
 }
-void WebDownloadDelegate::DownloadDidUpdate(WebDownloadItem *webDownloadItem)
+void WebDownloadDelegate::DownloadDidUpdate(WebDownloadItem* webDownloadItem)
 {
     WVLOG_D("[DOWNLOAD] WebDownloadDelegate::DownloadDidUpdate");
     if (!env_) {
@@ -131,8 +127,8 @@ void WebDownloadDelegate::DownloadDidUpdate(WebDownloadItem *webDownloadItem)
     napi_create_object(env_, &webDownloadItemValue);
     napi_wrap(
         env_, webDownloadItemValue, webDownloadItem,
-        [](napi_env                             /* env */, void *data, void * /* hint */) {
-            WebDownloadItem *downloadItem = (WebDownloadItem *)data;
+        [](napi_env /* env */, void* data, void* /* hint */) {
+            WebDownloadItem* downloadItem = (WebDownloadItem*)data;
             delete downloadItem;
         },
         nullptr, nullptr);
@@ -145,7 +141,7 @@ void WebDownloadDelegate::DownloadDidUpdate(WebDownloadItem *webDownloadItem)
     }
 }
 
-void WebDownloadDelegate::DownloadDidFail(WebDownloadItem *webDownloadItem)
+void WebDownloadDelegate::DownloadDidFail(WebDownloadItem* webDownloadItem)
 {
     WVLOG_D("WebDownloadDelegate::DownloadDidFail");
     if (!env_) {
@@ -173,8 +169,8 @@ void WebDownloadDelegate::DownloadDidFail(WebDownloadItem *webDownloadItem)
     napi_create_object(env_, &webDownloadItemValue);
     napi_wrap(
         env_, webDownloadItemValue, webDownloadItem,
-        [](napi_env                             /* env */, void *data, void * /* hint */) {
-            WebDownloadItem *downloadItem = (WebDownloadItem *)data;
+        [](napi_env /* env */, void* data, void* /* hint */) {
+            WebDownloadItem* downloadItem = (WebDownloadItem*)data;
             delete downloadItem;
         },
         nullptr, nullptr);
@@ -187,7 +183,7 @@ void WebDownloadDelegate::DownloadDidFail(WebDownloadItem *webDownloadItem)
     }
 }
 
-void WebDownloadDelegate::DownloadDidFinish(WebDownloadItem *webDownloadItem)
+void WebDownloadDelegate::DownloadDidFinish(WebDownloadItem* webDownloadItem)
 {
     WVLOG_D("WebDownloadDelegate::DownloadDidFinish");
     if (!env_) {
@@ -215,8 +211,8 @@ void WebDownloadDelegate::DownloadDidFinish(WebDownloadItem *webDownloadItem)
     napi_create_object(env_, &webDownloadItemValue);
     napi_wrap(
         env_, webDownloadItemValue, webDownloadItem,
-        [](napi_env                             /* env */, void *data, void * /* hint */) {
-            WebDownloadItem *downloadItem = (WebDownloadItem *)data;
+        [](napi_env /* env */, void* data, void* /* hint */) {
+            WebDownloadItem* downloadItem = (WebDownloadItem*)data;
             delete downloadItem;
         },
         nullptr, nullptr);

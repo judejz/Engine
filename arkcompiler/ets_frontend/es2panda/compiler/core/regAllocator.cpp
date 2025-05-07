@@ -24,193 +24,179 @@ namespace panda::es2panda::compiler {
 // FrontAllocator
 
 FrontAllocator::FrontAllocator(PandaGen *pg)
-    : pg_(pg), insn_(std::move(pg_->Insns()), pg_->Allocator()->Adapter())
-{
-}
+    : pg_(pg), insn_(std::move(pg_->Insns()), pg_->Allocator()->Adapter()) {}
 
-FrontAllocator::~FrontAllocator()
-{
-    pg_->Insns().splice(pg_->Insns().end(), std::move(insn_));
+FrontAllocator::~FrontAllocator() {
+  pg_->Insns().splice(pg_->Insns().end(), std::move(insn_));
 }
 
 // RegAllocator
 
-void RegAllocator::PushBack(IRNode *ins)
-{
-    pg_->Insns().push_back(ins);
+void RegAllocator::PushBack(IRNode *ins) { pg_->Insns().push_back(ins); }
+
+ArenaAllocator *RegAllocator::Allocator() const { return pg_->Allocator(); }
+
+bool RegAllocator::HasSpill() const { return hasSpill_; }
+
+uint16_t RegAllocator::GetSpillRegsCount() const { return spillRegs_; }
+
+void RegAllocator::UpdateIcSlot(IRNode *node) {
+  CHECK_NOT_NULL(node);
+  auto inc = node->SetIcSlot(pg_->GetCurrentSlot());
+  constexpr static ICSlot invalid = 0xFF;
+  if (node->InlineCacheEnabled() && (node->GetIcSlot() == invalid) &&
+      !pg_->IsIcOverFlow()) {
+    pg_->SetIcOverFlow();
+  }
+  pg_->IncreaseCurrentSlot(inc);
 }
 
-ArenaAllocator *RegAllocator::Allocator() const
-{
-    return pg_->Allocator();
+Label *RegAllocator::AllocLabel(std::string &&id) {
+  const auto *lastInsNode = pg_->Insns().empty() ? FIRST_NODE_OF_FUNCTION
+                                                 : pg_->Insns().back()->Node();
+  return Alloc<Label>(lastInsNode, std::move(id));
 }
 
-bool RegAllocator::HasSpill() const
-{
-    return hasSpill_;
+void RegAllocator::Run(IRNode *ins) {
+  CHECK_NOT_NULL(ins);
+  std::array<VReg *, IRNode::MAX_REG_OPERAND> regs{};
+  auto regCnt = ins->Registers(&regs);
+  if (regCnt == 0) {
+    return PushBack(ins);
+  }
+
+  auto registers = Span<VReg *>(regs.data(), regs.data() + regCnt);
+  spillRegs_ = std::max(spillRegs_, static_cast<uint16_t>(regCnt));
+
+  if (!CheckRegIndices(ins, registers)) {
+    hasSpill_ = true;
+  }
+
+  PushBack(ins);
 }
 
-uint16_t RegAllocator::GetSpillRegsCount() const
-{
-    return spillRegs_;
+void RegAllocator::Run(IRNode *ins, size_t argCount) {
+  CHECK_NOT_NULL(ins);
+  std::array<VReg *, IRNode::MAX_REG_OPERAND> regs{};
+  auto regCnt = ins->Registers(&regs);
+  ASSERT(regCnt != 0);
+  auto registers = Span<VReg *>(regs.data(), regs.data() + regCnt);
+  spillRegs_ =
+      std::max(spillRegs_, static_cast<uint16_t>(argCount + regCnt - 1));
+
+  if (!CheckRegIndices(ins, registers)) {
+    hasSpill_ = true;
+  }
+
+  PushBack(ins);
 }
 
-void RegAllocator::UpdateIcSlot(IRNode *node)
-{
-    CHECK_NOT_NULL(node);
-    auto inc = node->SetIcSlot(pg_->GetCurrentSlot());
-    constexpr static ICSlot invalid = 0xFF;
-    if (node->InlineCacheEnabled() && (node->GetIcSlot() == invalid) && !pg_->IsIcOverFlow()) {
-        pg_->SetIcOverFlow();
-    }
-    pg_->IncreaseCurrentSlot(inc);
-}
+void RegAllocator::AdjustInsRegWhenHasSpill() {
+  if (!hasSpill_) {
+    spillRegs_ = 0;
+    return;
+  }
 
-Label *RegAllocator::AllocLabel(std::string &&id)
-{
-    const auto *lastInsNode = pg_->Insns().empty() ? FIRST_NODE_OF_FUNCTION : pg_->Insns().back()->Node();
-    return Alloc<Label>(lastInsNode, std::move(id));
-}
+  if ((spillRegs_ + pg_->TotalRegsNum()) > UINT16_MAX) {
+    throw Error(ErrorType::GENERIC,
+                "Can't adjust spill insns when regs run out");
+  }
 
-void RegAllocator::Run(IRNode *ins)
-{
-    CHECK_NOT_NULL(ins);
-    std::array<VReg *, IRNode::MAX_REG_OPERAND> regs {};
+  ArenaList<IRNode *> newInsns(Allocator()->Adapter());
+  auto &insns = pg_->Insns();
+  for (auto it = insns.begin(); it != insns.end(); ++it) {
+    IRNode *ins = *it;
+    std::vector<OperandKind> regsKind;
+    std::array<VReg *, IRNode::MAX_REG_OPERAND> regs{};
     auto regCnt = ins->Registers(&regs);
     if (regCnt == 0) {
-        return PushBack(ins);
+      newInsns.push_back(ins);
+      continue;
     }
 
     auto registers = Span<VReg *>(regs.data(), regs.data() + regCnt);
-    spillRegs_ = std::max(spillRegs_, static_cast<uint16_t>(regCnt));
-
-    if (!CheckRegIndices(ins, registers)) {
-        hasSpill_ = true;
-    }
-
-    PushBack(ins);
-}
-
-void RegAllocator::Run(IRNode *ins, size_t argCount)
-{
-    CHECK_NOT_NULL(ins);
-    std::array<VReg *, IRNode::MAX_REG_OPERAND> regs {};
-    auto regCnt = ins->Registers(&regs);
-    ASSERT(regCnt != 0);
-    auto registers = Span<VReg *>(regs.data(), regs.data() + regCnt);
-    spillRegs_ = std::max(spillRegs_, static_cast<uint16_t>(argCount + regCnt - 1));
-
-    if (!CheckRegIndices(ins, registers)) {
-        hasSpill_ = true;
-    }
-
-    PushBack(ins);
-}
-
-void RegAllocator::AdjustInsRegWhenHasSpill()
-{
-    if (!hasSpill_) {
-        spillRegs_ = 0;
-        return;
-    }
-
-    if ((spillRegs_ + pg_->TotalRegsNum()) > UINT16_MAX) {
-        throw Error(ErrorType::GENERIC, "Can't adjust spill insns when regs run out");
-    }
-
-    ArenaList<IRNode *> newInsns(Allocator()->Adapter());
-    auto &insns = pg_->Insns();
-    for (auto it = insns.begin(); it != insns.end(); ++it) {
-        IRNode *ins = *it;
-        std::vector<OperandKind> regsKind;
-        std::array<VReg *, IRNode::MAX_REG_OPERAND> regs {};
-        auto regCnt = ins->Registers(&regs);
-        if (regCnt == 0) {
-            newInsns.push_back(ins);
-            continue;
-        }
-
-        auto registers = Span<VReg *>(regs.data(), regs.data() + regCnt);
-        for (auto *reg : registers) {
-            *reg = *reg + spillRegs_;
-        }
-
-        if (CheckRegIndices(ins, registers, &regsKind)) {
-            // current ins has no spill, continue iterating
-            newInsns.push_back(ins);
-            continue;
-        }
-
-        // current ins has spill
-        if (ins->IsRangeInst()) {
-            AdjustRangeInsSpill(registers, ins, newInsns);
-            continue;
-        }
-
-        AdjustInsSpill(registers, ins, newInsns, regsKind);
-    }
-    pg_->SetInsns(newInsns);
-}
-
-void RegAllocator::AdjustInsSpill(const Span<VReg *> &registers, IRNode *ins, ArenaList<IRNode *> &newInsns,
-                                  const std::vector<OperandKind> &regsKind)
-{
-    ASSERT(spillIndex_ == 0);
-    ASSERT(!regsKind.empty());
-    int idx = 0;
     for (auto *reg : registers) {
-        if (IsRegisterCorrect(reg)) {
-            idx++;
-            continue;
-        }
-
-        const auto originReg = *reg;
-        VReg spillReg = spillIndex_;
-        if (regsKind[idx] == OperandKind::SRC_VREG || regsKind[idx] == OperandKind::SRC_DST_VREG) {
-            Add<Mov>(newInsns, ins->Node(), spillReg, originReg);
-        }
-        if (regsKind[idx] == OperandKind::DST_VREG || regsKind[idx] == OperandKind::SRC_DST_VREG) {
-            dstRegSpills_.push_back(std::make_pair(originReg, spillReg));
-        }
-        *reg = spillIndex_++;
-        idx++;
+      *reg = *reg + spillRegs_;
     }
 
-    newInsns.push_back(ins);
-
-    for (auto spillPair : dstRegSpills_) {
-        Add<Mov>(newInsns, ins->Node(), spillPair.first, spillPair.second);
+    if (CheckRegIndices(ins, registers, &regsKind)) {
+      // current ins has no spill, continue iterating
+      newInsns.push_back(ins);
+      continue;
     }
 
-    FreeSpill();
-    dstRegSpills_.clear();
+    // current ins has spill
+    if (ins->IsRangeInst()) {
+      AdjustRangeInsSpill(registers, ins, newInsns);
+      continue;
+    }
+
+    AdjustInsSpill(registers, ins, newInsns, regsKind);
+  }
+  pg_->SetInsns(newInsns);
 }
 
-void RegAllocator::AdjustRangeInsSpill(Span<VReg *> &registers, IRNode *ins, ArenaList<IRNode *> &newInsns)
-{
-    ASSERT(spillIndex_ == 0);
-    ASSERT(ins->IsRangeInst());
-    auto rangeRegCount = ins->RangeRegsCount();
-    auto *iter = registers.begin();
-    auto *rangeStartIter = iter + registers.size() - 1;
-    
-    while (iter != rangeStartIter) {
-        VReg *reg = *iter;
-        Add<Mov>(newInsns, ins->Node(), spillIndex_, *reg);
-        *reg = spillIndex_++;
-        iter++;
+void RegAllocator::AdjustInsSpill(const Span<VReg *> &registers, IRNode *ins,
+                                  ArenaList<IRNode *> &newInsns,
+                                  const std::vector<OperandKind> &regsKind) {
+  ASSERT(spillIndex_ == 0);
+  ASSERT(!regsKind.empty());
+  int idx = 0;
+  for (auto *reg : registers) {
+    if (IsRegisterCorrect(reg)) {
+      idx++;
+      continue;
     }
 
-    VReg *rangeStartReg = *rangeStartIter;
-    auto originReg = *rangeStartReg;
-    *rangeStartReg = spillIndex_;
-
-    while (rangeRegCount--) {
-        Add<Mov>(newInsns, ins->Node(), spillIndex_++, originReg++);
+    const auto originReg = *reg;
+    VReg spillReg = spillIndex_;
+    if (regsKind[idx] == OperandKind::SRC_VREG ||
+        regsKind[idx] == OperandKind::SRC_DST_VREG) {
+      Add<Mov>(newInsns, ins->Node(), spillReg, originReg);
     }
+    if (regsKind[idx] == OperandKind::DST_VREG ||
+        regsKind[idx] == OperandKind::SRC_DST_VREG) {
+      dstRegSpills_.push_back(std::make_pair(originReg, spillReg));
+    }
+    *reg = spillIndex_++;
+    idx++;
+  }
 
-    newInsns.push_back(ins);
-    FreeSpill();
+  newInsns.push_back(ins);
+
+  for (auto spillPair : dstRegSpills_) {
+    Add<Mov>(newInsns, ins->Node(), spillPair.first, spillPair.second);
+  }
+
+  FreeSpill();
+  dstRegSpills_.clear();
 }
 
-}  // namespace panda::es2panda::compiler
+void RegAllocator::AdjustRangeInsSpill(Span<VReg *> &registers, IRNode *ins,
+                                       ArenaList<IRNode *> &newInsns) {
+  ASSERT(spillIndex_ == 0);
+  ASSERT(ins->IsRangeInst());
+  auto rangeRegCount = ins->RangeRegsCount();
+  auto *iter = registers.begin();
+  auto *rangeStartIter = iter + registers.size() - 1;
+
+  while (iter != rangeStartIter) {
+    VReg *reg = *iter;
+    Add<Mov>(newInsns, ins->Node(), spillIndex_, *reg);
+    *reg = spillIndex_++;
+    iter++;
+  }
+
+  VReg *rangeStartReg = *rangeStartIter;
+  auto originReg = *rangeStartReg;
+  *rangeStartReg = spillIndex_;
+
+  while (rangeRegCount--) {
+    Add<Mov>(newInsns, ins->Node(), spillIndex_++, originReg++);
+  }
+
+  newInsns.push_back(ins);
+  FreeSpill();
+}
+
+} // namespace panda::es2panda::compiler

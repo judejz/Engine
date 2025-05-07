@@ -478,8 +478,7 @@ void PipelineBase::UpdateRootSizeAndScale(int32_t width, int32_t height)
         if (IsContainerModalVisible()) {
             pageWidth -= 2 * (CONTAINER_BORDER_WIDTH + CONTENT_PADDING).ConvertToPx();
         }
-        designWidthScale_ =
-            windowConfig.autoDesignWidth ? density_ : pageWidth / windowConfig.designWidth;
+        designWidthScale_ = windowConfig.autoDesignWidth ? density_ : pageWidth / windowConfig.designWidth;
         windowConfig.designWidthScale = designWidthScale_;
     } else {
         viewScale_ = windowConfig.autoDesignWidth ? density_ : static_cast<double>(width) / windowConfig.designWidth;
@@ -647,9 +646,7 @@ void PipelineBase::PrepareCloseImplicitAnimation()
 }
 
 void PipelineBase::OpenImplicitAnimation(
-    const AnimationOption& option,
-    const RefPtr<Curve>& curve,
-    const std::function<void()>& finishCallback)
+    const AnimationOption& option, const RefPtr<Curve>& curve, const std::function<void()>& finishCallback)
 {
 #ifdef ENABLE_ROSEN_BACKEND
     PrepareOpenImplicitAnimation();
@@ -657,8 +654,8 @@ void PipelineBase::OpenImplicitAnimation(
 #endif
 }
 
-void PipelineBase::StartImplicitAnimation(const AnimationOption& option, const RefPtr<Curve>& curve,
-    const std::function<void()>& finishCallback)
+void PipelineBase::StartImplicitAnimation(
+    const AnimationOption& option, const RefPtr<Curve>& curve, const std::function<void()>& finishCallback)
 {
 #ifdef ENABLE_ROSEN_BACKEND
     auto wrapFinishCallback = GetWrappedAnimationCallback(finishCallback);
@@ -858,8 +855,7 @@ void PipelineBase::AddEtsCardTouchEventCallback(int32_t pointId, EtsCardTouchEve
     etsCardTouchEventCallback_[pointId] = std::move(callback);
 }
 
-void PipelineBase::HandleEtsCardTouchEvent(const TouchEvent& point,
-    SerializedGesture& serializedGesture)
+void PipelineBase::HandleEtsCardTouchEvent(const TouchEvent& point, SerializedGesture& serializedGesture)
 {
     if (point.id < 0) {
         return;

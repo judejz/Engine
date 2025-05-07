@@ -40,7 +40,7 @@ public:
     /*
      * @brief Sets SkFontStyle to TexgineFontStyle
      */
-    void SetStyle(const RSFontStyle &style);
+    void SetStyle(const RSFontStyle& style);
 
     /*
      * @brief Sets SkFontStyle to TexgineFontStyle

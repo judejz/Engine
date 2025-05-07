@@ -17,6 +17,7 @@
 
 #include <unistd.h>
 #include <uv.h>
+
 #include "business_error.h"
 #include "napi_parse_utils.h"
 #include "nweb.h"
@@ -29,7 +30,7 @@ namespace NWeb {
 using namespace NWebError;
 
 std::unordered_map<std::string, std::function<void(napi_env, napi_ref)>> onceType = {
-    {"webInited", RegisterWebInitedCallback},
+    { "webInited", RegisterWebInitedCallback },
 };
 
 napi_value WebFunctionInit(napi_env env, napi_value exports)
@@ -71,11 +72,11 @@ napi_value JsOnce(napi_env env, napi_callback_info info)
 
 void RegisterWebInitedCallback(napi_env env, napi_ref callback)
 {
-    WebInitedCallbackParam *param = new (std::nothrow) WebInitedCallbackParam(env, callback);
+    WebInitedCallbackParam* param = new (std::nothrow) WebInitedCallbackParam(env, callback);
     if (param == nullptr) {
         return;
     }
-    WebRunInitedCallback *runWebInitedCallbackObj = new (std::nothrow) WebRunInitedCallbackImpl(param);
+    WebRunInitedCallback* runWebInitedCallbackObj = new (std::nothrow) WebRunInitedCallbackImpl(param);
     if (runWebInitedCallbackObj == nullptr) {
         delete param;
         return;

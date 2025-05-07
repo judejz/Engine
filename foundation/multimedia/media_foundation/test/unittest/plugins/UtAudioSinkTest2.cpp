@@ -17,99 +17,54 @@
 
 using namespace OHOS::Media::Plugin;
 
-static std::shared_ptr<AudioSinkPlugin> PluginCreator(const std::string &name)
-{
-    return std::make_shared<UtAudioSinkTest2>(name);
+static std::shared_ptr<AudioSinkPlugin> PluginCreator(const std::string &name) {
+  return std::make_shared<UtAudioSinkTest2>(name);
 }
 
-static Status AudioSinkRegister(const std::shared_ptr<Register> &reg)
-{
-    AudioSinkPluginDef definition;
-    definition.name = "UtAudioSinkTest2";
-    definition.description = "unit test audio sink test2";
-    definition.rank = 100; // 100
-    definition.creator = PluginCreator;
-    return reg->AddPlugin(definition);
+static Status AudioSinkRegister(const std::shared_ptr<Register> &reg) {
+  AudioSinkPluginDef definition;
+  definition.name = "UtAudioSinkTest2";
+  definition.description = "unit test audio sink test2";
+  definition.rank = 100; // 100
+  definition.creator = PluginCreator;
+  return reg->AddPlugin(definition);
 }
 
-PLUGIN_DEFINITION(UtAudioSinkTest2, LicenseType::APACHE_V2, AudioSinkRegister, [] {});
+PLUGIN_DEFINITION(UtAudioSinkTest2, LicenseType::APACHE_V2, AudioSinkRegister,
+                  [] {});
 
-Status UtAudioSinkTest2::GetMute(bool &mute)
-{
-    return Status::OK;
+Status UtAudioSinkTest2::GetMute(bool &mute) { return Status::OK; }
+
+Status UtAudioSinkTest2::SetMute(bool mute) { return Status::OK; }
+
+Status UtAudioSinkTest2::GetVolume(float &volume) { return Status::OK; }
+
+Status UtAudioSinkTest2::SetVolume(float volume) { return Status::OK; }
+
+Status UtAudioSinkTest2::GetSpeed(float &speed) { return Status::OK; }
+
+Status UtAudioSinkTest2::SetSpeed(float speed) { return Status::OK; }
+
+Status UtAudioSinkTest2::Pause() { return Status::OK; }
+
+Status UtAudioSinkTest2::Resume() { return Status::OK; }
+
+Status UtAudioSinkTest2::GetLatency(uint64_t &ms) { return Status::OK; }
+
+Status UtAudioSinkTest2::GetFrameSize(size_t &size) { return Status::OK; }
+
+Status UtAudioSinkTest2::GetFrameCount(uint32_t &count) { return Status::OK; }
+
+Status UtAudioSinkTest2::Write(const std::shared_ptr<Buffer> &input) {
+  return Status::OK;
 }
 
-Status UtAudioSinkTest2::SetMute(bool mute)
-{
-    return Status::OK;
+Status UtAudioSinkTest2::Flush() { return Status::OK; }
+
+Status UtAudioSinkTest2::Drain() { return Status::OK; }
+
+std::shared_ptr<Allocator> UtAudioSinkTest2::GetAllocator() {
+  return std::shared_ptr<Allocator>();
 }
 
-Status UtAudioSinkTest2::GetVolume(float &volume)
-{
-    return Status::OK;
-}
-
-Status UtAudioSinkTest2::SetVolume(float volume)
-{
-    return Status::OK;
-}
-
-Status UtAudioSinkTest2::GetSpeed(float &speed)
-{
-    return Status::OK;
-}
-
-Status UtAudioSinkTest2::SetSpeed(float speed)
-{
-    return Status::OK;
-}
-
-Status UtAudioSinkTest2::Pause()
-{
-    return Status::OK;
-}
-
-Status UtAudioSinkTest2::Resume()
-{
-    return Status::OK;
-}
-
-Status UtAudioSinkTest2::GetLatency(uint64_t &ms)
-{
-    return Status::OK;
-}
-
-Status UtAudioSinkTest2::GetFrameSize(size_t &size)
-{
-    return Status::OK;
-}
-
-Status UtAudioSinkTest2::GetFrameCount(uint32_t &count)
-{
-    return Status::OK;
-}
-
-Status UtAudioSinkTest2::Write(const std::shared_ptr<Buffer> &input)
-{
-    return Status::OK;
-}
-
-Status UtAudioSinkTest2::Flush()
-{
-    return Status::OK;
-}
-
-Status UtAudioSinkTest2::Drain()
-{
-    return Status::OK;
-}
-
-std::shared_ptr<Allocator> UtAudioSinkTest2::GetAllocator()
-{
-    return std::shared_ptr<Allocator>();
-}
-
-Status UtAudioSinkTest2::SetCallback(Callback* cb)
-{
-    return Status::OK;
-}
+Status UtAudioSinkTest2::SetCallback(Callback *cb) { return Status::OK; }

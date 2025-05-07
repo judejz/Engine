@@ -486,15 +486,15 @@ bool SelectOverlayPattern::IsHandlesInSameLine()
         lowerHandleTop = info_->secondHandle.paintRect.Top() + 0.5f;
         heigherHandleRect = info_->firstHandle.paintRect;
     }
-    return GreatNotEqual(lowerHandleTop, heigherHandleRect.Top())
-        && LessNotEqual(lowerHandleTop, heigherHandleRect.Bottom());
+    return GreatNotEqual(lowerHandleTop, heigherHandleRect.Top()) &&
+           LessNotEqual(lowerHandleTop, heigherHandleRect.Bottom());
 }
 
 bool SelectOverlayPattern::IsFirstHandleMoveStart(const Offset& touchOffset)
 {
     if (isFirstHandleTouchDown_ && isSecondHandleTouchDown_) {
-        auto firstHandleCenter = Offset{ firstHandleRegion_.Center().GetX(), firstHandleRegion_.Center().GetX() };
-        auto secondHandleCenter = Offset{ secondHandleRegion_.Center().GetX(), secondHandleRegion_.Center().GetX() };
+        auto firstHandleCenter = Offset { firstHandleRegion_.Center().GetX(), firstHandleRegion_.Center().GetX() };
+        auto secondHandleCenter = Offset { secondHandleRegion_.Center().GetX(), secondHandleRegion_.Center().GetX() };
         auto distanceToFirstHandle = (firstHandleCenter - touchOffset).GetDistance();
         auto distanceToSecondHandle = (secondHandleCenter - touchOffset).GetDistance();
         return GreatNotEqual(distanceToSecondHandle, distanceToFirstHandle);
@@ -611,7 +611,7 @@ void SelectOverlayPattern::ShowOrHiddenMenu(bool isHidden, bool noAnimation)
         host->UpdateToolBar(false, noAnimation);
     } else if (!info_->menuInfo.menuIsShow && !isHidden &&
                (info_->firstHandle.isShow || info_->secondHandle.isShow || info_->isSelectRegionVisible ||
-               (info_->isNewAvoid && !info_->isSingleHandle))) {
+                   (info_->isNewAvoid && !info_->isSingleHandle))) {
         info_->menuInfo.menuIsShow = true;
         host->UpdateToolBar(false, noAnimation);
     }
@@ -687,8 +687,8 @@ void SelectOverlayPattern::StartHiddenHandleTask(bool isDelay)
         client->HiddenHandle();
     });
     if (isDelay) {
-        taskExecutor->PostDelayedTask(hiddenHandleTask_, TaskExecutor::TaskType::UI, HIDDEN_HANDLE_TIMER_MS,
-            "ArkUISelectOverlayHiddenHandle");
+        taskExecutor->PostDelayedTask(
+            hiddenHandleTask_, TaskExecutor::TaskType::UI, HIDDEN_HANDLE_TIMER_MS, "ArkUISelectOverlayHiddenHandle");
     } else {
         taskExecutor->PostTask(hiddenHandleTask_, TaskExecutor::TaskType::UI, "ArkUISelectOverlayHiddenHandle");
     }

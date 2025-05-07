@@ -16,18 +16,15 @@
 #include "ecmascript/platform/directory.h"
 
 namespace panda::ecmascript {
-bool ForceCreateDirectory([[maybe_unused]] const std::string &path)
-{
-    return true;
+bool ForceCreateDirectory([[maybe_unused]] const std::string &path) {
+  return true;
 }
 
-bool SetDirModeAsDefault([[maybe_unused]] const std::string &path)
-{
-    return true;
+bool SetDirModeAsDefault([[maybe_unused]] const std::string &path) {
+  return true;
 }
 
-bool SetFileModeAsDefault([[maybe_unused]] const std::string &filename)
-{
-    return true;
+bool SetFileModeAsDefault([[maybe_unused]] const std::string &filename) {
+  return true;
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

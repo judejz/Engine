@@ -14,44 +14,42 @@
  */
 
 #include "biginttoint64_fuzzer.h"
-#include "ecmascript/napi/include/jsnapi.h"
-#include "ecmascript/log_wrapper.h"
 #include "ecmascript/base/string_helper.h"
+#include "ecmascript/log_wrapper.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void BigIntToInt64FuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        int64_t input = 0;
-        size_t maxByteLen = 8;
-        if (size <= 0) {
-            return;
-        }
-        if (size > maxByteLen) {
-            size = maxByteLen;
-        }
-        if (memcpy_s(&input, maxByteLen, data, size) != EOK) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        Local<BigIntRef> bigint = BigIntRef::New(vm, input);
+void BigIntToInt64FuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  int64_t input = 0;
+  size_t maxByteLen = 8;
+  if (size <= 0) {
+    return;
+  }
+  if (size > maxByteLen) {
+    size = maxByteLen;
+  }
+  if (memcpy_s(&input, maxByteLen, data, size) != EOK) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  Local<BigIntRef> bigint = BigIntRef::New(vm, input);
 
-        int64_t cValue = 0;
-        bool lossless = false;
-        bigint->BigIntToInt64(vm, &cValue, &lossless);
-        JSNApi::DestroyJSVM(vm);
-    }
+  int64_t cValue = 0;
+  bool lossless = false;
+  bigint->BigIntToInt64(vm, &cValue, &lossless);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BigIntToInt64FuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BigIntToInt64FuzzTest(data, size);
+  return 0;
 }

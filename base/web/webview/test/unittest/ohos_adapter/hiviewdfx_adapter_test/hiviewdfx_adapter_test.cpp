@@ -15,9 +15,8 @@
 
 #include "gtest/gtest.h"
 #include "hilog_adapter.h"
-#include "ohos_adapter_helper.h"
 #include "hitrace_adapter_impl.h"
-
+#include "ohos_adapter_helper.h"
 #include "parameters.h"
 using namespace OHOS;
 
@@ -37,11 +36,11 @@ HWTEST(HiViewDFXAdapterTest, NormalScene, TestSize.Level1)
     HiLogAdapter::PrintConsoleLog(LogLevelAdapter::INFO, "ARKWEB-CONSOLE", "nwe console log test");
 
     int ret = OhosAdapterHelper::GetInstance().GetHiSysEventAdapterInstance().Write(
-        "testEvent", HiSysEventAdapter::EventType::STATISTIC, { "testkey1", "0"});
+        "testEvent", HiSysEventAdapter::EventType::STATISTIC, { "testkey1", "0" });
     EXPECT_EQ(ret, 0);
 
     ret = OhosAdapterHelper::GetInstance().GetHiSysEventAdapterInstance().Write(
-        "testEvent", HiSysEventAdapter::EventType::STATISTIC, { "testkey1", "0", "testkey2", "0"});
+        "testEvent", HiSysEventAdapter::EventType::STATISTIC, { "testkey1", "0", "testkey2", "0" });
     EXPECT_EQ(ret, 0);
 
     ret = OhosAdapterHelper::GetInstance().GetHiSysEventAdapterInstance().Write(
@@ -66,13 +65,13 @@ HWTEST(HiViewDFXAdapterTest, NormalScene, TestSize.Level1)
     ret = OhosAdapterHelper::GetInstance().GetHiSysEventAdapterInstance().Write("testEvent",
         HiSysEventAdapter::EventType::STATISTIC,
         { "testkey1", "0", "testkey2", "0", "testkey3", "0", "testkey4", "0", "testkey5", "0.0", "testkey6", "0.0",
-          "testkey7", "0.0" });
+            "testkey7", "0.0" });
     EXPECT_EQ(ret, 0);
 
     ret = OhosAdapterHelper::GetInstance().GetHiSysEventAdapterInstance().Write("testEvent",
         HiSysEventAdapter::EventType::STATISTIC,
         { "testkey1", "0", "testkey2", "0", "testkey3", "0", "testkey4", "0", "testkey5", "0.0", "testkey6", "0.0",
-          "testkey7", "0.0", "testkey8", "0.0" });
+            "testkey7", "0.0", "testkey8", "0.0" });
     EXPECT_EQ(ret, 0);
 
     OhosAdapterHelper::GetInstance().GetHiTraceAdapterInstance().StartTrace("test");

@@ -19,112 +19,83 @@
 #include <utility>
 
 namespace maple {
-enum PragmaInfoType { kThrowVerifyError, kAssignableCheck, kExtendFinalCheck, kOverrideFinalCheck };
+enum PragmaInfoType {
+  kThrowVerifyError,
+  kAssignableCheck,
+  kExtendFinalCheck,
+  kOverrideFinalCheck
+};
 
 class VerifyPragmaInfo {
 public:
-    VerifyPragmaInfo() = default;
-    ;
-    virtual ~VerifyPragmaInfo() = default;
+  VerifyPragmaInfo() = default;
+  ;
+  virtual ~VerifyPragmaInfo() = default;
 
-    virtual PragmaInfoType GetPragmaType() const = 0;
-    bool IsEqualTo(const VerifyPragmaInfo &pragmaInfo) const
-    {
-        return GetPragmaType() == pragmaInfo.GetPragmaType();
-    }
-    bool IsVerifyError() const
-    {
-        return GetPragmaType() == kThrowVerifyError;
-    }
-    bool IsAssignableCheck() const
-    {
-        return GetPragmaType() == kAssignableCheck;
-    }
-    bool IsExtendFinalCheck() const
-    {
-        return GetPragmaType() == kExtendFinalCheck;
-    }
-    bool IsOverrideFinalCheck() const
-    {
-        return GetPragmaType() == kOverrideFinalCheck;
-    }
+  virtual PragmaInfoType GetPragmaType() const = 0;
+  bool IsEqualTo(const VerifyPragmaInfo &pragmaInfo) const {
+    return GetPragmaType() == pragmaInfo.GetPragmaType();
+  }
+  bool IsVerifyError() const { return GetPragmaType() == kThrowVerifyError; }
+  bool IsAssignableCheck() const { return GetPragmaType() == kAssignableCheck; }
+  bool IsExtendFinalCheck() const {
+    return GetPragmaType() == kExtendFinalCheck;
+  }
+  bool IsOverrideFinalCheck() const {
+    return GetPragmaType() == kOverrideFinalCheck;
+  }
 };
 
 class ThrowVerifyErrorPragma : public VerifyPragmaInfo {
 public:
-    explicit ThrowVerifyErrorPragma(std::string errorMessage)
-        : VerifyPragmaInfo(), errorMessage(std::move(errorMessage))
-    {
-    }
-    ~ThrowVerifyErrorPragma() = default;
+  explicit ThrowVerifyErrorPragma(std::string errorMessage)
+      : VerifyPragmaInfo(), errorMessage(std::move(errorMessage)) {}
+  ~ThrowVerifyErrorPragma() = default;
 
-    PragmaInfoType GetPragmaType() const override
-    {
-        return kThrowVerifyError;
-    }
+  PragmaInfoType GetPragmaType() const override { return kThrowVerifyError; }
 
-    const std::string &GetMessage() const
-    {
-        return errorMessage;
-    }
+  const std::string &GetMessage() const { return errorMessage; }
 
 private:
-    std::string errorMessage;
+  std::string errorMessage;
 };
 
 class AssignableCheckPragma : public VerifyPragmaInfo {
 public:
-    AssignableCheckPragma(std::string fromType, std::string toType)
-        : VerifyPragmaInfo(), fromType(std::move(fromType)), toType(std::move(toType))
-    {
-    }
-    ~AssignableCheckPragma() = default;
+  AssignableCheckPragma(std::string fromType, std::string toType)
+      : VerifyPragmaInfo(), fromType(std::move(fromType)),
+        toType(std::move(toType)) {}
+  ~AssignableCheckPragma() = default;
 
-    PragmaInfoType GetPragmaType() const override
-    {
-        return kAssignableCheck;
-    }
+  PragmaInfoType GetPragmaType() const override { return kAssignableCheck; }
 
-    bool IsEqualTo(const AssignableCheckPragma &pragma) const
-    {
-        return fromType == pragma.GetFromType() && toType == pragma.GetToType();
-    }
+  bool IsEqualTo(const AssignableCheckPragma &pragma) const {
+    return fromType == pragma.GetFromType() && toType == pragma.GetToType();
+  }
 
-    const std::string &GetFromType() const
-    {
-        return fromType;
-    }
+  const std::string &GetFromType() const { return fromType; }
 
-    const std::string &GetToType() const
-    {
-        return toType;
-    }
+  const std::string &GetToType() const { return toType; }
 
 private:
-    std::string fromType;
-    std::string toType;
+  std::string fromType;
+  std::string toType;
 };
 
 class ExtendFinalCheckPragma : public VerifyPragmaInfo {
 public:
-    ExtendFinalCheckPragma() : VerifyPragmaInfo() {}
-    ~ExtendFinalCheckPragma() = default;
+  ExtendFinalCheckPragma() : VerifyPragmaInfo() {}
+  ~ExtendFinalCheckPragma() = default;
 
-    PragmaInfoType GetPragmaType() const override
-    {
-        return kExtendFinalCheck;
-    }
+  PragmaInfoType GetPragmaType() const override { return kExtendFinalCheck; }
 };
 
 class OverrideFinalCheckPragma : public VerifyPragmaInfo {
 public:
-    OverrideFinalCheckPragma() : VerifyPragmaInfo() {}
-    ~OverrideFinalCheckPragma() = default;
+  OverrideFinalCheckPragma() : VerifyPragmaInfo() {}
+  ~OverrideFinalCheckPragma() = default;
 
-    PragmaInfoType GetPragmaType() const override
-    {
-        return kOverrideFinalCheck;
-    }
+  PragmaInfoType GetPragmaType() const override { return kOverrideFinalCheck; }
 };
-}  // namespace maple
-#endif  // MAPLEIR_VERIFY_PRAGMA_INFO_H
+} // namespace maple
+#endif // MAPLEIR_VERIFY_PRAGMA_INFO_H

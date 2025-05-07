@@ -23,47 +23,47 @@
 namespace OHOS::NetStack::Fetch {
 class FetchConstant final {
 public:
-    DISALLOW_COPY_AND_MOVE(FetchConstant);
+  DISALLOW_COPY_AND_MOVE(FetchConstant);
 
-    /* Http Method */
-    static const char *const HTTP_METHOD_GET;
-    static const char *const HTTP_METHOD_HEAD;
-    static const char *const HTTP_METHOD_OPTIONS;
-    static const char *const HTTP_METHOD_TRACE;
-    static const char *const HTTP_METHOD_DELETE;
-    static const char *const HTTP_METHOD_POST;
-    static const char *const HTTP_METHOD_PUT;
-    static const char *const HTTP_METHOD_CONNECT;
+  /* Http Method */
+  static const char *const HTTP_METHOD_GET;
+  static const char *const HTTP_METHOD_HEAD;
+  static const char *const HTTP_METHOD_OPTIONS;
+  static const char *const HTTP_METHOD_TRACE;
+  static const char *const HTTP_METHOD_DELETE;
+  static const char *const HTTP_METHOD_POST;
+  static const char *const HTTP_METHOD_PUT;
+  static const char *const HTTP_METHOD_CONNECT;
 
-    /* options key */
-    static const char *const PARAM_KEY_URL;
-    static const char *const PARAM_KEY_METHOD;
-    static const char *const PARAM_KEY_DATA;
-    static const char *const PARAM_KEY_HEADER;
-    static const char *const PARAM_KEY_SUCCESS;
-    static const char *const PARAM_KEY_FAIL;
-    static const char *const PARAM_KEY_COMPLETE;
-    static const char *const PARAM_KEY_RESPONSE_TYPE;
+  /* options key */
+  static const char *const PARAM_KEY_URL;
+  static const char *const PARAM_KEY_METHOD;
+  static const char *const PARAM_KEY_DATA;
+  static const char *const PARAM_KEY_HEADER;
+  static const char *const PARAM_KEY_SUCCESS;
+  static const char *const PARAM_KEY_FAIL;
+  static const char *const PARAM_KEY_COMPLETE;
+  static const char *const PARAM_KEY_RESPONSE_TYPE;
 
-    static const char *const RESPONSE_KEY_DATA;
-    static const char *const RESPONSE_KEY_CODE;
-    static const char *const RESPONSE_KEY_HEADERS;
+  static const char *const RESPONSE_KEY_DATA;
+  static const char *const RESPONSE_KEY_CODE;
+  static const char *const RESPONSE_KEY_HEADERS;
 
-    static const char *const HTTP_URL_PARAM_START;
-    static const char *const HTTP_URL_PARAM_SEPARATOR;
-    static const char *const HTTP_URL_NAME_VALUE_SEPARATOR;
-    static const char *const HTTP_HEADER_SEPARATOR;
-    static const char *const HTTP_LINE_SEPARATOR;
+  static const char *const HTTP_URL_PARAM_START;
+  static const char *const HTTP_URL_PARAM_SEPARATOR;
+  static const char *const HTTP_URL_NAME_VALUE_SEPARATOR;
+  static const char *const HTTP_HEADER_SEPARATOR;
+  static const char *const HTTP_LINE_SEPARATOR;
 
-    static const char *const HTTP_DEFAULT_USER_AGENT;
-    static const char *const HTTP_PREPARE_CA_PATH;
+  static const char *const HTTP_DEFAULT_USER_AGENT;
+  static const char *const HTTP_PREPARE_CA_PATH;
 
-    static const char *const HTTP_CONTENT_TYPE;
-    static const char *const HTTP_CONTENT_TYPE_URL_ENCODE;
-    static const char *const HTTP_CONTENT_TYPE_JSON;
+  static const char *const HTTP_CONTENT_TYPE;
+  static const char *const HTTP_CONTENT_TYPE_URL_ENCODE;
+  static const char *const HTTP_CONTENT_TYPE_JSON;
 
-    static const char *const HTTP_RESPONSE_TYPE_TEXT;
-    static const char *const HTTP_RESPONSE_TYPE_JSON;
+  static const char *const HTTP_RESPONSE_TYPE_TEXT;
+  static const char *const HTTP_RESPONSE_TYPE_JSON;
 };
 } // namespace OHOS::NetStack::Fetch
 

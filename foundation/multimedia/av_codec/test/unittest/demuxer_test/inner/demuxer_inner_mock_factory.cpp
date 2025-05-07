@@ -13,20 +13,22 @@
  * limitations under the License.
  */
 
-#include "demuxer_inner_mock.h"
 #include "avsource_inner_mock.h"
+#include "demuxer_inner_mock.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
-std::shared_ptr<DemuxerMock> AVDemuxerMockFactory::CreateDemuxer(std::shared_ptr<AVSourceMock> source)
-{
-    auto innerSource = std::static_pointer_cast<AVSourceInnerMock>(source);
-    std::shared_ptr<AVSource> avSource = (innerSource != nullptr) ? innerSource->GetAVSource() : nullptr;
-    std::shared_ptr<AVDemuxer> demuxer = AVDemuxerFactory::CreateWithSource(avSource);
-    if (demuxer != nullptr) {
-        return std::make_shared<DemuxerInnerMock>(demuxer);
-    }
-    return nullptr;
+std::shared_ptr<DemuxerMock>
+AVDemuxerMockFactory::CreateDemuxer(std::shared_ptr<AVSourceMock> source) {
+  auto innerSource = std::static_pointer_cast<AVSourceInnerMock>(source);
+  std::shared_ptr<AVSource> avSource =
+      (innerSource != nullptr) ? innerSource->GetAVSource() : nullptr;
+  std::shared_ptr<AVDemuxer> demuxer =
+      AVDemuxerFactory::CreateWithSource(avSource);
+  if (demuxer != nullptr) {
+    return std::make_shared<DemuxerInnerMock>(demuxer);
+  }
+  return nullptr;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

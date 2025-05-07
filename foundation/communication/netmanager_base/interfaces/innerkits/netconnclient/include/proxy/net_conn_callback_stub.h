@@ -29,8 +29,7 @@ public:
     NetConnCallbackStub();
     virtual ~NetConnCallbackStub();
 
-    int32_t OnRemoteRequest(
-        uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
 
     int32_t NetAvailable(sptr<NetHandle> &netHandle) override;
     int32_t NetCapabilitiesChange(sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap) override;
@@ -57,8 +56,7 @@ public:
     PreAirplaneCallbackStub();
     virtual ~PreAirplaneCallbackStub() = default;
 
-    int32_t OnRemoteRequest(
-        uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
 
 public:
     int32_t PreAirplaneStart() override;

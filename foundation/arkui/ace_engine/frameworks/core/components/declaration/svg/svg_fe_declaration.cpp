@@ -37,33 +37,22 @@ bool SvgFeDeclaration::SetSpecializedValue(const std::pair<std::string, std::str
 {
     static const LinearMapNode<void (*)(const std::string&, SvgFeDeclaration&)> attrs[] = {
         { DOM_SVG_FE_COLOR_INTERPOLATION_FILTERS,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetColorInterpolationType(val);
-            } },
+            [](const std::string& val, SvgFeDeclaration& declaration) { declaration.SetColorInterpolationType(val); } },
         { DOM_SVG_HEIGHT,
             [](const std::string& val, SvgFeDeclaration& declaration) {
                 declaration.SetHeight(declaration.ParseDimension(val));
             } },
-        { DOM_SVG_FE_IN,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetIn(val);
-            } },
+        { DOM_SVG_FE_IN, [](const std::string& val, SvgFeDeclaration& declaration) { declaration.SetIn(val); } },
         { DOM_SVG_FE_RESULT,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetResult(val);
-            } },
+            [](const std::string& val, SvgFeDeclaration& declaration) { declaration.SetResult(val); } },
         { DOM_SVG_WIDTH,
             [](const std::string& val, SvgFeDeclaration& declaration) {
                 declaration.SetWidth(declaration.ParseDimension(val));
             } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgFeDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_X, [](const std::string& val,
+                         SvgFeDeclaration& declaration) { declaration.SetX(declaration.ParseDimension(val)); } },
+        { DOM_SVG_Y, [](const std::string& val,
+                         SvgFeDeclaration& declaration) { declaration.SetY(declaration.ParseDimension(val)); } },
     };
 
     std::string key = attr.first;

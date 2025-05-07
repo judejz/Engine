@@ -16,20 +16,20 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MOVING_PHOTO_MOVING_PHOTO_PATTERN_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MOVING_PHOTO_MOVING_PHOTO_PATTERN_H
 
+#include "movingphoto_controller.h"
+#include "movingphoto_event_hub.h"
 #include "movingphoto_layout_algorithm.h"
 #include "movingphoto_layout_property.h"
-#include "movingphoto_event_hub.h"
-#include "movingphoto_controller.h"
 
 #include "base/memory/referenced.h"
 #include "core/common/container.h"
+#include "core/components/video/video_utils.h"
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/long_press_event.h"
 #include "core/components_ng/event/touch_event.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/render/media_player.h"
 #include "core/components_ng/render/render_surface.h"
-#include "core/components/video/video_utils.h"
 
 namespace OHOS::Ace::NG {
 class MovingPhotoPattern : public Pattern {
@@ -99,7 +99,7 @@ private:
     void OnRebuildFrame() override;
     bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
     void OnWindowHide() override;
-    
+
     void RegisterVisibleAreaChange();
 
     void InitEvent();

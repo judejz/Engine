@@ -18,7 +18,9 @@
 namespace OHOS::ArkWeb {
 
 ArkNetConnectionPropertiesAdapterWrapper::ArkNetConnectionPropertiesAdapterWrapper(
-    ArkWebRefPtr<ArkNetConnectionPropertiesAdapter> ref) : ctocpp_(ref) {}
+    ArkWebRefPtr<ArkNetConnectionPropertiesAdapter> ref)
+    : ctocpp_(ref)
+{}
 
 int32_t ArkNetConnectionPropertiesAdapterWrapper::GetNetId()
 {

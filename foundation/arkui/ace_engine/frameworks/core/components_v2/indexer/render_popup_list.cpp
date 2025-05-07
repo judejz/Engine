@@ -35,8 +35,8 @@ void RenderPopupList::Update(const RefPtr<Component>& component)
     boxComponent_ = AceType::DynamicCast<BoxComponent>(component_->GetChildren().front());
     ACE_DCHECK(boxComponent_);
 
-    popupSelectedEventFun_ = AceAsyncEvent<void(const std::shared_ptr<IndexerEventInfo>&)>::
-        Create(component_->GetPopupSelectedEvent(), context_);
+    popupSelectedEventFun_ = AceAsyncEvent<void(const std::shared_ptr<IndexerEventInfo>&)>::Create(
+        component_->GetPopupSelectedEvent(), context_);
 
     auto axis = component_->GetDirection();
 
@@ -222,8 +222,7 @@ void RenderPopupList::CalTouchPoint(const Point& globalPoint, int32_t& selected)
     int32_t index = 0;
     for (iter = items_.begin(); iter != items_.end(); ++iter) {
         auto renderItem = *iter;
-        std::unique_ptr<Rect> rect = std::make_unique<Rect>(renderItem->GetGlobalOffset(),
-                                        renderItem->GetLayoutSize());
+        std::unique_ptr<Rect> rect = std::make_unique<Rect>(renderItem->GetGlobalOffset(), renderItem->GetLayoutSize());
         if (rect->IsInRegion(globalPoint)) {
             selected = index + static_cast<int32_t>(startIndex_);
             renderItem->UpdateBoxSelected();
@@ -238,8 +237,8 @@ double RenderPopupList::ApplyLayoutParam()
 {
     double viewPortSize = 0.0;
     if (datas_.size() > POPUP_ITEM_VIEW_MAX_COUNT) {
-        viewPortSize = PipelineBase::Vp2PxWithCurrentDensity(POPUP_BOX_SIZE) *
-                       POPUP_ITEM_VIEW_MAX_COUNT + POPUP_BORDER_RADIUS_SIZE;
+        viewPortSize = PipelineBase::Vp2PxWithCurrentDensity(POPUP_BOX_SIZE) * POPUP_ITEM_VIEW_MAX_COUNT +
+                       POPUP_BORDER_RADIUS_SIZE;
     } else {
         viewPortSize = PipelineBase::Vp2PxWithCurrentDensity(POPUP_BOX_SIZE) * datas_.size() + POPUP_BORDER_RADIUS_SIZE;
     }

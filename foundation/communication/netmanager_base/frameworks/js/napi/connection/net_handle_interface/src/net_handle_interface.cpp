@@ -15,10 +15,10 @@
 
 #include "net_handle_interface.h"
 
-#include "connection_async_work.h"
-#include "module_template.h"
 #include "bindsocket_context.h"
+#include "connection_async_work.h"
 #include "getaddressbyname_context.h"
+#include "module_template.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -31,7 +31,7 @@ napi_value NetHandleInterface::GetAddressesByName(napi_env env, napi_callback_in
             context->netId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_NET_ID);
             return true;
         },
-    ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressesByName,
+        ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressesByName,
         ConnectionAsyncWork::NetHandleAsyncWork::GetAddressesByNameCallback);
 }
 

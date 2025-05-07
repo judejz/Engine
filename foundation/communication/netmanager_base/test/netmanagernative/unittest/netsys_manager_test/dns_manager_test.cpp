@@ -15,8 +15,8 @@
 
 #include <gtest/gtest.h>
 
-#include "dns_manager.h"
 #include "dns_config_client.h"
+#include "dns_manager.h"
 
 namespace OHOS {
 namespace nmd {

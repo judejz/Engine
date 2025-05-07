@@ -23,8 +23,8 @@ namespace OHOS {
 namespace Rosen {
 RSRenderCurveAnimation::RSRenderCurveAnimation(AnimationId id, const PropertyId& propertyId,
     const std::shared_ptr<RSRenderPropertyBase>& originValue, const std::shared_ptr<RSRenderPropertyBase>& startValue,
-    const std::shared_ptr<RSRenderPropertyBase>& endValue) : RSRenderPropertyAnimation(id, propertyId, originValue),
-    startValue_(startValue), endValue_(endValue)
+    const std::shared_ptr<RSRenderPropertyBase>& endValue)
+    : RSRenderPropertyAnimation(id, propertyId, originValue), startValue_(startValue), endValue_(endValue)
 {}
 
 void RSRenderCurveAnimation::DumpAnimationType(std::string& out) const

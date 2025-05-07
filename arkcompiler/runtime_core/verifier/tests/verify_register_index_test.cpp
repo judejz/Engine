@@ -38,11 +38,11 @@ public:
 };
 
 /**
-* @tc.name: verifier_test_001
-* @tc.desc: Verify the abc file register index function.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_test_001
+ * @tc.desc: Verify the abc file register index function.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierRegisterTest, verifier_register_001, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "test_register_index.abc";
@@ -52,11 +52,11 @@ HWTEST_F(VerifierRegisterTest, verifier_register_001, TestSize.Level1)
 }
 
 /**
-* @tc.name: verifier_test_002
-* @tc.desc: Verify the modified abc file register index function.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: verifier_test_002
+ * @tc.desc: Verify the modified abc file register index function.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(VerifierRegisterTest, verifier_register_002, TestSize.Level1)
 {
     const std::string base_file_name = GRAPH_TEST_ABC_DIR "test_register_index.abc";
@@ -78,7 +78,7 @@ HWTEST_F(VerifierRegisterTest, verifier_register_002, TestSize.Level1)
     const std::vector<uint8_t> op_code = {0x60, 0x03};
 
     for (size_t i = 0; i < buffer.size() - 2; i++) {
-        if (buffer[i] == op_code[0] && buffer[i+1] == op_code[1]) {
+        if (buffer[i] == op_code[0] && buffer[i + 1] == op_code[1]) {
             buffer[i + 1] = static_cast<unsigned char>(new_reg_id);
         }
     }
@@ -93,4 +93,4 @@ HWTEST_F(VerifierRegisterTest, verifier_register_002, TestSize.Level1)
         EXPECT_FALSE(ver.VerifyRegisterIndex());
     }
 }
-} // namespace panda::verifier
+}  // namespace panda::verifier

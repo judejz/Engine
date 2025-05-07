@@ -15,9 +15,9 @@
 
 #include <gtest/gtest.h>
 
+#include "iptables_type.h"
 #include "net_manager_constants.h"
 #include "netsys_policy_wrapper.h"
-#include "iptables_type.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

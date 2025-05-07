@@ -16,10 +16,10 @@
 #ifndef HISTREAMER_FILE_FD_SOURCE_PLUGIN_H
 #define HISTREAMER_FILE_FD_SOURCE_PLUGIN_H
 
-#include <cstdio>
-#include <string>
 #include "plugin/common/plugin_types.h"
 #include "plugin/interface/source_plugin.h"
+#include <cstdio>
+#include <string>
 
 namespace OHOS {
 namespace Media {
@@ -27,26 +27,27 @@ namespace Plugin {
 namespace FileFdSource {
 class FileFdSourcePlugin : public SourcePlugin {
 public:
-    explicit FileFdSourcePlugin(std::string name);
-    ~FileFdSourcePlugin() = default;
-    Status SetCallback(Callback* cb) override;
-    Status SetSource(std::shared_ptr<MediaSource> source) override;
-    Status Read(std::shared_ptr<Buffer>& buffer, size_t expectedLen) override;
-    Status GetSize(uint64_t& size) override;
-    Seekable GetSeekable() override;
-    Status SeekToPos(int64_t offset) override;
+  explicit FileFdSourcePlugin(std::string name);
+  ~FileFdSourcePlugin() = default;
+  Status SetCallback(Callback *cb) override;
+  Status SetSource(std::shared_ptr<MediaSource> source) override;
+  Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen) override;
+  Status GetSize(uint64_t &size) override;
+  Seekable GetSeekable() override;
+  Status SeekToPos(int64_t offset) override;
+
 private:
-    Status ParseUriInfo(const std::string& uri);
+  Status ParseUriInfo(const std::string &uri);
 
-    int32_t fd_ {-1};
-    int64_t offset_ {0};
-    uint64_t size_ {0};
+  int32_t fd_{-1};
+  int64_t offset_{0};
+  uint64_t size_{0};
 
-    uint64_t fileSize_ {0};
-    Seekable seekable_ {Seekable::SEEKABLE};
-    uint64_t position_ {0};
+  uint64_t fileSize_{0};
+  Seekable seekable_{Seekable::SEEKABLE};
+  uint64_t position_{0};
 };
-} // namespace FileSource
+} // namespace FileFdSource
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

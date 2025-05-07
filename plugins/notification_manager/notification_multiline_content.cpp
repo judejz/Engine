@@ -21,9 +21,9 @@
 
 namespace OHOS {
 namespace Notification {
-const std::vector<std::string>::size_type NotificationMultiLineContent::MAX_LINES {7};
+const std::vector<std::string>::size_type NotificationMultiLineContent::MAX_LINES { 7 };
 
-void NotificationMultiLineContent::SetExpandedTitle(const std::string &exTitle)
+void NotificationMultiLineContent::SetExpandedTitle(const std::string& exTitle)
 {
     expandedTitle_ = exTitle;
 }
@@ -33,7 +33,7 @@ std::string NotificationMultiLineContent::GetExpandedTitle() const
     return expandedTitle_;
 }
 
-void NotificationMultiLineContent::SetBriefText(const std::string &briefText)
+void NotificationMultiLineContent::SetBriefText(const std::string& briefText)
 {
     briefText_ = briefText;
 }
@@ -43,7 +43,7 @@ std::string NotificationMultiLineContent::GetBriefText() const
     return briefText_;
 }
 
-void NotificationMultiLineContent::AddSingleLine(const std::string &oneLine)
+void NotificationMultiLineContent::AddSingleLine(const std::string& oneLine)
 {
     if (allLines_.size() >= NotificationMultiLineContent::MAX_LINES) {
         LOGW("already added seven lines");
@@ -58,7 +58,7 @@ std::vector<std::string> NotificationMultiLineContent::GetAllLines() const
     return allLines_;
 }
 
-bool NotificationMultiLineContent::ToJson(nlohmann::json &jsonObject) const
+bool NotificationMultiLineContent::ToJson(nlohmann::json& jsonObject) const
 {
     if (!NotificationBasicContent::ToJson(jsonObject)) {
         LOGE("Cannot convert basicContent to JSON");
@@ -66,11 +66,11 @@ bool NotificationMultiLineContent::ToJson(nlohmann::json &jsonObject) const
     }
 
     jsonObject["expandedTitle"] = GetExpandedTitle();
-    jsonObject["briefText"]     = GetBriefText();
-    jsonObject["allLines"]      = nlohmann::json(GetAllLines());
+    jsonObject["briefText"] = GetBriefText();
+    jsonObject["allLines"] = nlohmann::json(GetAllLines());
 
     return true;
 }
 
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS

@@ -16,8 +16,8 @@
 #ifndef ECMASCRIPT_OHOS_PRELOAD_APP_INFO_H
 #define ECMASCRIPT_OHOS_PRELOAD_APP_INFO_H
 
-#include <string>
 #include <set>
+#include <string>
 #include <vector>
 
 #include "ecmascript/platform/file.h"
@@ -26,43 +26,43 @@
 namespace panda::ecmascript {
 class OhosPreloadAppInfo {
 public:
-    constexpr static const char *const PRELOAD_PATH_PREFIX = "/system/";
-    constexpr static const char *const PRELOAD_AN_FOLDER = "/ark-cache/";
+  constexpr static const char *const PRELOAD_PATH_PREFIX = "/system/";
+  constexpr static const char *const PRELOAD_AN_FOLDER = "/ark-cache/";
 
-    OhosPreloadAppInfo() = default;
+  OhosPreloadAppInfo() = default;
 
-    static std::string GetPreloadAOTFileName(const std::string &hapPath, const std::string &moduleName)
-    {
-        std::string aotFileName = "";
-        std::string appName = "";
-        std::string folderPath = "";
-        std::string appPath = "";
+  static std::string GetPreloadAOTFileName(const std::string &hapPath,
+                                           const std::string &moduleName) {
+    std::string aotFileName = "";
+    std::string appName = "";
+    std::string folderPath = "";
+    std::string appPath = "";
 
-        size_t folderEnd = 0;
-        size_t appEnd = 0;
-        if (hapPath.find(PRELOAD_PATH_PREFIX) != std::string::npos) {
-            folderEnd = hapPath.find_last_of('/');
-        }
-        if (folderEnd != std::string::npos) {
-            // "/system/app/AppName"
-            folderPath = hapPath.substr(0, folderEnd);
-            appEnd = folderPath.find_last_of('/');
-            // "AppName"
-            appName = folderPath.substr(appEnd + 1);
-        }
-        if (appEnd != std::string::npos) {
-            // "/system/app"
-            appPath = hapPath.substr(0, appEnd);
-            // "/system/app/ark-cache/AppName/ModuleName"
-            aotFileName = appPath + PRELOAD_AN_FOLDER + appName + "/" + moduleName;
-        }
-        std::string anFile = aotFileName + AOTFileManager::FILE_EXTENSION_AN;
-        std::string aiFile = aotFileName + AOTFileManager::FILE_EXTENSION_AI;
-        if (!FileExist(anFile.c_str()) || !FileExist(aiFile.c_str())) {
-            aotFileName.clear();
-        }
-        return aotFileName;
+    size_t folderEnd = 0;
+    size_t appEnd = 0;
+    if (hapPath.find(PRELOAD_PATH_PREFIX) != std::string::npos) {
+      folderEnd = hapPath.find_last_of('/');
     }
+    if (folderEnd != std::string::npos) {
+      // "/system/app/AppName"
+      folderPath = hapPath.substr(0, folderEnd);
+      appEnd = folderPath.find_last_of('/');
+      // "AppName"
+      appName = folderPath.substr(appEnd + 1);
+    }
+    if (appEnd != std::string::npos) {
+      // "/system/app"
+      appPath = hapPath.substr(0, appEnd);
+      // "/system/app/ark-cache/AppName/ModuleName"
+      aotFileName = appPath + PRELOAD_AN_FOLDER + appName + "/" + moduleName;
+    }
+    std::string anFile = aotFileName + AOTFileManager::FILE_EXTENSION_AN;
+    std::string aiFile = aotFileName + AOTFileManager::FILE_EXTENSION_AI;
+    if (!FileExist(anFile.c_str()) || !FileExist(aiFile.c_str())) {
+      aotFileName.clear();
+    }
+    return aotFileName;
+  }
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 #endif

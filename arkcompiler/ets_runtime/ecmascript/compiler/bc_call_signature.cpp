@@ -20,59 +20,59 @@
 #include "ecmascript/stubs/runtime_stubs.h"
 
 namespace panda::ecmascript::kungfu {
-CallSignature BytecodeStubCSigns::callSigns_[BytecodeStubCSigns::NUM_OF_VALID_STUBS];
+CallSignature
+    BytecodeStubCSigns::callSigns_[BytecodeStubCSigns::NUM_OF_VALID_STUBS];
 CallSignature BytecodeStubCSigns::bcHandlerCSign_;
 CallSignature BytecodeStubCSigns::bcDebuggerHandlerCSign_;
 
-void BytecodeStubCSigns::Initialize()
-{
-#define INIT_SIGNATURES(name)                                               \
-    BytecodeHandlerCallSignature::Initialize(&callSigns_[name]);            \
-    callSigns_[name].SetID(ID_##name);                                      \
-    callSigns_[name].SetName(std::string("BCStub_") + #name);               \
-    callSigns_[name].SetConstructor(                                        \
-    [](void* env) {                                                         \
-        return static_cast<void*>(                                          \
-            new name##StubBuilder(&callSigns_[name],                        \
-                static_cast<Environment*>(env)));                           \
-    });
+void BytecodeStubCSigns::Initialize() {
+#define INIT_SIGNATURES(name)                                                  \
+  BytecodeHandlerCallSignature::Initialize(&callSigns_[name]);                 \
+  callSigns_[name].SetID(ID_##name);                                           \
+  callSigns_[name].SetName(std::string("BCStub_") + #name);                    \
+  callSigns_[name].SetConstructor([](void *env) {                              \
+    return static_cast<void *>(new name##StubBuilder(                          \
+        &callSigns_[name], static_cast<Environment *>(env)));                  \
+  });
 
-    INTERPRETER_BC_STUB_LIST(INIT_SIGNATURES)
-#define INIT_SIGNATURES_DYN(name, ...) \
-    INIT_SIGNATURES(name)              \
-    callSigns_[name].SetTargetKind(CallSignature::TargetKind::BYTECODE_PROFILE_HANDLER);
-    ASM_INTERPRETER_BC_PROFILER_STUB_LIST(INIT_SIGNATURES_DYN)
+  INTERPRETER_BC_STUB_LIST(INIT_SIGNATURES)
+#define INIT_SIGNATURES_DYN(name, ...)                                         \
+  INIT_SIGNATURES(name)                                                        \
+  callSigns_[name].SetTargetKind(                                              \
+      CallSignature::TargetKind::BYTECODE_PROFILE_HANDLER);
+  ASM_INTERPRETER_BC_PROFILER_STUB_LIST(INIT_SIGNATURES_DYN)
 #undef INIT_SIGNATURES_DYN
 
-#define INIT_SIGNATURES_DYN(name, ...) \
-    INIT_SIGNATURES(name)              \
-    callSigns_[name].SetTargetKind(CallSignature::TargetKind::BYTECODE_JIT_PROFILE_HANDLER);
-    ASM_INTERPRETER_BC_JIT_PROFILER_STUB_LIST(INIT_SIGNATURES_DYN)
+#define INIT_SIGNATURES_DYN(name, ...)                                         \
+  INIT_SIGNATURES(name)                                                        \
+  callSigns_[name].SetTargetKind(                                              \
+      CallSignature::TargetKind::BYTECODE_JIT_PROFILE_HANDLER);
+  ASM_INTERPRETER_BC_JIT_PROFILER_STUB_LIST(INIT_SIGNATURES_DYN)
 #undef INIT_SIGNATURES_DYN
 #undef INIT_SIGNATURES
 
-#define INIT_HELPER_SIGNATURES(name)                                                        \
-    BytecodeHandlerCallSignature::Initialize(&callSigns_[name]);                            \
-    callSigns_[name].SetID(ID_##name);                                                      \
-    callSigns_[name].SetName(std::string("BCStub_") + #name);                               \
-    callSigns_[name].SetTargetKind(CallSignature::TargetKind::BYTECODE_HELPER_HANDLER);     \
-    callSigns_[name].SetConstructor(                                                        \
-    [](void* env) {                                                                         \
-        return static_cast<void*>(                                                          \
-            new name##StubBuilder(&callSigns_[name], static_cast<Environment*>(env)));      \
-    });
+#define INIT_HELPER_SIGNATURES(name)                                           \
+  BytecodeHandlerCallSignature::Initialize(&callSigns_[name]);                 \
+  callSigns_[name].SetID(ID_##name);                                           \
+  callSigns_[name].SetName(std::string("BCStub_") + #name);                    \
+  callSigns_[name].SetTargetKind(                                              \
+      CallSignature::TargetKind::BYTECODE_HELPER_HANDLER);                     \
+  callSigns_[name].SetConstructor([](void *env) {                              \
+    return static_cast<void *>(new name##StubBuilder(                          \
+        &callSigns_[name], static_cast<Environment *>(env)));                  \
+  });
 
-    ASM_INTERPRETER_BC_HELPER_STUB_LIST(INIT_HELPER_SIGNATURES)
+  ASM_INTERPRETER_BC_HELPER_STUB_LIST(INIT_HELPER_SIGNATURES)
 #undef INIT_HELPER_SIGNATURES
 
-    BytecodeHandlerCallSignature::Initialize(&bcHandlerCSign_);
-    BytecodeDebuggerHandlerCallSignature::Initialize(&bcDebuggerHandlerCSign_);
+  BytecodeHandlerCallSignature::Initialize(&bcHandlerCSign_);
+  BytecodeDebuggerHandlerCallSignature::Initialize(&bcDebuggerHandlerCSign_);
 }
 
-void BytecodeStubCSigns::GetCSigns(std::vector<const CallSignature*>& outCSigns)
-{
-    for (size_t i = 0; i < NUM_OF_VALID_STUBS; i++) {
-        outCSigns.push_back(&callSigns_[i]);
-    }
+void BytecodeStubCSigns::GetCSigns(
+    std::vector<const CallSignature *> &outCSigns) {
+  for (size_t i = 0; i < NUM_OF_VALID_STUBS; i++) {
+    outCSigns.push_back(&callSigns_[i]);
+  }
 }
-}  // namespace panda::ecmascript::kungfu
+} // namespace panda::ecmascript::kungfu

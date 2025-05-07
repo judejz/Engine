@@ -15,12 +15,12 @@
 
 #include "rs_animation_base_test.h"
 
-#include "rs_animation_test_utils.h"
-
 #include "event_handler.h"
+#include "rs_animation_test_utils.h"
+#include "wm/window_option.h"
+
 #include "common/rs_color.h"
 #include "transaction/rs_transaction.h"
-#include "wm/window_option.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -154,5 +154,5 @@ void RSAnimationBaseTest::NotifyStartAnimation()
     }
     sleep(DELAY_TIME_ONE);
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

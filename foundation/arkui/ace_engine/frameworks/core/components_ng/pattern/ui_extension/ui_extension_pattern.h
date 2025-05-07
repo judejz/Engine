@@ -29,8 +29,8 @@
 #include "core/common/container.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/pattern/pattern.h"
-#include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 #include "core/components_ng/pattern/ui_extension/accessibility_session_adapter_ui_extension.h"
+#include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 #include "core/event/mouse_event.h"
 #include "core/event/touch_event.h"
 

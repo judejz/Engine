@@ -14,10 +14,10 @@
  */
 #ifndef FRAMEWORKS_KITS_JS_COMMON_INCLUDE_IMAGE_PACKER_NATIVE_IMPL_H
 #define FRAMEWORKS_KITS_JS_COMMON_INCLUDE_IMAGE_PACKER_NATIVE_IMPL_H
-#include <stdint.h>
 #include "image_packer.h"
 #include "image_source_native.h"
 #include "pixelmap_native.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -25,32 +25,38 @@ extern "C" {
 
 struct OH_ImagePackerNative {
 public:
-    OH_ImagePackerNative();
-    OH_ImagePackerNative(std::shared_ptr<OHOS::Media::ImagePacker> imagePacker);
-    ~OH_ImagePackerNative();
+  OH_ImagePackerNative();
+  OH_ImagePackerNative(std::shared_ptr<OHOS::Media::ImagePacker> imagePacker);
+  ~OH_ImagePackerNative();
 
-    int32_t PackingFromImageSource(OHOS::Media::PackOption *option, struct OH_ImageSourceNative *imageSource,
-        uint8_t *outData, int64_t *size);
+  int32_t PackingFromImageSource(OHOS::Media::PackOption *option,
+                                 struct OH_ImageSourceNative *imageSource,
+                                 uint8_t *outData, int64_t *size);
 
-    int32_t PackingFromPixelmap(OHOS::Media::PackOption *option, struct OH_PixelmapNative *pixelmap,
-        uint8_t *outData, int64_t *size);
+  int32_t PackingFromPixelmap(OHOS::Media::PackOption *option,
+                              struct OH_PixelmapNative *pixelmap,
+                              uint8_t *outData, int64_t *size);
 
-    int32_t PackToDataMultiFrames(OHOS::Media::PackOption *option, std::vector<OH_PixelmapNative*> &pixelmap,
-        uint8_t *outData, int64_t *size);
+  int32_t PackToDataMultiFrames(OHOS::Media::PackOption *option,
+                                std::vector<OH_PixelmapNative *> &pixelmap,
+                                uint8_t *outData, int64_t *size);
 
-    int32_t PackToFileFromImageSource(OHOS::Media::PackOption *option, struct OH_ImageSourceNative *imageSource,
-        const int fd);
+  int32_t PackToFileFromImageSource(OHOS::Media::PackOption *option,
+                                    struct OH_ImageSourceNative *imageSource,
+                                    const int fd);
 
-    int32_t PackToFileFromPixelmap(OHOS::Media::PackOption *option, struct OH_PixelmapNative *pixelmap,
-        const int32_t fd);
+  int32_t PackToFileFromPixelmap(OHOS::Media::PackOption *option,
+                                 struct OH_PixelmapNative *pixelmap,
+                                 const int32_t fd);
 
-    int32_t PackToFileMultiFrames(OHOS::Media::PackOption *option, std::vector<OH_PixelmapNative*> &pixelmap,
-        int32_t fd);
+  int32_t PackToFileMultiFrames(OHOS::Media::PackOption *option,
+                                std::vector<OH_PixelmapNative *> &pixelmap,
+                                int32_t fd);
 
-    std::shared_ptr<OHOS::Media::ImagePacker> GetInnerImagePacker();
+  std::shared_ptr<OHOS::Media::ImagePacker> GetInnerImagePacker();
 
 private:
-    std::shared_ptr<OHOS::Media::ImagePacker> imagePacker_;
+  std::shared_ptr<OHOS::Media::ImagePacker> imagePacker_;
 };
 
 #ifdef __cplusplus

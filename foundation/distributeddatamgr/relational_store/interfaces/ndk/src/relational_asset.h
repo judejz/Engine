@@ -20,8 +20,8 @@
 using AssetValue = OHOS::NativeRdb::AssetValue;
 constexpr int32_t DATA_ASSET_V0 = 10002451;
 struct Data_Asset {
-    int32_t cid = DATA_ASSET_V0;
-    AssetValue asset_;
+  int32_t cid = DATA_ASSET_V0;
+  AssetValue asset_;
 };
 
 #endif // RELATIONAL_ASSET_IMPL_H

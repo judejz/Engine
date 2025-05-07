@@ -15,61 +15,56 @@
 
 #ifndef HISTREAMER_PIPELINE_FILTER_AVBUFFER_CALIBRATION_H
 #define HISTREAMER_PIPELINE_FILTER_AVBUFFER_CALIBRATION_H
-#include <memory>
-#include <type_traits>
 #include "pipeline/core/type_define.h"
 #include "plugin/common/plugin_tags.h"
 #include "pts_calibration_strategy.h"
+#include <memory>
+#include <type_traits>
 
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
 class BufferCalibration {
 public:
-    BufferCalibration();
-    virtual ~BufferCalibration() = default;
+  BufferCalibration();
+  virtual ~BufferCalibration() = default;
 
-    void SetStrategy(std::unique_ptr<PtsCalibrationStrategy> ptr)
-    {
-        ptsCalibrationStrategy_ = std::move(ptr);
+  void SetStrategy(std::unique_ptr<PtsCalibrationStrategy> ptr) {
+    ptsCalibrationStrategy_ = std::move(ptr);
+  }
+
+  virtual void SetParam(Plugin::Tag tag, const Plugin::Any &param) = 0;
+
+  void Enable() {
+    enable_ = true;
+    EnableImpl();
+  }
+
+  void Disable() {
+    enable_ = false;
+    DisableImpl();
+  }
+
+  void Reset() {
+    Disable();
+    ResetImpl();
+    ptsCalibrationStrategy_->Reset();
+  }
+
+  void CorrectBuffer(const AVBufferPtr &bufferPtr) {
+    if (!enable_ || bufferPtr == nullptr || bufferPtr->IsEmpty()) {
+      return;
     }
-
-    virtual void SetParam(Plugin::Tag tag, const Plugin::Any& param) = 0;
-
-    void Enable()
-    {
-        enable_ = true;
-        EnableImpl();
-    }
-
-    void Disable()
-    {
-        enable_ = false;
-        DisableImpl();
-    }
-
-    void Reset()
-    {
-        Disable();
-        ResetImpl();
-        ptsCalibrationStrategy_->Reset();
-    }
-
-    void CorrectBuffer(const AVBufferPtr& bufferPtr)
-    {
-        if (!enable_ || bufferPtr == nullptr ||bufferPtr->IsEmpty()) {
-            return;
-        }
-        CorrectBufferImpl(bufferPtr);
-    }
+    CorrectBufferImpl(bufferPtr);
+  }
 
 protected:
-    virtual void EnableImpl() {}
-    virtual void DisableImpl() {}
-    virtual void ResetImpl() {}
-    virtual void CorrectBufferImpl(const AVBufferPtr& bufferPtr) {}
-    bool enable_ {false};
-    std::unique_ptr<PtsCalibrationStrategy> ptsCalibrationStrategy_;
+  virtual void EnableImpl() {}
+  virtual void DisableImpl() {}
+  virtual void ResetImpl() {}
+  virtual void CorrectBufferImpl(const AVBufferPtr &bufferPtr) {}
+  bool enable_{false};
+  std::unique_ptr<PtsCalibrationStrategy> ptsCalibrationStrategy_;
 };
 } // namespace Pipeline
 } // namespace Media

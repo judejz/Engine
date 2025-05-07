@@ -27,71 +27,66 @@ namespace OHOS {
 namespace HiviewDFX {
 using namespace std;
 
-napi_value LogLevelTypeConstructor(napi_env env, napi_callback_info info)
-{
-    napi_value thisArg = nullptr;
-    void* data = nullptr;
+napi_value LogLevelTypeConstructor(napi_env env, napi_callback_info info) {
+  napi_value thisArg = nullptr;
+  void *data = nullptr;
 
-    napi_get_cb_info(env, info, nullptr, nullptr, &thisArg, &data);
+  napi_get_cb_info(env, info, nullptr, nullptr, &thisArg, &data);
 
-    napi_value global = nullptr;
-    napi_get_global(env, &global);
+  napi_value global = nullptr;
+  napi_get_global(env, &global);
 
-    return thisArg;
+  return thisArg;
 }
 
-static void LogLevelTypeEnumInit(napi_env env, napi_value exports)
-{
-    napi_value DEBUG = nullptr;
-    napi_value INFO = nullptr;
-    napi_value WARN = nullptr;
-    napi_value ERROR = nullptr;
-    napi_value FATAL = nullptr;
-    napi_create_int32(env, LogLevel::LOG_DEBUG, &DEBUG);
-    napi_create_int32(env, LogLevel::LOG_INFO, &INFO);
-    napi_create_int32(env, LogLevel::LOG_WARN, &WARN);
-    napi_create_int32(env, LogLevel::LOG_ERROR, &ERROR);
-    napi_create_int32(env, LogLevel::LOG_FATAL, &FATAL);
+static void LogLevelTypeEnumInit(napi_env env, napi_value exports) {
+  napi_value DEBUG = nullptr;
+  napi_value INFO = nullptr;
+  napi_value WARN = nullptr;
+  napi_value ERROR = nullptr;
+  napi_value FATAL = nullptr;
+  napi_create_int32(env, LogLevel::LOG_DEBUG, &DEBUG);
+  napi_create_int32(env, LogLevel::LOG_INFO, &INFO);
+  napi_create_int32(env, LogLevel::LOG_WARN, &WARN);
+  napi_create_int32(env, LogLevel::LOG_ERROR, &ERROR);
+  napi_create_int32(env, LogLevel::LOG_FATAL, &FATAL);
 
-    napi_property_descriptor descriptors[] = {
-        NVal::DeclareNapiStaticProperty("DEBUG", DEBUG),
-        NVal::DeclareNapiStaticProperty("INFO", INFO),
-        NVal::DeclareNapiStaticProperty("WARN", WARN),
-        NVal::DeclareNapiStaticProperty("ERROR", ERROR),
-        NVal::DeclareNapiStaticProperty("FATAL", FATAL),
-    };
+  napi_property_descriptor descriptors[] = {
+      NVal::DeclareNapiStaticProperty("DEBUG", DEBUG),
+      NVal::DeclareNapiStaticProperty("INFO", INFO),
+      NVal::DeclareNapiStaticProperty("WARN", WARN),
+      NVal::DeclareNapiStaticProperty("ERROR", ERROR),
+      NVal::DeclareNapiStaticProperty("FATAL", FATAL),
+  };
 
-    napi_value result = nullptr;
-    napi_define_class(env, "LogLevel", NAPI_AUTO_LENGTH, LogLevelTypeConstructor, nullptr,
-                      sizeof(descriptors) / sizeof(*descriptors), descriptors, &result);
+  napi_value result = nullptr;
+  napi_define_class(env, "LogLevel", NAPI_AUTO_LENGTH, LogLevelTypeConstructor,
+                    nullptr, sizeof(descriptors) / sizeof(*descriptors),
+                    descriptors, &result);
 
-    napi_set_named_property(env, exports, "LogLevel", result);
+  napi_set_named_property(env, exports, "LogLevel", result);
 }
 
-bool HilogNapi::Export(napi_env env, napi_value exports)
-{
-    LogLevelTypeEnumInit(env, exports);
-    return exports_.AddProp({
-        NVal::DeclareNapiFunction("debug", HilogNapiBase::Debug),
-        NVal::DeclareNapiFunction("info", HilogNapiBase::Info),
-        NVal::DeclareNapiFunction("error", HilogNapiBase::Error),
-        NVal::DeclareNapiFunction("warn", HilogNapiBase::Warn),
-        NVal::DeclareNapiFunction("fatal", HilogNapiBase::Fatal),
-        NVal::DeclareNapiFunction("sLogD", HilogNapiBase::SysLogDebug),
-        NVal::DeclareNapiFunction("sLogI", HilogNapiBase::SysLogInfo),
-        NVal::DeclareNapiFunction("sLogW", HilogNapiBase::SysLogWarn),
-        NVal::DeclareNapiFunction("sLogE", HilogNapiBase::SysLogError),
-        NVal::DeclareNapiFunction("sLogF", HilogNapiBase::SysLogFatal),
-        NVal::DeclareNapiFunction("isLoggable", HilogNapiBase::IsLoggable),
-    });
+bool HilogNapi::Export(napi_env env, napi_value exports) {
+  LogLevelTypeEnumInit(env, exports);
+  return exports_.AddProp({
+      NVal::DeclareNapiFunction("debug", HilogNapiBase::Debug),
+      NVal::DeclareNapiFunction("info", HilogNapiBase::Info),
+      NVal::DeclareNapiFunction("error", HilogNapiBase::Error),
+      NVal::DeclareNapiFunction("warn", HilogNapiBase::Warn),
+      NVal::DeclareNapiFunction("fatal", HilogNapiBase::Fatal),
+      NVal::DeclareNapiFunction("sLogD", HilogNapiBase::SysLogDebug),
+      NVal::DeclareNapiFunction("sLogI", HilogNapiBase::SysLogInfo),
+      NVal::DeclareNapiFunction("sLogW", HilogNapiBase::SysLogWarn),
+      NVal::DeclareNapiFunction("sLogE", HilogNapiBase::SysLogError),
+      NVal::DeclareNapiFunction("sLogF", HilogNapiBase::SysLogFatal),
+      NVal::DeclareNapiFunction("isLoggable", HilogNapiBase::IsLoggable),
+  });
 }
 
-string HilogNapi::GetClassName()
-{
-    return HilogNapi::className;
-}
-}  // namespace HiviewDFX
-}  // namespace OHOS
+string HilogNapi::GetClassName() { return HilogNapi::className; }
+} // namespace HiviewDFX
+} // namespace OHOS
 
 #ifdef __cplusplus
 }

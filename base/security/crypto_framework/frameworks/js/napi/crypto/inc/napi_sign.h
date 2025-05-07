@@ -16,40 +16,40 @@
 #ifndef HCF_NAPI_SIGNATURE_H
 #define HCF_NAPI_SIGNATURE_H
 
-#include <cstdint>
 #include "log.h"
-#include "signature.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
+#include "signature.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiSign {
 public:
-    explicit NapiSign(HcfSign *sign);
-    ~NapiSign();
+  explicit NapiSign(HcfSign *sign);
+  ~NapiSign();
 
-    HcfSign *GetSign();
+  HcfSign *GetSign();
 
-    static void DefineSignJSClass(napi_env env, napi_value exports);
-    static napi_value SignConstructor(napi_env env, napi_callback_info info);
-    static napi_value CreateJsSign(napi_env env, napi_callback_info info);
+  static void DefineSignJSClass(napi_env env, napi_value exports);
+  static napi_value SignConstructor(napi_env env, napi_callback_info info);
+  static napi_value CreateJsSign(napi_env env, napi_callback_info info);
 
-    static napi_value JsInit(napi_env env, napi_callback_info info);
-    static napi_value JsUpdate(napi_env env, napi_callback_info info);
-    static napi_value JsSign(napi_env env, napi_callback_info info);
-    static napi_value JsInitSync(napi_env env, napi_callback_info info);
-    static napi_value JsUpdateSync(napi_env env, napi_callback_info info);
-    static napi_value JsSignSync(napi_env env, napi_callback_info info);
+  static napi_value JsInit(napi_env env, napi_callback_info info);
+  static napi_value JsUpdate(napi_env env, napi_callback_info info);
+  static napi_value JsSign(napi_env env, napi_callback_info info);
+  static napi_value JsInitSync(napi_env env, napi_callback_info info);
+  static napi_value JsUpdateSync(napi_env env, napi_callback_info info);
+  static napi_value JsSignSync(napi_env env, napi_callback_info info);
 
-    static napi_value JsSetSignSpec(napi_env env, napi_callback_info info);
-    static napi_value JsGetSignSpec(napi_env env, napi_callback_info info);
+  static napi_value JsSetSignSpec(napi_env env, napi_callback_info info);
+  static napi_value JsGetSignSpec(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    HcfSign *sign_ = nullptr;
+  HcfSign *sign_ = nullptr;
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

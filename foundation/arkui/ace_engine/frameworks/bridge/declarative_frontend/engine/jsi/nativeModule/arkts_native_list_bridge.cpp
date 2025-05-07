@@ -747,7 +747,7 @@ ArkUINativeModuleValue ListBridge::SetChainAnimationOptions(ArkUIRuntimeCallInfo
         if (edgeEffectArgs->IsNumber()) {
             chainAnimationOptions.edgeEffect = edgeEffectArgs->ToNumber(vm)->Value();
         }
-        
+
         double stiffness;
         double damping;
 

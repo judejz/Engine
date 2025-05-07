@@ -16,8 +16,9 @@
 #define ACE_MOKC_INTERFACES_INNER_API_SECURITY_COMPONENT_KIT_H
 
 #include <string>
-#include "iremote_object.h"
+
 #include "i_sec_comp_probe.h"
+#include "iremote_object.h"
 #include "sec_comp_base_mock.h"
 
 namespace OHOS {
@@ -28,11 +29,7 @@ struct ExtraInfo {
     uint8_t* data;
 };
 
-enum class ClickEventType : int32_t {
-    UNKNOWN_EVENT_TYPE,
-    POINT_EVENT_TYPE,
-    KEY_EVENT_TYPE
-};
+enum class ClickEventType : int32_t { UNKNOWN_EVENT_TYPE, POINT_EVENT_TYPE, KEY_EVENT_TYPE };
 
 struct SecCompPointEvent {
     double touchX;
@@ -85,9 +82,8 @@ public:
         return 0;
     };
 
-    static int32_t ReportSecurityComponentClickEvent(int32_t scId,
-        std::string& componentInfo, const SecCompClickEvent& clickInfo,
-        sptr<IRemoteObject> callerToken, OnFirstUseDialogCloseFunc&& func)
+    static int32_t ReportSecurityComponentClickEvent(int32_t scId, std::string& componentInfo,
+        const SecCompClickEvent& clickInfo, sptr<IRemoteObject> callerToken, OnFirstUseDialogCloseFunc&& func)
     {
         return 0;
     };
@@ -107,7 +103,7 @@ public:
         return false;
     };
 };
-}  // namespace SecurityComponent
-}  // namespace Security
-}  // namespace OHOS
-#endif  // ACE_MOKC_INTERFACES_INNER_API_SECURITY_COMPONENT_KIT_H
+} // namespace SecurityComponent
+} // namespace Security
+} // namespace OHOS
+#endif // ACE_MOKC_INTERFACES_INNER_API_SECURITY_COMPONENT_KIT_H

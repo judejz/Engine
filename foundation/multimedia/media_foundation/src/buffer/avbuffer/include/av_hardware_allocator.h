@@ -23,27 +23,27 @@ namespace OHOS {
 namespace Media {
 class AVHardwareAllocator : public AVAllocator {
 public:
-    friend class AVAllocatorFactory;
-    ~AVHardwareAllocator() override;
+  friend class AVAllocatorFactory;
+  ~AVHardwareAllocator() override;
 
-    void *Alloc(int32_t capacity) override;
-    bool Free(void *ptr) override;
-    MemoryType GetMemoryType() override;
+  void *Alloc(int32_t capacity) override;
+  bool Free(void *ptr) override;
+  MemoryType GetMemoryType() override;
 
-    MemoryFlag GetMemFlag();
-    int32_t GetFileDescriptor();
-    bool GetIsSecure();
+  MemoryFlag GetMemFlag();
+  int32_t GetFileDescriptor();
+  bool GetIsSecure();
 
 private:
-    AVHardwareAllocator();
-    Status MapMemoryAddr();
+  AVHardwareAllocator();
+  Status MapMemoryAddr();
 
-    int32_t fd_;
-    int32_t capacity_;
-    uint8_t *allocBase_;
-    MemoryFlag memFlag_;
-    bool isAllocated_;
-    bool isSecure_;
+  int32_t fd_;
+  int32_t capacity_;
+  uint8_t *allocBase_;
+  MemoryFlag memFlag_;
+  bool isAllocated_;
+  bool isSecure_;
 };
 } // namespace Media
 } // namespace OHOS

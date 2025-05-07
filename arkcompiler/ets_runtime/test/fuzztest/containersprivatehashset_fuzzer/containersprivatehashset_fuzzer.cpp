@@ -23,23 +23,21 @@
 #include "ecmascript/js_handle.h"
 #include "ecmascript/napi/include/jsnapi.h"
 
-
 using namespace panda;
 using namespace panda::test;
 using namespace panda::ecmascript;
 using namespace panda::ecmascript::containers;
 
 namespace OHOS {
-    void ContainersPrivateHashSetFuzzTest(const uint8_t* data, size_t size)
-    {
-        ContainersPrivateFuzzTestHelper::ContainersPrivateCommonFuzzTest(data, size, ContainerTag::HashSet);
-    }
+void ContainersPrivateHashSetFuzzTest(const uint8_t *data, size_t size) {
+  ContainersPrivateFuzzTestHelper::ContainersPrivateCommonFuzzTest(
+      data, size, ContainerTag::HashSet);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::ContainersPrivateHashSetFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::ContainersPrivateHashSetFuzzTest(data, size);
+  return 0;
 }

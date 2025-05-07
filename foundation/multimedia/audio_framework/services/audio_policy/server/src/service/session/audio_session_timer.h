@@ -27,41 +27,42 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioSessionTimerCallback {
 public:
-    virtual ~AudioSessionTimerCallback() = default;
+  virtual ~AudioSessionTimerCallback() = default;
 
-    virtual void OnAudioSessionTimeOut(const int32_t callerPid) = 0;
+  virtual void OnAudioSessionTimeOut(const int32_t callerPid) = 0;
 };
 
 enum class TimerState {
-    TIMER_INVALID = -1,
-    TIMER_NEW = 0,
-    TIMER_RUNNING = 1,
-    TIMER_STOPPED = 2,
+  TIMER_INVALID = -1,
+  TIMER_NEW = 0,
+  TIMER_RUNNING = 1,
+  TIMER_STOPPED = 2,
 };
 
 class AudioSessionTimer {
 public:
-    AudioSessionTimer();
-    virtual ~AudioSessionTimer();
+  AudioSessionTimer();
+  virtual ~AudioSessionTimer();
 
-    void StartTimer(const int32_t callerPid);
-    void StopTimer(const int32_t callerPid);
-    bool IsSessionTimerRunning(const int32_t callerPid);
-    int32_t SetAudioSessionTimerCallback(const std::shared_ptr<AudioSessionTimerCallback> sessionTimerCallback);
+  void StartTimer(const int32_t callerPid);
+  void StopTimer(const int32_t callerPid);
+  bool IsSessionTimerRunning(const int32_t callerPid);
+  int32_t SetAudioSessionTimerCallback(
+      const std::shared_ptr<AudioSessionTimerCallback> sessionTimerCallback);
 
 private:
-    void SendSessionTimeOutCallback(const int32_t callerPid);
-    void TimerLoopFunc();
+  void SendSessionTimeOutCallback(const int32_t callerPid);
+  void TimerLoopFunc();
 
-    std::mutex sessionTimerMutex_;
+  std::mutex sessionTimerMutex_;
 
-    TimerState state_ = TimerState::TIMER_INVALID;
-    std::unordered_map<int32_t, std::time_t> timerMap_;
-    std::shared_ptr<std::thread> timerThread_;
-    std::atomic<bool> isThreadRunning_ = false;
-    std::condition_variable timerCond_;
-    std::mutex timerLoopMutex_;
-    std::weak_ptr<AudioSessionTimerCallback> timerCallback_;
+  TimerState state_ = TimerState::TIMER_INVALID;
+  std::unordered_map<int32_t, std::time_t> timerMap_;
+  std::shared_ptr<std::thread> timerThread_;
+  std::atomic<bool> isThreadRunning_ = false;
+  std::condition_variable timerCond_;
+  std::mutex timerLoopMutex_;
+  std::weak_ptr<AudioSessionTimerCallback> timerCallback_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

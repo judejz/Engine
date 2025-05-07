@@ -1,4 +1,4 @@
- /*
+/*
  * Copyright (c) 2022 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,29 +33,35 @@ inline constexpr std::string_view DELETE_REFERENCE = "napi_delete_reference";
 inline constexpr std::string_view GET_CB_INFO = "napi_get_cb_info";
 inline constexpr std::string_view GET_VALUE_BOOL = "napi_get_value_bool";
 inline constexpr std::string_view GET_GLOBAL = "napi_get_global";
-inline constexpr std::string_view GET_REFERENCE_VALUE = "napi_get_reference_value";
+inline constexpr std::string_view GET_REFERENCE_VALUE =
+    "napi_get_reference_value";
 inline constexpr std::string_view GET_BOOLEAN = "napi_get_boolean";
 inline constexpr std::string_view GET_VALUE_INT32 = "napi_get_value_int32";
 inline constexpr std::string_view GET_UV_EVENT_LOOP = "napi_get_uv_event_loop";
 inline constexpr std::string_view GET_UNDEFINED = "napi_get_undefined";
-inline constexpr std::string_view GET_NAMED_PROPERTY = "napi_get_named_property";
-inline constexpr std::string_view HAS_NAMED_PROPERTY = "napi_has_named_property";
+inline constexpr std::string_view GET_NAMED_PROPERTY =
+    "napi_get_named_property";
+inline constexpr std::string_view HAS_NAMED_PROPERTY =
+    "napi_has_named_property";
 inline constexpr std::string_view NEW_INSTANCE = "napi_new_instance";
 inline constexpr std::string_view QUEUE_ASYNC_WORK = "napi_queue_async_work";
 inline constexpr std::string_view RESOLVE_DEFERRED = "napi_resolve_deferred";
 inline constexpr std::string_view REJECT_DEFERRED = "napi_reject_deferred";
 inline constexpr std::string_view REFERENCE_REF = "napi_reference_ref";
-inline constexpr std::string_view SET_NAMED_PROPERTY = "napi_set_named_property";
+inline constexpr std::string_view SET_NAMED_PROPERTY =
+    "napi_set_named_property";
 inline constexpr std::string_view STRICT_EQUALS = "napi_strict_equals";
 inline constexpr std::string_view TYPEOF = "napi_typeof";
 inline constexpr std::string_view UNWRAP = "napi_unwrap";
 inline constexpr std::string_view WRAP = "napi_wrap";
-inline constexpr std::string_view GET_VALUE_STRING_UTF8 = "napi_get_value_string_utf8";
+inline constexpr std::string_view GET_VALUE_STRING_UTF8 =
+    "napi_get_value_string_utf8";
 inline constexpr std::string_view GET_ARRAY_LENGTH = "napi_get_array_length";
 inline constexpr std::string_view GET_ELEMENT = "napi_get_element";
 inline constexpr std::string_view CREATE_ARRAY = "napi_create_array";
 inline constexpr std::string_view SET_ELEMENT = "napi_set_element";
-inline constexpr std::string_view CREATE_STRING_UTF8 = "napi_create_string_utf8";
+inline constexpr std::string_view CREATE_STRING_UTF8 =
+    "napi_create_string_utf8";
 inline const std::string CHANGED_TYPE = "change";
 inline const std::string SUBSCRIBE_TYPE = "key";
 inline constexpr std::string_view DELETE_ASYNC_WORK = "napi_delete_async_work";

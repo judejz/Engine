@@ -14,7 +14,9 @@
  */
 
 #include "hm_symbol_txt_fuzzer.h"
+
 #include <cstddef>
+
 #include "get_object.h"
 #include "rosen_text/hm_symbol_txt.h"
 #include "symbol_engine/hm_symbol_txt.h"
@@ -28,14 +30,14 @@ void HmSymbolTxtFuzzTestInner01(HMSymbolTxt& symbol)
     U8CPU gree1 = SPText::GetObject<U8CPU>();
     U8CPU blue1 = SPText::GetObject<U8CPU>();
     float alpha1 = SPText::GetObject<float>();
-    RSSColor color1 = {alpha1, red1, gree1, blue1};
-    std::vector<RSSColor> colors1 = {color1};
+    RSSColor color1 = { alpha1, red1, gree1, blue1 };
+    std::vector<RSSColor> colors1 = { color1 };
     symbol.SetRenderColor(color1);
     symbol.SetRenderColor(colors1);
 
     Drawing::Color color2 = Drawing::Color::COLOR_BLUE;
     Drawing::Color color3 = Drawing::Color::COLOR_GREEN;
-    std::vector<Drawing::Color> colors2 = {color2, color3};
+    std::vector<Drawing::Color> colors2 = { color2, color3 };
     symbol.SetRenderColor(color2);
     symbol.SetRenderColor(colors2);
 
@@ -76,7 +78,7 @@ void HmSymbolTxtFuzzTestInner03(SPText::HMSymbolTxt& symbol1, SPText::HMSymbolTx
     U8CPU gree = SPText::GetObject<U8CPU>();
     U8CPU blue = SPText::GetObject<U8CPU>();
     float alphaF = SPText::GetObject<float>();
-    RSSColor color = {alphaF, red, gree, blue};
+    RSSColor color = { alphaF, red, gree, blue };
     std::vector<RSSColor> colors = {};
     symbol2.SetRenderColor(colors);
     symbol1.SetRenderColor(color);

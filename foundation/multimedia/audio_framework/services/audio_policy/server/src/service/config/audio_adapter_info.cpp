@@ -22,25 +22,24 @@
 
 namespace OHOS {
 namespace AudioStandard {
-PipeInfo* AudioAdapterInfo::GetPipeByName(const std::string &pipeName)
-{
-    for (auto &pipeInfo : pipeInfos_) {
-        if (pipeInfo.name_ == pipeName) {
-            return &pipeInfo;
-        }
+PipeInfo *AudioAdapterInfo::GetPipeByName(const std::string &pipeName) {
+  for (auto &pipeInfo : pipeInfos_) {
+    if (pipeInfo.name_ == pipeName) {
+      return &pipeInfo;
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-AudioPipeDeviceInfo* AudioAdapterInfo::GetDeviceInfoByDeviceType(DeviceType deviceType)
-{
-    for (auto &deviceInfo : deviceInfos_) {
-        auto device = SUPPORTED_DEVICE_TYPE.find(deviceType);
-        if (device != SUPPORTED_DEVICE_TYPE.end()) {
-            return &deviceInfo;
-        }
+AudioPipeDeviceInfo *
+AudioAdapterInfo::GetDeviceInfoByDeviceType(DeviceType deviceType) {
+  for (auto &deviceInfo : deviceInfos_) {
+    auto device = SUPPORTED_DEVICE_TYPE.find(deviceType);
+    if (device != SUPPORTED_DEVICE_TYPE.end()) {
+      return &deviceInfo;
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 } // namespace AudioStandard
 } // namespace OHOS

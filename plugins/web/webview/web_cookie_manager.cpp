@@ -82,7 +82,7 @@ bool WebCookieManager::EraseCallbackInfo(
                 return false;
             }
             for (auto it = configCookieCallbackInfoContainer_.begin(); it != configCookieCallbackInfoContainer_.end();
-                it++) {
+                 it++) {
                 if ((*it) && (*it).get() == asyncCallbackInfo) {
                     configCookieCallbackInfoContainer_.erase(it);
                     return true;
@@ -94,7 +94,7 @@ bool WebCookieManager::EraseCallbackInfo(
                 return false;
             }
             for (auto it = fetchCookieCallbackInfoContainer_.begin(); it != fetchCookieCallbackInfoContainer_.end();
-                it++) {
+                 it++) {
                 if ((*it) && (*it).get() == asyncCallbackInfo) {
                     fetchCookieCallbackInfoContainer_.erase(it);
                     return true;
@@ -106,7 +106,7 @@ bool WebCookieManager::EraseCallbackInfo(
                 return false;
             }
             for (auto it = clearAllCookiesCallbackInfoContainer_.begin();
-                it != clearAllCookiesCallbackInfoContainer_.end(); it++) {
+                 it != clearAllCookiesCallbackInfoContainer_.end(); it++) {
                 if ((*it) && (*it).get() == asyncCallbackInfo) {
                     clearAllCookiesCallbackInfoContainer_.erase(it);
                     return true;

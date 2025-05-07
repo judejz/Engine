@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "font_collection.h"
+#include "gtest/gtest.h"
 #include "paragraph_builder.h"
 #include "paragraph_style.h"
 #include "text_line_impl.h"
@@ -62,8 +62,7 @@ void TextLineBaseTest::SetUpTestCase()
     paragraph_->Paint(&canvas, 0.0, 0.0);
     textLineBases_ = paragraph_->GetTextLines();
     if (!textLineBases_.size() || !textLineBases_.at(0)) {
-        std::cout << "TextLineBaseTest::SetUpTestCase error textLineBases_ variable acquisition exception"
-            << std::endl;
+        std::cout << "TextLineBaseTest::SetUpTestCase error textLineBases_ variable acquisition exception" << std::endl;
     }
 
     std::vector<PaintRecord> paints;
@@ -74,9 +73,7 @@ void TextLineBaseTest::SetUpTestCase()
     }
 }
 
-void TextLineBaseTest::TearDownTestCase()
-{
-}
+void TextLineBaseTest::TearDownTestCase() {}
 
 /*
  * @tc.name: TextLineBaseTest001

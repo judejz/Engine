@@ -22,17 +22,17 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsWeakMap : public base::BuiltinsBase {
 public:
-    // 23.3.3.1
-    static JSTaggedValue WeakMapConstructor(EcmaRuntimeCallInfo *argv);
-    // 23.3.3.2
-    static JSTaggedValue Delete(EcmaRuntimeCallInfo *argv);
-    // 23.3.3.3
-    static JSTaggedValue Get(EcmaRuntimeCallInfo *argv);
-    // 23.3.3.4
-    static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
-    // 23.1.3.5
-    static JSTaggedValue Set(EcmaRuntimeCallInfo *argv);
-    // 23.1.3.6 @@toStringTag
+  // 23.3.3.1
+  static JSTaggedValue WeakMapConstructor(EcmaRuntimeCallInfo *argv);
+  // 23.3.3.2
+  static JSTaggedValue Delete(EcmaRuntimeCallInfo *argv);
+  // 23.3.3.3
+  static JSTaggedValue Get(EcmaRuntimeCallInfo *argv);
+  // 23.3.3.4
+  static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
+  // 23.1.3.5
+  static JSTaggedValue Set(EcmaRuntimeCallInfo *argv);
+  // 23.1.3.6 @@toStringTag
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_MAP_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_MAP_H

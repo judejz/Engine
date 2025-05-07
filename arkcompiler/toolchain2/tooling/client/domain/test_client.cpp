@@ -16,65 +16,62 @@
 #include "tooling/client/domain/test_client.h"
 
 #include "common/log_wrapper.h"
-#include "tooling/client/manager/variable_manager.h"
 #include "tooling/base/pt_json.h"
+#include "tooling/client/manager/variable_manager.h"
 #include "tooling/client/session/session.h"
 
 using PtJson = panda::ecmascript::tooling::PtJson;
 namespace OHOS::ArkCompiler::Toolchain {
-bool TestClient::DispatcherCmd(const std::string &cmd)
-{
-    std::map<std::string, std::function<int()>> dispatcherTable {
-        { "success", std::bind(&TestClient::SuccessCommand, this)},
-        { "fail", std::bind(&TestClient::FailCommand, this)},
-    };
+bool TestClient::DispatcherCmd(const std::string &cmd) {
+  std::map<std::string, std::function<int()>> dispatcherTable{
+      {"success", std::bind(&TestClient::SuccessCommand, this)},
+      {"fail", std::bind(&TestClient::FailCommand, this)},
+  };
 
-    auto entry = dispatcherTable.find(cmd);
-    if (entry != dispatcherTable.end()) {
-        entry->second();
-        LOGI("TestClient DispatcherCmd cmd: %{public}s", cmd.c_str());
-        return true;
-    } else {
-        LOGI("Unknown commond: %{public}s", cmd.c_str());
-        return false;
-    }
+  auto entry = dispatcherTable.find(cmd);
+  if (entry != dispatcherTable.end()) {
+    entry->second();
+    LOGI("TestClient DispatcherCmd cmd: %{public}s", cmd.c_str());
+    return true;
+  } else {
+    LOGI("Unknown commond: %{public}s", cmd.c_str());
+    return false;
+  }
 }
 
-int TestClient::SuccessCommand()
-{
-    Session *session = SessionManager::getInstance().GetSessionById(sessionId_);
-    uint32_t id = session->GetMessageId();
+int TestClient::SuccessCommand() {
+  Session *session = SessionManager::getInstance().GetSessionById(sessionId_);
+  uint32_t id = session->GetMessageId();
 
-    std::unique_ptr<PtJson> request = PtJson::CreateObject();
-    request->Add("id", id);
-    request->Add("method", "Test.success");
+  std::unique_ptr<PtJson> request = PtJson::CreateObject();
+  request->Add("id", id);
+  request->Add("method", "Test.success");
 
-    std::unique_ptr<PtJson> params = PtJson::CreateObject();
-    request->Add("params", params);
+  std::unique_ptr<PtJson> params = PtJson::CreateObject();
+  request->Add("params", params);
 
-    std::string message = request->Stringify();
-    if (session->ClientSendReq(message)) {
-        session->GetDomainManager().SetDomainById(id, "Test");
-    }
-    return 0;
+  std::string message = request->Stringify();
+  if (session->ClientSendReq(message)) {
+    session->GetDomainManager().SetDomainById(id, "Test");
+  }
+  return 0;
 }
 
-int TestClient::FailCommand()
-{
-    Session *session = SessionManager::getInstance().GetSessionById(sessionId_);
-    uint32_t id = session->GetMessageId();
+int TestClient::FailCommand() {
+  Session *session = SessionManager::getInstance().GetSessionById(sessionId_);
+  uint32_t id = session->GetMessageId();
 
-    std::unique_ptr<PtJson> request = PtJson::CreateObject();
-    request->Add("id", id);
-    request->Add("method", "Test.fail");
+  std::unique_ptr<PtJson> request = PtJson::CreateObject();
+  request->Add("id", id);
+  request->Add("method", "Test.fail");
 
-    std::unique_ptr<PtJson> params = PtJson::CreateObject();
-    request->Add("params", params);
+  std::unique_ptr<PtJson> params = PtJson::CreateObject();
+  request->Add("params", params);
 
-    std::string message = request->Stringify();
-    if (session->ClientSendReq(message)) {
-        session->GetDomainManager().SetDomainById(id, "Test");
-    }
-    return 0;
+  std::string message = request->Stringify();
+  if (session->ClientSendReq(message)) {
+    session->GetDomainManager().SetDomainById(id, "Test");
+  }
+  return 0;
 }
-} // OHOS::ArkCompiler::Toolchain
+} // namespace OHOS::ArkCompiler::Toolchain

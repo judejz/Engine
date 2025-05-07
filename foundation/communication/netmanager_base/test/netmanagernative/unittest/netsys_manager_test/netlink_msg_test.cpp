@@ -69,7 +69,7 @@ HWTEST_F(NetlinkMsgTest, AddRouteTest001, TestSize.Level1)
     int32_t ret = netLinkMsg.AddAttr(action, nullptr, dataLength100);
     EXPECT_EQ(ret, -1);
     char temp[10] = "123456789";
-    char* data = temp;
+    char *data = temp;
     ret = netLinkMsg.AddAttr(action, data, dataLength100);
     EXPECT_EQ(ret, -1);
     ret = netLinkMsg.AddAttr(action, data, dataLength10);

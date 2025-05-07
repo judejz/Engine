@@ -254,7 +254,7 @@ HWTEST_F(BlankTestNg, BlankFrameNodeCreator002, TestSize.Level1)
         EXPECT_NE(frameNode, nullptr);
         auto blankLayoutProperty = frameNode->GetLayoutProperty<BlankLayoutProperty>();
         EXPECT_NE(blankLayoutProperty, nullptr);
-        EXPECT_EQ(blankLayoutProperty->GetMinSize().value_or(Dimension()).ConvertToVp(),Dimension().ConvertToVp());
+        EXPECT_EQ(blankLayoutProperty->GetMinSize().value_or(Dimension()).ConvertToVp(), Dimension().ConvertToVp());
     }
 }
 

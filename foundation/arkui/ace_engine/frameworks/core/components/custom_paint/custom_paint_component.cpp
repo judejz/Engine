@@ -54,8 +54,8 @@ void CanvasTaskPool::TransferFromImageBitmap(const RefPtr<OffscreenCanvas>& offs
     PushTask(task);
 }
 
-void CanvasTaskPool::DrawBitmapMesh(const RefPtr<OffscreenCanvas>& offscreenCanvas,
-    const std::vector<double>& mesh, int32_t column, int32_t row)
+void CanvasTaskPool::DrawBitmapMesh(
+    const RefPtr<OffscreenCanvas>& offscreenCanvas, const std::vector<double>& mesh, int32_t column, int32_t row)
 {
     auto task = [offscreenCanvas, mesh, column, row](RenderCustomPaint& interface, const Offset&) {
         interface.DrawBitmapMesh(offscreenCanvas, mesh, column, row);
@@ -311,9 +311,8 @@ void CanvasTaskPool::DrawImage(const CanvasImage& image, double width, double he
 
 void CanvasTaskPool::DrawPixelMap(RefPtr<PixelMap> pixelMap, const CanvasImage& image)
 {
-    auto task = [pixelMap, image](RenderCustomPaint& interface, const Offset& offset) {
-        interface.DrawPixelMap(pixelMap, image);
-    };
+    auto task = [pixelMap, image](
+                    RenderCustomPaint& interface, const Offset& offset) { interface.DrawPixelMap(pixelMap, image); };
     PushTask(task);
 }
 
@@ -381,17 +380,13 @@ double CanvasTaskPool::GetHeight() const
 
 void CanvasTaskPool::UpdateFillRuleForPath(const CanvasFillRule rule)
 {
-    auto task = [rule](RenderCustomPaint& interface, const Offset& offset) {
-        interface.SetFillRuleForPath(rule);
-    };
+    auto task = [rule](RenderCustomPaint& interface, const Offset& offset) { interface.SetFillRuleForPath(rule); };
     PushTask(task);
 }
 
 void CanvasTaskPool::UpdateFillRuleForPath2D(const CanvasFillRule rule)
 {
-    auto task = [rule](RenderCustomPaint& interface, const Offset& offset) {
-        interface.SetFillRuleForPath2D(rule);
-    };
+    auto task = [rule](RenderCustomPaint& interface, const Offset& offset) { interface.SetFillRuleForPath2D(rule); };
     PushTask(task);
 }
 
@@ -565,15 +560,15 @@ void CanvasTaskPool::UpdateCompositeOperation(CompositeOperation type)
 
 void CanvasTaskPool::UpdateSmoothingEnabled(bool enabled)
 {
-    auto task =
-        [enabled](RenderCustomPaint& interface, const Offset& offset) { interface.SetSmoothingEnabled(enabled); };
+    auto task = [enabled](
+                    RenderCustomPaint& interface, const Offset& offset) { interface.SetSmoothingEnabled(enabled); };
     PushTask(task);
 }
 
 void CanvasTaskPool::UpdateSmoothingQuality(const std::string& quality)
 {
-    auto task =
-        [quality](RenderCustomPaint& interface, const Offset& offset) { interface.SetSmoothingQuality(quality); };
+    auto task = [quality](
+                    RenderCustomPaint& interface, const Offset& offset) { interface.SetSmoothingQuality(quality); };
     PushTask(task);
 }
 

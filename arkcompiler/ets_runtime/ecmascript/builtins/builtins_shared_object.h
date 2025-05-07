@@ -22,7 +22,7 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsSharedObject : public base::BuiltinsBase {
 public:
-    static JSTaggedValue SharedObjectConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue SharedObjectConstructor(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_SHARED_OBJECT_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_SHARED_OBJECT_H

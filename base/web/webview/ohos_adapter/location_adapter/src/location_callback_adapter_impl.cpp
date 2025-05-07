@@ -19,14 +19,12 @@
 #include "nweb_log.h"
 
 namespace OHOS::NWeb {
-LocationCallbackImpl::LocationCallbackImpl(
-    std::shared_ptr<LocationCallbackAdapter> adapter)
-    : locationCallbackAdapter_(adapter) {}
+LocationCallbackImpl::LocationCallbackImpl(std::shared_ptr<LocationCallbackAdapter> adapter)
+    : locationCallbackAdapter_(adapter)
+{}
 
-int LocationCallbackImpl::OnRemoteRequest(uint32_t code,
-    OHOS::MessageParcel& data,
-    OHOS::MessageParcel& reply,
-    OHOS::MessageOption& option)
+int LocationCallbackImpl::OnRemoteRequest(
+    uint32_t code, OHOS::MessageParcel& data, OHOS::MessageParcel& reply, OHOS::MessageOption& option)
 {
     if (data.ReadInterfaceToken() != GetDescriptor()) {
         WVLOG_E("LocationCallbackImpl invalid token.");
@@ -38,8 +36,7 @@ int LocationCallbackImpl::OnRemoteRequest(uint32_t code,
     }
     switch (code) {
         case RECEIVE_LOCATION_INFO_EVENT: {
-            std::unique_ptr<OHOS::Location::Location> location =
-                OHOS::Location::Location::Unmarshalling(data);
+            std::unique_ptr<OHOS::Location::Location> location = OHOS::Location::Location::Unmarshalling(data);
             OnLocationReport(location);
             break;
         }
@@ -61,13 +58,10 @@ int LocationCallbackImpl::OnRemoteRequest(uint32_t code,
     return 0;
 }
 
-void LocationCallbackImpl::OnLocationReport(
-    const std::unique_ptr<OHOS::Location::Location>& location)
+void LocationCallbackImpl::OnLocationReport(const std::unique_ptr<OHOS::Location::Location>& location)
 {
-    std::unique_ptr<OHOS::Location::Location> tempLocation =
-        std::make_unique<OHOS::Location::Location>(*location);
-    std::shared_ptr<LocationInfo> locationInfo =
-        std::make_shared<LocationInfoImpl>(tempLocation);
+    std::unique_ptr<OHOS::Location::Location> tempLocation = std::make_unique<OHOS::Location::Location>(*location);
+    std::shared_ptr<LocationInfo> locationInfo = std::make_shared<LocationInfoImpl>(tempLocation);
     if (locationCallbackAdapter_ != nullptr) {
         locationCallbackAdapter_->OnLocationReport(locationInfo);
     }
@@ -86,4 +80,4 @@ void LocationCallbackImpl::OnErrorReport(const int errorCode)
         locationCallbackAdapter_->OnErrorReport(errorCode);
     }
 }
-}
+} // namespace OHOS::NWeb

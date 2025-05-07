@@ -83,18 +83,20 @@ void FormManagerResource::CallResRegisterMethod(
     auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
 
     auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
-    platformTaskExecutor.PostTask([method, param, weakRes, callback] {
-        auto resRegister = weakRes.Upgrade();
-        if (resRegister == nullptr) {
-            LOGE("resRegister is nullptr");
-            return;
-        }
-        std::string result;
-        resRegister->OnMethodCall(method, param, result);
-        if (callback) {
-            callback(result);
-        }
-    }, "ArkUIFormCallResRegisterMethod");
+    platformTaskExecutor.PostTask(
+        [method, param, weakRes, callback] {
+            auto resRegister = weakRes.Upgrade();
+            if (resRegister == nullptr) {
+                LOGE("resRegister is nullptr");
+                return;
+            }
+            std::string result;
+            resRegister->OnMethodCall(method, param, result);
+            if (callback) {
+                callback(result);
+            }
+        },
+        "ArkUIFormCallResRegisterMethod");
 }
 
 int32_t FormManagerResource::GetIntParam(const std::string& param, const std::string& name) const

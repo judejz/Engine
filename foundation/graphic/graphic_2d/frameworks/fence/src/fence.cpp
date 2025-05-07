@@ -17,15 +17,14 @@
 
 #include <cerrno>
 #include <fcntl.h>
+#include <hilog/log.h>
+#include <linux/sync_file.h>
 #include <poll.h>
+#include <securec.h>
 #include <sys/ioctl.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
-
-#include <hilog/log.h>
-#include <securec.h>
-#include <linux/sync_file.h>
 
 bool IsSupportSwSync()
 {
@@ -60,9 +59,7 @@ int CreateFenceFromTimeline(int timeline, const char* name, unsigned int totalSt
         unsigned int fence;
     };
 
-    struct sw_sync_create_fence_data data = {
-        .value = totalSteps
-    };
+    struct sw_sync_create_fence_data data = { .value = totalSteps };
 
     if (strcpy_s(data.name, sizeof(data.name), name)) {
         HiLogPrint(LOG_CORE, LOG_ERROR, 0, "fence", "Create Fence From Timeline Failed");
@@ -152,4 +149,3 @@ int FenceMerge(const char* name, int fd1, int fd2)
     }
     return sync_merge_data.fence;
 }
-

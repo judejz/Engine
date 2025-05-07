@@ -23,32 +23,33 @@ namespace OHOS::FileManagement::ModuleFileIO {
 using namespace OHOS::FileManagement::LibN;
 class WatcherNExporter final : public NExporter {
 public:
-    class JSCallbackContext {
-    public:
-        explicit JSCallbackContext(NRef &ref) : ref_(ref) {}
-        ~JSCallbackContext() {}
+  class JSCallbackContext {
+  public:
+    explicit JSCallbackContext(NRef &ref) : ref_(ref) {}
+    ~JSCallbackContext() {}
 
-    public:
-        napi_env env_ = nullptr;
-        NRef &ref_;
-        std::string fileName_;
-        uint32_t event_ = 0;
-        uint32_t cookie_ = 0;
-    };
+  public:
+    napi_env env_ = nullptr;
+    NRef &ref_;
+    std::string fileName_;
+    uint32_t event_ = 0;
+    uint32_t cookie_ = 0;
+  };
 
-    inline static const std::string className_ = "Watcher";
+  inline static const std::string className_ = "Watcher";
 
-    bool Export() override;
-    std::string GetClassName() override;
+  bool Export() override;
+  std::string GetClassName() override;
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static napi_value Start(napi_env env, napi_callback_info info);
-    static napi_value Stop(napi_env env, napi_callback_info info);
-    static void WatcherCallback(napi_env env, NRef &callback, const std::string &fileName, const uint32_t &event,
-                                const uint32_t &cookie);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static napi_value Start(napi_env env, napi_callback_info info);
+  static napi_value Stop(napi_env env, napi_callback_info info);
+  static void WatcherCallback(napi_env env, NRef &callback,
+                              const std::string &fileName,
+                              const uint32_t &event, const uint32_t &cookie);
 
-    WatcherNExporter(napi_env env, napi_value exports);
-    ~WatcherNExporter() override;
+  WatcherNExporter(napi_env env, napi_value exports);
+  ~WatcherNExporter() override;
 
 private:
 };

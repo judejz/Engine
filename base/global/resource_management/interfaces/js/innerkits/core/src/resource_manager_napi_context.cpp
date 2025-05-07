@@ -14,26 +14,24 @@
  */
 #include "resource_manager_napi_context.h"
 
-#include "resource_manager_napi_sync_impl.h"
 #include "resource_manager_napi_async_impl.h"
+#include "resource_manager_napi_sync_impl.h"
 namespace OHOS {
 namespace Global {
 namespace Resource {
-ResourceManagerNapiContext::ResourceManagerNapiContext() : napiBase_(nullptr)
-{}
+ResourceManagerNapiContext::ResourceManagerNapiContext() : napiBase_(nullptr) {}
 
-ResourceManagerNapiContext::~ResourceManagerNapiContext()
-{}
+ResourceManagerNapiContext::~ResourceManagerNapiContext() {}
 
-napi_value ResourceManagerNapiContext::ContextGetResource(napi_env env, napi_callback_info info,
-    const std::string &methodName, FunctionType functionType)
-{
-    if (functionType == FunctionType::SYNC) {
-        napiBase_ = std::make_shared<ResourceManagerNapiSyncImpl>();
-    } else {
-        napiBase_ = std::make_shared<ResourceManagerNapiAsyncImpl>();
-    }
-    return napiBase_->GetResource(env, info, methodName);
+napi_value ResourceManagerNapiContext::ContextGetResource(
+    napi_env env, napi_callback_info info, const std::string &methodName,
+    FunctionType functionType) {
+  if (functionType == FunctionType::SYNC) {
+    napiBase_ = std::make_shared<ResourceManagerNapiSyncImpl>();
+  } else {
+    napiBase_ = std::make_shared<ResourceManagerNapiAsyncImpl>();
+  }
+  return napiBase_->GetResource(env, info, methodName);
 }
 } // namespace Resource
 } // namespace Global

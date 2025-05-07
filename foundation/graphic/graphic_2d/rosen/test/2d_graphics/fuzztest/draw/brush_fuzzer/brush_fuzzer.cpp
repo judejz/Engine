@@ -14,9 +14,12 @@
  */
 
 #include "brush_fuzzer.h"
+
 #include <cstddef>
 #include <cstdint>
+
 #include "get_object.h"
+
 #include "draw/brush.h"
 #include "effect/blender.h"
 #include "effect/shader_effect.h"
@@ -78,8 +81,10 @@ void BrushFuzzTestInner03(Brush& brush)
     Brush brushThree = Brush(shaderEffect);
     int rgba = GetObject<int>();
     Brush brushFour = Brush(rgba);
-    if (brushOne == brushTwo) {}
-    if (brushOne != brushTwo) {}
+    if (brushOne == brushTwo) {
+    }
+    if (brushOne != brushTwo) {
+    }
 }
 
 void BrushFuzzTestInner04(Brush& brush)

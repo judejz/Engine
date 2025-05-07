@@ -29,4 +29,4 @@ void OhosInitWebAdapterImpl::SetRunWebInitedCallback(WebRunInitedCallback* callb
 {
     OhosInitWebAdapterImpl::webRunInitedCallback_ = callback;
 }
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb

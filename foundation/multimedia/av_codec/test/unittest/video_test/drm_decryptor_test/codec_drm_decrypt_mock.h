@@ -16,35 +16,37 @@
 #ifndef CODEC_DRM_DECRYPT_MOCK_H
 #define CODEC_DRM_DECRYPT_MOCK_H
 
-#include <gmock/gmock.h>
-#include <map>
-#include <string>
 #include "avcodec_common.h"
 #include "avcodec_errors.h"
 #include "avcodec_info.h"
 #include "codec_drm_decrypt.h"
+#include <gmock/gmock.h>
+#include <map>
+#include <string>
 
 namespace OHOS {
 namespace MediaAVCodec {
 
 class CodecDrmDecryptorMock : public NoCopyable {
 public:
-    CodecDrmDecryptorMock();
-    virtual ~CodecDrmDecryptorMock() = default;
-    int32_t DrmVideoCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, std::shared_ptr<AVBuffer> &outBuf,
-        uint32_t &dataSize);
-    int32_t DrmAudioCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, std::shared_ptr<AVBuffer> &outBuf,
-        uint32_t &dataSize);
-    void SetCodecName(const std::string &codecName);
-    void SetDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-        const bool svpFlag);
+  CodecDrmDecryptorMock();
+  virtual ~CodecDrmDecryptorMock() = default;
+  int32_t DrmVideoCencDecrypt(std::shared_ptr<AVBuffer> &inBuf,
+                              std::shared_ptr<AVBuffer> &outBuf,
+                              uint32_t &dataSize);
+  int32_t DrmAudioCencDecrypt(std::shared_ptr<AVBuffer> &inBuf,
+                              std::shared_ptr<AVBuffer> &outBuf,
+                              uint32_t &dataSize);
+  void SetCodecName(const std::string &codecName);
+  void SetDecryptionConfig(
+      const sptr<DrmStandard::IMediaKeySessionService> &keySession,
+      const bool svpFlag);
 
 private:
-    std::shared_ptr<MediaAVCodec::CodecDrmDecrypt> decryptor_ = nullptr;
+  std::shared_ptr<MediaAVCodec::CodecDrmDecrypt> decryptor_ = nullptr;
 };
 
-} // name space MediaAVCodec
+} // namespace MediaAVCodec
 } // namespace OHOS
-
 
 #endif

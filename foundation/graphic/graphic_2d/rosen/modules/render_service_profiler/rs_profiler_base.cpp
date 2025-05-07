@@ -23,13 +23,13 @@
 #include <utility>
 #include <vector>
 
-#include "sys_binder.h"
 #include "message_parcel.h"
 #include "rs_profiler.h"
 #include "rs_profiler_cache.h"
+#include "rs_profiler_file.h"
 #include "rs_profiler_network.h"
 #include "rs_profiler_utils.h"
-#include "rs_profiler_file.h"
+#include "sys_binder.h"
 
 #include "animation/rs_animation_manager.h"
 #include "command/rs_base_node_command.h"
@@ -935,8 +935,8 @@ int RSProfiler::PerfTreeFlatten(
     return drawCmdListCount;
 }
 
-void RSProfiler::MarshalDrawingImage(std::shared_ptr<Drawing::Image>& image,
-    std::shared_ptr<Drawing::Data>& compressData)
+void RSProfiler::MarshalDrawingImage(
+    std::shared_ptr<Drawing::Image>& image, std::shared_ptr<Drawing::Data>& compressData)
 {
     if (IsEnabled() && !IsSharedMemoryEnabled()) {
         image = nullptr;

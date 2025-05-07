@@ -15,84 +15,83 @@
 
 #ifndef HISTREAMER_HTTP_LITE_PLUGIN_HTTP_MANAGER_H
 #define HISTREAMER_HTTP_LITE_PLUGIN_HTTP_MANAGER_H
-#include <string>
 #include <memory>
+#include <string>
 
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace HttpLitePlugin {
-using OnError = void(*)(int httpError, int localError, void *param, int supportRetry);
+using OnError = void (*)(int httpError, int localError, void *param,
+                         int supportRetry);
 struct HttpLiteAttr {
-    OnError callbackFunc;
-    void *pluginHandle;
-    int bufferSize;
-    int priority;
-    std::string certFile;
-    bool notVerifyCert; // false for verify; true for not verify
+  OnError callbackFunc;
+  void *pluginHandle;
+  int bufferSize;
+  int priority;
+  std::string certFile;
+  bool notVerifyCert; // false for verify; true for not verify
 };
 
 enum HttpLiteStatus {
-    HTTP_LITE_STATUS_IDLE = 0,
-    HTTP_LITE_STATUS_PLAY,
-    HTTP_LITE_STATUS_PAUSE,
-    HTTP_LITE_STATUS_SEEK,
-    HTTP_LITE_STATUS_END,
-    HTTP_LITE_STATUS_STOP
+  HTTP_LITE_STATUS_IDLE = 0,
+  HTTP_LITE_STATUS_PLAY,
+  HTTP_LITE_STATUS_PAUSE,
+  HTTP_LITE_STATUS_SEEK,
+  HTTP_LITE_STATUS_END,
+  HTTP_LITE_STATUS_STOP
 };
 
 struct HttpLiteRunningInfo {
-    unsigned int readPos;
-    unsigned int writePos;
-    unsigned int lastReadTime;
-    HttpLiteStatus state;
-    bool isRetry;
+  unsigned int readPos;
+  unsigned int writePos;
+  unsigned int lastReadTime;
+  HttpLiteStatus state;
+  bool isRetry;
 };
 
-enum HttpLiteUrlType {
-    URL_HTTP,
-    URL_HLS,
-    URL_WEBSOCKET,
-    URL_UNKNOWN
-};
+enum HttpLiteUrlType { URL_HTTP, URL_HLS, URL_WEBSOCKET, URL_UNKNOWN };
 
 class HttpLiteManager {
 public:
-    HttpLiteManager() noexcept;
-    virtual ~HttpLiteManager();
-    bool HttpOpen(std::string &url, HttpLiteAttr &attr);
-    void HttpClose();
-    bool HttpRead(unsigned char *buff, unsigned int wantReadLength, unsigned int &realReadLength, int &flag);
-    bool HttpPeek(unsigned char *buff, unsigned int wantReadLength, unsigned int &realReadLength);
-    bool HttpSeek(int offset);
-    bool HttpPause();
-    bool HttpReset();
-    unsigned int GetContentLength();
-    HttpLiteStatus GetHttpStatus();
-    unsigned int GetLastReadTime();
-    void GetHttpBufferRange(unsigned int *read, unsigned int *write);
-    void SetWaterline(int high, int low);
-    int IsStreaming();
-    HttpLiteUrlType IsHlsSource(std::string &url);
-    void GetHttpRunningInfo(HttpLiteRunningInfo &info);
-    void SetHttpRunningInfo(bool isRetry);
+  HttpLiteManager() noexcept;
+  virtual ~HttpLiteManager();
+  bool HttpOpen(std::string &url, HttpLiteAttr &attr);
+  void HttpClose();
+  bool HttpRead(unsigned char *buff, unsigned int wantReadLength,
+                unsigned int &realReadLength, int &flag);
+  bool HttpPeek(unsigned char *buff, unsigned int wantReadLength,
+                unsigned int &realReadLength);
+  bool HttpSeek(int offset);
+  bool HttpPause();
+  bool HttpReset();
+  unsigned int GetContentLength();
+  HttpLiteStatus GetHttpStatus();
+  unsigned int GetLastReadTime();
+  void GetHttpBufferRange(unsigned int *read, unsigned int *write);
+  void SetWaterline(int high, int low);
+  int IsStreaming();
+  HttpLiteUrlType IsHlsSource(std::string &url);
+  void GetHttpRunningInfo(HttpLiteRunningInfo &info);
+  void SetHttpRunningInfo(bool isRetry);
 
 private:
-    friend void ReceiveData(unsigned char *data, int len, void *priv);
-    friend void OnFinished(void *priv);
-    friend void OnFailed(int httpError, int localError, void *priv, int supportRetry);
-    bool IsNeedRetry(int localError, int supportRetry);
-    HttpLiteAttr httpAttr_ {nullptr, nullptr, 0, 0, {}};
-    HttpLiteStatus status_ {HTTP_LITE_STATUS_IDLE};
-    unsigned int lastReadTime_ {0};
-    bool isRetry_ {false};
-    int retryTimes_ {0};
-    void *httpHandle_;
-    long sourceLen_;
+  friend void ReceiveData(unsigned char *data, int len, void *priv);
+  friend void OnFinished(void *priv);
+  friend void OnFailed(int httpError, int localError, void *priv,
+                       int supportRetry);
+  bool IsNeedRetry(int localError, int supportRetry);
+  HttpLiteAttr httpAttr_{nullptr, nullptr, 0, 0, {}};
+  HttpLiteStatus status_{HTTP_LITE_STATUS_IDLE};
+  unsigned int lastReadTime_{0};
+  bool isRetry_{false};
+  int retryTimes_{0};
+  void *httpHandle_;
+  long sourceLen_;
 };
-} // HttpLitePlugin
-} // Plugin
-} // Media
-} // OHOS
+} // namespace HttpLitePlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 
 #endif // HISTREAMER_HTTP_LITE_PLUGIN_HTTP_MANAGER_H

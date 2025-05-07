@@ -16,17 +16,17 @@
 #ifndef HISTREAMER_NETWORK_TYPES_H
 #define HISTREAMER_NETWORK_TYPES_H
 
-
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
-using RxBody = size_t(*)(void* buffer, size_t size, size_t nitems, void* userParam);
-using RxHeader = size_t(*)(void* buffer, size_t size, size_t nitems, void* userParam);
-}
-}
-}
-}
-
+using RxBody = size_t (*)(void *buffer, size_t size, size_t nitems,
+                          void *userParam);
+using RxHeader = size_t (*)(void *buffer, size_t size, size_t nitems,
+                            void *userParam);
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 
 #endif

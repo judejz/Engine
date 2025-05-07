@@ -47,10 +47,10 @@ FormRendererDispatcherStub::~FormRendererDispatcherStub()
 }
 
 int32_t FormRendererDispatcherStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
-    HILOG_DEBUG("FormRendererDispatcherStub::OnReceived, code = %{public}u, flags= %{public}d.",
-        code, option.GetFlags());
+    HILOG_DEBUG(
+        "FormRendererDispatcherStub::OnReceived, code = %{public}u, flags= %{public}d.", code, option.GetFlags());
     std::u16string descriptor = FormRendererDispatcherStub::GetDescriptor();
     std::u16string remoteDescriptor = data.ReadInterfaceToken();
     if (descriptor != remoteDescriptor) {
@@ -69,7 +69,7 @@ int32_t FormRendererDispatcherStub::OnRemoteRequest(
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t FormRendererDispatcherStub::HandleDispatchPointerEvent(MessageParcel &data, MessageParcel &reply)
+int32_t FormRendererDispatcherStub::HandleDispatchPointerEvent(MessageParcel& data, MessageParcel& reply)
 {
     std::shared_ptr<MMI::PointerEvent> pointerEvent = MMI::PointerEvent::Create();
     if (pointerEvent == nullptr) {
@@ -88,7 +88,7 @@ int32_t FormRendererDispatcherStub::HandleDispatchPointerEvent(MessageParcel &da
     return ERR_OK;
 }
 
-int32_t FormRendererDispatcherStub::HandleSetAllowUpdate(MessageParcel &data, MessageParcel &reply)
+int32_t FormRendererDispatcherStub::HandleSetAllowUpdate(MessageParcel& data, MessageParcel& reply)
 {
     bool allowUpdate = data.ReadBool();
     SetAllowUpdate(allowUpdate);
@@ -106,8 +106,7 @@ int32_t FormRendererDispatcherStub::HandleDispatchSurfaceChangeEvent(MessageParc
     return ERR_OK;
 }
 
-
-int32_t FormRendererDispatcherStub::HandleSetObscured(MessageParcel &data, MessageParcel &reply)
+int32_t FormRendererDispatcherStub::HandleSetObscured(MessageParcel& data, MessageParcel& reply)
 {
     bool isObscured = data.ReadBool();
     SetObscured(isObscured);
@@ -115,7 +114,7 @@ int32_t FormRendererDispatcherStub::HandleSetObscured(MessageParcel &data, Messa
     return ERR_OK;
 }
 
-int32_t FormRendererDispatcherStub::HandleOnAccessibilityChildTreeRegister(MessageParcel &data, MessageParcel &reply)
+int32_t FormRendererDispatcherStub::HandleOnAccessibilityChildTreeRegister(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t windowId = data.ReadUint32();
     int32_t treeId = data.ReadInt32();
@@ -125,14 +124,14 @@ int32_t FormRendererDispatcherStub::HandleOnAccessibilityChildTreeRegister(Messa
     return ERR_OK;
 }
 
-int32_t FormRendererDispatcherStub::HandleOnAccessibilityChildTreeDeregister(MessageParcel &data, MessageParcel &reply)
+int32_t FormRendererDispatcherStub::HandleOnAccessibilityChildTreeDeregister(MessageParcel& data, MessageParcel& reply)
 {
     OnAccessibilityChildTreeDeregister();
     reply.WriteInt32(ERR_OK);
     return ERR_OK;
 }
 
-int32_t FormRendererDispatcherStub::HandleOnAccessibilityDumpChildInfo(MessageParcel &data, MessageParcel &reply)
+int32_t FormRendererDispatcherStub::HandleOnAccessibilityDumpChildInfo(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<std::string> params;
     if (!data.ReadStringVector(&params)) {
@@ -145,18 +144,15 @@ int32_t FormRendererDispatcherStub::HandleOnAccessibilityDumpChildInfo(MessagePa
     return ERR_OK;
 }
 
-int32_t FormRendererDispatcherStub::HandleOnAccessibilityTransferHoverEvent(MessageParcel &data, MessageParcel &reply)
+int32_t FormRendererDispatcherStub::HandleOnAccessibilityTransferHoverEvent(MessageParcel& data, MessageParcel& reply)
 {
     float pointX = 0;
     float pointY = 0;
     int32_t sourceType = 0;
     int32_t eventType = 0;
     int64_t timeMs = 0;
-    if (!data.ReadFloat(pointX) ||
-        !data.ReadFloat(pointY) ||
-        !data.ReadInt32(sourceType) ||
-        !data.ReadInt32(eventType) ||
-        !data.ReadInt64(timeMs)) {
+    if (!data.ReadFloat(pointX) || !data.ReadFloat(pointY) || !data.ReadInt32(sourceType) ||
+        !data.ReadInt32(eventType) || !data.ReadInt64(timeMs)) {
         HILOG_ERROR("Read HandleTransferAccessibilityHoverEvent data failed!");
         return ERR_INVALID_VALUE;
     };
@@ -164,5 +160,5 @@ int32_t FormRendererDispatcherStub::HandleOnAccessibilityTransferHoverEvent(Mess
     reply.WriteInt32(ERR_OK);
     return ERR_OK;
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

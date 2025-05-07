@@ -15,10 +15,10 @@
 
 #include <gtest/gtest.h>
 
-#include "property/rs_properties.h"
+#include "animation/rs_render_particle_animation.h"
 #include "common/rs_obj_abs_geometry.h"
 #include "property/rs_point_light_manager.h"
-#include "animation/rs_render_particle_animation.h"
+#include "property/rs_properties.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -46,7 +46,7 @@ void PropertiesTest::TearDown() {}
  */
 HWTEST_F(PropertiesTest, SetBgImageInnerRectTest, TestSize.Level1)
 {
-    Vector4f rect{1.f, 1.f, 1.f, 1.f};
+    Vector4f rect { 1.f, 1.f, 1.f, 1.f };
     RSProperties properties;
     properties.SetBgImageInnerRect(rect);
     EXPECT_EQ(properties.GetBgImageInnerRect(), rect);
@@ -241,9 +241,7 @@ HWTEST_F(PropertiesTest, UpdateFilterTest, TestSize.Level1)
     EXPECT_TRUE(properties.foregroundFilter_);
 
     uint32_t flyMode = 0;
-    RSFlyOutPara rs_fly_out_param = {
-        flyMode
-    };
+    RSFlyOutPara rs_fly_out_param = { flyMode };
     properties.flyOutParams_ = std::optional<RSFlyOutPara>(rs_fly_out_param);
     properties.foregroundEffectRadius_ = -0.1f;
     properties.flyOutDegree_ = 0.5;
@@ -326,7 +324,7 @@ HWTEST_F(PropertiesTest, SetBorderColorTest, TestSize.Level1)
 {
     RSProperties properties;
     Color color(0, 0, 0, 0);
-    Vector4<Color> borderColor = {color, color, color, color};
+    Vector4<Color> borderColor = { color, color, color, color };
     properties.SetBorderColor(borderColor);
     EXPECT_TRUE(properties.contentDirty_);
 }
@@ -465,7 +463,7 @@ HWTEST_F(PropertiesTest, SetLinearGradientBlurParaTest, TestSize.Level1)
 {
     RSProperties properties;
     float blurRadius = 1.f;
-    std::vector<std::pair<float, float>>fractionStops;
+    std::vector<std::pair<float, float>> fractionStops;
     GradientDirection direction = GradientDirection::LEFT;
     auto para = std::make_shared<RSLinearGradientBlurPara>(blurRadius, fractionStops, direction);
     properties.SetLinearGradientBlurPara(para);
@@ -721,7 +719,7 @@ HWTEST_F(PropertiesTest, SetMaskTest, TestSize.Level1)
 HWTEST_F(PropertiesTest, SetNGetSpherizeTest, TestSize.Level1)
 {
     RSProperties properties;
-    float spherizeDegree{1.f};
+    float spherizeDegree { 1.f };
     properties.SetSpherize(spherizeDegree);
     EXPECT_EQ(properties.GetSpherize(), spherizeDegree);
 
@@ -841,9 +839,7 @@ HWTEST_F(PropertiesTest, SetFlyOutParamsTest, TestSize.Level1)
     ASSERT_TRUE(properties.isDrawn_ == false);
 
     uint32_t flyMode = 0;
-    RSFlyOutPara rs_fly_out_param = {
-        flyMode
-    };
+    RSFlyOutPara rs_fly_out_param = { flyMode };
     auto params = std::optional<RSFlyOutPara>(rs_fly_out_param);
     properties.SetFlyOutParams(params);
     ASSERT_TRUE(properties.isDrawn_ == true);
@@ -869,9 +865,7 @@ HWTEST_F(PropertiesTest, IsFlyOutValidTest, TestSize.Level1)
     properties.SetFlyOutDegree(1.0f);
     ASSERT_FALSE(properties.IsFlyOutValid());
     uint32_t flyMode = 0;
-    RSFlyOutPara rs_fly_out_param = {
-        flyMode
-    };
+    RSFlyOutPara rs_fly_out_param = { flyMode };
     auto params = std::optional<RSFlyOutPara>(rs_fly_out_param);
     properties.SetFlyOutParams(params);
     ASSERT_TRUE(properties.IsFlyOutValid());
@@ -888,9 +882,7 @@ HWTEST_F(PropertiesTest, CreateFlyOutShaderFilterTest, TestSize.Level1)
     RSProperties properties;
     properties.SetFlyOutDegree(0.4f);
     uint32_t flyMode = 1;
-    RSFlyOutPara rs_fly_out_param = {
-        flyMode
-    };
+    RSFlyOutPara rs_fly_out_param = { flyMode };
     auto params = std::optional<RSFlyOutPara>(rs_fly_out_param);
     properties.SetFlyOutParams(params);
     if (properties.IsFlyOutValid()) {

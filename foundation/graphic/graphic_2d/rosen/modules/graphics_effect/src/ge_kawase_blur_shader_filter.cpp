@@ -151,10 +151,10 @@ std::shared_ptr<Drawing::ShaderEffect> GEKawaseBlurShaderFilter::ApplySimpleFilt
 {
     Drawing::RuntimeShaderBuilder simpleBlurBuilder(g_simpleFilter);
     simpleBlurBuilder.SetChild("imageInput", prevShader);
-    std::shared_ptr<Drawing::Image> tmpSimpleBlur(simpleBlurBuilder.MakeImage(
-        canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
-    return Drawing::ShaderEffect::CreateImageShader(*tmpSimpleBlur, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
-        linear, Drawing::Matrix());
+    std::shared_ptr<Drawing::Image> tmpSimpleBlur(
+        simpleBlurBuilder.MakeImage(canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
+    return Drawing::ShaderEffect::CreateImageShader(
+        *tmpSimpleBlur, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, linear, Drawing::Matrix());
 }
 
 std::shared_ptr<Drawing::Image> GEKawaseBlurShaderFilter::ProcessImage(Drawing::Canvas& canvas,
@@ -388,7 +388,7 @@ bool GEKawaseBlurShaderFilter::InitBlurEffectForAdvancedFilter()
         LOGE("%s: RuntimeShader blurEffectAF create failed", __func__);
         return false;
     }
-    
+
     return true;
 }
 

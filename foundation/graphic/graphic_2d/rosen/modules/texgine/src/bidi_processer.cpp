@@ -14,10 +14,11 @@
  */
 
 #include "bidi_processer.h"
+
 #include <unicode/ubidi.h>
 
-#include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
+#include "texgine_exception.h"
 #ifdef LOGGER_ENABLE_SCOPE
 #include "texgine/utils/trace.h"
 #endif
@@ -25,14 +26,14 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-std::vector<VariantSpan> BidiProcesser::ProcessBidiText(const std::vector<VariantSpan> &spans, const TextDirection dir)
+std::vector<VariantSpan> BidiProcesser::ProcessBidiText(const std::vector<VariantSpan>& spans, const TextDirection dir)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     ScopedTrace scope("BidiProcesser::ProcessBidiText");
 #endif
     LOGSCOPED(sl, LOGEX_FUNC_LINE_DEBUG(), "ProcessBidiText");
     std::vector<VariantSpan> newSpans;
-    for (auto const &span : spans) {
+    for (auto const& span : spans) {
         auto ts = span.TryToTextSpan();
         if (ts == nullptr) {
             newSpans.emplace_back(span);
@@ -41,12 +42,12 @@ std::vector<VariantSpan> BidiProcesser::ProcessBidiText(const std::vector<Varian
 
         span.Dump();
         auto nsis = DoBidiProcess(ts->cgs_, dir);
-        for (auto const &nsi : nsis) {
+        for (auto const& nsi : nsis) {
             ts->rtl_ = nsi.rtl;
             VariantSpan vs(ts->CloneWithCharGroups(nsi.cgs));
             vs.SetTextStyle(span.GetTextStyle());
             double spanWidth = 0.0;
-            for (const auto &cg : nsi.cgs) {
+            for (const auto& cg : nsi.cgs) {
                 spanWidth += cg.GetWidth();
             }
             vs.TryToTextSpan()->width_ = spanWidth;
@@ -57,14 +58,14 @@ std::vector<VariantSpan> BidiProcesser::ProcessBidiText(const std::vector<Varian
     return newSpans;
 }
 
-std::vector<NewSpanInfo> BidiProcesser::DoBidiProcess(const CharGroups &cgs, const TextDirection dir)
+std::vector<NewSpanInfo> BidiProcesser::DoBidiProcess(const CharGroups& cgs, const TextDirection dir)
 {
     LOGSCOPED(sl, LOGEX_FUNC_LINE_DEBUG(), "BidiProcesser::doBidiProcess");
     if (!cgs.IsValid() || cgs.GetSize() == 0) {
         throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
     }
 
-    auto deleter = [](UBiDi *p) {ubidi_close(p);};
+    auto deleter = [](UBiDi* p) { ubidi_close(p); };
     std::unique_ptr<UBiDi, decltype(deleter)> bidi(ubidi_open(), deleter);
     if (bidi == nullptr) {
         throw APIFailedException("ubidi_open is failed");
@@ -73,8 +74,7 @@ std::vector<NewSpanInfo> BidiProcesser::DoBidiProcess(const CharGroups &cgs, con
     auto u16vect = cgs.ToUTF16All();
     auto status = U_ZERO_ERROR;
     auto level = dir == TextDirection::RTL ? UBIDI_RTL : UBIDI_LTR;
-    ubidi_setPara(bidi.get(), reinterpret_cast<UChar *>(u16vect.data()),
-        u16vect.size(), level, nullptr, &status);
+    ubidi_setPara(bidi.get(), reinterpret_cast<UChar*>(u16vect.data()), u16vect.size(), level, nullptr, &status);
     if (!U_SUCCESS(status)) {
         throw APIFailedException("ubidi_setPara failed");
     }
@@ -91,9 +91,8 @@ std::vector<NewSpanInfo> BidiProcesser::DoBidiProcess(const CharGroups &cgs, con
         }
 
         auto cc = cgs.GetSubFromU16RangeAll(start, start + length);
-        LOGEX_FUNC_LINE_DEBUG(Logger::SetToNoReturn) <<
-            "u16[" << start << ", " << start + length << ")" <<
-            " is " << (nsi.rtl ? "rtl" : "ltr") << " ";
+        LOGEX_FUNC_LINE_DEBUG(Logger::SetToNoReturn) << "u16[" << start << ", " << start + length << ")"
+                                                     << " is " << (nsi.rtl ? "rtl" : "ltr") << " ";
         if (cgs.IsIntersect(cc) == false) {
             LOGCEX_DEBUG() << "not intersect";
             continue;

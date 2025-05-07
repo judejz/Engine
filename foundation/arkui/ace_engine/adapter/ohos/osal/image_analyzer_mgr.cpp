@@ -16,6 +16,7 @@
 #define NAPI_VERSION 8
 
 #include "core/common/ai/image_analyzer_mgr.h"
+
 #include "core/common/ai/image_analyzer_default.h"
 
 namespace OHOS::Ace {
@@ -51,8 +52,7 @@ void ImageAnalyzerMgr::BuildNodeFunc(
         return engine_->BuildNodeFunc(pixelMap, config, uiConfig, overlayData);
     }
 }
-void ImageAnalyzerMgr::UpdateImage(
-    void** overlayData, void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig)
+void ImageAnalyzerMgr::UpdateImage(void** overlayData, void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig)
 {
     if (engine_) {
         return engine_->UpdateImage(overlayData, pixelMap, config, uiConfig);
@@ -102,4 +102,4 @@ void ImageAnalyzerMgr::UpdateAIButtonConfig(void** overlayData, AIButtonConfig* 
         return engine_->UpdateAIButtonConfig(overlayData, config);
     }
 }
-}
+} // namespace OHOS::Ace

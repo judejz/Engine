@@ -22,8 +22,8 @@
 namespace OHOS::Ace::V2 {
 namespace {
 const std::unordered_map<std::string, std::function<std::string(const TextPickerComposedElement&)>> CREATE_JSON_MAP {
-    { "defaultPickerItemHeight", [](const TextPickerComposedElement& inspector)
-        { return inspector.GetDefaultPickerItemHeight(); } },
+    { "defaultPickerItemHeight",
+        [](const TextPickerComposedElement& inspector) { return inspector.GetDefaultPickerItemHeight(); } },
     { "selected", [](const TextPickerComposedElement& inspector) { return inspector.GetSelected(); } },
     { "range", [](const TextPickerComposedElement& inspector) { return inspector.GetRange(); } }
 };

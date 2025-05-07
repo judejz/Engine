@@ -16,8 +16,9 @@
 #include "drawing_color_filter_preview.h"
 
 #ifdef USE_ROSEN_DRAWING
-#include "base/utils/utils.h"
 #include "color_filter_napi/js_color_filter.h"
+
+#include "base/utils/utils.h"
 #endif
 
 namespace OHOS::Ace {

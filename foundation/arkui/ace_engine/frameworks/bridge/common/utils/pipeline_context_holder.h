@@ -67,5 +67,5 @@ private:
     RefPtr<PipelineBase> pipelineContext_;
 };
 
-}
+} // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_PIPELINE_CONTEXT_HOLDER_H

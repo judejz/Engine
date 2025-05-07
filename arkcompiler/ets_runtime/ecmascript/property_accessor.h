@@ -25,39 +25,41 @@ class JSObject;
 class TaggedArray;
 class PropertyAccessor {
 public:
-    PropertyAccessor(JSThread *thread, JSHandle<JSTaggedValue> object);
+  PropertyAccessor(JSThread *thread, JSHandle<JSTaggedValue> object);
 
-    JSHandle<JSTaggedValue> GetKeysFast();
-    JSHandle<JSTaggedValue> GetKeysSlow();
+  JSHandle<JSTaggedValue> GetKeysFast();
+  JSHandle<JSTaggedValue> GetKeysSlow();
 
-    JSHandle<JSTaggedValue> GetCachedHclass();
-    uint32_t GetActualKeyLength() const;
+  JSHandle<JSTaggedValue> GetCachedHclass();
+  uint32_t GetActualKeyLength() const;
 
 private:
-    void PreLoad();
-    void CollectPrototypeInfo();
-    void InitSimplePropertiesEnumCache();
-    void AccumulateKeyLength(uint32_t length);
-    void AccumulateShadowKeyLength(uint32_t length);
-    void PushRemainingKeys(JSHandle<JSObject> object, std::vector<JSHandle<TaggedArray>> &remainings);
-    void MergeRemainings(const std::vector<JSHandle<TaggedArray>> &remainings,
-                         const std::vector<JSHandle<JSTaggedValue>> &visited);
-    void SetActualKeyLength(uint32_t length);
-    void AddKeysEndIfNeeded(JSHandle<TaggedArray> keys);
-    void TryInitEnumCacheWithProtoChainInfo();
+  void PreLoad();
+  void CollectPrototypeInfo();
+  void InitSimplePropertiesEnumCache();
+  void AccumulateKeyLength(uint32_t length);
+  void AccumulateShadowKeyLength(uint32_t length);
+  void PushRemainingKeys(JSHandle<JSObject> object,
+                         std::vector<JSHandle<TaggedArray>> &remainings);
+  void MergeRemainings(const std::vector<JSHandle<TaggedArray>> &remainings,
+                       const std::vector<JSHandle<JSTaggedValue>> &visited);
+  void SetActualKeyLength(uint32_t length);
+  void AddKeysEndIfNeeded(JSHandle<TaggedArray> keys);
+  void TryInitEnumCacheWithProtoChainInfo();
 
-    JSThread *thread_{nullptr};
-    JSMutableHandle<JSTaggedValue> receiver_;
-    JSMutableHandle<JSTaggedValue> fastKeysArray_;
-    JSMutableHandle<JSTaggedValue> cachedHclass_;
-    uint32_t keyLength_ {0};
-    uint32_t shadowKeyLength_ {0};
-    // receiver has no elements, and is not dictionary mode and has empty prototype
-    bool onlyHasSimpleProperties_ {true};
-    bool canUseEnumCache_ {true};
-    bool hasSlowProperties_ {false};
-    JSMutableHandle<TaggedArray> slowKeysArray_;
-    uint32_t acutalKeyLength_ {0};
+  JSThread *thread_{nullptr};
+  JSMutableHandle<JSTaggedValue> receiver_;
+  JSMutableHandle<JSTaggedValue> fastKeysArray_;
+  JSMutableHandle<JSTaggedValue> cachedHclass_;
+  uint32_t keyLength_{0};
+  uint32_t shadowKeyLength_{0};
+  // receiver has no elements, and is not dictionary mode and has empty
+  // prototype
+  bool onlyHasSimpleProperties_{true};
+  bool canUseEnumCache_{true};
+  bool hasSlowProperties_{false};
+  JSMutableHandle<TaggedArray> slowKeysArray_;
+  uint32_t acutalKeyLength_{0};
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_PROPERTY_ACCESSOR_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_PROPERTY_ACCESSOR_H

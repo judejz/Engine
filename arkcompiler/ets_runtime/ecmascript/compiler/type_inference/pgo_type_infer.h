@@ -23,66 +23,59 @@ namespace panda::ecmascript::kungfu {
 struct CollectedType;
 class PGOTypeInfer {
 public:
-    PGOTypeInfer(Circuit *circuit, BytecodeCircuitBuilder *builder, const std::string &name,
-                 Chunk *chunk, bool enableLog)
-        : circuit_(circuit), acc_(circuit), argAcc_(circuit), builder_(builder), methodName_(name),
-          enableLog_(enableLog), profiler_(chunk) {}
-    ~PGOTypeInfer() = default;
+  PGOTypeInfer(Circuit *circuit, BytecodeCircuitBuilder *builder,
+               const std::string &name, Chunk *chunk, bool enableLog)
+      : circuit_(circuit), acc_(circuit), argAcc_(circuit), builder_(builder),
+        methodName_(name), enableLog_(enableLog), profiler_(chunk) {}
+  ~PGOTypeInfer() = default;
 
-    void Run();
+  void Run();
 
 private:
-    struct Profiler {
-        struct Value {
-            GateRef gate;
-            GateType tsType;
-            CVector<GateType> pgoTypes;
-            CVector<GateType> inferTypes;
-        };
-        Profiler(Chunk *chunk) : datas(chunk) {}
-        ChunkVector<Value> datas;
+  struct Profiler {
+    struct Value {
+      GateRef gate;
+      GateType tsType;
+      CVector<GateType> pgoTypes;
+      CVector<GateType> inferTypes;
     };
+    Profiler(Chunk *chunk) : datas(chunk) {}
+    ChunkVector<Value> datas;
+  };
 
-    inline bool IsLogEnabled() const
-    {
-        return enableLog_;
-    }
+  inline bool IsLogEnabled() const { return enableLog_; }
 
-    inline const std::string &GetMethodName() const
-    {
-        return methodName_;
-    }
+  inline const std::string &GetMethodName() const { return methodName_; }
 
-    inline bool IsMonoTypes(const ChunkSet<GateType> &types) const
-    {
-        return types.size() == 1;
-    }
+  inline bool IsMonoTypes(const ChunkSet<GateType> &types) const {
+    return types.size() == 1;
+  }
 
-    inline bool IsMonoNumberType(const PGORWOpType &pgoTypes) const
-    {
-        // "ldobjbyvalue" will collect the type of the variable inside the square brackets while pgo collecting.
-        // If the type is "number", it will be marked as an "Element".
-        return pgoTypes.GetCount() == 1 && pgoTypes.GetObjectInfo(0).InElement();
-    }
+  inline bool IsMonoNumberType(const PGORWOpType &pgoTypes) const {
+    // "ldobjbyvalue" will collect the type of the variable inside the square
+    // brackets while pgo collecting. If the type is "number", it will be marked
+    // as an "Element".
+    return pgoTypes.GetCount() == 1 && pgoTypes.GetObjectInfo(0).InElement();
+  }
 
-    void RunTypeInfer(GateRef gate);
-    void InferLdObjByName(GateRef gate);
-    void InferStOwnByIndex(GateRef gate);
-    void InferAccessObjByValue(GateRef gate);
-    void InferCreateArray(GateRef gate);
+  void RunTypeInfer(GateRef gate);
+  void InferLdObjByName(GateRef gate);
+  void InferStOwnByIndex(GateRef gate);
+  void InferAccessObjByValue(GateRef gate);
+  void InferCreateArray(GateRef gate);
 
-    void TrySetElementsKind(GateRef gate);
-    void TrySetTransitionElementsKind(GateRef gate);
-    void TrySetPropKeyKind(GateRef gate, GateRef propKey);
-    void TrySetOnHeapMode(GateRef gate);
+  void TrySetElementsKind(GateRef gate);
+  void TrySetTransitionElementsKind(GateRef gate);
+  void TrySetPropKeyKind(GateRef gate, GateRef propKey);
+  void TrySetOnHeapMode(GateRef gate);
 
-    Circuit *circuit_ {nullptr};
-    GateAccessor acc_;
-    ArgumentAccessor argAcc_;
-    BytecodeCircuitBuilder *builder_ {nullptr};
-    const std::string &methodName_;
-    bool enableLog_ {false};
-    Profiler profiler_;
+  Circuit *circuit_{nullptr};
+  GateAccessor acc_;
+  ArgumentAccessor argAcc_;
+  BytecodeCircuitBuilder *builder_{nullptr};
+  const std::string &methodName_;
+  bool enableLog_{false};
+  Profiler profiler_;
 };
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_TYPE_INFERENCE_PGO_TYPE_INFER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_TYPE_INFERENCE_PGO_TYPE_INFER_H

@@ -31,11 +31,11 @@ namespace CertFramework {
 
 constexpr size_t MAX_NAPI_ARRAY_OF_U8ARR = 1024;
 
-inline void CertAddUint32Property(napi_env env, napi_value object, const char *name, uint32_t value)
-{
-    napi_value property = nullptr;
-    napi_create_uint32(env, value, &property);
-    napi_set_named_property(env, object, name, property);
+inline void CertAddUint32Property(napi_env env, napi_value object,
+                                  const char *name, uint32_t value) {
+  napi_value property = nullptr;
+  napi_create_uint32(env, value, &property);
+  napi_set_named_property(env, object, name, property);
 }
 
 CfBlob *CertGetBlobFromNapiValue(napi_env env, napi_value arg);
@@ -47,27 +47,38 @@ CfBlob *CertGetBlobFromStringJSParams(napi_env env, napi_value arg);
 CfBlob *CertGetBlobFromArrBoolJSParams(napi_env env, napi_value arg);
 SubAltNameArray *CertGetSANArrFromArrUarrJSParams(napi_env env, napi_value arg);
 CfArray *CertGetArrFromArrUarrJSParams(napi_env env, napi_value arg);
-bool CertGetBlobFromBigIntJSParams(napi_env env, napi_value arg, CfBlob &outBlob);
-bool CertGetSerialNumberFromBigIntJSParams(napi_env env, napi_value arg, CfBlob &outBlob);
+bool CertGetBlobFromBigIntJSParams(napi_env env, napi_value arg,
+                                   CfBlob &outBlob);
+bool CertGetSerialNumberFromBigIntJSParams(napi_env env, napi_value arg,
+                                           CfBlob &outBlob);
 CfBlobArray *CertGetBlobArrFromArrUarrJSParams(napi_env env, napi_value arg);
-bool CertGetStringFromJSParams(napi_env env, napi_value arg, std::string &returnStr);
+bool CertGetStringFromJSParams(napi_env env, napi_value arg,
+                               std::string &returnStr);
 bool CertGetInt32FromJSParams(napi_env env, napi_value arg, int32_t &returnInt);
-bool CertGetCallbackFromJSParams(napi_env env, napi_value arg, napi_ref *returnCb);
-bool GetEncodingBlobFromValue(napi_env env, napi_value object, CfEncodingBlob **encodingBlob);
-bool GetCertChainFromValue(napi_env env, napi_value object, HcfCertChainData **certChainData);
-bool CertCheckArgsCount(napi_env env, size_t argc, size_t expectedCount, bool isSync);
-AsyncType GetAsyncType(napi_env env, size_t argc, size_t maxCount, napi_value arg);
+bool CertGetCallbackFromJSParams(napi_env env, napi_value arg,
+                                 napi_ref *returnCb);
+bool GetEncodingBlobFromValue(napi_env env, napi_value object,
+                              CfEncodingBlob **encodingBlob);
+bool GetCertChainFromValue(napi_env env, napi_value object,
+                           HcfCertChainData **certChainData);
+bool CertCheckArgsCount(napi_env env, size_t argc, size_t expectedCount,
+                        bool isSync);
+AsyncType GetAsyncType(napi_env env, size_t argc, size_t maxCount,
+                       napi_value arg);
 napi_value CertGetResourceName(napi_env env, const char *name);
 napi_value GenerateArrayBuffer(napi_env env, uint8_t *data, uint32_t size);
 napi_value CertNapiGetNull(napi_env env);
 napi_value ConvertArrayToNapiValue(napi_env env, CfArray *array);
-napi_value ConvertEncodingBlobToNapiValue(napi_env env, CfEncodingBlob *encodingBlob);
-napi_value CertGenerateBusinessError(napi_env env, int32_t errCode, const char *errMsg);
+napi_value ConvertEncodingBlobToNapiValue(napi_env env,
+                                          CfEncodingBlob *encodingBlob);
+napi_value CertGenerateBusinessError(napi_env env, int32_t errCode,
+                                     const char *errMsg);
 napi_value ConvertBlobToNapiValue(napi_env env, const CfBlob *blob);
 napi_value ConvertBlobToBigIntWords(napi_env env, const CfBlob &blob);
 napi_value ConvertBlobToInt64(napi_env env, const CfBlob &blob);
 napi_value ConvertArrayStringToNapiValue(napi_env env, CfArray *array);
-bool ConvertBlobToEncodingBlob(const CfBlob &blob, CfEncodingBlob *encodingBlob);
-}  // namespace CertFramework
-}  // namespace OHOS
+bool ConvertBlobToEncodingBlob(const CfBlob &blob,
+                               CfEncodingBlob *encodingBlob);
+} // namespace CertFramework
+} // namespace OHOS
 #endif

@@ -17,15 +17,15 @@
 #define MAPLE_IR_INCLUDE_CFG_PRIMITIVE_TYPES_H
 
 namespace maple {
-uint8 GetPointerSize();  // Circular include dependency with mir_type.h
+uint8 GetPointerSize(); // Circular include dependency with mir_type.h
 
 // Declaration of enum PrimType
 #define LOAD_ALGO_PRIMARY_TYPE
 enum PrimType {
-    PTY_begin,  // PrimType begin
+  PTY_begin, // PrimType begin
 #define PRIMTYPE(P) PTY_##P,
 #include "prim_types.def"
-    PTY_end,  // PrimType end
+  PTY_end, // PrimType end
 #undef PRIMTYPE
 };
 
@@ -34,100 +34,71 @@ constexpr PrimType kPtyInvalid = PTY_begin;
 constexpr PrimType kPtyDerived = PTY_end;
 
 struct PrimitiveTypeProperty {
-    PrimType type;
+  PrimType type;
 
-    PrimitiveTypeProperty(PrimType type, bool isInteger, bool isUnsigned, bool isAddress, bool isFloat, bool isPointer,
-                          bool isSimple, bool isDynamic, bool isDynamicAny, bool isDynamicNone, bool isVector)
-        : type(type),
-          isInteger(isInteger),
-          isUnsigned(isUnsigned),
-          isAddress(isAddress),
-          isFloat(isFloat),
-          isPointer(isPointer),
-          isSimple(isSimple),
-          isDynamic(isDynamic),
-          isDynamicAny(isDynamicAny),
-          isDynamicNone(isDynamicNone),
-          isVector(isVector)
-    {
-    }
+  PrimitiveTypeProperty(PrimType type, bool isInteger, bool isUnsigned,
+                        bool isAddress, bool isFloat, bool isPointer,
+                        bool isSimple, bool isDynamic, bool isDynamicAny,
+                        bool isDynamicNone, bool isVector)
+      : type(type), isInteger(isInteger), isUnsigned(isUnsigned),
+        isAddress(isAddress), isFloat(isFloat), isPointer(isPointer),
+        isSimple(isSimple), isDynamic(isDynamic), isDynamicAny(isDynamicAny),
+        isDynamicNone(isDynamicNone), isVector(isVector) {}
 
-    bool IsInteger() const
-    {
-        return isInteger;
-    }
-    bool IsUnsigned() const
-    {
-        return isUnsigned;
-    }
+  bool IsInteger() const { return isInteger; }
+  bool IsUnsigned() const { return isUnsigned; }
 
-    bool IsAddress() const
-    {
-        if (type == PTY_u64 || type == PTY_u32) {
-            if ((type == PTY_u64 && GetPointerSize() == 8) || // PTY_u64 with 8 byte pointer
-                (type == PTY_u32 && GetPointerSize() == 4)) { // PTY_u32 with 4 byte pointer
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return isAddress;
-        }
+  bool IsAddress() const {
+    if (type == PTY_u64 || type == PTY_u32) {
+      if ((type == PTY_u64 &&
+           GetPointerSize() == 8) || // PTY_u64 with 8 byte pointer
+          (type == PTY_u32 &&
+           GetPointerSize() == 4)) { // PTY_u32 with 4 byte pointer
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      return isAddress;
     }
+  }
 
-    bool IsFloat() const
-    {
-        return isFloat;
-    }
+  bool IsFloat() const { return isFloat; }
 
-    bool IsPointer() const
-    {
-        if (type == PTY_u64 || type == PTY_u32) {
-            if ((type == PTY_u64 && GetPointerSize() == 8) || // PTY_u64 with 8 byte pointer
-                (type == PTY_u32 && GetPointerSize() == 4)) { // PTY_u32 with 4 byte pointer
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return isPointer;
-        }
+  bool IsPointer() const {
+    if (type == PTY_u64 || type == PTY_u32) {
+      if ((type == PTY_u64 &&
+           GetPointerSize() == 8) || // PTY_u64 with 8 byte pointer
+          (type == PTY_u32 &&
+           GetPointerSize() == 4)) { // PTY_u32 with 4 byte pointer
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      return isPointer;
     }
+  }
 
-    bool IsSimple() const
-    {
-        return isSimple;
-    }
-    bool IsDynamic() const
-    {
-        return isDynamic;
-    }
-    bool IsDynamicAny() const
-    {
-        return isDynamicAny;
-    }
-    bool IsDynamicNone() const
-    {
-        return isDynamicNone;
-    }
-    bool IsVector() const
-    {
-        return isVector;
-    }
+  bool IsSimple() const { return isSimple; }
+  bool IsDynamic() const { return isDynamic; }
+  bool IsDynamicAny() const { return isDynamicAny; }
+  bool IsDynamicNone() const { return isDynamicNone; }
+  bool IsVector() const { return isVector; }
 
 private:
-    bool isInteger;
-    bool isUnsigned;
-    bool isAddress;
-    bool isFloat;
-    bool isPointer;
-    bool isSimple;
-    bool isDynamic;
-    bool isDynamicAny;
-    bool isDynamicNone;
-    bool isVector;
+  bool isInteger;
+  bool isUnsigned;
+  bool isAddress;
+  bool isFloat;
+  bool isPointer;
+  bool isSimple;
+  bool isDynamic;
+  bool isDynamicAny;
+  bool isDynamicNone;
+  bool isVector;
 };
 
 const PrimitiveTypeProperty &GetPrimitiveTypeProperty(PrimType pType);
-}  // namespace maple
-#endif  // MAPLE_IR_INCLUDE_CFG_PRIMITIVE_TYPES_H
+} // namespace maple
+#endif // MAPLE_IR_INCLUDE_CFG_PRIMITIVE_TYPES_H

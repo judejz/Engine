@@ -18,48 +18,47 @@
 namespace OHOS {
 namespace Media {
 
-AVBufferQueueConsumerImpl::AVBufferQueueConsumerImpl(std::shared_ptr<AVBufferQueueImpl>& bufferQueue)
-    : AVBufferQueueConsumer(), bufferQueue_(bufferQueue) {
+AVBufferQueueConsumerImpl::AVBufferQueueConsumerImpl(
+    std::shared_ptr<AVBufferQueueImpl> &bufferQueue)
+    : AVBufferQueueConsumer(), bufferQueue_(bufferQueue) {}
+
+uint32_t AVBufferQueueConsumerImpl::GetQueueSize() {
+  return bufferQueue_->GetQueueSize();
 }
 
-uint32_t AVBufferQueueConsumerImpl::GetQueueSize()
-{
-    return bufferQueue_->GetQueueSize();
+Status AVBufferQueueConsumerImpl::SetQueueSize(uint32_t size) {
+  return bufferQueue_->SetQueueSize(size);
 }
 
-Status AVBufferQueueConsumerImpl::SetQueueSize(uint32_t size)
-{
-    return bufferQueue_->SetQueueSize(size);
+bool AVBufferQueueConsumerImpl::IsBufferInQueue(
+    const std::shared_ptr<AVBuffer> &buffer) {
+  return bufferQueue_->IsBufferInQueue(buffer);
 }
 
-bool AVBufferQueueConsumerImpl::IsBufferInQueue(const std::shared_ptr<AVBuffer>& buffer)
-{
-    return bufferQueue_->IsBufferInQueue(buffer);
+Status
+AVBufferQueueConsumerImpl::AcquireBuffer(std::shared_ptr<AVBuffer> &buffer) {
+  return bufferQueue_->AcquireBuffer(buffer);
 }
 
-Status AVBufferQueueConsumerImpl::AcquireBuffer(std::shared_ptr<AVBuffer>& buffer)
-{
-    return bufferQueue_->AcquireBuffer(buffer);
+Status AVBufferQueueConsumerImpl::ReleaseBuffer(
+    const std::shared_ptr<AVBuffer> &buffer) {
+  return bufferQueue_->ReleaseBuffer(buffer);
 }
 
-Status AVBufferQueueConsumerImpl::ReleaseBuffer(const std::shared_ptr<AVBuffer>& buffer)
-{
-    return bufferQueue_->ReleaseBuffer(buffer);
+Status
+AVBufferQueueConsumerImpl::AttachBuffer(std::shared_ptr<AVBuffer> &buffer,
+                                        bool isFilled) {
+  return bufferQueue_->AttachBuffer(buffer, isFilled);
 }
 
-Status AVBufferQueueConsumerImpl::AttachBuffer(std::shared_ptr<AVBuffer>& buffer, bool isFilled)
-{
-    return bufferQueue_->AttachBuffer(buffer, isFilled);
+Status AVBufferQueueConsumerImpl::DetachBuffer(
+    const std::shared_ptr<AVBuffer> &buffer) {
+  return bufferQueue_->DetachBuffer(buffer);
 }
 
-Status AVBufferQueueConsumerImpl::DetachBuffer(const std::shared_ptr<AVBuffer>& buffer)
-{
-    return bufferQueue_->DetachBuffer(buffer);
-}
-
-Status AVBufferQueueConsumerImpl::SetBufferAvailableListener(sptr<IConsumerListener>& listener)
-{
-    return bufferQueue_->SetConsumerListener(listener);
+Status AVBufferQueueConsumerImpl::SetBufferAvailableListener(
+    sptr<IConsumerListener> &listener) {
+  return bufferQueue_->SetConsumerListener(listener);
 }
 
 } // namespace Media

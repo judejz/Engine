@@ -22,18 +22,18 @@
 namespace panda::ecmascript::containers {
 class ContainersDeque : public base::BuiltinsBase {
 public:
-    static JSTaggedValue DequeConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue DequeConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue InsertFront(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue InsertEnd(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetFirst(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetLast(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue PopFirst(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue PopLast(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetSize(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue InsertFront(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue InsertEnd(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetFirst(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLast(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue PopFirst(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue PopLast(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetSize(EcmaRuntimeCallInfo *argv);
 };
 } // namespace panda::ecmascript::containers
 #endif // ECMASCRIPT_CONTAINERS_CONTAINERS_DEQUE_H

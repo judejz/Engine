@@ -18,38 +18,34 @@
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
-std::string TlsUtilsTest::ChangeToFile(const std::string_view fileName)
-{
-    std::ifstream file;
-    file.open(fileName);
-    std::stringstream ss;
-    ss << file.rdbuf();
-    std::string infos = ss.str();
-    file.close();
-    return infos;
+std::string TlsUtilsTest::ChangeToFile(const std::string_view fileName) {
+  std::ifstream file;
+  file.open(fileName);
+  std::stringstream ss;
+  ss << file.rdbuf();
+  std::string infos = ss.str();
+  file.close();
+  return infos;
 }
 
-std::string TlsUtilsTest::GetIp(std::string ip)
-{
-    return ip.substr(0, ip.length() - 1);
+std::string TlsUtilsTest::GetIp(std::string ip) {
+  return ip.substr(0, ip.length() - 1);
 }
 
-bool TlsUtilsTest::CheckCaFileExistence(const char *function)
-{
-    if (access(CA_DER.data(), 0)) {
-        std::cout << "CA file does not exist! (" << function << ")";
-        return false;
-    }
-    return true;
+bool TlsUtilsTest::CheckCaFileExistence(const char *function) {
+  if (access(CA_DER.data(), 0)) {
+    std::cout << "CA file does not exist! (" << function << ")";
+    return false;
+  }
+  return true;
 }
 
-bool TlsUtilsTest::CheckCaPathChainExistence(const char *function)
-{
-    if (access(CA_PATH_CHAIN.data(), 0)) {
-        std::cout << "CA file does not exist! (" << function << ")";
-        return false;
-    }
-    return true;
+bool TlsUtilsTest::CheckCaPathChainExistence(const char *function) {
+  if (access(CA_PATH_CHAIN.data(), 0)) {
+    std::cout << "CA file does not exist! (" << function << ")";
+    return false;
+  }
+  return true;
 }
 } // namespace TlsSocket
 } // namespace NetStack

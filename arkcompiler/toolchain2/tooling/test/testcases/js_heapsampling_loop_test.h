@@ -21,101 +21,115 @@
 namespace panda::ecmascript::tooling::test {
 class JsHeapSamplingLoopTest : public TestActions {
 public:
-    JsHeapSamplingLoopTest()
-    {
-        testAction = {
-            {SocketAction::SEND, "enable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "runtime-enable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "run"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            // load common_func.js
-            {SocketAction::RECV, "Debugger.scriptParsed", ActionRule::STRING_CONTAIN},
-            // break on start
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
-            {SocketAction::SEND, "heapprofiler-enable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "sampling"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            // set breakpoint
-            {SocketAction::SEND, "b " DEBUGGER_JS_DIR "common_func.js 64"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::SEND, "b " DEBUGGER_JS_DIR "common_func.js 65"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            // hit breakpoint after resume first time
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
-            {SocketAction::SEND, "sampling-stop"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
-                [this](auto recv, auto, auto) -> bool { return RecvHeapsamlingInfo(recv); }},
+  JsHeapSamplingLoopTest() {
+    testAction = {
+        {SocketAction::SEND, "enable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "runtime-enable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "run"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        // load common_func.js
+        {SocketAction::RECV, "Debugger.scriptParsed",
+         ActionRule::STRING_CONTAIN},
+        // break on start
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        {SocketAction::SEND, "heapprofiler-enable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "sampling"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        // set breakpoint
+        {SocketAction::SEND, "b " DEBUGGER_JS_DIR "common_func.js 64"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::SEND, "b " DEBUGGER_JS_DIR "common_func.js 65"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        // hit breakpoint after resume first time
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        {SocketAction::SEND, "sampling-stop"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         [this](auto recv, auto, auto) -> bool {
+           return RecvHeapsamlingInfo(recv);
+         }},
 
-            {SocketAction::SEND, "sampling"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            // hit breakpoint after resume second time
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
-            {SocketAction::SEND, "sampling-stop"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
-                [this](auto recv, auto, auto) -> bool { return RecvHeapsamlingInfo(recv); }},
+        {SocketAction::SEND, "sampling"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        // hit breakpoint after resume second time
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        {SocketAction::SEND, "sampling-stop"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         [this](auto recv, auto, auto) -> bool {
+           return RecvHeapsamlingInfo(recv);
+         }},
 
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        {SocketAction::RECV, "Debugger.paused", ActionRule::STRING_CONTAIN},
 
-            {SocketAction::SEND, "heapprofiler-disable"},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-            // reply success and run
-            {SocketAction::SEND, "success"},
-            {SocketAction::SEND, "resume"},
-            {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
-            {SocketAction::RECV, "", ActionRule::CUSTOM_RULE, MatchRule::replySuccess},
-        };
+        {SocketAction::SEND, "heapprofiler-disable"},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+        // reply success and run
+        {SocketAction::SEND, "success"},
+        {SocketAction::SEND, "resume"},
+        {SocketAction::RECV, "Debugger.resumed", ActionRule::STRING_CONTAIN},
+        {SocketAction::RECV, "", ActionRule::CUSTOM_RULE,
+         MatchRule::replySuccess},
+    };
+  }
+
+  bool RecvHeapsamlingInfo(std::string recv) {
+    std::unique_ptr<PtJson> json = PtJson::Parse(recv);
+    int id = 0;
+    Result ret = json->GetInt("id", &id);
+    if (ret != Result::SUCCESS) {
+      return false;
     }
 
-    bool RecvHeapsamlingInfo(std::string recv)
-    {
-        std::unique_ptr<PtJson> json = PtJson::Parse(recv);
-        int id = 0;
-        Result ret = json->GetInt("id", &id);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-
-        std::unique_ptr<PtJson> result = nullptr;
-        ret = json->GetObject("result", &result);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-
-        std::unique_ptr<PtJson> profile = nullptr;
-        ret = result->GetObject("profile", &profile);
-        if (ret != Result::SUCCESS) {
-            return false;
-        }
-        return true;
+    std::unique_ptr<PtJson> result = nullptr;
+    ret = json->GetObject("result", &result);
+    if (ret != Result::SUCCESS) {
+      return false;
     }
 
-    std::pair<std::string, std::string> GetEntryPoint() override
-    {
-        return {pandaFile_, entryPoint_};
+    std::unique_ptr<PtJson> profile = nullptr;
+    ret = result->GetObject("profile", &profile);
+    if (ret != Result::SUCCESS) {
+      return false;
     }
-    ~JsHeapSamplingLoopTest() = default;
+    return true;
+  }
+
+  std::pair<std::string, std::string> GetEntryPoint() override {
+    return {pandaFile_, entryPoint_};
+  }
+  ~JsHeapSamplingLoopTest() = default;
 
 private:
-    std::string pandaFile_ = DEBUGGER_ABC_DIR "common_func.abc";
-    std::string sourceFile_ = DEBUGGER_JS_DIR "common_func.js";
-    std::string entryPoint_ = "_GLOBAL::func_main_0";
+  std::string pandaFile_ = DEBUGGER_ABC_DIR "common_func.abc";
+  std::string sourceFile_ = DEBUGGER_JS_DIR "common_func.js";
+  std::string entryPoint_ = "_GLOBAL::func_main_0";
 };
 
-std::unique_ptr<TestActions> GetJsHeapSamplingLoopTest()
-{
-    return std::make_unique<JsHeapSamplingLoopTest>();
+std::unique_ptr<TestActions> GetJsHeapSamplingLoopTest() {
+  return std::make_unique<JsHeapSamplingLoopTest>();
 }
 } // namespace panda::ecmascript::tooling::test
 

@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SIDE_BAR_CONTAINER_COMPONENT_H
 
 #include "base/geometry/dimension.h"
-#include "core/components/stack/stack_component.h"
 #include "core/components/declaration/side_bar/side_bar_declaration.h"
+#include "core/components/stack/stack_component.h"
 #include "core/components_v2/common/common_def.h"
 
 namespace OHOS::Ace {
@@ -31,6 +31,7 @@ enum class SideStatus {
 
 class ACE_EXPORT SideBarContainerComponent : public StackComponent {
     DECLARE_ACE_TYPE(SideBarContainerComponent, StackComponent);
+
 public:
     ACE_DEFINE_COMPONENT_EVENT(OnChange, void(bool));
 
@@ -161,7 +162,7 @@ public:
     {
         sideBarPosition_ = sideBarPosition;
     }
-    
+
     SideBarPosition GetSideBarPositon() const
     {
         return sideBarPosition_;

@@ -16,8 +16,10 @@
 #ifndef FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_DISPLAY_INFO_JNI_H
 #define FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_DISPLAY_INFO_JNI_H
 
-#include "jni.h"
 #include <memory>
+
+#include "jni.h"
+
 #include "base/utils/noncopyable.h"
 
 namespace OHOS::Ace::Platform {

@@ -17,43 +17,38 @@
 
 namespace DistributedDB {
 
-OpType CloudForcePullStrategy::TagSyncDataStatus(bool existInLocal, bool isCloudWin, const LogInfo &localInfo,
-    const LogInfo &cloudInfo)
-{
-    if (CloudStorageUtils::IsDataLocked(localInfo.status)) {
-        return OpType::LOCKED_NOT_HANDLE;
+OpType CloudForcePullStrategy::TagSyncDataStatus(bool existInLocal,
+                                                 bool isCloudWin,
+                                                 const LogInfo &localInfo,
+                                                 const LogInfo &cloudInfo) {
+  if (CloudStorageUtils::IsDataLocked(localInfo.status)) {
+    return OpType::LOCKED_NOT_HANDLE;
+  }
+  if (existInLocal) {
+    if (IsIgnoreUpdate(localInfo)) {
+      return OpType::NOT_HANDLE;
     }
-    if (existInLocal) {
-        if (IsIgnoreUpdate(localInfo)) {
-            return OpType::NOT_HANDLE;
-        }
-        if (!IsDelete(localInfo) && IsDelete(cloudInfo)) {
-            return OpType::DELETE;
-        } else if (IsDelete(cloudInfo)) {
-            return OpType::UPDATE_TIMESTAMP;
-        }
-        if (IsDelete(localInfo)) {
-            return OpType::INSERT;
-        }
-        return TagUpdateLocal(cloudInfo, localInfo);
+    if (!IsDelete(localInfo) && IsDelete(cloudInfo)) {
+      return OpType::DELETE;
+    } else if (IsDelete(cloudInfo)) {
+      return OpType::UPDATE_TIMESTAMP;
     }
-    bool gidEmpty = localInfo.cloudGid.empty();
-    if (IsDelete(cloudInfo)) {
-        return gidEmpty ? OpType::NOT_HANDLE : OpType::DELETE;
-    }
-    if (gidEmpty) {
-        return OpType::INSERT;
+    if (IsDelete(localInfo)) {
+      return OpType::INSERT;
     }
     return TagUpdateLocal(cloudInfo, localInfo);
+  }
+  bool gidEmpty = localInfo.cloudGid.empty();
+  if (IsDelete(cloudInfo)) {
+    return gidEmpty ? OpType::NOT_HANDLE : OpType::DELETE;
+  }
+  if (gidEmpty) {
+    return OpType::INSERT;
+  }
+  return TagUpdateLocal(cloudInfo, localInfo);
 }
 
-bool CloudForcePullStrategy::JudgeUpdateCursor()
-{
-    return true;
-}
+bool CloudForcePullStrategy::JudgeUpdateCursor() { return true; }
 
-bool CloudForcePullStrategy::JudgeUpload()
-{
-    return false;
-}
-}
+bool CloudForcePullStrategy::JudgeUpload() { return false; }
+} // namespace DistributedDB

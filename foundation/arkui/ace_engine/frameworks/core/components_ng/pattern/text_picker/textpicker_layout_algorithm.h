@@ -18,8 +18,8 @@
 
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/layout/layout_wrapper.h"
-#include "core/components_ng/pattern/text_picker/textpicker_pattern.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_algorithm.h"
+#include "core/components_ng/pattern/text_picker/textpicker_pattern.h"
 
 namespace OHOS::Ace::NG {
 
@@ -78,8 +78,8 @@ private:
     const Dimension AdjustFontSizeScale(const Dimension& fontSizeValue, double fontScale);
     bool NeedAdaptForAging();
     float ReCalcItemHeightScale(const Dimension& userSetHeight, bool isDividerSpacing = true);
-    void InitGradient(const float& gradientPercent, const RefPtr<FrameNode> stackNode,
-        const RefPtr<FrameNode> columnNode);
+    void InitGradient(
+        const float& gradientPercent, const RefPtr<FrameNode> stackNode, const RefPtr<FrameNode> columnNode);
 
     ACE_DISALLOW_COPY_AND_MOVE(TextPickerLayoutAlgorithm);
 };

@@ -14,27 +14,25 @@
  */
 
 #include "core/components_v2/inspector/list_item_group_composed_element.h"
+
 #include "base/log/dump_log.h"
 #include "core/components_v2/inspector/utils.h"
 
 namespace OHOS::Ace::V2 {
 
 namespace {
-const std::unordered_map<std::string, std::function<std::string(const ListItemGroupComposedElement&)>>
-    CREATE_JSON_MAP {
+const std::unordered_map<std::string, std::function<std::string(const ListItemGroupComposedElement&)>> CREATE_JSON_MAP {
     { "space", [](const ListItemGroupComposedElement& inspector) { return inspector.GetSpace(); } }
 };
 const std::unordered_map<std::string, std::function<std::unique_ptr<JsonValue>(const ListItemGroupComposedElement&)>>
-    CREATE_JSON_JSON_VALUE_MAP {
-    { "divider", [](const ListItemGroupComposedElement& inspector) { return inspector.GetDivider(); } }
-};
+    CREATE_JSON_JSON_VALUE_MAP { { "divider",
+        [](const ListItemGroupComposedElement& inspector) { return inspector.GetDivider(); } } };
 } // namespace
 
 void ListItemGroupComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("space: ").append(GetSpace()));
+    DumpLog::GetInstance().AddDesc(std::string("space: ").append(GetSpace()));
 }
 
 std::string ListItemGroupComposedElement::GetSpace() const
@@ -64,8 +62,7 @@ std::unique_ptr<JsonValue> ListItemGroupComposedElement::GetDivider() const
             LOGE("list render node is null when try get divider for list inspector");
             break;
         }
-        auto listItemGroupComponent =
-            AceType::DynamicCast<ListItemGroupComponent>(renderListItemGroup->GetComponent());
+        auto listItemGroupComponent = AceType::DynamicCast<ListItemGroupComponent>(renderListItemGroup->GetComponent());
         if (!listItemGroupComponent) {
             LOGE("list component is null when try get divider for list inspector");
             break;

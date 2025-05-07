@@ -17,8 +17,8 @@
 #define FRAMEWORKS_KITS_JS_COMMON_INCLUDE_IMAGE_PACKER_MDK_KITS_H
 
 #include "common_utils.h"
-#include "image_packer_napi.h"
 #include "image_packer_mdk.h"
+#include "image_packer_napi.h"
 
 namespace OHOS {
 namespace Media {
@@ -27,23 +27,23 @@ extern "C" {
 #endif
 
 struct ImagePackerArgs {
-    napi_env inEnv;
-    ImagePackerNapi* inNapi;
-    int32_t inNum0 = -1;
-    napi_value inVal;
-    ImagePacker_Opts* inOpts;
-    uint8_t* outData;
-    size_t* dataSize;
-    napi_value* outVal;
+  napi_env inEnv;
+  ImagePackerNapi *inNapi;
+  int32_t inNum0 = -1;
+  napi_value inVal;
+  ImagePacker_Opts *inOpts;
+  uint8_t *outData;
+  size_t *dataSize;
+  napi_value *outVal;
 };
 
 enum {
-    ENV_FUNC_IMAGEPACKER_CREATE,
-    CTX_FUNC_IMAGEPACKER_PACKTODATA,
-    CTX_FUNC_IMAGEPACKER_PACKTOFILE,
+  ENV_FUNC_IMAGEPACKER_CREATE,
+  CTX_FUNC_IMAGEPACKER_PACKTODATA,
+  CTX_FUNC_IMAGEPACKER_PACKTOFILE,
 };
-ImagePackerNapi* ImagePackerNapi_Unwrap(napi_env env, napi_value value);
-int32_t ImagePackerNativeCall(int32_t mode, struct ImagePackerArgs* args);
+ImagePackerNapi *ImagePackerNapi_Unwrap(napi_env env, napi_value value);
+int32_t ImagePackerNativeCall(int32_t mode, struct ImagePackerArgs *args);
 #ifdef __cplusplus
 };
 #endif

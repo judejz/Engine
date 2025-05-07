@@ -52,8 +52,8 @@ void RosenRenderRating::Paint(RenderContext& context, const Offset& offset)
         RequestFocusAnimation(animationOffset + GetGlobalOffset(), Size(focusRadius, focusRadius), focusRadius);
     }
 
-    if ((IsTablet() || IsPhone()) && !isIndicator_ && operationEvent_ == OperationEvent::RATING_KEY_EVENT &&
-        pipeline && pipeline->GetIsTabKeyPressed()) {
+    if ((IsTablet() || IsPhone()) && !isIndicator_ && operationEvent_ == OperationEvent::RATING_KEY_EVENT && pipeline &&
+        pipeline->GetIsTabKeyPressed()) {
         Offset animationOffset = starOffset + Offset(offsetDeltaX, offsetDeltaY);
         PaintFocusForTABLET(
             animationOffset, focusBorderRadius_.Value(), Size(singleWidth_, ratingSize_.Height()), context);
@@ -166,16 +166,15 @@ void RosenRenderRating::PaintImageArea(RenderContext& context, const RefPtr<Rend
     canvas->restore();
 }
 #else
-void RosenRenderRating::PaintImageArea(RenderContext& context, const RefPtr<RenderImage>& renderImage,
-    RSCanvas* canvas, const ImageAreaProperties& properties)
+void RosenRenderRating::PaintImageArea(RenderContext& context, const RefPtr<RenderImage>& renderImage, RSCanvas* canvas,
+    const ImageAreaProperties& properties)
 {
     canvas->Save();
     auto clipOffset = properties.clipOffset;
     auto drawOffset = properties.drawOffset;
     auto imageAreaSize = properties.imageAreaSize;
-    canvas->ClipRect(
-        RSRect{clipOffset.GetX(), clipOffset.GetY(), clipOffset.GetX() + imageAreaSize.Width(),
-            clipOffset.GetY() + imageAreaSize.Height()},
+    canvas->ClipRect(RSRect { clipOffset.GetX(), clipOffset.GetY(), clipOffset.GetX() + imageAreaSize.Width(),
+                         clipOffset.GetY() + imageAreaSize.Height() },
         RSClipOp::INTERSECT, true);
     for (int i = 0; i < properties.repeatNum; ++i) {
         renderImage->SetAdaptiveFrameRectFlag(false);
@@ -209,8 +208,7 @@ void RosenRenderRating::PaintFocus(
     filter.SetMaskFilter(RSMaskFilter::CreateBlurMaskFilter(RSBlurType::SOLID, 1.0));
     brush.SetFilter(filter);
 
-    RSRoundRect rRect(
-        RSRect(0, 0, boardSize.Width(), boardSize.Height()), rRectRadius, rRectRadius);
+    RSRoundRect rRect(RSRect(0, 0, boardSize.Width(), boardSize.Height()), rRectRadius, rRectRadius);
     rRect.Offset(offset.GetX(), offset.GetY());
     canvas->AttachBrush(brush);
     canvas->DrawRoundRect(rRect);
@@ -241,8 +239,7 @@ void RosenRenderRating::PaintFocusForTABLET(
     pen.SetColor(FOCUS_BORDER_COLOR);
     pen.SetWidth(NormalizeToPx(FOCUS_BORDER_PADDING));
     pen.SetAntiAlias(true);
-    RSRoundRect rRect(
-        RSRect(0, 0, boardSize.Width(), boardSize.Height()), rRectRadius, rRectRadius);
+    RSRoundRect rRect(RSRect(0, 0, boardSize.Width(), boardSize.Height()), rRectRadius, rRectRadius);
     rRect.Offset(offset.GetX(), offset.GetY());
     canvas->AttachPen(pen);
     canvas->DrawRoundRect(rRect);
@@ -263,8 +260,10 @@ void RosenRenderRating::PaintPress(
     if (pipelineContext) {
         dipScale = pipelineContext->GetDipScale();
     }
-    RosenUniversalPainter::DrawRRectBackground(canvas, RRect::MakeRRect(Rect(offset.GetX(), offset.GetY(),
-        boardSize.Width(), boardSize.Height()), Radius(rRectRadius)), PRESS_COLOR, dipScale);
+    RosenUniversalPainter::DrawRRectBackground(canvas,
+        RRect::MakeRRect(
+            Rect(offset.GetX(), offset.GetY(), boardSize.Width(), boardSize.Height()), Radius(rRectRadius)),
+        PRESS_COLOR, dipScale);
 }
 
 } // namespace OHOS::Ace

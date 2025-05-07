@@ -16,28 +16,28 @@
 #ifndef AUDIO_VOLUME_CHANGE_UNIT_TEST_H
 #define AUDIO_VOLUME_CHANGE_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "audio_system_manager.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioVolumeChangeUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
-    static void WaitForCallback();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
+  static void WaitForCallback();
 };
 class ApplicationCallback : public VolumeKeyEventCallback {
 public:
-    explicit ApplicationCallback(const std::string &testCaseName);
-    ~ApplicationCallback() = default;
+  explicit ApplicationCallback(const std::string &testCaseName);
+  ~ApplicationCallback() = default;
 
-    void OnVolumeKeyEvent(VolumeEvent volumeEvent) override;
+  void OnVolumeKeyEvent(VolumeEvent volumeEvent) override;
 
 private:
-    std::string testCaseName_;
+  std::string testCaseName_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

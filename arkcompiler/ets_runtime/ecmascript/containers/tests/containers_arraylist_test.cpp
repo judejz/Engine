@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-
 #include "ecmascript/containers/containers_arraylist.h"
 #include "ecmascript/containers/containers_private.h"
+#include "ecmascript/containers/tests/containers_test_helper.h"
 #include "ecmascript/ecma_runtime_call_info.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/js_api/js_api_arraylist.h"
@@ -25,7 +25,6 @@
 #include "ecmascript/js_thread.h"
 #include "ecmascript/object_factory.h"
 #include "ecmascript/tests/test_helper.h"
-#include "ecmascript/containers/tests/containers_test_helper.h"
 
 using namespace panda::ecmascript;
 using namespace panda::ecmascript::containers;
@@ -33,378 +32,390 @@ using namespace panda::ecmascript::containers;
 namespace panda::test {
 class ContainersArrayListTest : public testing::Test {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-    }
+  static void SetUpTestCase() { GTEST_LOG_(INFO) << "SetUpTestCase"; }
 
-    static void TearDownTestCase()
-    {
-        GTEST_LOG_(INFO) << "TearDownCase";
-    }
+  static void TearDownTestCase() { GTEST_LOG_(INFO) << "TearDownCase"; }
 
-    void SetUp() override
-    {
-        TestHelper::CreateEcmaVMWithScope(instance, thread, scope);
-    }
+  void SetUp() override {
+    TestHelper::CreateEcmaVMWithScope(instance, thread, scope);
+  }
 
-    void TearDown() override
-    {
-        TestHelper::DestroyEcmaVMWithScope(instance, scope);
-    }
+  void TearDown() override {
+    TestHelper::DestroyEcmaVMWithScope(instance, scope);
+  }
 
-    EcmaVM *instance {nullptr};
-    EcmaHandleScope *scope {nullptr};
-    JSThread *thread {nullptr};
+  EcmaVM *instance{nullptr};
+  EcmaHandleScope *scope{nullptr};
+  JSThread *thread{nullptr};
 
-    class TestClass : public base::BuiltinsBase {
-    public:
-        static JSTaggedValue TestForEachFunc(EcmaRuntimeCallInfo *argv)
-        {
-            JSHandle<JSTaggedValue> value = GetCallArg(argv, 0);
-            JSHandle<JSTaggedValue> arrayList = GetCallArg(argv, 1);
-            if (!arrayList->IsUndefined()) {
-                if (value->IsNumber()) {
-                    TaggedArray *elements = TaggedArray::Cast(JSAPIArrayList::Cast(arrayList.GetTaggedValue().
-                                            GetTaggedObject())->GetElements().GetTaggedObject());
-                    JSTaggedValue result = elements->Get(value->GetInt());
-                    EXPECT_EQ(result, value.GetTaggedValue());
-                }
-            }
-            return JSTaggedValue::True();
+  class TestClass : public base::BuiltinsBase {
+  public:
+    static JSTaggedValue TestForEachFunc(EcmaRuntimeCallInfo *argv) {
+      JSHandle<JSTaggedValue> value = GetCallArg(argv, 0);
+      JSHandle<JSTaggedValue> arrayList = GetCallArg(argv, 1);
+      if (!arrayList->IsUndefined()) {
+        if (value->IsNumber()) {
+          TaggedArray *elements = TaggedArray::Cast(
+              JSAPIArrayList::Cast(arrayList.GetTaggedValue().GetTaggedObject())
+                  ->GetElements()
+                  .GetTaggedObject());
+          JSTaggedValue result = elements->Get(value->GetInt());
+          EXPECT_EQ(result, value.GetTaggedValue());
         }
-    };
+      }
+      return JSTaggedValue::True();
+    }
+  };
+
 protected:
-    JSTaggedValue InitializeArrayListConstructor()
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-        JSHandle<JSTaggedValue> globalObject = env->GetJSGlobalObject();
-        JSHandle<JSTaggedValue> key(factory->NewFromASCII("ArkPrivate"));
-        JSHandle<JSTaggedValue> value =
-            JSObject::GetProperty(thread, JSHandle<JSTaggedValue>(globalObject), key).GetValue();
-        auto objCallInfo =
-            TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 6); // 6 means the value
-        objCallInfo->SetFunction(JSTaggedValue::Undefined());
-        objCallInfo->SetThis(value.GetTaggedValue());
-        objCallInfo->SetCallArg(
-            0, JSTaggedValue(static_cast<int>(ContainerTag::ArrayList))); // 0 means the argument
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, objCallInfo);
-        JSTaggedValue result = ContainersPrivate::Load(objCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
+  JSTaggedValue InitializeArrayListConstructor() {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+    JSHandle<JSTaggedValue> globalObject = env->GetJSGlobalObject();
+    JSHandle<JSTaggedValue> key(factory->NewFromASCII("ArkPrivate"));
+    JSHandle<JSTaggedValue> value =
+        JSObject::GetProperty(thread, JSHandle<JSTaggedValue>(globalObject),
+                              key)
+            .GetValue();
+    auto objCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 6); // 6 means the value
+    objCallInfo->SetFunction(JSTaggedValue::Undefined());
+    objCallInfo->SetThis(value.GetTaggedValue());
+    objCallInfo->SetCallArg(
+        0, JSTaggedValue(static_cast<int>(
+               ContainerTag::ArrayList))); // 0 means the argument
+    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, objCallInfo);
+    JSTaggedValue result = ContainersPrivate::Load(objCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
 
-        return result;
-    }
+    return result;
+  }
 
-    JSHandle<JSAPIArrayList> CreateJSAPIArrayList()
-    {
-        JSHandle<JSFunction> newTarget(thread, InitializeArrayListConstructor());
-        auto objCallInfo =
-            TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4); // 4 means the value
-        objCallInfo->SetFunction(newTarget.GetTaggedValue());
-        objCallInfo->SetNewTarget(newTarget.GetTaggedValue());
-        objCallInfo->SetThis(JSTaggedValue::Undefined());
-
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, objCallInfo);
-        JSTaggedValue result = ContainersArrayList::ArrayListConstructor(objCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        JSHandle<JSAPIArrayList> ArrayList(thread, result);
-        return ArrayList;
-    }
-
-    JSTaggedValue ArrayListAdd(JSHandle<JSAPIArrayList> arrayList, JSTaggedValue value)
-    {
-        auto callInfo =
-            TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 6); // 4 means the value
-        callInfo->SetFunction(JSTaggedValue::Undefined());
-        callInfo->SetThis(arrayList.GetTaggedValue());
-        callInfo->SetCallArg(0, value);
-
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
-        JSTaggedValue result = ContainersArrayList::Add(callInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        return result;
-    }
-
-    JSTaggedValue ArrayListRemoveByRange(JSHandle<JSAPIArrayList> arrayList, JSTaggedValue startIndex,
-                                         JSTaggedValue endIndex)
-    {
-        auto callInfo =
-            TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 8); // 6 means the value
-        callInfo->SetFunction(JSTaggedValue::Undefined());
-        callInfo->SetThis(arrayList.GetTaggedValue());
-        callInfo->SetCallArg(0, startIndex);
-        callInfo->SetCallArg(1, endIndex);
-
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
-        JSTaggedValue result = ContainersArrayList::RemoveByRange(callInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        return result;
-    }
-
-    JSTaggedValue ArrayListSubArrayList(JSHandle<JSAPIArrayList> arrayList, JSTaggedValue startIndex,
-                                         JSTaggedValue endIndex)
-    {
-        auto callInfo =
-            TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 8); // 8 means the value
-        callInfo->SetFunction(JSTaggedValue::Undefined());
-        callInfo->SetThis(arrayList.GetTaggedValue());
-        callInfo->SetCallArg(0, startIndex);
-        callInfo->SetCallArg(1, endIndex);
-
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
-        JSTaggedValue result = ContainersArrayList::SubArrayList(callInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        return result;
-    }
-};
-
-HWTEST_F_L0(ContainersArrayListTest, ArrayListConstructor)
-{
-    InitializeArrayListConstructor();
+  JSHandle<JSAPIArrayList> CreateJSAPIArrayList() {
     JSHandle<JSFunction> newTarget(thread, InitializeArrayListConstructor());
-    auto objCallInfo =
-        TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);   // 4 means the value
+    auto objCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4); // 4 means the value
     objCallInfo->SetFunction(newTarget.GetTaggedValue());
     objCallInfo->SetNewTarget(newTarget.GetTaggedValue());
     objCallInfo->SetThis(JSTaggedValue::Undefined());
 
     [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, objCallInfo);
-    JSTaggedValue result = ContainersArrayList::ArrayListConstructor(objCallInfo);
+    JSTaggedValue result =
+        ContainersArrayList::ArrayListConstructor(objCallInfo);
     TestHelper::TearDownFrame(thread, prev);
+    JSHandle<JSAPIArrayList> ArrayList(thread, result);
+    return ArrayList;
+  }
 
-    ASSERT_TRUE(result.IsJSAPIArrayList());
-    JSHandle<JSAPIArrayList> arrayList(thread, result);
-    JSTaggedValue resultProto = JSObject::GetPrototype(JSHandle<JSObject>::Cast(arrayList));
-    JSTaggedValue funcProto = newTarget->GetFunctionPrototype();
-    ASSERT_EQ(resultProto, funcProto);
-    int length = arrayList->GetLength().GetInt();
-    ASSERT_EQ(length, 0);   // 0 means the value
-
-    // test ArrayListConstructor exception
-    objCallInfo->SetNewTarget(JSTaggedValue::Undefined());
-    CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, ArrayListConstructor, objCallInfo);
-}
-
-HWTEST_F_L0(ContainersArrayListTest, RemoveByRange)
-{
-    constexpr uint32_t NODE_NUMBERS = 8;
-    JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
-    for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
-        JSTaggedValue result = ArrayListAdd(arrayList, JSTaggedValue(i));
-        EXPECT_EQ(result, JSTaggedValue::True());
-        EXPECT_EQ(arrayList->GetSize(), static_cast<int>(i + 1));
-    }
-
-    // remove success
-    {
-        JSTaggedValue result = ArrayListRemoveByRange(arrayList, JSTaggedValue(1), JSTaggedValue(3));
-        EXPECT_EQ(result, JSTaggedValue::Undefined());
-        EXPECT_EQ(arrayList->GetSize(), static_cast<int>(NODE_NUMBERS - 2));
-        for (uint32_t i = 0; i < NODE_NUMBERS - 2; i++) {
-            if (i < 1) {
-                EXPECT_EQ(arrayList->Get(thread, i), JSTaggedValue(i));
-            } else {
-                EXPECT_EQ(arrayList->Get(thread, i), JSTaggedValue(i + 2));
-            }
-        }
-    }
-
-    // input startIndex type error
-    {
-        JSTaggedValue result = ArrayListRemoveByRange(arrayList, JSTaggedValue::Undefined(), JSTaggedValue(3));
-        EXPECT_TRUE(thread->HasPendingException());
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        thread->ClearException();
-    }
-
-    // input endIndex type error
-    {
-        JSTaggedValue result = ArrayListRemoveByRange(arrayList, JSTaggedValue(1), JSTaggedValue::Undefined());
-        EXPECT_TRUE(thread->HasPendingException());
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        thread->ClearException();
-    }
-}
-
-HWTEST_F_L0(ContainersArrayListTest, SubArrayList)
-{
-    constexpr uint32_t NODE_NUMBERS = 8;
-    JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
-    for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
-        JSTaggedValue result = ArrayListAdd(arrayList, JSTaggedValue(i));
-        EXPECT_EQ(result, JSTaggedValue::True());
-        EXPECT_EQ(arrayList->GetSize(), static_cast<int>(i + 1));
-    }
-
-    // input startIndex type error
-    {
-        JSTaggedValue result = ArrayListSubArrayList(arrayList, JSTaggedValue::Undefined(), JSTaggedValue(2));
-        EXPECT_TRUE(thread->HasPendingException());
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        thread->ClearException();
-    }
-
-    // input endIndex type error
-    {
-        JSTaggedValue result = ArrayListSubArrayList(arrayList, JSTaggedValue(2), JSTaggedValue::Undefined());
-        EXPECT_TRUE(thread->HasPendingException());
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        thread->ClearException();
-    }
-
-    // success
-    {
-        JSTaggedValue newArrayList = ArrayListSubArrayList(arrayList, JSTaggedValue(1), JSTaggedValue(3));
-        JSHandle<TaggedArray> elements(thread, JSAPIArrayList::Cast(newArrayList.GetTaggedObject())->GetElements());
-        EXPECT_EQ(elements->GetLength(), static_cast<uint32_t>(2)); // length = 3 - 1
-        EXPECT_EQ(elements->Get(thread, 0), JSTaggedValue(1));
-        EXPECT_EQ(elements->Get(thread, 1), JSTaggedValue(2));
-    }
-}
-
-HWTEST_F_L0(ContainersArrayListTest, GetAndSet)
-{
-    constexpr uint32_t NODE_NUMBERS = 8;
-    JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
-    auto callInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 8);
+  JSTaggedValue ArrayListAdd(JSHandle<JSAPIArrayList> arrayList,
+                             JSTaggedValue value) {
+    auto callInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 6); // 4 means the value
     callInfo->SetFunction(JSTaggedValue::Undefined());
     callInfo->SetThis(arrayList.GetTaggedValue());
+    callInfo->SetCallArg(0, value);
 
-    for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
-        callInfo->SetCallArg(0, JSTaggedValue(i));
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
-        ContainersArrayList::Add(callInfo);
-        TestHelper::TearDownFrame(thread, prev);
-    }
-    for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
-        callInfo->SetCallArg(0, JSTaggedValue(i));
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
-        JSTaggedValue retult = ContainersArrayList::Get(callInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(retult, JSTaggedValue(i));
-    }
+    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
+    JSTaggedValue result = ContainersArrayList::Add(callInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    return result;
+  }
 
-    for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
-        callInfo->SetCallArg(0, JSTaggedValue(i));
-        callInfo->SetCallArg(1, JSTaggedValue(-i - 1));
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
-        ContainersArrayList::Set(callInfo);
-        TestHelper::TearDownFrame(thread, prev);
-    }
-    for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
-        callInfo->SetCallArg(0, JSTaggedValue(i));
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
-        JSTaggedValue retult = ContainersArrayList::Get(callInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(retult, JSTaggedValue(-i - 1));
-    }
-}
-
-HWTEST_F_L0(ContainersArrayListTest, ProxyOfGetSetAndGetSize)
-{
-    constexpr uint32_t NODE_NUMBERS = 8;
-    JSHandle<JSAPIArrayList> proxyArrayList = CreateJSAPIArrayList();
-    auto callInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 8);
+  JSTaggedValue ArrayListRemoveByRange(JSHandle<JSAPIArrayList> arrayList,
+                                       JSTaggedValue startIndex,
+                                       JSTaggedValue endIndex) {
+    auto callInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 8); // 6 means the value
     callInfo->SetFunction(JSTaggedValue::Undefined());
-    JSHandle<JSProxy> proxy = CreateJSProxyHandle(thread);
-    proxy->SetTarget(thread, proxyArrayList.GetTaggedValue());
-    callInfo->SetThis(proxy.GetTaggedValue());
+    callInfo->SetThis(arrayList.GetTaggedValue());
+    callInfo->SetCallArg(0, startIndex);
+    callInfo->SetCallArg(1, endIndex);
 
-    // ArrayList proxy GetSize
-    for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
-        callInfo->SetCallArg(0, JSTaggedValue(i));
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
-        ContainersArrayList::Add(callInfo);
-        TestHelper::TearDownFrame(thread, prev);
+    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
+    JSTaggedValue result = ContainersArrayList::RemoveByRange(callInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    return result;
+  }
 
-        [[maybe_unused]] auto prev1 = TestHelper::SetupFrame(thread, callInfo);
-        JSTaggedValue retult = ContainersArrayList::GetSize(callInfo);
-        TestHelper::TearDownFrame(thread, prev1);
-        EXPECT_EQ(retult, JSTaggedValue(i + 1));
-    }
+  JSTaggedValue ArrayListSubArrayList(JSHandle<JSAPIArrayList> arrayList,
+                                      JSTaggedValue startIndex,
+                                      JSTaggedValue endIndex) {
+    auto callInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 8); // 8 means the value
+    callInfo->SetFunction(JSTaggedValue::Undefined());
+    callInfo->SetThis(arrayList.GetTaggedValue());
+    callInfo->SetCallArg(0, startIndex);
+    callInfo->SetCallArg(1, endIndex);
 
-    // ArrayList proxy Set
-    for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
-        callInfo->SetCallArg(0, JSTaggedValue(i));
-        callInfo->SetCallArg(1, JSTaggedValue(-i - 1));
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
-        ContainersArrayList::Set(callInfo);
-        TestHelper::TearDownFrame(thread, prev);
-    }
-    // ArrayList proxy Get and verify
-    for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
-        callInfo->SetCallArg(0, JSTaggedValue(i));
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
-        JSTaggedValue retult = ContainersArrayList::Get(callInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(retult, JSTaggedValue(-i - 1));
-    }
+    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
+    JSTaggedValue result = ContainersArrayList::SubArrayList(callInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    return result;
+  }
+};
+
+HWTEST_F_L0(ContainersArrayListTest, ArrayListConstructor) {
+  InitializeArrayListConstructor();
+  JSHandle<JSFunction> newTarget(thread, InitializeArrayListConstructor());
+  auto objCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 4); // 4 means the value
+  objCallInfo->SetFunction(newTarget.GetTaggedValue());
+  objCallInfo->SetNewTarget(newTarget.GetTaggedValue());
+  objCallInfo->SetThis(JSTaggedValue::Undefined());
+
+  [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, objCallInfo);
+  JSTaggedValue result = ContainersArrayList::ArrayListConstructor(objCallInfo);
+  TestHelper::TearDownFrame(thread, prev);
+
+  ASSERT_TRUE(result.IsJSAPIArrayList());
+  JSHandle<JSAPIArrayList> arrayList(thread, result);
+  JSTaggedValue resultProto =
+      JSObject::GetPrototype(JSHandle<JSObject>::Cast(arrayList));
+  JSTaggedValue funcProto = newTarget->GetFunctionPrototype();
+  ASSERT_EQ(resultProto, funcProto);
+  int length = arrayList->GetLength().GetInt();
+  ASSERT_EQ(length, 0); // 0 means the value
+
+  // test ArrayListConstructor exception
+  objCallInfo->SetNewTarget(JSTaggedValue::Undefined());
+  CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, ArrayListConstructor,
+                                objCallInfo);
 }
 
-HWTEST_F_L0(ContainersArrayListTest, ExceptionReturn1)
-{
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Insert);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, IncreaseCapacityTo);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Add);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Clear);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Clone);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Has);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, GetCapacity);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, TrimToCurrentLength);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Get);
+HWTEST_F_L0(ContainersArrayListTest, RemoveByRange) {
+  constexpr uint32_t NODE_NUMBERS = 8;
+  JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
+  for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
+    JSTaggedValue result = ArrayListAdd(arrayList, JSTaggedValue(i));
+    EXPECT_EQ(result, JSTaggedValue::True());
+    EXPECT_EQ(arrayList->GetSize(), static_cast<int>(i + 1));
+  }
 
-    JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
-    {
-        auto callInfo = NewEmptyCallInfo(thread);
-        callInfo->SetThis(arrayList.GetTaggedValue());
-        CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, Insert, callInfo);
+  // remove success
+  {
+    JSTaggedValue result =
+        ArrayListRemoveByRange(arrayList, JSTaggedValue(1), JSTaggedValue(3));
+    EXPECT_EQ(result, JSTaggedValue::Undefined());
+    EXPECT_EQ(arrayList->GetSize(), static_cast<int>(NODE_NUMBERS - 2));
+    for (uint32_t i = 0; i < NODE_NUMBERS - 2; i++) {
+      if (i < 1) {
+        EXPECT_EQ(arrayList->Get(thread, i), JSTaggedValue(i));
+      } else {
+        EXPECT_EQ(arrayList->Get(thread, i), JSTaggedValue(i + 2));
+      }
     }
-    {
-        auto callInfo = NewEmptyCallInfo(thread);
-        callInfo->SetThis(arrayList.GetTaggedValue());
-        CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, IncreaseCapacityTo, callInfo);
-    }
+  }
+
+  // input startIndex type error
+  {
+    JSTaggedValue result = ArrayListRemoveByRange(
+        arrayList, JSTaggedValue::Undefined(), JSTaggedValue(3));
+    EXPECT_TRUE(thread->HasPendingException());
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    thread->ClearException();
+  }
+
+  // input endIndex type error
+  {
+    JSTaggedValue result = ArrayListRemoveByRange(arrayList, JSTaggedValue(1),
+                                                  JSTaggedValue::Undefined());
+    EXPECT_TRUE(thread->HasPendingException());
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    thread->ClearException();
+  }
 }
 
-HWTEST_F_L0(ContainersArrayListTest, ExceptionReturn2)
-{
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, RemoveByIndex);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, ReplaceAllElements);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, GetIndexOf);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, IsEmpty);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, GetLastIndexOf);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Remove);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, RemoveByRange);
+HWTEST_F_L0(ContainersArrayListTest, SubArrayList) {
+  constexpr uint32_t NODE_NUMBERS = 8;
+  JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
+  for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
+    JSTaggedValue result = ArrayListAdd(arrayList, JSTaggedValue(i));
+    EXPECT_EQ(result, JSTaggedValue::True());
+    EXPECT_EQ(arrayList->GetSize(), static_cast<int>(i + 1));
+  }
 
-    JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
-    {
-        auto callInfo = NewEmptyCallInfo(thread);
-        callInfo->SetThis(arrayList.GetTaggedValue());
-        CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, RemoveByIndex, callInfo);
-    }
-    {
-        auto callInfo = NewEmptyCallInfo(thread);
-        callInfo->SetThis(arrayList.GetTaggedValue());
-        CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, ReplaceAllElements, callInfo);
-    }
+  // input startIndex type error
+  {
+    JSTaggedValue result = ArrayListSubArrayList(
+        arrayList, JSTaggedValue::Undefined(), JSTaggedValue(2));
+    EXPECT_TRUE(thread->HasPendingException());
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    thread->ClearException();
+  }
+
+  // input endIndex type error
+  {
+    JSTaggedValue result = ArrayListSubArrayList(arrayList, JSTaggedValue(2),
+                                                 JSTaggedValue::Undefined());
+    EXPECT_TRUE(thread->HasPendingException());
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    thread->ClearException();
+  }
+
+  // success
+  {
+    JSTaggedValue newArrayList =
+        ArrayListSubArrayList(arrayList, JSTaggedValue(1), JSTaggedValue(3));
+    JSHandle<TaggedArray> elements(
+        thread,
+        JSAPIArrayList::Cast(newArrayList.GetTaggedObject())->GetElements());
+    EXPECT_EQ(elements->GetLength(),
+              static_cast<uint32_t>(2)); // length = 3 - 1
+    EXPECT_EQ(elements->Get(thread, 0), JSTaggedValue(1));
+    EXPECT_EQ(elements->Get(thread, 1), JSTaggedValue(2));
+  }
 }
 
-HWTEST_F_L0(ContainersArrayListTest, ExceptionReturn3)
-{
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Sort);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Set);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, SubArrayList);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, GetSize);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, ConvertToArray);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, ForEach);
-    CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, GetIteratorObj);
+HWTEST_F_L0(ContainersArrayListTest, GetAndSet) {
+  constexpr uint32_t NODE_NUMBERS = 8;
+  JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
+  auto callInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 8);
+  callInfo->SetFunction(JSTaggedValue::Undefined());
+  callInfo->SetThis(arrayList.GetTaggedValue());
 
-    JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
-    {
-        auto callInfo = NewEmptyCallInfo(thread);
-        callInfo->SetThis(arrayList.GetTaggedValue());
-        CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, Sort, callInfo);
-    }
+  for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
+    callInfo->SetCallArg(0, JSTaggedValue(i));
+    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
+    ContainersArrayList::Add(callInfo);
+    TestHelper::TearDownFrame(thread, prev);
+  }
+  for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
+    callInfo->SetCallArg(0, JSTaggedValue(i));
+    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
+    JSTaggedValue retult = ContainersArrayList::Get(callInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(retult, JSTaggedValue(i));
+  }
+
+  for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
+    callInfo->SetCallArg(0, JSTaggedValue(i));
+    callInfo->SetCallArg(1, JSTaggedValue(-i - 1));
+    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
+    ContainersArrayList::Set(callInfo);
+    TestHelper::TearDownFrame(thread, prev);
+  }
+  for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
+    callInfo->SetCallArg(0, JSTaggedValue(i));
+    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
+    JSTaggedValue retult = ContainersArrayList::Get(callInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(retult, JSTaggedValue(-i - 1));
+  }
 }
-}  // namespace panda::test
+
+HWTEST_F_L0(ContainersArrayListTest, ProxyOfGetSetAndGetSize) {
+  constexpr uint32_t NODE_NUMBERS = 8;
+  JSHandle<JSAPIArrayList> proxyArrayList = CreateJSAPIArrayList();
+  auto callInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 8);
+  callInfo->SetFunction(JSTaggedValue::Undefined());
+  JSHandle<JSProxy> proxy = CreateJSProxyHandle(thread);
+  proxy->SetTarget(thread, proxyArrayList.GetTaggedValue());
+  callInfo->SetThis(proxy.GetTaggedValue());
+
+  // ArrayList proxy GetSize
+  for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
+    callInfo->SetCallArg(0, JSTaggedValue(i));
+    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
+    ContainersArrayList::Add(callInfo);
+    TestHelper::TearDownFrame(thread, prev);
+
+    [[maybe_unused]] auto prev1 = TestHelper::SetupFrame(thread, callInfo);
+    JSTaggedValue retult = ContainersArrayList::GetSize(callInfo);
+    TestHelper::TearDownFrame(thread, prev1);
+    EXPECT_EQ(retult, JSTaggedValue(i + 1));
+  }
+
+  // ArrayList proxy Set
+  for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
+    callInfo->SetCallArg(0, JSTaggedValue(i));
+    callInfo->SetCallArg(1, JSTaggedValue(-i - 1));
+    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
+    ContainersArrayList::Set(callInfo);
+    TestHelper::TearDownFrame(thread, prev);
+  }
+  // ArrayList proxy Get and verify
+  for (uint32_t i = 0; i < NODE_NUMBERS; i++) {
+    callInfo->SetCallArg(0, JSTaggedValue(i));
+    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, callInfo);
+    JSTaggedValue retult = ContainersArrayList::Get(callInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(retult, JSTaggedValue(-i - 1));
+  }
+}
+
+HWTEST_F_L0(ContainersArrayListTest, ExceptionReturn1) {
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Insert);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList,
+                                              IncreaseCapacityTo);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Add);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Clear);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Clone);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Has);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, GetCapacity);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList,
+                                              TrimToCurrentLength);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Get);
+
+  JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
+  {
+    auto callInfo = NewEmptyCallInfo(thread);
+    callInfo->SetThis(arrayList.GetTaggedValue());
+    CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, Insert, callInfo);
+  }
+  {
+    auto callInfo = NewEmptyCallInfo(thread);
+    callInfo->SetThis(arrayList.GetTaggedValue());
+    CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, IncreaseCapacityTo,
+                                  callInfo);
+  }
+}
+
+HWTEST_F_L0(ContainersArrayListTest, ExceptionReturn2) {
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList,
+                                              RemoveByIndex);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList,
+                                              ReplaceAllElements);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, GetIndexOf);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, IsEmpty);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList,
+                                              GetLastIndexOf);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Remove);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList,
+                                              RemoveByRange);
+
+  JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
+  {
+    auto callInfo = NewEmptyCallInfo(thread);
+    callInfo->SetThis(arrayList.GetTaggedValue());
+    CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, RemoveByIndex, callInfo);
+  }
+  {
+    auto callInfo = NewEmptyCallInfo(thread);
+    callInfo->SetThis(arrayList.GetTaggedValue());
+    CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, ReplaceAllElements,
+                                  callInfo);
+  }
+}
+
+HWTEST_F_L0(ContainersArrayListTest, ExceptionReturn3) {
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Sort);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, Set);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList,
+                                              SubArrayList);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, GetSize);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList,
+                                              ConvertToArray);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList, ForEach);
+  CONTAINERS_API_TYPE_MISMATCH_EXCEPTION_TEST(ContainersArrayList,
+                                              GetIteratorObj);
+
+  JSHandle<JSAPIArrayList> arrayList = CreateJSAPIArrayList();
+  {
+    auto callInfo = NewEmptyCallInfo(thread);
+    callInfo->SetThis(arrayList.GetTaggedValue());
+    CONTAINERS_API_EXCEPTION_TEST(ContainersArrayList, Sort, callInfo);
+  }
+}
+} // namespace panda::test

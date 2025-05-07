@@ -16,13 +16,15 @@
 #include "ecmascript/builtins/builtins_shared_function.h"
 
 namespace panda::ecmascript::builtins {
-JSTaggedValue BuiltinsSharedFunction::SharedFunctionConstructor(EcmaRuntimeCallInfo *argv)
-{
-    // not support
-    JSThread *thread = argv->GetThread();
-    BUILTINS_API_TRACE(thread, Function, Constructor);
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
-    THROW_TYPE_ERROR_AND_RETURN(thread, "Not support eval. Forbidden using new SharedFuction()/SharedFuction().",
-                                JSTaggedValue::Exception());
+JSTaggedValue
+BuiltinsSharedFunction::SharedFunctionConstructor(EcmaRuntimeCallInfo *argv) {
+  // not support
+  JSThread *thread = argv->GetThread();
+  BUILTINS_API_TRACE(thread, Function, Constructor);
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  THROW_TYPE_ERROR_AND_RETURN(
+      thread,
+      "Not support eval. Forbidden using new SharedFuction()/SharedFuction().",
+      JSTaggedValue::Exception());
 }
-}  // namespace panda::ecmascript::builtins
+} // namespace panda::ecmascript::builtins

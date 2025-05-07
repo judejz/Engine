@@ -16,8 +16,8 @@
 #include "notifyapplicationstate_fuzzer.h"
 
 #include "ecmascript/base/string_helper.h"
-#include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/napi/include/dfx_jsnapi.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 #define MAXBYTELEN sizeof(int)
 
@@ -25,35 +25,33 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void NotifyApplicationStateFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        int input = 0;
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        bool inBackground = false;
-        if (input % 2 == 0) { // 2 : determine whether the type is bool or true
-            inBackground = true;
-        }
-        DFXJSNApi::NotifyApplicationState(vm, inBackground);
-        JSNApi::DestroyJSVM(vm);
-    }
+void NotifyApplicationStateFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  int input = 0;
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  bool inBackground = false;
+  if (input % 2 == 0) { // 2 : determine whether the type is bool or true
+    inBackground = true;
+  }
+  DFXJSNApi::NotifyApplicationState(vm, inBackground);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::NotifyApplicationStateFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::NotifyApplicationStateFuzzTest(data, size);
+  return 0;
 }

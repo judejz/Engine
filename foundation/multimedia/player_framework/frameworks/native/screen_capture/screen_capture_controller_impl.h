@@ -15,17 +15,19 @@
 #ifndef SCREEN_CAPTURE_CONTROLLER_IMPL_H
 #define SCREEN_CAPTURE_CONTROLLER_IMPL_H
 
-#include "screen_capture_controller.h"
-#include "nocopyable.h"
 #include "i_screen_capture_controller.h"
+#include "nocopyable.h"
+#include "screen_capture_controller.h"
 
 namespace OHOS {
 namespace Media {
-class ScreenCaptureControllerImpl : public ScreenCaptureController, public NoCopyable {
+class ScreenCaptureControllerImpl : public ScreenCaptureController,
+                                    public NoCopyable {
 public:
-    void ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice) override;
-    ScreenCaptureControllerImpl();
-    ~ScreenCaptureControllerImpl();
+  void ReportAVScreenCaptureUserChoice(int32_t sessionId,
+                                       std::string choice) override;
+  ScreenCaptureControllerImpl();
+  ~ScreenCaptureControllerImpl();
 };
 } // namespace Media
 } // namespace OHOS

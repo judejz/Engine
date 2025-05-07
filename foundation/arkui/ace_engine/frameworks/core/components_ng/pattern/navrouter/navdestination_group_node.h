@@ -105,7 +105,7 @@ public:
     }
 
     RefPtr<CustomNodeBase> GetNavDestinationCustomNode();
-    
+
     void SetNavDestinationCustomNode(WeakPtr<CustomNodeBase> customNode)
     {
         customNode_ = customNode;

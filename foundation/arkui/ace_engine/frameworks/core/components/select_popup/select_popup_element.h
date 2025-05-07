@@ -16,9 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SELECT_POPUP_SELECT_POPUP_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SELECT_POPUP_SELECT_POPUP_ELEMENT_H
 
-#include "core/pipeline/base/sole_child_element.h"
-
 #include "core/components/tween/tween_element.h"
+#include "core/pipeline/base/sole_child_element.h"
 
 namespace OHOS::Ace {
 

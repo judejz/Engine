@@ -15,15 +15,15 @@
 #ifndef AVCODECLISTBASE_H
 #define AVCODECLISTBASE_H
 
-#include <string>
 #include "avcodec_info.h"
+#include <string>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class CodecListBase {
 public:
-    virtual ~CodecListBase() = default;
-    virtual int32_t GetCapabilityList(std::vector<CapabilityData> &caps) = 0;
+  virtual ~CodecListBase() = default;
+  virtual int32_t GetCapabilityList(std::vector<CapabilityData> &caps) = 0;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

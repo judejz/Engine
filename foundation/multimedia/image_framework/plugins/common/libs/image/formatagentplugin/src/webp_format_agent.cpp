@@ -42,31 +42,26 @@ constexpr int32_t WEBP_HEADER_OFFSET = 8;
 constexpr int32_t WEBP_HEADER_POST_LENGTH = 6;
 } // namespace
 
-std::string WebpFormatAgent::GetFormatType()
-{
-    return FORMAT_TYPE;
-}
+std::string WebpFormatAgent::GetFormatType() { return FORMAT_TYPE; }
 
-uint32_t WebpFormatAgent::GetHeaderSize()
-{
-    return WEBP_MINIMUM_LENGTH;
-}
+uint32_t WebpFormatAgent::GetHeaderSize() { return WEBP_MINIMUM_LENGTH; }
 
-bool WebpFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
-{
-    if (headerData == nullptr || dataSize == 0) {
-        IMAGE_LOGE("check format input parameter abnormal.");
-        return false;
-    }
+bool WebpFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize) {
+  if (headerData == nullptr || dataSize == 0) {
+    IMAGE_LOGE("check format input parameter abnormal.");
+    return false;
+  }
 
-    /*
-     * WEBP starts with the following:
-     * RIFFXXXXWEBPVP
-     * Where XXXX is unspecified.
-     */
-    const char *head = static_cast<const char *>(headerData);
-    return dataSize >= WEBP_MINIMUM_LENGTH && !memcmp(head, WEBP_HEADER_PRE, WEBP_HEADER_PRE_LENGTH) &&
-           !memcmp(&head[WEBP_HEADER_OFFSET], WEBP_HEADER_POST, WEBP_HEADER_POST_LENGTH);
+  /*
+   * WEBP starts with the following:
+   * RIFFXXXXWEBPVP
+   * Where XXXX is unspecified.
+   */
+  const char *head = static_cast<const char *>(headerData);
+  return dataSize >= WEBP_MINIMUM_LENGTH &&
+         !memcmp(head, WEBP_HEADER_PRE, WEBP_HEADER_PRE_LENGTH) &&
+         !memcmp(&head[WEBP_HEADER_OFFSET], WEBP_HEADER_POST,
+                 WEBP_HEADER_POST_LENGTH);
 }
 } // namespace ImagePlugin
 } // namespace OHOS

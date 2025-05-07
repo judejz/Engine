@@ -19,8 +19,8 @@
 #ifndef IOS_PLATFORM
 #include "jni.h"
 #endif
-#include <memory>
 #include "ability_context.h"
+#include <memory>
 
 namespace OHOS {
 namespace AbilityRuntime::Platform {
@@ -30,53 +30,58 @@ namespace Rosen {
 class Window;
 class WindowStage {
 public:
-    /**
-     * Default constructor used to create an empty WindowStage instance.
-     */
-    WindowStage() = default;
+  /**
+   * Default constructor used to create an empty WindowStage instance.
+   */
+  WindowStage() = default;
 
-    /**
-     * Default deconstructor used to deconstruct.
-     *
-     */
-    ~WindowStage();
+  /**
+   * Default deconstructor used to deconstruct.
+   *
+   */
+  ~WindowStage();
 
 #ifdef IOS_PLATFORM
-    /**
-     * Init a WindowStage instance based on the parameters displayId, context, listener and option.
-     *
-     * @param context current ability context
-     * @param view the object of the WindowStageView
-     * @return void
-     */
-    void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, void* windowView);
+  /**
+   * Init a WindowStage instance based on the parameters displayId, context,
+   * listener and option.
+   *
+   * @param context current ability context
+   * @param view the object of the WindowStageView
+   * @return void
+   */
+  void Init(const std::shared_ptr<AbilityRuntime::Platform::Context> &context,
+            void *windowView);
 #else
-    /**
-     * Init a WindowStage instance based on the parameters displayId, context, listener and option.
-     *
-     * @param context current ability context
-     * @param listener the life cycle listener of the window
-     * @param windowStageView the java object of the WindowStageView
-     * @return void
-     */
-    void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context,
-        jobject windowStageView, JNIEnv* env);
+  /**
+   * Init a WindowStage instance based on the parameters displayId, context,
+   * listener and option.
+   *
+   * @param context current ability context
+   * @param listener the life cycle listener of the window
+   * @param windowStageView the java object of the WindowStageView
+   * @return void
+   */
+  void Init(const std::shared_ptr<AbilityRuntime::Platform::Context> &context,
+            jobject windowStageView, JNIEnv *env);
 #endif
 
-    /**
-     * Get shared pointer of main window.
-     *
-     * @return the shared pointer of window
-     */
-    const std::shared_ptr<Window>& GetMainWindow() const;
-    std::shared_ptr<Window> CreateSubWindow(const std::string& windowName);
-    std::vector<std::shared_ptr<Window>> GetSubWindow();
+  /**
+   * Get shared pointer of main window.
+   *
+   * @return the shared pointer of window
+   */
+  const std::shared_ptr<Window> &GetMainWindow() const;
+  std::shared_ptr<Window> CreateSubWindow(const std::string &windowName);
+  std::vector<std::shared_ptr<Window>> GetSubWindow();
 
-    void UpdateConfigurationForAll(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config);
+  void UpdateConfigurationForAll(
+      const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>
+          &config);
 
 private:
-    std::shared_ptr<Window> mainWindow_;
-    std::shared_ptr<AbilityRuntime::Platform::Context> context_ = nullptr;
+  std::shared_ptr<Window> mainWindow_;
+  std::shared_ptr<AbilityRuntime::Platform::Context> context_ = nullptr;
 };
 } // namespace Rosen
 } // namespace OHOS

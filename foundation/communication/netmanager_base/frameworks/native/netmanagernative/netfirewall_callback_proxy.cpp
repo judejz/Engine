@@ -20,7 +20,8 @@ namespace OHOS {
 namespace NetsysNative {
 NetFirewallCallbackProxy::NetFirewallCallbackProxy(const sptr<IRemoteObject> &impl)
     : IRemoteProxy<INetFirewallCallback>(impl)
-{}
+{
+}
 
 int32_t NetFirewallCallbackProxy::OnIntercept(sptr<NetManagerStandard::InterceptRecord> &record)
 {

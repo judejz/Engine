@@ -17,20 +17,20 @@
 #define OHOS_DISTRIBUTED_DATA_CLOUD_ICLOUD_SERVICE_H
 
 #include "cloud_service.h"
-#include "iremote_broker.h"
 #include "distributeddata_relational_store_ipc_interface_code.h"
+#include "iremote_broker.h"
 
 namespace OHOS::CloudData {
 class ICloudService : public CloudService, public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.CloudData.CloudServer");
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.CloudData.CloudServer");
 };
 
 class IKvStoreDataService : public IRemoteBroker {
 public:
-    virtual sptr<IRemoteObject> GetFeatureInterface(const std::string &name) = 0;
+  virtual sptr<IRemoteObject> GetFeatureInterface(const std::string &name) = 0;
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.DistributedKv.IKvStoreDataService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.DistributedKv.IKvStoreDataService");
 };
 } // namespace OHOS::CloudData
 #endif // OHOS_DISTRIBUTED_DATA_CLOUD_ICLOUD_SERVICE_H

@@ -18,55 +18,51 @@
 #include "ecmascript/mem/native_area_allocator.h"
 
 namespace panda::ecmascript {
-CString *StringHashMap::FindOrInsertString(const CString *cstr)
-{
-    StringKey key = GenerateStringKey(cstr);
-    auto it = hashmap_.find(key);
-    if (it != hashmap_.end()) {
-        return it->second;
-    } else {  // NOLINT(readability-else-after-return)
-        index_++;
-        auto *newStr = const_cast<NativeAreaAllocator *>(
-            vm_->GetNativeAreaAllocator())->New<CString>(cstr->c_str());
-        hashmap_.emplace(key, newStr);
-        orderedKey_.emplace_back(key);
-        indexMap_.emplace(key, index_);
-        return newStr;
+CString *StringHashMap::FindOrInsertString(const CString *cstr) {
+  StringKey key = GenerateStringKey(cstr);
+  auto it = hashmap_.find(key);
+  if (it != hashmap_.end()) {
+    return it->second;
+  } else { // NOLINT(readability-else-after-return)
+    index_++;
+    auto *newStr =
+        const_cast<NativeAreaAllocator *>(vm_->GetNativeAreaAllocator())
+            ->New<CString>(cstr->c_str());
+    hashmap_.emplace(key, newStr);
+    orderedKey_.emplace_back(key);
+    indexMap_.emplace(key, index_);
+    return newStr;
+  }
+}
+
+StringId StringHashMap::GetStringId(const CString *cstr) const {
+  auto it = indexMap_.find(GenerateStringKey(cstr));
+  return it != indexMap_.end() ? it->second : 1; // ""
+}
+
+CString *StringHashMap::GetStringByKey(StringKey key) const {
+  auto it = hashmap_.find(key);
+  if (it != hashmap_.end()) {
+    return it->second;
+  }
+  return nullptr;
+}
+
+StringKey StringHashMap::GenerateStringKey(const CString *cstr) const {
+  return std::hash<CString>{}(*cstr);
+}
+
+CString *StringHashMap::GetString(const CString &cstr) {
+  return FindOrInsertString(&cstr);
+}
+
+void StringHashMap::Clear() {
+  auto *alloctor =
+      const_cast<NativeAreaAllocator *>(vm_->GetNativeAreaAllocator());
+  for (auto &[_, cstr] : hashmap_) {
+    if (cstr != nullptr) {
+      alloctor->Delete(cstr);
     }
+  }
 }
-
-StringId StringHashMap::GetStringId(const CString *cstr) const
-{
-    auto it = indexMap_.find(GenerateStringKey(cstr));
-    return it != indexMap_.end() ? it->second : 1;  // ""
-}
-
-CString *StringHashMap::GetStringByKey(StringKey key) const
-{
-    auto it = hashmap_.find(key);
-    if (it != hashmap_.end()) {
-        return it->second;
-    }
-    return nullptr;
-}
-
-StringKey StringHashMap::GenerateStringKey(const CString *cstr) const
-{
-    return std::hash<CString>{} (*cstr);
-}
-
-CString *StringHashMap::GetString(const CString &cstr)
-{
-    return FindOrInsertString(&cstr);
-}
-
-void StringHashMap::Clear()
-{
-    auto *alloctor = const_cast<NativeAreaAllocator *>(vm_->GetNativeAreaAllocator());
-    for (auto &[_, cstr] : hashmap_) {
-        if (cstr != nullptr) {
-            alloctor->Delete(cstr);
-        }
-    }
-}
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

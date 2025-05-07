@@ -16,14 +16,14 @@
 #ifndef MAPLE_LITECG_LMIR_BUILDER_H
 #define MAPLE_LITECG_LMIR_BUILDER_H
 
+#include "mpl_logging.h"
 #include <cstdint>
-#include <variant>
-#include <vector>
 #include <map>
 #include <string>
-#include <utility>
 #include <unordered_map>
-#include "mpl_logging.h"
+#include <utility>
+#include <variant>
+#include <vector>
 
 /*
   LMIR API exported.
@@ -44,7 +44,7 @@ namespace maple {
 /* import types for MIR: this is basically a simplification
    we just need declaration, not headers.
  */
-class MIRBuilder;  // currently we just delegate MIRBuilder
+class MIRBuilder; // currently we just delegate MIRBuilder
 class MIRModule;
 class MIRFunction;
 class MIRType;
@@ -69,19 +69,19 @@ using Module = MIRModule;
 using Function = MIRFunction;
 
 // Note: Type is base class of all other Types
-using Type = MIRType;              // base class of all Types
-using StructType = MIRStructType;  //    |__ StructType
+using Type = MIRType;             // base class of all Types
+using StructType = MIRStructType; //    |__ StructType
 using ArrayType = MIRArrayType;
 using Const = MIRConst;
 using StructConst = MIRAggConst;
 using ArrayConst = MIRAggConst;
 using Var = MIRSymbol;
 using Stmt = StmtNode;
-using BB = BlockNode;  // A temporary faked BB
+using BB = BlockNode; // A temporary faked BB
 
 using Param = std::pair<const String, Type *>;
 using Params = std::vector<Param>;
-using FieldOffset = std::pair<int32_t, int32_t>;  // (byteoffset, bitoffset)
+using FieldOffset = std::pair<int32_t, int32_t>; // (byteoffset, bitoffset)
 using PregIdx = int32_t;
 
 // enumerations
@@ -96,125 +96,113 @@ using IntrinsicId = MIRIntrinsic;
  */
 class Expr {
 public:
-    Expr(BaseNode *baseNode, Type *nodeType) : node(baseNode), type(nodeType) {}
+  Expr(BaseNode *baseNode, Type *nodeType) : node(baseNode), type(nodeType) {}
 
-    Expr() : node(nullptr), type(nullptr) {}
+  Expr() : node(nullptr), type(nullptr) {}
 
-    ~Expr() = default;
+  ~Expr() = default;
 
-    BaseNode *GetNode()
-    {
-        return node;
-    }
+  BaseNode *GetNode() { return node; }
 
-    BaseNode *GetNode() const
-    {
-        return node;
-    }
+  BaseNode *GetNode() const { return node; }
 
-    Type *GetType()
-    {
-        return type;
-    }
+  Type *GetType() { return type; }
 
-    Type *GetType() const
-    {
-        return type;
-    }
+  Type *GetType() const { return type; }
 
-    bool IsDread() const;
-    bool IsRegread() const;
-    bool IsConstValue() const;
+  bool IsDread() const;
+  bool IsRegread() const;
+  bool IsConstValue() const;
 
 private:
-    BaseNode *node;
-    Type *type;
+  BaseNode *node;
+  Type *type;
 };
 
 enum LiteCGValueKind {
-    kPregKind,
-    kSymbolKind,
-    kConstKind,
-    kGlueAdd,
+  kPregKind,
+  kSymbolKind,
+  kConstKind,
+  kGlueAdd,
 };
 
 struct LiteCGValue {
-    LiteCGValueKind kind;
-    std::variant<PregIdx, MIRSymbol*, MIRConst*> data;
+  LiteCGValueKind kind;
+  std::variant<PregIdx, MIRSymbol *, MIRConst *> data;
 };
 
 using Args = std::vector<Expr>;
 
-enum FuncAttr {     // visibility of the defined function
-    FUNC_global,    // function has global visibility
-    FUNC_weak,      // weak function defined in this module
-    FUNC_internal,  // function defined and only used in this module
+enum FuncAttr {  // visibility of the defined function
+  FUNC_global,   // function has global visibility
+  FUNC_weak,     // weak function defined in this module
+  FUNC_internal, // function defined and only used in this module
 };
 
 enum GlobalRegister {
-    kSregSp = -1,
-    kSregFp = -2,
+  kSregSp = -1,
+  kSregFp = -2,
 };
 
 enum ConvAttr {
-    CCall,
-    Web_Kit_JS_Call,
-    GHC_Call,
+  CCall,
+  Web_Kit_JS_Call,
+  GHC_Call,
 };
 
 enum GlobalVarAttr {
-    VAR_external,  // global variable declaration (no definition)
-    VAR_weak,      // weak function defined in this module
-    VAR_internal,  // variable defined and only used in this module
-    VAR_global,    // exported variable defined in this module
-    VAR_readonly,  // this is additional flag, default is R/W
+  VAR_external, // global variable declaration (no definition)
+  VAR_weak,     // weak function defined in this module
+  VAR_internal, // variable defined and only used in this module
+  VAR_global,   // exported variable defined in this module
+  VAR_readonly, // this is additional flag, default is R/W
 };
 
 enum IntCmpCondition {
-    kEQ,
-    kNE,
-    kULT,
-    kULE,
-    kUGT,
-    kUGE,
-    kSLT,
-    kSLE,
-    kSGT,
-    kSGE,
+  kEQ,
+  kNE,
+  kULT,
+  kULE,
+  kUGT,
+  kUGE,
+  kSLT,
+  kSLE,
+  kSGT,
+  kSGE,
 };
 
 enum FloatCmpCondition {
-    kOLT,
-    kOLE,
-    kOGT,
-    kOGE,
-    kONE,
-    kOEQ,
+  kOLT,
+  kOLE,
+  kOGT,
+  kOGE,
+  kONE,
+  kOEQ,
 };
 
 enum LiteCGTypeKind {
-    kLiteCGTypeInvalid,
-    kLiteCGTypeUnknown,
-    kLiteCGTypeScalar,
-    kLiteCGTypeBitField,
-    kLiteCGTypeArray,
-    kLiteCGTypeFArray,
-    kLiteCGTypeJArray,
-    kLiteCGTypeStruct,
-    kLiteCGTypeUnion,
-    kLiteCGTypeClass,
-    kLiteCGTypeInterface,
-    kLiteCGTypeStructIncomplete,
-    kLiteCGTypeClassIncomplete,
-    kLiteCGTypeConstString,
-    kLiteCGTypeInterfaceIncomplete,
-    kLiteCGTypePointer,
-    kLiteCGTypeFunction,
-    kLiteCGTypeVoid,
-    kLiteCGTypeByName,
-    kLiteCGTypeParam,
-    kLiteCGTypeInstantVector,
-    kLiteCGTypeGenericInstant,
+  kLiteCGTypeInvalid,
+  kLiteCGTypeUnknown,
+  kLiteCGTypeScalar,
+  kLiteCGTypeBitField,
+  kLiteCGTypeArray,
+  kLiteCGTypeFArray,
+  kLiteCGTypeJArray,
+  kLiteCGTypeStruct,
+  kLiteCGTypeUnion,
+  kLiteCGTypeClass,
+  kLiteCGTypeInterface,
+  kLiteCGTypeStructIncomplete,
+  kLiteCGTypeClassIncomplete,
+  kLiteCGTypeConstString,
+  kLiteCGTypeInterfaceIncomplete,
+  kLiteCGTypePointer,
+  kLiteCGTypeFunction,
+  kLiteCGTypeVoid,
+  kLiteCGTypeByName,
+  kLiteCGTypeParam,
+  kLiteCGTypeInstantVector,
+  kLiteCGTypeGenericInstant,
 };
 
 // FieldAttr: do we need to support volatile here?
@@ -249,501 +237,484 @@ void ReleaseModule(Module *module);
  */
 class LMIRBuilder {
 public:
-    LMIRBuilder(Module &module);
-    ~LMIRBuilder() = default;
+  LMIRBuilder(Module &module);
+  ~LMIRBuilder() = default;
 
-    void DumpIRToFile(const std::string fileName);
+  void DumpIRToFile(const std::string fileName);
 
-    LiteCGTypeKind LiteCGGetTypeKind(Type *type) const;
-    void SetCallStmtDeoptBundleInfo(Stmt &icallNode, const std::unordered_map<int, LiteCGValue> &deoptBundleInfo);
+  LiteCGTypeKind LiteCGGetTypeKind(Type *type) const;
+  void SetCallStmtDeoptBundleInfo(
+      Stmt &icallNode,
+      const std::unordered_map<int, LiteCGValue> &deoptBundleInfo);
 
-    // Type creation (currently all in global scope)
-    /*
-       For primitive types, using LMIRBuilder's public member:
-       i8Type, u8Type, etc.
-     */
+  // Type creation (currently all in global scope)
+  /*
+     For primitive types, using LMIRBuilder's public member:
+     i8Type, u8Type, etc.
+   */
 
-    // derived type creation
-    Type *CreatePtrType(Type *mirType);
-    Type *CreateRefType(Type *mirType);
+  // derived type creation
+  Type *CreatePtrType(Type *mirType);
+  Type *CreateRefType(Type *mirType);
 
-    bool IsHeapPointerType(Type *mirType) const;
+  bool IsHeapPointerType(Type *mirType) const;
 
-    // (multi-dim) array of fixed size array
-    ArrayType *CreateArrayType(Type *elemType, std::vector<uint32_t> &dimSize);
+  // (multi-dim) array of fixed size array
+  ArrayType *CreateArrayType(Type *elemType, std::vector<uint32_t> &dimSize);
 
-    /* using StructTypeBuilder interface for StructType creation
-         auto structType = CreateStructType("mystruct")
-                             .Field("field1", i32Type)
-                             .Field("field2", i64Type)
-                             .Done();
-     */
-    Type *GetStructType(const String &name);  // query for existing struct type
+  /* using StructTypeBuilder interface for StructType creation
+       auto structType = CreateStructType("mystruct")
+                           .Field("field1", i32Type)
+                           .Field("field2", i64Type)
+                           .Done();
+   */
+  Type *GetStructType(const String &name); // query for existing struct type
 
-    // usage of this function has precondition, should be documented
-    FieldOffset GetFieldOffset(StructType *structType, FieldId fieldId);
+  // usage of this function has precondition, should be documented
+  FieldOffset GetFieldOffset(StructType *structType, FieldId fieldId);
 
-    // for function pointer
-    Type *CreateFuncType(std::vector<Type *> params, Type *retType, bool isVarg);
+  // for function pointer
+  Type *CreateFuncType(std::vector<Type *> params, Type *retType, bool isVarg);
 
-    Type *LiteCGGetPointedType(Type *type);
+  Type *LiteCGGetPointedType(Type *type);
 
-    std::vector<Type *> LiteCGGetFuncParamTypes(Type *type);
+  std::vector<Type *> LiteCGGetFuncParamTypes(Type *type);
 
-    Type *LiteCGGetFuncReturnType(Type *type);
-    // still need interface for AddressOfFunction
+  Type *LiteCGGetFuncReturnType(Type *type);
+  // still need interface for AddressOfFunction
 
-    // Function declaration and definition
-    /* using FunctionBuilder interface for Function creation:
-         // i32 myfunc(i32 param1, i64 param2) { }
-         auto structType = DefineFunction("myfunc")
-                             .Param(i32Type, "param1")
-                             .Param(i64Type, "param2")
-                             .Ret(i32Type)               // optional for void
-                             .Done();
+  // Function declaration and definition
+  /* using FunctionBuilder interface for Function creation:
+       // i32 myfunc(i32 param1, i64 param2) { }
+       auto structType = DefineFunction("myfunc")
+                           .Param(i32Type, "param1")
+                           .Param(i64Type, "param2")
+                           .Ret(i32Type)               // optional for void
+                           .Done();
 
-         auto structType = DeclareFunction("myfunc1")
-                             .Param(i32Type, "param1")
-                             .Param(i64Type, "param2")
-                             .Ret(i32Type)
-                             .Done();
-     */
+       auto structType = DeclareFunction("myfunc1")
+                           .Param(i32Type, "param1")
+                           .Param(i64Type, "param2")
+                           .Ret(i32Type)
+                           .Done();
+   */
 
-    // This is to enable forwarded call before its definition
-    // can return null. caller should check for null.
-    Function *GetFunc(const String &name);  // get a function by its unique name
+  // This is to enable forwarded call before its definition
+  // can return null. caller should check for null.
+  Function *GetFunc(const String &name); // get a function by its unique name
 
-    // when a function is set as current function (of the module), local
-    // declarations and statements are insert into it.
-    void SetCurFunc(Function &function);
+  // when a function is set as current function (of the module), local
+  // declarations and statements are insert into it.
+  void SetCurFunc(Function &function);
 
-    Function &GetCurFunction() const;
+  Function &GetCurFunction() const;
 
-    void RenameFormal2Preg(Function &func);
+  void RenameFormal2Preg(Function &func);
 
-    MIRPreg *LiteCGGetPreg(Function &func, int32_t pRegNo);
-    Expr LiteCGGetPregFP(Function &func);
-    Expr LiteCGGetPregSP();
+  MIRPreg *LiteCGGetPreg(Function &func, int32_t pRegNo);
+  Expr LiteCGGetPregFP(Function &func);
+  Expr LiteCGGetPregSP();
 
-    // var creation
-    // refine the interface for attributes here. and also storage-class?
-    // initialized to zero if defined here, by default not exported
-    Var &CreateGlobalVar(Type *type, const String &name, GlobalVarAttr attr = VAR_internal);
-    // initialized to const, by default not exported
-    Var &CreateGlobalVar(Type *type, const String &name, Const &init, GlobalVarAttr attr = VAR_internal);
-    Var *GetGlobalVar(const String &name);
+  // var creation
+  // refine the interface for attributes here. and also storage-class?
+  // initialized to zero if defined here, by default not exported
+  Var &CreateGlobalVar(Type *type, const String &name,
+                       GlobalVarAttr attr = VAR_internal);
+  // initialized to const, by default not exported
+  Var &CreateGlobalVar(Type *type, const String &name, Const &init,
+                       GlobalVarAttr attr = VAR_internal);
+  Var *GetGlobalVar(const String &name);
 
-    Var &CreateLocalVar(Type *type, const String &name);
-    Var *GetLocalVar(const String &name);
-    Var *GetLocalVarFromExpr(Expr inExpr);
-    void SetFunctionDerived2BaseRef(PregIdx derived, PregIdx base);
-    PregIdx GetPregIdxFromExpr(const Expr &expr);
-    Var &GetParam(Function &function, size_t index) const;
-    Expr GenExprFromVar(Var &var);
+  Var &CreateLocalVar(Type *type, const String &name);
+  Var *GetLocalVar(const String &name);
+  Var *GetLocalVarFromExpr(Expr inExpr);
+  void SetFunctionDerived2BaseRef(PregIdx derived, PregIdx base);
+  PregIdx GetPregIdxFromExpr(const Expr &expr);
+  Var &GetParam(Function &function, size_t index) const;
+  Expr GenExprFromVar(Var &var);
 
-    Const &CreateIntConst(Type *type, int64_t val);
-    Const &CreateFloatConst(float val);
-    Const &CreateDoubleConst(double val);
-    Const &CreateStrConst(const String &constStr);
-    Const *GetConstFromExpr(const Expr &expr);
+  Const &CreateIntConst(Type *type, int64_t val);
+  Const &CreateFloatConst(float val);
+  Const &CreateDoubleConst(double val);
+  Const &CreateStrConst(const String &constStr);
+  Const *GetConstFromExpr(const Expr &expr);
 
-    // In MIR, the const for struct & array are the same. But we separate it here.
-    /* using StructConstBuilder interface for StructConst creation:
-         auto structConst = CreateStructConst(structType)
-                              .Field(1, CreateIntConst(i32Type, 0))
-                              .Filed(2, CreateIntConst(i64Type, 0))
-                              .Done();
-     */
+  // In MIR, the const for struct & array are the same. But we separate it here.
+  /* using StructConstBuilder interface for StructConst creation:
+       auto structConst = CreateStructConst(structType)
+                            .Field(1, CreateIntConst(i32Type, 0))
+                            .Filed(2, CreateIntConst(i64Type, 0))
+                            .Done();
+   */
 
-    /* using ArrayConstBuilder interface for ArrayConst creation:
-       Note: the elements should be added consequentially, and match the dim size.
-         auto arrayConst = CreateArrayConst(arrayType)
-                              .Element(CreateIntConst(i32Type, 0))
-                              .Element(CreateIntConst(i32Type, 0))
-                              .Done();
-       or using the following form:
-         auto arrayConst = CreateArrayConst(arrayType).Dim({0, 0}).Done();
-     */
+  /* using ArrayConstBuilder interface for ArrayConst creation:
+     Note: the elements should be added consequentially, and match the dim size.
+       auto arrayConst = CreateArrayConst(arrayType)
+                            .Element(CreateIntConst(i32Type, 0))
+                            .Element(CreateIntConst(i32Type, 0))
+                            .Done();
+     or using the following form:
+       auto arrayConst = CreateArrayConst(arrayType).Dim({0, 0}).Done();
+   */
 
-    /*
-      BB is the container node for a sequence or linear statements,
-      if needLabel == true, implicitly create a label node as its first statement.
-      BB also servers as target for Gotos, when it's a goto target, it
-      should have needLabel == true
-     */
-    BB &CreateBB(bool needLabel = true);
-    void AppendStmt(BB &bb, Stmt &stmt);              // append stmt to the back of BB
-    void AppendStmtBeforeBranch(BB &bb, Stmt &stmt);  // append stmt after the first non-jump stmt in back of BB
-    bool IsEmptyBB(BB &bb);
-    void AppendBB(BB &bb);    // append BB to the back of current function;
-    void AppendToLast(BB &bb);
-    BB &GetLastPosBB();
-    BB &GetLastAppendedBB();  // get last appended BB of current function
+  /*
+    BB is the container node for a sequence or linear statements,
+    if needLabel == true, implicitly create a label node as its first statement.
+    BB also servers as target for Gotos, when it's a goto target, it
+    should have needLabel == true
+   */
+  BB &CreateBB(bool needLabel = true);
+  void AppendStmt(BB &bb, Stmt &stmt); // append stmt to the back of BB
+  void AppendStmtBeforeBranch(
+      BB &bb,
+      Stmt &stmt); // append stmt after the first non-jump stmt in back of BB
+  bool IsEmptyBB(BB &bb);
+  void AppendBB(BB &bb); // append BB to the back of current function;
+  void AppendToLast(BB &bb);
+  BB &GetLastPosBB();
+  BB &GetLastAppendedBB(); // get last appended BB of current function
 
-    void SetStmtCallConv(Stmt &stmt, ConvAttr convAttr);
+  void SetStmtCallConv(Stmt &stmt, ConvAttr convAttr);
 
-    // statements
-    Stmt &Goto(BB &dest);  // jump without condition
-    /* conditional goto:
-       when inverseCond == true, using (!cond) as condition
+  // statements
+  Stmt &Goto(BB &dest); // jump without condition
+  /* conditional goto:
+     when inverseCond == true, using (!cond) as condition
 
-       1. if(cond)-then form code should be generated this way:
+     1. if(cond)-then form code should be generated this way:
 
-         if(!cond) goto BB_end    // CondGoto(cond, BB_end, true);
-         BB_ifTrue: {...}
-         BB_end: {...}
+       if(!cond) goto BB_end    // CondGoto(cond, BB_end, true);
+       BB_ifTrue: {...}
+       BB_end: {...}
 
-       2. if-then-else form code should be generated this way:
-         if(cond) goto BB_ifTrue  // CondGoto(cond, BB_ifTrue);
-         BB_ifFalse: {
-           ...
-           goto BB_end            // should be generated in BB_ifFalse
-         }
-         BB_ifTrue: {...}
-         BB_end: {...}
-     */
-    Stmt &CondGoto(Var &cond, BB &target, bool inverseCond = false);
-    Stmt &CondGoto(Expr cond, BB &target, bool inverseCond = false);
+     2. if-then-else form code should be generated this way:
+       if(cond) goto BB_ifTrue  // CondGoto(cond, BB_ifTrue);
+       BB_ifFalse: {
+         ...
+         goto BB_end            // should be generated in BB_ifFalse
+       }
+       BB_ifTrue: {...}
+       BB_end: {...}
+   */
+  Stmt &CondGoto(Var &cond, BB &target, bool inverseCond = false);
+  Stmt &CondGoto(Expr cond, BB &target, bool inverseCond = false);
 
-    /* using SwitchBuilder interface for switch statement creation
-         auto switchStmt = Switch(type, cond, defaultBB)
-                             .Case(0, bb1)
-                             .Case(1, bb2)
-                             .Done();
-     */
+  /* using SwitchBuilder interface for switch statement creation
+       auto switchStmt = Switch(type, cond, defaultBB)
+                           .Case(0, bb1)
+                           .Case(1, bb2)
+                           .Done();
+   */
 
-    // when result is nullptr, don't need the result (or no result)
-    Stmt &Call(Function &func, Args &args, Var *result = nullptr);
+  // when result is nullptr, don't need the result (or no result)
+  Stmt &Call(Function &func, Args &args, Var *result = nullptr);
 
-    Stmt &Call(Function &func, Args &args, PregIdx pregIdx);
+  Stmt &Call(Function &func, Args &args, PregIdx pregIdx);
 
-    Stmt &ICall(Expr funcAddr, Args &args, Var *result = nullptr);
+  Stmt &ICall(Expr funcAddr, Args &args, Var *result = nullptr);
 
-    Stmt &ICall(Expr funcAddr, Args &args, PregIdx pregIdx);
+  Stmt &ICall(Expr funcAddr, Args &args, PregIdx pregIdx);
 
-    // when result is nullptr, don't need the result (or no result)
-    Stmt &IntrinsicCall(IntrinsicId func, Args &valueArgs, Var *result = nullptr);
+  // when result is nullptr, don't need the result (or no result)
+  Stmt &IntrinsicCall(IntrinsicId func, Args &valueArgs, Var *result = nullptr);
 
-    Stmt &Return(Expr returnVal);
+  Stmt &Return(Expr returnVal);
 
-    // debug info
-    Stmt &Comment(std::string comment);
+  // debug info
+  Stmt &Comment(std::string comment);
 
-    Stmt &Dassign(Expr src, Var &var, FieldId fieldId = 0);
-    Stmt &Iassign(Expr src, Expr addr, Type *baseType, FieldId fieldId = 0);
+  Stmt &Dassign(Expr src, Var &var, FieldId fieldId = 0);
+  Stmt &Iassign(Expr src, Expr addr, Type *baseType, FieldId fieldId = 0);
 
-    // expressions
-    Expr Dread(Var &var);  // do we need other forms?
-    inline Expr Dread(Var *var)
-    {  // shortcut for read from local-var
-        CHECK_NULL_FATAL(var);
-        return Dread(*var);
-    }
+  // expressions
+  Expr Dread(Var &var);         // do we need other forms?
+  inline Expr Dread(Var *var) { // shortcut for read from local-var
+    CHECK_NULL_FATAL(var);
+    return Dread(*var);
+  }
 
-    Expr DreadWithField(Var &var, FieldId id);
-    Expr IntrinsicOp(IntrinsicId id, Type *type, Args &args_);
-    Expr Iread(Type *type, Expr addr, Type *baseType, FieldId fieldId = 0);
-    PregIdx CreatePreg(Type *mtype);
-    Stmt &Regassign(Expr src, PregIdx reg);
-    Expr Regread(PregIdx pregIdx);
-    Expr Addrof(Var &var);           // do we need other forms?
-    Expr ConstVal(Const &constVal);  // a const operand
+  Expr DreadWithField(Var &var, FieldId id);
+  Expr IntrinsicOp(IntrinsicId id, Type *type, Args &args_);
+  Expr Iread(Type *type, Expr addr, Type *baseType, FieldId fieldId = 0);
+  PregIdx CreatePreg(Type *mtype);
+  Stmt &Regassign(Expr src, PregIdx reg);
+  Expr Regread(PregIdx pregIdx);
+  Expr Addrof(Var &var);          // do we need other forms?
+  Expr ConstVal(Const &constVal); // a const operand
 
-    Expr Lnot(Type *type, Expr src);
-    Expr Bnot(Type *type, Expr src);
-    Expr Sqrt(Type *type, Expr src);
-    Expr Ceil(Type *type, Expr src);
-    Expr Abs(Type *type, Expr src);
+  Expr Lnot(Type *type, Expr src);
+  Expr Bnot(Type *type, Expr src);
+  Expr Sqrt(Type *type, Expr src);
+  Expr Ceil(Type *type, Expr src);
+  Expr Abs(Type *type, Expr src);
 
-    Expr Add(Type *type, Expr src1, Expr src2);
-    Expr Sub(Type *type, Expr src1, Expr src2);
-    Expr Mul(Type *type, Expr src1, Expr src2);
-    Expr UDiv(Type *type, Expr src1, Expr src2);  // unsigned
-    Expr SDiv(Type *type, Expr src1, Expr src2);  // signed
-    Expr URem(Type *type, Expr src1, Expr src2);  // unsigned
-    Expr SRem(Type *type, Expr src1, Expr src2);  // signed
-    Expr Shl(Type *type, Expr src1, Expr src2);
-    Expr LShr(Type *type, Expr src1, Expr src2);
-    Expr AShr(Type *type, Expr src1, Expr src2);
-    Expr And(Type *type, Expr src1, Expr src2);
-    Expr Or(Type *type, Expr src1, Expr src2);
-    Expr Xor(Type *type, Expr src1, Expr src2);
-    Expr Max(Type *type, Expr src1, Expr src2);
-    Expr Min(Type *type, Expr src1, Expr src2);
+  Expr Add(Type *type, Expr src1, Expr src2);
+  Expr Sub(Type *type, Expr src1, Expr src2);
+  Expr Mul(Type *type, Expr src1, Expr src2);
+  Expr UDiv(Type *type, Expr src1, Expr src2); // unsigned
+  Expr SDiv(Type *type, Expr src1, Expr src2); // signed
+  Expr URem(Type *type, Expr src1, Expr src2); // unsigned
+  Expr SRem(Type *type, Expr src1, Expr src2); // signed
+  Expr Shl(Type *type, Expr src1, Expr src2);
+  Expr LShr(Type *type, Expr src1, Expr src2);
+  Expr AShr(Type *type, Expr src1, Expr src2);
+  Expr And(Type *type, Expr src1, Expr src2);
+  Expr Or(Type *type, Expr src1, Expr src2);
+  Expr Xor(Type *type, Expr src1, Expr src2);
+  Expr Max(Type *type, Expr src1, Expr src2);
+  Expr Min(Type *type, Expr src1, Expr src2);
 
-    Expr ICmpEQ(Type *type, Expr src1, Expr src2);
-    Expr ICmpNE(Type *type, Expr src1, Expr src2);
-    // unsigned compare
-    Expr ICmpULT(Type *type, Expr src1, Expr src2);
-    Expr ICmpULE(Type *type, Expr src1, Expr src2);
-    Expr ICmpUGT(Type *type, Expr src1, Expr src2);
-    Expr ICmpUGE(Type *type, Expr src1, Expr src2);
-    // signed compare
-    Expr ICmpSLT(Type *type, Expr src1, Expr src2);
-    Expr ICmpSLE(Type *type, Expr src1, Expr src2);
-    Expr ICmpSGT(Type *type, Expr src1, Expr src2);
-    Expr ICmpSGE(Type *type, Expr src1, Expr src2);
-    Expr ICmp(Type *type, Expr src1, Expr src2, IntCmpCondition cond);
-    Expr FCmp(Type *type, Expr src1, Expr src2, FloatCmpCondition cond);
+  Expr ICmpEQ(Type *type, Expr src1, Expr src2);
+  Expr ICmpNE(Type *type, Expr src1, Expr src2);
+  // unsigned compare
+  Expr ICmpULT(Type *type, Expr src1, Expr src2);
+  Expr ICmpULE(Type *type, Expr src1, Expr src2);
+  Expr ICmpUGT(Type *type, Expr src1, Expr src2);
+  Expr ICmpUGE(Type *type, Expr src1, Expr src2);
+  // signed compare
+  Expr ICmpSLT(Type *type, Expr src1, Expr src2);
+  Expr ICmpSLE(Type *type, Expr src1, Expr src2);
+  Expr ICmpSGT(Type *type, Expr src1, Expr src2);
+  Expr ICmpSGE(Type *type, Expr src1, Expr src2);
+  Expr ICmp(Type *type, Expr src1, Expr src2, IntCmpCondition cond);
+  Expr FCmp(Type *type, Expr src1, Expr src2, FloatCmpCondition cond);
 
-    // Type conversion
-    // Type of opnd should be consistent with fromType: no implicient conversion
-    Expr Trunc(Type *fromType, Type *toType, Expr opnd);
-    Expr ZExt(Type *fromType, Type *toType, Expr opnd);
-    Expr SExt(Type *fromType, Type *toType, Expr opnd);
-    Expr BitCast(Type *fromType, Type *toType, Expr opnd);
-    Expr Cvt(Type *fromType, Type *toType, Expr opnd);
-    Expr Floor(Type *fromType, Type *toType, Expr opnd);
-    Expr Ceil(Type *fromType, Type *toType, Expr opnd);
+  // Type conversion
+  // Type of opnd should be consistent with fromType: no implicient conversion
+  Expr Trunc(Type *fromType, Type *toType, Expr opnd);
+  Expr ZExt(Type *fromType, Type *toType, Expr opnd);
+  Expr SExt(Type *fromType, Type *toType, Expr opnd);
+  Expr BitCast(Type *fromType, Type *toType, Expr opnd);
+  Expr Cvt(Type *fromType, Type *toType, Expr opnd);
+  Expr Floor(Type *fromType, Type *toType, Expr opnd);
+  Expr Ceil(Type *fromType, Type *toType, Expr opnd);
 
-    Expr Select(Type *type, Expr cond, Expr ifTrue, Expr ifFalse);
+  Expr Select(Type *type, Expr cond, Expr ifTrue, Expr ifFalse);
 
-    void SetFuncFrameResverdSlot(int slot);
-    void SetFuncFramePointer(const String &val);
+  void SetFuncFrameResverdSlot(int slot);
+  void SetFuncFramePointer(const String &val);
 
 public:
-    // helper classes for compound IR entity building
-    class SwitchBuilder {
-    public:
-        SwitchBuilder(LMIRBuilder &builder_, Type *type_, Expr cond_, BB &defaultBB_)
-            : builder(builder_), type(type_), cond(cond_), defaultBB(defaultBB_)
-        {
-        }
+  // helper classes for compound IR entity building
+  class SwitchBuilder {
+  public:
+    SwitchBuilder(LMIRBuilder &builder_, Type *type_, Expr cond_,
+                  BB &defaultBB_)
+        : builder(builder_), type(type_), cond(cond_), defaultBB(defaultBB_) {}
 
-        SwitchBuilder &Case(int64_t value, BB &bb)
-        {
-            cases.push_back(std::make_pair(value, &bb));
-            return *this;
-        }
-
-        Stmt &Done()
-        {
-            return builder.CreateSwitchInternal(type, cond, defaultBB, cases);
-        }
-
-    private:
-        LMIRBuilder &builder;
-        Type *type;
-        Expr cond;
-        BB &defaultBB;
-        std::vector<std::pair<int64_t, BB *>> cases;
-    };
-
-    SwitchBuilder Switch(Type *type, Expr cond, BB &defaultBB)
-    {
-        return SwitchBuilder(*this, type, cond, defaultBB);
+    SwitchBuilder &Case(int64_t value, BB &bb) {
+      cases.push_back(std::make_pair(value, &bb));
+      return *this;
     }
 
-    class StructTypeBuilder {
-    public:
-        StructTypeBuilder(LMIRBuilder &builder_, const String &name_) : builder(builder_), name(name_) {}
-
-        StructTypeBuilder &Field(std::string_view fieldName, Type *fieldType)
-        {
-            // field type attribute?
-            fields.push_back(std::make_pair(fieldName, fieldType));
-            return *this;
-        }
-
-        Type *Done()
-        {
-            return builder.CreateStructTypeInternal(name, fields);
-        }
-
-    private:
-        LMIRBuilder &builder;
-        const String &name;
-        std::vector<std::pair<std::string_view, Type *>> fields;
-    };
-
-    StructTypeBuilder CreateStructType(const String &name)
-    {
-        return StructTypeBuilder(*this, name);
+    Stmt &Done() {
+      return builder.CreateSwitchInternal(type, cond, defaultBB, cases);
     }
 
-    class StructConstBuilder {
-    public:
-        StructConstBuilder(LMIRBuilder &builder_, StructType *type_) : builder(builder_)
-        {
-            structConst = &builder_.CreateStructConstInternal(type_);
-        }
+  private:
+    LMIRBuilder &builder;
+    Type *type;
+    Expr cond;
+    BB &defaultBB;
+    std::vector<std::pair<int64_t, BB *>> cases;
+  };
 
-        StructConstBuilder &Field(FieldId fieldId, Const &field)
-        {
-            builder.AddConstItemInternal(*structConst, fieldId, field);
-            return *this;
-        }
+  SwitchBuilder Switch(Type *type, Expr cond, BB &defaultBB) {
+    return SwitchBuilder(*this, type, cond, defaultBB);
+  }
 
-        StructConst &Done()
-        {
-            return *structConst;
-        }
+  class StructTypeBuilder {
+  public:
+    StructTypeBuilder(LMIRBuilder &builder_, const String &name_)
+        : builder(builder_), name(name_) {}
 
-    private:
-        LMIRBuilder &builder;
-        StructConst *structConst;
-    };
-
-    StructConstBuilder CreateStructConst(StructType *type)
-    {
-        return StructConstBuilder(*this, type);
+    StructTypeBuilder &Field(std::string_view fieldName, Type *fieldType) {
+      // field type attribute?
+      fields.push_back(std::make_pair(fieldName, fieldType));
+      return *this;
     }
 
-    class ArrayConstBuilder {
-    public:
-        ArrayConstBuilder(LMIRBuilder &builder_, ArrayType *type_) : builder(builder_)
-        {
-            arrayConst = &builder.CreateArrayConstInternal(type_);
-        }
+    Type *Done() { return builder.CreateStructTypeInternal(name, fields); }
 
-        ArrayConstBuilder &Element(Const &element)
-        {
-            builder.AddConstItemInternal(*arrayConst, element);
-            return *this;
-        }
+  private:
+    LMIRBuilder &builder;
+    const String &name;
+    std::vector<std::pair<std::string_view, Type *>> fields;
+  };
 
-        template <class T>
-        ArrayConstBuilder &Dim(const std::vector<T> init)
-        {
-            for (const auto &value : init) {
-                // fix the element type.
-                Const &element = builder.CreateIntConst(builder.i32Type, static_cast<int64_t>(value));
-                Element(element);
-            }
-            return *this;
-        }
+  StructTypeBuilder CreateStructType(const String &name) {
+    return StructTypeBuilder(*this, name);
+  }
 
-        template <class T>
-        ArrayConstBuilder &Dim(std::initializer_list<T> literal)
-        {
-            return Dim(std::vector<T>(literal));
-        }
-
-        ArrayConst &Done()
-        {
-            return *arrayConst;
-        }
-
-    private:
-        LMIRBuilder &builder;
-        ArrayConst *arrayConst;
-    };
-
-    ArrayConstBuilder CreateArrayConst(ArrayType *type)
-    {
-        return ArrayConstBuilder(*this, type);
+  class StructConstBuilder {
+  public:
+    StructConstBuilder(LMIRBuilder &builder_, StructType *type_)
+        : builder(builder_) {
+      structConst = &builder_.CreateStructConstInternal(type_);
     }
 
-    class FunctionBuilder {
-    public:
-        FunctionBuilder(LMIRBuilder &builder_, const String &name_, bool needBody_)
-            : builder(builder_), name(name_), needBody(needBody_)
-        {
-            attr = FUNC_internal;
-            convAttr = CCall;
-            isVargs = false;
-        }
-
-        // optional: indicate the function has variable args
-        FunctionBuilder &Vargs()
-        {
-            isVargs = true;
-            return *this;
-        }
-
-        FunctionBuilder &Param(Type *type, const String paramName)
-        {
-            params.push_back(std::make_pair(paramName, type));
-            return *this;
-        }
-
-        // optional: if not called, return nothing (return void)
-        FunctionBuilder &Return(Type *type)
-        {
-            retType = type;
-            return *this;
-        }
-
-        // optional: if not called, default to FUNC_local
-        FunctionBuilder &Attribute(FuncAttr attr_)
-        {
-            attr = attr_;
-            return *this;
-        }
-
-        // optional: if not called, default to Func_CCall
-        FunctionBuilder &CallConvAttribute(ConvAttr convAttr_)
-        {
-            convAttr = convAttr_;
-            return *this;
-        }
-
-        Function &Done()
-        {
-            return builder.CreateFunctionInternal(name, retType, params, isVargs, needBody, attr, convAttr);
-        }
-
-    private:
-        LMIRBuilder &builder;
-        const String &name;
-        Type *retType;
-        FuncAttr attr;
-        ConvAttr convAttr;
-        bool isVargs;
-        bool needBody;  // indicate whether is a declaration or definition.
-        Params params;
-    };
-
-    // only declare the function in current module (means it's an external function)
-    FunctionBuilder DeclareFunction(const String &name)
-    {
-        return FunctionBuilder(*this, name, false);
+    StructConstBuilder &Field(FieldId fieldId, Const &field) {
+      builder.AddConstItemInternal(*structConst, fieldId, field);
+      return *this;
     }
 
-    // define the function in current module
-    FunctionBuilder DefineFunction(const String &name)
-    {
-        return FunctionBuilder(*this, name, true);
+    StructConst &Done() { return *structConst; }
+
+  private:
+    LMIRBuilder &builder;
+    StructConst *structConst;
+  };
+
+  StructConstBuilder CreateStructConst(StructType *type) {
+    return StructConstBuilder(*this, type);
+  }
+
+  class ArrayConstBuilder {
+  public:
+    ArrayConstBuilder(LMIRBuilder &builder_, ArrayType *type_)
+        : builder(builder_) {
+      arrayConst = &builder.CreateArrayConstInternal(type_);
     }
+
+    ArrayConstBuilder &Element(Const &element) {
+      builder.AddConstItemInternal(*arrayConst, element);
+      return *this;
+    }
+
+    template <class T> ArrayConstBuilder &Dim(const std::vector<T> init) {
+      for (const auto &value : init) {
+        // fix the element type.
+        Const &element = builder.CreateIntConst(builder.i32Type,
+                                                static_cast<int64_t>(value));
+        Element(element);
+      }
+      return *this;
+    }
+
+    template <class T>
+    ArrayConstBuilder &Dim(std::initializer_list<T> literal) {
+      return Dim(std::vector<T>(literal));
+    }
+
+    ArrayConst &Done() { return *arrayConst; }
+
+  private:
+    LMIRBuilder &builder;
+    ArrayConst *arrayConst;
+  };
+
+  ArrayConstBuilder CreateArrayConst(ArrayType *type) {
+    return ArrayConstBuilder(*this, type);
+  }
+
+  class FunctionBuilder {
+  public:
+    FunctionBuilder(LMIRBuilder &builder_, const String &name_, bool needBody_)
+        : builder(builder_), name(name_), needBody(needBody_) {
+      attr = FUNC_internal;
+      convAttr = CCall;
+      isVargs = false;
+    }
+
+    // optional: indicate the function has variable args
+    FunctionBuilder &Vargs() {
+      isVargs = true;
+      return *this;
+    }
+
+    FunctionBuilder &Param(Type *type, const String paramName) {
+      params.push_back(std::make_pair(paramName, type));
+      return *this;
+    }
+
+    // optional: if not called, return nothing (return void)
+    FunctionBuilder &Return(Type *type) {
+      retType = type;
+      return *this;
+    }
+
+    // optional: if not called, default to FUNC_local
+    FunctionBuilder &Attribute(FuncAttr attr_) {
+      attr = attr_;
+      return *this;
+    }
+
+    // optional: if not called, default to Func_CCall
+    FunctionBuilder &CallConvAttribute(ConvAttr convAttr_) {
+      convAttr = convAttr_;
+      return *this;
+    }
+
+    Function &Done() {
+      return builder.CreateFunctionInternal(name, retType, params, isVargs,
+                                            needBody, attr, convAttr);
+    }
+
+  private:
+    LMIRBuilder &builder;
+    const String &name;
+    Type *retType;
+    FuncAttr attr;
+    ConvAttr convAttr;
+    bool isVargs;
+    bool needBody; // indicate whether is a declaration or definition.
+    Params params;
+  };
+
+  // only declare the function in current module (means it's an external
+  // function)
+  FunctionBuilder DeclareFunction(const String &name) {
+    return FunctionBuilder(*this, name, false);
+  }
+
+  // define the function in current module
+  FunctionBuilder DefineFunction(const String &name) {
+    return FunctionBuilder(*this, name, true);
+  }
 
 public:
-    // builtin types: primitive types (all MIR primitive types except PTY_ptr)
-    Type *i8Type;
-    Type *i16Type;
-    Type *i32Type;
-    Type *i64Type;
-    Type *i128Type;
-    Type *u1Type;
-    Type *u8Type;
-    Type *u16Type;
-    Type *u32Type;
-    Type *u64Type;
-    Type *u128Type;
-    Type *voidType;
-    Type *f32Type;
-    Type *f64Type;
+  // builtin types: primitive types (all MIR primitive types except PTY_ptr)
+  Type *i8Type;
+  Type *i16Type;
+  Type *i32Type;
+  Type *i64Type;
+  Type *i128Type;
+  Type *u1Type;
+  Type *u8Type;
+  Type *u16Type;
+  Type *u32Type;
+  Type *u64Type;
+  Type *u128Type;
+  Type *voidType;
+  Type *f32Type;
+  Type *f64Type;
 
-    // builtin types: commonly used derived types
-    Type *strType;
-    Type *i64PtrType;
-    Type *i64RefType;
-    Type *i64RefRefType;
-
-private:
-    Stmt &CreateSwitchInternal(Type *type, Expr cond, BB &defaultBB, std::vector<std::pair<int64_t, BB *>> &cases);
-    Type *CreateStructTypeInternal(const String &name, std::vector<std::pair<std::string_view, Type *>> &fields);
-    StructConst &CreateStructConstInternal(StructType *type);
-    void AddConstItemInternal(StructConst &structConst, FieldId fieldId, Const &field);
-    void AddConstItemInternal(ArrayConst &structConst, Const &element);
-    ArrayConst &CreateArrayConstInternal(ArrayType *type);
-    Function &CreateFunctionInternal(const String &name, Type *retType, Params &params, bool isVargs, bool needBody,
-                                     FuncAttr attr, ConvAttr convAttr);
+  // builtin types: commonly used derived types
+  Type *strType;
+  Type *i64PtrType;
+  Type *i64RefType;
+  Type *i64RefRefType;
 
 private:
-    MIRBuilder &mirBuilder;  // The real IR-builder: current implementation
-    Module &module;          // and the module to process
+  Stmt &CreateSwitchInternal(Type *type, Expr cond, BB &defaultBB,
+                             std::vector<std::pair<int64_t, BB *>> &cases);
+  Type *CreateStructTypeInternal(
+      const String &name,
+      std::vector<std::pair<std::string_view, Type *>> &fields);
+  StructConst &CreateStructConstInternal(StructType *type);
+  void AddConstItemInternal(StructConst &structConst, FieldId fieldId,
+                            Const &field);
+  void AddConstItemInternal(ArrayConst &structConst, Const &element);
+  ArrayConst &CreateArrayConstInternal(ArrayType *type);
+  Function &CreateFunctionInternal(const String &name, Type *retType,
+                                   Params &params, bool isVargs, bool needBody,
+                                   FuncAttr attr, ConvAttr convAttr);
+
+private:
+  MIRBuilder &mirBuilder; // The real IR-builder: current implementation
+  Module &module;         // and the module to process
 };
 
-}  // namespace litecg
-}  // namespace maple
-#endif  // MAPLE_LITECG_LMIR_BUILDER_H
+} // namespace litecg
+} // namespace maple
+#endif // MAPLE_LITECG_LMIR_BUILDER_H

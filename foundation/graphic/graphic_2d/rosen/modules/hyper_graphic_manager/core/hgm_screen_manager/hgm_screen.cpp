@@ -16,6 +16,7 @@
 #include "hgm_screen.h"
 
 #include <cmath>
+
 #include "hgm_log.h"
 
 namespace OHOS::Rosen {
@@ -23,7 +24,7 @@ HgmScreen::HgmScreen() {}
 
 HgmScreen::HgmScreen(ScreenId id, int32_t mode, ScreenSize& screenSize)
     : id_(id), activeModeId_(mode), width_(screenSize.width), height_(screenSize.height),
-    phyWidth_(screenSize.phyWidth), phyHeight_(screenSize.phyHeight)
+      phyWidth_(screenSize.phyWidth), phyHeight_(screenSize.phyHeight)
 {
     auto screenLength = sqrt(pow(screenSize.width, 2) + pow(screenSize.height, 2));
     auto phyScreenLength = sqrt(pow(screenSize.phyWidth, 2) + pow(screenSize.phyHeight, 2));
@@ -180,8 +181,7 @@ int32_t HgmScreen::GetModeIdViaResolutionAndRate(int32_t width, int32_t height, 
         return modeIdFound;
     }
 
-    HGM_LOGW("HgmScreen NO mode is found for w : %{public}d, h : %{public}d, rate : %{public}u",
-        width, height, rate);
+    HGM_LOGW("HgmScreen NO mode is found for w : %{public}d, h : %{public}d, rate : %{public}u", width, height, rate);
     return HGM_ERROR;
 }
 } // namespace OHOS::Rosen

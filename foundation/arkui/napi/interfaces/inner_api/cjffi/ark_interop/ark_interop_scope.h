@@ -39,6 +39,6 @@ public:
 private:
     panda::LocalScope scope_;
 };
-}
+} // namespace CJ
 
-#endif //NAPI_ARK_INTEROP_SCOPE_H
+#endif // NAPI_ARK_INTEROP_SCOPE_H

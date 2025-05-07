@@ -18,49 +18,50 @@
 
 #include <mutex>
 
-#include "ikvdb.h"
 #include "db_types.h"
+#include "ikvdb.h"
 #ifndef OMIT_MULTI_VER
-#include "ikvdb_multi_ver_data_storage.h"
 #include "ikvdb_commit_storage.h"
+#include "ikvdb_multi_ver_data_storage.h"
 #endif
 
 namespace DistributedDB {
 enum KvDBType {
-    LOCAL_KVDB_SQLITE = 0,
-    SINGER_VER_KVDB_SQLITE,
-    SINGLE_VER_KVDB_RD,
+  LOCAL_KVDB_SQLITE = 0,
+  SINGER_VER_KVDB_SQLITE,
+  SINGLE_VER_KVDB_RD,
 #ifndef OMIT_MULTI_VER
-    MULTI_VER_KVDB_SQLITE,
+  MULTI_VER_KVDB_SQLITE,
 #endif // OMIT_MULTI_VER
-    UNSUPPORT_KVDB_TYPE = 4,
+  UNSUPPORT_KVDB_TYPE = 4,
 };
 
 class IKvDBFactory {
 public:
-    virtual ~IKvDBFactory() {}
+  virtual ~IKvDBFactory() {}
 
-    // Get current factory object.
-    static IKvDBFactory *GetCurrent();
+  // Get current factory object.
+  static IKvDBFactory *GetCurrent();
 
-    // Set the factory object to 'current'
-    static void Register(IKvDBFactory *factory);
+  // Set the factory object to 'current'
+  static void Register(IKvDBFactory *factory);
 
-    virtual IKvDB *CreateKvDb(KvDBType kvDbType, int &errCode) = 0;
+  virtual IKvDB *CreateKvDb(KvDBType kvDbType, int &errCode) = 0;
 
 #ifndef OMIT_MULTI_VER
-    // Create a key-value database for commit storage module.
-    virtual IKvDB *CreateCommitStorageDB(int &errCode) = 0;
+  // Create a key-value database for commit storage module.
+  virtual IKvDB *CreateCommitStorageDB(int &errCode) = 0;
 
-    // Create the multi version storage for multi version natural store
-    virtual IKvDBMultiVerDataStorage *CreateMultiVerStorage(int &errCode) = 0;
+  // Create the multi version storage for multi version natural store
+  virtual IKvDBMultiVerDataStorage *CreateMultiVerStorage(int &errCode) = 0;
 
-    // Create the commit storage. The object can be deleted directly when it is not needed.
-    virtual IKvDBCommitStorage *CreateMultiVerCommitStorage(int &errCode) = 0;
+  // Create the commit storage. The object can be deleted directly when it is
+  // not needed.
+  virtual IKvDBCommitStorage *CreateMultiVerCommitStorage(int &errCode) = 0;
 #endif
 private:
-    static IKvDBFactory *factory_;
-    static std::mutex instanceLock_;
+  static IKvDBFactory *factory_;
+  static std::mutex instanceLock_;
 };
 } // namespace DistributedDB
 

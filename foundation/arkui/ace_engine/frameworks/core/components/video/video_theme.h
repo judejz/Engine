@@ -58,31 +58,32 @@ public:
             }
             theme->btnSize_ = Size(videoPattern->GetAttr<double>("control_bar_play_width", 40.0f),
                 videoPattern->GetAttr<double>("control_bar_play_height", 40.0f));
-            theme->btnEdge_ = Edge(
-                videoPattern->GetAttr<Dimension>("control_bar_play_padding_left", 10.0_vp).Value(),
+            theme->btnEdge_ = Edge(videoPattern->GetAttr<Dimension>("control_bar_play_padding_left", 10.0_vp).Value(),
                 videoPattern->GetAttr<Dimension>("control_bar_play_padding_top", 5.0_vp).Value(),
                 videoPattern->GetAttr<Dimension>("control_bar_play_padding_right", 10.0_vp).Value(),
                 videoPattern->GetAttr<Dimension>("control_bar_play_padding_bottom", 5.0_vp).Value());
-            theme->textEdge_ = Edge(
-                videoPattern->GetAttr<Dimension>("control_bar_current_time_padding_left", 5.0_vp).Value(),
-                videoPattern->GetAttr<Dimension>("control_bar_current_time_padding_top", 5.0_vp).Value(),
-                videoPattern->GetAttr<Dimension>("control_bar_current_time_padding_right", 5.0_vp).Value(),
-                videoPattern->GetAttr<Dimension>("control_bar_current_time_padding_bottom", 5.0_vp).Value());
-            theme->sliderEdge_ = Edge(
-                videoPattern->GetAttr<Dimension>("control_bar_progress_padding_left", 0.0_vp).Value(),
-                videoPattern->GetAttr<Dimension>("control_bar_progress_padding_top", 0.0_vp).Value(),
-                videoPattern->GetAttr<Dimension>("control_bar_progress_padding_right", 0.0_vp).Value(),
-                videoPattern->GetAttr<Dimension>("control_bar_progress_padding_bottom", 0.0_vp).Value());
+            theme->textEdge_ =
+                Edge(videoPattern->GetAttr<Dimension>("control_bar_current_time_padding_left", 5.0_vp).Value(),
+                    videoPattern->GetAttr<Dimension>("control_bar_current_time_padding_top", 5.0_vp).Value(),
+                    videoPattern->GetAttr<Dimension>("control_bar_current_time_padding_right", 5.0_vp).Value(),
+                    videoPattern->GetAttr<Dimension>("control_bar_current_time_padding_bottom", 5.0_vp).Value());
+            theme->sliderEdge_ =
+                Edge(videoPattern->GetAttr<Dimension>("control_bar_progress_padding_left", 0.0_vp).Value(),
+                    videoPattern->GetAttr<Dimension>("control_bar_progress_padding_top", 0.0_vp).Value(),
+                    videoPattern->GetAttr<Dimension>("control_bar_progress_padding_right", 0.0_vp).Value(),
+                    videoPattern->GetAttr<Dimension>("control_bar_progress_padding_bottom", 0.0_vp).Value());
             theme->timeTextStyle_.SetFontSize(videoPattern->GetAttr<Dimension>("control_bar_text_font_size", 15.0_vp));
-            Color timeText = themeConstants->GetColorByName("sys.color.ohos_id_color_foreground_contrary").
-                BlendOpacity(themeConstants->GetDoubleByName("sys.color.ohos_id_alpha_content_secondary"));
+            Color timeText =
+                themeConstants->GetColorByName("sys.color.ohos_id_color_foreground_contrary")
+                    .BlendOpacity(themeConstants->GetDoubleByName("sys.color.ohos_id_alpha_content_secondary"));
             theme->timeTextStyle_.SetTextColor(timeText);
             theme->errorTextStyle_.SetFontSize(videoPattern->GetAttr<Dimension>("control_bar_text_font_size", 15.0_vp));
-            theme->errorTextStyle_.SetTextColor(videoPattern->GetAttr<Color>("control_bar_error_text_color",
-                Color::GRAY));
+            theme->errorTextStyle_.SetTextColor(
+                videoPattern->GetAttr<Color>("control_bar_error_text_color", Color::GRAY));
             theme->selectColor_ = themeConstants->GetColorByName("sys.color.ohos_id_color_foreground_contrary");
-            theme->trackBgColor_ = themeConstants->GetColorByName("sys.color.ohos_id_color_foreground_contrary").
-                BlendOpacity(themeConstants->GetDoubleByName("sys.color.ohos_id_alpha_normal_bg"));
+            theme->trackBgColor_ =
+                themeConstants->GetColorByName("sys.color.ohos_id_color_foreground_contrary")
+                    .BlendOpacity(themeConstants->GetDoubleByName("sys.color.ohos_id_alpha_normal_bg"));
             theme->btnIconColor_ = themeConstants->GetColorByName("sys.color.ohos_id_color_foreground_contrary");
             theme->bkgColor_ = Color(0x00ffffff);
         }

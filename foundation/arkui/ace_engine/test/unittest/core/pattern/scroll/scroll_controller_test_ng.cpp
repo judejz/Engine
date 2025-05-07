@@ -294,7 +294,7 @@ HWTEST_F(ScrolleControllerTestNg, ScrollPositionController005, TestSize.Level1)
     CreateContent(TOTAL_ITEM_NUMBER);
     CreateDone(frameNode_);
     auto controller = pattern_->GetScrollPositionController();
-    
+
     /**
      * @tc.steps: step3. Scroll to the left edge
      * expected: Return fixed verify
@@ -384,7 +384,7 @@ HWTEST_F(ScrolleControllerTestNg, ScrollPositionController006, TestSize.Level1)
     CreateContent(TOTAL_ITEM_NUMBER);
     CreateDone(frameNode_);
     auto controller = pattern_->GetScrollPositionController();
-    
+
     /**
      * @tc.steps: step3. Scroll to the left edge
      * expected: Return fixed verify
@@ -445,7 +445,7 @@ HWTEST_F(ScrolleControllerTestNg, ScrollPositionController006, TestSize.Level1)
     }
     EXPECT_TRUE(pattern_->IsAtTop());
 
-    	/**
+    /**
      * @tc.steps: step9. ScrollBy 0
      * @tc.expected: CurrentOffset would not change
      */
@@ -479,7 +479,7 @@ HWTEST_F(ScrolleControllerTestNg, ScrollPositionController007, TestSize.Level1)
     CreateContent(TOTAL_ITEM_NUMBER);
     CreateDone(frameNode_);
     auto controller = pattern_->GetScrollPositionController();
-    
+
     /**
      * @tc.steps: step3. Scroll to the left edge
      * expected: Return fixed verify
@@ -574,7 +574,7 @@ HWTEST_F(ScrolleControllerTestNg, ScrollPositionController008, TestSize.Level1)
     CreateContent(TOTAL_ITEM_NUMBER);
     CreateDone(frameNode_);
     auto controller = pattern_->GetScrollPositionController();
-    
+
     /**
      * @tc.steps: step3. Scroll to the left edge
      * expected: Return fixed verify
@@ -635,7 +635,7 @@ HWTEST_F(ScrolleControllerTestNg, ScrollPositionController008, TestSize.Level1)
     }
     EXPECT_TRUE(pattern_->IsAtTop());
 
-	/**
+    /**
      * @tc.steps: step9. jump to the same position
      * @tc.expected: CurrentOffset would not be change
      */

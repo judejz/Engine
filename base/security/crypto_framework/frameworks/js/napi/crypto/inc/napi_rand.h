@@ -27,24 +27,24 @@ namespace OHOS {
 namespace CryptoFramework {
 class NapiRand {
 public:
-    explicit NapiRand(HcfRand *randObj);
-    ~NapiRand();
-    HcfRand *GetRand();
+  explicit NapiRand(HcfRand *randObj);
+  ~NapiRand();
+  HcfRand *GetRand();
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
-    static void DefineRandJSClass(napi_env env, napi_value exports);
-    static napi_value CreateRand(napi_env env, napi_callback_info info);
-    static napi_value RandConstructor(napi_env env, napi_callback_info info);
+  static void DefineRandJSClass(napi_env env, napi_value exports);
+  static napi_value CreateRand(napi_env env, napi_callback_info info);
+  static napi_value RandConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
-    static napi_value JsGenerateRandom(napi_env env, napi_callback_info info);
-    static napi_value JsGenerateRandomSync(napi_env env, napi_callback_info info);
-    static napi_value JsSetSeed(napi_env env, napi_callback_info info);
+  static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
+  static napi_value JsGenerateRandom(napi_env env, napi_callback_info info);
+  static napi_value JsGenerateRandomSync(napi_env env, napi_callback_info info);
+  static napi_value JsSetSeed(napi_env env, napi_callback_info info);
 
 private:
-    HcfRand *randObj_ = nullptr;
+  HcfRand *randObj_ = nullptr;
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

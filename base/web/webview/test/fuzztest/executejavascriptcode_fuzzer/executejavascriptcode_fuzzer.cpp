@@ -16,27 +16,27 @@
 #include "executejavascriptcode_fuzzer.h"
 
 #include "nweb.h"
+#include "nweb_create_window.h"
 #include "nweb_value_callback.h"
 #include "nweb_web_message.h"
-#include "nweb_create_window.h"
 
 namespace OHOS {
-    std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
-    bool ExecuteJavaScriptCodeFuzzTest(const uint8_t* data, size_t size)
-    {
-        if ((data == nullptr) || (size == 0)) {
-            return true;
-        }
-        g_nweb = NWeb::GetNwebForTest();
-        if (g_nweb == nullptr) {
-            return true;
-        }
-        std::string code((const char *)data, size);
-        std::shared_ptr<NWeb::NWebMessageValueCallback> callback;
-        g_nweb->ExecuteJavaScript(code, callback, false);
+std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
+bool ExecuteJavaScriptCodeFuzzTest(const uint8_t* data, size_t size)
+{
+    if ((data == nullptr) || (size == 0)) {
         return true;
     }
+    g_nweb = NWeb::GetNwebForTest();
+    if (g_nweb == nullptr) {
+        return true;
+    }
+    std::string code((const char*)data, size);
+    std::shared_ptr<NWeb::NWebMessageValueCallback> callback;
+    g_nweb->ExecuteJavaScript(code, callback, false);
+    return true;
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

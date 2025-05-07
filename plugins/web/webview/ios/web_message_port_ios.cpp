@@ -14,14 +14,15 @@
  */
 
 #include "web_message_port_ios.h"
+
 #include "AceWebControllerBridge.h"
 #include "log.h"
 
 using namespace OHOS::NWebError;
 
 namespace OHOS::Plugin {
-WebMessagePortIOS::WebMessagePortIOS(int32_t webId,
-    const std::string& portHandle) : WebMessagePort(webId, portHandle) {}
+WebMessagePortIOS::WebMessagePortIOS(int32_t webId, const std::string& portHandle) : WebMessagePort(webId, portHandle)
+{}
 
 void WebMessagePortIOS::ClosePort()
 {

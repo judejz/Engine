@@ -16,46 +16,44 @@
 #include "hilog/log.h"
 #include "interface/native/log.h"
 
-static OHOS::Ace::LogLevel ConvertLogLevel(LogLevel level)
-{
-    switch (level) {
-        case LogLevel::LOG_DEBUG:
-            return OHOS::Ace::LogLevel::DEBUG;
-        case LogLevel::LOG_INFO:
-            return OHOS::Ace::LogLevel::INFO;
-        case LogLevel::LOG_WARN:
-            return OHOS::Ace::LogLevel::WARN;
-        case LogLevel::LOG_ERROR:
-            return OHOS::Ace::LogLevel::ERROR;
-        case LogLevel::LOG_FATAL:
-            return OHOS::Ace::LogLevel::FATAL;
-        default:
-            return OHOS::Ace::LogLevel::DEBUG;
-    }
+static OHOS::Ace::LogLevel ConvertLogLevel(LogLevel level) {
+  switch (level) {
+  case LogLevel::LOG_DEBUG:
+    return OHOS::Ace::LogLevel::DEBUG;
+  case LogLevel::LOG_INFO:
+    return OHOS::Ace::LogLevel::INFO;
+  case LogLevel::LOG_WARN:
+    return OHOS::Ace::LogLevel::WARN;
+  case LogLevel::LOG_ERROR:
+    return OHOS::Ace::LogLevel::ERROR;
+  case LogLevel::LOG_FATAL:
+    return OHOS::Ace::LogLevel::FATAL;
+  default:
+    return OHOS::Ace::LogLevel::DEBUG;
+  }
 }
 
-int HiLogPrintArgs(const LogType type, const LogLevel level, const unsigned int domain, const char *tag,
-    const char *fmt, va_list ap)
-{
-    OHOS::HiviewDFX::Hilog::Platform::LogPrint(ConvertLogLevel(level), fmt, ap);
-    return 0;
+int HiLogPrintArgs(const LogType type, const LogLevel level,
+                   const unsigned int domain, const char *tag, const char *fmt,
+                   va_list ap) {
+  OHOS::HiviewDFX::Hilog::Platform::LogPrint(ConvertLogLevel(level), fmt, ap);
+  return 0;
 }
 
-int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char *tag, const char *fmt, ...)
-{
-    int ret;
-    va_list ap;
-    va_start(ap, fmt);
-    ret = HiLogPrintArgs(type, level, domain, tag, fmt, ap);
-    va_end(ap);
-    return ret;
+int HiLogPrint(LogType type, LogLevel level, unsigned int domain,
+               const char *tag, const char *fmt, ...) {
+  int ret;
+  va_list ap;
+  va_start(ap, fmt);
+  ret = HiLogPrintArgs(type, level, domain, tag, fmt, ap);
+  va_end(ap);
+  return ret;
 }
 
-bool HiLogIsLoggable(unsigned int domain, const char *tag, LogLevel level)
-{
-    if ((level <= LOG_LEVEL_MIN) || (level >= LOG_LEVEL_MAX) || tag == nullptr) {
-        return false;
-    }
+bool HiLogIsLoggable(unsigned int domain, const char *tag, LogLevel level) {
+  if ((level <= LOG_LEVEL_MIN) || (level >= LOG_LEVEL_MAX) || tag == nullptr) {
+    return false;
+  }
 
-    return true;
+  return true;
 }

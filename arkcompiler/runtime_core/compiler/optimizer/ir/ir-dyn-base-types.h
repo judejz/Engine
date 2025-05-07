@@ -83,6 +83,6 @@ inline const char *AnyTypeTypeToString(AnyBaseType any_type)
     return "UNDEFINED_TYPE";
 }
 
-} // namespace panda::compiler
+}  // namespace panda::compiler
 
 #endif  // COMPILER_OPTIMIZER_IR_IR_DYN_BASE_TYPES_H

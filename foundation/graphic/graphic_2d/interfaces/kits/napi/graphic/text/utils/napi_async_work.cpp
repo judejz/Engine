@@ -14,6 +14,7 @@
  */
 
 #include "napi_async_work.h"
+
 #include "log_wrapper.h"
 #include "napi_common.h"
 
@@ -21,7 +22,7 @@ namespace OHOS::Rosen {
 ContextBase::~ContextBase()
 {
     TEXT_LOGI("no memory leak after callback or promise[resolved/rejected]");
-    TEXT_CHECK(env != nullptr, return);
+    TEXT_CHECK(env != nullptr, return );
     TEXT_CHECK(work == nullptr, napi_delete_async_work(env, work));
     TEXT_CHECK(callbackRef == nullptr, napi_delete_reference(env, callbackRef));
 
@@ -35,13 +36,12 @@ void ContextBase::GetCbInfo(napi_env envi, napi_callback_info info, NapiCbInfoPa
 {
     env = envi;
     size_t argc = ARGC_MAX;
-    napi_value argv[ARGC_MAX] = {nullptr};
+    napi_value argv[ARGC_MAX] = { nullptr };
     status = napi_get_cb_info(env, info, &argc, argv, &self, nullptr);
     NAPI_CHECK_ARGS_RETURN_VOID(this, status == napi_ok, status, "napi_get_cb_info failed", TextErrorCode::ERROR);
-    NAPI_CHECK_ARGS_RETURN_VOID(this, argc <= ARGC_MAX, status, "too many arguments",
-        TextErrorCode::ERROR_INVALID_PARAM);
-    NAPI_CHECK_ARGS_RETURN_VOID(this, self, status, "no JavaScript this argument",
-        TextErrorCode::ERROR_INVALID_PARAM);
+    NAPI_CHECK_ARGS_RETURN_VOID(
+        this, argc <= ARGC_MAX, status, "too many arguments", TextErrorCode::ERROR_INVALID_PARAM);
+    NAPI_CHECK_ARGS_RETURN_VOID(this, self, status, "no JavaScript this argument", TextErrorCode::ERROR_INVALID_PARAM);
 
     napi_create_reference(env, self, 1, &selfRef);
 
@@ -66,13 +66,13 @@ void ContextBase::GetCbInfo(napi_env envi, napi_callback_info info, NapiCbInfoPa
     if (parser) {
         parser(argc, argv);
     } else {
-        NAPI_CHECK_ARGS_RETURN_VOID(this, argc == 0, status, "required no arguments",
-            TextErrorCode::ERROR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            this, argc == 0, status, "required no arguments", TextErrorCode::ERROR_INVALID_PARAM);
     }
 }
 
 napi_value NapiAsyncWork::Enqueue(napi_env env, std::shared_ptr<ContextBase> contextBase, const std::string& name,
-                                  NapiAsyncExecute execute, NapiAsyncComplete complete)
+    NapiAsyncExecute execute, NapiAsyncComplete complete)
 {
     TEXT_ERROR_CHECK(contextBase, return nullptr, "NapiAsyncWork::Enqueue contextBase nullptr");
     contextBase->execute = std::move(execute);
@@ -116,7 +116,7 @@ napi_value NapiAsyncWork::Enqueue(napi_env env, std::shared_ptr<ContextBase> con
 
 void NapiAsyncWork::GenerateOutput(ContextBase& contextBase)
 {
-    napi_value result[RESULT_ALL] = {nullptr};
+    napi_value result[RESULT_ALL] = { nullptr };
     if (contextBase.status == napi_ok) {
         napi_get_undefined(contextBase.env, &result[RESULT_ERROR]);
         if (contextBase.output == nullptr) {
@@ -150,4 +150,4 @@ void NapiAsyncWork::GenerateOutput(ContextBase& contextBase)
 
     contextBase.hold.reset(); // release contextBase.
 }
-}
+} // namespace OHOS::Rosen

@@ -21,54 +21,51 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void JSValueRefToBigIntFuzztest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    char *input = new char[size]();
-    if (memcpy_s(input, size, data, size) != 0) {
-        LOG_ECMA(ERROR) << "memcpy_s failed!";
-        UNREACHABLE();
-    }
-    Local<JSValueRef> message = StringRef::NewFromUtf8(vm, input, (int)size);
-    message->ToBigInt(vm);
-    delete[] input;
-    input = nullptr;
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefToBigIntFuzztest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  char *input = new char[size]();
+  if (memcpy_s(input, size, data, size) != 0) {
+    LOG_ECMA(ERROR) << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  Local<JSValueRef> message = StringRef::NewFromUtf8(vm, input, (int)size);
+  message->ToBigInt(vm);
+  delete[] input;
+  input = nullptr;
+  JSNApi::DestroyJSVM(vm);
 }
 
-void JSValueRefTypeofFuzztest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    char *input = new char[size]();
-    if (memcpy_s(input, size, data, size) != 0) {
-        LOG_ECMA(ERROR) << "memcpy_s failed!";
-        UNREACHABLE();
-    }
-    Local<JSValueRef> message = StringRef::NewFromUtf8(vm, input, (int)size);
-    message->Typeof(vm);
-    delete[] input;
-    input = nullptr;
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefTypeofFuzztest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  char *input = new char[size]();
+  if (memcpy_s(input, size, data, size) != 0) {
+    LOG_ECMA(ERROR) << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  Local<JSValueRef> message = StringRef::NewFromUtf8(vm, input, (int)size);
+  message->Typeof(vm);
+  delete[] input;
+  input = nullptr;
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefToBigIntFuzztest(data, size);
-    OHOS::JSValueRefTypeofFuzztest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefToBigIntFuzztest(data, size);
+  OHOS::JSValueRefTypeofFuzztest(data, size);
+  return 0;
 }

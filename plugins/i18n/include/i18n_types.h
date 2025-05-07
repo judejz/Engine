@@ -26,13 +26,8 @@ enum I18nErrorCode {
     SUCCESS = 0,
 };
 
-enum I18nNormalizerMode {
-    NFC = 1,
-    NFD,
-    NFKC,
-    NFKD
-};
-}
-}
-}
+enum I18nNormalizerMode { NFC = 1, NFD, NFKC, NFKD };
+} // namespace I18n
+} // namespace Global
+} // namespace OHOS
 #endif

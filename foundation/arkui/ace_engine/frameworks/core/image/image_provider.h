@@ -87,12 +87,9 @@ public:
         const std::string src);
 #else
     // upload image data to gpu context for painting asynchronously.
-    static void UploadImageToGPUForRender(const WeakPtr<PipelineBase> context,
-        const std::shared_ptr<RSImage>& image,
+    static void UploadImageToGPUForRender(const WeakPtr<PipelineBase> context, const std::shared_ptr<RSImage>& image,
         const std::shared_ptr<RSData>& data,
-        const std::function<void(std::shared_ptr<RSImage>,
-        std::shared_ptr<RSData>)>&& callback,
-        const std::string src);
+        const std::function<void(std::shared_ptr<RSImage>, std::shared_ptr<RSData>)>&& callback, const std::string src);
 #endif
 
     // get out source image data asynchronously.
@@ -113,9 +110,8 @@ public:
     static std::shared_ptr<RSImage> ResizeDrawingImage(
         const std::shared_ptr<RSImage>& rawImage, const std::string& src, Size imageSize, bool forceResize = false);
 
-    static std::shared_ptr<RSImage> ApplySizeToDrawingImage(
-        const std::shared_ptr<RSImage>& rawRSImage, int32_t dstWidth, int32_t dstHeight,
-        const std::string& srcKey = std::string());
+    static std::shared_ptr<RSImage> ApplySizeToDrawingImage(const std::shared_ptr<RSImage>& rawRSImage,
+        int32_t dstWidth, int32_t dstHeight, const std::string& srcKey = std::string());
 
     static bool IsWideGamut(const std::shared_ptr<RSColorSpace>& rsColorSpace);
 #endif

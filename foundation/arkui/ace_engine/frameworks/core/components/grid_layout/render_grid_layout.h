@@ -604,8 +604,8 @@ protected:
     void MultiSelectWhenShiftDown(const Rect& selectedZone);
     RefPtr<RenderGridLayoutItem> GetPressItemWhenShiftDown(const Rect& selectedZone);
     void HandleMouseEventWhenShiftDown(const MouseEvent& event);
-    void MultiSelectAllInRange(const RefPtr<RenderGridLayoutItem>& firstItem,
-        const RefPtr<RenderGridLayoutItem>& secondItem);
+    void MultiSelectAllInRange(
+        const RefPtr<RenderGridLayoutItem>& firstItem, const RefPtr<RenderGridLayoutItem>& secondItem);
     RefPtr<RenderGridLayoutItem> firstItemWithShift_;
     RefPtr<RenderGridLayoutItem> secondItemWithShift_;
 
@@ -624,11 +624,10 @@ private:
     std::string GetRepeat(const std::string& str);
     double ParseUnit(const Value& val);
     bool CheckAutoFillParameter(
-        const std::string& args, double size, std::vector<double>& out,  std::vector<Value>& resultvec);
+        const std::string& args, double size, std::vector<double>& out, std::vector<Value>& resultvec);
     double ConvertVirtualSize(const std::string& size, const DimensionUnit& unit);
     bool SplitTemplate(const std::string& str, std::vector<Value>& vec, bool isRepeat = false);
-    bool CheckRepeatAndSplitString(
-        std::vector<std::string>& vec, std::string& repeat, std::vector<Value>& resultvec);
+    bool CheckRepeatAndSplitString(std::vector<std::string>& vec, std::string& repeat, std::vector<Value>& resultvec);
 };
 
 } // namespace OHOS::Ace

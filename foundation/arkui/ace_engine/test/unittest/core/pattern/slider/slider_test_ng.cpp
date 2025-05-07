@@ -18,7 +18,10 @@
 #define private public
 #define protected public
 #include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "test/mock/core/render/mock_paragraph.h"
+#include "test/mock/core/rosen/mock_canvas.h"
 
 #include "base/geometry/axis.h"
 #include "base/geometry/dimension.h"
@@ -40,10 +43,7 @@
 #include "core/components_ng/pattern/slider/slider_pattern.h"
 #include "core/components_ng/pattern/slider/slider_style.h"
 #include "core/components_ng/render/drawing_mock.h"
-#include "test/mock/core/rosen/mock_canvas.h"
-#include "test/mock/core/common/mock_theme_manager.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -1758,8 +1758,8 @@ HWTEST_F(SliderTestNg, SliderTestNgMinResponse001, TestSize.Level1)
  */
 HWTEST_F(SliderTestNg, SliderTestNgMinResponse002, TestSize.Level1)
 {
-    //first: set value as minResponsiveDistance
-    //second: expected return value of minResponsiveDistance
+    // first: set value as minResponsiveDistance
+    // second: expected return value of minResponsiveDistance
     std::vector<std::pair<float, float>> testMinResponseValue {
         std::make_pair<float, float>(-1.0f, 0.0f),
         std::make_pair<float, float>(0.0f, 0.0f),
@@ -1775,8 +1775,8 @@ HWTEST_F(SliderTestNg, SliderTestNgMinResponse002, TestSize.Level1)
 
     for (auto testData : testMinResponseValue) {
         /**
-        * @tc.steps: step1. create slider and set the properties ,and then get frameNode.
-        */
+         * @tc.steps: step1. create slider and set the properties ,and then get frameNode.
+         */
         SliderModelNG sliderModelNG;
         sliderModelNG.Create(VALUE, STEP, MIN, MAX);
         sliderModelNG.SetMinResponsiveDistance(testData.first);
@@ -1786,9 +1786,9 @@ HWTEST_F(SliderTestNg, SliderTestNgMinResponse002, TestSize.Level1)
         EXPECT_NE(frameNode, nullptr);
 
         /**
-        * @tc.steps: step2. get SliderIntecationMode by default.
-        * @tc.expected: step2. check whether the properties is correct.
-        */
+         * @tc.steps: step2. get SliderIntecationMode by default.
+         * @tc.expected: step2. check whether the properties is correct.
+         */
         auto sliderPaintProperty = frameNode->GetPaintProperty<SliderPaintProperty>();
         EXPECT_NE(sliderPaintProperty, nullptr);
         EXPECT_EQ(sliderPaintProperty->GetMax(), MAX);
@@ -1808,8 +1808,8 @@ HWTEST_F(SliderTestNg, SliderTestNgMinResponse002, TestSize.Level1)
  */
 HWTEST_F(SliderTestNg, SliderTestNgMinResponse003, TestSize.Level1)
 {
-    //first: draggin value by Gesture handling
-    //second: expected Slider Value after call HandlingGestureEvent
+    // first: draggin value by Gesture handling
+    // second: expected Slider Value after call HandlingGestureEvent
     constexpr float stepValue = 10.0f;
     constexpr float minResponseValue = 20.0f;
     constexpr float startValue = 20.0f;
@@ -1894,8 +1894,8 @@ HWTEST_F(SliderTestNg, SliderTestNgMinResponse003, TestSize.Level1)
  */
 HWTEST_F(SliderTestNg, SliderTestNgMinResponse004, TestSize.Level1)
 {
-    //first: draggin value by Gesture handling
-    //second: expected Slider Value after call HandlingGestureEvent
+    // first: draggin value by Gesture handling
+    // second: expected Slider Value after call HandlingGestureEvent
     constexpr float stepValue = 10.0f;
     constexpr float minResponseValue = 20.0f;
     constexpr float startValue = 70.0f;

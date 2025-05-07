@@ -33,105 +33,115 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-static NVal InstantiateStream(napi_env env, unique_ptr<FILE, decltype(&fclose)> fp)
-{
-    napi_value objStream = NClass::InstantiateClass(env, StreamNExporter::className_, {});
-    if (!objStream) {
-        UniError(EIO).ThrowErr(env, "INNER BUG. Cannot instantiate stream");
-        return NVal();
-    }
+static NVal InstantiateStream(napi_env env,
+                              unique_ptr<FILE, decltype(&fclose)> fp) {
+  napi_value objStream =
+      NClass::InstantiateClass(env, StreamNExporter::className_, {});
+  if (!objStream) {
+    UniError(EIO).ThrowErr(env, "INNER BUG. Cannot instantiate stream");
+    return NVal();
+  }
 
-    auto streamEntity = NClass::GetEntityOf<StreamEntity>(env, objStream);
-    if (!streamEntity) {
-        UniError(EIO).ThrowErr(env, "Cannot instantiate stream because of void entity");
-        return NVal();
-    }
+  auto streamEntity = NClass::GetEntityOf<StreamEntity>(env, objStream);
+  if (!streamEntity) {
+    UniError(EIO).ThrowErr(env,
+                           "Cannot instantiate stream because of void entity");
+    return NVal();
+  }
 
-    streamEntity->fp.swap(fp);
-    return { env, objStream };
+  streamEntity->fp.swap(fp);
+  return {env, objStream};
 }
 
-static tuple<bool, string, string> GetCreateStreamArgs(napi_env env, const NFuncArg &funcArg)
-{
-    auto [resGetFirstArg, path, unused] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
-    if (!resGetFirstArg) {
-        UniError(EINVAL).ThrowErr(env, "Invalid path");
-        return { false, "", "" };
-    }
+static tuple<bool, string, string>
+GetCreateStreamArgs(napi_env env, const NFuncArg &funcArg) {
+  auto [resGetFirstArg, path, unused] =
+      NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
+  if (!resGetFirstArg) {
+    UniError(EINVAL).ThrowErr(env, "Invalid path");
+    return {false, "", ""};
+  }
 
-    auto [resGetSecondArg, mode, useless] = NVal(env, funcArg[NARG_POS::SECOND]).ToUTF8String();
-    if (!resGetSecondArg) {
-        UniError(EINVAL).ThrowErr(env, "Invalid mode");
-        return { false, "", "" };
-    }
+  auto [resGetSecondArg, mode, useless] =
+      NVal(env, funcArg[NARG_POS::SECOND]).ToUTF8String();
+  if (!resGetSecondArg) {
+    UniError(EINVAL).ThrowErr(env, "Invalid mode");
+    return {false, "", ""};
+  }
 
-    return { true, path.get(), mode.get() };
+  return {true, path.get(), mode.get()};
 }
 
-napi_value CreateStream::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::TWO)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
+napi_value CreateStream::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::TWO)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
 
-    auto [resGetCreateStreamArgs, argPath, argMode] = GetCreateStreamArgs(env, funcArg);
-    if (!resGetCreateStreamArgs) {
-        return nullptr;
-    }
+  auto [resGetCreateStreamArgs, argPath, argMode] =
+      GetCreateStreamArgs(env, funcArg);
+  if (!resGetCreateStreamArgs) {
+    return nullptr;
+  }
 
-    unique_ptr<FILE, decltype(&fclose)> fp = { fopen(argPath.c_str(), argMode.c_str()), fclose };
-    if (!fp) {
-        UniError(errno).ThrowErr(env);
-        return nullptr;
-    }
+  unique_ptr<FILE, decltype(&fclose)> fp = {
+      fopen(argPath.c_str(), argMode.c_str()), fclose};
+  if (!fp) {
+    UniError(errno).ThrowErr(env);
+    return nullptr;
+  }
 
-    return InstantiateStream(env, move(fp)).val_;
+  return InstantiateStream(env, move(fp)).val_;
 }
 
 struct AsyncCreateStreamArg {
-    unique_ptr<FILE, decltype(&fclose)> fp = { nullptr, fclose };
+  unique_ptr<FILE, decltype(&fclose)> fp = {nullptr, fclose};
 };
 
-napi_value CreateStream::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::TWO, NARG_CNT::THREE)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
+napi_value CreateStream::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::TWO, NARG_CNT::THREE)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
 
-    auto [resGetCreateStreamArgs, argPath, argMode] = GetCreateStreamArgs(env, funcArg);
-    if (!resGetCreateStreamArgs) {
-        return nullptr;
-    }
+  auto [resGetCreateStreamArgs, argPath, argMode] =
+      GetCreateStreamArgs(env, funcArg);
+  if (!resGetCreateStreamArgs) {
+    return nullptr;
+  }
 
-    auto arg = make_shared<AsyncCreateStreamArg>();
-    auto cbExec = [arg, argPath = move(argPath), argMode = move(argMode)](napi_env env) -> UniError {
-        arg->fp = { fopen(argPath.c_str(), argMode.c_str()), fclose };
-        if (!arg->fp) {
-            return UniError(errno);
-        } else {
-            return UniError(ERRNO_NOERR);
-        }
-    };
-
-    auto cbCompl = [arg](napi_env env, UniError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        }
-        return InstantiateStream(env, move(arg->fp));
-    };
-
-    const string procedureName = "FileIOCreateStream";
-    NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::TWO) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(procedureName, cbExec, cbCompl).val_;
+  auto arg = make_shared<AsyncCreateStreamArg>();
+  auto cbExec = [arg, argPath = move(argPath),
+                 argMode = move(argMode)](napi_env env) -> UniError {
+    arg->fp = {fopen(argPath.c_str(), argMode.c_str()), fclose};
+    if (!arg->fp) {
+      return UniError(errno);
     } else {
-        NVal cb(env, funcArg[NARG_POS::THIRD]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(procedureName, cbExec, cbCompl).val_;
+      return UniError(ERRNO_NOERR);
     }
+  };
+
+  auto cbCompl = [arg](napi_env env, UniError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
+    }
+    return InstantiateStream(env, move(arg->fp));
+  };
+
+  const string procedureName = "FileIOCreateStream";
+  NVal thisVar(env, funcArg.GetThisVar());
+  if (funcArg.GetArgc() == NARG_CNT::TWO) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(procedureName, cbExec, cbCompl)
+        .val_;
+  } else {
+    NVal cb(env, funcArg[NARG_POS::THIRD]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(procedureName, cbExec, cbCompl)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace DistributedFS

@@ -15,8 +15,8 @@
 
 #include "setanrobserver_fuzzer.h"
 
-#include "input_manager.h"
 #include "i_anr_observer.h"
+#include "input_manager.h"
 #include "mmi_log.h"
 
 #undef MMI_LOG_TAG
@@ -26,28 +26,23 @@ namespace OHOS {
 namespace MMI {
 class IAnrObserverTest : public IAnrObserver {
 public:
-    IAnrObserverTest() : IAnrObserver() {}
-    virtual ~IAnrObserverTest() {}
-    void OnAnr(int32_t pid) const override
-    {
-        MMI_HILOGD("Set anr success");
-    };
+  IAnrObserverTest() : IAnrObserver() {}
+  virtual ~IAnrObserverTest() {}
+  void OnAnr(int32_t pid) const override { MMI_HILOGD("Set anr success"); };
 };
 
-void SetAnrObserverFuzzTest(const uint8_t* data, size_t /* size */)
-{
-    std::shared_ptr<IAnrObserverTest> observer = std::make_shared<IAnrObserverTest>();
-    MMI_HILOGD("Set anr success");
-    InputManager::GetInstance()->SetAnrObserver(observer);
+void SetAnrObserverFuzzTest(const uint8_t *data, size_t /* size */) {
+  std::shared_ptr<IAnrObserverTest> observer =
+      std::make_shared<IAnrObserverTest>();
+  MMI_HILOGD("Set anr success");
+  InputManager::GetInstance()->SetAnrObserver(observer);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::SetAnrObserverFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::SetAnrObserverFuzzTest(data, size);
+  return 0;
 }
-

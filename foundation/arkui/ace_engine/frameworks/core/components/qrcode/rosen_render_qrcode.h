@@ -31,16 +31,16 @@ namespace OHOS::Ace {
 class RosenRenderQrcode : public RenderQrcode {
     DECLARE_ACE_TYPE(RosenRenderQrcode, RenderQrcode);
 
-union BGRA {
-    struct {
-        uint8_t red;
-        uint8_t green;
-        uint8_t blue;
-        uint8_t alpha;
-    } argb;
+    union BGRA {
+        struct {
+            uint8_t red;
+            uint8_t green;
+            uint8_t blue;
+            uint8_t alpha;
+        } argb;
 
-    uint32_t value;
-};
+        uint32_t value;
+    };
 
 public:
     RosenRenderQrcode() = default;

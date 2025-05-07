@@ -17,13 +17,13 @@
 
 #include <securec.h>
 
+#include "hitrace_adapter_impl.h"
 #include "init_param.h"
 #include "nweb_config_helper.h"
 #include "nweb_log.h"
 #include "parameter.h"
 #include "parameters.h"
 #include "sysversion.h"
-#include "hitrace_adapter_impl.h"
 
 namespace OHOS::NWeb {
 const std::string FACTORY_CONFIG_VALUE = "factoryConfig";
@@ -37,12 +37,12 @@ const std::string FACTORY_LEVEL_DEFAULT = "1";
 const std::string PROP_RENDER_DUMP = "web.render.dump";
 const std::string PROP_DEBUG_TRACE = "web.debug.trace";
 const std::unordered_map<std::string, PropertiesKey> PROP_KEY_MAP = {
-    {PROP_RENDER_DUMP, PropertiesKey::PROP_RENDER_DUMP},
-    {PROP_DEBUG_TRACE, PropertiesKey::PROP_DEBUG_TRACE}};
+    { PROP_RENDER_DUMP, PropertiesKey::PROP_RENDER_DUMP }, { PROP_DEBUG_TRACE, PropertiesKey::PROP_DEBUG_TRACE }
+};
 
 void SystemPropertiesChangeCallback(const char* key, const char* value, void* context)
 {
-    WVLOG_D("sys prop change key: %{public}s ,value : %{public}s ", key,  value);
+    WVLOG_D("sys prop change key: %{public}s ,value : %{public}s ", key, value);
     SystemPropertiesAdapterImpl::GetInstance().DispatchAllWatcherInfo(key, value);
 }
 
@@ -55,8 +55,7 @@ SystemPropertiesAdapterImpl& SystemPropertiesAdapterImpl::GetInstance()
 
 SystemPropertiesAdapterImpl::SystemPropertiesAdapterImpl()
 {
-    std::string osFullName =
-        OHOS::system::GetParameter("const.ohos.fullname", "");
+    std::string osFullName = OHOS::system::GetParameter("const.ohos.fullname", "");
     if (osFullName.empty()) {
         WVLOG_E("get os full name failed");
         return;
@@ -70,8 +69,7 @@ SystemPropertiesAdapterImpl::SystemPropertiesAdapterImpl()
         return;
     }
     tmp++;
-    int ret = sscanf_s(tmp, "%d.%d.%d.%d",
-        &versionPartOne, &versionPartTwo, &versionPartThree, &versionPartFour);
+    int ret = sscanf_s(tmp, "%d.%d.%d.%d", &versionPartOne, &versionPartTwo, &versionPartThree, &versionPartFour);
     if (ret <= 0) {
         WVLOG_E("paser os full name failed");
         return;
@@ -127,12 +125,10 @@ ProductDeviceType SystemPropertiesAdapterImpl::GetProductDeviceType()
 
 ProductDeviceType SystemPropertiesAdapterImpl::AnalysisFromConfig()
 {
-    std::string factoryLevel = NWebConfigHelper::Instance()
-        .ParsePerfConfig(FACTORY_CONFIG_VALUE, FACTORY_LEVEL_VALUE);
+    std::string factoryLevel = NWebConfigHelper::Instance().ParsePerfConfig(FACTORY_CONFIG_VALUE, FACTORY_LEVEL_VALUE);
     if (factoryLevel.empty()) {
         NWebConfigHelper::Instance().ReadConfigIfNeeded();
-        factoryLevel = NWebConfigHelper::Instance().
-            ParsePerfConfig(FACTORY_CONFIG_VALUE, FACTORY_LEVEL_VALUE);
+        factoryLevel = NWebConfigHelper::Instance().ParsePerfConfig(FACTORY_CONFIG_VALUE, FACTORY_LEVEL_VALUE);
     }
     WVLOG_D("read config factoryLevel: %{public}s ", factoryLevel.c_str());
     if (factoryLevel == FACTORY_LEVEL_PHONE || factoryLevel == FACTORY_LEVEL_DEFAULT) {
@@ -218,8 +214,8 @@ void SystemPropertiesAdapterImpl::SetOOPGPUDisable()
 
 void SystemPropertiesAdapterImpl::AddAllSysPropWatchers()
 {
-    for (auto &item : PROP_KEY_MAP) {
-        auto errNo =  WatchParameter(item.first.c_str(), SystemPropertiesChangeCallback, nullptr);
+    for (auto& item : PROP_KEY_MAP) {
+        auto errNo = WatchParameter(item.first.c_str(), SystemPropertiesChangeCallback, nullptr);
         if (errNo == 0) {
             sysPropObserver_[item.second];
             sysPropMutex_[item.second];
@@ -231,7 +227,7 @@ void SystemPropertiesAdapterImpl::AddAllSysPropWatchers()
 
 void SystemPropertiesAdapterImpl::RemoveAllSysPropWatchers()
 {
-    for (auto &item : PROP_KEY_MAP) {
+    for (auto& item : PROP_KEY_MAP) {
         auto errNo = RemoveParameterWatcher(item.first.c_str(), nullptr, nullptr);
         if (errNo != 0) {
             WVLOG_E("remove watch error result: %{public}d", errNo);
@@ -256,7 +252,7 @@ void SystemPropertiesAdapterImpl::DispatchAllWatcherInfo(const char* key, const 
     }
 
     std::shared_lock lock(sysPropMutex_[propkey]);
-    for (auto &item : keyObservers) {
+    for (auto& item : keyObservers) {
         item->PropertiesUpdate(value);
     }
 }

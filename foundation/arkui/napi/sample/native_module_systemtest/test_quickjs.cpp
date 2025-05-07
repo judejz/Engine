@@ -13,9 +13,8 @@
  * limitations under the License.
  */
 
-#include "test.h"
-
 #include "quickjs_native_engine.h"
+#include "test.h"
 
 static NativeEngine* g_nativeEngine = nullptr;
 

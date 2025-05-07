@@ -21,28 +21,27 @@
 namespace panda::ecmascript {
 class ExecutedMemoryAllocator {
 public:
-    struct ExeMem {
-        void *addr_ {nullptr};
-        size_t size_ {0};
-    };
+  struct ExeMem {
+    void *addr_{nullptr};
+    size_t size_{0};
+  };
 
-    static void AllocateBuf(uint32_t size, ExeMem &exeMem, int prot)
-    {
-        // For safety reason, Disallow prot have both write & exec capability except in JIT.
-        ASSERT(prot != PAGE_PROT_EXEC_READWRITE);
-        MemMap buf = MachineCodePageMap(AlignUp(size, PageSize()), prot);
-        exeMem.addr_ = buf.GetMem();
-        exeMem.size_ = buf.GetSize();
-    }
+  static void AllocateBuf(uint32_t size, ExeMem &exeMem, int prot) {
+    // For safety reason, Disallow prot have both write & exec capability except
+    // in JIT.
+    ASSERT(prot != PAGE_PROT_EXEC_READWRITE);
+    MemMap buf = MachineCodePageMap(AlignUp(size, PageSize()), prot);
+    exeMem.addr_ = buf.GetMem();
+    exeMem.size_ = buf.GetSize();
+  }
 
-    static void DestroyBuf(ExeMem &exeMem)
-    {
-        if (exeMem.addr_ != nullptr) {
-            MachineCodePageUnmap(MemMap(exeMem.addr_, exeMem.size_));
-            exeMem.addr_ = nullptr;
-            exeMem.size_ = 0;
-        }
+  static void DestroyBuf(ExeMem &exeMem) {
+    if (exeMem.addr_ != nullptr) {
+      MachineCodePageUnmap(MemMap(exeMem.addr_, exeMem.size_));
+      exeMem.addr_ = nullptr;
+      exeMem.size_ = 0;
     }
+  }
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_COMPILER_AOT_FILE_EXECUTED_MEMORY_ALLOCATOR_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_COMPILER_AOT_FILE_EXECUTED_MEMORY_ALLOCATOR_H

@@ -16,26 +16,22 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_CREATOR_INCLUDE_IMAGE_CREATOR_BUFFER_PROCESSOR_H
 #define FRAMEWORKS_INNERKITSIMPL_CREATOR_INCLUDE_IMAGE_CREATOR_BUFFER_PROCESSOR_H
 
-#include "native_image.h"
 #include "image_creator.h"
+#include "native_image.h"
 namespace OHOS {
 namespace Media {
 class ImageCreatorBufferProcessor : public IBufferProcessor {
 public:
-    explicit ImageCreatorBufferProcessor(ImageCreator* creator) : creator_(creator)
-    {
-    }
-    ~ImageCreatorBufferProcessor()
-    {
-        creator_ = nullptr;
-    }
-    void BufferRelease(sptr<SurfaceBuffer>& buffer) override
-    {
-        // Do not release heare.
-        (void)buffer;
-    }
+  explicit ImageCreatorBufferProcessor(ImageCreator *creator)
+      : creator_(creator) {}
+  ~ImageCreatorBufferProcessor() { creator_ = nullptr; }
+  void BufferRelease(sptr<SurfaceBuffer> &buffer) override {
+    // Do not release heare.
+    (void)buffer;
+  }
+
 private:
-    ImageCreator* creator_ = nullptr;
+  ImageCreator *creator_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

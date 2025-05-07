@@ -32,6 +32,6 @@ public:
     int32_t GetBranchId() override;
     bool CanRetake(const std::string& id) override;
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_IF_ELSE_MODEL_NG_H

@@ -28,15 +28,13 @@
 #endif
 
 namespace OHOS::Ace::NG {
-void IconLayoutElement::Init(RefPtr<SecurityComponentLayoutProperty>& property,
-    RefPtr<LayoutWrapper>& iconWrap)
+void IconLayoutElement::Init(RefPtr<SecurityComponentLayoutProperty>& property, RefPtr<LayoutWrapper>& iconWrap)
 {
     CHECK_NULL_VOID(property);
     CHECK_NULL_VOID(iconWrap);
     secCompProperty_ = property;
     iconWrap_ = iconWrap;
-    if (property->GetIconStyle().value_or(-1) ==
-        static_cast<int32_t>(SecurityComponentIconStyle::ICON_NULL)) {
+    if (property->GetIconStyle().value_or(-1) == static_cast<int32_t>(SecurityComponentIconStyle::ICON_NULL)) {
         return;
     }
     isExist_ = true;
@@ -97,15 +95,14 @@ double IconLayoutElement::ShrinkHeight(double reduceSize)
     return 0.0;
 }
 
-void TextLayoutElement::Init(RefPtr<SecurityComponentLayoutProperty>& property,
-    RefPtr<LayoutWrapper>& textWrap)
+void TextLayoutElement::Init(RefPtr<SecurityComponentLayoutProperty>& property, RefPtr<LayoutWrapper>& textWrap)
 {
     secCompProperty_ = property;
     textWrap_ = textWrap;
     CHECK_NULL_VOID(property);
     CHECK_NULL_VOID(textWrap);
     if (property->GetSecurityComponentDescription().value_or(-1) ==
-            static_cast<int32_t>(SecurityComponentDescription::TEXT_NULL)) {
+        static_cast<int32_t>(SecurityComponentDescription::TEXT_NULL)) {
         return;
     }
     isExist_ = true;
@@ -180,9 +177,8 @@ void TextLayoutElement::ChooseExactFontSize(RefPtr<TextLayoutProperty>& property
     Dimension step = ADAPT_UNIT;
     Dimension fontSize = (property->GetFontSize().has_value()) ? property->GetFontSize().value() : defaultFontSize_;
     while (fontSize > minFontSize_) {
-        auto tempSize = GetMeasureTextSize(property->GetContent().value_or(""),
-            fontSize,
-            property->GetFontWeight().value_or(FontWeight::NORMAL), 0.0);
+        auto tempSize = GetMeasureTextSize(
+            property->GetContent().value_or(""), fontSize, property->GetFontWeight().value_or(FontWeight::NORMAL), 0.0);
         if (!tempSize.has_value()) {
             fontSize = minFontSize_;
             break;
@@ -243,8 +239,8 @@ bool TextLayoutElement::GetCurrentTextSize(std::optional<SizeF>& currentTextSize
     return true;
 }
 
-bool TextLayoutElement::TryShrinkTextWidth(SizeF& point, SizeF& circlePoint, bool maxSpaceToShrink, float maxDistance,
-    float threshold)
+bool TextLayoutElement::TryShrinkTextWidth(
+    SizeF& point, SizeF& circlePoint, bool maxSpaceToShrink, float maxDistance, float threshold)
 {
     auto textProp = AceType::DynamicCast<TextLayoutProperty>(textWrap_->GetLayoutProperty());
     CHECK_NULL_RETURN(textProp, false);
@@ -278,8 +274,8 @@ bool TextLayoutElement::TryShrinkTextWidth(SizeF& point, SizeF& circlePoint, boo
     return true;
 }
 
-std::optional<SizeF> TextLayoutElement::GetMeasureTextSize(const std::string& data,
-    const Dimension& fontSize, FontWeight fontWeight, float constraintWidth)
+std::optional<SizeF> TextLayoutElement::GetMeasureTextSize(
+    const std::string& data, const Dimension& fontSize, FontWeight fontWeight, float constraintWidth)
 {
 #ifdef ENABLE_ROSEN_BACKEND
     MeasureContext content;
@@ -301,9 +297,8 @@ void TextLayoutElement::MeasureMinTextSize()
 {
     auto textProp = AceType::DynamicCast<TextLayoutProperty>(textWrap_->GetLayoutProperty());
     CHECK_NULL_VOID(textProp);
-    minTextSize_ = GetMeasureTextSize(textProp->GetContent().value_or(""),
-        minFontSize_,
-        textProp->GetFontWeight().value_or(FontWeight::NORMAL), 0.0);
+    minTextSize_ = GetMeasureTextSize(
+        textProp->GetContent().value_or(""), minFontSize_, textProp->GetFontWeight().value_or(FontWeight::NORMAL), 0.0);
 }
 
 double TextLayoutElement::ShrinkWidth(double reduceSize)
@@ -347,4 +342,4 @@ double TextLayoutElement::ShrinkHeight(double reduceSize)
     UpdateSize(false);
     return 0.0;
 }
-};
+}; // namespace OHOS::Ace::NG

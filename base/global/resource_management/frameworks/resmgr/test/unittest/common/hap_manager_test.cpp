@@ -30,36 +30,32 @@ namespace {
 static const int NON_EXIST_ID = 1111;
 class HapManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 };
 
-void HapManagerTest::SetUpTestCase(void)
-{
-    // step 1: input testsuit setup step
-    g_logLevel = LOG_DEBUG;
+void HapManagerTest::SetUpTestCase(void) {
+  // step 1: input testsuit setup step
+  g_logLevel = LOG_DEBUG;
 }
 
-void HapManagerTest::TearDownTestCase()
-{
-    // step 2: input testsuit teardown step
+void HapManagerTest::TearDownTestCase() {
+  // step 2: input testsuit teardown step
 }
 
-void HapManagerTest::SetUp()
-{
-    // step 3: input testcase setup step
-    RESMGR_HILOGD(RESMGR_TAG, "HapManagerTest setup");
+void HapManagerTest::SetUp() {
+  // step 3: input testcase setup step
+  RESMGR_HILOGD(RESMGR_TAG, "HapManagerTest setup");
 }
 
-void HapManagerTest::TearDown()
-{
-    // step 4: input testcase teardown step
-    RESMGR_HILOGD(RESMGR_TAG, "HapManagerTest teardown");
+void HapManagerTest::TearDown() {
+  // step 4: input testcase teardown step
+  RESMGR_HILOGD(RESMGR_TAG, "HapManagerTest teardown");
 }
 
 /*
@@ -68,23 +64,22 @@ void HapManagerTest::TearDown()
  * @tc.desc: Test AddResourcePath & GetResourceList function, file case.
  * @tc.type: FUNC
  */
-HWTEST_F(HapManagerTest, HapManagerFuncTest001, TestSize.Level1)
-{
-    HapManager *hapManager = new HapManager(std::make_shared<ResConfigImpl>());
-    bool ret = hapManager->AddResourcePath(FormatFullPath(g_resFilePath).c_str());
+HWTEST_F(HapManagerTest, HapManagerFuncTest001, TestSize.Level1) {
+  HapManager *hapManager = new HapManager(std::make_shared<ResConfigImpl>());
+  bool ret = hapManager->AddResourcePath(FormatFullPath(g_resFilePath).c_str());
 
-    EXPECT_TRUE(ret);
+  EXPECT_TRUE(ret);
 
-    int id = 16777217;
-    auto idValues = hapManager->GetResourceList(id);
-    if (idValues.size() == 0) {
-        delete hapManager;
-        EXPECT_TRUE(false);
-        return;
-    }
-
-    PrintIdValues(idValues[0]);
+  int id = 16777217;
+  auto idValues = hapManager->GetResourceList(id);
+  if (idValues.size() == 0) {
     delete hapManager;
+    EXPECT_TRUE(false);
+    return;
+  }
+
+  PrintIdValues(idValues[0]);
+  delete hapManager;
 }
 
 /*
@@ -93,65 +88,64 @@ HWTEST_F(HapManagerTest, HapManagerFuncTest001, TestSize.Level1)
  * @tc.desc: Test UpdateResConfig & AddResourcePath function, file case.
  * @tc.type: FUNC
  */
-HWTEST_F(HapManagerTest, HapManagerFuncTest002, TestSize.Level1)
-{
-    auto rc = CreateResConfig();
-    if (rc == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    rc->SetLocaleInfo("en", nullptr, "US");
-    std::string resPath = FormatFullPath(g_resFilePath);
-    const char *path = resPath.c_str();
-    HapManager *hapManager = new HapManager(std::make_shared<ResConfigImpl>());
-    if (hapManager == nullptr) {
-        delete (rc);
-        EXPECT_TRUE(false);
-        return;
-    }
-    hapManager->UpdateResConfig(*rc);
-    bool ret = hapManager->AddResourcePath(path);
+HWTEST_F(HapManagerTest, HapManagerFuncTest002, TestSize.Level1) {
+  auto rc = CreateResConfig();
+  if (rc == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  rc->SetLocaleInfo("en", nullptr, "US");
+  std::string resPath = FormatFullPath(g_resFilePath);
+  const char *path = resPath.c_str();
+  HapManager *hapManager = new HapManager(std::make_shared<ResConfigImpl>());
+  if (hapManager == nullptr) {
+    delete (rc);
+    EXPECT_TRUE(false);
+    return;
+  }
+  hapManager->UpdateResConfig(*rc);
+  bool ret = hapManager->AddResourcePath(path);
 
-    EXPECT_TRUE(ret);
+  EXPECT_TRUE(ret);
 
-    uint32_t id = 16777238; // 16777238 means string_ref
-    auto idValues = hapManager->GetResourceList(id);
+  uint32_t id = 16777238; // 16777238 means string_ref
+  auto idValues = hapManager->GetResourceList(id);
+  if (idValues.size() == 0) {
+    delete (hapManager);
+    delete (rc);
+    EXPECT_TRUE(false);
+    return;
+  }
+
+  EXPECT_EQ(static_cast<size_t>(2), idValues[0]->GetLimitPathsConst().size());
+  PrintIdValues(idValues[0]);
+
+  // reload
+
+  auto rc2 = CreateResConfig();
+  if (rc2 == nullptr) {
+    delete (hapManager);
+    delete (rc);
+    EXPECT_TRUE(false);
+    return;
+  }
+
+  rc2->SetLocaleInfo("zh", nullptr, "CN");
+  hapManager->UpdateResConfig(*rc2);
+  do {
+    idValues = hapManager->GetResourceList(id);
     if (idValues.size() == 0) {
-        delete (hapManager);
-        delete (rc);
-        EXPECT_TRUE(false);
-        return;
+      EXPECT_TRUE(false);
+      break;
     }
 
     EXPECT_EQ(static_cast<size_t>(2), idValues[0]->GetLimitPathsConst().size());
+
     PrintIdValues(idValues[0]);
-
-    // reload
-
-    auto rc2 = CreateResConfig();
-    if (rc2 == nullptr) {
-        delete (hapManager);
-        delete (rc);
-        EXPECT_TRUE(false);
-        return;
-    }
-
-    rc2->SetLocaleInfo("zh", nullptr, "CN");
-    hapManager->UpdateResConfig(*rc2);
-    do {
-        idValues = hapManager->GetResourceList(id);
-        if (idValues.size() == 0) {
-            EXPECT_TRUE(false);
-            break;
-        }
-
-        EXPECT_EQ(static_cast<size_t>(2), idValues[0]->GetLimitPathsConst().size());
-
-        PrintIdValues(idValues[0]);
-    } while (false);
-    delete (hapManager);
-    delete (rc2);
-    delete (rc);
+  } while (false);
+  delete (hapManager);
+  delete (rc2);
+  delete (rc);
 }
 
 /*
@@ -160,40 +154,39 @@ HWTEST_F(HapManagerTest, HapManagerFuncTest002, TestSize.Level1)
  * @tc.desc: Test AddResourcePath & GetResourceList function, file case.
  * @tc.type: FUNC
  */
-HWTEST_F(HapManagerTest, HapManagerFuncTest003, TestSize.Level1)
-{
-    auto rc = CreateResConfig();
-    if (rc == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    rc->SetLocaleInfo("zh", nullptr, "CN");
-    HapManager *hapManager = new HapManager(std::make_shared<ResConfigImpl>());
-    hapManager->UpdateResConfig(*rc);
-    if (hapManager == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    bool ret = hapManager->AddResourcePath(FormatFullPath(g_hapPath).c_str());
+HWTEST_F(HapManagerTest, HapManagerFuncTest003, TestSize.Level1) {
+  auto rc = CreateResConfig();
+  if (rc == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  rc->SetLocaleInfo("zh", nullptr, "CN");
+  HapManager *hapManager = new HapManager(std::make_shared<ResConfigImpl>());
+  hapManager->UpdateResConfig(*rc);
+  if (hapManager == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  bool ret = hapManager->AddResourcePath(FormatFullPath(g_hapPath).c_str());
 
-    EXPECT_TRUE(ret);
+  EXPECT_TRUE(ret);
 
-    int id = 16777221; // 16777221 means 'aboutPage_title_primary'
-    auto idValues = hapManager->GetResourceList(id);
-    if (idValues.size() == 0) {
-        delete hapManager;
-        EXPECT_TRUE(false);
-        return;
-    }
-    PrintIdValues(idValues[0]);
-
-    idValues = hapManager->GetResourceList(NON_EXIST_ID);
-    if (idValues.size() == 0) {
-        delete hapManager;
-        EXPECT_TRUE(true);
-        return;
-    }
+  int id = 16777221; // 16777221 means 'aboutPage_title_primary'
+  auto idValues = hapManager->GetResourceList(id);
+  if (idValues.size() == 0) {
     delete hapManager;
+    EXPECT_TRUE(false);
+    return;
+  }
+  PrintIdValues(idValues[0]);
+
+  idValues = hapManager->GetResourceList(NON_EXIST_ID);
+  if (idValues.size() == 0) {
+    delete hapManager;
+    EXPECT_TRUE(true);
+    return;
+  }
+  delete hapManager;
 }
 
 /*
@@ -202,37 +195,36 @@ HWTEST_F(HapManagerTest, HapManagerFuncTest003, TestSize.Level1)
  * @tc.desc: Test AddResourcePath & GetResourceList function, file case.
  * @tc.type: FUNC
  */
-HWTEST_F(HapManagerTest, HapManagerFuncTest004, TestSize.Level1)
-{
-    auto rc = CreateResConfig();
-    if (rc == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    rc->SetLocaleInfo("en", nullptr, "US");
-    HapManager *hapManager = new HapManager(std::make_shared<ResConfigImpl>());
-    hapManager->UpdateResConfig(*rc);
-    if (hapManager == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    bool ret = hapManager->AddResourcePath(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    int id = 16777221; // 16777221 means 'AboutPageFA' 'aboutPage_title_primary'
-    auto idValues = hapManager->GetResourceList(id);
-    if (idValues.size() == 0) {
-        delete hapManager;
-        EXPECT_TRUE(false);
-        return;
-    }
-    PrintIdValues(idValues[0]);
-
-    idValues = hapManager->GetResourceList(NON_EXIST_ID);
-    if (idValues.size() == 0) {
-        delete hapManager;
-        EXPECT_TRUE(true);
-        return;
-    }
+HWTEST_F(HapManagerTest, HapManagerFuncTest004, TestSize.Level1) {
+  auto rc = CreateResConfig();
+  if (rc == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  rc->SetLocaleInfo("en", nullptr, "US");
+  HapManager *hapManager = new HapManager(std::make_shared<ResConfigImpl>());
+  hapManager->UpdateResConfig(*rc);
+  if (hapManager == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  bool ret = hapManager->AddResourcePath(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  int id = 16777221; // 16777221 means 'AboutPageFA' 'aboutPage_title_primary'
+  auto idValues = hapManager->GetResourceList(id);
+  if (idValues.size() == 0) {
     delete hapManager;
+    EXPECT_TRUE(false);
+    return;
+  }
+  PrintIdValues(idValues[0]);
+
+  idValues = hapManager->GetResourceList(NON_EXIST_ID);
+  if (idValues.size() == 0) {
+    delete hapManager;
+    EXPECT_TRUE(true);
+    return;
+  }
+  delete hapManager;
 }
-}
+} // namespace

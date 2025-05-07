@@ -155,7 +155,7 @@ napi_value GetPropertyValueByPropertyName(
     return value;
 }
 
-bool SetPropertyValueByPropertyName(napi_env env, napi_value jsObject, const char *propertyName, napi_value value)
+bool SetPropertyValueByPropertyName(napi_env env, napi_value jsObject, const char* propertyName, napi_value value)
 {
     if (value != nullptr && propertyName != nullptr) {
         NAPI_CALL_BASE(env, napi_set_named_property(env, jsObject, propertyName, value), false);

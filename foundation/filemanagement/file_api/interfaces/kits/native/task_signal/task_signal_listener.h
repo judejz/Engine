@@ -21,8 +21,8 @@ namespace DistributedFS {
 namespace ModuleTaskSignal {
 class TaskSignalListener {
 public:
-    virtual ~TaskSignalListener() = default;
-    virtual void OnCancel() = 0;
+  virtual ~TaskSignalListener() = default;
+  virtual void OnCancel() = 0;
 };
 } // namespace ModuleTaskSignal
 } // namespace DistributedFS

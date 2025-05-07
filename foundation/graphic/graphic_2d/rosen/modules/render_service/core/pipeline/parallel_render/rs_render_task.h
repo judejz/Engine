@@ -19,14 +19,14 @@
 #include <cstdint>
 #include <memory>
 #include <queue>
+
+#include "drawable/rs_display_render_node_drawable.h"
+#include "drawable/rs_render_node_drawable.h"
+#include "drawable/rs_surface_render_node_drawable.h"
 #include "pipeline/rs_base_render_node.h"
 #include "pipeline/rs_display_render_node.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "pipeline/rs_surface_render_node.h"
-
-#include "drawable/rs_render_node_drawable.h"
-#include "drawable/rs_display_render_node_drawable.h"
-#include "drawable/rs_surface_render_node_drawable.h"
 namespace OHOS {
 namespace Rosen {
 class RSRenderTaskBase {
@@ -53,32 +53,29 @@ private:
 
 class RSRenderTask : public RSRenderTaskBase {
 public:
-    enum class RenderNodeStage {
-        PREPARE = 0,
-        PROCESS,
-        CACHE,
-        CALC_COST
-    };
-    explicit RSRenderTask(RSSurfaceRenderNode &node, RenderNodeStage stage)
-        : RSRenderTaskBase(node.shared_from_this()), stage_(stage) {}
+    enum class RenderNodeStage { PREPARE = 0, PROCESS, CACHE, CALC_COST };
+    explicit RSRenderTask(RSSurfaceRenderNode& node, RenderNodeStage stage)
+        : RSRenderTaskBase(node.shared_from_this()), stage_(stage)
+    {}
     ~RSRenderTask() override {};
     RenderNodeStage GetNodeStage() const
     {
         return stage_;
     }
+
 private:
     RenderNodeStage stage_ = RenderNodeStage::PREPARE;
 };
 
 class RSSuperRenderTask : public RSRenderTaskBase {
 public:
-    explicit RSSuperRenderTask(RSDisplayRenderNode &node)
-        : RSRenderTaskBase(node.shared_from_this()) {}
+    explicit RSSuperRenderTask(RSDisplayRenderNode& node) : RSRenderTaskBase(node.shared_from_this()) {}
     explicit RSSuperRenderTask(std::shared_ptr<RSBaseRenderNode> node, uint64_t frameCount = 0)
-        : RSRenderTaskBase(node), frameCount_(frameCount) {}
+        : RSRenderTaskBase(node), frameCount_(frameCount)
+    {}
     ~RSSuperRenderTask() override;
 
-    void AddTask(std::unique_ptr<RSRenderTask> &&task);
+    void AddTask(std::unique_ptr<RSRenderTask>&& task);
 
     int GetTaskSize() const
     {

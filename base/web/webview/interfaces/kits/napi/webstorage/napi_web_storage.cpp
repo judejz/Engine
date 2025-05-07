@@ -31,7 +31,7 @@ constexpr int32_t INTERFACE_ERROR = -1;
 constexpr int32_t RESULT_COUNT = 2;
 constexpr int32_t PARAMZERO = 0;
 constexpr int32_t PARAMONE = 1;
-}
+} // namespace
 
 namespace OHOS {
 namespace NWeb {
@@ -86,7 +86,7 @@ napi_value NapiWebStorage::JsDeleteOrigin(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_get_cb_info(env, info, &argc, &argv, &retValue, nullptr);
     if (argc != 1) {
-        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
+        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
             NWebError::FormatString(ParamCheckErrorMsgTemplate::PARAM_NUMBERS_ERROR_ONE, "one"));
         return nullptr;
     }
@@ -94,13 +94,13 @@ napi_value NapiWebStorage::JsDeleteOrigin(napi_env env, napi_callback_info info)
     napi_valuetype valueType = napi_null;
     napi_typeof(env, argv, &valueType);
     if (valueType != napi_string) {
-        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
+        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
             NWebError::FormatString(ParamCheckErrorMsgTemplate::TYPE_ERROR, "origin", "string"));
         return nullptr;
     }
     napi_get_value_string_utf8(env, argv, nullptr, 0, &bufferSize);
     if (bufferSize >= MAX_WEB_STRING_LENGTH) {
-        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
+        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
             "BusinessError 401: Parameter error. The length of 'origin' must less than 40960.");
         return nullptr;
     }
@@ -108,7 +108,7 @@ napi_value NapiWebStorage::JsDeleteOrigin(napi_env env, napi_callback_info info)
     size_t jsStringLength = 0;
     napi_get_value_string_utf8(env, argv, stringValue, bufferSize + 1, &jsStringLength);
     if (jsStringLength != bufferSize) {
-        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
+        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
             "BusinessError 401: Parameter error. The length of 'origin' obtained twice are different");
         return nullptr;
     }
@@ -134,9 +134,9 @@ napi_value NapiWebStorage::GetErrorCodeValue(napi_env env, int errCode)
     return jsObject;
 }
 
-void NapiWebStorage::ExecuteGetOrigins(napi_env env, void *data)
+void NapiWebStorage::ExecuteGetOrigins(napi_env env, void* data)
 {
-    GetOriginsParam *param = reinterpret_cast<GetOriginsParam *>(data);
+    GetOriginsParam* param = reinterpret_cast<GetOriginsParam*>(data);
     std::shared_ptr<OHOS::NWeb::NWebWebStorage> web_storage = OHOS::NWeb::NWebHelper::Instance().GetWebStorage();
     if (!web_storage) {
         param->errCode = INTERFACE_ERROR;
@@ -155,8 +155,8 @@ void NapiWebStorage::ExecuteGetOrigins(napi_env env, void *data)
     param->status = param->errCode == INTERFACE_OK ? napi_ok : napi_generic_failure;
 }
 
-void NapiWebStorage::GetNapiWebStorageOriginForResult(napi_env env,
-    const std::vector<NapiWebStorageOrigin> &info, napi_value result)
+void NapiWebStorage::GetNapiWebStorageOriginForResult(
+    napi_env env, const std::vector<NapiWebStorageOrigin>& info, napi_value result)
 {
     int32_t index = 0;
     for (auto item : info) {
@@ -180,7 +180,7 @@ void NapiWebStorage::GetNapiWebStorageOriginForResult(napi_env env,
     }
 }
 
-void NapiWebStorage::GetOriginComplete(napi_env env, napi_status status, void *data)
+void NapiWebStorage::GetOriginComplete(napi_env env, napi_status status, void* data)
 {
     GetOriginsParam* param = static_cast<GetOriginsParam*>(data);
     napi_handle_scope scope = nullptr;
@@ -188,7 +188,7 @@ void NapiWebStorage::GetOriginComplete(napi_env env, napi_status status, void *d
     if (scope == nullptr) {
         return;
     }
-    napi_value setResult[RESULT_COUNT] = {0};
+    napi_value setResult[RESULT_COUNT] = { 0 };
     if (param->status) {
         setResult[PARAMZERO] = NWebError::BusinessError::CreateError(env, NWebError::NO_WEBSTORAGE_ORIGIN);
         napi_get_undefined(env, &setResult[PARAMONE]);
@@ -197,7 +197,7 @@ void NapiWebStorage::GetOriginComplete(napi_env env, napi_status status, void *d
         napi_create_array(env, &setResult[PARAMONE]);
         GetNapiWebStorageOriginForResult(env, param->origins, setResult[PARAMONE]);
     }
-    napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+    napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
     napi_value callback = nullptr;
     napi_get_reference_value(env, param->callbackRef, &callback);
     napi_value returnVal = nullptr;
@@ -208,7 +208,7 @@ void NapiWebStorage::GetOriginComplete(napi_env env, napi_status status, void *d
     delete param;
 }
 
-void NapiWebStorage::GetOriginsPromiseComplete(napi_env env, napi_status status, void *data)
+void NapiWebStorage::GetOriginsPromiseComplete(napi_env env, napi_status status, void* data)
 {
     GetOriginsParam* param = static_cast<GetOriginsParam*>(data);
     napi_handle_scope scope = nullptr;
@@ -217,11 +217,11 @@ void NapiWebStorage::GetOriginsPromiseComplete(napi_env env, napi_status status,
         delete param;
         return;
     }
-    napi_value setResult[RESULT_COUNT] = {0};
+    napi_value setResult[RESULT_COUNT] = { 0 };
     setResult[PARAMZERO] = NWebError::BusinessError::CreateError(env, NWebError::NO_WEBSTORAGE_ORIGIN);
     napi_create_array(env, &setResult[PARAMONE]);
     GetNapiWebStorageOriginForResult(env, param->origins, setResult[PARAMONE]);
-    napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+    napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
     if (param->status == napi_ok) {
         napi_resolve_deferred(env, param->deferred, args[1]);
     } else {
@@ -232,12 +232,12 @@ void NapiWebStorage::GetOriginsPromiseComplete(napi_env env, napi_status status,
     delete param;
 }
 
-napi_value NapiWebStorage::GetOriginsAsync(napi_env env, napi_value *argv)
+napi_value NapiWebStorage::GetOriginsAsync(napi_env env, napi_value* argv)
 {
     napi_value result = nullptr;
     napi_value resourceName = nullptr;
 
-    GetOriginsParam *param = new (std::nothrow) GetOriginsParam {
+    GetOriginsParam* param = new (std::nothrow) GetOriginsParam {
         .env = env,
         .asyncWork = nullptr,
         .deferred = nullptr,
@@ -248,8 +248,8 @@ napi_value NapiWebStorage::GetOriginsAsync(napi_env env, napi_value *argv)
     }
     napi_create_reference(env, *argv, 1, &param->callbackRef);
     NAPI_CALL(env, napi_create_string_utf8(env, __func__, NAPI_AUTO_LENGTH, &resourceName));
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetOrigins,
-        GetOriginComplete, static_cast<void *>(param), &param->asyncWork));
+    NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetOrigins, GetOriginComplete,
+                       static_cast<void*>(param), &param->asyncWork));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, param->asyncWork, napi_qos_user_initiated));
     napi_get_undefined(env, &result);
     return result;
@@ -261,7 +261,7 @@ napi_value NapiWebStorage::GetOriginsPromise(napi_env env)
     napi_value promise = nullptr;
     napi_create_promise(env, &deferred, &promise);
 
-    GetOriginsParam *param = new (std::nothrow) GetOriginsParam {
+    GetOriginsParam* param = new (std::nothrow) GetOriginsParam {
         .env = env,
         .asyncWork = nullptr,
         .deferred = deferred,
@@ -272,8 +272,8 @@ napi_value NapiWebStorage::GetOriginsPromise(napi_env env)
     }
     napi_value resourceName = nullptr;
     NAPI_CALL(env, napi_create_string_utf8(env, __func__, NAPI_AUTO_LENGTH, &resourceName));
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetOrigins,
-        GetOriginsPromiseComplete, static_cast<void *>(param), &param->asyncWork));
+    NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetOrigins, GetOriginsPromiseComplete,
+                       static_cast<void*>(param), &param->asyncWork));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, param->asyncWork, napi_qos_user_initiated));
     return promise;
 }
@@ -289,7 +289,7 @@ napi_value NapiWebStorage::JsGetOrigins(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     napi_get_cb_info(env, info, &argc, &argv, &retValue, nullptr);
     if (argc != argcPromise && argc != argcCallback) {
-        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
+        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
             NWebError::FormatString(ParamCheckErrorMsgTemplate::PARAM_NUMBERS_ERROR_TWO, "zero", "one"));
         return nullptr;
     }
@@ -298,8 +298,8 @@ napi_value NapiWebStorage::JsGetOrigins(napi_env env, napi_callback_info info)
         napi_get_cb_info(env, info, &argc, &argv, &retValue, nullptr);
         napi_typeof(env, argv, &valueType);
         if (valueType != napi_function) {
-            NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
-                NWebError::FormatString(ParamCheckErrorMsgTemplate::TYPE_ERROR, "callback","function"));
+            NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
+                NWebError::FormatString(ParamCheckErrorMsgTemplate::TYPE_ERROR, "callback", "function"));
             return nullptr;
         }
         return GetOriginsAsync(env, &argv);
@@ -307,9 +307,9 @@ napi_value NapiWebStorage::JsGetOrigins(napi_env env, napi_callback_info info)
     return GetOriginsPromise(env);
 }
 
-void NapiWebStorage::ExecuteGetOriginUsageOrQuota(napi_env env, void *data)
+void NapiWebStorage::ExecuteGetOriginUsageOrQuota(napi_env env, void* data)
 {
-    GetOriginUsageOrQuotaParam *param = reinterpret_cast<GetOriginUsageOrQuotaParam *>(data);
+    GetOriginUsageOrQuotaParam* param = reinterpret_cast<GetOriginUsageOrQuotaParam*>(data);
     std::shared_ptr<OHOS::NWeb::NWebWebStorage> web_storage = OHOS::NWeb::NWebHelper::Instance().GetWebStorage();
     if (!web_storage) {
         param->errCode = INTERFACE_ERROR;
@@ -335,7 +335,7 @@ void NapiWebStorage::ExecuteGetOriginUsageOrQuota(napi_env env, void *data)
     param->status = param->errCode == INTERFACE_OK ? napi_ok : napi_generic_failure;
 }
 
-void NapiWebStorage::GetOriginUsageOrQuotaComplete(napi_env env, napi_status status, void *data)
+void NapiWebStorage::GetOriginUsageOrQuotaComplete(napi_env env, napi_status status, void* data)
 {
     GetOriginUsageOrQuotaParam* param = static_cast<GetOriginUsageOrQuotaParam*>(data);
     napi_handle_scope scope = nullptr;
@@ -343,7 +343,7 @@ void NapiWebStorage::GetOriginUsageOrQuotaComplete(napi_env env, napi_status sta
     if (scope == nullptr) {
         return;
     }
-    napi_value setResult[RESULT_COUNT] = {0};
+    napi_value setResult[RESULT_COUNT] = { 0 };
     if (param->status) {
         if (param->errCode == NWebError::INVALID_ORIGIN) {
             setResult[PARAMZERO] = NWebError::BusinessError::CreateError(env, NWebError::INVALID_ORIGIN);
@@ -356,7 +356,7 @@ void NapiWebStorage::GetOriginUsageOrQuotaComplete(napi_env env, napi_status sta
         napi_create_array(env, &setResult[PARAMONE]);
         napi_create_uint32(env, static_cast<uint32_t>(param->retValue), &setResult[PARAMONE]);
     }
-    napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+    napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
     napi_value callback = nullptr;
     napi_get_reference_value(env, param->callbackRef, &callback);
     napi_value returnVal = nullptr;
@@ -368,7 +368,7 @@ void NapiWebStorage::GetOriginUsageOrQuotaComplete(napi_env env, napi_status sta
     delete param;
 }
 
-void NapiWebStorage::GetOriginUsageOrQuotaPromiseComplete(napi_env env, napi_status status, void *data)
+void NapiWebStorage::GetOriginUsageOrQuotaPromiseComplete(napi_env env, napi_status status, void* data)
 {
     GetOriginUsageOrQuotaParam* param = static_cast<GetOriginUsageOrQuotaParam*>(data);
     napi_handle_scope scope = nullptr;
@@ -376,10 +376,10 @@ void NapiWebStorage::GetOriginUsageOrQuotaPromiseComplete(napi_env env, napi_sta
     if (scope == nullptr) {
         return;
     }
-    napi_value setResult[RESULT_COUNT] = {0};
+    napi_value setResult[RESULT_COUNT] = { 0 };
     setResult[PARAMZERO] = NWebError::BusinessError::CreateError(env, NWebError::INVALID_ORIGIN);
     napi_create_uint32(env, static_cast<uint32_t>(param->retValue), &setResult[PARAMONE]);
-    napi_value args[RESULT_COUNT] = {setResult[PARAMZERO], setResult[PARAMONE]};
+    napi_value args[RESULT_COUNT] = { setResult[PARAMZERO], setResult[PARAMONE] };
     if (param->status != napi_ok && param->errCode == NWebError::INVALID_ORIGIN) {
         napi_reject_deferred(env, param->deferred, args[PARAMZERO]);
     } else {
@@ -391,13 +391,13 @@ void NapiWebStorage::GetOriginUsageOrQuotaPromiseComplete(napi_env env, napi_sta
     delete param;
 }
 
-napi_value NapiWebStorage::GetOriginUsageOrQuotaAsync(napi_env env,
-    napi_value *argv, const std::string& origin, bool isQuato)
+napi_value NapiWebStorage::GetOriginUsageOrQuotaAsync(
+    napi_env env, napi_value* argv, const std::string& origin, bool isQuato)
 {
     napi_value result = nullptr;
     napi_value resourceName = nullptr;
 
-    GetOriginUsageOrQuotaParam *param = new (std::nothrow) GetOriginUsageOrQuotaParam {
+    GetOriginUsageOrQuotaParam* param = new (std::nothrow) GetOriginUsageOrQuotaParam {
         .retValue = -1,
         .isQuato = isQuato,
         .origin = origin,
@@ -414,20 +414,20 @@ napi_value NapiWebStorage::GetOriginUsageOrQuotaAsync(napi_env env,
     napi_create_reference(env, argv[PARAMONE], 1, &param->callbackRef);
     NAPI_CALL(env, napi_create_string_utf8(env, __func__, NAPI_AUTO_LENGTH, &resourceName));
     NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetOriginUsageOrQuota,
-        GetOriginUsageOrQuotaComplete, static_cast<void *>(param), &param->asyncWork));
+                       GetOriginUsageOrQuotaComplete, static_cast<void*>(param), &param->asyncWork));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, param->asyncWork, napi_qos_user_initiated));
     napi_get_undefined(env, &result);
     return result;
 }
 
-napi_value NapiWebStorage::GetOriginUsageOrQuotaPromise(napi_env env,
-    napi_value *argv, const std::string& origin, bool isQuato)
+napi_value NapiWebStorage::GetOriginUsageOrQuotaPromise(
+    napi_env env, napi_value* argv, const std::string& origin, bool isQuato)
 {
     napi_deferred deferred = nullptr;
     napi_value promise = nullptr;
     napi_create_promise(env, &deferred, &promise);
 
-    GetOriginUsageOrQuotaParam *param = new (std::nothrow) GetOriginUsageOrQuotaParam {
+    GetOriginUsageOrQuotaParam* param = new (std::nothrow) GetOriginUsageOrQuotaParam {
         .retValue = -1,
         .isQuato = isQuato,
         .origin = origin,
@@ -444,7 +444,7 @@ napi_value NapiWebStorage::GetOriginUsageOrQuotaPromise(napi_env env,
     napi_value resourceName = nullptr;
     NAPI_CALL(env, napi_create_string_utf8(env, __func__, NAPI_AUTO_LENGTH, &resourceName));
     NAPI_CALL(env, napi_create_async_work(env, nullptr, resourceName, ExecuteGetOriginUsageOrQuota,
-        GetOriginUsageOrQuotaPromiseComplete, static_cast<void *>(param), &param->asyncWork));
+                       GetOriginUsageOrQuotaPromiseComplete, static_cast<void*>(param), &param->asyncWork));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, param->asyncWork, napi_qos_user_initiated));
     return promise;
 }
@@ -455,10 +455,10 @@ napi_value NapiWebStorage::JsGetOriginUsageOrQuota(napi_env env, napi_callback_i
     size_t argc = 1;
     size_t argcPromise = 1;
     size_t argcCallback = 2;
-    napi_value argv[RESULT_COUNT] = {0};
+    napi_value argv[RESULT_COUNT] = { 0 };
     napi_get_cb_info(env, info, &argc, argv, &retValue, nullptr);
     if (argc != argcPromise && argc != argcCallback) {
-        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR, 
+        NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
             NWebError::FormatString(ParamCheckErrorMsgTemplate::PARAM_NUMBERS_ERROR_TWO, "one", "two"));
         return nullptr;
     }
@@ -491,7 +491,7 @@ napi_value NapiWebStorage::JsGetOriginUsageOrQuota(napi_env env, napi_callback_i
         napi_typeof(env, argv[argcCallback - 1], &valueType);
         if (valueType != napi_function) {
             NWebError::BusinessError::ThrowErrorByErrcode(env, NWebError::PARAM_CHECK_ERROR,
-                NWebError::FormatString(ParamCheckErrorMsgTemplate::TYPE_ERROR, "callback","function"));
+                NWebError::FormatString(ParamCheckErrorMsgTemplate::TYPE_ERROR, "callback", "function"));
             return nullptr;
         }
         return GetOriginUsageOrQuotaAsync(env, argv, origin, isQuato);
@@ -513,7 +513,7 @@ napi_value NapiWebStorage::JsConstructor(napi_env env, napi_callback_info info)
 {
     napi_value thisVar = nullptr;
     size_t argc = 2;
-    napi_value argv[RESULT_COUNT] = {0};
+    napi_value argv[RESULT_COUNT] = { 0 };
     napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     return thisVar;
 }

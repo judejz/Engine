@@ -16,11 +16,12 @@
 #ifndef RS_CORE_PIPELINE_RCD_MESSAGE_BUS_H
 #define RS_CORE_PIPELINE_RCD_MESSAGE_BUS_H
 
+#include <functional>
 #include <iostream>
 #include <map>
-#include <functional>
 #include <mutex>
 #include <thread>
+
 #include "rs_any.h"
 #include "rs_notCopyable.h"
 
@@ -72,12 +73,10 @@ public:
     // @param Object  object
     // @param Member  function member of the object
     template<typename... Args, typename TObject, typename TMember>
-    void RegisterTopic(std::string strTopic, TObject *Object, TMember Member)
+    void RegisterTopic(std::string strTopic, TObject* Object, TMember Member)
     {
         std::lock_guard<std::mutex> lock(m_map_mutex);
-        std::function<void(Args...)> f = std::function<void(Args...)>([=](Args... arg) {
-            (Object->*Member)(arg...);
-        });
+        std::function<void(Args...)> f = std::function<void(Args...)>([=](Args... arg) { (Object->*Member)(arg...); });
         m_map.emplace(GetKey<Args...>(strTopic), f);
     }
     // @brief Send the message to the bus, After receiving the message,
@@ -107,10 +106,11 @@ public:
             m_map.erase(it++);
         }
     }
+
 private:
     // Calculate key values based on the Topic
     template<typename... Args>
-    std::string GetKey(std::string &strTopic)
+    std::string GetKey(std::string& strTopic)
     {
         return strTopic + GetTypeName<Args...>();
     }

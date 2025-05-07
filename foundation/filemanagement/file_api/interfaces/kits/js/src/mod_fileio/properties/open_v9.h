@@ -16,24 +16,24 @@
 #ifndef INTERFACES_KITS_JS_SRC_MOD_FILEIO_PROPERTIES_OPEN_V9_H
 #define INTERFACES_KITS_JS_SRC_MOD_FILEIO_PROPERTIES_OPEN_V9_H
 
-#include "iremote_broker.h"
 #include "../../common/napi/uni_header.h"
+#include "iremote_broker.h"
 
 namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFileIO {
 class OpenV9 final {
 public:
-    static napi_value Async(napi_env env, napi_callback_info info);
-    static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
 };
 
 class FileIoToken : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.fileio.open");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.fileio.open");
 
-    FileIoToken() = default;
-    virtual ~FileIoToken() noexcept = default;
+  FileIoToken() = default;
+  virtual ~FileIoToken() noexcept = default;
 };
 
 const std::string PROCEDURE_OPEN_NAME = "FileIOOpenV9";

@@ -16,15 +16,15 @@
 #ifndef RENDER_SERVICE_BASE_SRC_PLATFORM_ANDROID_RS_SURFACE_ANDROID_H
 #define RENDER_SERVICE_BASE_SRC_PLATFORM_ANDROID_RS_SURFACE_ANDROID_H
 
-#include <android/native_window.h>
 #include "EGL/egl.h"
+#include <GLES/gl.h>
+#include <GLES/glext.h>
+#include <GLES2/gl2.h>
+#include <GLES2/gl2ext.h>
 #include <GLES3/gl3.h>
 #include <GLES3/gl31.h>
 #include <GLES3/gl32.h>
-#include <GLES2/gl2.h>
-#include <GLES2/gl2ext.h>
-#include <GLES/gl.h>
-#include <GLES/glext.h>
+#include <android/native_window.h>
 #include <memory>
 
 #include "common/rs_common_def.h"
@@ -41,82 +41,87 @@ class AndroidSurfaceTexture;
 
 class RSSurfaceAndroid : public RSSurface {
 public:
-    RSSurfaceAndroid(ANativeWindow* data);
-    ~RSSurfaceAndroid() override;
+  RSSurfaceAndroid(ANativeWindow *data);
+  ~RSSurfaceAndroid() override;
 
-    bool IsValid() const override;
+  bool IsValid() const override;
 
-    void SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp = 0) override;
+  void SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame> &frame,
+                      uint64_t uiTimestamp = 0) override;
 
-    std::unique_ptr<RSSurfaceFrame> RequestFrame(
-        int32_t width, int32_t height, uint64_t uiTimestamp, bool useAFBC = true, bool isProtected = false) override;
+  std::unique_ptr<RSSurfaceFrame>
+  RequestFrame(int32_t width, int32_t height, uint64_t uiTimestamp,
+               bool useAFBC = true, bool isProtected = false) override;
 
-    bool FlushFrame(std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp) override;
-    RenderContext* GetRenderContext() override;
-    void SetRenderContext(RenderContext* context) override;
-    uint32_t GetQueueSize() const override;
-    void ClearBuffer() override;
-    void ClearAllBuffer() override;
-    void ResetBufferAge() override;
-    GraphicColorGamut GetColorSpace() const override;
-    void SetColorSpace(GraphicColorGamut colorSpace) override;
-    RSSurfaceExtPtr CreateSurfaceExt(const RSSurfaceExtConfig& config) override;
-    RSSurfaceExtPtr GetSurfaceExt(const RSSurfaceExtConfig& config) override;
+  bool FlushFrame(std::unique_ptr<RSSurfaceFrame> &frame,
+                  uint64_t uiTimestamp) override;
+  RenderContext *GetRenderContext() override;
+  void SetRenderContext(RenderContext *context) override;
+  uint32_t GetQueueSize() const override;
+  void ClearBuffer() override;
+  void ClearAllBuffer() override;
+  void ResetBufferAge() override;
+  GraphicColorGamut GetColorSpace() const override;
+  void SetColorSpace(GraphicColorGamut colorSpace) override;
+  RSSurfaceExtPtr CreateSurfaceExt(const RSSurfaceExtConfig &config) override;
+  RSSurfaceExtPtr GetSurfaceExt(const RSSurfaceExtConfig &config) override;
+
 private:
-    void YInvert(void *addr, int32_t width, int32_t height);
-    bool SetupGrContext();
+  void YInvert(void *addr, int32_t width, int32_t height);
+  bool SetupGrContext();
 
-    RenderContext* renderContext_ = nullptr;
-    ANativeWindow* nativeWindow_ = nullptr;
-    EGLSurface eglSurface_ = EGL_NO_SURFACE;
-    GraphicColorGamut colorSpace_ = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
-    std::shared_ptr<AndroidSurfaceTexture> texture_;
+  RenderContext *renderContext_ = nullptr;
+  ANativeWindow *nativeWindow_ = nullptr;
+  EGLSurface eglSurface_ = EGL_NO_SURFACE;
+  GraphicColorGamut colorSpace_ = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
+  std::shared_ptr<AndroidSurfaceTexture> texture_;
 };
 
 class AndroidSurfaceTexture : public RSSurfaceExt {
 public:
-    static inline constexpr RSSurfaceExtType Type = RSSurfaceExtType::SURFACE_TEXTURE;
+  static inline constexpr RSSurfaceExtType Type =
+      RSSurfaceExtType::SURFACE_TEXTURE;
 
-    AndroidSurfaceTexture(RSSurfaceAndroid* surface, const RSSurfaceExtConfig& config);
-    ~AndroidSurfaceTexture();
+  AndroidSurfaceTexture(RSSurfaceAndroid *surface,
+                        const RSSurfaceExtConfig &config);
+  ~AndroidSurfaceTexture();
 #ifndef USE_ROSEN_DRAWING
-    void DrawTextureImage(RSPaintFilterCanvas& canvas, bool freeze, const SkRect& clipRect) override;
+  void DrawTextureImage(RSPaintFilterCanvas &canvas, bool freeze,
+                        const SkRect &clipRect) override;
 #else
-    void DrawTextureImage(RSPaintFilterCanvas& canvas, bool freeze, const Drawing::Rect& clipRect) override;
+  void DrawTextureImage(RSPaintFilterCanvas &canvas, bool freeze,
+                        const Drawing::Rect &clipRect) override;
 #endif
 
-    void SetAttachCallback(const RSSurfaceTextureAttachCallBack& attachCallback) override
-    {
-        if (attachCallback_ == nullptr) {
-            attachCallback_ = attachCallback;
-        }
+  void SetAttachCallback(
+      const RSSurfaceTextureAttachCallBack &attachCallback) override {
+    if (attachCallback_ == nullptr) {
+      attachCallback_ = attachCallback;
     }
-    void SetUpdateCallback(const RSSurfaceTextureUpdateCallBack& updateCallback) override
-    {
-        if (updateCallback_ == nullptr) {
-            updateCallback_ = updateCallback;
-        }
+  }
+  void SetUpdateCallback(
+      const RSSurfaceTextureUpdateCallBack &updateCallback) override {
+    if (updateCallback_ == nullptr) {
+      updateCallback_ = updateCallback;
     }
-    void MarkUiFrameAvailable(bool available) override;
-    bool IsUiFrameAvailable() const override
-    {
-        return bufferAvailable_.load();
-    }
+  }
+  void MarkUiFrameAvailable(bool available) override;
+  bool IsUiFrameAvailable() const override { return bufferAvailable_.load(); }
 
-    void UpdateSurfaceDefaultSize(float width, float height) override;
+  void UpdateSurfaceDefaultSize(float width, float height) override;
 
 private:
-    void updateTransform();
-    enum class AttachmentState { uninitialized, attached, detached };
-    AttachmentState state_ = AttachmentState::uninitialized;
-    GLuint textureId_ = 0;
-    RSSurfaceTextureAttachCallBack attachCallback_;
-    RSSurfaceTextureUpdateCallBack updateCallback_;
-    std::atomic<bool> bufferAvailable_ = false;
-    RSSurfaceExtConfig config_;
-    SkMatrix transform_;
-    float width_ = 0;
-    float height_ = 0;
+  void updateTransform();
+  enum class AttachmentState { uninitialized, attached, detached };
+  AttachmentState state_ = AttachmentState::uninitialized;
+  GLuint textureId_ = 0;
+  RSSurfaceTextureAttachCallBack attachCallback_;
+  RSSurfaceTextureUpdateCallBack updateCallback_;
+  std::atomic<bool> bufferAvailable_ = false;
+  RSSurfaceExtConfig config_;
+  SkMatrix transform_;
+  float width_ = 0;
+  float height_ = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

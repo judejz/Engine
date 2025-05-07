@@ -23,10 +23,11 @@
 #include <unistd.h>
 
 #include "message_parcel.h"
-#include "pipeline/rs_render_thread.h"
-#include "platform/common/rs_log.h"
 #include "rs_render_service_connection_proxy.h"
 #include "rs_render_service_proxy.h"
+
+#include "pipeline/rs_render_thread.h"
+#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {

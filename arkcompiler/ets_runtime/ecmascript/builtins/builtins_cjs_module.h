@@ -23,20 +23,19 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsCjsModule : public base::BuiltinsBase {
 public:
+  static JSTaggedValue CjsModuleConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue CjsModuleConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Compiler(EcmaRuntimeCallInfo *msg);
 
-    static JSTaggedValue Compiler(EcmaRuntimeCallInfo *msg);
+  static JSTaggedValue Load(EcmaRuntimeCallInfo *msg);
 
-    static JSTaggedValue Load(EcmaRuntimeCallInfo *msg);
+  static JSTaggedValue Require(EcmaRuntimeCallInfo *msg);
 
-    static JSTaggedValue Require(EcmaRuntimeCallInfo *msg);
+  static JSTaggedValue GetExportsForCircularRequire(EcmaRuntimeCallInfo *msg);
 
-    static JSTaggedValue GetExportsForCircularRequire(EcmaRuntimeCallInfo *msg);
+  static JSTaggedValue UpdateChildren(EcmaRuntimeCallInfo *msg);
 
-    static JSTaggedValue UpdateChildren(EcmaRuntimeCallInfo *msg);
-
-    static JSTaggedValue ResolveFilename(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ResolveFilename(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_CJS_MODULE_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_CJS_MODULE_H

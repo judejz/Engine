@@ -13,51 +13,34 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_paint.h"
 
 using namespace testing;
 using namespace testing::ext;
 
-void SkPaint::setColor(SkColor color)
-{
-}
+void SkPaint::setColor(SkColor color) {}
 
-void SkPaint::setAlphaf(float a)
-{
-}
+void SkPaint::setAlphaf(float a) {}
 
-void SkPaint::setStrokeWidth(SkScalar width)
-{
-}
+void SkPaint::setStrokeWidth(SkScalar width) {}
 
-void SkPaint::setARGB(U8CPU a, U8CPU r, U8CPU g, U8CPU b)
-{
-}
+void SkPaint::setARGB(U8CPU a, U8CPU r, U8CPU g, U8CPU b) {}
 
-void SkPaint::setStyle(Style style)
-{
-}
+void SkPaint::setStyle(Style style) {}
 
-void SkPaint::setPathEffect(sk_sp<SkPathEffect> pathEffect)
-{
-}
+void SkPaint::setPathEffect(sk_sp<SkPathEffect> pathEffect) {}
 
-void SkPaint::setMaskFilter(sk_sp<SkMaskFilter> maskFilter)
-{
-}
+void SkPaint::setMaskFilter(sk_sp<SkMaskFilter> maskFilter) {}
 
-void SkPaint::setBlendMode(SkBlendMode mode)
-{
-}
+void SkPaint::setBlendMode(SkBlendMode mode) {}
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexginePaintTest : public testing::Test {
-};
+class TexginePaintTest : public testing::Test {};
 
 /**
  * @tc.name:SetPaint

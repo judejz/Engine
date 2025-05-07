@@ -14,10 +14,10 @@
  */
 
 #include "js_common.h"
+
 #include "js_drawing_utils.h"
 #include "native_value.h"
 
 namespace OHOS::Rosen {
-namespace Drawing {
-} // namespace Drawing
+namespace Drawing {} // namespace Drawing
 } // namespace OHOS::Rosen

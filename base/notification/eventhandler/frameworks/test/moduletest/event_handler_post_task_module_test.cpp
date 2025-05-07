@@ -22,28 +22,24 @@ using namespace OHOS::AppExecFwk;
 
 class EventHandlerPostTaskModuleTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void EventHandlerPostTaskModuleTest::SetUpTestCase(void)
-{}
+void EventHandlerPostTaskModuleTest::SetUpTestCase(void) {}
 
-void EventHandlerPostTaskModuleTest::TearDownTestCase(void)
-{}
+void EventHandlerPostTaskModuleTest::TearDownTestCase(void) {}
 
-void EventHandlerPostTaskModuleTest::SetUp(void)
-{
-    /**
-     * @tc.setup: Set the value of test flags to the default.
-     */
-    CommonUtils::TaskCalledSet(false);
+void EventHandlerPostTaskModuleTest::SetUp(void) {
+  /**
+   * @tc.setup: Set the value of test flags to the default.
+   */
+  CommonUtils::TaskCalledSet(false);
 }
 
-void EventHandlerPostTaskModuleTest::TearDown(void)
-{}
+void EventHandlerPostTaskModuleTest::TearDown(void) {}
 
 /**
  * @tc.name: Post001
@@ -51,25 +47,25 @@ void EventHandlerPostTaskModuleTest::TearDown(void)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a task with callback, name, delayTime and priority.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    int64_t delayTime = 1;
-    string taskName = std::to_string(Random());
-    auto f = []() { CommonUtils::TaskCalledSet(true); };
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a task with callback, name, delayTime and priority.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  int64_t delayTime = 1;
+  string taskName = std::to_string(Random());
+  auto f = []() { CommonUtils::TaskCalledSet(true); };
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
 
-    bool postResult = handler->PostTask(f, taskName, delayTime, EventQueue::Priority::LOW);
-    EXPECT_TRUE(postResult);
-    int64_t param = 0;
-    handler->SendEvent(STOP_EVENT_ID, param, delayTime + 1);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_TRUE(runResult);
+  bool postResult =
+      handler->PostTask(f, taskName, delayTime, EventQueue::Priority::LOW);
+  EXPECT_TRUE(postResult);
+  int64_t param = 0;
+  handler->SendEvent(STOP_EVENT_ID, param, delayTime + 1);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_TRUE(runResult);
 }
 
 /**
@@ -78,23 +74,22 @@ HWTEST_F(EventHandlerPostTaskModuleTest, Post001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPM AR000CQ2AE
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a task with callback, delayTime and priority.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    int64_t delayTime = 0;
-    auto f = []() { CommonUtils::TaskCalledSet(true); };
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a task with callback, delayTime and priority.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  int64_t delayTime = 0;
+  auto f = []() { CommonUtils::TaskCalledSet(true); };
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
 
-    bool postResult = handler->PostTask(f, delayTime, EventQueue::Priority::HIGH);
-    EXPECT_TRUE(postResult);
-    handler->SendEvent(STOP_EVENT_ID);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_TRUE(runResult);
+  bool postResult = handler->PostTask(f, delayTime, EventQueue::Priority::HIGH);
+  EXPECT_TRUE(postResult);
+  handler->SendEvent(STOP_EVENT_ID);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_TRUE(runResult);
 }
 
 /**
@@ -103,23 +98,22 @@ HWTEST_F(EventHandlerPostTaskModuleTest, Post002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: AR000CQ2A8 SR000CQ2AH
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post an immediate task with callback and name.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    string taskName = std::to_string(Random());
-    auto f = []() { CommonUtils::TaskCalledSet(true); };
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post an immediate task with callback and name.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  string taskName = std::to_string(Random());
+  auto f = []() { CommonUtils::TaskCalledSet(true); };
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
 
-    bool postResult = handler->PostImmediateTask(f, taskName);
-    EXPECT_TRUE(postResult);
-    handler->SendEvent(STOP_EVENT_ID);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_TRUE(runResult);
+  bool postResult = handler->PostImmediateTask(f, taskName);
+  EXPECT_TRUE(postResult);
+  handler->SendEvent(STOP_EVENT_ID);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_TRUE(runResult);
 }
 
 /**
@@ -128,24 +122,23 @@ HWTEST_F(EventHandlerPostTaskModuleTest, Post003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: AR000CQ2A9 SR000CQ2AH
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a high priority with callback, name and delayTime.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    int64_t delayTime = 0;
-    string taskName = std::to_string(Random());
-    auto f = []() { CommonUtils::TaskCalledSet(true); };
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a high priority with callback, name and delayTime.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  int64_t delayTime = 0;
+  string taskName = std::to_string(Random());
+  auto f = []() { CommonUtils::TaskCalledSet(true); };
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
 
-    bool postResult = handler->PostHighPriorityTask(f, taskName, delayTime);
-    EXPECT_TRUE(postResult);
-    handler->SendEvent(STOP_EVENT_ID);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_TRUE(runResult);
+  bool postResult = handler->PostHighPriorityTask(f, taskName, delayTime);
+  EXPECT_TRUE(postResult);
+  handler->SendEvent(STOP_EVENT_ID);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_TRUE(runResult);
 }
 
 /**
@@ -154,23 +147,22 @@ HWTEST_F(EventHandlerPostTaskModuleTest, Post004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: AR000CQ2AA SR000CQ2AH
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a high priority with callback and delayTime.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    int64_t delayTime = 0;
-    auto f = []() { CommonUtils::TaskCalledSet(true); };
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a high priority with callback and delayTime.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  int64_t delayTime = 0;
+  auto f = []() { CommonUtils::TaskCalledSet(true); };
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
 
-    bool postResult = handler->PostHighPriorityTask(f, delayTime);
-    EXPECT_TRUE(postResult);
-    handler->SendEvent(STOP_EVENT_ID);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_TRUE(runResult);
+  bool postResult = handler->PostHighPriorityTask(f, delayTime);
+  EXPECT_TRUE(postResult);
+  handler->SendEvent(STOP_EVENT_ID);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_TRUE(runResult);
 }
 
 /**
@@ -179,28 +171,27 @@ HWTEST_F(EventHandlerPostTaskModuleTest, Post005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: AR000CQ2AB SR000BTOPJ
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a idle priority with callback, name and delayTime.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    int64_t delayTime = 0;
-    string taskName = std::to_string(Random());
-    auto f = []() { CommonUtils::TaskCalledSet(true); };
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a idle priority with callback, name and delayTime.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  int64_t delayTime = 0;
+  string taskName = std::to_string(Random());
+  auto f = []() { CommonUtils::TaskCalledSet(true); };
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
 
-    bool postResult = handler->PostIdleTask(f, taskName, delayTime);
-    EXPECT_TRUE(postResult);
-    auto fStop = [&myRunner]() { myRunner->Stop(); };
-    handler->PostIdleTask(fStop, delayTime + 1);
-    int64_t param = 0;
-    int64_t offsetTime = 2;
-    handler->SendEvent(RUN_EVENT_ID, param, delayTime + offsetTime);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_TRUE(runResult);
+  bool postResult = handler->PostIdleTask(f, taskName, delayTime);
+  EXPECT_TRUE(postResult);
+  auto fStop = [&myRunner]() { myRunner->Stop(); };
+  handler->PostIdleTask(fStop, delayTime + 1);
+  int64_t param = 0;
+  int64_t offsetTime = 2;
+  handler->SendEvent(RUN_EVENT_ID, param, delayTime + offsetTime);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_TRUE(runResult);
 }
 
 /**
@@ -209,27 +200,26 @@ HWTEST_F(EventHandlerPostTaskModuleTest, Post006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: AR000CQ2AC SR000BTOPJ
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a idle priority with callback and delayTime.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    int64_t delayTime = 0;
-    int64_t param = 0;
-    auto f = []() { CommonUtils::TaskCalledSet(true); };
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a idle priority with callback and delayTime.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  int64_t delayTime = 0;
+  int64_t param = 0;
+  auto f = []() { CommonUtils::TaskCalledSet(true); };
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
 
-    bool postResult = handler->PostIdleTask(f, delayTime);
-    EXPECT_TRUE(postResult);
-    auto fStop = [&myRunner]() { myRunner->Stop(); };
-    handler->PostIdleTask(fStop, delayTime + 1);
-    int64_t offsetTime = 2;
-    handler->SendEvent(RUN_EVENT_ID, param, delayTime + offsetTime);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_TRUE(runResult);
+  bool postResult = handler->PostIdleTask(f, delayTime);
+  EXPECT_TRUE(postResult);
+  auto fStop = [&myRunner]() { myRunner->Stop(); };
+  handler->PostIdleTask(fStop, delayTime + 1);
+  int64_t offsetTime = 2;
+  handler->SendEvent(RUN_EVENT_ID, param, delayTime + offsetTime);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_TRUE(runResult);
 }
 
 /**
@@ -238,29 +228,30 @@ HWTEST_F(EventHandlerPostTaskModuleTest, Post007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a task with callback, name, delayTime and priority.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    // insert at end
-    string taskName = std::to_string(Random());
-    auto f1 = []() { CommonUtils::CommonUtils::TaskCalledSet(true); };
-    bool postResult = handler->PostTask(f1, taskName, 0, EventQueue::Priority::LOW);
-    EXPECT_TRUE(postResult);
-    // insert at front
-    taskName = std::to_string(Random());
-    auto f2 = []() { CommonUtils::CommonUtils::TaskCalledSet(false); };
-    postResult = handler->PostTaskAtFront(f2, taskName, EventQueue::Priority::LOW);
-    EXPECT_TRUE(postResult);
-    int64_t param = 0;
-    handler->SendEvent(STOP_EVENT_ID, param, 1);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_TRUE(runResult);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a task with callback, name, delayTime and priority.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  // insert at end
+  string taskName = std::to_string(Random());
+  auto f1 = []() { CommonUtils::CommonUtils::TaskCalledSet(true); };
+  bool postResult =
+      handler->PostTask(f1, taskName, 0, EventQueue::Priority::LOW);
+  EXPECT_TRUE(postResult);
+  // insert at front
+  taskName = std::to_string(Random());
+  auto f2 = []() { CommonUtils::CommonUtils::TaskCalledSet(false); };
+  postResult =
+      handler->PostTaskAtFront(f2, taskName, EventQueue::Priority::LOW);
+  EXPECT_TRUE(postResult);
+  int64_t param = 0;
+  handler->SendEvent(STOP_EVENT_ID, param, 1);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_TRUE(runResult);
 }
 
 /**
@@ -269,29 +260,30 @@ HWTEST_F(EventHandlerPostTaskModuleTest, Post008, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post009, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a task with callback, name, delayTime and priority.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    // insert at front
-    string taskName = std::to_string(Random());
-    auto f1 = []() { CommonUtils::CommonUtils::TaskCalledSet(false); };
-    bool postResult = handler->PostTaskAtFront(f1, taskName, EventQueue::Priority::LOW);
-    EXPECT_TRUE(postResult);
-    // insert at front
-    taskName = std::to_string(Random());
-    auto f2 = []() { CommonUtils::CommonUtils::TaskCalledSet(true); };
-    postResult = handler->PostTaskAtFront(f2, taskName, EventQueue::Priority::LOW);
-    EXPECT_TRUE(postResult);
-    int64_t param = 0;
-    handler->SendEvent(STOP_EVENT_ID, param, 1);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_FALSE(runResult);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post009, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a task with callback, name, delayTime and priority.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  // insert at front
+  string taskName = std::to_string(Random());
+  auto f1 = []() { CommonUtils::CommonUtils::TaskCalledSet(false); };
+  bool postResult =
+      handler->PostTaskAtFront(f1, taskName, EventQueue::Priority::LOW);
+  EXPECT_TRUE(postResult);
+  // insert at front
+  taskName = std::to_string(Random());
+  auto f2 = []() { CommonUtils::CommonUtils::TaskCalledSet(true); };
+  postResult =
+      handler->PostTaskAtFront(f2, taskName, EventQueue::Priority::LOW);
+  EXPECT_TRUE(postResult);
+  int64_t param = 0;
+  handler->SendEvent(STOP_EVENT_ID, param, 1);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_FALSE(runResult);
 }
 
 /**
@@ -300,87 +292,90 @@ HWTEST_F(EventHandlerPostTaskModuleTest, Post009, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post010, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a task with callback, name, delayTime and priority.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    // insert at end
-    string taskName = std::to_string(Random());
-    auto f1 = []() { CommonUtils::CommonUtils::TaskCalledSet(true); };
-    bool postResult = handler->PostTask(f1, taskName, 0, EventQueue::Priority::LOW);
-    EXPECT_TRUE(postResult);
-    // insert at front
-    taskName = std::to_string(Random());
-    auto f2 = []() { CommonUtils::CommonUtils::TaskCalledSet(false); };
-    postResult = handler->PostTaskAtFront(f2, taskName, EventQueue::Priority::LOW);
-    EXPECT_TRUE(postResult);
-    int64_t param = 0;
-    handler->SendEvent(STOP_EVENT_ID, param, 1);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_TRUE(runResult);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post010, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a task with callback, name, delayTime and priority.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  // insert at end
+  string taskName = std::to_string(Random());
+  auto f1 = []() { CommonUtils::CommonUtils::TaskCalledSet(true); };
+  bool postResult =
+      handler->PostTask(f1, taskName, 0, EventQueue::Priority::LOW);
+  EXPECT_TRUE(postResult);
+  // insert at front
+  taskName = std::to_string(Random());
+  auto f2 = []() { CommonUtils::CommonUtils::TaskCalledSet(false); };
+  postResult =
+      handler->PostTaskAtFront(f2, taskName, EventQueue::Priority::LOW);
+  EXPECT_TRUE(postResult);
+  int64_t param = 0;
+  handler->SendEvent(STOP_EVENT_ID, param, 1);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_TRUE(runResult);
 }
- 
+
 /**
  * @tc.name: Post011
  * @tc.desc: Post a task at front with callback, name, delayTime and priority
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post011, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a task with callback, name, delayTime and priority.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    // insert at front
-    string taskName = std::to_string(Random());
-    auto f1 = []() { CommonUtils::CommonUtils::TaskCalledSet(false); };
-    bool postResult = handler->PostTaskAtFront(f1, taskName, EventQueue::Priority::LOW);
-    EXPECT_TRUE(postResult);
-    // insert at front
-    taskName = std::to_string(Random());
-    auto f2 = []() { CommonUtils::CommonUtils::TaskCalledSet(true); };
-    postResult = handler->PostTaskAtFront(f2, taskName, EventQueue::Priority::LOW);
-    EXPECT_TRUE(postResult);
-    int64_t param = 0;
-    handler->SendEvent(STOP_EVENT_ID, param, 1);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_FALSE(runResult);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post011, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a task with callback, name, delayTime and priority.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  // insert at front
+  string taskName = std::to_string(Random());
+  auto f1 = []() { CommonUtils::CommonUtils::TaskCalledSet(false); };
+  bool postResult =
+      handler->PostTaskAtFront(f1, taskName, EventQueue::Priority::LOW);
+  EXPECT_TRUE(postResult);
+  // insert at front
+  taskName = std::to_string(Random());
+  auto f2 = []() { CommonUtils::CommonUtils::TaskCalledSet(true); };
+  postResult =
+      handler->PostTaskAtFront(f2, taskName, EventQueue::Priority::LOW);
+  EXPECT_TRUE(postResult);
+  int64_t param = 0;
+  handler->SendEvent(STOP_EVENT_ID, param, 1);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_FALSE(runResult);
 }
- 
+
 /**
  * @tc.name: Post012
  * @tc.desc: Post a task at no wait runner
  * @tc.type: FUNC
  * @tc.require: SR20240112414855
  */
-HWTEST_F(EventHandlerPostTaskModuleTest, Post012, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a task with callback, name, delayTime and priority in a no wait runner.
-     * @tc.expected: step1. Post successfully and the task handled.
-     */
-    auto myRunner = EventRunner::Create("NowaitRunner001", Mode::NO_WAIT);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    // insert at front
-    string taskName = std::to_string(Random());
-    auto f1 = []() { CommonUtils::CommonUtils::TaskCalledSet(false); };
-    bool postResult = handler->PostTask(f1, taskName, 0, EventQueue::Priority::LOW);
-    EXPECT_TRUE(postResult);
-    // insert at front
-    taskName = std::to_string(Random());
-    auto f2 = []() { CommonUtils::CommonUtils::TaskCalledSet(true); };
-    postResult = handler->PostTask(f2, taskName, 1000, EventQueue::Priority::LOW);
-    EXPECT_TRUE(postResult);
-    myRunner->Run();
-    bool runResult = CommonUtils::TaskCalledGet();
-    EXPECT_FALSE(runResult);
+HWTEST_F(EventHandlerPostTaskModuleTest, Post012, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a task with callback, name, delayTime and priority
+   * in a no wait runner.
+   * @tc.expected: step1. Post successfully and the task handled.
+   */
+  auto myRunner = EventRunner::Create("NowaitRunner001", Mode::NO_WAIT);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  // insert at front
+  string taskName = std::to_string(Random());
+  auto f1 = []() { CommonUtils::CommonUtils::TaskCalledSet(false); };
+  bool postResult =
+      handler->PostTask(f1, taskName, 0, EventQueue::Priority::LOW);
+  EXPECT_TRUE(postResult);
+  // insert at front
+  taskName = std::to_string(Random());
+  auto f2 = []() { CommonUtils::CommonUtils::TaskCalledSet(true); };
+  postResult = handler->PostTask(f2, taskName, 1000, EventQueue::Priority::LOW);
+  EXPECT_TRUE(postResult);
+  myRunner->Run();
+  bool runResult = CommonUtils::TaskCalledGet();
+  EXPECT_FALSE(runResult);
 }

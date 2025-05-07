@@ -19,16 +19,16 @@
 #include <cstdint>
 #include <securec.h>
 
-#include "ui/rs_canvas_drawing_node.h"
 #include "command/rs_canvas_drawing_node_command.h"
 #include "common/rs_obj_geometry.h"
 #include "pipeline/rs_canvas_drawing_render_node.h"
+#include "pipeline/rs_canvas_render_node.h"
 #include "pipeline/rs_node_map.h"
 #include "pipeline/rs_render_thread.h"
 #include "platform/common/rs_log.h"
 #include "transaction/rs_render_service_client.h"
 #include "transaction/rs_transaction_proxy.h"
-#include "pipeline/rs_canvas_render_node.h"
+#include "ui/rs_canvas_drawing_node.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -204,4 +204,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::DoCreateTextureExportRenderNodeInRT(data, size);
     return 0;
 }
-

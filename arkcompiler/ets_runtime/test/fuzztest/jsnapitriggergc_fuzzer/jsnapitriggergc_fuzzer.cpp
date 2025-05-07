@@ -23,33 +23,32 @@ using namespace panda::ecmascript;
 namespace OHOS {
 constexpr size_t DEFAULT_THREAD_COUNT = 3;
 
-void JSNApiTriggerGCFuzztest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    if (size % DEFAULT_THREAD_COUNT == 0) {
-        JSNApi::TRIGGER_GC_TYPE gcType = JSNApi::TRIGGER_GC_TYPE::FULL_GC;
-        JSNApi::TriggerGC(vm, gcType);
-    } else if (size % DEFAULT_THREAD_COUNT == 1) {
-        JSNApi::TRIGGER_GC_TYPE gcType = JSNApi::TRIGGER_GC_TYPE::OLD_GC;
-        JSNApi::TriggerGC(vm, gcType);
-    } else {
-        JSNApi::TRIGGER_GC_TYPE gcType = JSNApi::TRIGGER_GC_TYPE::SEMI_GC;
-        JSNApi::TriggerGC(vm, gcType);
-    }
-    JSNApi::DestroyJSVM(vm);
+void JSNApiTriggerGCFuzztest([[maybe_unused]] const uint8_t *data,
+                             size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  if (size % DEFAULT_THREAD_COUNT == 0) {
+    JSNApi::TRIGGER_GC_TYPE gcType = JSNApi::TRIGGER_GC_TYPE::FULL_GC;
+    JSNApi::TriggerGC(vm, gcType);
+  } else if (size % DEFAULT_THREAD_COUNT == 1) {
+    JSNApi::TRIGGER_GC_TYPE gcType = JSNApi::TRIGGER_GC_TYPE::OLD_GC;
+    JSNApi::TriggerGC(vm, gcType);
+  } else {
+    JSNApi::TRIGGER_GC_TYPE gcType = JSNApi::TRIGGER_GC_TYPE::SEMI_GC;
+    JSNApi::TriggerGC(vm, gcType);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSNApiTriggerGCFuzztest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSNApiTriggerGCFuzztest(data, size);
+  return 0;
 }

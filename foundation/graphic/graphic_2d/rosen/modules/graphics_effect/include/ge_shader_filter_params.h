@@ -16,8 +16,8 @@
 #define GRAPHICS_EFFECT_GE_SHADER_FILTER_PARAMS_H
 
 #include <memory>
-#include <vector>
 #include <utility>
+#include <vector>
 
 #include "utils/matrix.h"
 

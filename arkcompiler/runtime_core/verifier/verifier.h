@@ -95,5 +95,5 @@ private:
     static constexpr size_t DEFAULT_ARGUMENT_NUMBER = 3;
     static constexpr uint32_t FILE_CONTENT_OFFSET = 12U;
 };
-} // namespace panda::verifier
+}  // namespace panda::verifier
 #endif

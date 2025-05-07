@@ -25,11 +25,11 @@ using InnerEvent = OHOS::AppExecFwk::InnerEvent;
 
 class EventHandlerImpl : public EventHandler {
 public:
-    explicit EventHandlerImpl(const std::shared_ptr<EventRunner>& runner);
-    static std::shared_ptr<EventHandlerImpl> GetEventHandler();
-    ~EventHandlerImpl() override;
-    void ProcessEvent(const InnerEvent::Pointer& event) override;
+  explicit EventHandlerImpl(const std::shared_ptr<EventRunner> &runner);
+  static std::shared_ptr<EventHandlerImpl> GetEventHandler();
+  ~EventHandlerImpl() override;
+  void ProcessEvent(const InnerEvent::Pointer &event) override;
 };
-}
+} // namespace OHOS::EventsEmitter
 
 #endif

@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
+#include <gtest/gtest.h>
+
 #include "hdi_screen.h"
 #include "mock_hdi_device_systest.h"
-
-#include <gtest/gtest.h>
 
 using namespace testing;
 using namespace testing::ext;
@@ -61,7 +61,7 @@ namespace {
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiScreenSysTest, TestHdiScreen001, Function | MediumTest| Level3)
+HWTEST_F(HdiScreenSysTest, TestHdiScreen001, Function | MediumTest | Level3)
 {
     ASSERT_EQ(HdiScreenSysTest::hdiScreen_->Init(), true);
 

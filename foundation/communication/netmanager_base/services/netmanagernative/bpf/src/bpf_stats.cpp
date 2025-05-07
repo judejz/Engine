@@ -16,19 +16,19 @@
 #include <net/if.h>
 #include <vector>
 
-#include "bpf_path.h"
 #include "bpf_def.h"
+#include "bpf_path.h"
 #include "bpf_stats.h"
-#include "securec.h"
-#include "netnative_log_wrapper.h"
 #include "net_stats_constants.h"
+#include "netnative_log_wrapper.h"
+#include "securec.h"
 
 namespace OHOS::NetManagerStandard {
 namespace {
 constexpr const char *CELLULAR_IFACE = "rmnet0";
 constexpr const char *WIFI_IFACE = "wlan0";
 const std::string LOOPBACK_IFACE = "lo";
-}
+} // namespace
 int32_t NetsysBpfStats::GetNumberFromStatsValue(uint64_t &stats, StatsType statsType, const stats_value &value)
 {
     switch (statsType) {

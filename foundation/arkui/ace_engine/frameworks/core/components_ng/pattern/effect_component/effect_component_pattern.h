@@ -42,7 +42,7 @@ public:
 
     std::optional<RenderContext::ContextParam> GetContextParam() const override
     {
-        return RenderContext::ContextParam { RenderContext::ContextType::EFFECT};
+        return RenderContext::ContextParam { RenderContext::ContextType::EFFECT };
     }
 
 private:

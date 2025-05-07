@@ -24,7 +24,7 @@ class ISecCompProbe {
 public:
     virtual int32_t GetComponentInfo(int32_t nodeId, std::string& componentInfo) = 0;
 };
-}  // namespace SecurityComponent
-}  // namespace Security
-}  // namespace OHOS
-#endif  // I_ACE_MOCK_SECURITY_COMPONENT_PROPE_H
+} // namespace SecurityComponent
+} // namespace Security
+} // namespace OHOS
+#endif // I_ACE_MOCK_SECURITY_COMPONENT_PROPE_H

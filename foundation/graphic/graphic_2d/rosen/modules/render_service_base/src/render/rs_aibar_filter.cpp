@@ -16,25 +16,24 @@
 
 #include <unordered_map>
 
+#include "ge_render.h"
+#include "ge_visual_effect.h"
+#include "include/core/SkTileMode.h"
+#include "include/effects/SkImageFilters.h"
 #include "src/core/SkOpts.h"
+
 #include "common/rs_common_def.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 #include "property/rs_properties_painter.h"
 #include "render/rs_kawase_blur.h"
-#include "ge_render.h"
-#include "ge_visual_effect.h"
-
-#include "include/effects/SkImageFilters.h"
-#include "include/core/SkTileMode.h"
 
 namespace OHOS {
 namespace Rosen {
 
 const bool KAWASE_BLUR_ENABLED = RSSystemProperties::GetKawaseEnabled();
-RSAIBarFilter::RSAIBarFilter()
-    : RSDrawingFilterOriginal(nullptr)
+RSAIBarFilter::RSAIBarFilter() : RSDrawingFilterOriginal(nullptr)
 {
     type_ = RSFilter::AIBAR;
     hash_ = SkOpts::hash(&type_, sizeof(type_), 0);
@@ -55,12 +54,12 @@ void RSAIBarFilter::DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr
     if (!aiBarFilter) {
         return;
     }
-    aiBarFilter->SetParam(Drawing::GE_FILTER_AI_BAR_LOW, aiBarPara[0]); // 0 low
-    aiBarFilter->SetParam(Drawing::GE_FILTER_AI_BAR_HIGH, aiBarPara[1]); // 1 high
-    aiBarFilter->SetParam(Drawing::GE_FILTER_AI_BAR_THRESHOLD, aiBarPara[2]); // 2 threshold
-    aiBarFilter->SetParam(Drawing::GE_FILTER_AI_BAR_OPACITY, aiBarPara[3]); // 3 opacity
+    aiBarFilter->SetParam(Drawing::GE_FILTER_AI_BAR_LOW, aiBarPara[0]);        // 0 low
+    aiBarFilter->SetParam(Drawing::GE_FILTER_AI_BAR_HIGH, aiBarPara[1]);       // 1 high
+    aiBarFilter->SetParam(Drawing::GE_FILTER_AI_BAR_THRESHOLD, aiBarPara[2]);  // 2 threshold
+    aiBarFilter->SetParam(Drawing::GE_FILTER_AI_BAR_OPACITY, aiBarPara[3]);    // 3 opacity
     aiBarFilter->SetParam(Drawing::GE_FILTER_AI_BAR_SATURATION, aiBarPara[4]); // 4 saturation
-    auto radius = aiBarPara[5];  // 5 blur radius
+    auto radius = aiBarPara[5];                                                // 5 blur radius
     visualEffectContainer->AddToChainedFilter(aiBarFilter);
     auto geRender = std::make_shared<GraphicsEffectEngine::GERender>();
     if (!geRender) {
@@ -72,8 +71,8 @@ void RSAIBarFilter::DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr
             std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_KAWASE_BLUR, Drawing::DrawingPaintType::BRUSH);
         kawaseFilter->SetParam(Drawing::GE_FILTER_KAWASE_BLUR_RADIUS, (int)radius);
         visualEffectContainer->AddToChainedFilter(kawaseFilter);
-        auto outImage = geRender->ApplyImageEffect(canvas, *visualEffectContainer,
-            image, src, src, Drawing::SamplingOptions());
+        auto outImage =
+            geRender->ApplyImageEffect(canvas, *visualEffectContainer, image, src, src, Drawing::SamplingOptions());
         Drawing::Brush brushKawas;
         canvas.AttachBrush(brushKawas);
         canvas.DrawImageRect(*outImage, src, dst, Drawing::SamplingOptions());
@@ -82,11 +81,11 @@ void RSAIBarFilter::DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr
     }
     Drawing::Brush brush;
     Drawing::Filter filter;
-    auto invertedImage = geRender->ApplyImageEffect(canvas, *visualEffectContainer,
-        image, src, src, Drawing::SamplingOptions());
+    auto invertedImage =
+        geRender->ApplyImageEffect(canvas, *visualEffectContainer, image, src, src, Drawing::SamplingOptions());
     auto blurType = KAWASE_BLUR_ENABLED ? Drawing::ImageBlurType::KAWASE : Drawing::ImageBlurType::GAUSS;
-    filter.SetImageFilter(Drawing::ImageFilter::CreateBlurImageFilter(radius, radius, Drawing::TileMode::CLAMP,
-        nullptr, blurType));
+    filter.SetImageFilter(
+        Drawing::ImageFilter::CreateBlurImageFilter(radius, radius, Drawing::TileMode::CLAMP, nullptr, blurType));
     brush.SetFilter(filter);
     canvas.AttachBrush(brush);
     canvas.DrawImageRect(*invertedImage, src, dst, Drawing::SamplingOptions());
@@ -108,7 +107,7 @@ std::vector<float> RSAIBarFilter::GetAiInvertCoef()
 {
     const auto& aiInvertCoef = RSSystemProperties::GetAiInvertCoef();
     if (!IsAiInvertCoefValid(aiInvertCoef)) {
-        static std::vector<float> aiInvertCoefDefault {0.0, 1.0, 0.55, 0.4, 1.6, 45.0};
+        static std::vector<float> aiInvertCoefDefault { 0.0, 1.0, 0.55, 0.4, 1.6, 45.0 };
         return aiInvertCoefDefault;
     }
     return aiInvertCoef;
@@ -116,15 +115,14 @@ std::vector<float> RSAIBarFilter::GetAiInvertCoef()
 
 bool RSAIBarFilter::IsAiInvertCoefValid(const std::vector<float>& aiInvertCoef)
 {
-    return ROSEN_LNE(aiInvertCoef[0], aiInvertCoef[1]) &&
-        ROSEN_GE(aiInvertCoef[0], 0.0) && ROSEN_LE(aiInvertCoef[0], 1.0) && // aiInvertCoef[0] is low
-        ROSEN_GE(aiInvertCoef[1], 0.0) && ROSEN_LE(aiInvertCoef[1], 1.0) && // aiInvertCoef[1] is high
-        ROSEN_GE(aiInvertCoef[2], 0.0) && ROSEN_LE(aiInvertCoef[2], 1.0) && // aiInvertCoef[2] is threshold
-        ROSEN_GE(aiInvertCoef[3], 0.0) && ROSEN_LE(aiInvertCoef[3], 1.0) && // aiInvertCoef[3] is opacity
-        ROSEN_GE(aiInvertCoef[4], 0.0) && ROSEN_LE(aiInvertCoef[4], 2.0) && // aiInvertCoef[4] is saturation <= 2.0
-        ROSEN_GNE(aiInvertCoef[5], 0.0); // aiInvertCoef[5] is filter_radius
+    return ROSEN_LNE(aiInvertCoef[0], aiInvertCoef[1]) && ROSEN_GE(aiInvertCoef[0], 0.0) &&
+           ROSEN_LE(aiInvertCoef[0], 1.0) &&                                   // aiInvertCoef[0] is low
+           ROSEN_GE(aiInvertCoef[1], 0.0) && ROSEN_LE(aiInvertCoef[1], 1.0) && // aiInvertCoef[1] is high
+           ROSEN_GE(aiInvertCoef[2], 0.0) && ROSEN_LE(aiInvertCoef[2], 1.0) && // aiInvertCoef[2] is threshold
+           ROSEN_GE(aiInvertCoef[3], 0.0) && ROSEN_LE(aiInvertCoef[3], 1.0) && // aiInvertCoef[3] is opacity
+           ROSEN_GE(aiInvertCoef[4], 0.0) && ROSEN_LE(aiInvertCoef[4], 2.0) && // aiInvertCoef[4] is saturation <= 2.0
+           ROSEN_GNE(aiInvertCoef[5], 0.0);                                    // aiInvertCoef[5] is filter_radius
 }
-
 
 std::shared_ptr<Drawing::RuntimeShaderBuilder> RSAIBarFilter::MakeBinarizationShader(
     std::shared_ptr<Drawing::ShaderEffect> imageShader)
@@ -164,10 +162,10 @@ std::shared_ptr<Drawing::RuntimeShaderBuilder> RSAIBarFilter::MakeBinarizationSh
     std::shared_ptr<Drawing::RuntimeShaderBuilder> builder =
         std::make_shared<Drawing::RuntimeShaderBuilder>(binarizationShaderEffect_);
     builder->SetChild("imageShader", imageShader);
-    builder->SetUniform("low", aiInvertCoef[0]); // aiInvertCoef[0] is low
-    builder->SetUniform("high", aiInvertCoef[1]); // aiInvertCoef[1] is high
-    builder->SetUniform("threshold", aiInvertCoef[2]); // aiInvertCoef[2] is threshold
-    builder->SetUniform("opacity", aiInvertCoef[3]); // aiInvertCoef[3] is opacity
+    builder->SetUniform("low", aiInvertCoef[0]);        // aiInvertCoef[0] is low
+    builder->SetUniform("high", aiInvertCoef[1]);       // aiInvertCoef[1] is high
+    builder->SetUniform("threshold", aiInvertCoef[2]);  // aiInvertCoef[2] is threshold
+    builder->SetUniform("opacity", aiInvertCoef[3]);    // aiInvertCoef[3] is opacity
     builder->SetUniform("saturation", aiInvertCoef[4]); // aiInvertCoef[4] is saturation
 
     return builder;

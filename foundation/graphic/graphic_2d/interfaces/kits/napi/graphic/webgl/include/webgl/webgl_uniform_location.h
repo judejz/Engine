@@ -54,15 +54,16 @@ public:
         return WebGLObject::GetObjectInstance<WebGLUniformLocation>(env, obj);
     }
 
-    const std::string &GetUniformLocationName() const
+    const std::string& GetUniformLocationName() const
     {
         return name_;
     }
 
-    void SetUniformLocationName(const std::string &name)
+    void SetUniformLocationName(const std::string& name)
     {
         name_ = std::move(name);
     }
+
 private:
     std::string name_ {};
     int location_;

@@ -14,12 +14,13 @@
  */
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_span.h"
-#include "frameworks/bridge/declarative_frontend/jsview/js_container_span.h"
 
 #include <optional>
 #include <sstream>
 #include <string>
 #include <vector>
+
+#include "frameworks/bridge/declarative_frontend/jsview/js_container_span.h"
 #if !defined(PREVIEW) && defined(OHOS_PLATFORM)
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 #endif
@@ -33,9 +34,9 @@
 #include "bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "bridge/declarative_frontend/jsview/js_utils.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
+#include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "bridge/declarative_frontend/jsview/models/span_model_impl.h"
 #include "bridge/declarative_frontend/jsview/models/text_model_impl.h"
-#include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #ifndef NG_BUILD
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #endif
@@ -164,8 +165,7 @@ void JSSpan::SetBaselineOffset(const JSCallbackInfo& info)
         return;
     }
     NG::CalcLength value;
-    if (ConvertFromJSValueNG(info[0], value) &&
-        value.GetDimensionContainsNegative().Unit() != DimensionUnit::PERCENT) {
+    if (ConvertFromJSValueNG(info[0], value) && value.GetDimensionContainsNegative().Unit() != DimensionUnit::PERCENT) {
         SpanModel::GetInstance()->SetBaselineOffset(value.GetDimensionContainsNegative());
         return;
     }

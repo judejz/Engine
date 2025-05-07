@@ -93,5 +93,5 @@ std::string VerticalBlurFilter::GetFragmentShader()
         }
     )SHADER";
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

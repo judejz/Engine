@@ -22,22 +22,28 @@ namespace OHOS {
 namespace Media {
 class IMediaDataSourceImpl : public IMediaDataSource {
 public:
-    IMediaDataSourceImpl(std::string url, Plugin::Seekable seekable);
-    int32_t ReadAt(int64_t pos, uint32_t length, const std::shared_ptr<AVSharedMemory> &mem) override;
-    int32_t ReadAt(uint32_t length, const std::shared_ptr<AVSharedMemory> &mem) override;
-    int32_t ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length, int64_t pos = -1) override;
-    int32_t GetSize(int64_t &size) override;
-private:
-    int ReadDataFromFile();
-    uint32_t GetDataFromSource(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length);
-private:
-    std::string url_;
-    int32_t size_;
-    uint32_t readPos_;
-    std::vector<uint32_t> data_;
-    Plugin::Seekable seekable_;
-};
-}
-}
+  IMediaDataSourceImpl(std::string url, Plugin::Seekable seekable);
+  int32_t ReadAt(int64_t pos, uint32_t length,
+                 const std::shared_ptr<AVSharedMemory> &mem) override;
+  int32_t ReadAt(uint32_t length,
+                 const std::shared_ptr<AVSharedMemory> &mem) override;
+  int32_t ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length,
+                 int64_t pos = -1) override;
+  int32_t GetSize(int64_t &size) override;
 
-#endif //HISTREAMER_MEDIA_DATA_SOURCE_IMPL_H
+private:
+  int ReadDataFromFile();
+  uint32_t GetDataFromSource(const std::shared_ptr<AVSharedMemory> &mem,
+                             uint32_t length);
+
+private:
+  std::string url_;
+  int32_t size_;
+  uint32_t readPos_;
+  std::vector<uint32_t> data_;
+  Plugin::Seekable seekable_;
+};
+} // namespace Media
+} // namespace OHOS
+
+#endif // HISTREAMER_MEDIA_DATA_SOURCE_IMPL_H

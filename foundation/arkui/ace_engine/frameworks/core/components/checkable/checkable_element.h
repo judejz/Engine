@@ -16,10 +16,10 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CHECKABLE_CHECKABLE_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CHECKABLE_CHECKABLE_ELEMENT_H
 
-#include "core/pipeline/base/render_element.h"
-
 #include <list>
 #include <unordered_map>
+
+#include "core/pipeline/base/render_element.h"
 
 namespace OHOS::Ace {
 

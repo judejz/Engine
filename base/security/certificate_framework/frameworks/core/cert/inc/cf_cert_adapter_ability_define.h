@@ -19,11 +19,11 @@
 #include "cf_type.h"
 
 typedef struct {
-    CfBase base;
-    int32_t (*adapterCreate)(const CfEncodingBlob *in, CfBase **object);
-    void (*adapterDestory)(CfBase **object);
-    int32_t (*adapterVerify)(const CfBase *certObj, const CfBlob *pubKey);
-    int32_t (*adapterGetItem)(const CfBase *object, CfItemId id, CfBlob *outBlob);
+  CfBase base;
+  int32_t (*adapterCreate)(const CfEncodingBlob *in, CfBase **object);
+  void (*adapterDestory)(CfBase **object);
+  int32_t (*adapterVerify)(const CfBase *certObj, const CfBlob *pubKey);
+  int32_t (*adapterGetItem)(const CfBase *object, CfItemId id, CfBlob *outBlob);
 } CfCertAdapterAbilityFunc;
 
 #endif /* CF_CERT_ADAPTER_ABILITY_DEFINE_H */

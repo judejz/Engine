@@ -22,8 +22,8 @@ namespace OHOS {
 namespace AAFwk {
 class DataAbilityObserverStub : public IDataAbilityObserver {
 public:
-    DataAbilityObserverStub();
-    virtual ~DataAbilityObserverStub();
+  DataAbilityObserverStub();
+  virtual ~DataAbilityObserverStub();
 };
 } // namespace AAFwk
 } // namespace OHOS

@@ -22,15 +22,15 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-bool IsDigit(const std::string &character);
-bool IsSpaceChar(const std::string &character);
-bool IsWhiteSpace(const std::string &character);
-bool IsRTLCharacter(const std::string &character);
-bool IsIdeoGraphic(const std::string &character);
-bool IsLetter(const std::string &character);
-bool IsLowerCase(const std::string &character);
-bool IsUpperCase(const std::string &character);
-std::string GetType(const std::string &character);
+bool IsDigit(const std::string& character);
+bool IsSpaceChar(const std::string& character);
+bool IsWhiteSpace(const std::string& character);
+bool IsRTLCharacter(const std::string& character);
+bool IsIdeoGraphic(const std::string& character);
+bool IsLetter(const std::string& character);
+bool IsLowerCase(const std::string& character);
+bool IsUpperCase(const std::string& character);
+std::string GetType(const std::string& character);
 } // namespace I18n
 } // namespace Global
 } // namespace OHOS

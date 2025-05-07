@@ -16,77 +16,77 @@
 #include "aarch64_dce.h"
 #include "aarch64_operand.h"
 namespace maplebe {
-bool AArch64Dce::RemoveUnuseDef(VRegVersion &defVersion)
-{
-    /* delete defs which have no uses */
-    if (defVersion.GetAllUseInsns().empty()) {
-        DUInsnInfo *defInsnInfo = defVersion.GetDefInsnInfo();
-        if (defInsnInfo == nullptr) {
-            return false;
-        }
-        CHECK_FATAL(defInsnInfo->GetInsn() != nullptr, "Get def insn failed");
-        Insn *defInsn = defInsnInfo->GetInsn();
-        /* have not support asm/neon opt yet */
-        if (defInsn->GetMachineOpcode() == MOP_asm || defInsn->IsVectorOp() || defInsn->IsAtomic()) {
-            return false;
-        }
-        std::set<uint32> defRegs = defInsn->GetDefRegs();
-        if (defRegs.size() != 1) {
-            return false;
-        }
-        uint32 bothDUIdx = defInsn->GetBothDefUseOpnd();
-        if (!(bothDUIdx != kInsnMaxOpnd && defInsnInfo->GetOperands().count(bothDUIdx))) {
-            defInsn->GetBB()->RemoveInsn(*defInsn);
-            if (defInsn->IsPhi()) {
-                defInsn->GetBB()->RemovePhiInsn(defVersion.GetOriginalRegNO());
-            }
-            defVersion.MarkDeleted();
-            uint32 opndNum = defInsn->GetOperandSize();
-            for (uint32 i = opndNum; i > 0; --i) {
-                Operand &opnd = defInsn->GetOperand(i - 1);
-                A64DeleteRegUseVisitor deleteUseRegVisitor(*GetSSAInfo(), defInsn->GetId());
-                opnd.Accept(deleteUseRegVisitor);
-            }
-            return true;
-        }
+bool AArch64Dce::RemoveUnuseDef(VRegVersion &defVersion) {
+  /* delete defs which have no uses */
+  if (defVersion.GetAllUseInsns().empty()) {
+    DUInsnInfo *defInsnInfo = defVersion.GetDefInsnInfo();
+    if (defInsnInfo == nullptr) {
+      return false;
     }
-    return false;
+    CHECK_FATAL(defInsnInfo->GetInsn() != nullptr, "Get def insn failed");
+    Insn *defInsn = defInsnInfo->GetInsn();
+    /* have not support asm/neon opt yet */
+    if (defInsn->GetMachineOpcode() == MOP_asm || defInsn->IsVectorOp() ||
+        defInsn->IsAtomic()) {
+      return false;
+    }
+    std::set<uint32> defRegs = defInsn->GetDefRegs();
+    if (defRegs.size() != 1) {
+      return false;
+    }
+    uint32 bothDUIdx = defInsn->GetBothDefUseOpnd();
+    if (!(bothDUIdx != kInsnMaxOpnd &&
+          defInsnInfo->GetOperands().count(bothDUIdx))) {
+      defInsn->GetBB()->RemoveInsn(*defInsn);
+      if (defInsn->IsPhi()) {
+        defInsn->GetBB()->RemovePhiInsn(defVersion.GetOriginalRegNO());
+      }
+      defVersion.MarkDeleted();
+      uint32 opndNum = defInsn->GetOperandSize();
+      for (uint32 i = opndNum; i > 0; --i) {
+        Operand &opnd = defInsn->GetOperand(i - 1);
+        A64DeleteRegUseVisitor deleteUseRegVisitor(*GetSSAInfo(),
+                                                   defInsn->GetId());
+        opnd.Accept(deleteUseRegVisitor);
+      }
+      return true;
+    }
+  }
+  return false;
 }
 
-void A64DeleteRegUseVisitor::Visit(RegOperand *v)
-{
-    if (v->IsSSAForm()) {
-        VRegVersion *regVersion = GetSSAInfo()->FindSSAVersion(v->GetRegisterNumber());
-        DEBUG_ASSERT(regVersion != nullptr, "nullptr check");
-        MapleUnorderedMap<uint32, DUInsnInfo *> &useInfos = regVersion->GetAllUseInsns();
-        auto it = useInfos.find(deleteInsnId);
-        if (it != useInfos.end()) {
-            useInfos.erase(it);
-        }
+void A64DeleteRegUseVisitor::Visit(RegOperand *v) {
+  if (v->IsSSAForm()) {
+    VRegVersion *regVersion =
+        GetSSAInfo()->FindSSAVersion(v->GetRegisterNumber());
+    DEBUG_ASSERT(regVersion != nullptr, "nullptr check");
+    MapleUnorderedMap<uint32, DUInsnInfo *> &useInfos =
+        regVersion->GetAllUseInsns();
+    auto it = useInfos.find(deleteInsnId);
+    if (it != useInfos.end()) {
+      useInfos.erase(it);
     }
+  }
 }
-void A64DeleteRegUseVisitor::Visit(ListOperand *v)
-{
-    for (auto *regOpnd : v->GetOperands()) {
-        Visit(regOpnd);
-    }
+void A64DeleteRegUseVisitor::Visit(ListOperand *v) {
+  for (auto *regOpnd : v->GetOperands()) {
+    Visit(regOpnd);
+  }
 }
-void A64DeleteRegUseVisitor::Visit(MemOperand *a64MemOpnd)
-{
-    RegOperand *baseRegOpnd = a64MemOpnd->GetBaseRegister();
-    RegOperand *indexRegOpnd = a64MemOpnd->GetIndexRegister();
-    if (baseRegOpnd != nullptr && baseRegOpnd->IsSSAForm()) {
-        Visit(baseRegOpnd);
-    }
-    if (indexRegOpnd != nullptr && indexRegOpnd->IsSSAForm()) {
-        Visit(indexRegOpnd);
-    }
+void A64DeleteRegUseVisitor::Visit(MemOperand *a64MemOpnd) {
+  RegOperand *baseRegOpnd = a64MemOpnd->GetBaseRegister();
+  RegOperand *indexRegOpnd = a64MemOpnd->GetIndexRegister();
+  if (baseRegOpnd != nullptr && baseRegOpnd->IsSSAForm()) {
+    Visit(baseRegOpnd);
+  }
+  if (indexRegOpnd != nullptr && indexRegOpnd->IsSSAForm()) {
+    Visit(indexRegOpnd);
+  }
 }
 
-void A64DeleteRegUseVisitor::Visit(PhiOperand *v)
-{
-    for (auto phiOpndIt : v->GetOperands()) {
-        Visit(phiOpndIt.second);
-    }
+void A64DeleteRegUseVisitor::Visit(PhiOperand *v) {
+  for (auto phiOpndIt : v->GetOperands()) {
+    Visit(phiOpndIt.second);
+  }
 }
-}  // namespace maplebe
+} // namespace maplebe

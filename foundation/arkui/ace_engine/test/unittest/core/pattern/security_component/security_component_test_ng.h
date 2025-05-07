@@ -24,16 +24,16 @@
 #include "gtest/gtest.h"
 
 namespace OHOS::Ace::NG {
-    constexpr float DEFAULT_BUTTON_SIZE = 20.0f;
+constexpr float DEFAULT_BUTTON_SIZE = 20.0f;
 class SecurityComponentModelTestNg : public testing::Test {
 public:
     static void SetUpTestCase();
     static void TearDownTestCase();
+
 protected:
-    static RefPtr<FrameNode> CreateSecurityComponent(int32_t text, int32_t icon,
-        int32_t backgroundType, std::string type);
-    static void CreateSecurityComponentNotFinish(int32_t text, int32_t icon,
-        int32_t backgroundType, std::string type);
+    static RefPtr<FrameNode> CreateSecurityComponent(
+        int32_t text, int32_t icon, int32_t backgroundType, std::string type);
+    static void CreateSecurityComponentNotFinish(int32_t text, int32_t icon, int32_t backgroundType, std::string type);
     static RefPtr<LayoutWrapperNode> CreateLayoutWrapper(RefPtr<FrameNode>& node);
     static RefPtr<LayoutWrapperNode> CreateSecurityComponentLayoutWrapper(RefPtr<FrameNode>& node);
     static void CheckSecurityComponentDefaultProp(RefPtr<FrameNode>& node);

@@ -18,182 +18,168 @@
 #include "log_print.h"
 #include "store_util.h"
 namespace OHOS::DistributedKv {
-StoreResultSet::StoreResultSet(DBResultSet *impl, std::shared_ptr<DBStore> dbStore, const Convertor &convert)
-    : impl_(impl), dbStore_(std::move(dbStore)), convert_(convert)
-{
+StoreResultSet::StoreResultSet(DBResultSet *impl,
+                               std::shared_ptr<DBStore> dbStore,
+                               const Convertor &convert)
+    : impl_(impl), dbStore_(std::move(dbStore)), convert_(convert) {}
+
+StoreResultSet::~StoreResultSet() {
+  if (impl_ != nullptr && dbStore_ != nullptr) {
+    dbStore_->CloseResultSet(impl_);
+    impl_ = nullptr;
+  }
 }
 
-StoreResultSet::~StoreResultSet()
-{
-    if (impl_ != nullptr && dbStore_ != nullptr) {
-        dbStore_->CloseResultSet(impl_);
-        impl_ = nullptr;
-    }
+int StoreResultSet::GetCount() const {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return INVALID_COUNT;
+  }
+
+  return impl_->GetCount();
 }
 
-int StoreResultSet::GetCount() const
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return INVALID_COUNT;
-    }
+int StoreResultSet::GetPosition() const {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return INVALID_POSITION;
+  }
 
-    return impl_->GetCount();
+  return impl_->GetPosition();
 }
 
-int StoreResultSet::GetPosition() const
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return INVALID_POSITION;
-    }
+bool StoreResultSet::MoveToFirst() {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return false;
+  }
 
-    return impl_->GetPosition();
+  return impl_->MoveToFirst();
+}
+bool StoreResultSet::MoveToLast() {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return false;
+  }
+
+  return impl_->MoveToLast();
 }
 
-bool StoreResultSet::MoveToFirst()
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return false;
-    }
+bool StoreResultSet::MoveToNext() {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return false;
+  }
 
-    return impl_->MoveToFirst();
-}
-bool StoreResultSet::MoveToLast()
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return false;
-    }
-
-    return impl_->MoveToLast();
+  return impl_->MoveToNext();
 }
 
-bool StoreResultSet::MoveToNext()
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return false;
-    }
+bool StoreResultSet::MoveToPrevious() {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return false;
+  }
 
-    return impl_->MoveToNext();
+  return impl_->MoveToPrevious();
 }
 
-bool StoreResultSet::MoveToPrevious()
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return false;
-    }
+bool StoreResultSet::Move(int offset) {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return false;
+  }
 
-    return impl_->MoveToPrevious();
+  return impl_->Move(offset);
 }
 
-bool StoreResultSet::Move(int offset)
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return false;
-    }
+bool StoreResultSet::MoveToPosition(int position) {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return false;
+  }
 
-    return impl_->Move(offset);
+  return impl_->MoveToPosition(position);
 }
 
-bool StoreResultSet::MoveToPosition(int position)
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return false;
-    }
+bool StoreResultSet::IsFirst() const {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return false;
+  }
 
-    return impl_->MoveToPosition(position);
+  return impl_->IsFirst();
+}
+bool StoreResultSet::IsLast() const {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return false;
+  }
+
+  return impl_->IsLast();
 }
 
-bool StoreResultSet::IsFirst() const
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return false;
-    }
+bool StoreResultSet::IsBeforeFirst() const {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return false;
+  }
 
-    return impl_->IsFirst();
-}
-bool StoreResultSet::IsLast() const
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return false;
-    }
-
-    return impl_->IsLast();
+  return impl_->IsBeforeFirst();
 }
 
-bool StoreResultSet::IsBeforeFirst() const
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return false;
-    }
+bool StoreResultSet::IsAfterLast() const {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return false;
+  }
 
-    return impl_->IsBeforeFirst();
+  return impl_->IsAfterLast();
 }
 
-bool StoreResultSet::IsAfterLast() const
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return false;
-    }
+Status StoreResultSet::GetEntry(Entry &entry) const {
+  std::shared_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr) {
+    ZLOGW("already closed");
+    return ALREADY_CLOSED;
+  }
 
-    return impl_->IsAfterLast();
-}
-
-Status StoreResultSet::GetEntry(Entry &entry) const
-{
-    std::shared_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr) {
-        ZLOGW("already closed");
-        return ALREADY_CLOSED;
-    }
-
-    DBEntry dbEntry;
-    auto dbStatus = impl_->GetEntry(dbEntry);
-    auto status = StoreUtil::ConvertStatus(dbStatus);
-    if (status != SUCCESS) {
-        ZLOGE("failed! status:%{public}d, position:%{public}d", status, impl_->GetPosition());
-        return status;
-    }
-    std::string deviceId;
-    entry.key = convert_.ToKey(std::move(dbEntry.key), deviceId);
-    entry.value = std::move(dbEntry.value);
-    return SUCCESS;
-}
-
-Status StoreResultSet::Close()
-{
-    std::unique_lock<decltype(mutex_)> lock(mutex_);
-    if (impl_ == nullptr || dbStore_ == nullptr) {
-        return SUCCESS;
-    }
-    auto dbStatus = dbStore_->CloseResultSet(impl_);
-    auto status = StoreUtil::ConvertStatus(dbStatus);
-    if (status == SUCCESS) {
-        impl_ = nullptr;
-        dbStore_ = nullptr;
-    }
+  DBEntry dbEntry;
+  auto dbStatus = impl_->GetEntry(dbEntry);
+  auto status = StoreUtil::ConvertStatus(dbStatus);
+  if (status != SUCCESS) {
+    ZLOGE("failed! status:%{public}d, position:%{public}d", status,
+          impl_->GetPosition());
     return status;
+  }
+  std::string deviceId;
+  entry.key = convert_.ToKey(std::move(dbEntry.key), deviceId);
+  entry.value = std::move(dbEntry.value);
+  return SUCCESS;
+}
+
+Status StoreResultSet::Close() {
+  std::unique_lock<decltype(mutex_)> lock(mutex_);
+  if (impl_ == nullptr || dbStore_ == nullptr) {
+    return SUCCESS;
+  }
+  auto dbStatus = dbStore_->CloseResultSet(impl_);
+  auto status = StoreUtil::ConvertStatus(dbStatus);
+  if (status == SUCCESS) {
+    impl_ = nullptr;
+    dbStore_ = nullptr;
+  }
+  return status;
 }
 } // namespace OHOS::DistributedKv

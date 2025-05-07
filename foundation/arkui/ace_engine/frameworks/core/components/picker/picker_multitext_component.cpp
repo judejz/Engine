@@ -57,8 +57,8 @@ void PickerMultiTextComponent::OnColumnsBuilding()
     }
 }
 
-std::string PickerMultiTextComponent::GetSelectedObject(bool isColumnChange,
-    const std::string& changeColumnTag, int32_t status) const
+std::string PickerMultiTextComponent::GetSelectedObject(
+    bool isColumnChange, const std::string& changeColumnTag, int32_t status) const
 {
     auto container = Container::Current();
     if (!container) {
@@ -76,11 +76,11 @@ std::string PickerMultiTextComponent::GetSelectedObject(bool isColumnChange,
             return "";
         }
         if (context->GetIsDeclarative()) {
-            return std::string("{\"column\":") + changeColumnTag + ",\"value\":" + "\"" +
-                column->GetCurrentText() + "\"" + ",\"index\":" + std::to_string(column->GetCurrentIndex()) + "}";
+            return std::string("{\"column\":") + changeColumnTag + ",\"value\":" + "\"" + column->GetCurrentText() +
+                   "\"" + ",\"index\":" + std::to_string(column->GetCurrentIndex()) + "}";
         } else {
-            return std::string("{\"column\":") + changeColumnTag + ",\"newValue\":" + "\"" +
-                column->GetCurrentText() + "\"" + ",\"newSelected\":" + std::to_string(column->GetCurrentIndex()) + "}";
+            return std::string("{\"column\":") + changeColumnTag + ",\"newValue\":" + "\"" + column->GetCurrentText() +
+                   "\"" + ",\"newSelected\":" + std::to_string(column->GetCurrentIndex()) + "}";
         }
     }
 
@@ -129,8 +129,8 @@ void PickerMultiTextComponent::OnSelectedSaving()
     }
 }
 
-void PickerMultiTextComponent::OnDataLinking(const std::string& tag, bool isAdd, uint32_t index,
-    std::vector<std::string>& resultTags)
+void PickerMultiTextComponent::OnDataLinking(
+    const std::string& tag, bool isAdd, uint32_t index, std::vector<std::string>& resultTags)
 {
     for (uint32_t val = 0; val < columnCount_; ++val) {
         resultTags.emplace_back(std::to_string(val));
@@ -228,8 +228,8 @@ bool PickerMultiTextComponent::IsEqualRange(const std::vector<std::vector<std::s
     return true;
 }
 
-bool PickerMultiTextComponent::IsEqualStrings(const std::vector<std::string>& first,
-    const std::vector<std::string>& second) const
+bool PickerMultiTextComponent::IsEqualStrings(
+    const std::vector<std::string>& first, const std::vector<std::string>& second) const
 {
     if (first.size() != second.size()) {
         return false;

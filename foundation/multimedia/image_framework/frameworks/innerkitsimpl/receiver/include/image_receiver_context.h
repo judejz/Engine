@@ -16,95 +16,53 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_RECEIVER_INCLUDE_IMAGE_RECEIVER_CONTEXT_H
 #define FRAMEWORKS_INNERKITSIMPL_RECEIVER_INCLUDE_IMAGE_RECEIVER_CONTEXT_H
 
-#include <surface.h>
-#include <list>
 #include "iconsumer_surface.h"
+#include <list>
+#include <surface.h>
 
 namespace OHOS {
 namespace Media {
 class ImageReceiverContext {
 public:
-    ImageReceiverContext() {
-    }
-    ~ImageReceiverContext()
-    {
-        currentBuffer_ = nullptr;
-    };
-    OHOS::sptr<OHOS::SurfaceBuffer> currentBuffer_;
-    static std::shared_ptr<ImageReceiverContext> CreateImageReceiverContext();
-    void SetReceiverBufferConsumer(sptr<IConsumerSurface> &consumer)
-    {
-        receiverConsumerSurface_ = consumer;
-    }
-    sptr<IConsumerSurface> GetReceiverBufferConsumer()
-    {
-        return receiverConsumerSurface_;
-    }
-    void SetReceiverBufferProducer(sptr<Surface> &producer)
-    {
-        receiverProducerSurface_ = producer;
-    }
-    sptr<Surface> GetReceiverBufferProducer()
-    {
-        return receiverProducerSurface_;
-    }
-    void SetWidth(int32_t width)
-    {
-        width_ = width;
-    }
-    int32_t GetWidth() const
-    {
-        return width_;
-    }
-    void SetHeight(int32_t height)
-    {
-        height_ = height;
-    }
-    int32_t GetHeight() const
-    {
-        return height_;
-    }
-    void SetFormat(int32_t format)
-    {
-        format_ = format;
-    }
-    int32_t GetFormat() const
-    {
-        return format_;
-    }
-    void SetCapicity(int32_t capicity)
-    {
-        capicity_ = capicity;
-    }
-    int32_t GetCapicity() const
-    {
-        return capicity_;
-    }
-    void SetReceiverKey(std::string receiverKey)
-    {
-        receiverKey_ = receiverKey;
-    }
-    std::string GetReceiverKey() const
-    {
-        return receiverKey_;
-    }
-    OHOS::sptr<OHOS::SurfaceBuffer> GetCurrentBuffer() const
-    {
-        return currentBuffer_;
-    }
-    void SetCurrentBuffer(OHOS::sptr<OHOS::SurfaceBuffer> currentBuffer)
-    {
-        currentBuffer_ = currentBuffer;
-    }
+  ImageReceiverContext() {}
+  ~ImageReceiverContext() { currentBuffer_ = nullptr; };
+  OHOS::sptr<OHOS::SurfaceBuffer> currentBuffer_;
+  static std::shared_ptr<ImageReceiverContext> CreateImageReceiverContext();
+  void SetReceiverBufferConsumer(sptr<IConsumerSurface> &consumer) {
+    receiverConsumerSurface_ = consumer;
+  }
+  sptr<IConsumerSurface> GetReceiverBufferConsumer() {
+    return receiverConsumerSurface_;
+  }
+  void SetReceiverBufferProducer(sptr<Surface> &producer) {
+    receiverProducerSurface_ = producer;
+  }
+  sptr<Surface> GetReceiverBufferProducer() { return receiverProducerSurface_; }
+  void SetWidth(int32_t width) { width_ = width; }
+  int32_t GetWidth() const { return width_; }
+  void SetHeight(int32_t height) { height_ = height; }
+  int32_t GetHeight() const { return height_; }
+  void SetFormat(int32_t format) { format_ = format; }
+  int32_t GetFormat() const { return format_; }
+  void SetCapicity(int32_t capicity) { capicity_ = capicity; }
+  int32_t GetCapicity() const { return capicity_; }
+  void SetReceiverKey(std::string receiverKey) { receiverKey_ = receiverKey; }
+  std::string GetReceiverKey() const { return receiverKey_; }
+  OHOS::sptr<OHOS::SurfaceBuffer> GetCurrentBuffer() const {
+    return currentBuffer_;
+  }
+  void SetCurrentBuffer(OHOS::sptr<OHOS::SurfaceBuffer> currentBuffer) {
+    currentBuffer_ = currentBuffer;
+  }
 
 private:
-    OHOS::sptr<IConsumerSurface> receiverConsumerSurface_;
-    OHOS::sptr<Surface> receiverProducerSurface_;
-    int32_t width_;
-    int32_t height_;
-    int32_t format_;
-    int32_t capicity_;
-    std::string receiverKey_;
+  OHOS::sptr<IConsumerSurface> receiverConsumerSurface_;
+  OHOS::sptr<Surface> receiverProducerSurface_;
+  int32_t width_;
+  int32_t height_;
+  int32_t format_;
+  int32_t capicity_;
+  std::string receiverKey_;
 };
 } // namespace Media
 } // namespace OHOS

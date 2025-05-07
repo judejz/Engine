@@ -100,8 +100,7 @@ void RenderRefresh::Update(const RefPtr<Component>& component)
     frictionRatio_ = refresh->GetFriction() * PERCENT;
     isRefresh_ = refresh->GetIsRefresh();
     if (!refresh->GetChangeEvent().IsEmpty()) {
-        changeEvent_ =
-            AceAsyncEvent<void(const std::string&)>::Create(refresh->GetChangeEvent(), context_);
+        changeEvent_ = AceAsyncEvent<void(const std::string&)>::Create(refresh->GetChangeEvent(), context_);
     }
 
     loadingComponent_->SetProgressColor(progressColor_);

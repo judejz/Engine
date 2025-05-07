@@ -21,52 +21,42 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 namespace panda::es2panda::ir {
 
 class UpdateExpression : public Expression {
 public:
-    explicit UpdateExpression(Expression *argument, lexer::TokenType updateOperator, bool isPrefix)
-        : Expression(AstNodeType::UPDATE_EXPRESSION),
-          argument_(argument),
-          operator_(updateOperator),
-          prefix_(isPrefix)
-    {
-        ASSERT(updateOperator == lexer::TokenType::PUNCTUATOR_PLUS_PLUS ||
-               updateOperator == lexer::TokenType::PUNCTUATOR_MINUS_MINUS);
-    }
+  explicit UpdateExpression(Expression *argument,
+                            lexer::TokenType updateOperator, bool isPrefix)
+      : Expression(AstNodeType::UPDATE_EXPRESSION), argument_(argument),
+        operator_(updateOperator), prefix_(isPrefix) {
+    ASSERT(updateOperator == lexer::TokenType::PUNCTUATOR_PLUS_PLUS ||
+           updateOperator == lexer::TokenType::PUNCTUATOR_MINUS_MINUS);
+  }
 
-    lexer::TokenType OperatorType() const
-    {
-        return operator_;
-    }
+  lexer::TokenType OperatorType() const { return operator_; }
 
-    const Expression *Argument() const
-    {
-        return argument_;
-    }
+  const Expression *Argument() const { return argument_; }
 
-    bool IsPrefix() const
-    {
-        return prefix_;
-    }
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  bool IsPrefix() const { return prefix_; }
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *argument_;
-    lexer::TokenType operator_;
-    bool prefix_;
+  Expression *argument_;
+  lexer::TokenType operator_;
+  bool prefix_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

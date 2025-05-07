@@ -14,15 +14,16 @@
  */
 
 #include "gtest/gtest.h"
+#include "rs_test_util.h"
+
 #include "common/rs_singleton.h"
 #include "pipeline/parallel_render/rs_sub_thread_manager.h"
 #include "pipeline/round_corner_display/rs_message_bus.h"
-#include "pipeline/round_corner_display/rs_round_corner_display.h"
-#include "pipeline/round_corner_display/rs_round_corner_config.h"
-#include "pipeline/round_corner_display/rs_rcd_surface_render_node.h"
 #include "pipeline/round_corner_display/rs_rcd_render_visitor.h"
+#include "pipeline/round_corner_display/rs_rcd_surface_render_node.h"
+#include "pipeline/round_corner_display/rs_round_corner_config.h"
+#include "pipeline/round_corner_display/rs_round_corner_display.h"
 #include "pipeline/rs_display_render_node.h"
-#include "rs_test_util.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -87,11 +88,7 @@ HWTEST_F(RSRoundCornerDisplayTest, UpdateParameterTest, TestSize.Level1)
     uint32_t height = 2772;
     rcdInstance.UpdateDisplayParameter(width, height);
 
-    std::map<std::string, bool> updateFlag = {
-        {"display", true},
-        {"notch", true},
-        {"orientation", true}
-    };
+    std::map<std::string, bool> updateFlag = { { "display", true }, { "notch", true }, { "orientation", true } };
     rcdInstance.UpdateParameter(updateFlag);
 }
 
@@ -216,11 +213,7 @@ HWTEST_F(RSRoundCornerDisplayTest, RunHardwareTask, TestSize.Level1)
 {
     auto& rcdInstance = RSSingleton<RoundCornerDisplay>::GetInstance();
     rcdInstance.Init();
-    rcdInstance.RunHardwareTask(
-        []() {
-            std::cout << "do RSRoundCornerDisplayTest.RunHardwareTask" << std::endl;
-        }
-    );
+    rcdInstance.RunHardwareTask([]() { std::cout << "do RSRoundCornerDisplayTest.RunHardwareTask" << std::endl; });
 }
 
 rs_rcd::ROGSetting* GetRogFromLcdModel(rs_rcd::LCDModel* lcdModel, int& width, int& height)
@@ -301,7 +294,6 @@ HWTEST_F(RSRoundCornerDisplayTest, ProcessRcdSurfaceRenderNode1, TestSize.Level1
     visitor->ProcessRcdSurfaceRenderNode(*bottomSurfaceNode, hardInfo.bottomLayer, true);
 }
 
-
 /*
  * @tc.name: ProcessRcdSurfaceRenderNode2
  * @tc.desc: Test ProcessRcdSurfaceRenderNode2
@@ -357,7 +349,6 @@ HWTEST_F(RSRoundCornerDisplayTest, ProcessRcdSurfaceRenderNode2, TestSize.Level1
     visitor->ProcessRcdSurfaceRenderNode(*bottomSurfaceNode, hardInfo.bottomLayer, false);
 }
 
-
 /*
  * @tc.name: ConsumeAndUpdateBufferTest
  * @tc.desc: Test RSRoundCornerDisplayTest.ConsumeAndUpdateBufferTest
@@ -383,18 +374,16 @@ struct TestMsgBus {
     template<typename T1, typename T2>
     void TestFunc2(T1 a, T2 b)
     {
-        std::cout << "TestMsg Bus Func2:" <<
-            sizeof(T1) << "," << &a << std::endl <<
-            sizeof(T2) << "," << &b << std::endl;
+        std::cout << "TestMsg Bus Func2:" << sizeof(T1) << "," << &a << std::endl
+                  << sizeof(T2) << "," << &b << std::endl;
     }
 
     template<typename T1, typename T2, typename T3>
     void TestFunc3(T1 a, T2 b, T3 c)
     {
-        std::cout << "TestMsg Bus Func3:" <<
-            sizeof(T1) << "," << &a << std::endl <<
-            sizeof(T2) << "," << &b << std::endl <<
-            sizeof(T3) << "," << &c << std::endl;
+        std::cout << "TestMsg Bus Func3:" << sizeof(T1) << "," << &a << std::endl
+                  << sizeof(T2) << "," << &b << std::endl
+                  << sizeof(T3) << "," << &c << std::endl;
     }
 };
 
@@ -608,7 +597,7 @@ HWTEST_F(RSRoundCornerDisplayTest, RoundCornerLayer, TestSize.Level1)
 {
     rs_rcd::RoundCornerLayer cfg;
     xmlNodePtr xmlptr = nullptr;
-    cfg.ReadXmlNode(xmlptr, {"a", "b"});
+    cfg.ReadXmlNode(xmlptr, { "a", "b" });
 }
 
 /*
@@ -673,8 +662,7 @@ HWTEST_F(RSRoundCornerDisplayTest, RcdExtInfo, TestSize.Level1)
  */
 HWTEST_F(RSRoundCornerDisplayTest, RSRcdSurfaceRenderNode, TestSize.Level1)
 {
-    for (int i = 0; i < 2; i++)
-    {
+    for (int i = 0; i < 2; i++) {
         RSRcdSurfaceRenderNode rcdRenderNode(0, static_cast<RCDSurfaceType>(i));
         rcdRenderNode.ClearBufferCache();
         rcdRenderNode.ResetCurrFrameState();
@@ -709,4 +697,4 @@ HWTEST_F(RSRoundCornerDisplayTest, RSRcdSurfaceRenderNode, TestSize.Level1)
     }
 }
 
-}
+} // namespace OHOS::Rosen

@@ -22,33 +22,34 @@
 namespace maplebe {
 class RATimerManager {
 public:
-    RATimerManager(const RATimerManager&) = delete;
-    RATimerManager& operator=(const RATimerManager&) = delete;
+  RATimerManager(const RATimerManager &) = delete;
+  RATimerManager &operator=(const RATimerManager &) = delete;
 
-    static MPLTimerManager &GetInstance()
-    {
-        static RATimerManager raTimerM{};
-        return raTimerM.timerM;
-    }
+  static MPLTimerManager &GetInstance() {
+    static RATimerManager raTimerM{};
+    return raTimerM.timerM;
+  }
 
-    void PrintAllTimerAndClear(const std::string &funcName)
-    {
-        LogInfo::MapleLogger() << "Func[" << funcName << "] Reg Alloc Time:\n";
-        LogInfo::MapleLogger() << timerM.ConvertAllTimer2Str() << std::endl;
-        timerM.Clear();
-    }
+  void PrintAllTimerAndClear(const std::string &funcName) {
+    LogInfo::MapleLogger() << "Func[" << funcName << "] Reg Alloc Time:\n";
+    LogInfo::MapleLogger() << timerM.ConvertAllTimer2Str() << std::endl;
+    timerM.Clear();
+  }
+
 private:
-    RATimerManager() = default;
-    ~RATimerManager() = default;
+  RATimerManager() = default;
+  ~RATimerManager() = default;
 
-    MPLTimerManager timerM;
+  MPLTimerManager timerM;
 };
 
 // RA time statistics marco. If defined, RA time consumed will print.
 #ifdef REG_ALLOC_TIME_STATISTICS
-#define RA_TIMER_REGISTER(timerName, str) MPLTimerRegister timerName##Timer(RATimerManager::GetInstance(), str)
+#define RA_TIMER_REGISTER(timerName, str)                                      \
+  MPLTimerRegister timerName##Timer(RATimerManager::GetInstance(), str)
 #define RA_TIMER_STOP(timerName) timerName##Timer.Stop()
-#define RA_TIMER_PRINT(funcName) RATimerManager::GetInstance().PrintAllTimerAndClear(funcName)
+#define RA_TIMER_PRINT(funcName)                                               \
+  RATimerManager::GetInstance().PrintAllTimerAndClear(funcName)
 #else
 #define RA_TIMER_REGISTER(name, str)
 #define RA_TIMER_STOP(name)
@@ -57,34 +58,26 @@ private:
 
 class RegAllocator {
 public:
-    RegAllocator(CGFunc &tempCGFunc, MemPool &memPool)
-        : cgFunc(&tempCGFunc),
-          memPool(&memPool),
-          alloc(&memPool),
-          regInfo(tempCGFunc.GetTargetRegInfo())
-    {
-        regInfo->Init();
-    }
+  RegAllocator(CGFunc &tempCGFunc, MemPool &memPool)
+      : cgFunc(&tempCGFunc), memPool(&memPool), alloc(&memPool),
+        regInfo(tempCGFunc.GetTargetRegInfo()) {
+    regInfo->Init();
+  }
 
-    virtual ~RegAllocator() = default;
+  virtual ~RegAllocator() = default;
 
-    virtual bool AllocateRegisters() = 0;
+  virtual bool AllocateRegisters() = 0;
 
-    virtual std::string PhaseName() const
-    {
-        return "regalloc";
-    }
+  virtual std::string PhaseName() const { return "regalloc"; }
 
-    void SetNeedDump(bool dump)
-    {
-        needDump = dump;
-    }
+  void SetNeedDump(bool dump) { needDump = dump; }
+
 protected:
-    CGFunc *cgFunc = nullptr;
-    MemPool *memPool = nullptr;
-    MapleAllocator alloc;
-    RegisterInfo *regInfo = nullptr;
-    bool needDump = false;
+  CGFunc *cgFunc = nullptr;
+  MemPool *memPool = nullptr;
+  MapleAllocator alloc;
+  RegisterInfo *regInfo = nullptr;
+  bool needDump = false;
 };
 
 MAPLE_FUNC_PHASE_DECLARE_BEGIN(CgRegAlloc, CGFunc)

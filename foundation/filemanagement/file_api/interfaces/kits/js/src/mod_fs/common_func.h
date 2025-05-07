@@ -58,18 +58,18 @@ const double NS = 1e9;
 const double MS = 1e3;
 
 struct FileInfo {
-    bool isPath = false;
-    std::unique_ptr<char[]> path = { nullptr };
-    std::unique_ptr<DistributedFS::FDGuard> fdg = { nullptr };
+  bool isPath = false;
+  std::unique_ptr<char[]> path = {nullptr};
+  std::unique_ptr<DistributedFS::FDGuard> fdg = {nullptr};
 };
 
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
 class FileIoToken : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"ohos.fileio.open");
+  DECLARE_INTERFACE_DESCRIPTOR(u"ohos.fileio.open");
 
-    FileIoToken() = default;
-    virtual ~FileIoToken() noexcept = default;
+  FileIoToken() = default;
+  virtual ~FileIoToken() noexcept = default;
 };
 #endif
 
@@ -78,28 +78,27 @@ void InitOpenMode(napi_env env, napi_value exports);
 void InitWhenceType(napi_env env, napi_value exports);
 
 struct CommonFunc {
-    static unsigned int ConvertJsFlags(unsigned int &flags);
-    static LibN::NVal InstantiateStat(napi_env env, const uv_stat_t &buf);
+  static unsigned int ConvertJsFlags(unsigned int &flags);
+  static LibN::NVal InstantiateStat(napi_env env, const uv_stat_t &buf);
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-    static LibN::NVal InstantiateStat(napi_env env, const uv_stat_t &buf, std::shared_ptr<FileInfo> fileInfo);
+  static LibN::NVal InstantiateStat(napi_env env, const uv_stat_t &buf,
+                                    std::shared_ptr<FileInfo> fileInfo);
 #endif
 #ifndef WIN_PLATFORM
-    static LibN::NVal InstantiateFile(napi_env env, int fd, const std::string &pathOrUri, bool isUri);
-    static LibN::NVal InstantiateStream(napi_env env, std::shared_ptr<FILE> fp);
+  static LibN::NVal InstantiateFile(napi_env env, int fd,
+                                    const std::string &pathOrUri, bool isUri);
+  static LibN::NVal InstantiateStream(napi_env env, std::shared_ptr<FILE> fp);
 #endif
-    static std::tuple<bool, void *, size_t, int64_t> GetReadArg(napi_env env,
-                                                                       napi_value readBuf,
-                                                                       napi_value option);
-    static std::tuple<bool, std::unique_ptr<char[]>, void *, size_t, int64_t> GetWriteArg(napi_env env,
-                                                                                                 napi_value argWBuf,
-                                                                                                 napi_value argOption);
-    static std::tuple<bool, std::unique_ptr<char[]>, std::unique_ptr<char[]>> GetCopyPathArg(napi_env env,
-                                                                                             napi_value srcPath,
-                                                                                             napi_value dstPath);
-    static void fs_req_cleanup(uv_fs_t* req);
-    static std::string GetModeFromFlags(unsigned int flags);
-    static bool CheckPublicDirPath(const std::string &sandboxPath);
-    static std::string Decode(const std::string &uri);
+  static std::tuple<bool, void *, size_t, int64_t>
+  GetReadArg(napi_env env, napi_value readBuf, napi_value option);
+  static std::tuple<bool, std::unique_ptr<char[]>, void *, size_t, int64_t>
+  GetWriteArg(napi_env env, napi_value argWBuf, napi_value argOption);
+  static std::tuple<bool, std::unique_ptr<char[]>, std::unique_ptr<char[]>>
+  GetCopyPathArg(napi_env env, napi_value srcPath, napi_value dstPath);
+  static void fs_req_cleanup(uv_fs_t *req);
+  static std::string GetModeFromFlags(unsigned int flags);
+  static bool CheckPublicDirPath(const std::string &sandboxPath);
+  static std::string Decode(const std::string &uri);
 };
 } // namespace ModuleFileIO
 } // namespace FileManagement

@@ -26,100 +26,90 @@ namespace AudioStandard {
 HeadPostureData HeadTracker::headPostureData_ = {1, 1.0, 0.0, 0.0, 0.0};
 std::mutex HeadTracker::headTrackerMutex_;
 
-void HeadTracker::HeadPostureDataProcCb(SensorEvent *event)
-{
-    std::lock_guard<std::mutex> lock(headTrackerMutex_);
+void HeadTracker::HeadPostureDataProcCb(SensorEvent *event) {
+  std::lock_guard<std::mutex> lock(headTrackerMutex_);
 
-    if (event == nullptr) {
-        AUDIO_ERR_LOG("Audio HeadTracker Sensor event is nullptr!");
-        return;
-    }
+  if (event == nullptr) {
+    AUDIO_ERR_LOG("Audio HeadTracker Sensor event is nullptr!");
+    return;
+  }
 
-    if (event[0].data == nullptr) {
-        AUDIO_ERR_LOG("Audio HeadTracker Sensor event[0].data is nullptr!");
-        return;
-    }
+  if (event[0].data == nullptr) {
+    AUDIO_ERR_LOG("Audio HeadTracker Sensor event[0].data is nullptr!");
+    return;
+  }
 
-    if (event[0].dataLen < sizeof(HeadPostureData)) {
-        AUDIO_ERR_LOG("Event dataLen less than head posture data size, event.dataLen:%{public}u", event[0].dataLen);
-        return;
-    }
-    HeadPostureData *headPostureDataTmp = reinterpret_cast<HeadPostureData *>(event[0].data);
-    headPostureData_.order = headPostureDataTmp->order;
-    headPostureData_.w = headPostureDataTmp->w;
-    headPostureData_.x = headPostureDataTmp->x;
-    headPostureData_.y = headPostureDataTmp->y;
-    headPostureData_.z = headPostureDataTmp->z;
+  if (event[0].dataLen < sizeof(HeadPostureData)) {
+    AUDIO_ERR_LOG("Event dataLen less than head posture data size, "
+                  "event.dataLen:%{public}u",
+                  event[0].dataLen);
+    return;
+  }
+  HeadPostureData *headPostureDataTmp =
+      reinterpret_cast<HeadPostureData *>(event[0].data);
+  headPostureData_.order = headPostureDataTmp->order;
+  headPostureData_.w = headPostureDataTmp->w;
+  headPostureData_.x = headPostureDataTmp->x;
+  headPostureData_.y = headPostureDataTmp->y;
+  headPostureData_.z = headPostureDataTmp->z;
 }
 
-HeadTracker::HeadTracker()
-{
-    AUDIO_INFO_LOG("HeadTracker created!");
+HeadTracker::HeadTracker() { AUDIO_INFO_LOG("HeadTracker created!"); }
+
+HeadTracker::~HeadTracker() { AUDIO_INFO_LOG("HeadTracker destroyed!"); }
+
+int32_t HeadTracker::SensorInit() {
+  sensorUser_.callback = HeadPostureDataProcCb;
+  return SubscribeSensor(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_);
 }
 
-HeadTracker::~HeadTracker()
-{
-    AUDIO_INFO_LOG("HeadTracker destroyed!");
+int32_t HeadTracker::SensorSetConfig(int32_t spatializerEngineState) {
+  int32_t ret;
+  switch (spatializerEngineState) {
+  case NONE_SPATIALIZER_ENGINE:
+    AUDIO_ERR_LOG("system has no spatializer engine!");
+    ret = ERROR;
+    break;
+  case ARM_SPATIALIZER_ENGINE:
+    AUDIO_INFO_LOG("system uses arm spatializer engine!");
+    ret = SetBatch(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_,
+                   sensorSamplingInterval_, sensorSamplingInterval_);
+    break;
+  case DSP_SPATIALIZER_ENGINE:
+    AUDIO_INFO_LOG("system uses dsp spatializer engine!");
+    ret = SetBatch(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_,
+                   sensorSamplingInterval_,
+                   sensorSamplingInterval_ * 2); // 2 * sampling for DSP
+    break;
+  default:
+    AUDIO_ERR_LOG("spatializerEngineState error!");
+    ret = ERROR;
+    break;
+  }
+  return ret;
 }
 
-int32_t HeadTracker::SensorInit()
-{
-    sensorUser_.callback = HeadPostureDataProcCb;
-    return SubscribeSensor(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_);
+int32_t HeadTracker::SensorActive() {
+  return ActivateSensor(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_);
 }
 
-int32_t HeadTracker::SensorSetConfig(int32_t spatializerEngineState)
-{
-    int32_t ret;
-    switch (spatializerEngineState) {
-        case NONE_SPATIALIZER_ENGINE:
-            AUDIO_ERR_LOG("system has no spatializer engine!");
-            ret = ERROR;
-            break;
-        case ARM_SPATIALIZER_ENGINE:
-            AUDIO_INFO_LOG("system uses arm spatializer engine!");
-            ret = SetBatch(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_,
-                sensorSamplingInterval_, sensorSamplingInterval_);
-            break;
-        case DSP_SPATIALIZER_ENGINE:
-            AUDIO_INFO_LOG("system uses dsp spatializer engine!");
-            ret = SetBatch(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_,
-                sensorSamplingInterval_, sensorSamplingInterval_ * 2); // 2 * sampling for DSP
-            break;
-        default:
-            AUDIO_ERR_LOG("spatializerEngineState error!");
-            ret = ERROR;
-            break;
-    }
-    return ret;
+int32_t HeadTracker::SensorDeactive() {
+  return DeactivateSensor(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_);
 }
 
-int32_t HeadTracker::SensorActive()
-{
-    return ActivateSensor(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_);
+int32_t HeadTracker::SensorUnsubscribe() {
+  return UnsubscribeSensor(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_);
 }
 
-int32_t HeadTracker::SensorDeactive()
-{
-    return DeactivateSensor(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_);
+HeadPostureData HeadTracker::GetHeadPostureData() {
+  std::lock_guard<std::mutex> lock(headTrackerMutex_);
+  return headPostureData_;
 }
 
-int32_t HeadTracker::SensorUnsubscribe()
-{
-    return UnsubscribeSensor(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_);
-}
-
-HeadPostureData HeadTracker::GetHeadPostureData()
-{
-    std::lock_guard<std::mutex> lock(headTrackerMutex_);
-    return headPostureData_;
-}
-
-void HeadTracker::SetHeadPostureData(HeadPostureData headPostureData)
-{
-    std::lock_guard<std::mutex> lock(headTrackerMutex_);
-    headPostureData_ = headPostureData;
+void HeadTracker::SetHeadPostureData(HeadPostureData headPostureData) {
+  std::lock_guard<std::mutex> lock(headTrackerMutex_);
+  headPostureData_ = headPostureData;
 }
 #endif
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

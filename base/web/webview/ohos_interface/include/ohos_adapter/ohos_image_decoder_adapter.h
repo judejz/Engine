@@ -58,12 +58,9 @@ public:
 
     virtual void ReleasePixelMap() = 0;
 
-    virtual bool Decode(const uint8_t* data,
-                              uint32_t size,
-                              AllocatorType type,
-                              bool useYuv) = 0;
+    virtual bool Decode(const uint8_t* data, uint32_t size, AllocatorType type, bool useYuv) = 0;
 };
 
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
-#endif  // OHOS_IMAGE_DECODER_ADAPTER_H
+#endif // OHOS_IMAGE_DECODER_ADAPTER_H

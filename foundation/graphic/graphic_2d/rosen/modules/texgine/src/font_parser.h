@@ -23,7 +23,6 @@
 #include "opentype_parser/cmap_table_parser.h"
 #include "opentype_parser/name_table_parser.h"
 #include "opentype_parser/post_table_parser.h"
-
 #include "typeface.h"
 
 namespace OHOS {
@@ -89,13 +88,13 @@ public:
     };
 
     FontParser();
-    std::vector<FontDescriptor> GetVisibilityFonts(const std::string &locale = SIMPLIFIED_CHINESE);
-    std::unique_ptr<FontDescriptor> GetVisibilityFontByName(const std::string& fontName,
-        const std::string locale = SIMPLIFIED_CHINESE);
+    std::vector<FontDescriptor> GetVisibilityFonts(const std::string& locale = SIMPLIFIED_CHINESE);
+    std::unique_ptr<FontDescriptor> GetVisibilityFontByName(
+        const std::string& fontName, const std::string locale = SIMPLIFIED_CHINESE);
 
 private:
-    static void GetStringFromNameId(NameId nameId, unsigned int languageId, const std::string& nameString,
-        FontDescriptor& fontDescriptor);
+    static void GetStringFromNameId(
+        NameId nameId, unsigned int languageId, const std::string& nameString, FontDescriptor& fontDescriptor);
     static void ProcessCmapTable(const struct CmapTables* cmapTable, FontDescriptor& fontDescriptor);
     int ProcessNameTable(const struct NameTable* nameTable, FontDescriptor& fontDescriptor) const;
     static void ProcessPostTable(const struct PostTable* postTable, FontDescriptor& fontDescriptor);
@@ -104,8 +103,8 @@ private:
     int ParsePostTable(std::shared_ptr<Drawing::Typeface> typeface, FontDescriptor& fontDescriptor);
     int ParseTable(std::shared_ptr<Drawing::Typeface> typeface, FontDescriptor& fontDescriptor);
     int SetFontDescriptor(const unsigned int languageId);
-    std::unique_ptr<FontParser::FontDescriptor> ParseFontDescriptor(const std::string& fontName,
-        const unsigned int languageId);
+    std::unique_ptr<FontParser::FontDescriptor> ParseFontDescriptor(
+        const std::string& fontName, const unsigned int languageId);
     static void SetNameString(FontParser::FontDescriptor& fontDescriptor, std::string& field, unsigned int& fieldLid,
         unsigned int languageId, const std::string& nameString);
     int GetLanguageId(const std::string& locale)

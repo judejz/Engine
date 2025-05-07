@@ -18,45 +18,43 @@ constexpr int32_t LOG_SHUT_OFF_MASK = 0x00000080;
 namespace OHOS {
 namespace ImagePlugin {
 static void LogDefault(const int8_t *fileName, uint32_t line, LogLevel eLevel,
-    const int8_t *pszFmt, va_list arg)
-{
-    if (!fileName) {
-        HWE_LOGE("LogDefault fileName is nullptr");
-    }
-    const char *levelMsg = nullptr;
-    switch (eLevel) {
-        case LOG_ERROR:
-            levelMsg = "TextureEncode error";
-            break;
-        case LOG_WARN:
-            levelMsg = "TextureEncode warning";
-            break;
-        case LOG_INFO:
-            levelMsg = "TextureEncode info";
-            break;
-        case LOG_DEBUG:
-            levelMsg = "TextureEncode debug";
-            break;
-        default:
-            levelMsg = "TextureEncode unknown";
-            break;
-    }
-    int32_t ret = fprintf(stderr, "[%s\t]: %s %u: ", levelMsg, fileName, line);
-    if (ret < 0) {
-        return;
-    }
-    ret = vfprintf(stderr, const_cast<const char *>(pszFmt), arg);
-    if (ret < 0) {
-        return;
-    }
+                       const int8_t *pszFmt, va_list arg) {
+  if (!fileName) {
+    HWE_LOGE("LogDefault fileName is nullptr");
+  }
+  const char *levelMsg = nullptr;
+  switch (eLevel) {
+  case LOG_ERROR:
+    levelMsg = "TextureEncode error";
+    break;
+  case LOG_WARN:
+    levelMsg = "TextureEncode warning";
+    break;
+  case LOG_INFO:
+    levelMsg = "TextureEncode info";
+    break;
+  case LOG_DEBUG:
+    levelMsg = "TextureEncode debug";
+    break;
+  default:
+    levelMsg = "TextureEncode unknown";
+    break;
+  }
+  int32_t ret = fprintf(stderr, "[%s\t]: %s %u: ", levelMsg, fileName, line);
+  if (ret < 0) {
+    return;
+  }
+  ret = vfprintf(stderr, const_cast<const char *>(pszFmt), arg);
+  if (ret < 0) {
+    return;
+  }
 }
 
-bool CheckValidParam(const TextureEncodeOptions *encodeParams)
-{
-    if (encodeParams) {
-        return true;
-    }
-    return false;
+bool CheckValidParam(const TextureEncodeOptions *encodeParams) {
+  if (encodeParams) {
+    return true;
+  }
+  return false;
 }
 } // namespace ImagePlugin
 } // namespace OHOS

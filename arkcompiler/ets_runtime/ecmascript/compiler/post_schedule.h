@@ -24,73 +24,73 @@
 namespace panda::ecmascript::kungfu {
 class PostSchedule {
 public:
-    using ControlFlowGraph = std::vector<std::vector<GateRef>>;
+  using ControlFlowGraph = std::vector<std::vector<GateRef>>;
 
-    PostSchedule(Circuit *circuit, bool enableLog, const std::string &name, Chunk *chunk)
-        : enableLog_(enableLog), methodName_(name), chunk_(chunk), circuit_(circuit), builder_(circuit), acc_(circuit)
-    {
-    }
+  PostSchedule(Circuit *circuit, bool enableLog, const std::string &name,
+               Chunk *chunk)
+      : enableLog_(enableLog), methodName_(name), chunk_(chunk),
+        circuit_(circuit), builder_(circuit), acc_(circuit) {}
 
-    void Run(ControlFlowGraph &result);
+  void Run(ControlFlowGraph &result);
 
 private:
-    bool IsLogEnabled() const
-    {
-        return enableLog_;
-    }
+  bool IsLogEnabled() const { return enableLog_; }
 
-    const std::string& GetMethodName() const
-    {
-        return methodName_;
-    }
+  const std::string &GetMethodName() const { return methodName_; }
 
-    void GenerateExtraBB(ControlFlowGraph &cfg);
+  void GenerateExtraBB(ControlFlowGraph &cfg);
 
-    bool VisitHeapAlloc(GateRef gate, ControlFlowGraph &cfg, size_t bbIdx, size_t instIdx);
-    bool VisitStore(GateRef gate, ControlFlowGraph &cfg, size_t bbIdx, size_t instIdx);
+  bool VisitHeapAlloc(GateRef gate, ControlFlowGraph &cfg, size_t bbIdx,
+                      size_t instIdx);
+  bool VisitStore(GateRef gate, ControlFlowGraph &cfg, size_t bbIdx,
+                  size_t instIdx);
 
-    void ReplaceGateDirectly(std::vector<GateRef> &gates, ControlFlowGraph &cfg, size_t bbIdx, size_t instIdx);
-    void ScheduleEndBB(std::vector<GateRef> &gates, ControlFlowGraph &cfg, size_t bbIdx, size_t instIdx);
-    void ScheduleNewBB(std::vector<GateRef> &gates, ControlFlowGraph &cfg, size_t bbIdx);
-    void ScheduleCurrentBB(const std::vector<GateRef> &gates, ControlFlowGraph &cfg, size_t bbIdx, size_t instIdx);
+  void ReplaceGateDirectly(std::vector<GateRef> &gates, ControlFlowGraph &cfg,
+                           size_t bbIdx, size_t instIdx);
+  void ScheduleEndBB(std::vector<GateRef> &gates, ControlFlowGraph &cfg,
+                     size_t bbIdx, size_t instIdx);
+  void ScheduleNewBB(std::vector<GateRef> &gates, ControlFlowGraph &cfg,
+                     size_t bbIdx);
+  void ScheduleCurrentBB(const std::vector<GateRef> &gates,
+                         ControlFlowGraph &cfg, size_t bbIdx, size_t instIdx);
 
-    void LoweringHeapAllocAndPrepareScheduleGate(GateRef gate,
-                                                 std::vector<GateRef> &currentBBGates,
-                                                 std::vector<GateRef> &successBBGates,
-                                                 std::vector<GateRef> &failBBGates,
-                                                 std::vector<GateRef> &endBBGates,
-                                                 int64_t flag);
-    void LoweringHeapAllocate(GateRef gate,
-                              std::vector<GateRef> &currentBBGates,
-                              std::vector<GateRef> &successBBGates,
-                              std::vector<GateRef> &failBBGates,
-                              std::vector<GateRef> &endBBGates,
-                              int64_t flag);
+  void LoweringHeapAllocAndPrepareScheduleGate(
+      GateRef gate, std::vector<GateRef> &currentBBGates,
+      std::vector<GateRef> &successBBGates, std::vector<GateRef> &failBBGates,
+      std::vector<GateRef> &endBBGates, int64_t flag);
+  void LoweringHeapAllocate(GateRef gate, std::vector<GateRef> &currentBBGates,
+                            std::vector<GateRef> &successBBGates,
+                            std::vector<GateRef> &failBBGates,
+                            std::vector<GateRef> &endBBGates, int64_t flag);
 
-    void LoweringStoreNoBarrierAndPrepareScheduleGate(GateRef gate, std::vector<GateRef> &currentBBGates);
-    void LoweringStoreWithBarrierAndPrepareScheduleGate(GateRef gate, std::vector<GateRef> &currentBBGates);
-    void LoweringStoreUnknownBarrierAndPrepareScheduleGate(GateRef gate,
-                                                           std::vector<GateRef> &currentBBGates,
-                                                           std::vector<GateRef> &barrierBBGates,
-                                                           std::vector<GateRef> &endBBGates);
+  void LoweringStoreNoBarrierAndPrepareScheduleGate(
+      GateRef gate, std::vector<GateRef> &currentBBGates);
+  void LoweringStoreWithBarrierAndPrepareScheduleGate(
+      GateRef gate, std::vector<GateRef> &currentBBGates);
+  void LoweringStoreUnknownBarrierAndPrepareScheduleGate(
+      GateRef gate, std::vector<GateRef> &currentBBGates,
+      std::vector<GateRef> &barrierBBGates, std::vector<GateRef> &endBBGates);
 
-    void PrepareToScheduleNewGate(GateRef gate, std::vector<GateRef> &gates);
-    MemoryAttribute::Barrier GetWriteBarrierKind(GateRef gate);
-    void ReplaceBBState(ControlFlowGraph &cfg, size_t bbIdx, std::vector<GateRef> &currentBBGates,
-                        std::vector<GateRef> &endBBGates);
-    MemoryAttribute::ShareFlag GetShareKind(panda::ecmascript::kungfu::GateRef gate);
+  void PrepareToScheduleNewGate(GateRef gate, std::vector<GateRef> &gates);
+  MemoryAttribute::Barrier GetWriteBarrierKind(GateRef gate);
+  void ReplaceBBState(ControlFlowGraph &cfg, size_t bbIdx,
+                      std::vector<GateRef> &currentBBGates,
+                      std::vector<GateRef> &endBBGates);
+  MemoryAttribute::ShareFlag
+  GetShareKind(panda::ecmascript::kungfu::GateRef gate);
 
-    int SelectBarrier(MemoryAttribute::ShareFlag share, std::string_view &comment);
+  int SelectBarrier(MemoryAttribute::ShareFlag share,
+                    std::string_view &comment);
 
-    void PrintGraph(const char* title, ControlFlowGraph &cfg);
+  void PrintGraph(const char *title, ControlFlowGraph &cfg);
 
-    bool enableLog_ {false};
-    std::string methodName_;
-    [[maybe_unused]]Chunk* chunk_ {nullptr};
-    Circuit* circuit_ {nullptr};
-    CircuitBuilder builder_;
-    GateAccessor acc_;
+  bool enableLog_{false};
+  std::string methodName_;
+  [[maybe_unused]] Chunk *chunk_{nullptr};
+  Circuit *circuit_{nullptr};
+  CircuitBuilder builder_;
+  GateAccessor acc_;
 };
-};  // namespace panda::ecmascript::kungfu
+}; // namespace panda::ecmascript::kungfu
 
-#endif  // ECMASCRIPT_COMPILER_POST_SCHEDULE_H
+#endif // ECMASCRIPT_COMPILER_POST_SCHEDULE_H

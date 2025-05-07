@@ -18,8 +18,8 @@
 
 #include <linux/bpf.h>
 
-#include "netfirewall_types.h"
 #include "netfirewall_map_def.h"
+#include "netfirewall_types.h"
 
 // ingress map begin
 bpf_map_def SEC("maps") INGRESS_SADDR_MAP = {

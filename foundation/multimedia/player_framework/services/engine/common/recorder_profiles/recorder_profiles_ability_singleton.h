@@ -16,26 +16,26 @@
 #ifndef RECORDERPROFILESABILITY_SINGLETON_H
 #define RECORDERPROFILESABILITY_SINGLETON_H
 
-#include <mutex>
 #include "meta/format.h"
 #include "recorder_profiles_xml_parser.h"
+#include <mutex>
 
 namespace OHOS {
 namespace Media {
 class RecorderProfilesAbilitySingleton {
 public:
-    const char *MEDIA_PROFILE_CONFIG_FILE = "/etc/recorder/recorder_configs.xml";
-    ~RecorderProfilesAbilitySingleton();
-    static RecorderProfilesAbilitySingleton& GetInstance();
-    std::vector<RecorderProfilesData> GetCapabilityDataArray() const;
+  const char *MEDIA_PROFILE_CONFIG_FILE = "/etc/recorder/recorder_configs.xml";
+  ~RecorderProfilesAbilitySingleton();
+  static RecorderProfilesAbilitySingleton &GetInstance();
+  std::vector<RecorderProfilesData> GetCapabilityDataArray() const;
 
 private:
-    bool isParsered_ = false;
-    RecorderProfilesAbilitySingleton();
-    bool ParseRecorderProfilesXml();
-    std::vector<RecorderProfilesData> capabilityDataArray_;
-    std::mutex mutex_;
+  bool isParsered_ = false;
+  RecorderProfilesAbilitySingleton();
+  bool ParseRecorderProfilesXml();
+  std::vector<RecorderProfilesData> capabilityDataArray_;
+  std::mutex mutex_;
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILESABILITY_SINGLETON_H
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILESABILITY_SINGLETON_H

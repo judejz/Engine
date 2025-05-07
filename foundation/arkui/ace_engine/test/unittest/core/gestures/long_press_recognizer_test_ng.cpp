@@ -734,7 +734,6 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressGestureCreateRecognizerTest001, Tes
     EXPECT_NE(longPressRecognizer, nullptr);
 }
 
-
 /**
  * @tc.name: LongPressGestureCreateRecognizerTest002
  * @tc.desc: Test LongPressGesture CreateRecognizer function
@@ -793,8 +792,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerHandleTouchUpEventTest009
     /**
      * @tc.steps: step1. create PinchRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     TouchEvent touchEvent;
     touchEvent.x = 100.0;
     touchEvent.y = 100.0;
@@ -815,8 +814,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerHandleTouchCancelEventTes
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     TouchEvent touchEvent;
     touchEvent.x = 100.0;
     touchEvent.y = 100.0;
@@ -837,8 +836,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerHandleTouchDownEventTest0
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     TouchEvent touchEvent;
     touchEvent.x = 100.0;
     touchEvent.y = 100.0;
@@ -861,8 +860,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerHandleTouchMoveEventTest0
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     TouchEvent touchEvent;
     touchEvent.x = 100.0;
     touchEvent.y = 100.0;
@@ -893,8 +892,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerHandleOverdueDeadlineTest
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     TouchEvent touchEvent;
     touchEvent.x = 100.0;
     touchEvent.y = 100.0;
@@ -914,8 +913,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerThumbnailTimerTest001, Te
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
 
     /**
      * @tc.steps: step2. set callback function.
@@ -936,8 +935,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerTestGetLongPressActionFun
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     bool isCatchMode = false;
     longPressRecognizer->refereeState_ = RefereeState::SUCCEED;
     longPressRecognizer->HandleOverdueDeadline(isCatchMode);
@@ -975,8 +974,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerTestGetLongPressActionFun
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     GestureEventFunc click;
     GestureEvent info;
 
@@ -1009,8 +1008,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerHandleTouchUpEventTest001
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     TouchEvent touchEvent;
 
     /**
@@ -1033,8 +1032,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerThumbnailTimerTest002, Te
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
 
     /**
      * @tc.steps: step2. set callback function.
@@ -1055,8 +1054,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerTestGetLongPressActionFun
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     bool isCatchMode = false;
     longPressRecognizer->refereeState_ = RefereeState::SUCCEED;
     longPressRecognizer->HandleOverdueDeadline(isCatchMode);
@@ -1094,8 +1093,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerTestGetLongPressActionFun
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     GestureEventFunc click;
     GestureEvent info;
 
@@ -1128,8 +1127,8 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerHandleTouchUpEventTest002
     /**
      * @tc.steps: step1. create LongPressRecognizer.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizer =AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     TouchEvent touchEvent;
 
     /**
@@ -1179,11 +1178,12 @@ HWTEST_F(LongPressRecognizerTestNg, LongPressRecognizerHandleOverdueDeadlineTest
     /**
      * @tc.steps: step1. create Recognizer、TargetComponent.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizerPtr = AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizerPtr =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     RefPtr<NG::TargetComponent> targetComponent = AceType::MakeRefPtr<TargetComponent>();
     auto gestureJudgeFunc = [](const RefPtr<GestureInfo>& gestureInfo, const std::shared_ptr<BaseGestureEvent>& info) {
-        return GestureJudgeResult::REJECT;};
+        return GestureJudgeResult::REJECT;
+    };
     auto frameNode = FrameNode::CreateFrameNode("myButton", 100, AceType::MakeRefPtr<Pattern>());
     auto guestureEventHub = frameNode->GetOrCreateGestureEventHub();
     PanDirection panDirection;
@@ -1258,8 +1258,8 @@ HWTEST_F(LongPressRecognizerTestNg, DeadlineTimerTest, TestSize.Level1)
     /**
      * @tc.steps: step1. create Recognizer、TargetComponent.
      */
-    RefPtr<LongPressRecognizer> longPressRecognizerPtr = AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION,
-        FINGER_NUMBER, false);
+    RefPtr<LongPressRecognizer> longPressRecognizerPtr =
+        AceType::MakeRefPtr<LongPressRecognizer>(LONG_PRESS_DURATION, FINGER_NUMBER, false);
     longPressRecognizerPtr->DeadlineTimer(1, true);
     ASSERT_NE(longPressRecognizerPtr, nullptr);
 }

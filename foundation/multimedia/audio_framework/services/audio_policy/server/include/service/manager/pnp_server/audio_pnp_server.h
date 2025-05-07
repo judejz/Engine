@@ -22,9 +22,9 @@
 #include <string>
 #include <thread>
 
-#include "hdf_types.h"
 #include "audio_info.h"
 #include "audio_pnp_param.h"
+#include "hdf_types.h"
 
 namespace OHOS {
 namespace AudioStandard {
@@ -32,29 +32,29 @@ using namespace std;
 
 class AudioPnpServer {
 public:
-    static AudioPnpServer& GetAudioPnpServer()
-    {
-        static AudioPnpServer audioPnpServer;
-        return audioPnpServer;
-    }
-    ~AudioPnpServer();
-    bool init(void);
-    int32_t RegisterPnpStatusListener(std::shared_ptr<AudioPnpDeviceChangeCallback> callback);
-    int32_t UnRegisterPnpStatusListener();
-    void OnPnpDeviceStatusChanged(const std::string &info);
-    void StopPnpServer();
+  static AudioPnpServer &GetAudioPnpServer() {
+    static AudioPnpServer audioPnpServer;
+    return audioPnpServer;
+  }
+  ~AudioPnpServer();
+  bool init(void);
+  int32_t RegisterPnpStatusListener(
+      std::shared_ptr<AudioPnpDeviceChangeCallback> callback);
+  int32_t UnRegisterPnpStatusListener();
+  void OnPnpDeviceStatusChanged(const std::string &info);
+  void StopPnpServer();
 
 private:
-    std::string eventInfo_;
-    std::mutex pnpMutex_;
-    std::shared_ptr<AudioPnpDeviceChangeCallback> pnpCallback_ = nullptr;
-    std::unique_ptr<std::thread> socketThread_ = nullptr;
-    std::unique_ptr<std::thread> inputThread_ = nullptr;
-    void OpenAndReadWithSocket();
-    void OpenAndReadInput();
-    void DetectAudioDevice();
+  std::string eventInfo_;
+  std::mutex pnpMutex_;
+  std::shared_ptr<AudioPnpDeviceChangeCallback> pnpCallback_ = nullptr;
+  std::unique_ptr<std::thread> socketThread_ = nullptr;
+  std::unique_ptr<std::thread> inputThread_ = nullptr;
+  void OpenAndReadWithSocket();
+  void OpenAndReadInput();
+  void DetectAudioDevice();
 #ifdef AUDIO_DOUBLE_PNP_DETECT
-    void UpdateUsbHeadset();
+  void UpdateUsbHeadset();
 #endif
 };
 } // namespace AudioStandard

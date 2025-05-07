@@ -21,35 +21,33 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void JSNApiStopDebuggerFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    int32_t instanceId = 0;
-    const int32_t int32ByteLen = 4;
-    if (size > int32ByteLen) {
-        size = int32ByteLen;
-    }
-    if (memcpy_s(&instanceId, int32ByteLen, data, size) != 0) {
-        LOG_ECMA(ERROR) << "memcpy_s failed !";
-        UNREACHABLE();
-    }
-    JSNApi::DebugOption const debugOption = { nullptr, true, -1 };
-    JSNApi::StartDebugger(vm, debugOption, instanceId);
-    JSNApi::StopDebugger(vm);
-    JSNApi::DestroyJSVM(vm);
+void JSNApiStopDebuggerFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  int32_t instanceId = 0;
+  const int32_t int32ByteLen = 4;
+  if (size > int32ByteLen) {
+    size = int32ByteLen;
+  }
+  if (memcpy_s(&instanceId, int32ByteLen, data, size) != 0) {
+    LOG_ECMA(ERROR) << "memcpy_s failed !";
+    UNREACHABLE();
+  }
+  JSNApi::DebugOption const debugOption = {nullptr, true, -1};
+  JSNApi::StartDebugger(vm, debugOption, instanceId);
+  JSNApi::StopDebugger(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSNApiStopDebuggerFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSNApiStopDebuggerFuzzTest(data, size);
+  return 0;
 }

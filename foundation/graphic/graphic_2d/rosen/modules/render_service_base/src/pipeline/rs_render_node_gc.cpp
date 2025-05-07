@@ -15,9 +15,10 @@
 
 #include "pipeline/rs_render_node_gc.h"
 
+#include "rs_trace.h"
+
 #include "params/rs_render_params.h"
 #include "pipeline/rs_render_node.h"
-#include "rs_trace.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -40,10 +41,10 @@ void RSRenderNodeGC::NodeDestructorInner(RSRenderNode* ptr)
         if (bucket.size() < BUCKET_MAX_SIZE) {
             bucket.push_back(ptr);
         } else {
-            nodeBucket_.push({ptr});
+            nodeBucket_.push({ ptr });
         }
     } else {
-        nodeBucket_.push({ptr});
+        nodeBucket_.push({ ptr });
     }
 }
 
@@ -99,10 +100,10 @@ void RSRenderNodeGC::DrawableDestructorInner(DrawableV2::RSRenderNodeDrawableAda
         if (bucket.size() < BUCKET_MAX_SIZE) {
             bucket.push_back(ptr);
         } else {
-            drawableBucket_.push({ptr});
+            drawableBucket_.push({ ptr });
         }
     } else {
-        drawableBucket_.push({ptr});
+        drawableBucket_.push({ ptr });
     }
 }
 

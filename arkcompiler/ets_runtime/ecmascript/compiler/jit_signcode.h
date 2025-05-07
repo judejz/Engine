@@ -21,27 +21,26 @@
 namespace panda::ecmascript::kungfu {
 using namespace OHOS::Security::CodeSign;
 
-
 class JitSignCode {
 public:
-    ~JitSignCode() = default;
+  ~JitSignCode() = default;
 
-    static JitSignCode *GetInstance()
-    {
-        static JitSignCode instance;
-        return &instance;
-    }
+  static JitSignCode *GetInstance() {
+    static JitSignCode instance;
+    return &instance;
+  }
 
-    void SetCodeSigner(JitCodeSignerBase *p);
-    JitCodeSignerBase *GetCodeSigner();
-    void SetKind(int kind);
-    int GetKind();
-    void Reset();
-    int signTableSize_ = -1;
+  void SetCodeSigner(JitCodeSignerBase *p);
+  JitCodeSignerBase *GetCodeSigner();
+  void SetKind(int kind);
+  int GetKind();
+  void Reset();
+  int signTableSize_ = -1;
+
 private:
-    JitSignCode();
-    int kind_ = -1;
-    JitCodeSignerBase *codeSigner_ {nullptr};
+  JitSignCode();
+  int kind_ = -1;
+  JitCodeSignerBase *codeSigner_{nullptr};
 };
 
 } // namespace panda::ecmascript::kungfu

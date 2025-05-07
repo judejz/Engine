@@ -13,16 +13,16 @@
  * limitations under the License.
  */
 
+#include "ecmascript/debugger/js_debugger.h"
 #include "ecmascript/js_array.h"
 #include "ecmascript/js_tagged_value-inl.h"
 #include "ecmascript/object_factory.h"
-#include "ecmascript/debugger/js_debugger.h"
 #include "ecmascript/tests/test_helper.h"
 
-#include "tooling/base/pt_params.h"
-#include "tooling/base/pt_returns.h"
 #include "debugger_service.h"
 #include "dispatcher.h"
+#include "tooling/base/pt_params.h"
+#include "tooling/base/pt_returns.h"
 
 using namespace panda::ecmascript;
 using namespace panda::ecmascript::tooling;
@@ -30,39 +30,35 @@ using namespace panda::ecmascript::tooling;
 namespace panda::test {
 class DebuggerCommandsTest : public testing::Test {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-        Logger::InitializeStdLogging(Logger::Level::FATAL, LoggerComponentMaskAll);
-    }
+  static void SetUpTestCase() {
+    GTEST_LOG_(INFO) << "SetUpTestCase";
+    Logger::InitializeStdLogging(Logger::Level::FATAL, LoggerComponentMaskAll);
+  }
 
-    static void TearDownTestCase()
-    {
-        Logger::InitializeStdLogging(Logger::Level::ERROR, LoggerComponentMaskAll);
-        GTEST_LOG_(INFO) << "TearDownCase";
-    }
+  static void TearDownTestCase() {
+    Logger::InitializeStdLogging(Logger::Level::ERROR, LoggerComponentMaskAll);
+    GTEST_LOG_(INFO) << "TearDownCase";
+  }
 
-    void SetUp() override
-    {
-        TestHelper::CreateEcmaVMWithScope(ecmaVm, thread, scope);
-        // Main logic is JSON parser, so not need trigger GC to decrease execute time
-        ecmaVm->SetEnableForceGC(false);
-    }
+  void SetUp() override {
+    TestHelper::CreateEcmaVMWithScope(ecmaVm, thread, scope);
+    // Main logic is JSON parser, so not need trigger GC to decrease execute
+    // time
+    ecmaVm->SetEnableForceGC(false);
+  }
 
-    void TearDown() override
-    {
-        TestHelper::DestroyEcmaVMWithScope(ecmaVm, scope);
-    }
+  void TearDown() override {
+    TestHelper::DestroyEcmaVMWithScope(ecmaVm, scope);
+  }
 
 protected:
-    EcmaVM *ecmaVm {nullptr};
-    EcmaHandleScope *scope {nullptr};
-    JSThread *thread {nullptr};
+  EcmaVM *ecmaVm{nullptr};
+  EcmaHandleScope *scope{nullptr};
+  JSThread *thread{nullptr};
 };
 
-HWTEST_F_L0(DebuggerCommandsTest, CreateDebuggerTest)
-{
-    std::unique_ptr<JSDebugger> debugger = std::make_unique<JSDebugger>(ecmaVm);
-    ASSERT_NE(debugger, nullptr);
+HWTEST_F_L0(DebuggerCommandsTest, CreateDebuggerTest) {
+  std::unique_ptr<JSDebugger> debugger = std::make_unique<JSDebugger>(ecmaVm);
+  ASSERT_NE(debugger, nullptr);
 }
-}  // namespace panda::test
+} // namespace panda::test

@@ -19,29 +19,29 @@
 #include <string>
 #include <vector>
 
+#include "datashare_predicates.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
+
 #include "plugins/file/photo_access_helper/napi/base/include/photo_client.h"
 #include "plugins/file/photo_access_helper/napi/base/include/result_set.h"
-#include "datashare_predicates.h"
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 class PhotoClientImpl : public PhotoClient {
 public:
     EXPORT PhotoClientImpl() {}
     EXPORT virtual ~PhotoClientImpl() {}
 
-    EXPORT std::shared_ptr<ResultSet> QueryAlbum(DataShare::DataSharePredicates &predicates,
-        std::vector<std::string> &columns, int &errCode) override;
-    EXPORT std::shared_ptr<ResultSet> Query(DataShare::DataSharePredicates &predicates,
-        std::vector<std::string> &columns, int &errCode) override;
-    EXPORT int Update(std::string &uri, const std::string &predicates,
-        const std::string &value) override;
-    EXPORT void startPhotoPicker(std::string &type) override;
+    EXPORT std::shared_ptr<ResultSet> QueryAlbum(
+        DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode) override;
+    EXPORT std::shared_ptr<ResultSet> Query(
+        DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode) override;
+    EXPORT int Update(std::string& uri, const std::string& predicates, const std::string& value) override;
+    EXPORT void startPhotoPicker(std::string& type) override;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_USER_FILE_CLIENT_IMPL_H

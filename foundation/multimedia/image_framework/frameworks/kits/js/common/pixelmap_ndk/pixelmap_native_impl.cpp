@@ -21,60 +21,57 @@ using namespace OHOS::Media;
 extern "C" {
 #endif
 
-OH_PixelmapNative::OH_PixelmapNative(std::shared_ptr<PixelMap> pixelmap)
-{
-    if (pixelmap == nullptr) {
-        pixelmap_ = nullptr;
-        return;
-    }
-    pixelmap_ = pixelmap;
+OH_PixelmapNative::OH_PixelmapNative(std::shared_ptr<PixelMap> pixelmap) {
+  if (pixelmap == nullptr) {
+    pixelmap_ = nullptr;
+    return;
+  }
+  pixelmap_ = pixelmap;
 }
 
-OH_PixelmapNative::OH_PixelmapNative(const uint32_t *colors, uint32_t colorLength, const InitializationOptions &opts)
-{
-    if (opts.pixelFormat == PixelFormat::RGBA_1010102 ||
-        opts.pixelFormat == PixelFormat::YCBCR_P010 ||
-        opts.pixelFormat == PixelFormat::YCRCB_P010) {
-        pixelmap_ = nullptr;
-    } else {
-        auto tmpPixelmap = PixelMap::Create(colors, colorLength, opts);
-        pixelmap_ = std::move(tmpPixelmap);
-    }
-}
-
-OH_PixelmapNative::OH_PixelmapNative(const InitializationOptions &opts)
-{
-    if (opts.pixelFormat == PixelFormat::RGBA_1010102 ||
-        opts.pixelFormat == PixelFormat::YCBCR_P010 ||
-        opts.pixelFormat == PixelFormat::YCRCB_P010) {
-        pixelmap_ = nullptr;
-    } else {
-        auto tmpPixelmap = PixelMap::Create(opts);
-        pixelmap_ = std::move(tmpPixelmap);
-    }
-}
-
-OH_PixelmapNative::OH_PixelmapNative(OH_PixelmapNative *OH_PixelmapNative, const InitializationOptions &opts)
-{
-    if (OH_PixelmapNative == nullptr) {
-        pixelmap_ = nullptr;
-        return;
-    }
-    auto pixelmapPtr = OH_PixelmapNative->GetInnerPixelmap().get();
-    auto tmpPixelmap = PixelMap::Create(*pixelmapPtr, opts);
+OH_PixelmapNative::OH_PixelmapNative(const uint32_t *colors,
+                                     uint32_t colorLength,
+                                     const InitializationOptions &opts) {
+  if (opts.pixelFormat == PixelFormat::RGBA_1010102 ||
+      opts.pixelFormat == PixelFormat::YCBCR_P010 ||
+      opts.pixelFormat == PixelFormat::YCRCB_P010) {
+    pixelmap_ = nullptr;
+  } else {
+    auto tmpPixelmap = PixelMap::Create(colors, colorLength, opts);
     pixelmap_ = std::move(tmpPixelmap);
+  }
 }
 
-std::shared_ptr<OHOS::Media::PixelMap> OH_PixelmapNative::GetInnerPixelmap()
-{
-    return pixelmap_;
+OH_PixelmapNative::OH_PixelmapNative(const InitializationOptions &opts) {
+  if (opts.pixelFormat == PixelFormat::RGBA_1010102 ||
+      opts.pixelFormat == PixelFormat::YCBCR_P010 ||
+      opts.pixelFormat == PixelFormat::YCRCB_P010) {
+    pixelmap_ = nullptr;
+  } else {
+    auto tmpPixelmap = PixelMap::Create(opts);
+    pixelmap_ = std::move(tmpPixelmap);
+  }
 }
 
-OH_PixelmapNative::~OH_PixelmapNative()
-{
-    if (pixelmap_) {
-        pixelmap_ = nullptr;
-    }
+OH_PixelmapNative::OH_PixelmapNative(OH_PixelmapNative *OH_PixelmapNative,
+                                     const InitializationOptions &opts) {
+  if (OH_PixelmapNative == nullptr) {
+    pixelmap_ = nullptr;
+    return;
+  }
+  auto pixelmapPtr = OH_PixelmapNative->GetInnerPixelmap().get();
+  auto tmpPixelmap = PixelMap::Create(*pixelmapPtr, opts);
+  pixelmap_ = std::move(tmpPixelmap);
+}
+
+std::shared_ptr<OHOS::Media::PixelMap> OH_PixelmapNative::GetInnerPixelmap() {
+  return pixelmap_;
+}
+
+OH_PixelmapNative::~OH_PixelmapNative() {
+  if (pixelmap_) {
+    pixelmap_ = nullptr;
+  }
 }
 
 #ifdef __cplusplus

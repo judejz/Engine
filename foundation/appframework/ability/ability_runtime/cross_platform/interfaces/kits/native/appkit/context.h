@@ -129,7 +129,7 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    virtual int GetSystemDatabaseDir(const std::string &groupId, bool checkExist, std::string &databaseDir) = 0;
+    virtual int GetSystemDatabaseDir(const std::string& groupId, bool checkExist, std::string& databaseDir) = 0;
 
     /**
      * @brief Obtains the path storing the system storage file of the application.
@@ -140,7 +140,7 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    virtual int GetSystemPreferencesDir(const std::string &groupId, bool checkExist, std::string &preferencesDir) = 0;
+    virtual int GetSystemPreferencesDir(const std::string& groupId, bool checkExist, std::string& preferencesDir) = 0;
 
     /**
      * @brief Obtains the HapModuleInfo object of the application.
@@ -162,7 +162,7 @@ public:
      *
      * @return Returns a Context object created for the specified hap and app.
      */
-    virtual std::shared_ptr<Context> CreateModuleContext(const std::string &moduleName) = 0;
+    virtual std::shared_ptr<Context> CreateModuleContext(const std::string& moduleName) = 0;
 
     /**
      * @brief Getting derived class

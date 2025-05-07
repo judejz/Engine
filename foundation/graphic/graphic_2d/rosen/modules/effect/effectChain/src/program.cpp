@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "ec_log.h"
 #include "program.h"
+
+#include "ec_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -74,5 +75,5 @@ void Program::CheckProgramLinkErrors(GLuint program)
         LOGE("Program linking error: %{public}s", infoLog);
     }
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

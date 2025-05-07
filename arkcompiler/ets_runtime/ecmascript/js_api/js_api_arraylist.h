@@ -26,77 +26,97 @@ namespace panda::ecmascript {
  * */
 class JSAPIArrayList : public JSObject {
 public:
-    static constexpr uint32_t DEFAULT_CAPACITY_LENGTH = 10;
-    static JSAPIArrayList *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsJSAPIArrayList());
-        return static_cast<JSAPIArrayList *>(object);
-    }
+  static constexpr uint32_t DEFAULT_CAPACITY_LENGTH = 10;
+  static JSAPIArrayList *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsJSAPIArrayList());
+    return static_cast<JSAPIArrayList *>(object);
+  }
 
-    static bool Add(JSThread *thread, const JSHandle<JSAPIArrayList> &arrayList, const JSHandle<JSTaggedValue> &value);
-    static void Insert(JSThread *thread, const JSHandle<JSAPIArrayList> &arrayList,
-                       const JSHandle<JSTaggedValue> &value, const int &index);
-    static void Clear(JSThread *thread, const JSHandle<JSAPIArrayList> &obj);
-    static JSHandle<JSAPIArrayList> Clone(JSThread *thread, const JSHandle<JSAPIArrayList> &obj);
-    static uint32_t GetCapacity(JSThread *thread, const JSHandle<JSAPIArrayList> &obj);
-    static void IncreaseCapacityTo(JSThread *thread, const JSHandle<JSAPIArrayList> &arrayList,
-                                   int capacity);
-    static void TrimToCurrentLength(JSThread *thread, const JSHandle<JSAPIArrayList> &arrayList);
-    static bool IsEmpty(const JSHandle<JSAPIArrayList> &arrayList);
-    static int GetIndexOf(JSThread *thread, const JSHandle<JSAPIArrayList> &arrayList,
-                          const JSHandle<JSTaggedValue> &value);
-    static int GetLastIndexOf(JSThread *thread, const JSHandle<JSAPIArrayList> &arrayList,
-                              const JSHandle<JSTaggedValue> &value);
-    static JSTaggedValue RemoveByIndex(JSThread *thread, const JSHandle<JSAPIArrayList> &arrayList, int value);
-    static bool Remove(JSThread *thread, const JSHandle<JSAPIArrayList> &arrayList,
-                       const JSHandle<JSTaggedValue> &value);
-    static JSTaggedValue RemoveByRange(JSThread *thread, const JSHandle<JSAPIArrayList> &arrayList,
-                                       const JSHandle<JSTaggedValue> &value1, const JSHandle<JSTaggedValue> &value2);
-    static JSTaggedValue ReplaceAllElements(JSThread *thread, const JSHandle<JSTaggedValue> &thisHandle,
-                                            const JSHandle<JSTaggedValue> &callbackFn,
-                                            const JSHandle<JSTaggedValue> &thisArg);
-    static JSTaggedValue SubArrayList(JSThread *thread, const JSHandle<JSAPIArrayList> &arrayList,
-                                      const JSHandle<JSTaggedValue> &value1,
-                                      const JSHandle<JSTaggedValue> &value2);
-    static JSTaggedValue ForEach(JSThread *thread, const JSHandle<JSTaggedValue> &thisHandle,
-                                 const JSHandle<JSTaggedValue> &callbackFn,
-                                 const JSHandle<JSTaggedValue> &thisArg);
-
-    static JSTaggedValue GetIteratorObj(JSThread *thread, const JSHandle<JSAPIArrayList> &obj);
-
-    JSTaggedValue PUBLIC_API Set(JSThread *thread, const uint32_t index, JSTaggedValue value);
-    JSTaggedValue Get(JSThread *thread, const uint32_t index);
-
-    bool Has(const JSTaggedValue value) const;
-    static JSHandle<TaggedArray> OwnKeys(JSThread *thread, const JSHandle<JSAPIArrayList> &obj);
-    static JSHandle<TaggedArray> OwnEnumKeys(JSThread *thread, const JSHandle<JSAPIArrayList> &obj);
-    static bool GetOwnProperty(JSThread *thread, const JSHandle<JSAPIArrayList> &obj,
-                               const JSHandle<JSTaggedValue> &key);
-    static OperationResult GetProperty(JSThread *thread, const JSHandle<JSAPIArrayList> &obj,
-                                       const JSHandle<JSTaggedValue> &key);
-    static bool SetProperty(JSThread *thread, const JSHandle<JSAPIArrayList> &obj,
-                            const JSHandle<JSTaggedValue> &key,
+  static bool Add(JSThread *thread, const JSHandle<JSAPIArrayList> &arrayList,
+                  const JSHandle<JSTaggedValue> &value);
+  static void Insert(JSThread *thread,
+                     const JSHandle<JSAPIArrayList> &arrayList,
+                     const JSHandle<JSTaggedValue> &value, const int &index);
+  static void Clear(JSThread *thread, const JSHandle<JSAPIArrayList> &obj);
+  static JSHandle<JSAPIArrayList> Clone(JSThread *thread,
+                                        const JSHandle<JSAPIArrayList> &obj);
+  static uint32_t GetCapacity(JSThread *thread,
+                              const JSHandle<JSAPIArrayList> &obj);
+  static void IncreaseCapacityTo(JSThread *thread,
+                                 const JSHandle<JSAPIArrayList> &arrayList,
+                                 int capacity);
+  static void TrimToCurrentLength(JSThread *thread,
+                                  const JSHandle<JSAPIArrayList> &arrayList);
+  static bool IsEmpty(const JSHandle<JSAPIArrayList> &arrayList);
+  static int GetIndexOf(JSThread *thread,
+                        const JSHandle<JSAPIArrayList> &arrayList,
+                        const JSHandle<JSTaggedValue> &value);
+  static int GetLastIndexOf(JSThread *thread,
+                            const JSHandle<JSAPIArrayList> &arrayList,
                             const JSHandle<JSTaggedValue> &value);
-    inline uint32_t GetSize() const
-    {
-        return GetLength().GetInt();
-    }
+  static JSTaggedValue RemoveByIndex(JSThread *thread,
+                                     const JSHandle<JSAPIArrayList> &arrayList,
+                                     int value);
+  static bool Remove(JSThread *thread,
+                     const JSHandle<JSAPIArrayList> &arrayList,
+                     const JSHandle<JSTaggedValue> &value);
+  static JSTaggedValue RemoveByRange(JSThread *thread,
+                                     const JSHandle<JSAPIArrayList> &arrayList,
+                                     const JSHandle<JSTaggedValue> &value1,
+                                     const JSHandle<JSTaggedValue> &value2);
+  static JSTaggedValue
+  ReplaceAllElements(JSThread *thread,
+                     const JSHandle<JSTaggedValue> &thisHandle,
+                     const JSHandle<JSTaggedValue> &callbackFn,
+                     const JSHandle<JSTaggedValue> &thisArg);
+  static JSTaggedValue SubArrayList(JSThread *thread,
+                                    const JSHandle<JSAPIArrayList> &arrayList,
+                                    const JSHandle<JSTaggedValue> &value1,
+                                    const JSHandle<JSTaggedValue> &value2);
+  static JSTaggedValue ForEach(JSThread *thread,
+                               const JSHandle<JSTaggedValue> &thisHandle,
+                               const JSHandle<JSTaggedValue> &callbackFn,
+                               const JSHandle<JSTaggedValue> &thisArg);
 
-    static constexpr size_t LENGTH_OFFSET = JSObject::SIZE;
-    ACCESSORS(Length, LENGTH_OFFSET, SIZE);
+  static JSTaggedValue GetIteratorObj(JSThread *thread,
+                                      const JSHandle<JSAPIArrayList> &obj);
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LENGTH_OFFSET, SIZE)
-    DECL_DUMP()
+  JSTaggedValue PUBLIC_API Set(JSThread *thread, const uint32_t index,
+                               JSTaggedValue value);
+  JSTaggedValue Get(JSThread *thread, const uint32_t index);
+
+  bool Has(const JSTaggedValue value) const;
+  static JSHandle<TaggedArray> OwnKeys(JSThread *thread,
+                                       const JSHandle<JSAPIArrayList> &obj);
+  static JSHandle<TaggedArray> OwnEnumKeys(JSThread *thread,
+                                           const JSHandle<JSAPIArrayList> &obj);
+  static bool GetOwnProperty(JSThread *thread,
+                             const JSHandle<JSAPIArrayList> &obj,
+                             const JSHandle<JSTaggedValue> &key);
+  static OperationResult GetProperty(JSThread *thread,
+                                     const JSHandle<JSAPIArrayList> &obj,
+                                     const JSHandle<JSTaggedValue> &key);
+  static bool SetProperty(JSThread *thread, const JSHandle<JSAPIArrayList> &obj,
+                          const JSHandle<JSTaggedValue> &key,
+                          const JSHandle<JSTaggedValue> &value);
+  inline uint32_t GetSize() const { return GetLength().GetInt(); }
+
+  static constexpr size_t LENGTH_OFFSET = JSObject::SIZE;
+  ACCESSORS(Length, LENGTH_OFFSET, SIZE);
+
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LENGTH_OFFSET, SIZE)
+  DECL_DUMP()
 
 private:
-    inline static uint32_t ComputeCapacity(uint32_t oldCapacity)
-    {
-        uint32_t newCapacity = oldCapacity + (oldCapacity >> 1U);
-        return newCapacity > DEFAULT_CAPACITY_LENGTH ? newCapacity : DEFAULT_CAPACITY_LENGTH;
-    }
-    static JSHandle<TaggedArray> GrowCapacity(const JSThread *thread, const JSHandle<JSAPIArrayList> &obj,
-                                              uint32_t capacity);
+  inline static uint32_t ComputeCapacity(uint32_t oldCapacity) {
+    uint32_t newCapacity = oldCapacity + (oldCapacity >> 1U);
+    return newCapacity > DEFAULT_CAPACITY_LENGTH ? newCapacity
+                                                 : DEFAULT_CAPACITY_LENGTH;
+  }
+  static JSHandle<TaggedArray> GrowCapacity(const JSThread *thread,
+                                            const JSHandle<JSAPIArrayList> &obj,
+                                            uint32_t capacity);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_API_JS_API_ARRAYLIST_H
+#endif // ECMASCRIPT_JS_API_JS_API_ARRAYLIST_H

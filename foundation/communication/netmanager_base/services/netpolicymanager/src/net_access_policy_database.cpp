@@ -194,7 +194,7 @@ std::vector<NetAccessPolicyData> NetAccessPolicyRDB::QueryAll()
     return result;
 }
 
-int32_t NetAccessPolicyRDB::QueryByUid(int uid, NetAccessPolicyData& uidPolicy)
+int32_t NetAccessPolicyRDB::QueryByUid(int uid, NetAccessPolicyData &uidPolicy)
 {
     NETMGR_LOG_D("QueryByUid uid:%{public}d", uid);
     if (rdbStore_ == nullptr) {

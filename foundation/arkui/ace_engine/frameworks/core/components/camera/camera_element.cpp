@@ -105,20 +105,21 @@ void CameraElement::ReleasePlatformResource()
             // Make sure it's destroyed when it's release task done.
             platformTaskExecutor.PostTask([texture = texture_]() {}, "ArkUICameraTextureReleaseCheck");
 #else
-            auto gpuTaskExecutor =
-                SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::GPU);
+            auto gpuTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::GPU);
             // Release texture after paint.
             auto weak = AceType::WeakClaim(AceType::RawPtr(texture_));
-            gpuTaskExecutor.PostTask([weak, platformTaskExecutor]() {
-                auto texture = weak.Upgrade();
-                if (texture == nullptr) {
-                    LOGE("texture is nullptr");
-                    return;
-                }
-                texture->Release();
-                // Make sure it's destroyed when it's release task done.
-                platformTaskExecutor.PostTask([texture]() {}, "ArkUICameraTextureReleaseCheck");
-            }, "ArkUICameraTextureRelease");
+            gpuTaskExecutor.PostTask(
+                [weak, platformTaskExecutor]() {
+                    auto texture = weak.Upgrade();
+                    if (texture == nullptr) {
+                        LOGE("texture is nullptr");
+                        return;
+                    }
+                    texture->Release();
+                    // Make sure it's destroyed when it's release task done.
+                    platformTaskExecutor.PostTask([texture]() {}, "ArkUICameraTextureReleaseCheck");
+                },
+                "ArkUICameraTextureRelease");
 #endif
         }
     }
@@ -156,21 +157,19 @@ void CameraElement::Prepare(const WeakPtr<Element>& parent)
                     cameraElement->OnTextureSize(textureId, textureWidth, textureHeight);
                 }
             });
-        renderTexture->SetHiddenChangeEvent(
-            [weak = WeakClaim(this)](bool hidden) {
-                auto cameraElement = weak.Upgrade();
-                if (cameraElement) {
-                    cameraElement->HiddenChange(hidden);
-                }
-            });
+        renderTexture->SetHiddenChangeEvent([weak = WeakClaim(this)](bool hidden) {
+            auto cameraElement = weak.Upgrade();
+            if (cameraElement) {
+                cameraElement->HiddenChange(hidden);
+            }
+        });
 #if OHOS_STANDARD_SYSTEM
-        renderTexture->SetTextureOffsetChange(
-            [weak = WeakClaim(this)](int64_t textureId, int32_t x, int32_t y) {
-                auto cameraElement = weak.Upgrade();
-                if (cameraElement) {
-                    cameraElement->OnTextureOffset(textureId, x, y);
-                }
-            });
+        renderTexture->SetTextureOffsetChange([weak = WeakClaim(this)](int64_t textureId, int32_t x, int32_t y) {
+            auto cameraElement = weak.Upgrade();
+            if (cameraElement) {
+                cameraElement->OnTextureOffset(textureId, x, y);
+            }
+        });
 #else
         renderTexture->SetIsAddGaussianFuzzy(false);
 #endif
@@ -317,9 +316,8 @@ void CameraElement::OnRecorderCallBack(const std::map<std::string, std::string>&
         ExecuteJsCallback(recorderBackId_, param);
     }
 
-    std::string complete = std::string("{\"arguments\":[{\"")
-        .append(CALLBACK_COMPLETE)
-        .append("\":\"\"}],\"method\":\"complete\"}");
+    std::string complete =
+        std::string("{\"arguments\":[{\"").append(CALLBACK_COMPLETE).append("\":\"\"}],\"method\":\"complete\"}");
     ExecuteJsCallback(recorderBackId_, complete);
 }
 
@@ -388,7 +386,7 @@ void CameraElement::CloseRecorder()
 }
 
 #else
-void CameraElement::UpdateCamera(const RefPtr<CameraComponent> &cameraComponent)
+void CameraElement::UpdateCamera(const RefPtr<CameraComponent>& cameraComponent)
 {
     if (flash_ != cameraComponent->GetFlash()) {
         flash_ = cameraComponent->GetFlash();
@@ -400,11 +398,11 @@ void CameraElement::UpdateCamera(const RefPtr<CameraComponent> &cameraComponent)
     if (texture_) {
         cameraComponent->SetTextureId(texture_->GetId());
         cameraComponent->SetFit(ImageFit::CONTAIN);
-   
+
 #if defined(IOS_PLATFORM)
         cameraComponent->SetFit(ImageFit::COVER);
 #endif
-		 
+
         cameraComponent->SetSrcWidth(preViewWidth_);
         cameraComponent->SetSrcHeight(preViewHeight_);
     }
@@ -417,16 +415,17 @@ void CameraElement::CreateTexture()
         return;
     }
 
-    auto uiTaskExecutor =
-        SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+    auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
     auto errorCallback = [weak = WeakClaim(this), uiTaskExecutor](
                              const std::string& errorcode, const std::string& errormsg) {
-        uiTaskExecutor.PostTask([weak, errorcode, errormsg] {
-            auto cameraElement = weak.Upgrade();
-            if (cameraElement) {
-                cameraElement->OnError(errorcode, errormsg);
-            }
-        }, "ArkUICameraErrorCallback");
+        uiTaskExecutor.PostTask(
+            [weak, errorcode, errormsg] {
+                auto cameraElement = weak.Upgrade();
+                if (cameraElement) {
+                    cameraElement->OnError(errorcode, errormsg);
+                }
+            },
+            "ArkUICameraErrorCallback");
     };
     texture_ = AceType::MakeRefPtr<Texture>(context_, errorCallback);
 
@@ -445,8 +444,7 @@ void CameraElement::CreateCamera(int64_t id, ErrorCallback&& errorCallback)
     if (theme_) {
         camera_->SetBufferSize(theme_->GetBufferSize());
     }
-    camera_->SetDeviceOrientation(
-        SystemProperties::GetDeviceOrientation() == DeviceOrientation::PORTRAIT);
+    camera_->SetDeviceOrientation(SystemProperties::GetDeviceOrientation() == DeviceOrientation::PORTRAIT);
     camera_->Create(nullptr);
     HandleDeclarativePara();
 }
@@ -456,11 +454,11 @@ void CameraElement::OnPreViewSizeChange(int32_t preViewWidth, int32_t preViewHei
     auto camera = AceType::MakeRefPtr<CameraComponent>();
     camera->SetTextureId(texture_->GetId());
     camera->SetFit(ImageFit::CONTAIN);
- 
+
 #if defined(IOS_PLATFORM)
     camera->SetFit(ImageFit::COVER);
 #endif
-	
+
     camera->SetSrcWidth(preViewWidth);
     camera->SetSrcHeight(preViewHeight);
     preViewWidth_ = preViewWidth;
@@ -577,38 +575,38 @@ void CameraElement::SetMethodCall(const RefPtr<CameraComponent>& cameraComponent
         if (!context) {
             return;
         }
-        auto uiTaskExecutor =
-            SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-        cameraController->SetTakePhotoImpl(
-            [weak = WeakClaim(this), uiTaskExecutor](
-                const TakePhotoParams& params) {
-                    uiTaskExecutor.PostTask([weak, params] {
-                        auto cameraElement = weak.Upgrade();
-                        if (cameraElement) {
-                            cameraElement->TakePhoto(params);
-                        }
-                    }, "ArkUICameraControllerTakePhoto");
+        auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+        cameraController->SetTakePhotoImpl([weak = WeakClaim(this), uiTaskExecutor](const TakePhotoParams& params) {
+            uiTaskExecutor.PostTask(
+                [weak, params] {
+                    auto cameraElement = weak.Upgrade();
+                    if (cameraElement) {
+                        cameraElement->TakePhoto(params);
+                    }
+                },
+                "ArkUICameraControllerTakePhoto");
         });
 #ifdef OHOS_STANDARD_SYSTEM
-        cameraController->SetStartRecordImpl(
-            [weak = WeakClaim(this), uiTaskExecutor]() {
-                    uiTaskExecutor.PostTask([weak] {
-                        auto cameraElement = weak.Upgrade();
-                        if (cameraElement) {
-                            cameraElement->StartRecord();
-                        }
-                    }, "ArkUICameraStartRecord");
+        cameraController->SetStartRecordImpl([weak = WeakClaim(this), uiTaskExecutor]() {
+            uiTaskExecutor.PostTask(
+                [weak] {
+                    auto cameraElement = weak.Upgrade();
+                    if (cameraElement) {
+                        cameraElement->StartRecord();
+                    }
+                },
+                "ArkUICameraStartRecord");
         });
 
-        cameraController->SetCloseRecorderImpl(
-            [weak = WeakClaim(this), uiTaskExecutor](
-                const std::string& params) {
-                    uiTaskExecutor.PostTask([weak, params] {
-                        auto cameraElement = weak.Upgrade();
-                        if (cameraElement) {
-                            cameraElement->CloseRecorder(params);
-                        }
-                    }, "ArkUICameraControllerCloseRecorder");
+        cameraController->SetCloseRecorderImpl([weak = WeakClaim(this), uiTaskExecutor](const std::string& params) {
+            uiTaskExecutor.PostTask(
+                [weak, params] {
+                    auto cameraElement = weak.Upgrade();
+                    if (cameraElement) {
+                        cameraElement->CloseRecorder(params);
+                    }
+                },
+                "ArkUICameraControllerCloseRecorder");
         });
 #endif
     }
@@ -627,68 +625,77 @@ void CameraElement::InitListener()
     }
 
     auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-    auto takePhotoListener = [weak = WeakClaim(this), uiTaskExecutor](
-        const std::map<std::string, std::string> result) {
-            uiTaskExecutor.PostTask([weak, result] {
+    auto takePhotoListener = [weak = WeakClaim(this), uiTaskExecutor](const std::map<std::string, std::string> result) {
+        uiTaskExecutor.PostTask(
+            [weak, result] {
                 auto camera = weak.Upgrade();
                 if (camera) {
                     camera->OnTakePhotoCallBack(result);
                 }
-            }, "ArkUICameraTakePhotoCallBack");
+            },
+            "ArkUICameraTakePhotoCallBack");
     };
     camera_->AddTakePhotoListener(takePhotoListener);
 
     auto onError = [weak = WeakClaim(this), uiTaskExecutor](const std::string& errorcode, const std::string& errormsg) {
-        uiTaskExecutor.PostTask([weak, errorcode, errormsg] {
-            auto camera = weak.Upgrade();
-            if (camera) {
-                camera->OnError(errorcode, errormsg);
-            }
-        }, "ArkUICameraError");
+        uiTaskExecutor.PostTask(
+            [weak, errorcode, errormsg] {
+                auto camera = weak.Upgrade();
+                if (camera) {
+                    camera->OnError(errorcode, errormsg);
+                }
+            },
+            "ArkUICameraError");
     };
     camera_->AddErrorListener(onError);
 
     auto preparedCallBack = [weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak] {
+        uiTaskExecutor.PostTask(
+            [weak] {
                 auto camera = weak.Upgrade();
                 if (camera) {
                     camera->OnPrepared();
                 }
-            }, "ArkUICameraPrepared");
+            },
+            "ArkUICameraPrepared");
     };
     camera_->AddPrepareEventListener(preparedCallBack);
 
 #ifdef OHOS_STANDARD_SYSTEM
-    auto recorderCallBack = [weak = WeakClaim(this), uiTaskExecutor](
-        const std::map<std::string, std::string> result) {
-            uiTaskExecutor.PostTask([weak, result] {
+    auto recorderCallBack = [weak = WeakClaim(this), uiTaskExecutor](const std::map<std::string, std::string> result) {
+        uiTaskExecutor.PostTask(
+            [weak, result] {
                 auto camera = weak.Upgrade();
                 if (camera) {
                     camera->OnRecorderCallBack(result);
                 }
-            }, "ArkUICameraRecorder");
+            },
+            "ArkUICameraRecorder");
     };
     camera_->AddRecordListener(recorderCallBack);
 #else
-    auto onSizeChangeListener = [weak = WeakClaim(this), uiTaskExecutor](
-        int32_t preViewWidth, int32_t preViewHeight) {
-            uiTaskExecutor.PostTask([weak, preViewWidth, preViewHeight] {
+    auto onSizeChangeListener = [weak = WeakClaim(this), uiTaskExecutor](int32_t preViewWidth, int32_t preViewHeight) {
+        uiTaskExecutor.PostTask(
+            [weak, preViewWidth, preViewHeight] {
                 auto camera = weak.Upgrade();
                 if (camera) {
                     camera->OnPreViewSizeChange(preViewWidth, preViewHeight);
                 }
-            }, "ArkUICameraPreviewSizeChange");
+            },
+            "ArkUICameraPreviewSizeChange");
     };
     camera_->AddPreViewSizeChang(onSizeChangeListener);
 
     if (texture_) {
         auto onTextureRefresh = [weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostSyncTask([weak] {
-                auto camera = weak.Upgrade();
-                if (camera) {
-                    camera->OnTextureRefresh();
-                }
-            }, "ArkUICameraTextureRefresh");
+            uiTaskExecutor.PostSyncTask(
+                [weak] {
+                    auto camera = weak.Upgrade();
+                    if (camera) {
+                        camera->OnTextureRefresh();
+                    }
+                },
+                "ArkUICameraTextureRefresh");
         };
         texture_->SetRefreshListener(onTextureRefresh);
     }
@@ -793,7 +800,7 @@ void CameraElement::TakePhoto(const TakePhotoParams& params)
         },
         TaskExecutor::TaskType::PLATFORM, "ArkUICameraTakePhoto");
 #else
-        camera_->TakePhoto(GetSizeFromQuality(params.quality));
+    camera_->TakePhoto(GetSizeFromQuality(params.quality));
 #endif
 }
 

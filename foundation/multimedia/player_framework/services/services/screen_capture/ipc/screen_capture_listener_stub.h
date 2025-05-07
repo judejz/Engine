@@ -21,20 +21,24 @@
 
 namespace OHOS {
 namespace Media {
-class ScreenCaptureListenerStub : public IRemoteStub<IStandardScreenCaptureListener> {
+class ScreenCaptureListenerStub
+    : public IRemoteStub<IStandardScreenCaptureListener> {
 public:
-    ScreenCaptureListenerStub();
-    virtual ~ScreenCaptureListenerStub();
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    void OnError(ScreenCaptureErrorType errorType, int32_t errorCode) override;
-    void OnAudioBufferAvailable(bool isReady, AudioCaptureSourceType type) override;
-    void OnVideoBufferAvailable(bool isReady) override;
-    void OnStateChange(AVScreenCaptureStateCode stateCode) override;
+  ScreenCaptureListenerStub();
+  virtual ~ScreenCaptureListenerStub();
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
+  void OnError(ScreenCaptureErrorType errorType, int32_t errorCode) override;
+  void OnAudioBufferAvailable(bool isReady,
+                              AudioCaptureSourceType type) override;
+  void OnVideoBufferAvailable(bool isReady) override;
+  void OnStateChange(AVScreenCaptureStateCode stateCode) override;
 
-    void SetScreenCaptureCallback(const std::shared_ptr<ScreenCaptureCallBack> &callback);
+  void SetScreenCaptureCallback(
+      const std::shared_ptr<ScreenCaptureCallBack> &callback);
 
 private:
-    std::shared_ptr<ScreenCaptureCallBack> callback_ = nullptr;
+  std::shared_ptr<ScreenCaptureCallBack> callback_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

@@ -22,24 +22,25 @@
 namespace panda::ecmascript {
 class JSAPIPlainArrayIterator : public JSObject {
 public:
-    static JSAPIPlainArrayIterator *Cast(TaggedObject *obj)
-    {
-        ASSERT(JSTaggedValue(obj).IsJSAPIPlainArrayIterator());
-        return static_cast<JSAPIPlainArrayIterator *>(obj);
-    }
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
-    static constexpr size_t ITERATED_PLAIN_ARRAY_OFFSET = JSObject::SIZE;
-    ACCESSORS(IteratedPlainArray, ITERATED_PLAIN_ARRAY_OFFSET, NEXT_INDEX_OFFSET);
-    ACCESSORS_PRIMITIVE_FIELD(NextIndex, int32_t, NEXT_INDEX_OFFSET, BIT_FIELD_OFFSET)
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static JSAPIPlainArrayIterator *Cast(TaggedObject *obj) {
+    ASSERT(JSTaggedValue(obj).IsJSAPIPlainArrayIterator());
+    return static_cast<JSAPIPlainArrayIterator *>(obj);
+  }
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static constexpr size_t ITERATED_PLAIN_ARRAY_OFFSET = JSObject::SIZE;
+  ACCESSORS(IteratedPlainArray, ITERATED_PLAIN_ARRAY_OFFSET, NEXT_INDEX_OFFSET);
+  ACCESSORS_PRIMITIVE_FIELD(NextIndex, int32_t, NEXT_INDEX_OFFSET,
+                            BIT_FIELD_OFFSET)
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    // define BitField
-    static constexpr size_t ITERATION_KIND_BITS = 2;  // 2 is define bit field
-    FIRST_BIT_FIELD(BitField, IterationKind, IterationKind, ITERATION_KIND_BITS)
+  // define BitField
+  static constexpr size_t ITERATION_KIND_BITS = 2; // 2 is define bit field
+  FIRST_BIT_FIELD(BitField, IterationKind, IterationKind, ITERATION_KIND_BITS)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_PLAIN_ARRAY_OFFSET, NEXT_INDEX_OFFSET)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_PLAIN_ARRAY_OFFSET,
+                                  NEXT_INDEX_OFFSET)
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JS_API_JS_API_PLAIN_ARRAY_ITERATOR_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JS_API_JS_API_PLAIN_ARRAY_ITERATOR_H

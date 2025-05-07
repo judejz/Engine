@@ -29,8 +29,8 @@
 #define protected public
 #endif
 
-#include "net_stats_sqlite_statement.h"
 #include "net_stats_database_helper.h"
+#include "net_stats_sqlite_statement.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -39,7 +39,6 @@ using namespace testing::ext;
 #define DTEST_LOG std::cout << __func__ << ":" << __LINE__ << ": "
 constexpr int32_t SQLITE_ERRORNUM = 21;
 } // namespace
-
 
 class NetStatsSqliteStatementTest : public testing::Test {
 public:
@@ -55,9 +54,7 @@ void NetStatsSqliteStatementTest::SetUpTestCase()
     instance_ = std::make_shared<NetStatsSqliteStatement>();
 }
 
-void NetStatsSqliteStatementTest::TearDownTestCase()
-{
-}
+void NetStatsSqliteStatementTest::TearDownTestCase() {}
 
 void NetStatsSqliteStatementTest::SetUp() {}
 

@@ -24,8 +24,9 @@
 #include "core/components_ng/base/frame_node.h"
 
 #ifdef ENABLE_ROSEN_BACKEND
-#include "core/components_ng/render/adapter/rosen_render_context.h"
 #include "transaction/rs_interfaces.h"
+
+#include "core/components_ng/render/adapter/rosen_render_context.h"
 #endif
 
 namespace {
@@ -45,8 +46,7 @@ namespace OHOS::Ace {
 std::recursive_mutex FormRenderWindow::globalMutex_;
 #endif
 
-FormRenderWindow::FormRenderWindow(RefPtr<TaskExecutor> taskExecutor, int32_t id)
-    : taskExecutor_(taskExecutor), id_(id)
+FormRenderWindow::FormRenderWindow(RefPtr<TaskExecutor> taskExecutor, int32_t id) : taskExecutor_(taskExecutor), id_(id)
 {
 #ifdef ENABLE_ROSEN_BACKEND
     ContainerScope scope(id);
@@ -101,18 +101,20 @@ FormRenderWindow::FormRenderWindow(RefPtr<TaskExecutor> taskExecutor, int32_t id
         std::lock_guard<std::recursive_mutex> lock(globalMutex_);
         rsUIDirector_->Init(); // Func Init Thread unsafe.
     }
-    
+
     std::string surfaceNodeName = "ArkTSCardNode";
-    struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = {.SurfaceNodeName = surfaceNodeName, .isSync = true};
+    struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName, .isSync = true };
     rsSurfaceNode_ = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     rsUIDirector_->SetRSSurfaceNode(rsSurfaceNode_);
 
-    rsUIDirector_->SetUITaskRunner([taskExecutor, id = id_](const std::function<void()>& task, uint32_t delay) {
-        ContainerScope scope(id);
-        CHECK_NULL_VOID(taskExecutor);
-        taskExecutor->PostDelayedTask(
-            task, TaskExecutor::TaskType::UI, delay, "ArkUIFormRenderServiceTask", PriorityType::HIGH);
-    }, id);
+    rsUIDirector_->SetUITaskRunner(
+        [taskExecutor, id = id_](const std::function<void()>& task, uint32_t delay) {
+            ContainerScope scope(id);
+            CHECK_NULL_VOID(taskExecutor);
+            taskExecutor->PostDelayedTask(
+                task, TaskExecutor::TaskType::UI, delay, "ArkUIFormRenderServiceTask", PriorityType::HIGH);
+        },
+        id);
 #else
     taskExecutor_ = nullptr;
     id_ = 0;
@@ -182,13 +184,9 @@ void FormRenderWindow::FlushTasks()
 #endif
 }
 
-void FormRenderWindow::Lock()
-{
-}
+void FormRenderWindow::Lock() {}
 
-void FormRenderWindow::Unlock()
-{
-}
+void FormRenderWindow::Unlock() {}
 
 void FormRenderWindow::FlushFrameRate(int32_t rate, int32_t animatorExpectedFrameRate, int32_t rateType)
 {
@@ -196,10 +194,10 @@ void FormRenderWindow::FlushFrameRate(int32_t rate, int32_t animatorExpectedFram
     if (frameRateLinker_ == nullptr) {
         return;
     }
-    decltype(frameRateData_) frameRateData{rate, animatorExpectedFrameRate, rateType};
+    decltype(frameRateData_) frameRateData { rate, animatorExpectedFrameRate, rateType };
     if (frameRateData_ != frameRateData) {
         frameRateData_ = frameRateData;
-        frameRateLinker_->UpdateFrameRateRange({0, RANGE_MAX_REFRESHRATE, rate, rateType}, animatorExpectedFrameRate);
+        frameRateLinker_->UpdateFrameRateRange({ 0, RANGE_MAX_REFRESHRATE, rate, rateType }, animatorExpectedFrameRate);
     }
 #endif
 }

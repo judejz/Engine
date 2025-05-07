@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
-#include <cstring>
 #include <cstdint>
+#include <cstring>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
 #define private public
-#include "print_manager_adapter_impl.h"
 #include "print_manager_adapter.h"
+#include "print_manager_adapter_impl.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -28,9 +28,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace NWeb {
 
-namespace {
-
-}
+namespace {}
 
 class PrintManagerAdapterImplTest : public testing::Test {
 public:
@@ -40,17 +38,13 @@ public:
     void TearDown();
 };
 
-void PrintManagerAdapterImplTest::SetUpTestCase(void)
-{}
+void PrintManagerAdapterImplTest::SetUpTestCase(void) {}
 
-void PrintManagerAdapterImplTest::TearDownTestCase(void)
-{}
+void PrintManagerAdapterImplTest::TearDownTestCase(void) {}
 
-void PrintManagerAdapterImplTest::SetUp(void)
-{}
+void PrintManagerAdapterImplTest::SetUp(void) {}
 
-void PrintManagerAdapterImplTest::TearDown(void)
-{}
+void PrintManagerAdapterImplTest::TearDown(void) {}
 
 class PrintDocumentAdapterImplMock : public PrintDocumentAdapterAdapter {
 public:
@@ -59,15 +53,16 @@ public:
 
     void OnStartLayoutWrite(const std::string& jobId, const PrintAttributesAdapter& oldAttrs,
         const PrintAttributesAdapter& newAttrs, uint32_t fd,
-        std::shared_ptr<PrintWriteResultCallbackAdapter> callback) override {}
+        std::shared_ptr<PrintWriteResultCallbackAdapter> callback) override
+    {}
 
     void OnJobStateChanged(const std::string& jobId, uint32_t state) override {}
 };
 
 class MockPrintWriteResultCallbackAdapter : public PrintWriteResultCallbackAdapter {
-    public:
-        MockPrintWriteResultCallbackAdapter() = default;
-        void WriteResultCallback(std::string jobId, uint32_t code) {}
+public:
+    MockPrintWriteResultCallbackAdapter() = default;
+    void WriteResultCallback(std::string jobId, uint32_t code) {}
 };
 
 /**
@@ -87,8 +82,8 @@ HWTEST_F(PrintManagerAdapterImplTest, PrintManagerAdapterImplTest_InitParamSet_0
     PrintAttributesAdapter printAttributesAdapter;
     PrintManagerAdapterImpl::GetInstance().Print("webPrintTestJob", printDocumentAdapterImpl, printAttributesAdapter);
     void* token = nullptr;
-    PrintManagerAdapterImpl::GetInstance().Print("webPrintTestJob", printDocumentAdapterImpl,
-        printAttributesAdapter, token);
+    PrintManagerAdapterImpl::GetInstance().Print(
+        "webPrintTestJob", printDocumentAdapterImpl, printAttributesAdapter, token);
     std::shared_ptr<PrintDocumentAdapterAdapter> mock = std::make_shared<PrintDocumentAdapterImplMock>();
     EXPECT_NE(mock, nullptr);
     PrintDocumentAdapterImpl documentAdapter(mock);
@@ -96,7 +91,7 @@ HWTEST_F(PrintManagerAdapterImplTest, PrintManagerAdapterImplTest_InitParamSet_0
     OHOS::Print::PrintAttributes oldAttrs = OHOS::Print::PrintAttributes();
     OHOS::Print::PrintAttributes newAttrs = OHOS::Print::PrintAttributes();
     uint32_t fd = 1;
-    auto writeResultCallback = [](std::string str, uint32_t index){};
+    auto writeResultCallback = [](std::string str, uint32_t index) {};
     uint32_t state = 1;
 
     EXPECT_NE(documentAdapter.cb_, nullptr);
@@ -107,5 +102,5 @@ HWTEST_F(PrintManagerAdapterImplTest, PrintManagerAdapterImplTest_InitParamSet_0
     documentAdapter.onJobStateChanged(jobId, state);
 #endif
 }
-}
 } // namespace NWeb
+} // namespace OHOS

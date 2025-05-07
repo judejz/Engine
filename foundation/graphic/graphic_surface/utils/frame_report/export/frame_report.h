@@ -17,56 +17,61 @@
 #define UTILS_INCLUDE_FRAME_REPORT_H
 
 #include <cstdint>
+#include <shared_mutex>
 #include <string>
 #include <unordered_map>
-#include <shared_mutex>
 
 namespace OHOS {
 namespace Rosen {
 
-using NotifyFrameInfoFunc = bool(*)(int32_t, const std::string&, int64_t, const std::string&);
+using NotifyFrameInfoFunc = bool (*)(int32_t, const std::string &, int64_t,
+                                     const std::string &);
 constexpr int32_t FR_DEFAULT_PID = 0;
 constexpr uint64_t FR_DEFAULT_UNIQUEID = 0;
 
 class FrameReport {
 public:
-    static FrameReport& GetInstance();
+  static FrameReport &GetInstance();
 
-    void SetGameScene(int32_t pid, int32_t state);
-    bool HasGameScene();
-    bool IsActiveGameWithPid(int32_t pid);
-    bool IsActiveGameWithUniqueId(uint64_t uniqueId);
-    void SetLastSwapBufferTime(int64_t lastSwapBufferTime);
-    void SetDequeueBufferTime(const std::string& layerName, int64_t dequeueBufferTime);
-    void SetQueueBufferTime(uint64_t uniqueId, const std::string& layerName, int64_t queueBufferTime);
-    void SetPendingBufferNum(const std::string& layerName, int32_t pendingBufferNum);
-    void Report(const std::string& layerName);
-    void ReportCommitTime(int64_t commitTime);
+  void SetGameScene(int32_t pid, int32_t state);
+  bool HasGameScene();
+  bool IsActiveGameWithPid(int32_t pid);
+  bool IsActiveGameWithUniqueId(uint64_t uniqueId);
+  void SetLastSwapBufferTime(int64_t lastSwapBufferTime);
+  void SetDequeueBufferTime(const std::string &layerName,
+                            int64_t dequeueBufferTime);
+  void SetQueueBufferTime(uint64_t uniqueId, const std::string &layerName,
+                          int64_t queueBufferTime);
+  void SetPendingBufferNum(const std::string &layerName,
+                           int32_t pendingBufferNum);
+  void Report(const std::string &layerName);
+  void ReportCommitTime(int64_t commitTime);
 
 private:
-    FrameReport();
-    ~FrameReport();
+  FrameReport();
+  ~FrameReport();
 
-    bool IsReportBySurfaceName(const std::string& layerName);
-    void LoadLibrary();
-    void CloseLibrary();
-    void* LoadSymbol(const std::string& symName);
+  bool IsReportBySurfaceName(const std::string &layerName);
+  void LoadLibrary();
+  void CloseLibrary();
+  void *LoadSymbol(const std::string &symName);
 
-    void DeletePidInfo();
-    void NotifyFrameInfo(int32_t pid, const std::string& layerName, int64_t timeStamp, const std::string& bufferMsg);
+  void DeletePidInfo();
+  void NotifyFrameInfo(int32_t pid, const std::string &layerName,
+                       int64_t timeStamp, const std::string &bufferMsg);
 
-    std::atomic<int32_t> activelyPid_ = FR_DEFAULT_PID;
-    std::atomic<uint64_t> activelyUniqueId_ = FR_DEFAULT_UNIQUEID;
-    std::atomic<int32_t> pendingBufferNum_ = 0;
-    std::atomic<int64_t> lastSwapBufferTime_ = 0;
-    std::atomic<int64_t> dequeueBufferTime_ = 0;
-    std::atomic<int64_t> queueBufferTime_ = 0;
+  std::atomic<int32_t> activelyPid_ = FR_DEFAULT_PID;
+  std::atomic<uint64_t> activelyUniqueId_ = FR_DEFAULT_UNIQUEID;
+  std::atomic<int32_t> pendingBufferNum_ = 0;
+  std::atomic<int64_t> lastSwapBufferTime_ = 0;
+  std::atomic<int64_t> dequeueBufferTime_ = 0;
+  std::atomic<int64_t> queueBufferTime_ = 0;
 
-    bool isGameSoLoaded_ = false;
-    void* gameSoHandle_ = nullptr;
-    NotifyFrameInfoFunc notifyFrameInfoFunc_ = nullptr;
+  bool isGameSoLoaded_ = false;
+  void *gameSoHandle_ = nullptr;
+  NotifyFrameInfoFunc notifyFrameInfoFunc_ = nullptr;
 
-    mutable std::shared_mutex mutex_;
+  mutable std::shared_mutex mutex_;
 };
 
 } // namespace Rosen

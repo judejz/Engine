@@ -16,20 +16,20 @@
 #include <sys/types.h>
 #include <unistd.h>
 #ifdef PLATFORM_IOS
-#include <pthread.h>
 #include <mm_malloc.h>
+#include <pthread.h>
 #include <stdlib.h>
 #else
 #include <malloc.h>
 #endif
-#include "task_queue.h"
-#include "media_log.h"
 #include "media_errors.h"
+#include "media_log.h"
+#include "task_queue.h"
 
 using namespace OHOS::QOS;
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "TaskQueue"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "TaskQueue" };
 }
 
 namespace OHOS {
@@ -42,8 +42,7 @@ TaskQueue::~TaskQueue()
 int32_t TaskQueue::Start()
 {
     std::unique_lock<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(thread_ == nullptr,
-        MSERR_OK, "Started already, ignore ! [%{public}s]", name_.c_str());
+    CHECK_AND_RETURN_RET_LOG(thread_ == nullptr, MSERR_OK, "Started already, ignore ! [%{public}s]", name_.c_str());
     isExit_ = false;
     thread_ = std::make_unique<std::thread>(&TaskQueue::TaskProcessor, this);
     MEDIA_LOGI("0x%{public}06" PRIXPTR " Instance thread started [%{public}s]", FAKE_POINTER(this), name_.c_str());
@@ -99,13 +98,13 @@ void TaskQueue::ResetQos()
 }
 
 // cancelNotExecuted = false, delayUs = 0ULL.
-__attribute__((no_sanitize("cfi"))) int32_t TaskQueue::EnqueueTask(const std::shared_ptr<ITaskHandler> &task,
-    bool cancelNotExecuted, uint64_t delayUs)
+__attribute__((no_sanitize("cfi"))) int32_t TaskQueue::EnqueueTask(
+    const std::shared_ptr<ITaskHandler>& task, bool cancelNotExecuted, uint64_t delayUs)
 {
     constexpr uint64_t MAX_DELAY_US = 10000000ULL; // max delay.
 
-    CHECK_AND_RETURN_RET_LOG(task != nullptr, MSERR_INVALID_VAL,
-        "Enqueue task when taskqueue task is nullptr.[%{public}s]", name_.c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        task != nullptr, MSERR_INVALID_VAL, "Enqueue task when taskqueue task is nullptr.[%{public}s]", name_.c_str());
 
     task->Clear();
 
@@ -129,10 +128,9 @@ __attribute__((no_sanitize("cfi"))) int32_t TaskQueue::EnqueueTask(const std::sh
         "Enqueue task but timestamp is overflow, why? [%{public}s]", name_.c_str());
 
     uint64_t executeTimeNs = delayUs * US_TO_NS + curTimeNs;
-    auto iter = std::find_if(taskList_.begin(), taskList_.end(), [executeTimeNs](const TaskHandlerItem &item) {
-        return (item.executeTimeNs_ > executeTimeNs);
-    });
-    (void)taskList_.insert(iter, {task, executeTimeNs});
+    auto iter = std::find_if(taskList_.begin(), taskList_.end(),
+        [executeTimeNs](const TaskHandlerItem& item) { return (item.executeTimeNs_ > executeTimeNs); });
+    (void)taskList_.insert(iter, { task, executeTimeNs });
     cond_.notify_all();
 
     return 0;
@@ -181,7 +179,7 @@ __attribute__((no_sanitize("cfi"))) void TaskQueue::TaskProcessor()
         if (curTimeNs >= item.executeTimeNs_) {
             taskList_.pop_front();
         } else {
-            uint64_t diff =  item.executeTimeNs_ - curTimeNs;
+            uint64_t diff = item.executeTimeNs_ - curTimeNs;
             (void)cond_.wait_for(lock, std::chrono::nanoseconds(diff));
             continue;
         }

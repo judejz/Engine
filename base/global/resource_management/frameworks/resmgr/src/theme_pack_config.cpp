@@ -19,67 +19,70 @@
 namespace OHOS {
 namespace Global {
 namespace Resource {
-ThemeConfig::ThemeConfig() : themeDirection_(DIRECTION_NOT_SET), themeColorMode_(COLOR_MODE_NOT_SET) {}
+ThemeConfig::ThemeConfig()
+    : themeDirection_(DIRECTION_NOT_SET), themeColorMode_(COLOR_MODE_NOT_SET) {}
 
-void ThemeConfig::SetThemeDirection(Direction direction)
-{
-    this->themeDirection_ = direction;
+void ThemeConfig::SetThemeDirection(Direction direction) {
+  this->themeDirection_ = direction;
 }
 
-void ThemeConfig::SetThemeColorMode(ColorMode colorMode)
-{
-    this->themeColorMode_ = colorMode;
+void ThemeConfig::SetThemeColorMode(ColorMode colorMode) {
+  this->themeColorMode_ = colorMode;
 }
 
-bool ThemeConfig::Match(const std::shared_ptr<ThemeConfig> &themeConfig, const ResConfigImpl &resConfig)
-{
-    ColorMode colorMode = resConfig.GetColorMode();
-    Direction direction = resConfig.GetDirection();
-    ColorMode themeColorMode_ = themeConfig->GetThemeColorMode();
-    Direction themeDirection_ = themeConfig->GetThemeDirection();
-    if (direction != DIRECTION_NOT_SET && themeDirection_ != DIRECTION_NOT_SET) {
-        if (direction != themeDirection_) {
-            return false;
-        }
+bool ThemeConfig::Match(const std::shared_ptr<ThemeConfig> &themeConfig,
+                        const ResConfigImpl &resConfig) {
+  ColorMode colorMode = resConfig.GetColorMode();
+  Direction direction = resConfig.GetDirection();
+  ColorMode themeColorMode_ = themeConfig->GetThemeColorMode();
+  Direction themeDirection_ = themeConfig->GetThemeDirection();
+  if (direction != DIRECTION_NOT_SET && themeDirection_ != DIRECTION_NOT_SET) {
+    if (direction != themeDirection_) {
+      return false;
     }
-    if (colorMode == DARK && !resConfig.GetAppColorMode() && !resConfig.GetAppDarkRes()) {
-        return themeColorMode_ == COLOR_MODE_NOT_SET;
+  }
+  if (colorMode == DARK && !resConfig.GetAppColorMode() &&
+      !resConfig.GetAppDarkRes()) {
+    return themeColorMode_ == COLOR_MODE_NOT_SET;
+  }
+  if (colorMode != COLOR_MODE_NOT_SET &&
+      themeColorMode_ != COLOR_MODE_NOT_SET) {
+    if (colorMode != themeColorMode_) {
+      return false;
     }
-    if (colorMode != COLOR_MODE_NOT_SET && themeColorMode_ != COLOR_MODE_NOT_SET) {
-        if (colorMode != themeColorMode_) {
-            return false;
-        }
-    }
-    return true;
+  }
+  return true;
 }
 
-bool ThemeConfig::BestMatch(const std::shared_ptr<ThemeConfig> &themeConfig, const ResConfigImpl &resConfig) const
-{
-    ColorMode colorMode = resConfig.GetColorMode();
-    Direction direction = resConfig.GetDirection();
-    ColorMode themeColorMode_ = themeConfig->GetThemeColorMode();
-    Direction themeDirection_ = themeConfig->GetThemeDirection();
-    if (this->themeDirection_ != themeDirection_ && direction != DIRECTION_NOT_SET) {
-        return this->themeDirection_ != DIRECTION_NOT_SET;
-    }
-  
-    if (this->themeColorMode_ != themeColorMode_ && colorMode != COLOR_MODE_NOT_SET) {
-        return this->themeColorMode_ != COLOR_MODE_NOT_SET;
-    }
-    return this->IsMoreMatchThan(themeConfig);
+bool ThemeConfig::BestMatch(const std::shared_ptr<ThemeConfig> &themeConfig,
+                            const ResConfigImpl &resConfig) const {
+  ColorMode colorMode = resConfig.GetColorMode();
+  Direction direction = resConfig.GetDirection();
+  ColorMode themeColorMode_ = themeConfig->GetThemeColorMode();
+  Direction themeDirection_ = themeConfig->GetThemeDirection();
+  if (this->themeDirection_ != themeDirection_ &&
+      direction != DIRECTION_NOT_SET) {
+    return this->themeDirection_ != DIRECTION_NOT_SET;
+  }
+
+  if (this->themeColorMode_ != themeColorMode_ &&
+      colorMode != COLOR_MODE_NOT_SET) {
+    return this->themeColorMode_ != COLOR_MODE_NOT_SET;
+  }
+  return this->IsMoreMatchThan(themeConfig);
 }
 
-bool ThemeConfig::IsMoreMatchThan(const std::shared_ptr<ThemeConfig> &themeConfig) const
-{
-    if (this->themeDirection_ != themeConfig->themeDirection_) {
-        return this->themeDirection_ != DIRECTION_NOT_SET;
-    }
+bool ThemeConfig::IsMoreMatchThan(
+    const std::shared_ptr<ThemeConfig> &themeConfig) const {
+  if (this->themeDirection_ != themeConfig->themeDirection_) {
+    return this->themeDirection_ != DIRECTION_NOT_SET;
+  }
 
-    if (this->themeColorMode_ != themeConfig->themeColorMode_) {
-        return this->themeColorMode_ != COLOR_MODE_NOT_SET;
-    }
-    
-    return true;
+  if (this->themeColorMode_ != themeConfig->themeColorMode_) {
+    return this->themeColorMode_ != COLOR_MODE_NOT_SET;
+  }
+
+  return true;
 }
 } // namespace Resource
 } // namespace Global

@@ -19,11 +19,11 @@
 #include <mutex>
 
 #include "frameworks/base/memory/ace_type.h"
-#include "frameworks/base/utils/noncopyable.h"
 #include "frameworks/base/utils/measure_util.h"
+#include "frameworks/base/utils/noncopyable.h"
 #include "frameworks/bridge/common/accessibility/accessibility_node_manager.h"
-#include "frameworks/bridge/declarative_frontend/ng/page_router_manager.h"
 #include "frameworks/bridge/declarative_frontend/ng/frontend_delegate_declarative_ng.h"
+#include "frameworks/bridge/declarative_frontend/ng/page_router_manager.h"
 
 namespace OHOS::Ace::Framework {
 // This is the primary class by which the CardFrontend delegates
@@ -77,7 +77,7 @@ public:
             updateCardData_(cardData_);
         }
     }
-	
+
     double MeasureText(MeasureContext context) override;
 
     ACE_DISALLOW_COPY_AND_MOVE(CardFrontendDelegateDeclarative);

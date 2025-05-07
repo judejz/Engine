@@ -15,14 +15,14 @@
 #ifndef OHOS_DRM_MEDIADECRYPTMODULESERVICE_H
 #define OHOS_DRM_MEDIADECRYPTMODULESERVICE_H
 
-#include <iostream>
-#include <refbase.h>
-#include "drm_host_manager.h"
-#include "drm_log.h"
 #include "drm_dfx.h"
 #include "drm_dfx_utils.h"
+#include "drm_host_manager.h"
+#include "drm_log.h"
 #include "media_decrypt_module_service_stub.h"
 #include "v1_0/media_decrypt_module_proxy.h"
+#include <iostream>
+#include <refbase.h>
 
 namespace OHOS {
 namespace DrmStandard {
@@ -31,32 +31,41 @@ using namespace OHOS::HDI;
 
 class MediaDecryptModuleService : public MediaDecryptModuleServiceStub {
 public:
-    MediaDecryptModuleService(sptr<OHOS::HDI::Drm::V1_0::IMediaDecryptModule> hdiMediaDecryptModule);
-    MediaDecryptModuleService(sptr<OHOS::HDI::Drm::V1_0::IMediaDecryptModule> hdiMediaDecryptModule,
-        StatisticsInfo statisticsInfo);
-    ~MediaDecryptModuleService();
-    int32_t Release() override;
-    int32_t DecryptMediaData(bool secureDecodrtState, IMediaDecryptModuleService::CryptInfo &cryptInfo,
-        IMediaDecryptModuleService::DrmBuffer &srcBuffer, IMediaDecryptModuleService::DrmBuffer &dstBuffer) override;
-    std::string GetDumpInfo();
+  MediaDecryptModuleService(
+      sptr<OHOS::HDI::Drm::V1_0::IMediaDecryptModule> hdiMediaDecryptModule);
+  MediaDecryptModuleService(
+      sptr<OHOS::HDI::Drm::V1_0::IMediaDecryptModule> hdiMediaDecryptModule,
+      StatisticsInfo statisticsInfo);
+  ~MediaDecryptModuleService();
+  int32_t Release() override;
+  int32_t
+  DecryptMediaData(bool secureDecodrtState,
+                   IMediaDecryptModuleService::CryptInfo &cryptInfo,
+                   IMediaDecryptModuleService::DrmBuffer &srcBuffer,
+                   IMediaDecryptModuleService::DrmBuffer &dstBuffer) override;
+  std::string GetDumpInfo();
 
 private:
-    void SetCryptInfo(OHOS::HDI::Drm::V1_0::CryptoInfo &cryptInfoTmp,
-        IMediaDecryptModuleService::CryptInfo &cryptInfo, uint32_t &bufLen);
-    void SetDrmBufferInfo(OHOS::HDI::Drm::V1_0::DrmBuffer* drmSrcBuffer, OHOS::HDI::Drm::V1_0::DrmBuffer* drmDstBuffer,
-        IMediaDecryptModuleService::DrmBuffer &srcBuffer, IMediaDecryptModuleService::DrmBuffer &dstBuffer,
-        uint32_t bufLen);
-    void UpdateDecryptionStatistics(int32_t decryptionResult, uint32_t bufLen, uint32_t curDuration);
-    const std::string GetTopThreeDecryptionDurations();
+  void SetCryptInfo(OHOS::HDI::Drm::V1_0::CryptoInfo &cryptInfoTmp,
+                    IMediaDecryptModuleService::CryptInfo &cryptInfo,
+                    uint32_t &bufLen);
+  void SetDrmBufferInfo(OHOS::HDI::Drm::V1_0::DrmBuffer *drmSrcBuffer,
+                        OHOS::HDI::Drm::V1_0::DrmBuffer *drmDstBuffer,
+                        IMediaDecryptModuleService::DrmBuffer &srcBuffer,
+                        IMediaDecryptModuleService::DrmBuffer &dstBuffer,
+                        uint32_t bufLen);
+  void UpdateDecryptionStatistics(int32_t decryptionResult, uint32_t bufLen,
+                                  uint32_t curDuration);
+  const std::string GetTopThreeDecryptionDurations();
 
-    std::recursive_mutex moduleLock_;
-    sptr<OHOS::HDI::Drm::V1_0::IMediaDecryptModule> hdiMediaDecryptModule_;
-    StatisticsInfo statisticsInfo_;
-    std::recursive_mutex statisticsMutex_;
-    DecryptionStatistics decryptStatistics_;
-    uint64_t instanceId_;
+  std::recursive_mutex moduleLock_;
+  sptr<OHOS::HDI::Drm::V1_0::IMediaDecryptModule> hdiMediaDecryptModule_;
+  StatisticsInfo statisticsInfo_;
+  std::recursive_mutex statisticsMutex_;
+  DecryptionStatistics decryptStatistics_;
+  uint64_t instanceId_;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // OHOS_DRM_MediaDecryptModuleService_H_

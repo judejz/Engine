@@ -20,34 +20,35 @@
 constexpr int32_t SIGNAL_NUM = 3;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "UIExtensionAbilityConnection"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {
+    LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "UIExtensionAbilityConnection"};
 }
 
 namespace OHOS {
 namespace Media {
 
-void UIExtensionAbilityConnection::OnAbilityConnectDone(const AppExecFwk::ElementName &element,
-    const sptr<IRemoteObject> &remoteObject, int32_t resultCode)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    data.WriteInt32(SIGNAL_NUM);
-    data.WriteString16(u"bundleName");
-    data.WriteString16(u"com.ohos.screenshot");
-    data.WriteString16(u"abilityName");
-    data.WriteString16(u"com.ohos.screenshot.DialogAbility");
-    data.WriteString16(u"parameters");
-    data.WriteString16(Str8ToStr16(commandStr_));
-    MEDIA_LOGE("UIExtensionAbilityConnection::OnAbilityConnectDone  start ");
-    remoteObject->SendRequest(IAbilityConnection::ON_ABILITY_CONNECT_DONE, data, reply, option);
-    MEDIA_LOGE("UIExtensionAbilityConnection::OnAbilityConnectDone  end ");
+void UIExtensionAbilityConnection::OnAbilityConnectDone(
+    const AppExecFwk::ElementName &element,
+    const sptr<IRemoteObject> &remoteObject, int32_t resultCode) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  data.WriteInt32(SIGNAL_NUM);
+  data.WriteString16(u"bundleName");
+  data.WriteString16(u"com.ohos.screenshot");
+  data.WriteString16(u"abilityName");
+  data.WriteString16(u"com.ohos.screenshot.DialogAbility");
+  data.WriteString16(u"parameters");
+  data.WriteString16(Str8ToStr16(commandStr_));
+  MEDIA_LOGE("UIExtensionAbilityConnection::OnAbilityConnectDone  start ");
+  remoteObject->SendRequest(IAbilityConnection::ON_ABILITY_CONNECT_DONE, data,
+                            reply, option);
+  MEDIA_LOGE("UIExtensionAbilityConnection::OnAbilityConnectDone  end ");
 }
 
-void UIExtensionAbilityConnection::OnAbilityDisconnectDone(const AppExecFwk::ElementName &element,
-    int32_t resultCode)
-{
-    MEDIA_LOGE("UIExtensionAbilityConnection::OnAbilityDisconnectDone  start ");
+void UIExtensionAbilityConnection::OnAbilityDisconnectDone(
+    const AppExecFwk::ElementName &element, int32_t resultCode) {
+  MEDIA_LOGE("UIExtensionAbilityConnection::OnAbilityDisconnectDone  start ");
 }
 } // namespace Media
 } // namespace OHOS

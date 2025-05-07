@@ -19,10 +19,9 @@ namespace OHOS {
 namespace Rosen {
 RSScreenData::RSScreenData(RSScreenCapability capability, RSScreenModeInfo activityModeInfo,
     const std::vector<RSScreenModeInfo>& supportModeInfo, ScreenPowerStatus powerStatus)
-    : capability_(capability), activityModeInfo_(activityModeInfo),
-    supportModeInfo_(supportModeInfo), powerStatus_(powerStatus)
-{
-}
+    : capability_(capability), activityModeInfo_(activityModeInfo), supportModeInfo_(supportModeInfo),
+      powerStatus_(powerStatus)
+{}
 
 void RSScreenData::SetCapability(const RSScreenCapability& capability)
 {
@@ -44,7 +43,6 @@ void RSScreenData::SetPowerStatus(ScreenPowerStatus powerStatus)
     powerStatus_ = powerStatus;
 }
 
-
 RSScreenCapability RSScreenData::GetCapability() const
 {
     return capability_;
@@ -65,7 +63,7 @@ ScreenPowerStatus RSScreenData::GetPowerStatus() const
     return powerStatus_;
 }
 
-bool RSScreenData::WriteVector(const std::vector<RSScreenModeInfo> &supportModes, Parcel &parcel) const
+bool RSScreenData::WriteVector(const std::vector<RSScreenModeInfo>& supportModes, Parcel& parcel) const
 {
     for (uint32_t modeIndex = 0; modeIndex < supportModes.size(); modeIndex++) {
         if (!parcel.WriteParcelable(&supportModes[modeIndex])) {
@@ -75,7 +73,7 @@ bool RSScreenData::WriteVector(const std::vector<RSScreenModeInfo> &supportModes
     return true;
 }
 
-bool RSScreenData::ReadVector(std::vector<RSScreenModeInfo> &unmarsupportModes, uint32_t unmarModeCount, Parcel &parcel)
+bool RSScreenData::ReadVector(std::vector<RSScreenModeInfo>& unmarsupportModes, uint32_t unmarModeCount, Parcel& parcel)
 {
     for (uint32_t modeIndex = 0; modeIndex < unmarModeCount; modeIndex++) {
         sptr<RSScreenModeInfo> itemMode = parcel.ReadParcelable<RSScreenModeInfo>();
@@ -88,7 +86,7 @@ bool RSScreenData::ReadVector(std::vector<RSScreenModeInfo> &unmarsupportModes, 
     return true;
 }
 
-bool RSScreenData::Marshalling(Parcel &parcel) const
+bool RSScreenData::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteParcelable(&capability_)) {
         return false;
@@ -108,7 +106,7 @@ bool RSScreenData::Marshalling(Parcel &parcel) const
     return true;
 }
 
-RSScreenData* RSScreenData::Unmarshalling(Parcel &parcel)
+RSScreenData* RSScreenData::Unmarshalling(Parcel& parcel)
 {
     sptr<RSScreenCapability> capability;
     sptr<RSScreenModeInfo> activityModeInfo;
@@ -132,9 +130,9 @@ RSScreenData* RSScreenData::Unmarshalling(Parcel &parcel)
     if (!parcel.ReadUint8(powerStatus)) {
         return nullptr;
     }
-    RSScreenData* screenData = new RSScreenData(*capability, *activityModeInfo,
-        supportModeInfo, static_cast<ScreenPowerStatus>(powerStatus));
+    RSScreenData* screenData =
+        new RSScreenData(*capability, *activityModeInfo, supportModeInfo, static_cast<ScreenPowerStatus>(powerStatus));
     return screenData;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

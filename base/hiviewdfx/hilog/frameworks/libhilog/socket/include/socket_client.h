@@ -16,8 +16,8 @@
 #ifndef SOCKET_CLIENT_H
 #define SOCKET_CLIENT_H
 
-#include <string>
 #include <memory>
+#include <string>
 #include <sys/un.h>
 
 #include "socket.h"
@@ -26,11 +26,12 @@ namespace OHOS {
 namespace HiviewDFX {
 class SocketClient : public Socket {
 public:
-    SocketClient(std::string serverPath, uint32_t socketType);
-    ~SocketClient() = default;
-    int Connect();
+  SocketClient(std::string serverPath, uint32_t socketType);
+  ~SocketClient() = default;
+  int Connect();
+
 private:
-    sockaddr_un serverAddr;
+  sockaddr_un serverAddr;
 };
 } // namespace HiviewDFX
 } // namespace OHOS

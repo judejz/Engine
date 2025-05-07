@@ -20,37 +20,40 @@
 #include <mutex>
 
 #include "audio_info.h"
-#include "i_audio_device_manager.h"
 #include "i_audio_device_adapter.h"
+#include "i_audio_device_manager.h"
 
 namespace OHOS {
 namespace AudioStandard {
 struct DeviceAdapterInfo {
-    std::shared_ptr<IAudioDeviceAdapter> devAdp = nullptr;
-    sptr<IAudioAdapter> audioAdapter = nullptr;
+  std::shared_ptr<IAudioDeviceAdapter> devAdp = nullptr;
+  sptr<IAudioAdapter> audioAdapter = nullptr;
 };
 
 class AudioDeviceManagerImpl : public IAudioDeviceManager {
 public:
-    AudioDeviceManagerImpl(const AudioDeviceManagerType devMgrType, sptr<IAudioManager> audioMgr)
-        : audioMgrType_(devMgrType), audioMgr_(audioMgr) {};
-    ~AudioDeviceManagerImpl() = default;
+  AudioDeviceManagerImpl(const AudioDeviceManagerType devMgrType,
+                         sptr<IAudioManager> audioMgr)
+      : audioMgrType_(devMgrType), audioMgr_(audioMgr){};
+  ~AudioDeviceManagerImpl() = default;
 
-    int32_t GetAllAdapters() override;
-    struct AudioAdapterDescriptor *GetTargetAdapterDesc(const std::string &adapterName, bool isMmap) override;
-    std::shared_ptr<IAudioDeviceAdapter> LoadAdapters(const std::string &adapterName, bool isMmap) override;
-    int32_t UnloadAdapter(const std::string &adapterName) override;
-    int32_t Release() override;
+  int32_t GetAllAdapters() override;
+  struct AudioAdapterDescriptor *
+  GetTargetAdapterDesc(const std::string &adapterName, bool isMmap) override;
+  std::shared_ptr<IAudioDeviceAdapter>
+  LoadAdapters(const std::string &adapterName, bool isMmap) override;
+  int32_t UnloadAdapter(const std::string &adapterName) override;
+  int32_t Release() override;
 
 private:
-    static constexpr int32_t INVALID_INDEX = -1;
+  static constexpr int32_t INVALID_INDEX = -1;
 
-    AudioDeviceManagerType audioMgrType_;
-    sptr<IAudioManager> audioMgr_;
-    std::mutex mtx_;
-    std::map<std::string, DeviceAdapterInfo> enableAdapters_;
-    std::vector<AudioAdapterDescriptor> descriptors_;
+  AudioDeviceManagerType audioMgrType_;
+  sptr<IAudioManager> audioMgr_;
+  std::mutex mtx_;
+  std::map<std::string, DeviceAdapterInfo> enableAdapters_;
+  std::vector<AudioAdapterDescriptor> descriptors_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_DEVICE_MANAGER_IMPL_H

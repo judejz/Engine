@@ -22,7 +22,7 @@
 namespace {
 constexpr uint32_t RENDERINGSTRATEGY_MULTIPLE_COLOR = 1;
 constexpr uint32_t RENDERINGSTRATEGY_MULTIPLE_OPACITY = 2;
-};
+}; // namespace
 
 namespace OHOS::Ace::NG {
 #define UPDATE_TEXT_STYLE(group, name, func)             \
@@ -80,8 +80,8 @@ TextStyle CreateTextStyleUsingTheme(const std::unique_ptr<FontStyle>& fontStyle,
     return textStyle;
 }
 
-void UseSelfStyle(const std::unique_ptr<FontStyle>& fontStyle,
-    const std::unique_ptr<TextLineStyle>& textLineStyle, TextStyle& textStyle)
+void UseSelfStyle(const std::unique_ptr<FontStyle>& fontStyle, const std::unique_ptr<TextLineStyle>& textLineStyle,
+    TextStyle& textStyle)
 {
     if (fontStyle) {
         UPDATE_TEXT_STYLE(fontStyle, FontSize, SetFontSize);

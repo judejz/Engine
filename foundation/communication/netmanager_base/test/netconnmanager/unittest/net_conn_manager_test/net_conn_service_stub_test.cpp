@@ -585,7 +585,7 @@ HWTEST_F(NetConnServiceStubTest, OnSetGlobalHttpProxyTest001, TestSize.Level1)
     if (!data.WriteInterfaceToken(NetConnServiceStub::GetDescriptor())) {
         return;
     }
-    HttpProxy httpProxy = { TEST_DOMAIN, 8080, {} };
+    HttpProxy httpProxy = {TEST_DOMAIN, 8080, {}};
     if (!httpProxy.Marshalling(data)) {
         return;
     }
@@ -1039,7 +1039,7 @@ HWTEST_F(NetConnServiceStubTest, OnEnableVnicNetwork001, TestSize.Level1)
         return;
     }
 
-    for (const auto &uid: uids) {
+    for (const auto &uid : uids) {
         if (!data.WriteInt32(uid)) {
             return;
         }

@@ -16,31 +16,37 @@
 #ifndef HCF_CIPHER_FACTORY_SPI_H
 #define HCF_CIPHER_FACTORY_SPI_H
 
-#include <stdint.h>
-#include "cipher.h"
 #include "algorithm_parameter.h"
-#include "key.h"
 #include "blob.h"
-#include "result.h"
+#include "cipher.h"
+#include "key.h"
 #include "params_parser.h"
+#include "result.h"
+#include <stdint.h>
 
 typedef struct HcfCipherGeneratorSpi HcfCipherGeneratorSpi;
 
 struct HcfCipherGeneratorSpi {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*init)(HcfCipherGeneratorSpi *self, enum HcfCryptoMode opMode,
-        HcfKey *key, HcfParamsSpec *params);
+  HcfResult (*init)(HcfCipherGeneratorSpi *self, enum HcfCryptoMode opMode,
+                    HcfKey *key, HcfParamsSpec *params);
 
-    HcfResult (*update)(HcfCipherGeneratorSpi *self, HcfBlob *input, HcfBlob *output);
+  HcfResult (*update)(HcfCipherGeneratorSpi *self, HcfBlob *input,
+                      HcfBlob *output);
 
-    HcfResult (*doFinal)(HcfCipherGeneratorSpi *self, HcfBlob *input, HcfBlob *output);
+  HcfResult (*doFinal)(HcfCipherGeneratorSpi *self, HcfBlob *input,
+                       HcfBlob *output);
 
-    HcfResult (*setCipherSpecUint8Array)(HcfCipherGeneratorSpi *self, CipherSpecItem item, HcfBlob pSource);
+  HcfResult (*setCipherSpecUint8Array)(HcfCipherGeneratorSpi *self,
+                                       CipherSpecItem item, HcfBlob pSource);
 
-    HcfResult (*getCipherSpecString)(HcfCipherGeneratorSpi *self, CipherSpecItem item, char **returnString);
+  HcfResult (*getCipherSpecString)(HcfCipherGeneratorSpi *self,
+                                   CipherSpecItem item, char **returnString);
 
-    HcfResult (*getCipherSpecUint8Array)(HcfCipherGeneratorSpi *self, CipherSpecItem item, HcfBlob *returnUint8Array);
+  HcfResult (*getCipherSpecUint8Array)(HcfCipherGeneratorSpi *self,
+                                       CipherSpecItem item,
+                                       HcfBlob *returnUint8Array);
 };
 
 #endif

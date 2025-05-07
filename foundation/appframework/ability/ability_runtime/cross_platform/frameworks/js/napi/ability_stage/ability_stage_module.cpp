@@ -55,7 +55,7 @@ static napi_module_with_js _module = {
     .nm_version = 0,
     .nm_filename = "app/ability/libabilitystage.so/ability_stage.js",
     .nm_modname = "app.ability.AbilityStage",
-    .nm_get_js_code =NAPI_app_ability_AbilityStage_GetJSCode,
+    .nm_get_js_code = NAPI_app_ability_AbilityStage_GetJSCode,
     .nm_get_abc_code = (GetJSCodeCallback)NAPI_app_ability_AbilityStage_GetABCCode,
 };
 

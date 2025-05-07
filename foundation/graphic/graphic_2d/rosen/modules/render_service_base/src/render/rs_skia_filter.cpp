@@ -14,13 +14,16 @@
  */
 
 #include "render/rs_skia_filter.h"
+
 #include <memory>
+
 #include "draw/blend_mode.h"
 
 namespace OHOS {
 namespace Rosen {
 RSDrawingFilterOriginal::RSDrawingFilterOriginal(std::shared_ptr<Drawing::ImageFilter> imageFilter)
-    : RSFilter(), imageFilter_(imageFilter) {}
+    : RSFilter(), imageFilter_(imageFilter)
+{}
 
 RSDrawingFilterOriginal::~RSDrawingFilterOriginal() {}
 

@@ -19,9 +19,9 @@
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "bridge/declarative_frontend/jsview/models/list_item_group_model_impl.h"
 #include "bridge/declarative_frontend/view_stack_processor.h"
-#include "core/components_v2/list/list_item_group_component.h"
 #include "core/components_ng/pattern/list/list_item_group_model.h"
 #include "core/components_ng/pattern/list/list_item_group_model_ng.h"
+#include "core/components_v2/list/list_item_group_component.h"
 
 namespace OHOS::Ace {
 
@@ -51,8 +51,8 @@ ListItemGroupModel* ListItemGroupModel::GetInstance()
 namespace OHOS::Ace::Framework {
 
 namespace {
-bool ParseChange(const JSRef<JSObject>& changeObject, const float defaultSize, int32_t& start,
-    int32_t& deleteCount, std::vector<float>& newChildrenSize)
+bool ParseChange(const JSRef<JSObject>& changeObject, const float defaultSize, int32_t& start, int32_t& deleteCount,
+    std::vector<float>& newChildrenSize)
 {
     if (!JSViewAbstract::ParseJsInteger<int32_t>(changeObject->GetProperty("start"), start) || start < 0) {
         return false;
@@ -61,7 +61,7 @@ bool ParseChange(const JSRef<JSObject>& changeObject, const float defaultSize, i
         // If only input one parameter, set -1 to deleteCount for deleting elements after index 'start' in the array.
         deleteCount = -1;
     } else if (!JSViewAbstract::ParseJsInteger<int32_t>(changeObject->GetProperty("deleteCount"), deleteCount) ||
-        deleteCount < 0) {
+               deleteCount < 0) {
         deleteCount = 0;
     }
     auto childrenSizeValue = changeObject->GetProperty("childrenSize");
@@ -216,9 +216,7 @@ void JSListItemGroup::SetDivider(const JSCallbackInfo& args)
     args.ReturnSelf();
 }
 
-void JSListItemGroup::SetAspectRatio(const JSCallbackInfo& args)
-{
-}
+void JSListItemGroup::SetAspectRatio(const JSCallbackInfo& args) {}
 
 void JSListItemGroup::JSBind(BindingTarget globalObj)
 {

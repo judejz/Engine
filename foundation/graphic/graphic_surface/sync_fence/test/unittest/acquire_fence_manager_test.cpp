@@ -24,60 +24,55 @@ using namespace testing::ext;
 namespace OHOS {
 class AcquireFenceTrackerTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
 };
 
-void AcquireFenceTrackerTest::SetUpTestCase()
-{
-}
+void AcquireFenceTrackerTest::SetUpTestCase() {}
 
-void AcquireFenceTrackerTest::TearDownTestCase()
-{
+void AcquireFenceTrackerTest::TearDownTestCase() {}
+
+/*
+ * Function: TrackFence
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call TrackFence
+ *                  2. check ret
+ */
+HWTEST_F(AcquireFenceTrackerTest, TrackFence001,
+         Function | MediumTest | Level2) {
+  sptr<SyncTimeline> syncTimeline_ = new SyncTimeline();
+  int32_t fd = syncTimeline_->GenerateFence("Acquire Fence", 20);
+  sptr<SyncFence> syncFence = new SyncFence(fd);
+  bool traceTag = true;
+  AcquireFenceTracker::TrackFence((const sptr<SyncFence> &)syncFence, traceTag);
 }
 
 /*
-* Function: TrackFence
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call TrackFence
-*                  2. check ret
-*/
-HWTEST_F(AcquireFenceTrackerTest, TrackFence001, Function | MediumTest | Level2)
-{
-    sptr<SyncTimeline> syncTimeline_ = new SyncTimeline();
-    int32_t fd = syncTimeline_->GenerateFence("Acquire Fence", 20);
-    sptr<SyncFence> syncFence = new SyncFence(fd);
-    bool traceTag = true;
-    AcquireFenceTracker::TrackFence((const sptr<SyncFence>&)syncFence, traceTag);
+ * Function: SetBlurSize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetBlurSize
+ *                  2. check ret
+ */
+HWTEST_F(AcquireFenceTrackerTest, blurSize001, Function | MediumTest | Level2) {
+  int32_t blurSize = 10;
+  AcquireFenceTracker::SetBlurSize(blurSize);
 }
 
 /*
-* Function: SetBlurSize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetBlurSize
-*                  2. check ret
-*/
-HWTEST_F(AcquireFenceTrackerTest, blurSize001, Function | MediumTest | Level2)
-{
-    int32_t blurSize = 10;
-    AcquireFenceTracker::SetBlurSize(blurSize);
+ * Function: SetContainerNodeNum
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetContainerNodeNum
+ *                  2. check ret
+ */
+HWTEST_F(AcquireFenceTrackerTest, SetContainerNodeNum001,
+         Function | MediumTest | Level2) {
+  int containerNodeNum = 1000;
+  AcquireFenceTracker::SetContainerNodeNum(containerNodeNum);
 }
-
-/*
-* Function: SetContainerNodeNum
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetContainerNodeNum
-*                  2. check ret
-*/
-HWTEST_F(AcquireFenceTrackerTest, SetContainerNodeNum001, Function | MediumTest | Level2)
-{
-    int containerNodeNum = 1000;
-    AcquireFenceTracker::SetContainerNodeNum(containerNodeNum);
-}
-}
+} // namespace OHOS

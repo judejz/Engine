@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
+#include <gtest/gtest.h>
+
 #include "hdi_screen.h"
 #include "mock_hdi_device.h"
-
-#include <gtest/gtest.h>
 
 using namespace testing;
 using namespace testing::ext;
@@ -67,14 +67,14 @@ void HdiScreenTest::TearDownTestCase()
 
 namespace {
 /*
-* Function: CheckDeviceNull001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call ScreenFuncs before Init
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, CheckDeviceNull001, Function | MediumTest| Level3)
+ * Function: CheckDeviceNull001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ScreenFuncs before Init
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, CheckDeviceNull001, Function | MediumTest | Level3)
 {
     GraphicDisplayCapability dcap;
     ASSERT_EQ(hdiScreen_->GetScreenCapability(dcap), GRAPHIC_DISPLAY_NULL_PTR);
@@ -115,14 +115,14 @@ HWTEST_F(HdiScreenTest, CheckDeviceNull001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: Init001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call Init001
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, Init001, Function | MediumTest| Level3)
+ * Function: Init001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Init001
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, Init001, Function | MediumTest | Level3)
 {
     // set hdiScreen_->hdidevice_ to null
     hdiScreen_->SetHdiDevice(nullptr);
@@ -137,70 +137,70 @@ HWTEST_F(HdiScreenTest, Init001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: GetScreenCapability001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenCapability
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, GetScreenCapability001, Function | MediumTest| Level3)
+ * Function: GetScreenCapability001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenCapability
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, GetScreenCapability001, Function | MediumTest | Level3)
 {
     GraphicDisplayCapability displayCapability = {};
     ASSERT_EQ(HdiScreenTest::hdiScreen_->GetScreenCapability(displayCapability), 0);
 }
 
 /*
-* Function: GetScreenSupportedModes001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenSupportedModes
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, GetScreenSupportedModes001, Function | MediumTest| Level3)
+ * Function: GetScreenSupportedModes001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenSupportedModes
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, GetScreenSupportedModes001, Function | MediumTest | Level3)
 {
     std::vector<GraphicDisplayModeInfo> modeInfo = {};
     ASSERT_EQ(HdiScreenTest::hdiScreen_->GetScreenSupportedModes(modeInfo), 0);
 }
 
 /*
-* Function: GetScreenMode001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenMode
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, GetScreenMode001, Function | MediumTest| Level3)
+ * Function: GetScreenMode001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenMode
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, GetScreenMode001, Function | MediumTest | Level3)
 {
     uint32_t modeId = 0;
     ASSERT_EQ(HdiScreenTest::hdiScreen_->GetScreenMode(modeId), 0);
 }
 
 /*
-* Function: SetScreenMode001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenMode
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, SetScreenMode001, Function | MediumTest| Level3)
+ * Function: SetScreenMode001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenMode
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, SetScreenMode001, Function | MediumTest | Level3)
 {
     uint32_t modeId = 0;
     ASSERT_EQ(HdiScreenTest::hdiScreen_->SetScreenMode(modeId), 0);
 }
 
 /*
-* Function: SetScreenOverlayResolution001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenOverlayResolution
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, SetScreenOverlayResolution001, Function | MediumTest| Level3)
+ * Function: SetScreenOverlayResolution001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenOverlayResolution
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, SetScreenOverlayResolution001, Function | MediumTest | Level3)
 {
     uint32_t width = 1080;
     uint32_t height = 1920;
@@ -208,96 +208,96 @@ HWTEST_F(HdiScreenTest, SetScreenOverlayResolution001, Function | MediumTest| Le
 }
 
 /*
-* Function: GetScreenPowerStatus001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenPowerStatus
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, GetScreenPowerStatus001, Function | MediumTest| Level3)
+ * Function: GetScreenPowerStatus001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenPowerStatus
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, GetScreenPowerStatus001, Function | MediumTest | Level3)
 {
     GraphicDispPowerStatus dispPowerStatus = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON;
     ASSERT_EQ(HdiScreenTest::hdiScreen_->GetScreenPowerStatus(dispPowerStatus), 0);
 }
 
 /*
-* Function: SetScreenPowerStatus001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenPowerStatus
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, SetScreenPowerStatus001, Function | MediumTest| Level3)
+ * Function: SetScreenPowerStatus001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenPowerStatus
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, SetScreenPowerStatus001, Function | MediumTest | Level3)
 {
     GraphicDispPowerStatus dispPowerStatus = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON;
     ASSERT_EQ(HdiScreenTest::hdiScreen_->SetScreenPowerStatus(dispPowerStatus), 0);
 }
 
 /*
-* Function: GetScreenBacklight001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenBacklight
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, GetScreenBacklight001, Function | MediumTest| Level3)
+ * Function: GetScreenBacklight001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenBacklight
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, GetScreenBacklight001, Function | MediumTest | Level3)
 {
     uint32_t level = 0;
     ASSERT_EQ(HdiScreenTest::hdiScreen_->GetScreenBacklight(level), 0);
 }
 
 /*
-* Function: SetScreenBacklight001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenBacklight
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, SetScreenBacklight001, Function | MediumTest| Level3)
+ * Function: SetScreenBacklight001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenBacklight
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, SetScreenBacklight001, Function | MediumTest | Level3)
 {
     uint32_t level = 0;
     ASSERT_EQ(HdiScreenTest::hdiScreen_->SetScreenBacklight(level), 0);
 }
 
 /*
-* Function: SetScreenVsyncEnabled001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenVsyncEnabled
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, SetScreenVsyncEnabled001, Function | MediumTest| Level3)
+ * Function: SetScreenVsyncEnabled001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenVsyncEnabled
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, SetScreenVsyncEnabled001, Function | MediumTest | Level3)
 {
     bool enabled = false;
     ASSERT_EQ(HdiScreenTest::hdiScreen_->SetScreenVsyncEnabled(enabled), 0);
 }
 
 /*
-* Function: SetScreenColorTransform001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenColorTransform
-*                  2. check ret
-*/
-HWTEST_F(HdiScreenTest, SetScreenColorTransform001, Function | MediumTest| Level3)
+ * Function: SetScreenColorTransform001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenColorTransform
+ *                  2. check ret
+ */
+HWTEST_F(HdiScreenTest, SetScreenColorTransform001, Function | MediumTest | Level3)
 {
     std::vector<float> matrix = { 0.0 };
     ASSERT_EQ(HdiScreenTest::hdiScreen_->SetScreenColorTransform(matrix), 0);
 }
 
 /*
-* Function: GetScreenSupportedColorGamuts001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenSupportedColorGamuts
-*                  2. check ret
+ * Function: GetScreenSupportedColorGamuts001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenSupportedColorGamuts
+ *                  2. check ret
  */
 HWTEST_F(HdiScreenTest, GetScreenSupportedColorGamuts001, Function | MediumTest | Level2)
 {
@@ -307,12 +307,12 @@ HWTEST_F(HdiScreenTest, GetScreenSupportedColorGamuts001, Function | MediumTest 
 }
 
 /*
-* Function: SetScreenColorGamut001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenColorGamut
-*                  2. check ret
+ * Function: SetScreenColorGamut001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenColorGamut
+ *                  2. check ret
  */
 HWTEST_F(HdiScreenTest, SetScreenColorGamut001, Function | MediumTest | Level2)
 {
@@ -321,12 +321,12 @@ HWTEST_F(HdiScreenTest, SetScreenColorGamut001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: GetScreenColorGamut001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenColorGamut
-*                  2. check ret
+ * Function: GetScreenColorGamut001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenColorGamut
+ *                  2. check ret
  */
 HWTEST_F(HdiScreenTest, GetScreenColorGamut001, Function | MediumTest | Level2)
 {
@@ -335,12 +335,12 @@ HWTEST_F(HdiScreenTest, GetScreenColorGamut001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetScreenGamutMap001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenGamutMap
-*                  2. check ret
+ * Function: SetScreenGamutMap001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenGamutMap
+ *                  2. check ret
  */
 HWTEST_F(HdiScreenTest, SetScreenGamutMap001, Function | MediumTest | Level2)
 {
@@ -349,12 +349,12 @@ HWTEST_F(HdiScreenTest, SetScreenGamutMap001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: GetScreenGamutMap001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenGamutMap
-*                  2. check ret
+ * Function: GetScreenGamutMap001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenGamutMap
+ *                  2. check ret
  */
 HWTEST_F(HdiScreenTest, GetScreenGamutMap001, Function | MediumTest | Level2)
 {
@@ -363,12 +363,12 @@ HWTEST_F(HdiScreenTest, GetScreenGamutMap001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: GetHDRCapabilityInfos001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetHDRCapabilityInfos
-*                  2. check ret
+ * Function: GetHDRCapabilityInfos001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetHDRCapabilityInfos
+ *                  2. check ret
  */
 HWTEST_F(HdiScreenTest, GetHDRCapabilityInfos001, Function | MediumTest | Level2)
 {
@@ -382,12 +382,12 @@ HWTEST_F(HdiScreenTest, GetHDRCapabilityInfos001, Function | MediumTest | Level2
 }
 
 /*
-* Function: GetSupportedMetaDataKey001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetSupportedMetaDataKey
-*                  2. check ret
+ * Function: GetSupportedMetaDataKey001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetSupportedMetaDataKey
+ *                  2. check ret
  */
 HWTEST_F(HdiScreenTest, GetSupportedMetaDataKey001, Function | MediumTest | Level2)
 {
@@ -397,12 +397,12 @@ HWTEST_F(HdiScreenTest, GetSupportedMetaDataKey001, Function | MediumTest | Leve
 }
 
 /*
-* Function: SetScreenConstraint001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenConstraint
-*                  2. check ret
+ * Function: SetScreenConstraint001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenConstraint
+ *                  2. check ret
  */
 HWTEST_F(HdiScreenTest, SetScreenConstraint001, Function | MediumTest | Level3)
 {

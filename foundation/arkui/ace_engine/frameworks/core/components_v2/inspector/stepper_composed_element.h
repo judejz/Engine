@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_STEPPER_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_STEPPER_COMPOSED_ELEMENT_H
 
-#include "core/components/stepper/stepper_element.h"
 #include "core/components/stepper/render_stepper.h"
+#include "core/components/stepper/stepper_element.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/pipeline/base/composed_element.h"
 
@@ -40,10 +40,11 @@ public:
         return StepperComposedElement::TypeId();
     }
     void UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent) override;
+
 private:
     RefPtr<StepperComponent> GetStepperComponent() const;
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_STEPPER_COMPOSED_ELEMENT_H

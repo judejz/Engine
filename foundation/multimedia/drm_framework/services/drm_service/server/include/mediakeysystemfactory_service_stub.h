@@ -16,32 +16,34 @@
 #ifndef OHOS_DRM_MEDIA_KEY_SYSTEM_FACTORY_SERVICE_STUB_H
 #define OHOS_DRM_MEDIA_KEY_SYSTEM_FACTORY_SERVICE_STUB_H
 
-#include <mutex>
-#include <map>
-#include <iostream>
-#include <vector>
+#include "drm_death_recipient.h"
+#include "i_drm_listener.h"
 #include "i_mediakeysystemfactory_service.h"
 #include "iremote_stub.h"
-#include "i_drm_listener.h"
-#include "drm_death_recipient.h"
 #include "remote_request_code.h"
+#include <iostream>
+#include <map>
+#include <mutex>
+#include <vector>
 
 namespace OHOS {
 namespace DrmStandard {
-class MediaKeySystemFactoryServiceStub : public IRemoteStub<IMediaKeySystemFactoryService> {
+class MediaKeySystemFactoryServiceStub
+    : public IRemoteStub<IMediaKeySystemFactoryService> {
 public:
-    MediaKeySystemFactoryServiceStub();
-    ~MediaKeySystemFactoryServiceStub();
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-        MessageOption &option) override;
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
-    virtual void DistroyForClientDied(pid_t pid) = 0;
+  MediaKeySystemFactoryServiceStub();
+  ~MediaKeySystemFactoryServiceStub();
+  virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                                  MessageParcel &reply,
+                                  MessageOption &option) override;
+  int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
+  virtual void DistroyForClientDied(pid_t pid) = 0;
 
 private:
-    std::recursive_mutex factoryServiceStubMutex_;
-    void MediaKeySystemFactoryClientDied(pid_t pid);
-    std::map<pid_t, sptr<DrmDeathRecipient>> deathRecipientMap_;
-    std::map<pid_t, sptr<IDrmListener>> clientListenerMap_;
+  std::recursive_mutex factoryServiceStubMutex_;
+  void MediaKeySystemFactoryClientDied(pid_t pid);
+  std::map<pid_t, sptr<DrmDeathRecipient>> deathRecipientMap_;
+  std::map<pid_t, sptr<IDrmListener>> clientListenerMap_;
 };
 } // namespace DrmStandard
 } // namespace OHOS

@@ -16,9 +16,9 @@
 #ifndef INTERFACES_INNERKITS_WMCLIENT_WINDOW_H
 #define INTERFACES_INNERKITS_WMCLIENT_WINDOW_H
 
+#include <promise.h>
 #include <refbase.h>
 #include <surface.h>
-#include <promise.h>
 
 #include "window_manager_type.h"
 
@@ -27,16 +27,16 @@ class Window : public RefBase {
 public:
     virtual sptr<Surface> GetSurface() const = 0;
     virtual sptr<IBufferProducer> GetProducer() const = 0;
-    virtual int32_t       GetID() const = 0;
-    virtual int32_t       GetX() const = 0;
-    virtual int32_t       GetY() const = 0;
-    virtual uint32_t      GetWidth() const = 0;
-    virtual uint32_t      GetHeight() const = 0;
-    virtual uint32_t      GetDestWidth() const = 0;
-    virtual uint32_t      GetDestHeight() const = 0;
-    virtual bool          GetVisibility() const = 0;
-    virtual WindowType    GetType() const = 0;
-    virtual WindowMode    GetMode() const = 0;
+    virtual int32_t GetID() const = 0;
+    virtual int32_t GetX() const = 0;
+    virtual int32_t GetY() const = 0;
+    virtual uint32_t GetWidth() const = 0;
+    virtual uint32_t GetHeight() const = 0;
+    virtual uint32_t GetDestWidth() const = 0;
+    virtual uint32_t GetDestHeight() const = 0;
+    virtual bool GetVisibility() const = 0;
+    virtual WindowType GetType() const = 0;
+    virtual WindowMode GetMode() const = 0;
 
     virtual sptr<Promise<GSError>> Show() = 0;
     virtual sptr<Promise<GSError>> Hide() = 0;
@@ -64,8 +64,7 @@ public:
         return false;
     }
 
-    virtual GSError EnterPIPMode(int32_t x, int32_t y,
-                                 uint32_t width, uint32_t height)
+    virtual GSError EnterPIPMode(int32_t x, int32_t y, uint32_t width, uint32_t height)
     {
         return GSERROR_NOT_SUPPORT;
     }

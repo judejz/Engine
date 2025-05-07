@@ -16,8 +16,9 @@
 #ifndef DRAW_CMD_LIST_H
 #define DRAW_CMD_LIST_H
 
-#include "draw/canvas.h"
 #include "recording/cmd_list.h"
+
+#include "draw/canvas.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -31,10 +32,7 @@ public:
      * @param   DEFERRED    add op to vector and then add to contiguous buffer if needed
      * @detail  playback can get all op from continouns buffer in IMMEDIATE mode or vector int DEFERRED mode
      */
-    enum class UnmarshalMode {
-        IMMEDIATE,
-        DEFERRED
-    };
+    enum class UnmarshalMode { IMMEDIATE, DEFERRED };
 
     /**
      * @brief   Creates a DrawCmdList with contiguous buffers.
@@ -189,6 +187,7 @@ public:
     size_t CountTextBlobNum();
 
     void Dump(std::string& out);
+
 private:
     void ClearCache();
     void GenerateCacheByVector(Canvas* canvas, const Rect* rect);

@@ -20,12 +20,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -33,32 +33,28 @@ class Expression;
 
 class SwitchCaseStatement : public Statement {
 public:
-    explicit SwitchCaseStatement(Expression *test, ArenaVector<Statement *> &&consequent)
-        : Statement(AstNodeType::SWITCH_CASE_STATEMENT), test_(test), consequent_(std::move(consequent))
-    {
-    }
+  explicit SwitchCaseStatement(Expression *test,
+                               ArenaVector<Statement *> &&consequent)
+      : Statement(AstNodeType::SWITCH_CASE_STATEMENT), test_(test),
+        consequent_(std::move(consequent)) {}
 
-    const Expression *Test() const
-    {
-        return test_;
-    }
+  const Expression *Test() const { return test_; }
 
-    const ArenaVector<Statement *> &Consequent() const
-    {
-        return consequent_;
-    }
+  const ArenaVector<Statement *> &Consequent() const { return consequent_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 protected:
-    Expression *test_;
-    ArenaVector<Statement *> consequent_;
+  Expression *test_;
+  ArenaVector<Statement *> consequent_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

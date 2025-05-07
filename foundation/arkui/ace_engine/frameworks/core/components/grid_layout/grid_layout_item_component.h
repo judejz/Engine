@@ -29,8 +29,7 @@ class ACE_EXPORT GridLayoutItemComponent : public SoleChildComponent {
 
 public:
     GridLayoutItemComponent() = default;
-    explicit GridLayoutItemComponent(const RefPtr<Component>& child)
-        : SoleChildComponent(child) {}
+    explicit GridLayoutItemComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
     ~GridLayoutItemComponent() override = default;
 
     RefPtr<RenderNode> CreateRenderNode() override;
@@ -156,8 +155,8 @@ private:
     bool forceRebuild_ = false;
     OnSelectFunc onSelectId_;
     bool selectable_ = true;
-    Dimension itemWidth_ {-1};
-    Dimension itemHeight_ {-1};
+    Dimension itemWidth_ { -1 };
+    Dimension itemHeight_ { -1 };
     DeepRenderFunc deepRenderFunc_ = nullptr;
     bool isLazyCreating_ = false;
 };

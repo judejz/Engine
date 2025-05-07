@@ -18,13 +18,12 @@
 
 #include <list>
 #include <optional>
-#include <unordered_map>
 #include <string>
+#include <unordered_map>
 
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi/native_node_api.h"
-
 #include "ui_observer_listener.h"
 
 #include "core/components_ng/base/observer_handler.h"
@@ -40,12 +39,11 @@ public:
     static void HandleNavigationStateChange(const NG::NavDestinationInfo& info);
 
     static void RegisterScrollEventCallback(const std::shared_ptr<UIObserverListener>& listener);
-    static void RegisterScrollEventCallback(
-        const std::string& id, const std::shared_ptr<UIObserverListener>& listener);
+    static void RegisterScrollEventCallback(const std::string& id, const std::shared_ptr<UIObserverListener>& listener);
     static void UnRegisterScrollEventCallback(napi_value cb);
     static void UnRegisterScrollEventCallback(const std::string& id, napi_value cb);
-    static void HandleScrollEventStateChange(const std::string& id, int32_t uniqueId,
-        NG::ScrollEventType eventType, float offset);
+    static void HandleScrollEventStateChange(
+        const std::string& id, int32_t uniqueId, NG::ScrollEventType eventType, float offset);
 
     static void RegisterRouterPageCallback(
         napi_env env, napi_value uiAbilityContext, const std::shared_ptr<UIObserverListener>& listener);
@@ -67,19 +65,17 @@ public:
     static void HandDrawCommandSendChange();
     static void HandLayoutDoneChange();
 
-    static void RegisterNavDestinationSwitchCallback(
-        napi_env env, napi_value uiAbilityContext, const std::optional<std::string>& navigationId,
-        const std::shared_ptr<UIObserverListener>& listener);
-    static void RegisterNavDestinationSwitchCallback(
-        int32_t uiContextInstanceId, const std::optional<std::string>& navigationId,
-        const std::shared_ptr<UIObserverListener>& listener);
-    static void UnRegisterNavDestinationSwitchCallback(napi_env env, napi_value uiAbilityContext,
-        const std::optional<std::string>& navigationId, napi_value callback);
-    static void UnRegisterNavDestinationSwitchCallback(int32_t uiContextInstanceId,
-        const std::optional<std::string>& navigationId, napi_value callback);
+    static void RegisterNavDestinationSwitchCallback(napi_env env, napi_value uiAbilityContext,
+        const std::optional<std::string>& navigationId, const std::shared_ptr<UIObserverListener>& listener);
+    static void RegisterNavDestinationSwitchCallback(int32_t uiContextInstanceId,
+        const std::optional<std::string>& navigationId, const std::shared_ptr<UIObserverListener>& listener);
+    static void UnRegisterNavDestinationSwitchCallback(
+        napi_env env, napi_value uiAbilityContext, const std::optional<std::string>& navigationId, napi_value callback);
+    static void UnRegisterNavDestinationSwitchCallback(
+        int32_t uiContextInstanceId, const std::optional<std::string>& navigationId, napi_value callback);
     static void HandleNavDestinationSwitch(
         const NG::AbilityContextInfo& info, NG::NavDestinationSwitchInfo& switchInfo);
-    
+
     static void RegisterWillClickCallback(
         napi_env env, napi_value uiAbilityContext, const std::shared_ptr<UIObserverListener>& listener);
     static void RegisterWillClickCallback(
@@ -88,7 +84,7 @@ public:
     static void UnRegisterWillClickCallback(int32_t uiContextInstanceId, napi_value callback);
     static void HandleWillClick(NG::AbilityContextInfo& info, const GestureEvent& gestureEventInfo,
         const ClickInfo& clickInfo, const RefPtr<NG::FrameNode>& frameNode);
-    
+
     static void RegisterDidClickCallback(
         napi_env env, napi_value uiAbilityContext, const std::shared_ptr<UIObserverListener>& listener);
     static void RegisterDidClickCallback(
@@ -107,6 +103,7 @@ public:
 
     static bool ParseStringFromNapi(napi_env env, napi_value val, std::string& str);
     static bool MatchValueType(napi_env env, napi_value value, napi_valuetype targetType);
+
 private:
     static void HandleAbilityUIContextNavDestinationSwitch(
         const NG::AbilityContextInfo& info, NG::NavDestinationSwitchInfo& switchInfo);
@@ -128,20 +125,16 @@ private:
         specifiedScrollEventListeners_;
     static std::unordered_map<napi_ref, std::list<std::shared_ptr<UIObserverListener>>>
         abilityContextRouterPageListeners_;
-    static std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>>
-        specifiedRouterPageListeners_;
+    static std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>> specifiedRouterPageListeners_;
     static std::unordered_map<napi_ref, NG::AbilityContextInfo> infosForRouterPage_;
-    static std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>>
-        specifiedDensityListeners_;
+    static std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>> specifiedDensityListeners_;
 
     static std::unordered_map<napi_ref, std::list<std::shared_ptr<UIObserverListener>>>
         abilityContextWillClickListeners_;
-    static std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>>
-        specifiedWillClickListeners_;
+    static std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>> specifiedWillClickListeners_;
     static std::unordered_map<napi_ref, std::list<std::shared_ptr<UIObserverListener>>>
         abilityContextDidClickListeners_;
-    static std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>>
-        specifiedDidClickListeners_;
+    static std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>> specifiedDidClickListeners_;
     static std::list<std::shared_ptr<UIObserverListener>> tabContentStateListeners_;
     static std::unordered_map<std::string, std::list<std::shared_ptr<UIObserverListener>>>
         specifiedTabContentStateListeners_;

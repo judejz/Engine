@@ -22,21 +22,23 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT ApplicationDefinedRecord : public UnifiedRecord {
 public:
-    ApplicationDefinedRecord();
-    explicit ApplicationDefinedRecord(std::string type);
-    explicit ApplicationDefinedRecord(std::string type, std::vector<uint8_t> &data);
-    ApplicationDefinedRecord(UDType type, ValueType value);
+  ApplicationDefinedRecord();
+  explicit ApplicationDefinedRecord(std::string type);
+  explicit ApplicationDefinedRecord(std::string type,
+                                    std::vector<uint8_t> &data);
+  ApplicationDefinedRecord(UDType type, ValueType value);
 
-    int64_t GetSize() override;
+  int64_t GetSize() override;
 
-    std::string GetApplicationDefinedType() const;
-    void SetApplicationDefinedType(const std::string &type);
+  std::string GetApplicationDefinedType() const;
+  void SetApplicationDefinedType(const std::string &type);
 
-    std::vector<uint8_t> GetRawData() const;
-    void SetRawData(const std::vector<uint8_t> &rawData);
+  std::vector<uint8_t> GetRawData() const;
+  void SetRawData(const std::vector<uint8_t> &rawData);
+
 protected:
-    std::string applicationDefinedType;
-    std::vector<uint8_t> rawData_;
+  std::string applicationDefinedType;
+  std::vector<uint8_t> rawData_;
 };
 } // namespace UDMF
 } // namespace OHOS

@@ -27,7 +27,7 @@ using namespace testing::ext;
 
 namespace OHOS::Rosen {
 namespace {
-    const RectI DEFAULT_RECT = {0, 0, 100, 100};
+const RectI DEFAULT_RECT = { 0, 0, 100, 100 };
 }
 class RSDirtyRegionManagerTest : public testing::Test {
 public:
@@ -315,8 +315,7 @@ HWTEST_F(RSDirtyRegionManagerTest, GetRectFlipWithinSurface, Function | SmallTes
         int32_t flippedTop = surfaceHeight - oriRect.top_ - oriRect.height_;
         RectI expectedRect = RectI(oriRect.left_, flippedTop, oriRect.width_, oriRect.height_);
         EXPECT_EQ(flippedRect, expectedRect);
-    }
-    else {
+    } else {
         RectI flippedRect = rsDirtyManager->GetRectFlipWithinSurface(oriRect);
         EXPECT_EQ(flippedRect, oriRect);
     }

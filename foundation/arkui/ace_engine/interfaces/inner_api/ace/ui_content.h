@@ -17,21 +17,21 @@
 #define FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_UI_CONTENT_H
 
 #include <functional>
+#include <list>
 #include <map>
 #include <memory>
 #include <refbase.h>
 #include <string>
 #include <vector>
-#include <list>
 
 #include "arkui_rect.h"
+#include "constants.h"
 #include "macros.h"
 #include "modal_ui_extension_config.h"
 #include "popup_ui_extension_config.h"
-#include "serialized_gesture.h"
 #include "serializeable_object.h"
+#include "serialized_gesture.h"
 #include "viewport_config.h"
-#include "constants.h"
 namespace OHOS {
 
 namespace AbilityRuntime {
@@ -105,8 +105,8 @@ public:
     virtual UIContentErrorCode Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage) = 0;
     virtual UIContentErrorCode Initialize(
         OHOS::Rosen::Window* window, const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage) = 0;
-    virtual UIContentErrorCode InitializeByName(OHOS::Rosen::Window *window, const std::string &name,
-                                                napi_value storage) = 0;
+    virtual UIContentErrorCode InitializeByName(
+        OHOS::Rosen::Window* window, const std::string& name, napi_value storage) = 0;
     virtual void InitializeDynamic(const std::string& hapPath, const std::string& abcPath,
         const std::string& entryPoint, const std::vector<std::string>& registerComponents) {};
 
@@ -121,8 +121,8 @@ public:
     virtual void OnNewWant(const OHOS::AAFwk::Want& want) = 0;
 
     // distribute
-    virtual UIContentErrorCode Restore(OHOS::Rosen::Window *window, const std::string &contentInfo,
-                                       napi_value storage) = 0;
+    virtual UIContentErrorCode Restore(
+        OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage) = 0;
     virtual std::string GetContentInfo() const = 0;
     virtual void DestroyUIDirector() = 0;
 
@@ -285,7 +285,7 @@ public:
      * @description: Recover form.
      * @param statusData Indicates json string of status data of ArkTS form.
      */
-    virtual void RecoverForm(const std::string &statusData) {}
+    virtual void RecoverForm(const std::string& statusData) {}
 
     virtual void SetContainerModalTitleVisible(bool customTitleSettedShow, bool floatingTitleSettedShow) {}
 
@@ -302,7 +302,8 @@ public:
     }
 
     virtual void SubscribeContainerModalButtonsRectChange(
-        std::function<void(Rosen::Rect& containerModal, Rosen::Rect& buttons)>&& callback) {}
+        std::function<void(Rosen::Rect& containerModal, Rosen::Rect& buttons)>&& callback)
+    {}
 
     virtual void SetUIExtensionSubWindow(bool isUIExtensionSubWindow) {}
 
@@ -326,30 +327,27 @@ public:
     }
 
 #ifndef PREVIEW
-    virtual void SearchElementInfoByAccessibilityId(
-        int64_t elementId, int32_t mode,
-        int64_t baseParent, std::list<Accessibility::AccessibilityElementInfo>& output) {};
+    virtual void SearchElementInfoByAccessibilityId(int64_t elementId, int32_t mode, int64_t baseParent,
+        std::list<Accessibility::AccessibilityElementInfo>& output) {};
 
-    virtual void SearchElementInfosByText(
-        int64_t elementId, const std::string& text, int64_t baseParent,
+    virtual void SearchElementInfosByText(int64_t elementId, const std::string& text, int64_t baseParent,
         std::list<Accessibility::AccessibilityElementInfo>& output) {};
 
     virtual void FindFocusedElementInfo(
-        int64_t elementId, int32_t focusType,
-        int64_t baseParent, Accessibility::AccessibilityElementInfo& output) {};
+        int64_t elementId, int32_t focusType, int64_t baseParent, Accessibility::AccessibilityElementInfo& output) {};
 
     virtual void FocusMoveSearch(
-        int64_t elementId, int32_t direction,
-        int64_t baseParent, Accessibility::AccessibilityElementInfo& output) {};
+        int64_t elementId, int32_t direction, int64_t baseParent, Accessibility::AccessibilityElementInfo& output) {};
 
-    virtual bool NotifyExecuteAction(int64_t elementId, const std::map<std::string, std::string>& actionArguments,
-        int32_t action, int64_t offset)
+    virtual bool NotifyExecuteAction(
+        int64_t elementId, const std::map<std::string, std::string>& actionArguments, int32_t action, int64_t offset)
     {
         return false;
     }
 
-    virtual void HandleAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType,
-        int32_t eventType, int64_t timeMs) {}
+    virtual void HandleAccessibilityHoverEvent(
+        float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
+    {}
 #endif
 
     /**
@@ -393,7 +391,7 @@ public:
     /**
      * @description: Update the custom popup.
      * @param config Indicates the custom popup configs.
-      */
+     */
     virtual void UpdateCustomPopupUIExtension(const CustomPopupUIExtensionConfig& config) {}
 
     virtual SerializedGesture GetFormSerializedGesture()

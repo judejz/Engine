@@ -120,8 +120,8 @@ void WebGLFramebuffer::DoDetachment(GLenum target, WebGLAttachment* attachment)
     if (attachment == nullptr) {
         return;
     }
-    LOGD("DoDetachment target %{public}u attachment [%{public}u %{public}u] %{public}u",
-        target, attachment->attachment, attachment->id, attachment->type);
+    LOGD("DoDetachment target %{public}u attachment [%{public}u %{public}u] %{public}u", target, attachment->attachment,
+        attachment->id, attachment->type);
     if (attachment->IsRenderBuffer()) {
         if (attachment->attachment == GL_DEPTH_STENCIL_ATTACHMENT) {
             glFramebufferRenderbuffer(target, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, 0);
@@ -132,13 +132,12 @@ void WebGLFramebuffer::DoDetachment(GLenum target, WebGLAttachment* attachment)
     } else {
         auto textureAttachment = static_cast<const AttachmentTexture*>(attachment);
         if (attachment->attachment == GL_DEPTH_STENCIL_ATTACHMENT) {
-            glFramebufferTexture2D(target,
-                GL_DEPTH_ATTACHMENT, textureAttachment->target, 0, textureAttachment->level);
-            glFramebufferTexture2D(target,
-                GL_STENCIL_ATTACHMENT, textureAttachment->target, 0, textureAttachment->level);
+            glFramebufferTexture2D(target, GL_DEPTH_ATTACHMENT, textureAttachment->target, 0, textureAttachment->level);
+            glFramebufferTexture2D(
+                target, GL_STENCIL_ATTACHMENT, textureAttachment->target, 0, textureAttachment->level);
         } else {
-            glFramebufferTexture2D(target,
-                attachment->attachment, textureAttachment->target, 0, textureAttachment->level);
+            glFramebufferTexture2D(
+                target, attachment->attachment, textureAttachment->target, 0, textureAttachment->level);
         }
     }
 }
@@ -241,10 +240,9 @@ bool WebGLFramebuffer::GetWebGLAttachmentInfo(napi_env env, Impl::WebGLRendering
     if (attachedObject == nullptr) {
         return false;
     }
-    
-    LOGD("GetWebGLAttachmentInfo %{public}u %{public}d %{public}lu",
-         static_cast<unsigned int>(attachedObject->type), attachedObject->attachment,
-         static_cast<unsigned long>(attachedObject->id));
+
+    LOGD("GetWebGLAttachmentInfo %{public}u %{public}d %{public}lu", static_cast<unsigned int>(attachedObject->type),
+        attachedObject->attachment, static_cast<unsigned long>(attachedObject->id));
     if (attachedObject->IsRenderBuffer()) {
         WebGLRenderbuffer* renderBuffer =
             context->GetObjectInstance<WebGLRenderbuffer>(env, static_cast<uint64_t>(attachedObject->id));
@@ -258,14 +256,14 @@ bool WebGLFramebuffer::GetWebGLAttachmentInfo(napi_env env, Impl::WebGLRendering
         return true;
     }
     if (attachedObject->IsTexture()) {
-        WebGLTexture* texture = context->GetObjectInstance<WebGLTexture>(
-            env, static_cast<uint64_t>(attachedObject->id));
+        WebGLTexture* texture =
+            context->GetObjectInstance<WebGLTexture>(env, static_cast<uint64_t>(attachedObject->id));
         if (texture == nullptr) {
             return false;
         }
-        auto textureAttachment = static_cast<const AttachmentTexture *>(attachedObject);
-        LOGD("GetWebGLAttachmentInfo textureAttachment target %{public}u %{public}d",
-            textureAttachment->target, textureAttachment->level);
+        auto textureAttachment = static_cast<const AttachmentTexture*>(attachedObject);
+        LOGD("GetWebGLAttachmentInfo textureAttachment target %{public}u %{public}d", textureAttachment->target,
+            textureAttachment->level);
         info.format = texture->GetInternalFormat(textureAttachment->target, textureAttachment->level);
         info.width = texture->GetWidth(textureAttachment->target, textureAttachment->level);
         info.height = texture->GetHeight(textureAttachment->target, textureAttachment->level);
@@ -327,13 +325,13 @@ GLenum WebGLFramebuffer::CheckStatus(napi_env env, Impl::WebGLRenderingContextBa
     return WebGLRenderingContextBase::FRAMEBUFFER_COMPLETE;
 }
 
-GLenum WebGLFramebuffer::CheckAttachStatus(Impl::WebGLRenderingContextBaseImpl* context,
-    std::vector<WebGLAttachment*>& attachments) const
+GLenum WebGLFramebuffer::CheckAttachStatus(
+    Impl::WebGLRenderingContextBaseImpl* context, std::vector<WebGLAttachment*>& attachments) const
 {
     // WebGL 1 specific: no conflicting DEPTH/STENCIL/DEPTH_STENCIL attachments.
     // 0 depthAttachment, 1 stencilAttachment, 2 depthStencilAttachment
-    if (!context->IsHighWebGL() && ((attachments[2] && (attachments[0] || attachments[1])) ||
-        (attachments[0] && attachments[1]))) {
+    if (!context->IsHighWebGL() &&
+        ((attachments[2] && (attachments[0] || attachments[1])) || (attachments[0] && attachments[1]))) {
         LOGE("Check status depthStencilAttachment failed.");
         return WebGLRenderingContextBase::FRAMEBUFFER_UNSUPPORTED;
     }
@@ -349,7 +347,7 @@ GLenum WebGLFramebuffer::CheckStatus(napi_env env, Impl::WebGLRenderingContextBa
     uint32_t count = 0;
     GLsizei width = 0;
     GLsizei height = 0;
-    std::vector<WebGLAttachment*> attachments = {nullptr, nullptr, nullptr};
+    std::vector<WebGLAttachment*> attachments = { nullptr, nullptr, nullptr };
     WebGLAttachmentInfo info;
     GLenum result;
     LOGD("CheckStatus %{public}u", static_cast<unsigned int>(attachments_.size()));

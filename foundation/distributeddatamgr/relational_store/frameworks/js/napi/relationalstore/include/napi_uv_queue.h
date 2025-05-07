@@ -24,24 +24,25 @@
 
 namespace OHOS::RelationalStoreJsKit {
 class NapiUvQueue {
-    using NapiArgsGenerator = std::function<void(napi_env env, int &argc, napi_value *argv)>;
+  using NapiArgsGenerator =
+      std::function<void(napi_env env, int &argc, napi_value *argv)>;
 
 public:
-    NapiUvQueue(napi_env env, napi_value callback);
+  NapiUvQueue(napi_env env, napi_value callback);
 
-    virtual ~NapiUvQueue();
+  virtual ~NapiUvQueue();
 
-    bool operator==(napi_value value);
+  bool operator==(napi_value value);
 
-    void CallFunction(NapiArgsGenerator genArgs = NapiArgsGenerator());
+  void CallFunction(NapiArgsGenerator genArgs = NapiArgsGenerator());
 
 private:
-    napi_env env_ = nullptr;
-    napi_ref callback_ = nullptr;
-    NapiArgsGenerator args;
-    uv_loop_s *loop_ = nullptr;
+  napi_env env_ = nullptr;
+  napi_ref callback_ = nullptr;
+  NapiArgsGenerator args;
+  uv_loop_s *loop_ = nullptr;
 
-    static constexpr int MAX_CALLBACK_ARG_NUM = 6;
+  static constexpr int MAX_CALLBACK_ARG_NUM = 6;
 };
 } // namespace OHOS::RelationalStoreJsKit
 #endif

@@ -23,16 +23,16 @@
 #include "http_proxy.h"
 #include "i_net_conn_callback.h"
 #include "i_net_detection_callback.h"
+#include "i_net_factoryreset_callback.h"
 #include "i_net_interface_callback.h"
 #include "i_net_supplier_callback.h"
-#include "i_net_factoryreset_callback.h"
 
+#include "conn_ipc_interface_code.h"
 #include "net_conn_constants.h"
 #include "net_interface_config.h"
 #include "net_link_info.h"
 #include "net_specifier.h"
 #include "net_supplier_info.h"
-#include "conn_ipc_interface_code.h"
 #include "safe_map.h"
 
 namespace OHOS {
@@ -51,8 +51,8 @@ public:
     virtual int32_t RegisterNetConnCallback(const sptr<INetConnCallback> callback) = 0;
     virtual int32_t RegisterNetConnCallback(const sptr<NetSpecifier> &netSpecifier,
                                             const sptr<INetConnCallback> callback, const uint32_t &timeoutMS) = 0;
-    virtual int32_t RequestNetConnection(const sptr<NetSpecifier> netSpecifier,
-                                         const sptr<INetConnCallback> callback, const uint32_t timeoutMS) = 0;
+    virtual int32_t RequestNetConnection(const sptr<NetSpecifier> netSpecifier, const sptr<INetConnCallback> callback,
+                                         const uint32_t timeoutMS) = 0;
     virtual int32_t UnregisterNetConnCallback(const sptr<INetConnCallback> &callback) = 0;
     virtual int32_t UpdateNetStateForTest(const sptr<NetSpecifier> &netSpecifier, int32_t netState) = 0;
     virtual int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo) = 0;
@@ -83,27 +83,23 @@ public:
     virtual int32_t SetAppNet(int32_t netId) = 0;
     virtual int32_t RegisterNetInterfaceCallback(const sptr<INetInterfaceStateCallback> &callback) = 0;
     virtual int32_t GetNetInterfaceConfiguration(const std::string &iface, NetInterfaceConfiguration &config) = 0;
-    virtual int32_t AddNetworkRoute(int32_t netId, const std::string &ifName,
-                                    const std::string &destination, const std::string &nextHop) = 0;
-    virtual int32_t RemoveNetworkRoute(int32_t netId, const std::string &ifName,
-                                       const std::string &destination, const std::string &nextHop) = 0;
-    virtual int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                        int32_t prefixLength) = 0;
-    virtual int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                        int32_t prefixLength) = 0;
-    virtual int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                 const std::string &ifName) = 0;
-    virtual int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                 const std::string &ifName) = 0;
+    virtual int32_t AddNetworkRoute(int32_t netId, const std::string &ifName, const std::string &destination,
+                                    const std::string &nextHop) = 0;
+    virtual int32_t RemoveNetworkRoute(int32_t netId, const std::string &ifName, const std::string &destination,
+                                       const std::string &nextHop) = 0;
+    virtual int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength) = 0;
+    virtual int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength) = 0;
+    virtual int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) = 0;
+    virtual int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) = 0;
     virtual int32_t RegisterSlotType(uint32_t supplierId, int32_t type) = 0;
     virtual int32_t GetSlotType(std::string &type) = 0;
 
     virtual int32_t FactoryResetNetwork() = 0;
     virtual int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback) = 0;
-    virtual int32_t IsPreferCellularUrl(const std::string& url, bool& preferCellular) = 0;
+    virtual int32_t IsPreferCellularUrl(const std::string &url, bool &preferCellular) = 0;
     virtual int32_t RegisterPreAirplaneCallback(const sptr<IPreAirplaneCallback> callback) = 0;
     virtual int32_t UnregisterPreAirplaneCallback(const sptr<IPreAirplaneCallback> callback) = 0;
-    virtual int32_t UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t& supplierId) = 0;
+    virtual int32_t UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t &supplierId) = 0;
     virtual int32_t EnableVnicNetwork(const sptr<NetLinkInfo> &netLinkInfo, const std::set<int32_t> &uids) = 0;
     virtual int32_t DisableVnicNetwork() = 0;
 };

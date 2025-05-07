@@ -35,29 +35,30 @@ namespace OHOS {
 namespace MMI {
 class JsCommon {
 public:
-    static bool TypeOf(napi_env env, napi_value value, napi_valuetype type);
+  static bool TypeOf(napi_env env, napi_value value, napi_valuetype type);
 };
 
 struct AsyncContext : RefBase {
-    napi_env env { nullptr };
-    napi_async_work work { nullptr };
-    napi_deferred deferred { nullptr };
-    napi_ref callback { nullptr };
-    int32_t errorCode { -1 };
-    StreamBuffer reserve;
-    explicit AsyncContext(napi_env env) : env(env) {}
-    ~AsyncContext();
+  napi_env env{nullptr};
+  napi_async_work work{nullptr};
+  napi_deferred deferred{nullptr};
+  napi_ref callback{nullptr};
+  int32_t errorCode{-1};
+  StreamBuffer reserve;
+  explicit AsyncContext(napi_env env) : env(env) {}
+  ~AsyncContext();
 };
 
 class JsShortKeyManager final {
 public:
-    JsShortKeyManager() = default;
-    ~JsShortKeyManager() = default;
-    DISALLOW_COPY_AND_MOVE(JsShortKeyManager);
+  JsShortKeyManager() = default;
+  ~JsShortKeyManager() = default;
+  DISALLOW_COPY_AND_MOVE(JsShortKeyManager);
 
-    void ResetEnv();
-    napi_value SetKeyDownDuration(napi_env env, const std::string &key, int32_t keyDownDuration,
-        napi_value handle = nullptr);
+  void ResetEnv();
+  napi_value SetKeyDownDuration(napi_env env, const std::string &key,
+                                int32_t keyDownDuration,
+                                napi_value handle = nullptr);
 };
 } // namespace MMI
 } // namespace OHOS

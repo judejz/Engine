@@ -18,6 +18,7 @@
 
 #include "frame_collector.h"
 #include "frame_painter.h"
+
 #include "draw/canvas.h"
 #include "image/bitmap.h"
 

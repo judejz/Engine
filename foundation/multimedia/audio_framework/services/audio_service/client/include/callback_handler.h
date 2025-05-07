@@ -24,18 +24,19 @@ namespace AudioStandard {
 
 class IHandler {
 public:
-    virtual ~IHandler() = default;
-    virtual void OnHandle(uint32_t code, int64_t data) = 0;
+  virtual ~IHandler() = default;
+  virtual void OnHandle(uint32_t code, int64_t data) = 0;
 };
 
 class CallbackHandler {
 public:
-    virtual ~CallbackHandler() = default;
-    static std::shared_ptr<CallbackHandler> GetInstance(std::shared_ptr<IHandler> iHandler);
+  virtual ~CallbackHandler() = default;
+  static std::shared_ptr<CallbackHandler>
+  GetInstance(std::shared_ptr<IHandler> iHandler);
 
-    virtual void SendCallbackEvent(uint32_t code, int64_t data) = 0;
+  virtual void SendCallbackEvent(uint32_t code, int64_t data) = 0;
 
-    virtual void ReleaseEventRunner() = 0;
+  virtual void ReleaseEventRunner() = 0;
 };
 } // namespace AudioStandard
 } // namespace OHOS

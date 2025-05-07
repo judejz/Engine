@@ -21,49 +21,39 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TSSatisfiesExpression : public Expression {
 public:
-    explicit TSSatisfiesExpression(Expression *expression, Expression *typeAnnotation)
-        : Expression(AstNodeType::TS_SATISFIES_EXPRESSION),
-          expression_(expression),
-          typeAnnotation_(typeAnnotation)
-    {
-    }
+  explicit TSSatisfiesExpression(Expression *expression,
+                                 Expression *typeAnnotation)
+      : Expression(AstNodeType::TS_SATISFIES_EXPRESSION),
+        expression_(expression), typeAnnotation_(typeAnnotation) {}
 
-    const Expression *Expr() const
-    {
-        return expression_;
-    }
+  const Expression *Expr() const { return expression_; }
 
-    Expression *Expr()
-    {
-        return expression_;
-    }
+  Expression *Expr() { return expression_; }
 
-    const Expression *TypeAnnotation() const
-    {
-        return typeAnnotation_;
-    }
+  const Expression *TypeAnnotation() const { return typeAnnotation_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *expression_;
-    Expression *typeAnnotation_;
+  Expression *expression_;
+  Expression *typeAnnotation_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

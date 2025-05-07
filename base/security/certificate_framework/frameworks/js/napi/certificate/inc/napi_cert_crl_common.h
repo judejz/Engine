@@ -16,22 +16,26 @@
 #ifndef NAPI_CERT_CRL_COMMON_H
 #define NAPI_CERT_CRL_COMMON_H
 
+#include "cf_api.h"
 #include "cf_blob.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi_cert_defines.h"
 #include "x509_certificate.h"
 #include "x509_crl.h"
-#include "cf_api.h"
 
 namespace OHOS {
 namespace CertFramework {
 
-napi_value ConvertCertArrToNapiValue(napi_env env, HcfX509CertificateArray *certs);
+napi_value ConvertCertArrToNapiValue(napi_env env,
+                                     HcfX509CertificateArray *certs);
 napi_value ConvertCertToNapiValue(napi_env env, HcfX509Certificate *certs);
-bool GetArrayCertFromNapiValue(
-    napi_env env, napi_value object, HcfX509CertificateArray *certs, bool allowEmptyFlag = true);
-bool GetArrayCRLFromNapiValue(napi_env env, napi_value object, HcfX509CrlArray *crls, bool allowEmptyFlag = true);
+bool GetArrayCertFromNapiValue(napi_env env, napi_value object,
+                               HcfX509CertificateArray *certs,
+                               bool allowEmptyFlag = true);
+bool GetArrayCRLFromNapiValue(napi_env env, napi_value object,
+                              HcfX509CrlArray *crls,
+                              bool allowEmptyFlag = true);
 CfResult GetCertObject(HcfX509Certificate *x509Cert, CfObject **out);
 } // namespace CertFramework
 } // namespace OHOS

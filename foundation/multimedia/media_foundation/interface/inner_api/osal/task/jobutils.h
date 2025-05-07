@@ -16,15 +16,15 @@
 #ifndef HISTREAMER_FOUNDATION_OSAL_JOB_UTILS_H
 #define HISTREAMER_FOUNDATION_OSAL_JOB_UTILS_H
 
-#include <functional>
 #include "osal/task/mutex.h"
+#include <functional>
 
 namespace OHOS {
 namespace Media {
 #ifdef MEDIA_FOUNDATION_FFRT
-    using JobHandle = ffrt::task_handle;
+using JobHandle = ffrt::task_handle;
 #else
-    using JobHandle = pthread_t;
+using JobHandle = pthread_t;
 #endif
 
 void SleepInJob(unsigned ms);

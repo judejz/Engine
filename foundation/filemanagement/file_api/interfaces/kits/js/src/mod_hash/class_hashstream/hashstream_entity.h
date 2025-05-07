@@ -26,10 +26,10 @@ namespace OHOS {
 namespace FileManagement {
 namespace ModuleFileIO {
 struct HashStreamEntity {
-    MD5_CTX md5Ctx;
-    SHA_CTX shaCtx;
-    SHA256_CTX sha256Ctx;
-    HASH_ALGORITHM_TYPE algType = HASH_ALGORITHM_TYPE_UNSUPPORTED;
+  MD5_CTX md5Ctx;
+  SHA_CTX shaCtx;
+  SHA256_CTX sha256Ctx;
+  HASH_ALGORITHM_TYPE algType = HASH_ALGORITHM_TYPE_UNSUPPORTED;
 };
 } // namespace ModuleFileIO
 } // namespace FileManagement

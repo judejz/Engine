@@ -17,25 +17,23 @@
 #include "av_codec_sample_log.h"
 
 namespace {
-template<typename T>
-bool ArgumentChecker(T value, T lowerLimit, T upperLimit)
-{
-    (void)value;
-    (void)lowerLimit;
-    (void)upperLimit;
+template <typename T>
+bool ArgumentChecker(T value, T lowerLimit, T upperLimit) {
+  (void)value;
+  (void)lowerLimit;
+  (void)upperLimit;
 
-    return true;
+  return true;
 }
-}
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
-bool SampleInfoChecker(const SampleInfo &sampleInfo)
-{
-    (void)sampleInfo;
-    return true;
+bool SampleInfoChecker(const SampleInfo &sampleInfo) {
+  (void)sampleInfo;
+  return true;
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

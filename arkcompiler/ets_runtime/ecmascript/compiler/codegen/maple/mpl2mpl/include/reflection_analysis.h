@@ -20,79 +20,89 @@
 namespace maple {
 // maple field index definition
 enum class ClassRO : uint32 {
-    kClassName,
-    kIfields,
-    kMethods,
-    kSuperclass,
-    kNumOfFields,
-    kNumofMethods,
+  kClassName,
+  kIfields,
+  kMethods,
+  kSuperclass,
+  kNumOfFields,
+  kNumofMethods,
 #ifndef USE_32BIT_REF
-    kFlag,
-    kNumOfSup,
-    kPadding,
-#endif  //! USE_32BIT_REF
-    kMod,
-    kAnnotation,
-    kClinitAddr
+  kFlag,
+  kNumOfSup,
+  kPadding,
+#endif //! USE_32BIT_REF
+  kMod,
+  kAnnotation,
+  kClinitAddr
 };
 
 enum StaticFieldName {
-    kClassName = 0,
-    kFieldName = 1,
-    kTypeName = 2,
+  kClassName = 0,
+  kFieldName = 1,
+  kTypeName = 2,
 };
 
 enum class ClassProperty : uint32 {
-    kShadow,
-    kMonitor,
-    kClassloader,
-    kObjsize,
+  kShadow,
+  kMonitor,
+  kClassloader,
+  kObjsize,
 #ifdef USE_32BIT_REF
-    FLAG,
-    NUMOFSUP,
-#endif  // USE_32BIT_REF
-    kItab,
-    kVtab,
-    kGctib,
-    kInfoRo,
+  FLAG,
+  NUMOFSUP,
+#endif // USE_32BIT_REF
+  kItab,
+  kVtab,
+  kGctib,
+  kInfoRo,
 #ifdef USE_32BIT_REF
-    kInstanceOfCacheFalse,
+  kInstanceOfCacheFalse,
 #endif
-    kClint
+  kClint
 };
 
 enum class MethodProperty : uint32 {
-    kVtabIndex,
-    kDeclarclass,
-    kPaddrData,
-    kMod,
-    kMethodName,
-    kSigName,
-    kAnnotation,
-    kFlag,
-    kArgsize,
+  kVtabIndex,
+  kDeclarclass,
+  kPaddrData,
+  kMod,
+  kMethodName,
+  kSigName,
+  kAnnotation,
+  kFlag,
+  kArgsize,
 #ifndef USE_32BIT_REF
-    padding
+  padding
 #endif
 };
 
 enum class MethodInfoCompact : uint32 { kVtabIndex, kPaddrData };
 
 enum class FieldProperty : uint32 {
-    kPOffset,
-    kMod,
-    kFlag,
-    kIndex,
-    kTypeName,
-    kName,
-    kAnnotation,
-    kDeclarclass,
-    kPClassType
+  kPOffset,
+  kMod,
+  kFlag,
+  kIndex,
+  kTypeName,
+  kName,
+  kAnnotation,
+  kDeclarclass,
+  kPClassType
 };
 
-enum class FieldPropertyCompact : uint32 { kPOffset, kMod, kTypeName, kIndex, kName, kAnnotation };
+enum class FieldPropertyCompact : uint32 {
+  kPOffset,
+  kMod,
+  kTypeName,
+  kIndex,
+  kName,
+  kAnnotation
+};
 
-enum class MethodSignatureProperty : uint32 { kSignatureOffset, kParameterTypes };
+enum class MethodSignatureProperty : uint32 {
+  kSignatureOffset,
+  kParameterTypes
+};
 
-}  // namespace maple
-#endif  // MPL2MPL_INCLUDE_REFLECTION_ANALYSIS_H
+} // namespace maple
+#endif // MPL2MPL_INCLUDE_REFLECTION_ANALYSIS_H

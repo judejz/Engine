@@ -34,109 +34,105 @@ const int32_t USLEEP_TIME_OUT = 50000;
 
 class FirstTestEventHandler : public EventHandler {
 public:
-    explicit FirstTestEventHandler(const std::shared_ptr<EventRunner>& runner) : EventHandler(runner) {}
-    ~FirstTestEventHandler() override {}
+  explicit FirstTestEventHandler(const std::shared_ptr<EventRunner> &runner)
+      : EventHandler(runner) {}
+  ~FirstTestEventHandler() override {}
 
-    void ProcessEvent(const InnerEvent::Pointer& event) override
-    {
-        auto traceId = event->GetOrCreateTraceId();
-        switch (event->GetParam()) {
-            case HITRACE_FLAG_INCLUDE_ASYNC: {
-                EXPECT_TRUE(traceId->IsFlagEnabled(HITRACE_FLAG_INCLUDE_ASYNC));
-                break;
-            }
-            case (HITRACE_FLAG_TP_INFO | HITRACE_FLAG_INCLUDE_ASYNC): {
-                EXPECT_TRUE(traceId->IsFlagEnabled(HITRACE_FLAG_TP_INFO));
-                break;
-            }
-            case HITRACE_FLAG_DONOT_CREATE_SPAN: {
-                EXPECT_TRUE(traceId->IsValid());
-                break;
-            }
-            case (HITRACE_FLAG_INCLUDE_ASYNC | HITRACE_FLAG_NO_BE_INFO): {
-                EXPECT_TRUE(traceId->IsFlagEnabled(HITRACE_FLAG_NO_BE_INFO));
-                break;
-            }
-            case (HITRACE_FLAG_INCLUDE_ASYNC | HITRACE_FLAG_DONOT_ENABLE_LOG): {
-                EXPECT_TRUE(traceId->IsFlagEnabled(HITRACE_FLAG_DONOT_ENABLE_LOG));
-                break;
-            }
-            case (HITRACE_FLAG_INCLUDE_ASYNC | HITRACE_FLAG_FAULT_TRIGGER): {
-                EXPECT_TRUE(traceId->IsFlagEnabled(HITRACE_FLAG_FAULT_TRIGGER));
-                break;
-            }
-            default:
-                break;
-        }
-        g_eventProcess.store(true);
+  void ProcessEvent(const InnerEvent::Pointer &event) override {
+    auto traceId = event->GetOrCreateTraceId();
+    switch (event->GetParam()) {
+    case HITRACE_FLAG_INCLUDE_ASYNC: {
+      EXPECT_TRUE(traceId->IsFlagEnabled(HITRACE_FLAG_INCLUDE_ASYNC));
+      break;
     }
+    case (HITRACE_FLAG_TP_INFO | HITRACE_FLAG_INCLUDE_ASYNC): {
+      EXPECT_TRUE(traceId->IsFlagEnabled(HITRACE_FLAG_TP_INFO));
+      break;
+    }
+    case HITRACE_FLAG_DONOT_CREATE_SPAN: {
+      EXPECT_TRUE(traceId->IsValid());
+      break;
+    }
+    case (HITRACE_FLAG_INCLUDE_ASYNC | HITRACE_FLAG_NO_BE_INFO): {
+      EXPECT_TRUE(traceId->IsFlagEnabled(HITRACE_FLAG_NO_BE_INFO));
+      break;
+    }
+    case (HITRACE_FLAG_INCLUDE_ASYNC | HITRACE_FLAG_DONOT_ENABLE_LOG): {
+      EXPECT_TRUE(traceId->IsFlagEnabled(HITRACE_FLAG_DONOT_ENABLE_LOG));
+      break;
+    }
+    case (HITRACE_FLAG_INCLUDE_ASYNC | HITRACE_FLAG_FAULT_TRIGGER): {
+      EXPECT_TRUE(traceId->IsFlagEnabled(HITRACE_FLAG_FAULT_TRIGGER));
+      break;
+    }
+    default:
+      break;
+    }
+    g_eventProcess.store(true);
+  }
 };
 
 class SecondTestEventHandler : public EventHandler {
 public:
-    explicit SecondTestEventHandler(const std::shared_ptr<EventRunner>& runner) : EventHandler(runner) {}
-    ~SecondTestEventHandler() override {}
+  explicit SecondTestEventHandler(const std::shared_ptr<EventRunner> &runner)
+      : EventHandler(runner) {}
+  ~SecondTestEventHandler() override {}
 
-    void ProcessEvent(const InnerEvent::Pointer& event) override
-    {
-        auto eventTraceId = event->GetOrCreateTraceId();
-        EXPECT_TRUE(eventTraceId->IsValid());
-        g_eventProcess.store(true);
-    }
+  void ProcessEvent(const InnerEvent::Pointer &event) override {
+    auto eventTraceId = event->GetOrCreateTraceId();
+    EXPECT_TRUE(eventTraceId->IsValid());
+    g_eventProcess.store(true);
+  }
 };
 
 class ThirdTestEventHandler : public EventHandler {
 public:
-    explicit ThirdTestEventHandler(const std::shared_ptr<EventRunner>& runner) : EventHandler(runner) {}
-    ~ThirdTestEventHandler() override {}
+  explicit ThirdTestEventHandler(const std::shared_ptr<EventRunner> &runner)
+      : EventHandler(runner) {}
+  ~ThirdTestEventHandler() override {}
 
-    void ProcessEvent(const InnerEvent::Pointer& event) override
-    {
-        auto eventTraceId = event->GetOrCreateTraceId();
-        if (eventTraceId) {
-            EXPECT_FALSE(eventTraceId->IsValid());
-        }
-        g_eventProcess.store(true);
+  void ProcessEvent(const InnerEvent::Pointer &event) override {
+    auto eventTraceId = event->GetOrCreateTraceId();
+    if (eventTraceId) {
+      EXPECT_FALSE(eventTraceId->IsValid());
     }
+    g_eventProcess.store(true);
+  }
 };
 
 /**
  * wait until waitFunc return true.
  */
-void Wait(const WaitFunc& waitFunc)
-{
-    uint32_t sleepTime = 0;
-    bool timeOut = false;
-    while (waitFunc()) {
-        usleep(USLEEP_STEP);
-        sleepTime += USLEEP_STEP;
-        if (sleepTime > USLEEP_TIME_OUT) {
-            timeOut = true;
-            break;
-        }
+void Wait(const WaitFunc &waitFunc) {
+  uint32_t sleepTime = 0;
+  bool timeOut = false;
+  while (waitFunc()) {
+    usleep(USLEEP_STEP);
+    sleepTime += USLEEP_STEP;
+    if (sleepTime > USLEEP_TIME_OUT) {
+      timeOut = true;
+      break;
     }
-    EXPECT_FALSE(timeOut);
+  }
+  EXPECT_FALSE(timeOut);
 }
 
-void TraceFlagTest(int flagParam)
-{
-    auto runner = EventRunner::Create(true);
-    auto handler = std::make_shared<FirstTestEventHandler>(runner);
-    uint32_t innerEventId = 0;
-    auto event = InnerEvent::Get(innerEventId, flagParam);
-    handler->SendEvent(event);
-    auto process = []() {
-        return !g_eventProcess.load();
-    };
-    Wait(process);
+void TraceFlagTest(int flagParam) {
+  auto runner = EventRunner::Create(true);
+  auto handler = std::make_shared<FirstTestEventHandler>(runner);
+  uint32_t innerEventId = 0;
+  auto event = InnerEvent::Get(innerEventId, flagParam);
+  handler->SendEvent(event);
+  auto process = []() { return !g_eventProcess.load(); };
+  Wait(process);
 }
 
 class LibEventHandlerTraceTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void LibEventHandlerTraceTest::SetUpTestCase() {}
@@ -145,12 +141,11 @@ void LibEventHandlerTraceTest::TearDownTestCase() {}
 
 void LibEventHandlerTraceTest::SetUp() {}
 
-void LibEventHandlerTraceTest::TearDown()
-{
-    /**
-     * @tc.teardown:reset g_eventProcess value.
-     */
-    g_eventProcess.store(false);
+void LibEventHandlerTraceTest::TearDown() {
+  /**
+   * @tc.teardown:reset g_eventProcess value.
+   */
+  g_eventProcess.store(false);
 }
 
 /**
@@ -160,24 +155,24 @@ void LibEventHandlerTraceTest::TearDown()
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, EventTrace001, TestSize.Level0)
-{
-    /**
-     * @tc.setup: get event with eventId and param.
-     */
-    uint32_t eventId = 0;
-    int64_t eventParam = 0;
-    auto event = InnerEvent::Get(eventId, eventParam);
-    EXPECT_NE(event, nullptr);
+HWTEST_F(LibEventHandlerTraceTest, EventTrace001, TestSize.Level0) {
+  /**
+   * @tc.setup: get event with eventId and param.
+   */
+  uint32_t eventId = 0;
+  int64_t eventParam = 0;
+  auto event = InnerEvent::Get(eventId, eventParam);
+  EXPECT_NE(event, nullptr);
 
-    /**
-     * @tc.steps: step1. get trace id from event and check wheather the trace id is valid.
-     * @tc.expected: step1. trace id is not valid.
-     */
-    auto traceId = event->GetOrCreateTraceId();
-    auto eventTraceId = event->GetTraceId();
-    EXPECT_EQ(traceId, nullptr);
-    EXPECT_EQ(eventTraceId, nullptr);
+  /**
+   * @tc.steps: step1. get trace id from event and check wheather the trace id
+   * is valid.
+   * @tc.expected: step1. trace id is not valid.
+   */
+  auto traceId = event->GetOrCreateTraceId();
+  auto eventTraceId = event->GetTraceId();
+  EXPECT_EQ(traceId, nullptr);
+  EXPECT_EQ(eventTraceId, nullptr);
 }
 
 /**
@@ -187,29 +182,29 @@ HWTEST_F(LibEventHandlerTraceTest, EventTrace001, TestSize.Level0)
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, EventTrace002, TestSize.Level0)
-{
-    /**
-     * @tc.setup: begin hitrace and get event with eventId and param.
-     */
-    auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC);
-    uint32_t eventId = 0;
-    int64_t eventParam = 0;
-    auto event = InnerEvent::Get(eventId, eventParam);
+HWTEST_F(LibEventHandlerTraceTest, EventTrace002, TestSize.Level0) {
+  /**
+   * @tc.setup: begin hitrace and get event with eventId and param.
+   */
+  auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC);
+  uint32_t eventId = 0;
+  int64_t eventParam = 0;
+  auto event = InnerEvent::Get(eventId, eventParam);
 
-    /**
-     * @tc.steps: step1. call GetOrCreateTraceId to add trace into event and get trace id from event .
-     * @tc.expected: step1. trace id is valid.
-     */
-    auto traceId = event->GetOrCreateTraceId();
-    auto eventTraceId = event->GetTraceId();
-    EXPECT_TRUE(traceId->IsValid());
-    EXPECT_TRUE(eventTraceId->IsValid());
+  /**
+   * @tc.steps: step1. call GetOrCreateTraceId to add trace into event and get
+   * trace id from event .
+   * @tc.expected: step1. trace id is valid.
+   */
+  auto traceId = event->GetOrCreateTraceId();
+  auto eventTraceId = event->GetTraceId();
+  EXPECT_TRUE(traceId->IsValid());
+  EXPECT_TRUE(eventTraceId->IsValid());
 
-    /**
-     * @tc.teardown: end trace id.
-     */
-    HiTraceChain::End(initId);
+  /**
+   * @tc.teardown: end trace id.
+   */
+  HiTraceChain::End(initId);
 }
 
 /**
@@ -219,34 +214,34 @@ HWTEST_F(LibEventHandlerTraceTest, EventTrace002, TestSize.Level0)
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, BeginTrace001, TestSize.Level0)
-{
-    /**
-     * @tc.setup: begin hitrace with flag HITRACE_FLAG_INCLUDE_ASYNC and HITRACE_FLAG_TP_INFO.
-     */
-    auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC | HITRACE_FLAG_TP_INFO);
+HWTEST_F(LibEventHandlerTraceTest, BeginTrace001, TestSize.Level0) {
+  /**
+   * @tc.setup: begin hitrace with flag HITRACE_FLAG_INCLUDE_ASYNC and
+   * HITRACE_FLAG_TP_INFO.
+   */
+  auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC |
+                                                        HITRACE_FLAG_TP_INFO);
 
-    /**
-     * @tc.steps: step1. post task and check trace id of event until the task is executed.
-     * @tc.expected: step1. trace id is valid.
-     */
-    auto runner = EventRunner::Create(true);
-    auto handler = std::make_shared<EventHandler>(runner);
-    auto f = []() {
-        HiTraceId traceId = HiTraceChain::GetId();
-        EXPECT_TRUE(traceId.IsValid());
-        g_eventProcess.store(true);
-    };
-    handler->PostTask(f);
-    auto process = []() {
-        return !g_eventProcess.load();
-    };
-    Wait(process);
+  /**
+   * @tc.steps: step1. post task and check trace id of event until the task is
+   * executed.
+   * @tc.expected: step1. trace id is valid.
+   */
+  auto runner = EventRunner::Create(true);
+  auto handler = std::make_shared<EventHandler>(runner);
+  auto f = []() {
+    HiTraceId traceId = HiTraceChain::GetId();
+    EXPECT_TRUE(traceId.IsValid());
+    g_eventProcess.store(true);
+  };
+  handler->PostTask(f);
+  auto process = []() { return !g_eventProcess.load(); };
+  Wait(process);
 
-    /**
-     * @tc.teardown: end trace id.
-     */
-    HiTraceChain::End(initId);
+  /**
+   * @tc.teardown: end trace id.
+   */
+  HiTraceChain::End(initId);
 }
 
 /**
@@ -256,245 +251,248 @@ HWTEST_F(LibEventHandlerTraceTest, BeginTrace001, TestSize.Level0)
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, BeginTrace002, TestSize.Level0)
-{
-    /**
-     * @tc.setup: create runner and handler.
-     */
-    auto runner = EventRunner::Create(true);
-    auto handler = std::make_shared<EventHandler>(runner);
+HWTEST_F(LibEventHandlerTraceTest, BeginTrace002, TestSize.Level0) {
+  /**
+   * @tc.setup: create runner and handler.
+   */
+  auto runner = EventRunner::Create(true);
+  auto handler = std::make_shared<EventHandler>(runner);
 
-    /**
-     * @tc.steps: step1. post task and check trace id of event until the task is executed.
-     * @tc.expected: step1. trace id is not valid.
-     */
-    auto f = []() {
-        HiTraceId traceId = HiTraceChain::GetId();
-        EXPECT_FALSE(traceId.IsValid());
-        g_eventProcess.store(true);
-    };
-    handler->PostTask(f);
-    auto process = []() {
-        return !g_eventProcess.load();
-    };
-    Wait(process);
+  /**
+   * @tc.steps: step1. post task and check trace id of event until the task is
+   * executed.
+   * @tc.expected: step1. trace id is not valid.
+   */
+  auto f = []() {
+    HiTraceId traceId = HiTraceChain::GetId();
+    EXPECT_FALSE(traceId.IsValid());
+    g_eventProcess.store(true);
+  };
+  handler->PostTask(f);
+  auto process = []() { return !g_eventProcess.load(); };
+  Wait(process);
 }
 
 /**
  * @tc.name: TraceFlag001
- * @tc.desc: Check wheather the flag of trace id of event is the same as the flag set when begin trace with the flag
- *           HITRACE_FLAG_INCLUDE_ASYNC.
+ * @tc.desc: Check wheather the flag of trace id of event is the same as the
+ * flag set when begin trace with the flag HITRACE_FLAG_INCLUDE_ASYNC.
  * @tc.type: FUNC
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, TraceFlag001, TestSize.Level0)
-{
-    /**
-     * @tc.setup: begin trace and set flag HITRACE_FLAG_INCLUDE_ASYNC.
-     */
-    auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC);
+HWTEST_F(LibEventHandlerTraceTest, TraceFlag001, TestSize.Level0) {
+  /**
+   * @tc.setup: begin trace and set flag HITRACE_FLAG_INCLUDE_ASYNC.
+   */
+  auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC);
 
-    /**
-     * @tc.steps: step1. create runner and handler, get event with id and param and send the event, check wheather the
-     *            flag is the same as the flag set when begin trace
-     * @tc.expected: step1. the flag is the same.
-     */
-    int flagParam = HITRACE_FLAG_INCLUDE_ASYNC;
-    TraceFlagTest(flagParam);
+  /**
+   * @tc.steps: step1. create runner and handler, get event with id and param
+   * and send the event, check wheather the flag is the same as the flag set
+   * when begin trace
+   * @tc.expected: step1. the flag is the same.
+   */
+  int flagParam = HITRACE_FLAG_INCLUDE_ASYNC;
+  TraceFlagTest(flagParam);
 
-    /**
-     * @tc.teardown: end trace id.
-     */
-    HiTraceChain::End(initId);
+  /**
+   * @tc.teardown: end trace id.
+   */
+  HiTraceChain::End(initId);
 }
 
 /**
  * @tc.name: TraceFlag002
- * @tc.desc: Check wheather the flag of trace id of event is the same as the flag set when begin trace with the flag
- *           HITRACE_FLAG_DONOT_CREATE_SPAN.
+ * @tc.desc: Check wheather the flag of trace id of event is the same as the
+ * flag set when begin trace with the flag HITRACE_FLAG_DONOT_CREATE_SPAN.
  * @tc.type: FUNC
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, TraceFlag002, TestSize.Level0)
-{
-    /**
-     * @tc.setup:begin trace and set flag HITRACE_FLAG_DONOT_CREATE_SPAN.
-     */
-    auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_DONOT_CREATE_SPAN);
+HWTEST_F(LibEventHandlerTraceTest, TraceFlag002, TestSize.Level0) {
+  /**
+   * @tc.setup:begin trace and set flag HITRACE_FLAG_DONOT_CREATE_SPAN.
+   */
+  auto initId =
+      HiTraceChain::Begin("EventHandler", HITRACE_FLAG_DONOT_CREATE_SPAN);
 
-    /**
-     * @tc.steps: step1.  create runner and handler, get event with id and param and send the event, check wheather the
-     *            flag is the same as the flag set when begin trace
-     * @tc.expected: step1. the flag is the same.
-     */
-    int flagParam = HITRACE_FLAG_DONOT_CREATE_SPAN;
-    TraceFlagTest(flagParam);
+  /**
+   * @tc.steps: step1.  create runner and handler, get event with id and param
+   * and send the event, check wheather the flag is the same as the flag set
+   * when begin trace
+   * @tc.expected: step1. the flag is the same.
+   */
+  int flagParam = HITRACE_FLAG_DONOT_CREATE_SPAN;
+  TraceFlagTest(flagParam);
 
-    /**
-     * @tc.teardown: end trace id.
-     */
-    HiTraceChain::End(initId);
+  /**
+   * @tc.teardown: end trace id.
+   */
+  HiTraceChain::End(initId);
 }
 
 /**
  * @tc.name: TraceFlag003
- * @tc.desc: Check wheather the flag of trace id of event is the same as the flag set when begin trace with the flag
- *           HITRACE_FLAG_TP_INFO.
+ * @tc.desc: Check wheather the flag of trace id of event is the same as the
+ * flag set when begin trace with the flag HITRACE_FLAG_TP_INFO.
  * @tc.type: FUNC
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, TraceFlag003, TestSize.Level0)
-{
-    /**
-     * @tc.setup:begin trace and set flag HITRACE_FLAG_TP_INFO.
-     */
-    auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_TP_INFO | HITRACE_FLAG_INCLUDE_ASYNC);
+HWTEST_F(LibEventHandlerTraceTest, TraceFlag003, TestSize.Level0) {
+  /**
+   * @tc.setup:begin trace and set flag HITRACE_FLAG_TP_INFO.
+   */
+  auto initId = HiTraceChain::Begin(
+      "EventHandler", HITRACE_FLAG_TP_INFO | HITRACE_FLAG_INCLUDE_ASYNC);
 
-    /**
-     * @tc.steps: step1. create runner and handler,  get event with id and param and send the event, check wheather the
-     *            flag is the same as the flag set when begin trace
-     * @tc.expected: step1. the flag is the same.
-     */
-    int flagParam = HITRACE_FLAG_TP_INFO | HITRACE_FLAG_INCLUDE_ASYNC;
-    TraceFlagTest(flagParam);
+  /**
+   * @tc.steps: step1. create runner and handler,  get event with id and param
+   * and send the event, check wheather the flag is the same as the flag set
+   * when begin trace
+   * @tc.expected: step1. the flag is the same.
+   */
+  int flagParam = HITRACE_FLAG_TP_INFO | HITRACE_FLAG_INCLUDE_ASYNC;
+  TraceFlagTest(flagParam);
 
-    /**
-     * @tc.teardown: end trace id.
-     */
-    HiTraceChain::End(initId);
+  /**
+   * @tc.teardown: end trace id.
+   */
+  HiTraceChain::End(initId);
 }
 
 /**
  * @tc.name: TraceFlag004
- * @tc.desc: Check wheather the flag of trace id of event is the same as the flag set when begin trace with the flag
- *           HITRACE_FLAG_NO_BE_INFO.
+ * @tc.desc: Check wheather the flag of trace id of event is the same as the
+ * flag set when begin trace with the flag HITRACE_FLAG_NO_BE_INFO.
  * @tc.type: FUNC
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, TraceFlag004, TestSize.Level0)
-{
-    /**
-     * @tc.setup: begin trace and set flag HITRACE_FLAG_NO_BE_INFO.
-     */
-    auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_NO_BE_INFO | HITRACE_FLAG_INCLUDE_ASYNC);
+HWTEST_F(LibEventHandlerTraceTest, TraceFlag004, TestSize.Level0) {
+  /**
+   * @tc.setup: begin trace and set flag HITRACE_FLAG_NO_BE_INFO.
+   */
+  auto initId = HiTraceChain::Begin(
+      "EventHandler", HITRACE_FLAG_NO_BE_INFO | HITRACE_FLAG_INCLUDE_ASYNC);
 
-    /**
-     * @tc.steps: step1. create runner and handler, get event with id and param and send the event, check wheather the
-     *            flag is the same as the flag set when begin trace
-     * @tc.expected: step1. the flag is the same.
-     */
-    int flagParam = HITRACE_FLAG_NO_BE_INFO | HITRACE_FLAG_INCLUDE_ASYNC;
-    TraceFlagTest(flagParam);
+  /**
+   * @tc.steps: step1. create runner and handler, get event with id and param
+   * and send the event, check wheather the flag is the same as the flag set
+   * when begin trace
+   * @tc.expected: step1. the flag is the same.
+   */
+  int flagParam = HITRACE_FLAG_NO_BE_INFO | HITRACE_FLAG_INCLUDE_ASYNC;
+  TraceFlagTest(flagParam);
 
-    /**
-     * @tc.teardown: end trace id.
-     */
-    HiTraceChain::End(initId);
+  /**
+   * @tc.teardown: end trace id.
+   */
+  HiTraceChain::End(initId);
 }
 
 /**
  * @tc.name: TraceFlag005
- * @tc.desc: Check wheather the flag of trace id of event is the same as the flag set when begin trace with the flag
- *           HITRACE_FLAG_DONOT_ENABLE_LOG.
+ * @tc.desc: Check wheather the flag of trace id of event is the same as the
+ * flag set when begin trace with the flag HITRACE_FLAG_DONOT_ENABLE_LOG.
  * @tc.type: FUNC
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, TraceFlag005, TestSize.Level0)
-{
-    /**
-     * @tc.setup: begin trace and set flag HITRACE_FLAG_DONOT_ENABLE_LOG.
-     */
-    auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_DONOT_ENABLE_LOG | HITRACE_FLAG_INCLUDE_ASYNC);
+HWTEST_F(LibEventHandlerTraceTest, TraceFlag005, TestSize.Level0) {
+  /**
+   * @tc.setup: begin trace and set flag HITRACE_FLAG_DONOT_ENABLE_LOG.
+   */
+  auto initId =
+      HiTraceChain::Begin("EventHandler", HITRACE_FLAG_DONOT_ENABLE_LOG |
+                                              HITRACE_FLAG_INCLUDE_ASYNC);
 
-    /**
-     * @tc.steps: step1. create runner and handler, get event with id and param and send the event, check wheather the
-     *            flag is the same as the flag set when begin trace
-     * @tc.expected: step1. the flag is the same.
-     */
-    int flagParam = HITRACE_FLAG_DONOT_ENABLE_LOG | HITRACE_FLAG_INCLUDE_ASYNC;
-    TraceFlagTest(flagParam);
+  /**
+   * @tc.steps: step1. create runner and handler, get event with id and param
+   * and send the event, check wheather the flag is the same as the flag set
+   * when begin trace
+   * @tc.expected: step1. the flag is the same.
+   */
+  int flagParam = HITRACE_FLAG_DONOT_ENABLE_LOG | HITRACE_FLAG_INCLUDE_ASYNC;
+  TraceFlagTest(flagParam);
 
-    /**
-     * @tc.teardown: end trace id.
-     */
-    HiTraceChain::End(initId);
+  /**
+   * @tc.teardown: end trace id.
+   */
+  HiTraceChain::End(initId);
 }
 
 /**
  * @tc.name: TraceFlag006
- * @tc.desc: Check wheather the flag of trace id of event is the same as the flag set when begin trace with the flag
- *           HITRACE_FLAG_FAULT_TRIGGER.
+ * @tc.desc: Check wheather the flag of trace id of event is the same as the
+ * flag set when begin trace with the flag HITRACE_FLAG_FAULT_TRIGGER.
  * @tc.type: FUNC
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, TraceFlag006, TestSize.Level0)
-{
-    /**
-     * @tc.setup: begin trace and set flag HITRACE_FLAG_FAULT_TRIGGER.
-     */
-    auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_FAULT_TRIGGER | HITRACE_FLAG_INCLUDE_ASYNC);
+HWTEST_F(LibEventHandlerTraceTest, TraceFlag006, TestSize.Level0) {
+  /**
+   * @tc.setup: begin trace and set flag HITRACE_FLAG_FAULT_TRIGGER.
+   */
+  auto initId = HiTraceChain::Begin(
+      "EventHandler", HITRACE_FLAG_FAULT_TRIGGER | HITRACE_FLAG_INCLUDE_ASYNC);
 
-    /**
-     * @tc.steps: step1. create runner and handler, get event with id and param and send the event, check wheather the
-     *            flag is the same as the flag set when begin trace
-     * @tc.expected: step1. the flag is the same.
-     */
-    int flagParam = HITRACE_FLAG_FAULT_TRIGGER | HITRACE_FLAG_INCLUDE_ASYNC;
-    TraceFlagTest(flagParam);
+  /**
+   * @tc.steps: step1. create runner and handler, get event with id and param
+   * and send the event, check wheather the flag is the same as the flag set
+   * when begin trace
+   * @tc.expected: step1. the flag is the same.
+   */
+  int flagParam = HITRACE_FLAG_FAULT_TRIGGER | HITRACE_FLAG_INCLUDE_ASYNC;
+  TraceFlagTest(flagParam);
 
-    /**
-     * @tc.teardown: end trace id.
-     */
-    HiTraceChain::End(initId);
+  /**
+   * @tc.teardown: end trace id.
+   */
+  HiTraceChain::End(initId);
 }
 
 /**
  * @tc.name: DepositTrace001
- * @tc.desc: Check wheather trace id of event is valid when runner and handler belong to the same thread.
+ * @tc.desc: Check wheather trace id of event is valid when runner and handler
+ * belong to the same thread.
  * @tc.type: FUNC
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, DepositTrace001, TestSize.Level0)
-{
-    /**
-     * @tc.setup: create runner and handler, begin trace and set flag.
-     */
-    auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC | HITRACE_FLAG_TP_INFO);
+HWTEST_F(LibEventHandlerTraceTest, DepositTrace001, TestSize.Level0) {
+  /**
+   * @tc.setup: create runner and handler, begin trace and set flag.
+   */
+  auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC |
+                                                        HITRACE_FLAG_TP_INFO);
 
-    /**
-     * @tc.steps: step1. create runner and handler in the same thread,  get event and sendEvent, then
-     *            check wheather the trace is valid.
-     * @tc.expected: step1. trace id is valid.
-     */
-    auto runner = EventRunner::Create(false);
-    auto handler = std::make_shared<SecondTestEventHandler>(runner);
-    uint32_t innerEventId = 0;
-    auto event = InnerEvent::Get(innerEventId);
+  /**
+   * @tc.steps: step1. create runner and handler in the same thread,  get event
+   * and sendEvent, then check wheather the trace is valid.
+   * @tc.expected: step1. trace id is valid.
+   */
+  auto runner = EventRunner::Create(false);
+  auto handler = std::make_shared<SecondTestEventHandler>(runner);
+  uint32_t innerEventId = 0;
+  auto event = InnerEvent::Get(innerEventId);
 
-    auto process = []() {
-        return !g_eventProcess.load();
-    };
-    auto f = [&runner, &process]() {
-        Wait(process);
-        runner->Stop();
-    };
-    std::thread newThread(f);
-    newThread.detach();
-    handler->SendEvent(event);
-    auto result = runner->Run();
-    EXPECT_EQ(OHOS::ERR_OK, result);
+  auto process = []() { return !g_eventProcess.load(); };
+  auto f = [&runner, &process]() {
+    Wait(process);
+    runner->Stop();
+  };
+  std::thread newThread(f);
+  newThread.detach();
+  handler->SendEvent(event);
+  auto result = runner->Run();
+  EXPECT_EQ(OHOS::ERR_OK, result);
 
-    /**
-     * @tc.teardown: end trace id.
-     */
-    HiTraceChain::End(initId);
+  /**
+   * @tc.teardown: end trace id.
+   */
+  HiTraceChain::End(initId);
 }
 
 /**
@@ -504,47 +502,44 @@ HWTEST_F(LibEventHandlerTraceTest, DepositTrace001, TestSize.Level0)
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, SyncSendTrace001, TestSize.Level0)
-{
-    /**
-     * @tc.setup: create runner and handler, begin trace and set flag.
-     */
-    auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC | HITRACE_FLAG_TP_INFO);
+HWTEST_F(LibEventHandlerTraceTest, SyncSendTrace001, TestSize.Level0) {
+  /**
+   * @tc.setup: create runner and handler, begin trace and set flag.
+   */
+  auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC |
+                                                        HITRACE_FLAG_TP_INFO);
 
-    /**
-     * @tc.steps: step1. create runner and handler, make sure the runner is the current runner, then get event and
-     *            send Sync Event, then check wheather the trace is valid.
-     * @tc.expected: step1. trace id is not valid.
-     */
-    auto runner = EventRunner::Create(true);
-    auto handler = std::make_shared<ThirdTestEventHandler>(runner);
-    uint32_t innerEventId = 0;
-    auto event = InnerEvent::Get(innerEventId);
+  /**
+   * @tc.steps: step1. create runner and handler, make sure the runner is the
+   * current runner, then get event and send Sync Event, then check wheather the
+   * trace is valid.
+   * @tc.expected: step1. trace id is not valid.
+   */
+  auto runner = EventRunner::Create(true);
+  auto handler = std::make_shared<ThirdTestEventHandler>(runner);
+  uint32_t innerEventId = 0;
+  auto event = InnerEvent::Get(innerEventId);
 
-    auto process = []() {
-        return !g_eventProcess.load();
-    };
+  auto process = []() { return !g_eventProcess.load(); };
 
-    auto running = [&runner]() {
-        return !runner->IsRunning();
-    };
+  auto running = [&runner]() { return !runner->IsRunning(); };
 
-    auto f = [&runner, &handler, &event, &process, &running]() {
-        Wait(running);
-        handler->SendSyncEvent(event);
-        Wait(process);
-    };
-    auto m = [&handler, &f, &running]() {
-        Wait(running);
-        handler->PostTask(f);
-    };
+  auto f = [&runner, &handler, &event, &process, &running]() {
+    Wait(running);
+    handler->SendSyncEvent(event);
+    Wait(process);
+  };
+  auto m = [&handler, &f, &running]() {
+    Wait(running);
+    handler->PostTask(f);
+  };
 
-    std::thread newThread(m);
-    newThread.join();
-    /**
-     * @tc.teardown: end trace id.
-     */
-    HiTraceChain::End(initId);
+  std::thread newThread(m);
+  newThread.join();
+  /**
+   * @tc.teardown: end trace id.
+   */
+  HiTraceChain::End(initId);
 }
 
 /**
@@ -554,36 +549,33 @@ HWTEST_F(LibEventHandlerTraceTest, SyncSendTrace001, TestSize.Level0)
  * @tc.require: AR000GGRVV
  * @tc.author: liuyanzhi
  */
-HWTEST_F(LibEventHandlerTraceTest, SyncSendTrace002, TestSize.Level0)
-{
-    /**
-     * @tc.setup: create runner and handler, begin trace and set flag.
-     */
-    auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC | HITRACE_FLAG_TP_INFO);
+HWTEST_F(LibEventHandlerTraceTest, SyncSendTrace002, TestSize.Level0) {
+  /**
+   * @tc.setup: create runner and handler, begin trace and set flag.
+   */
+  auto initId = HiTraceChain::Begin("EventHandler", HITRACE_FLAG_INCLUDE_ASYNC |
+                                                        HITRACE_FLAG_TP_INFO);
 
-    /**
-     * @tc.steps: step1. create runner and handler, make sure the runner is not current runner, then get event and
-     *            send Sync Event, then check wheather the trace is valid.
-     * @tc.expected: step1. trace id is valid.
-     */
-    auto runner = EventRunner::Create(true);
-    auto handler = std::make_shared<SecondTestEventHandler>(runner);
-    uint32_t innerEventId = 0;
-    auto event = InnerEvent::Get(innerEventId);
+  /**
+   * @tc.steps: step1. create runner and handler, make sure the runner is not
+   * current runner, then get event and send Sync Event, then check wheather the
+   * trace is valid.
+   * @tc.expected: step1. trace id is valid.
+   */
+  auto runner = EventRunner::Create(true);
+  auto handler = std::make_shared<SecondTestEventHandler>(runner);
+  uint32_t innerEventId = 0;
+  auto event = InnerEvent::Get(innerEventId);
 
-    auto process = []() {
-        return !g_eventProcess.load();
-    };
+  auto process = []() { return !g_eventProcess.load(); };
 
-    auto running = [&runner]() {
-        return !runner->IsRunning();
-    };
+  auto running = [&runner]() { return !runner->IsRunning(); };
 
-    Wait(running);
-    handler->SendSyncEvent(event);
-    Wait(process);
-    /**
-     * @tc.teardown: end trace id.
-     */
-    HiTraceChain::End(initId);
+  Wait(running);
+  handler->SendSyncEvent(event);
+  Wait(process);
+  /**
+   * @tc.teardown: end trace id.
+   */
+  HiTraceChain::End(initId);
 }

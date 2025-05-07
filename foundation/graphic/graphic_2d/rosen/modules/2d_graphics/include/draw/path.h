@@ -21,6 +21,7 @@
 
 #include "common/rs_macros.h"
 #include "drawing/engine_adapter/impl_interface/path_impl.h"
+
 #include "utils/drawing_macros.h"
 #include "utils/matrix.h"
 #include "utils/point.h"
@@ -73,7 +74,7 @@ class DRAWING_API Path {
 public:
     Path() noexcept;
     Path(const Path& p) noexcept;
-    Path &operator=(const Path& p) noexcept;
+    Path& operator=(const Path& p) noexcept;
     virtual ~Path();
 
     virtual DrawingType GetDrawingType() const

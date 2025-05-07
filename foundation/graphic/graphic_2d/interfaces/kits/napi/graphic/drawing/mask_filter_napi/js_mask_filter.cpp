@@ -14,6 +14,7 @@
  */
 
 #include "js_mask_filter.h"
+
 #include "js_drawing_utils.h"
 #include "native_value.h"
 
@@ -29,7 +30,7 @@ napi_value JsMaskFilter::Init(napi_env env, napi_value exportObj)
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("JsMaskFilter::Init failed to define maskFilter class");
         return nullptr;
@@ -75,7 +76,7 @@ napi_value JsMaskFilter::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsMaskFilter *jsMaskFilter = new JsMaskFilter();
+    JsMaskFilter* jsMaskFilter = new JsMaskFilter();
     status = napi_wrap(env, jsThis, jsMaskFilter, JsMaskFilter::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsMaskFilter;
@@ -85,18 +86,18 @@ napi_value JsMaskFilter::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void JsMaskFilter::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsMaskFilter::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsMaskFilter *napi = reinterpret_cast<JsMaskFilter *>(nativeObject);
+        JsMaskFilter* napi = reinterpret_cast<JsMaskFilter*>(nativeObject);
         delete napi;
     }
 }
 
 napi_value JsMaskFilter::CreateBlurMaskFilter(napi_env env, napi_callback_info info)
 {
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     int32_t blurType = 0;
@@ -107,8 +108,8 @@ napi_value JsMaskFilter::CreateBlurMaskFilter(napi_env env, napi_callback_info i
 
     if (sigma <= 0) {
         ROSEN_LOGE("JsMaskFilter::CreateBlurMaskFilter Argv[0] is invalid");
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Parameter verification failed. sigma must be greater than 0.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Parameter verification failed. sigma must be greater than 0.");
     }
 
     auto maskFilter = MaskFilter::CreateBlurMaskFilter(static_cast<BlurType>(blurType), sigma);

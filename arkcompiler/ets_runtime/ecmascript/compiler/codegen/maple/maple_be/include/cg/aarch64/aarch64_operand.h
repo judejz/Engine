@@ -16,36 +16,35 @@
 #ifndef MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_OPERAND_H
 #define MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_OPERAND_H
 
+#include "aarch64_isa.h"
+#include "cg.h"
+#include "common_utils.h"
+#include "emit.h"
+#include "operand.h"
+#include <iomanip>
 #include <limits>
 #include <string>
-#include <iomanip>
-#include "aarch64_isa.h"
-#include "operand.h"
-#include "cg.h"
-#include "emit.h"
-#include "common_utils.h"
 
 namespace std {
 template <> /* function-template-specialization */
 class std::hash<maplebe::MemOperand> {
 public:
-    size_t operator()(const maplebe::MemOperand &x) const
-    {
-        std::size_t seed = 0;
-        hash_combine<uint8_t>(seed, x.GetAddrMode());
-        hash_combine<uint32_t>(seed, x.GetSize());
-        maplebe::RegOperand *xb = x.GetBaseRegister();
-        maplebe::RegOperand *xi = x.GetIndexRegister();
-        if (xb != nullptr) {
-            hash_combine<uint32_t>(seed, xb->GetRegisterNumber());
-            hash_combine<uint32_t>(seed, xb->GetSize());
-        }
-        if (xi != nullptr) {
-            hash_combine<uint32_t>(seed, xi->GetRegisterNumber());
-            hash_combine<uint32_t>(seed, xi->GetSize());
-        }
-        return seed;
+  size_t operator()(const maplebe::MemOperand &x) const {
+    std::size_t seed = 0;
+    hash_combine<uint8_t>(seed, x.GetAddrMode());
+    hash_combine<uint32_t>(seed, x.GetSize());
+    maplebe::RegOperand *xb = x.GetBaseRegister();
+    maplebe::RegOperand *xi = x.GetIndexRegister();
+    if (xb != nullptr) {
+      hash_combine<uint32_t>(seed, xb->GetRegisterNumber());
+      hash_combine<uint32_t>(seed, xb->GetSize());
     }
+    if (xi != nullptr) {
+      hash_combine<uint32_t>(seed, xi->GetRegisterNumber());
+      hash_combine<uint32_t>(seed, xi->GetSize());
+    }
+    return seed;
+  }
 };
-}  // namespace std
+} // namespace std
 #endif /* MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_OPERAND_H */

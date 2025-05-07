@@ -16,28 +16,34 @@
 #ifndef HCODEC_HCODEC_LIST_H
 #define HCODEC_HCODEC_LIST_H
 
-#include "codeclistbase.h"
 #include "avcodec_errors.h"
 #include "codec_hdi.h"
+#include "codeclistbase.h"
 
 namespace OHOS::MediaAVCodec {
 class HCodecList : public CodecListBase {
 public:
-    HCodecList() = default;
-    int32_t GetCapabilityList(std::vector<CapabilityData>& caps) override;
+  HCodecList() = default;
+  int32_t GetCapabilityList(std::vector<CapabilityData> &caps) override;
+
 private:
-    CapabilityData HdiCapToUserCap(const CodecHDI::CodecCompCapability& hdiCap);
-    std::vector<int32_t> GetSupportedBitrateMode(const CodecHDI::CodecVideoPortCap& hdiVideoCap);
-    std::vector<int32_t> GetSupportedFormat(const CodecHDI::CodecVideoPortCap& hdiVideoCap);
-    std::map<ImgSize, Range> GetMeasuredFrameRate(const CodecHDI::CodecVideoPortCap& hdiVideoCap);
-    void GetCodecProfileLevels(const CodecHDI::CodecCompCapability& hdiCap, CapabilityData& userCap);
-    bool IsSupportedVideoCodec(const CodecHDI::CodecCompCapability& hdiCap);
-    void GetSupportedFeatureParam(const CodecHDI::CodecVideoPortCap& hdiVideoCap,
-                                  CapabilityData& userCap);
+  CapabilityData HdiCapToUserCap(const CodecHDI::CodecCompCapability &hdiCap);
+  std::vector<int32_t>
+  GetSupportedBitrateMode(const CodecHDI::CodecVideoPortCap &hdiVideoCap);
+  std::vector<int32_t>
+  GetSupportedFormat(const CodecHDI::CodecVideoPortCap &hdiVideoCap);
+  std::map<ImgSize, Range>
+  GetMeasuredFrameRate(const CodecHDI::CodecVideoPortCap &hdiVideoCap);
+  void GetCodecProfileLevels(const CodecHDI::CodecCompCapability &hdiCap,
+                             CapabilityData &userCap);
+  bool IsSupportedVideoCodec(const CodecHDI::CodecCompCapability &hdiCap);
+  void GetSupportedFeatureParam(const CodecHDI::CodecVideoPortCap &hdiVideoCap,
+                                CapabilityData &userCap);
 };
 
-sptr<CodecHDI::ICodecComponentManager> GetManager(bool getCap, bool supportPassthrough = false);
+sptr<CodecHDI::ICodecComponentManager>
+GetManager(bool getCap, bool supportPassthrough = false);
 std::vector<CodecHDI::CodecCompCapability> GetCapList();
-}
+} // namespace OHOS::MediaAVCodec
 
 #endif

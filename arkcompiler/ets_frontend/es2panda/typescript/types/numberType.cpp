@@ -20,41 +20,33 @@
 
 namespace panda::es2panda::checker {
 
-void NumberType::ToString(std::stringstream &ss) const
-{
-    ss << "number";
+void NumberType::ToString(std::stringstream &ss) const { ss << "number"; }
+
+void NumberType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsNumberType()) {
+    relation->Result(true);
+  }
 }
 
-void NumberType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsNumberType()) {
-        relation->Result(true);
+void NumberType::AssignmentTarget(TypeRelation *relation, Type *source) {
+  if (source->IsNumberLiteralType()) {
+    relation->Result(true);
+  } else if (source->IsEnumType()) {
+    const EnumType *sourceEnumType = source->AsEnumType();
+    const binder::EnumVariable *enumVar = sourceEnumType->EnumVar();
+
+    if (std::holds_alternative<double>(enumVar->Value())) {
+      relation->Result(true);
     }
+  }
 }
 
-void NumberType::AssignmentTarget(TypeRelation *relation, Type *source)
-{
-    if (source->IsNumberLiteralType()) {
-        relation->Result(true);
-    } else if (source->IsEnumType()) {
-        const EnumType *sourceEnumType = source->AsEnumType();
-        const binder::EnumVariable *enumVar = sourceEnumType->EnumVar();
+TypeFacts NumberType::GetTypeFacts() const { return TypeFacts::NUMBER_FACTS; }
 
-        if (std::holds_alternative<double>(enumVar->Value())) {
-            relation->Result(true);
-        }
-    }
+Type *NumberType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                              [[maybe_unused]] TypeRelation *relation,
+                              [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
 }
 
-TypeFacts NumberType::GetTypeFacts() const
-{
-    return TypeFacts::NUMBER_FACTS;
-}
-
-Type *NumberType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                              [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
-}
-
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

@@ -21,11 +21,12 @@
 #include "hilog/log.h"
 #endif
 
+#include "native_engine/native_engine.h"
+#include "native_engine/native_value.h"
+
 #include "common/rs_common_def.h"
 #include "draw/color.h"
 #include "draw/shadow.h"
-#include "native_engine/native_engine.h"
-#include "native_engine/native_value.h"
 #include "text/font_metrics.h"
 #include "text/font_types.h"
 #include "utils/point.h"
@@ -37,7 +38,11 @@ namespace OHOS::Rosen {
 // used for test
 class JsDrawingTestUtils {
 public:
-    static bool GetDrawingTestDisabled() { return closeDrawingTest_; }
+    static bool GetDrawingTestDisabled()
+    {
+        return closeDrawingTest_;
+    }
+
 private:
     static bool closeDrawingTest_;
 };
@@ -50,9 +55,9 @@ private:
         }                                                           \
     } while (0)
 #else
-#define JS_CALL_DRAWING_FUNC(func)           \
-    do {                                     \
-        func;                                \
+#define JS_CALL_DRAWING_FUNC(func) \
+    do {                           \
+        func;                      \
     } while (0)
 #endif
 
@@ -64,117 +69,117 @@ private:
         }                                                                                                              \
     } while (0)
 
-#define CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, paramNum)                                                     \
-    do {                                                                                                               \
-        size_t argc = paramNum;                                                                                        \
-        if (napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr) != napi_ok || argc != paramNum) {               \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect number of ") + __FUNCTION__ + " parameters.");                                  \
-        }                                                                                                              \
+#define CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, paramNum)                                       \
+    do {                                                                                                 \
+        size_t argc = paramNum;                                                                          \
+        if (napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr) != napi_ok || argc != paramNum) { \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                            \
+                std::string("Incorrect number of ") + __FUNCTION__ + " parameters.");                    \
+        }                                                                                                \
     } while (0)
 
-#define GET_DOUBLE_PARAM(argc, value)                                                                                  \
-    do {                                                                                                               \
-        if (napi_get_value_double(env, argv[argc], &value) != napi_ok) {                                               \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");            \
-        }                                                                                                              \
+#define GET_DOUBLE_PARAM(argc, value)                                                                       \
+    do {                                                                                                    \
+        if (napi_get_value_double(env, argv[argc], &value) != napi_ok) {                                    \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                               \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type."); \
+        }                                                                                                   \
     } while (0)
 
-#define GET_UINT32_PARAM(argc, value)                                                                                  \
-    do {                                                                                                               \
-        if (napi_get_value_uint32(env, argv[argc], &value) != napi_ok) {                                               \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");            \
-        }                                                                                                              \
+#define GET_UINT32_PARAM(argc, value)                                                                       \
+    do {                                                                                                    \
+        if (napi_get_value_uint32(env, argv[argc], &value) != napi_ok) {                                    \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                               \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type."); \
+        }                                                                                                   \
     } while (0)
 
 // get int32 number and check >= 0
-#define GET_INT32_CHECK_GE_ZERO_PARAM(argc, value)                                                                     \
-    do {                                                                                                               \
-        if (napi_get_value_int32(env, argv[argc], &value) != napi_ok || value < 0) {                                   \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");            \
-        }                                                                                                              \
+#define GET_INT32_CHECK_GE_ZERO_PARAM(argc, value)                                                          \
+    do {                                                                                                    \
+        if (napi_get_value_int32(env, argv[argc], &value) != napi_ok || value < 0) {                        \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                               \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type."); \
+        }                                                                                                   \
     } while (0)
 
-#define GET_DOUBLE_CHECK_GT_ZERO_PARAM(argc, value)                                                                    \
-    do {                                                                                                               \
-        if (napi_get_value_double(env, argv[argc], &value) != napi_ok) {                                               \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");            \
-        }                                                                                                              \
-        if (value <= 0.0) {                                                                                            \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) +                       \
-                " range. It should be greater than 0.");                                                               \
-        }                                                                                                              \
+#define GET_DOUBLE_CHECK_GT_ZERO_PARAM(argc, value)                                                         \
+    do {                                                                                                    \
+        if (napi_get_value_double(env, argv[argc], &value) != napi_ok) {                                    \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                               \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type."); \
+        }                                                                                                   \
+        if (value <= 0.0) {                                                                                 \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                               \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) +            \
+                    " range. It should be greater than 0.");                                                \
+        }                                                                                                   \
     } while (0)
 
-#define GET_INT32_PARAM(argc, value)                                                                                   \
-    do {                                                                                                               \
-        if (napi_get_value_int32(env, argv[argc], &value) != napi_ok) {                                                \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");            \
-        }                                                                                                              \
+#define GET_INT32_PARAM(argc, value)                                                                        \
+    do {                                                                                                    \
+        if (napi_get_value_int32(env, argv[argc], &value) != napi_ok) {                                     \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                               \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type."); \
+        }                                                                                                   \
     } while (0)
 
-#define GET_COLOR_PARAM(argc, value)                                                                                   \
-    do {                                                                                                               \
-        if (napi_get_value_int32(env, argv[argc], &value) != napi_ok ||  value < 0 ||  value > 255) {                  \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");            \
-        }                                                                                                              \
+#define GET_COLOR_PARAM(argc, value)                                                                        \
+    do {                                                                                                    \
+        if (napi_get_value_int32(env, argv[argc], &value) != napi_ok || value < 0 || value > 255) {         \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                               \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type."); \
+        }                                                                                                   \
     } while (0)
 
-#define GET_BOOLEAN_PARAM(argc, value)                                                                                 \
-    do {                                                                                                               \
-        if (napi_get_value_bool(env, argv[argc], &value) != napi_ok) {                                                 \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");            \
-        }                                                                                                              \
+#define GET_BOOLEAN_PARAM(argc, value)                                                                      \
+    do {                                                                                                    \
+        if (napi_get_value_bool(env, argv[argc], &value) != napi_ok) {                                      \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                               \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type."); \
+        }                                                                                                   \
     } while (0)
 
-#define GET_UNWRAP_PARAM(argc, value)                                                                                  \
-    do {                                                                                                               \
-        if ((napi_unwrap(env, argv[argc], reinterpret_cast<void**>(&value)) != napi_ok) || value == nullptr) {         \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");            \
-        }                                                                                                              \
+#define GET_UNWRAP_PARAM(argc, value)                                                                          \
+    do {                                                                                                       \
+        if ((napi_unwrap(env, argv[argc], reinterpret_cast<void**>(&value)) != napi_ok) || value == nullptr) { \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                  \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");    \
+        }                                                                                                      \
     } while (0)
 
-#define GET_UNWRAP_PARAM_OR_NULL(argc, value)                                                                          \
-    do {                                                                                                               \
-        napi_valuetype valueType = napi_undefined;                                                                     \
-        if (napi_typeof(env, argv[argc], &valueType) != napi_ok) {                                                     \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");            \
-        }                                                                                                              \
-        if (valueType != napi_null && valueType != napi_object) {                                                      \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect valueType ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");  \
-        }                                                                                                              \
-        if (valueType == napi_object && napi_unwrap(env, argv[argc], reinterpret_cast<void**>(&value)) != napi_ok) {   \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect unwrap ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");     \
-        }                                                                                                              \
+#define GET_UNWRAP_PARAM_OR_NULL(argc, value)                                                                         \
+    do {                                                                                                              \
+        napi_valuetype valueType = napi_undefined;                                                                    \
+        if (napi_typeof(env, argv[argc], &valueType) != napi_ok) {                                                    \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                         \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");           \
+        }                                                                                                             \
+        if (valueType != napi_null && valueType != napi_object) {                                                     \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                         \
+                std::string("Incorrect valueType ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type."); \
+        }                                                                                                             \
+        if (valueType == napi_object && napi_unwrap(env, argv[argc], reinterpret_cast<void**>(&value)) != napi_ok) {  \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                         \
+                std::string("Incorrect unwrap ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");    \
+        }                                                                                                             \
     } while (0)
 
-#define GET_JSVALUE_PARAM(argc, value)                                                                                 \
-    do {                                                                                                               \
-        if (!ConvertFromJsValue(env, argv[argc], value)) {                                                             \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");            \
-        }                                                                                                              \
+#define GET_JSVALUE_PARAM(argc, value)                                                                      \
+    do {                                                                                                    \
+        if (!ConvertFromJsValue(env, argv[argc], value)) {                                                  \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                               \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type."); \
+        }                                                                                                   \
     } while (0)
 
-#define GET_ENUM_PARAM(argc, value, lo, hi)                                                                            \
-    do {                                                                                                               \
-        GET_INT32_PARAM(argc, value);                                                                                  \
-        if (value < lo || value > hi) {                                                                                \
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " range.");           \
-        }                                                                                                              \
+#define GET_ENUM_PARAM(argc, value, lo, hi)                                                                  \
+    do {                                                                                                     \
+        GET_INT32_PARAM(argc, value);                                                                        \
+        if (value < lo || value > hi) {                                                                      \
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,                                \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " range."); \
+        }                                                                                                    \
     } while (0)
 
 namespace Drawing {
@@ -192,9 +197,9 @@ constexpr int NUMBER_TWO = 2;
 
 enum class DrawingErrorCode : int32_t {
     OK = 0,
-    ERROR_NO_PERMISSION = 201, // the value do not change. It is defined on all system
-    ERROR_INVALID_PARAM = 401, // the value do not change. It is defined on all system
-    ERROR_DEVICE_NOT_SUPPORT = 801, // the value do not change. It is defined on all system
+    ERROR_NO_PERMISSION = 201,             // the value do not change. It is defined on all system
+    ERROR_INVALID_PARAM = 401,             // the value do not change. It is defined on all system
+    ERROR_DEVICE_NOT_SUPPORT = 801,        // the value do not change. It is defined on all system
     ERROR_ABNORMAL_PARAM_VALUE = 18600001, // the value do not change. It is defined on color manager system
 };
 
@@ -213,8 +218,8 @@ T* CheckParamsAndGetThis(const napi_env env, napi_callback_info info, const char
     }
     napi_value& resObject = propertyNameValue ? propertyNameValue : object;
     if (resObject) {
-        return napi_unwrap(env, resObject, (void **)(&pointerValue)) == napi_ok ?
-            reinterpret_cast<T*>(pointerValue) : nullptr;
+        return napi_unwrap(env, resObject, (void**)(&pointerValue)) == napi_ok ? reinterpret_cast<T*>(pointerValue)
+                                                                               : nullptr;
     }
     return nullptr;
 }
@@ -283,8 +288,8 @@ napi_value CreateJsValue(napi_env env, const T& value)
     } else if constexpr (std::is_enum_v<ValueType>) {
         return CreateJsNumber(env, static_cast<std::make_signed_t<ValueType>>(value));
     } else if constexpr (std::is_same_v<ValueType, const char*>) {
-        (value != nullptr) ? napi_create_string_utf8(env, value, strlen(value), &result) :
-            napi_get_undefined(env, &result);
+        (value != nullptr) ? napi_create_string_utf8(env, value, strlen(value), &result)
+                           : napi_get_undefined(env, &result);
         return result;
     }
 }
@@ -393,8 +398,7 @@ inline bool GetDrawingPointYFromJsNumber(napi_env env, napi_value argValue, Draw
 
 inline bool GetDrawingPointFromJsValue(napi_env env, napi_value argValue, Drawing::Point& point)
 {
-    return GetDrawingPointXFromJsNumber(env, argValue, point) &&
-           GetDrawingPointYFromJsNumber(env, argValue, point);
+    return GetDrawingPointXFromJsNumber(env, argValue, point) && GetDrawingPointYFromJsNumber(env, argValue, point);
 }
 
 bool ConvertFromJsPointsArray(napi_env env, napi_value array, Drawing::Point* points, uint32_t count);
@@ -478,12 +482,9 @@ napi_value NapiThrowError(napi_env env, DrawingErrorCode err, const std::string&
 #undef LOG_TAG
 #define LOG_TAG "JsDrawing"
 
-#define ROSEN_LOGI(format, ...)              \
-    HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
-#define ROSEN_LOGD(format, ...)               \
-    HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
-#define ROSEN_LOGE(format, ...)               \
-    HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGI(format, ...) HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGD(format, ...) HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGE(format, ...) HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
 #else
 #define ROSEN_LOGI(format, ...)
 #define ROSEN_LOGD(format, ...)

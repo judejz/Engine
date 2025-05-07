@@ -20,31 +20,30 @@
 namespace panda::ecmascript {
 class AOTFileVersion {
 public:
-    AOTFileVersion() = delete;
-    // List of historical versions for *.an / *.ai
-    // Release Version           Snapshot Version
-    //     3.2                      0.0.0.x
-    //     4.0                      4.0.0.x
-    static constexpr base::FileHeaderBase::VersionType AN_VERSION = {4, 0, 0, 8};
-    static constexpr bool AN_STRICT_MATCH = true;
-    static constexpr base::FileHeaderBase::VersionType AI_VERSION = {4, 0, 0, 5};
-    static constexpr bool AI_STRICT_MATCH = true;
-    constexpr static const int VERSION_MULTIPLE_SIZE = 2;
-    static PUBLIC_API std::string GetAOTVersion()
-    {
-        return base::FileHeaderBase::ConvToStr(AN_VERSION);
+  AOTFileVersion() = delete;
+  // List of historical versions for *.an / *.ai
+  // Release Version           Snapshot Version
+  //     3.2                      0.0.0.x
+  //     4.0                      4.0.0.x
+  static constexpr base::FileHeaderBase::VersionType AN_VERSION = {4, 0, 0, 8};
+  static constexpr bool AN_STRICT_MATCH = true;
+  static constexpr base::FileHeaderBase::VersionType AI_VERSION = {4, 0, 0, 5};
+  static constexpr bool AI_STRICT_MATCH = true;
+  constexpr static const int VERSION_MULTIPLE_SIZE = 2;
+  static PUBLIC_API std::string GetAOTVersion() {
+    return base::FileHeaderBase::ConvToStr(AN_VERSION);
+  }
+  static PUBLIC_API bool CheckAOTVersion(const std::string &oldVersion) {
+    std::optional<base::FileHeaderBase::VersionType> oldVersionFormat =
+        base::FileHeaderBase::strToVersion(oldVersion);
+    if (oldVersionFormat) {
+      return base::FileHeaderBase::VerifyVersionWithoutFile(AN_VERSION,
+                                                            *oldVersionFormat);
     }
-    static PUBLIC_API bool CheckAOTVersion(const std::string& oldVersion)
-    {
-        std::optional<base::FileHeaderBase::VersionType> oldVersionFormat =
-            base::FileHeaderBase::strToVersion(oldVersion);
-        if (oldVersionFormat) {
-            return base::FileHeaderBase::VerifyVersionWithoutFile(AN_VERSION, *oldVersionFormat);
-        }
-        return true;
-    }
+    return true;
+  }
 };
 
 extern "C" int32_t GetAOTVersion(std::string &aotVersion);
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_AOT_VERSION_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_AOT_VERSION_H

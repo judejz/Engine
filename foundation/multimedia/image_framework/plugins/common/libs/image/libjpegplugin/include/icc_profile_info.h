@@ -21,8 +21,8 @@
 #include "color_space.h"
 #endif
 #include "image_plugin_type.h"
-#include "include/core/SkData.h"
 #include "include/core/SkColorSpace.h"
+#include "include/core/SkData.h"
 #include "include/core/SkImageInfo.h"
 #include "include/third_party/skcms/skcms.h"
 #include "jpeg_utils.h"
@@ -36,49 +36,49 @@ namespace ImagePlugin {
  */
 class ICCProfileInfo {
 public:
-    ICCProfileInfo();
-    ~ICCProfileInfo();
+  ICCProfileInfo();
+  ~ICCProfileInfo();
 #ifdef IMAGE_COLORSPACE_FLAG
-    /**
-     * @brief get icc data.
-     * @param cinfo jpeg decompress pointer.
-     * @return parse result data.
-     */
-    sk_sp<SkData> GetICCData(j_decompress_ptr cinfo);
+  /**
+   * @brief get icc data.
+   * @param cinfo jpeg decompress pointer.
+   * @return parse result data.
+   */
+  sk_sp<SkData> GetICCData(j_decompress_ptr cinfo);
 
-    /**
-     * @brief paser icc profile data form jpeg.
-     * @param cinfo jpeg decompress pointer.
-     * @return parse result data.
-     */
-    uint32_t ParsingICCProfile(j_decompress_ptr cinfo);
+  /**
+   * @brief paser icc profile data form jpeg.
+   * @param cinfo jpeg decompress pointer.
+   * @return parse result data.
+   */
+  uint32_t ParsingICCProfile(j_decompress_ptr cinfo);
 
-    /**
-     * @brief get graphiccolorspace info.
-     * @return SkColorSpace Object.
-     */
-    OHOS::ColorManager::ColorSpace getGrColorSpace();
+  /**
+   * @brief get graphiccolorspace info.
+   * @return SkColorSpace Object.
+   */
+  OHOS::ColorManager::ColorSpace getGrColorSpace();
 
-    /**
-     * @brief get whether ICC data exists in the current source
-     * @return is support icc profile or not.
-     */
-    bool IsSupportICCProfile();
+  /**
+   * @brief get whether ICC data exists in the current source
+   * @return is support icc profile or not.
+   */
+  bool IsSupportICCProfile();
 
-    /**
-     * @brief packing icc profile data
-     * @param cinfo jpeg decompress pointer.
-     * @param SkImageInfo.
-     * @return packing result data.
-     */
-    uint32_t PackingICCProfile(j_compress_ptr cinfo, const SkImageInfo& info);
+  /**
+   * @brief packing icc profile data
+   * @param cinfo jpeg decompress pointer.
+   * @param SkImageInfo.
+   * @return packing result data.
+   */
+  uint32_t PackingICCProfile(j_compress_ptr cinfo, const SkImageInfo &info);
 #endif
 private:
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace grColorSpace_ =
-        OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+  OHOS::ColorManager::ColorSpace grColorSpace_ =
+      OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
 #endif
-    bool isSupportICCProfile_;
+  bool isSupportICCProfile_;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

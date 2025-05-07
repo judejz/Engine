@@ -682,9 +682,8 @@ std::string GetLogContent(
 }
 
 // parse log content from startIndex to end
-std::string GetLogContentFromStartIndex(
-    const shared_ptr<JsRuntime>& runtime, const std::vector<shared_ptr<JsValue>>& argv,
-    int32_t argc, int32_t startIndex)
+std::string GetLogContentFromStartIndex(const shared_ptr<JsRuntime>& runtime,
+    const std::vector<shared_ptr<JsValue>>& argv, int32_t argc, int32_t startIndex)
 {
     if (argc < startIndex + 1) {
         return "";

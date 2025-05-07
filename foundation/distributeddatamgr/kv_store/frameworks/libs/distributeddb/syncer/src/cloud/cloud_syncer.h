@@ -36,425 +36,495 @@
 #include "store_observer.h"
 
 namespace DistributedDB {
-using DownloadCommitList = std::vector<std::tuple<std::string, std::map<std::string, Assets>, bool>>;
+using DownloadCommitList =
+    std::vector<std::tuple<std::string, std::map<std::string, Assets>, bool>>;
 class CloudSyncer : public ICloudSyncer {
 public:
-    explicit CloudSyncer(std::shared_ptr<StorageProxy> storageProxy,
-        SingleVerConflictResolvePolicy policy = SingleVerConflictResolvePolicy::DEFAULT_LAST_WIN);
-    void InitCloudSyncStateMachine();
-    ~CloudSyncer() override = default;
-    DISABLE_COPY_ASSIGN_MOVE(CloudSyncer);
+  explicit CloudSyncer(std::shared_ptr<StorageProxy> storageProxy,
+                       SingleVerConflictResolvePolicy policy =
+                           SingleVerConflictResolvePolicy::DEFAULT_LAST_WIN);
+  void InitCloudSyncStateMachine();
+  ~CloudSyncer() override = default;
+  DISABLE_COPY_ASSIGN_MOVE(CloudSyncer);
 
-    int Sync(const std::vector<DeviceID> &devices, SyncMode mode, const std::vector<std::string> &tables,
-        const SyncProcessCallback &callback, int64_t waitTime);
+  int Sync(const std::vector<DeviceID> &devices, SyncMode mode,
+           const std::vector<std::string> &tables,
+           const SyncProcessCallback &callback, int64_t waitTime);
 
-    int Sync(const CloudTaskInfo &taskInfo);
+  int Sync(const CloudTaskInfo &taskInfo);
 
-    void SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDB);
+  void SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDB);
 
-    void SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader);
+  void SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader);
 
-    int CleanCloudData(ClearMode mode, const std::vector<std::string> &tableNameList,
-        const RelationalSchemaObject &localSchema);
+  int CleanCloudData(ClearMode mode,
+                     const std::vector<std::string> &tableNameList,
+                     const RelationalSchemaObject &localSchema);
 
-    int CleanWaterMarkInMemory(const std::set<std::string> &tableNameList);
+  int CleanWaterMarkInMemory(const std::set<std::string> &tableNameList);
 
-    int32_t GetCloudSyncTaskCount();
+  int32_t GetCloudSyncTaskCount();
 
-    void Close();
+  void Close();
 
-    void StopAllTasks();
+  void StopAllTasks();
 
-    std::string GetIdentify() const override;
+  std::string GetIdentify() const override;
 
-    bool IsClosed() const override;
+  bool IsClosed() const override;
 
-    void GenerateCompensatedSync(CloudTaskInfo &taskInfo);
+  void GenerateCompensatedSync(CloudTaskInfo &taskInfo);
 
-    int SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>> &cloudDBs);
+  int SetCloudDB(
+      const std::map<std::string, std::shared_ptr<ICloudDb>> &cloudDBs);
 
-    const std::map<std::string, std::shared_ptr<ICloudDb>> GetCloudDB() const;
+  const std::map<std::string, std::shared_ptr<ICloudDb>> GetCloudDB() const;
 
-    void CleanAllWaterMark();
+  void CleanAllWaterMark();
 
-    CloudSyncEvent SyncMachineDoDownload();
+  CloudSyncEvent SyncMachineDoDownload();
 
-    CloudSyncEvent SyncMachineDoUpload();
+  CloudSyncEvent SyncMachineDoUpload();
 
-    CloudSyncEvent SyncMachineDoFinished();
+  CloudSyncEvent SyncMachineDoFinished();
 
-    void SetGenCloudVersionCallback(const GenerateCloudVersionCallback &callback);
+  void SetGenCloudVersionCallback(const GenerateCloudVersionCallback &callback);
 
-    SyncProcess GetCloudTaskStatus(uint64_t taskId) const;
+  SyncProcess GetCloudTaskStatus(uint64_t taskId) const;
+
 protected:
-    struct TaskContext {
-        TaskId currentTaskId = 0u;
-        std::string tableName;
-        std::shared_ptr<ProcessNotifier> notifier;
-        std::shared_ptr<CloudSyncStrategy> strategy;
-        std::map<TableName, std::vector<Field>> assetFields;
-        // should be cleared after each Download
-        DownloadList assetDownloadList;
-        // store GID and assets, using in upload procedure
-        std::map<TableName, std::map<std::string, std::map<std::string, Assets>>> assetsInfo;
-        // struct: <currentUserIndex, <tableName, waterMark>>
-        std::map<int, std::map<TableName, std::string>> cloudWaterMarks;
-        std::shared_ptr<CloudLocker> locker;
-        bool isNeedUpload = false;  // whether the current task need do upload
-        CloudSyncState currentState = CloudSyncState::IDLE;
-        bool isRealNeedUpload = false;
-        bool isFirstDownload = false;
-        std::map<int, std::map<std::string, bool>> isDownloadFinished; // struct: <currentUserIndex, <tableName, value>>
-        int currentUserIndex = 0;
-        int repeatCount = 0;
-    };
-    struct UploadParam {
-        int64_t count = 0;
-        TaskId taskId = 0u;
-        Timestamp localMark = 0u;
-        bool lastTable = false;
-        CloudWaterType mode = CloudWaterType::DELETE;
-        LockAction lockAction = LockAction::INSERT;
-    };
-    struct DownloadItem {
-        std::string gid;
-        Type prefix;
-        OpType strategy;
-        std::map<std::string, Assets> assets;
-        Key hashKey;
-        std::vector<Type> primaryKeyValList;
-        Timestamp timestamp;
-        bool recordConflict = false;
-    };
-    struct ResumeTaskInfo {
-        TaskContext context;
-        SyncParam syncParam;
-        bool upload = false; // task pause when upload
-        bool skipQuery = false; // task should skip query now
-        size_t lastDownloadIndex = 0u;
-        Timestamp lastLocalWatermark = 0u;
-        int downloadStatus = E_OK;
-    };
+  struct TaskContext {
+    TaskId currentTaskId = 0u;
+    std::string tableName;
+    std::shared_ptr<ProcessNotifier> notifier;
+    std::shared_ptr<CloudSyncStrategy> strategy;
+    std::map<TableName, std::vector<Field>> assetFields;
+    // should be cleared after each Download
+    DownloadList assetDownloadList;
+    // store GID and assets, using in upload procedure
+    std::map<TableName, std::map<std::string, std::map<std::string, Assets>>>
+        assetsInfo;
+    // struct: <currentUserIndex, <tableName, waterMark>>
+    std::map<int, std::map<TableName, std::string>> cloudWaterMarks;
+    std::shared_ptr<CloudLocker> locker;
+    bool isNeedUpload = false; // whether the current task need do upload
+    CloudSyncState currentState = CloudSyncState::IDLE;
+    bool isRealNeedUpload = false;
+    bool isFirstDownload = false;
+    std::map<int, std::map<std::string, bool>>
+        isDownloadFinished; // struct: <currentUserIndex, <tableName, value>>
+    int currentUserIndex = 0;
+    int repeatCount = 0;
+  };
+  struct UploadParam {
+    int64_t count = 0;
+    TaskId taskId = 0u;
+    Timestamp localMark = 0u;
+    bool lastTable = false;
+    CloudWaterType mode = CloudWaterType::DELETE;
+    LockAction lockAction = LockAction::INSERT;
+  };
+  struct DownloadItem {
+    std::string gid;
+    Type prefix;
+    OpType strategy;
+    std::map<std::string, Assets> assets;
+    Key hashKey;
+    std::vector<Type> primaryKeyValList;
+    Timestamp timestamp;
+    bool recordConflict = false;
+  };
+  struct ResumeTaskInfo {
+    TaskContext context;
+    SyncParam syncParam;
+    bool upload = false;    // task pause when upload
+    bool skipQuery = false; // task should skip query now
+    size_t lastDownloadIndex = 0u;
+    Timestamp lastLocalWatermark = 0u;
+    int downloadStatus = E_OK;
+  };
 
-    int TriggerSync();
+  int TriggerSync();
 
-    void DoSyncIfNeed();
+  void DoSyncIfNeed();
 
-    int DoSync(TaskId taskId);
+  int DoSync(TaskId taskId);
 
-    int PrepareAndUpload(const CloudTaskInfo &taskInfo, size_t index);
+  int PrepareAndUpload(const CloudTaskInfo &taskInfo, size_t index);
 
-    int DoSyncInner(const CloudTaskInfo &taskInfo, const bool needUpload, bool isFirstDownload);
+  int DoSyncInner(const CloudTaskInfo &taskInfo, const bool needUpload,
+                  bool isFirstDownload);
 
-    int DoUploadInNeed(const CloudTaskInfo &taskInfo, const bool needUpload);
+  int DoUploadInNeed(const CloudTaskInfo &taskInfo, const bool needUpload);
 
-    void DoNotifyInNeed(const CloudSyncer::TaskId &taskId, const std::vector<std::string> &needNotifyTables,
-        const bool isFirstDownload);
+  void DoNotifyInNeed(const CloudSyncer::TaskId &taskId,
+                      const std::vector<std::string> &needNotifyTables,
+                      const bool isFirstDownload);
 
-    int GetUploadCountByTable(const CloudSyncer::TaskId &taskId, int64_t &count);
+  int GetUploadCountByTable(const CloudSyncer::TaskId &taskId, int64_t &count);
 
-    void UpdateProcessInfoWithoutUpload(CloudSyncer::TaskId taskId, const std::string &tableName, bool needNotify);
+  void UpdateProcessInfoWithoutUpload(CloudSyncer::TaskId taskId,
+                                      const std::string &tableName,
+                                      bool needNotify);
 
-    virtual int DoDownloadInNeed(const CloudTaskInfo &taskInfo, const bool needUpload, bool isFirstDownload);
+  virtual int DoDownloadInNeed(const CloudTaskInfo &taskInfo,
+                               const bool needUpload, bool isFirstDownload);
 
-    void DoFinished(TaskId taskId, int errCode);
+  void DoFinished(TaskId taskId, int errCode);
 
-    virtual int DoDownload(CloudSyncer::TaskId taskId, bool isFirstDownload);
+  virtual int DoDownload(CloudSyncer::TaskId taskId, bool isFirstDownload);
 
-    int DoDownloadInner(CloudSyncer::TaskId taskId, SyncParam &param, bool isFirstDownload);
+  int DoDownloadInner(CloudSyncer::TaskId taskId, SyncParam &param,
+                      bool isFirstDownload);
 
-    void NotifyInEmptyDownload(CloudSyncer::TaskId taskId, InnerProcessInfo &info);
+  void NotifyInEmptyDownload(CloudSyncer::TaskId taskId,
+                             InnerProcessInfo &info);
 
-    int PreCheckUpload(TaskId &taskId, const TableName &tableName, Timestamp &localMark);
+  int PreCheckUpload(TaskId &taskId, const TableName &tableName,
+                     Timestamp &localMark);
 
-    int PreCheck(TaskId &taskId, const TableName &tableName);
+  int PreCheck(TaskId &taskId, const TableName &tableName);
 
-    int SaveUploadData(Info &insertInfo, Info &updateInfo, Info &deleteInfo, CloudSyncData &uploadData,
-        InnerProcessInfo &innerProcessInfo);
+  int SaveUploadData(Info &insertInfo, Info &updateInfo, Info &deleteInfo,
+                     CloudSyncData &uploadData,
+                     InnerProcessInfo &innerProcessInfo);
 
-    int DoBatchUpload(CloudSyncData &uploadData, UploadParam &uploadParam, InnerProcessInfo &innerProcessInfo);
+  int DoBatchUpload(CloudSyncData &uploadData, UploadParam &uploadParam,
+                    InnerProcessInfo &innerProcessInfo);
 
-    int PreProcessBatchUpload(UploadParam &uploadParam, const InnerProcessInfo &innerProcessInfo,
-        CloudSyncData &uploadData);
+  int PreProcessBatchUpload(UploadParam &uploadParam,
+                            const InnerProcessInfo &innerProcessInfo,
+                            CloudSyncData &uploadData);
 
-    int PutWaterMarkAfterBatchUpload(const std::string &tableName, UploadParam &uploadParam);
+  int PutWaterMarkAfterBatchUpload(const std::string &tableName,
+                                   UploadParam &uploadParam);
 
-    virtual int DoUpload(CloudSyncer::TaskId taskId, bool lastTable, LockAction lockAction);
+  virtual int DoUpload(CloudSyncer::TaskId taskId, bool lastTable,
+                       LockAction lockAction);
 
-    void SetUploadDataFlag(const TaskId taskId, CloudSyncData& uploadData);
+  void SetUploadDataFlag(const TaskId taskId, CloudSyncData &uploadData);
 
-    bool IsModeForcePush(TaskId taskId);
+  bool IsModeForcePush(TaskId taskId);
 
-    bool IsModeForcePull(const TaskId taskId);
+  bool IsModeForcePull(const TaskId taskId);
 
-    bool IsPriorityTask(TaskId taskId);
+  bool IsPriorityTask(TaskId taskId);
 
-    bool IsCompensatedTask(TaskId taskId);
+  bool IsCompensatedTask(TaskId taskId);
 
-    int DoUploadInner(const std::string &tableName, UploadParam &uploadParam);
+  int DoUploadInner(const std::string &tableName, UploadParam &uploadParam);
 
-    int DoUploadByMode(const std::string &tableName, UploadParam &uploadParam, InnerProcessInfo &info);
+  int DoUploadByMode(const std::string &tableName, UploadParam &uploadParam,
+                     InnerProcessInfo &info);
 
-    int PreHandleData(VBucket &datum, const std::vector<std::string> &pkColNames);
+  int PreHandleData(VBucket &datum, const std::vector<std::string> &pkColNames);
 
-    int QueryCloudData(TaskId taskId, const std::string &tableName, std::string &cloudWaterMark,
-        DownloadData &downloadData);
+  int QueryCloudData(TaskId taskId, const std::string &tableName,
+                     std::string &cloudWaterMark, DownloadData &downloadData);
 
-    int CheckTaskIdValid(TaskId taskId);
+  int CheckTaskIdValid(TaskId taskId);
 
-    int GetCurrentTableName(std::string &tableName);
+  int GetCurrentTableName(std::string &tableName);
 
-    int TryToAddSyncTask(CloudTaskInfo &&taskInfo);
+  int TryToAddSyncTask(CloudTaskInfo &&taskInfo);
 
-    int CheckQueueSizeWithNoLock(bool priorityTask);
+  int CheckQueueSizeWithNoLock(bool priorityTask);
 
-    int PrepareSync(TaskId taskId);
+  int PrepareSync(TaskId taskId);
 
-    int LockCloud(TaskId taskId);
+  int LockCloud(TaskId taskId);
 
-    int UnlockCloud();
+  int UnlockCloud();
 
-    int StartHeartBeatTimer(int period, TaskId taskId);
+  int StartHeartBeatTimer(int period, TaskId taskId);
 
-    void FinishHeartBeatTimer();
+  void FinishHeartBeatTimer();
 
-    void HeartBeat(TimerId timerId, TaskId taskId);
+  void HeartBeat(TimerId timerId, TaskId taskId);
 
-    void HeartBeatFailed(TaskId taskId, int errCode);
+  void HeartBeatFailed(TaskId taskId, int errCode);
 
-    void SetTaskFailed(TaskId taskId, int errCode);
+  void SetTaskFailed(TaskId taskId, int errCode);
 
-    int SaveDatum(SyncParam &param, size_t idx, std::vector<std::pair<Key, size_t>> &deletedList,
-        std::map<std::string, LogInfo> &localLogInfoCache);
+  int SaveDatum(SyncParam &param, size_t idx,
+                std::vector<std::pair<Key, size_t>> &deletedList,
+                std::map<std::string, LogInfo> &localLogInfoCache);
 
-    int SaveData(CloudSyncer::TaskId taskId, SyncParam &param);
+  int SaveData(CloudSyncer::TaskId taskId, SyncParam &param);
 
-    void NotifyInDownload(CloudSyncer::TaskId taskId, SyncParam &param, bool isFirstDownload);
+  void NotifyInDownload(CloudSyncer::TaskId taskId, SyncParam &param,
+                        bool isFirstDownload);
 
-    int SaveDataInTransaction(CloudSyncer::TaskId taskId,  SyncParam &param);
+  int SaveDataInTransaction(CloudSyncer::TaskId taskId, SyncParam &param);
 
-    int SaveChangedData(SyncParam &param, size_t dataIndex, const DataInfo &dataInfo,
-        std::vector<std::pair<Key, size_t>> &deletedList);
+  int SaveChangedData(SyncParam &param, size_t dataIndex,
+                      const DataInfo &dataInfo,
+                      std::vector<std::pair<Key, size_t>> &deletedList);
 
-    int DoDownloadAssets(bool skipSave, SyncParam &param);
+  int DoDownloadAssets(bool skipSave, SyncParam &param);
 
-    int SaveDataNotifyProcess(CloudSyncer::TaskId taskId, SyncParam &param);
+  int SaveDataNotifyProcess(CloudSyncer::TaskId taskId, SyncParam &param);
 
-    void NotifyInBatchUpload(const UploadParam &uploadParam, const InnerProcessInfo &innerProcessInfo, bool lastBatch);
+  void NotifyInBatchUpload(const UploadParam &uploadParam,
+                           const InnerProcessInfo &innerProcessInfo,
+                           bool lastBatch);
 
-    bool NeedNotifyChangedData(const ChangedData &changedData);
+  bool NeedNotifyChangedData(const ChangedData &changedData);
 
-    int NotifyChangedData(ChangedData &&changedData);
+  int NotifyChangedData(ChangedData &&changedData);
 
-    std::map<std::string, Assets> GetAssetsFromVBucket(VBucket &data);
+  std::map<std::string, Assets> GetAssetsFromVBucket(VBucket &data);
 
-    std::map<std::string, Assets> TagAssetsInSingleRecord(VBucket &coveredData, VBucket &beCoveredData,
-        bool setNormalStatus, int &errCode);
+  std::map<std::string, Assets> TagAssetsInSingleRecord(VBucket &coveredData,
+                                                        VBucket &beCoveredData,
+                                                        bool setNormalStatus,
+                                                        int &errCode);
 
-    int TagStatus(bool isExist, SyncParam &param, size_t idx, DataInfo &dataInfo, VBucket &localAssetInfo);
+  int TagStatus(bool isExist, SyncParam &param, size_t idx, DataInfo &dataInfo,
+                VBucket &localAssetInfo);
 
-    int HandleTagAssets(const Key &hashKey, const DataInfo &dataInfo, size_t idx, SyncParam &param,
-        VBucket &localAssetInfo);
+  int HandleTagAssets(const Key &hashKey, const DataInfo &dataInfo, size_t idx,
+                      SyncParam &param, VBucket &localAssetInfo);
 
-    int TagDownloadAssets(const Key &hashKey, size_t idx, SyncParam &param, const DataInfo &dataInfo,
-        VBucket &localAssetInfo);
+  int TagDownloadAssets(const Key &hashKey, size_t idx, SyncParam &param,
+                        const DataInfo &dataInfo, VBucket &localAssetInfo);
 
-    int TagUploadAssets(CloudSyncData &uploadData);
+  int TagUploadAssets(CloudSyncData &uploadData);
 
-    int FillCloudAssets(const std::string &tableName, VBucket &normalAssets,
-        VBucket &failedAssets);
+  int FillCloudAssets(const std::string &tableName, VBucket &normalAssets,
+                      VBucket &failedAssets);
 
-    int HandleDownloadResult(const DownloadItem &downloadItem, const std::string &tableName,
-        DownloadCommitList &commitList, uint32_t &successCount);
+  int HandleDownloadResult(const DownloadItem &downloadItem,
+                           const std::string &tableName,
+                           DownloadCommitList &commitList,
+                           uint32_t &successCount);
 
-    int FillDownloadExtend(TaskId taskId, const std::string &tableName, const std::string &cloudWaterMark,
-        VBucket &extend);
+  int FillDownloadExtend(TaskId taskId, const std::string &tableName,
+                         const std::string &cloudWaterMark, VBucket &extend);
 
-    int GetCloudGid(TaskId taskId, const std::string &tableName, QuerySyncObject &obj);
+  int GetCloudGid(TaskId taskId, const std::string &tableName,
+                  QuerySyncObject &obj);
 
-    int DownloadAssets(InnerProcessInfo &info, const std::vector<std::string> &pKColNames,
-        const std::set<Key> &dupHashKeySet, ChangedData &changedAssets);
+  int DownloadAssets(InnerProcessInfo &info,
+                     const std::vector<std::string> &pKColNames,
+                     const std::set<Key> &dupHashKeySet,
+                     ChangedData &changedAssets);
 
-    int CloudDbDownloadAssets(TaskId taskId, InnerProcessInfo &info, const DownloadList &downloadList,
-        const std::set<Key> &dupHashKeySet, ChangedData &changedAssets);
+  int CloudDbDownloadAssets(TaskId taskId, InnerProcessInfo &info,
+                            const DownloadList &downloadList,
+                            const std::set<Key> &dupHashKeySet,
+                            ChangedData &changedAssets);
 
-    void GetDownloadItem(const DownloadList &downloadList, size_t i, DownloadItem &downloadItem);
+  void GetDownloadItem(const DownloadList &downloadList, size_t i,
+                       DownloadItem &downloadItem);
 
-    bool IsDataContainAssets();
+  bool IsDataContainAssets();
 
-    int SaveCloudWaterMark(const TableName &tableName, const TaskId taskId);
+  int SaveCloudWaterMark(const TableName &tableName, const TaskId taskId);
 
-    bool IsDataContainDuplicateAsset(const std::vector<Field> &assetFields, VBucket &data);
+  bool IsDataContainDuplicateAsset(const std::vector<Field> &assetFields,
+                                   VBucket &data);
 
-    int UpdateChangedData(SyncParam &param, DownloadList &assetsDownloadList);
+  int UpdateChangedData(SyncParam &param, DownloadList &assetsDownloadList);
 
-    void UpdateCloudWaterMark(TaskId taskId, const SyncParam &param);
+  void UpdateCloudWaterMark(TaskId taskId, const SyncParam &param);
 
-    int TagStatusByStrategy(bool isExist, SyncParam &param, DataInfo &dataInfo, OpType &strategyOpResult);
+  int TagStatusByStrategy(bool isExist, SyncParam &param, DataInfo &dataInfo,
+                          OpType &strategyOpResult);
 
-    int CommitDownloadResult(const DownloadItem &downloadItem, InnerProcessInfo &info,
-        DownloadCommitList &commitList, int errCode);
+  int CommitDownloadResult(const DownloadItem &downloadItem,
+                           InnerProcessInfo &info,
+                           DownloadCommitList &commitList, int errCode);
 
-    int GetLocalInfo(size_t index, SyncParam &param, DataInfoWithLog &logInfo,
-        std::map<std::string, LogInfo> &localLogInfoCache, VBucket &localAssetInfo);
+  int GetLocalInfo(size_t index, SyncParam &param, DataInfoWithLog &logInfo,
+                   std::map<std::string, LogInfo> &localLogInfoCache,
+                   VBucket &localAssetInfo);
 
-    TaskId GetNextTaskId();
+  TaskId GetNextTaskId();
 
-    void MarkCurrentTaskPausedIfNeed();
+  void MarkCurrentTaskPausedIfNeed();
 
-    void SetCurrentTaskFailedWithoutLock(int errCode);
+  void SetCurrentTaskFailedWithoutLock(int errCode);
 
-    int LockCloudIfNeed(TaskId taskId);
+  int LockCloudIfNeed(TaskId taskId);
 
-    void UnlockIfNeed();
+  void UnlockIfNeed();
 
-    void ClearCurrentContextWithoutLock();
+  void ClearCurrentContextWithoutLock();
 
-    void ClearContextAndNotify(TaskId taskId, int errCode);
+  void ClearContextAndNotify(TaskId taskId, int errCode);
 
-    int DownloadOneBatch(TaskId taskId, SyncParam &param, bool isFirstDownload);
+  int DownloadOneBatch(TaskId taskId, SyncParam &param, bool isFirstDownload);
 
-    int DownloadOneAssetRecord(const std::set<Key> &dupHashKeySet, const DownloadList &downloadList,
-        DownloadItem &downloadItem, InnerProcessInfo &info, ChangedData &changedAssets);
+  int DownloadOneAssetRecord(const std::set<Key> &dupHashKeySet,
+                             const DownloadList &downloadList,
+                             DownloadItem &downloadItem, InnerProcessInfo &info,
+                             ChangedData &changedAssets);
 
-    int GetSyncParamForDownload(TaskId taskId, SyncParam &param);
+  int GetSyncParamForDownload(TaskId taskId, SyncParam &param);
 
-    bool IsCurrentTableResume(TaskId taskId, bool upload);
+  bool IsCurrentTableResume(TaskId taskId, bool upload);
 
-    int DownloadDataFromCloud(TaskId taskId, SyncParam &param, bool &abort, bool isFirstDownload);
+  int DownloadDataFromCloud(TaskId taskId, SyncParam &param, bool &abort,
+                            bool isFirstDownload);
 
-    size_t GetDownloadAssetIndex(TaskId taskId);
+  size_t GetDownloadAssetIndex(TaskId taskId);
 
-    size_t GetStartTableIndex(TaskId taskId, bool upload);
+  size_t GetStartTableIndex(TaskId taskId, bool upload);
 
-    uint32_t GetCurrentTableUploadBatchIndex();
+  uint32_t GetCurrentTableUploadBatchIndex();
 
-    void ResetCurrentTableUploadBatchIndex();
+  void ResetCurrentTableUploadBatchIndex();
 
-    void RecordWaterMark(TaskId taskId, Timestamp waterMark);
+  void RecordWaterMark(TaskId taskId, Timestamp waterMark);
 
-    Timestamp GetResumeWaterMark(TaskId taskId);
+  Timestamp GetResumeWaterMark(TaskId taskId);
 
-    void ReloadWaterMarkIfNeed(TaskId taskId, WaterMark &waterMark);
+  void ReloadWaterMarkIfNeed(TaskId taskId, WaterMark &waterMark);
 
-    void ReloadCloudWaterMarkIfNeed(const std::string &tableName, std::string &cloudWaterMark);
+  void ReloadCloudWaterMarkIfNeed(const std::string &tableName,
+                                  std::string &cloudWaterMark);
 
-    void ReloadUploadInfoIfNeed(TaskId taskId, const UploadParam &param, InnerProcessInfo &info);
+  void ReloadUploadInfoIfNeed(TaskId taskId, const UploadParam &param,
+                              InnerProcessInfo &info);
 
-    uint32_t GetLastUploadSuccessCount(const std::string &tableName);
+  uint32_t GetLastUploadSuccessCount(const std::string &tableName);
 
-    QuerySyncObject GetQuerySyncObject(const std::string &tableName);
+  QuerySyncObject GetQuerySyncObject(const std::string &tableName);
 
-    InnerProcessInfo GetInnerProcessInfo(const std::string &tableName, UploadParam &uploadParam);
+  InnerProcessInfo GetInnerProcessInfo(const std::string &tableName,
+                                       UploadParam &uploadParam);
 
-    void NotifyUploadFailed(int errCode, InnerProcessInfo &info);
+  void NotifyUploadFailed(int errCode, InnerProcessInfo &info);
 
-    int BatchInsert(Info &insertInfo, CloudSyncData &uploadData, InnerProcessInfo &innerProcessInfo);
+  int BatchInsert(Info &insertInfo, CloudSyncData &uploadData,
+                  InnerProcessInfo &innerProcessInfo);
 
-    int BatchUpdate(Info &updateInfo, CloudSyncData &uploadData, InnerProcessInfo &innerProcessInfo);
+  int BatchUpdate(Info &updateInfo, CloudSyncData &uploadData,
+                  InnerProcessInfo &innerProcessInfo);
 
-    int BatchDelete(Info &deleteInfo, CloudSyncData &uploadData, InnerProcessInfo &innerProcessInfo);
+  int BatchDelete(Info &deleteInfo, CloudSyncData &uploadData,
+                  InnerProcessInfo &innerProcessInfo);
 
-    int DownloadAssetsOneByOne(const InnerProcessInfo &info, DownloadItem &downloadItem,
-        std::map<std::string, Assets> &downloadAssets);
+  int DownloadAssetsOneByOne(const InnerProcessInfo &info,
+                             DownloadItem &downloadItem,
+                             std::map<std::string, Assets> &downloadAssets);
 
-    std::pair<int, uint32_t> GetDBAssets(bool isSharedTable, const InnerProcessInfo &info,
-        const DownloadItem &downloadItem, VBucket &dbAssets);
+  std::pair<int, uint32_t> GetDBAssets(bool isSharedTable,
+                                       const InnerProcessInfo &info,
+                                       const DownloadItem &downloadItem,
+                                       VBucket &dbAssets);
 
-    std::map<std::string, Assets> BackFillAssetsAfterDownload(std::map<std::string, Assets> tmpAssets,
-        std::map<std::string, std::vector<uint32_t>> tmpFlags, int downloadCode);
+  std::map<std::string, Assets> BackFillAssetsAfterDownload(
+      std::map<std::string, Assets> tmpAssets,
+      std::map<std::string, std::vector<uint32_t>> tmpFlags, int downloadCode);
 
-    int DownloadAssetsOneByOneInner(bool isSharedTable, const InnerProcessInfo &info, DownloadItem &downloadItem,
-        std::map<std::string, Assets> &downloadAssets);
+  int DownloadAssetsOneByOneInner(
+      bool isSharedTable, const InnerProcessInfo &info,
+      DownloadItem &downloadItem,
+      std::map<std::string, Assets> &downloadAssets);
 
-    int CommitDownloadAssets(const DownloadItem &downloadItem, const std::string &tableName,
-        DownloadCommitList &commitList, uint32_t &successCount);
+  int CommitDownloadAssets(const DownloadItem &downloadItem,
+                           const std::string &tableName,
+                           DownloadCommitList &commitList,
+                           uint32_t &successCount);
 
-    void ChkIgnoredProcess(InnerProcessInfo &info, const CloudSyncData &uploadData, UploadParam &uploadParam);
+  void ChkIgnoredProcess(InnerProcessInfo &info,
+                         const CloudSyncData &uploadData,
+                         UploadParam &uploadParam);
 
-    int SaveCursorIfNeed(const std::string &tableName);
+  int SaveCursorIfNeed(const std::string &tableName);
 
-    int PrepareAndDownload(const std::string &table, const CloudTaskInfo &taskInfo, bool isFirstDownload);
+  int PrepareAndDownload(const std::string &table,
+                         const CloudTaskInfo &taskInfo, bool isFirstDownload);
 
-    int UpdateFlagForSavedRecord(const SyncParam &param);
+  int UpdateFlagForSavedRecord(const SyncParam &param);
 
-    bool IsNeedGetLocalWater(TaskId taskId);
+  bool IsNeedGetLocalWater(TaskId taskId);
 
-    void SetProxyUser(const std::string &user);
+  void SetProxyUser(const std::string &user);
 
-    bool MergeTaskInfo(const std::shared_ptr<DataBaseSchema> &cloudSchema, TaskId taskId);
+  bool MergeTaskInfo(const std::shared_ptr<DataBaseSchema> &cloudSchema,
+                     TaskId taskId);
 
-    std::pair<bool, TaskId> TryMergeTask(const std::shared_ptr<DataBaseSchema> &cloudSchema, TaskId tryTaskId);
+  std::pair<bool, TaskId>
+  TryMergeTask(const std::shared_ptr<DataBaseSchema> &cloudSchema,
+               TaskId tryTaskId);
 
-    bool IsTaskCanMerge(const CloudTaskInfo &taskInfo);
+  bool IsTaskCanMerge(const CloudTaskInfo &taskInfo);
 
-    bool IsTasksCanMerge(TaskId taskId, TaskId tryMergeTaskId);
+  bool IsTasksCanMerge(TaskId taskId, TaskId tryMergeTaskId);
 
-    bool MergeTaskTablesIfConsistent(TaskId sourceId, TaskId targetId);
+  bool MergeTaskTablesIfConsistent(TaskId sourceId, TaskId targetId);
 
-    void AdjustTableBasedOnSchema(const std::shared_ptr<DataBaseSchema> &cloudSchema, CloudTaskInfo &taskInfo);
+  void
+  AdjustTableBasedOnSchema(const std::shared_ptr<DataBaseSchema> &cloudSchema,
+                           CloudTaskInfo &taskInfo);
 
-    std::pair<TaskId, TaskId> SwapTwoTaskAndCopyTable(TaskId source, TaskId target);
+  std::pair<TaskId, TaskId> SwapTwoTaskAndCopyTable(TaskId source,
+                                                    TaskId target);
 
-    bool IsQueryListEmpty(TaskId taskId);
+  bool IsQueryListEmpty(TaskId taskId);
 
-    std::pair<int, Timestamp> GetLocalWater(const std::string &tableName, UploadParam &uploadParam);
+  std::pair<int, Timestamp> GetLocalWater(const std::string &tableName,
+                                          UploadParam &uploadParam);
 
-    int HandleBatchUpload(UploadParam &uploadParam, InnerProcessInfo &info, CloudSyncData &uploadData,
-        ContinueToken &continueStmtToken);
+  int HandleBatchUpload(UploadParam &uploadParam, InnerProcessInfo &info,
+                        CloudSyncData &uploadData,
+                        ContinueToken &continueStmtToken);
 
-    bool IsNeedLock(const UploadParam &param);
+  bool IsNeedLock(const UploadParam &param);
 
-    int UploadVersionRecordIfNeed(const UploadParam &uploadParam);
+  int UploadVersionRecordIfNeed(const UploadParam &uploadParam);
 
-    std::vector<CloudTaskInfo> CopyAndClearTaskInfos();
+  std::vector<CloudTaskInfo> CopyAndClearTaskInfos();
 
-    void WaitCurTaskFinished();
+  void WaitCurTaskFinished();
 
-    bool IsLockInDownload();
+  bool IsLockInDownload();
 
-    CloudSyncEvent SetCurrentTaskFailedInMachine(int errCode);
+  CloudSyncEvent SetCurrentTaskFailedInMachine(int errCode);
 
-    CloudSyncEvent SyncMachineDoRepeatCheck();
+  CloudSyncEvent SyncMachineDoRepeatCheck();
 
-    void MarkDownloadFinishIfNeed(const std::string &downloadTable);
+  void MarkDownloadFinishIfNeed(const std::string &downloadTable);
 
-    bool IsNeedUpdateAsset(const VBucket &data);
+  bool IsNeedUpdateAsset(const VBucket &data);
 
-    int GenerateTaskIdIfNeed(CloudTaskInfo &taskInfo);
+  int GenerateTaskIdIfNeed(CloudTaskInfo &taskInfo);
 
-    mutable std::mutex dataLock_;
-    TaskId lastTaskId_;
-    std::list<TaskId> taskQueue_;
-    std::list<TaskId> priorityTaskQueue_;
-    std::map<TaskId, CloudTaskInfo> cloudTaskInfos_;
-    std::map<TaskId, ResumeTaskInfo> resumeTaskInfos_;
+  mutable std::mutex dataLock_;
+  TaskId lastTaskId_;
+  std::list<TaskId> taskQueue_;
+  std::list<TaskId> priorityTaskQueue_;
+  std::map<TaskId, CloudTaskInfo> cloudTaskInfos_;
+  std::map<TaskId, ResumeTaskInfo> resumeTaskInfos_;
 
-    TaskContext currentContext_;
-    std::condition_variable contextCv_;
-    std::mutex syncMutex_;  // Clean Cloud Data and Sync are mutually exclusive
+  TaskContext currentContext_;
+  std::condition_variable contextCv_;
+  std::mutex syncMutex_; // Clean Cloud Data and Sync are mutually exclusive
 
-    CloudDBProxy cloudDB_;
+  CloudDBProxy cloudDB_;
 
-    std::shared_ptr<StorageProxy> storageProxy_;
-    std::atomic<int32_t> queuedManualSyncLimit_;
+  std::shared_ptr<StorageProxy> storageProxy_;
+  std::atomic<int32_t> queuedManualSyncLimit_;
 
-    std::atomic<bool> closed_;
+  std::atomic<bool> closed_;
 
-    std::atomic<TimerId> timerId_;
-    std::mutex heartbeatMutex_;
-    std::condition_variable heartbeatCv_;
-    std::map<TaskId, int32_t> heartbeatCount_;
-    std::map<TaskId, int32_t> failedHeartbeatCount_;
+  std::atomic<TimerId> timerId_;
+  std::mutex heartbeatMutex_;
+  std::condition_variable heartbeatCv_;
+  std::map<TaskId, int32_t> heartbeatCount_;
+  std::map<TaskId, int32_t> failedHeartbeatCount_;
 
-    std::string id_;
-    std::atomic<SingleVerConflictResolvePolicy> policy_;
+  std::string id_;
+  std::atomic<SingleVerConflictResolvePolicy> policy_;
 
-    static constexpr const TaskId INVALID_TASK_ID = 0u;
-    static constexpr const int MAX_HEARTBEAT_FAILED_LIMIT = 2;
-    static constexpr const int HEARTBEAT_PERIOD = 3;
+  static constexpr const TaskId INVALID_TASK_ID = 0u;
+  static constexpr const int MAX_HEARTBEAT_FAILED_LIMIT = 2;
+  static constexpr const int HEARTBEAT_PERIOD = 3;
 
-    CloudSyncStateMachine cloudSyncStateMachine_;
+  CloudSyncStateMachine cloudSyncStateMachine_;
 };
-}
+} // namespace DistributedDB
 #endif // CLOUD_SYNCER_H

@@ -16,21 +16,20 @@
 
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
+#include "napi_back_forward_cache_options.h"
 #include "napi_geolocation_permission.h"
 #include "napi_native_media_player.h"
 #include "napi_web_adsblock_manager.h"
 #include "napi_web_async_controller.h"
-#include "napi_webview_controller.h"
-#include "napi_webview_function.h"
 #include "napi_web_cookie_manager.h"
 #include "napi_web_data_base.h"
-#include "napi_web_storage.h"
-
-#include "napi_web_download_manager.h"
-#include "napi_web_download_item.h"
 #include "napi_web_download_delegate.h"
+#include "napi_web_download_item.h"
+#include "napi_web_download_manager.h"
 #include "napi_web_scheme_handler_request.h"
-#include "napi_back_forward_cache_options.h"
+#include "napi_web_storage.h"
+#include "napi_webview_controller.h"
+#include "napi_webview_function.h"
 
 namespace OHOS {
 namespace NWeb {
@@ -61,15 +60,13 @@ EXTERN_C_END
 /*
  * module define
  */
-static napi_module _module = {
-    .nm_version = 1,
+static napi_module _module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = WebViewExport,
     .nm_modname = "web.webview",
-    .nm_priv = ((void *)0),
-    .reserved = {0}
-};
+    .nm_priv = ((void*)0),
+    .reserved = { 0 } };
 
 /*
  * module register
@@ -79,4 +76,4 @@ extern "C" __attribute__((constructor)) void Register()
     napi_module_register(&_module);
 }
 } // namespace NWeb
-} // namesapce OHOS
+} // namespace OHOS

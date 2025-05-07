@@ -21,33 +21,43 @@
 
 namespace OHOS {
 namespace DrmStandard {
-class MediaKeySessionServiceProxy : public IRemoteProxy<IMediaKeySessionService> {
+class MediaKeySessionServiceProxy
+    : public IRemoteProxy<IMediaKeySessionService> {
 public:
-    explicit MediaKeySessionServiceProxy(const sptr<IRemoteObject> &impl);
-    virtual ~MediaKeySessionServiceProxy() = default;
-    int32_t Release() override;
+  explicit MediaKeySessionServiceProxy(const sptr<IRemoteObject> &impl);
+  virtual ~MediaKeySessionServiceProxy() = default;
+  int32_t Release() override;
 
-    int32_t GenerateMediaKeyRequest(IMediaKeySessionService::MediaKeyRequestInfo &licenseRequestInfo,
-        IMediaKeySessionService::MediaKeyRequest &licenseRequest) override;
-    int32_t ProcessMediaKeyResponse(std::vector<uint8_t> &licenseId, std::vector<uint8_t> &licenseResponse) override;
-    int32_t GenerateOfflineReleaseRequest(std::vector<uint8_t> &licenseId,
-        std::vector<uint8_t> &releaseRequest) override;
-    int32_t ProcessOfflineReleaseResponse(std::vector<uint8_t> &licenseId,
-        std::vector<uint8_t> &releaseReponse) override;
-    int32_t CheckMediaKeyStatus(std::map<std::string, std::string> &licenseStatus) override;
-    int32_t RestoreOfflineMediaKeys(std::vector<uint8_t> &licenseId) override;
-    int32_t ClearMediaKeys() override;
+  int32_t GenerateMediaKeyRequest(
+      IMediaKeySessionService::MediaKeyRequestInfo &licenseRequestInfo,
+      IMediaKeySessionService::MediaKeyRequest &licenseRequest) override;
+  int32_t
+  ProcessMediaKeyResponse(std::vector<uint8_t> &licenseId,
+                          std::vector<uint8_t> &licenseResponse) override;
+  int32_t
+  GenerateOfflineReleaseRequest(std::vector<uint8_t> &licenseId,
+                                std::vector<uint8_t> &releaseRequest) override;
+  int32_t
+  ProcessOfflineReleaseResponse(std::vector<uint8_t> &licenseId,
+                                std::vector<uint8_t> &releaseReponse) override;
+  int32_t CheckMediaKeyStatus(
+      std::map<std::string, std::string> &licenseStatus) override;
+  int32_t RestoreOfflineMediaKeys(std::vector<uint8_t> &licenseId) override;
+  int32_t ClearMediaKeys() override;
 
-    int32_t GetMediaDecryptModule(sptr<IMediaDecryptModuleService> &decryptModule) override;
-    int32_t GetContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel *securityLevel) override;
-    int32_t RequireSecureDecoderModule(std::string &mimeType, bool *status) override;
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
-    int32_t SetCallback(sptr<IMediaKeySessionServiceCallback> &callback) override;
+  int32_t GetMediaDecryptModule(
+      sptr<IMediaDecryptModuleService> &decryptModule) override;
+  int32_t GetContentProtectionLevel(
+      IMediaKeySessionService::ContentProtectionLevel *securityLevel) override;
+  int32_t RequireSecureDecoderModule(std::string &mimeType,
+                                     bool *status) override;
+  int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
+  int32_t SetCallback(sptr<IMediaKeySessionServiceCallback> &callback) override;
 
 private:
-    static inline BrokerDelegator<MediaKeySessionServiceProxy> delegator_;
+  static inline BrokerDelegator<MediaKeySessionServiceProxy> delegator_;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif

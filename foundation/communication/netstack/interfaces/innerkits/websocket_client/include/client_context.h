@@ -16,6 +16,7 @@
 #ifndef CLIENT_CONTEXT_H
 #define CLIENT_CONTEXT_H
 
+#include "netstack_log.h"
 #include <atomic>
 #include <iostream>
 #include <map>
@@ -26,119 +27,95 @@
 #include <string.h>
 #include <string>
 #include <thread>
-#include "netstack_log.h"
 
 namespace OHOS {
 namespace NetStack {
 namespace WebSocketClient {
 
 struct SendData {
-    SendData(char *paraData, size_t paraLength, lws_write_protocol paraProtocol)
-        : data(paraData), length(paraLength), protocol(paraProtocol)
-    {
-    }
+  SendData(char *paraData, size_t paraLength, lws_write_protocol paraProtocol)
+      : data(paraData), length(paraLength), protocol(paraProtocol) {}
 
-    SendData() = delete;
+  SendData() = delete;
 
-    ~SendData() = default;
+  ~SendData() = default;
 
-    char *data;
-    size_t length;
-    lws_write_protocol protocol;
+  char *data;
+  size_t length;
+  lws_write_protocol protocol;
 };
 
 class ClientContext {
 public:
-    ClientContext() : closeStatus(LWS_CLOSE_STATUS_NOSTATUS), openStatus(0), errorCode(0), closed_(false),
-                      threadStop_(false), context_(nullptr), clientId(0) {}
+  ClientContext()
+      : closeStatus(LWS_CLOSE_STATUS_NOSTATUS), openStatus(0), errorCode(0),
+        closed_(false), threadStop_(false), context_(nullptr), clientId(0) {}
 
-    bool IsClosed()
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        return closed_;
+  bool IsClosed() {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return closed_;
+  }
+
+  bool IsThreadStop() { return threadStop_.load(); }
+
+  void SetThreadStop(bool threadStop) { threadStop_.store(threadStop); }
+
+  void Close(lws_close_status status, const std::string &reason) {
+    NETSTACK_LOGD("ClientContext  Close");
+    std::lock_guard<std::mutex> lock(mutex_);
+    closeStatus = status;
+    closeReason = reason;
+    closed_ = true;
+  }
+
+  void Push(char *data, size_t length, lws_write_protocol protocol) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    dataQueue_.push(SendData(data, length, protocol));
+  }
+
+  SendData Pop() {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (dataQueue_.empty()) {
+      return {nullptr, 0, LWS_WRITE_TEXT};
     }
 
-    bool IsThreadStop()
-    {
-        return threadStop_.load();
-    }
+    SendData data = dataQueue_.front();
+    dataQueue_.pop();
+    return data;
+  }
 
-    void SetThreadStop(bool threadStop)
-    {
-        threadStop_.store(threadStop);
-    }
+  void SetContext(lws_context *context) { context_ = context; }
 
-    void Close(lws_close_status status, const std::string &reason)
-    {
-        NETSTACK_LOGD("ClientContext  Close");
-        std::lock_guard<std::mutex> lock(mutex_);
-        closeStatus = status;
-        closeReason = reason;
-        closed_ = true;
-    }
+  lws_context *GetContext() { return context_; }
 
-    void Push(char *data, size_t length, lws_write_protocol protocol)
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        dataQueue_.push(SendData(data, length, protocol));
-    }
+  void SetClientId(int id) { clientId = id; }
 
-    SendData Pop()
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (dataQueue_.empty()) {
-            return {nullptr, 0, LWS_WRITE_TEXT};
-        }
+  int GetClientId() { return clientId; }
 
-        SendData data = dataQueue_.front();
-        dataQueue_.pop();
-        return data;
-    }
+  std::map<std::string, std::string> header;
 
-    void SetContext(lws_context *context)
-    {
-        context_ = context;
-    }
+  lws_close_status closeStatus;
 
-    lws_context *GetContext()
-    {
-        return context_;
-    }
+  std::string closeReason;
 
-    void SetClientId(int id)
-    {
-        clientId = id;
-    }
+  uint32_t openStatus;
 
-    int GetClientId()
-    {
-        return clientId;
-    }
+  uint32_t errorCode;
 
-    std::map<std::string, std::string> header;
-
-    lws_close_status closeStatus;
-
-    std::string closeReason;
-
-    uint32_t openStatus;
-
-    uint32_t errorCode;
-
-    std::string openMessage;
+  std::string openMessage;
 
 private:
-    bool closed_;
+  bool closed_;
 
-    std::atomic_bool threadStop_;
+  std::atomic_bool threadStop_;
 
-    std::mutex mutex_;
+  std::mutex mutex_;
 
-    lws_context *context_;
+  lws_context *context_;
 
-    std::queue<SendData> dataQueue_;
+  std::queue<SendData> dataQueue_;
 
-    int clientId;
+  int clientId;
 };
 }; // namespace WebSocketClient
 } // namespace NetStack

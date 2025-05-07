@@ -28,15 +28,16 @@ namespace AudioStandard {
 #ifdef WINDOW_MANAGER_ENABLE
 class AudioEffectRotation {
 public:
-    AudioEffectRotation();
-    ~AudioEffectRotation();
-    static std::shared_ptr<AudioEffectRotation> GetInstance();
-    void SetRotation(uint32_t rotationState);
-    uint32_t GetRotation();
+  AudioEffectRotation();
+  ~AudioEffectRotation();
+  static std::shared_ptr<AudioEffectRotation> GetInstance();
+  void SetRotation(uint32_t rotationState);
+  uint32_t GetRotation();
+
 private:
-    uint32_t rotationState_;
+  uint32_t rotationState_;
 };
 #endif
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_EFFECT_ROTATION_H

@@ -20,5 +20,5 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIBlankModifier* GetBlankModifier();
 const CJUIBlankModifier* GetCJUIBlankModifier();
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_BLANK_MODIFIER_H

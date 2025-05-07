@@ -24,15 +24,16 @@ class JSThread;
 
 class HeapRootVisitor {
 public:
-    HeapRootVisitor() = default;
-    ~HeapRootVisitor() = default;
-    NO_MOVE_SEMANTIC(HeapRootVisitor);
-    NO_COPY_SEMANTIC(HeapRootVisitor);
-    void VisitHeapRoots(JSThread *thread, const RootVisitor &visitor, const RootRangeVisitor &rangeVisitor,
-        const RootBaseAndDerivedVisitor &derivedVisitor);
+  HeapRootVisitor() = default;
+  ~HeapRootVisitor() = default;
+  NO_MOVE_SEMANTIC(HeapRootVisitor);
+  NO_COPY_SEMANTIC(HeapRootVisitor);
+  void VisitHeapRoots(JSThread *thread, const RootVisitor &visitor,
+                      const RootRangeVisitor &rangeVisitor,
+                      const RootBaseAndDerivedVisitor &derivedVisitor);
 
 private:
-    EcmaVM *GetVMInstance(JSThread *thread) const;
+  EcmaVM *GetVMInstance(JSThread *thread) const;
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_DFX_HPROF_HEAP_ROOT_VISITOR_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_DFX_HPROF_HEAP_ROOT_VISITOR_H

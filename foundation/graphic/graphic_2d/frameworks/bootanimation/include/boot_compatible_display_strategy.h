@@ -16,8 +16,8 @@
 #ifndef FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_COMPATIBLE_DISPLAY_STRATEGY_H
 #define FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_COMPATIBLE_DISPLAY_STRATEGY_H
 
-#include "boot_animation_strategy.h"
 #include "boot_animation_operation.h"
+#include "boot_animation_strategy.h"
 
 namespace OHOS {
 class BootCompatibleDisplayStrategy : public BootAnimationStrategy {

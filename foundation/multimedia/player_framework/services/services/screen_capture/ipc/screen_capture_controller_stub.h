@@ -16,33 +16,41 @@
 #ifndef SCREEN_CAPTURE_CONTROLLER_STUB_H
 #define SCREEN_CAPTURE_CONTROLLER_STUB_H
 
-#include <map>
 #include "i_standard_screen_capture_controller.h"
-#include "screen_capture_controller_server.h"
 #include "media_death_recipient.h"
+#include "screen_capture_controller_server.h"
+#include <map>
 
 namespace OHOS {
 namespace Media {
-class ScreenCaptureControllerStub : public IRemoteStub<IStandardScreenCaptureController>, public NoCopyable {
+class ScreenCaptureControllerStub
+    : public IRemoteStub<IStandardScreenCaptureController>,
+      public NoCopyable {
 public:
-    static sptr<ScreenCaptureControllerStub> Create();
-    virtual ~ScreenCaptureControllerStub();
+  static sptr<ScreenCaptureControllerStub> Create();
+  virtual ~ScreenCaptureControllerStub();
 
-    int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice) override;
-    int32_t DestroyStub() override;
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+  int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId,
+                                          std::string choice) override;
+  int32_t DestroyStub() override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
 
 private:
-    ScreenCaptureControllerStub();
-    int32_t Init();
-    int32_t ReportAVScreenCaptureUserChoice(MessageParcel &data, MessageParcel &reply);
-    int32_t DestroyStub(MessageParcel &data, MessageParcel &reply);
+  ScreenCaptureControllerStub();
+  int32_t Init();
+  int32_t ReportAVScreenCaptureUserChoice(MessageParcel &data,
+                                          MessageParcel &reply);
+  int32_t DestroyStub(MessageParcel &data, MessageParcel &reply);
 
-    std::mutex mutex_;
-    std::shared_ptr<IScreenCaptureController> screenCaptureControllerServer_ = nullptr;
-    using screenCaptureControllerStubFuncs =
-        int32_t(ScreenCaptureControllerStub::*)(MessageParcel &data, MessageParcel &reply);
-    std::map<uint32_t, screenCaptureControllerStubFuncs> screenCaptureControllerStubFuncs_;
+  std::mutex mutex_;
+  std::shared_ptr<IScreenCaptureController> screenCaptureControllerServer_ =
+      nullptr;
+  using screenCaptureControllerStubFuncs =
+      int32_t (ScreenCaptureControllerStub::*)(MessageParcel &data,
+                                               MessageParcel &reply);
+  std::map<uint32_t, screenCaptureControllerStubFuncs>
+      screenCaptureControllerStubFuncs_;
 };
 } // namespace Media
 } // namespace OHOS

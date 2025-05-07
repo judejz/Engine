@@ -28,46 +28,51 @@ enum class WriteBarrierType : size_t { NORMAL, DESERIALIZE };
 
 class Barriers {
 public:
-    template<class T>
-    static inline void SetPrimitive(void *obj, size_t offset, T value)
-    {
-        auto *addr = reinterpret_cast<T *>(ToUintPtr(obj) + offset);
-        // NOLINTNEXTLINE(clang-analyzer-core.NullDereference)
-        *addr = value;
-    }
+  template <class T>
+  static inline void SetPrimitive(void *obj, size_t offset, T value) {
+    auto *addr = reinterpret_cast<T *>(ToUintPtr(obj) + offset);
+    // NOLINTNEXTLINE(clang-analyzer-core.NullDereference)
+    *addr = value;
+  }
 
-    template<class T>
-    static inline T AtomicSetPrimitive(volatile void *obj, size_t offset, T oldValue, T value)
-    {
-        volatile auto atomicField = reinterpret_cast<volatile std::atomic<T> *>(ToUintPtr(obj) + offset);
-        std::atomic_compare_exchange_strong_explicit(atomicField, &oldValue, value, std::memory_order_release,
-                                                     std::memory_order_relaxed);
-        return oldValue;
-    }
+  template <class T>
+  static inline T AtomicSetPrimitive(volatile void *obj, size_t offset,
+                                     T oldValue, T value) {
+    volatile auto atomicField =
+        reinterpret_cast<volatile std::atomic<T> *>(ToUintPtr(obj) + offset);
+    std::atomic_compare_exchange_strong_explicit(atomicField, &oldValue, value,
+                                                 std::memory_order_release,
+                                                 std::memory_order_relaxed);
+    return oldValue;
+  }
 
-    template<bool needWriteBarrier = true>
-    static void SetObject(const JSThread *thread, void *obj, size_t offset, JSTaggedType value);
+  template <bool needWriteBarrier = true>
+  static void SetObject(const JSThread *thread, void *obj, size_t offset,
+                        JSTaggedType value);
 
-    static void SynchronizedSetClass(const JSThread *thread, void *obj, JSTaggedType value);
-    static void SynchronizedSetObject(const JSThread *thread, void *obj, size_t offset, JSTaggedType value,
-                                      bool isPrimitive = false);
+  static void SynchronizedSetClass(const JSThread *thread, void *obj,
+                                   JSTaggedType value);
+  static void SynchronizedSetObject(const JSThread *thread, void *obj,
+                                    size_t offset, JSTaggedType value,
+                                    bool isPrimitive = false);
 
-    template<class T>
-    static inline T GetValue(const void *obj, size_t offset)
-    {
-        auto *addr = reinterpret_cast<T *>(ToUintPtr(obj) + offset);
-        return *addr;
-    }
+  template <class T> static inline T GetValue(const void *obj, size_t offset) {
+    auto *addr = reinterpret_cast<T *>(ToUintPtr(obj) + offset);
+    return *addr;
+  }
 
-    static void PUBLIC_API Update(const JSThread *thread, uintptr_t slotAddr, Region *objectRegion,
-                                  TaggedObject *value, Region *valueRegion,
-                                  WriteBarrierType writeType = WriteBarrierType::NORMAL);
-    static void PUBLIC_API UpdateWithoutEden(const JSThread *thread, uintptr_t slotAddr, Region *objectRegion,
-                                             TaggedObject *value, Region *valueRegion,
-                                             WriteBarrierType writeType = WriteBarrierType::NORMAL);
+  static void PUBLIC_API
+  Update(const JSThread *thread, uintptr_t slotAddr, Region *objectRegion,
+         TaggedObject *value, Region *valueRegion,
+         WriteBarrierType writeType = WriteBarrierType::NORMAL);
+  static void PUBLIC_API UpdateWithoutEden(
+      const JSThread *thread, uintptr_t slotAddr, Region *objectRegion,
+      TaggedObject *value, Region *valueRegion,
+      WriteBarrierType writeType = WriteBarrierType::NORMAL);
 
-    static void PUBLIC_API UpdateShared(const JSThread *thread, TaggedObject *value, Region *valueRegion);
+  static void PUBLIC_API UpdateShared(const JSThread *thread,
+                                      TaggedObject *value, Region *valueRegion);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_BARRIERS_H
+#endif // ECMASCRIPT_MEM_BARRIERS_H

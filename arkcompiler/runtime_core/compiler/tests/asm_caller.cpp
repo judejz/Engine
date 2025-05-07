@@ -22,8 +22,7 @@
 
 #include <gtest/gtest.h>
 
-class AsmCaller : public ::testing::Test {
-};
+class AsmCaller : public ::testing::Test {};
 
 #define EMITED_ONE_PARAM_INST_LIST(DEF)                               \
     DEF(mov, [](auto param) { return param; })                        \

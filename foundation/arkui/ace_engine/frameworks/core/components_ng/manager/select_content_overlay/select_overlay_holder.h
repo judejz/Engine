@@ -103,6 +103,7 @@ public:
     {
         return "";
     }
+
 private:
     WeakPtr<AceType> bindManager_;
     ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayHolder);

@@ -948,9 +948,9 @@ public:
      */
     virtual void KeyboardReDispatch(std::shared_ptr<NWebKeyEvent> event, bool isUsed) {}
 
-    virtual void OnInterceptKeyboardAttach(
-        const std::shared_ptr<NWebCustomKeyboardHandler> keyboardHandler,
-        const std::map<std::string, std::string> &attributes, bool &useSystemKeyboard, int32_t &enterKeyType) {
+    virtual void OnInterceptKeyboardAttach(const std::shared_ptr<NWebCustomKeyboardHandler> keyboardHandler,
+        const std::map<std::string, std::string>& attributes, bool& useSystemKeyboard, int32_t& enterKeyType)
+    {
         useSystemKeyboard = true;
         enterKeyType = -1;
     }
@@ -969,7 +969,7 @@ public:
 
     /**
      * @brief called when the cursor info is updated.
-     * 
+     *
      * @param x, y relative coordinates within web components of the cursor
      * @param width, height width and height of the cursor
      */

@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_slider_bridge.h"
+
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 #include "bridge/declarative_frontend/jsview/js_shape_abstract.h"
 #include "core/components_ng/base/frame_node.h"
@@ -62,7 +63,7 @@ ArkUINativeModuleValue SliderBridge::SetShowTips(ArkUIRuntimeCallInfo* runtimeCa
     if (showTipArg->IsBoolean()) {
         showTips = showTipArg->ToBoolean(vm)->Value();
     }
-    
+
     std::string content;
     if (ArkTSUtils::ParseJsString(vm, contentArg, content)) {
         GetArkUINodeModifiers()->getSliderModifier()->setShowTips(nativeNode, showTips, content.c_str());
@@ -134,9 +135,8 @@ ArkUINativeModuleValue SliderBridge::SetBlockSize(ArkUIRuntimeCallInfo* runtimeC
         return panda::JSValueRef::Undefined(vm);
     }
 
-    GetArkUINodeModifiers()->getSliderModifier()->setBlockSize(nativeNode,
-        blockWidth.Value(), static_cast<int>(blockWidth.Unit()),
-        blockHeight.Value(), static_cast<int>(blockHeight.Unit()));
+    GetArkUINodeModifiers()->getSliderModifier()->setBlockSize(nativeNode, blockWidth.Value(),
+        static_cast<int>(blockWidth.Unit()), blockHeight.Value(), static_cast<int>(blockHeight.Unit()));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -169,8 +169,8 @@ ArkUINativeModuleValue SliderBridge::SetTrackBorderRadius(ArkUIRuntimeCallInfo* 
         return panda::JSValueRef::Undefined(vm);
     }
 
-    GetArkUINodeModifiers()->getSliderModifier()->setTrackBorderRadius(nativeNode,
-        trackBorderRadius.Value(), static_cast<int>(trackBorderRadius.Unit()));
+    GetArkUINodeModifiers()->getSliderModifier()->setTrackBorderRadius(
+        nativeNode, trackBorderRadius.Value(), static_cast<int>(trackBorderRadius.Unit()));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -256,8 +256,8 @@ ArkUINativeModuleValue SliderBridge::SetBlockBorderWidth(ArkUIRuntimeCallInfo* r
         return panda::JSValueRef::Undefined(vm);
     }
 
-    GetArkUINodeModifiers()->getSliderModifier()->setBlockBorderWidth(nativeNode,
-        blockBorderWidth.Value(), static_cast<int>(blockBorderWidth.Unit()));
+    GetArkUINodeModifiers()->getSliderModifier()->setBlockBorderWidth(
+        nativeNode, blockBorderWidth.Value(), static_cast<int>(blockBorderWidth.Unit()));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -330,7 +330,7 @@ ArkUINativeModuleValue SliderBridge::SetSelectColor(ArkUIRuntimeCallInfo* runtim
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
     Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(NUM_1);
     auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-        Color color;
+    Color color;
     if (!ArkTSUtils::ParseJsColorAlpha(vm, secondArg, color)) {
         GetArkUINodeModifiers()->getSliderModifier()->resetSelectColor(nativeNode);
     } else {
@@ -385,8 +385,8 @@ ArkUINativeModuleValue SliderBridge::SetThickness(ArkUIRuntimeCallInfo* runtimeC
         return panda::JSValueRef::Undefined(vm);
     }
 
-    GetArkUINodeModifiers()->getSliderModifier()->setThickness(nativeNode,
-        thickness.Value(), static_cast<int>(thickness.Unit()));
+    GetArkUINodeModifiers()->getSliderModifier()->setThickness(
+        nativeNode, thickness.Value(), static_cast<int>(thickness.Unit()));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -521,8 +521,8 @@ ArkUINativeModuleValue SliderBridge::SetSelectedBorderRadius(ArkUIRuntimeCallInf
         return panda::JSValueRef::Undefined(vm);
     }
 
-    GetArkUINodeModifiers()->getSliderModifier()->setSelectedBorderRadius(nativeNode,
-        borderRadius.Value(), static_cast<int>(borderRadius.Unit()));
+    GetArkUINodeModifiers()->getSliderModifier()->setSelectedBorderRadius(
+        nativeNode, borderRadius.Value(), static_cast<int>(borderRadius.Unit()));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -601,9 +601,8 @@ ArkUINativeModuleValue SliderBridge::SetContentModifierBuilder(ArkUIRuntimeCallI
     }
     panda::CopyableGlobal<panda::ObjectRef> obj(vm, secondArg);
     auto containerId = Container::CurrentId();
-    SliderModelNG::SetBuilderFunc(frameNode,
-        [vm, frameNode, obj = std::move(obj), containerId](
-            SliderConfiguration config) -> RefPtr<FrameNode> {
+    SliderModelNG::SetBuilderFunc(
+        frameNode, [vm, frameNode, obj = std::move(obj), containerId](SliderConfiguration config) -> RefPtr<FrameNode> {
             ContainerScope scope(containerId);
             auto context = ArkTSUtils::GetContext(vm);
             const char* keyOfSlider[] = { "value", "min", "max", "step", "enabled", "triggerChange" };
@@ -611,8 +610,8 @@ ArkUINativeModuleValue SliderBridge::SetContentModifierBuilder(ArkUIRuntimeCallI
                 panda::NumberRef::New(vm, config.min_), panda::NumberRef::New(vm, config.max_),
                 panda::NumberRef::New(vm, config.step_), panda::BooleanRef::New(vm, config.enabled_),
                 panda::FunctionRef::New(vm, JsSliderChangeCallback) };
-            auto slider = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keyOfSlider),
-                keyOfSlider, valuesOfSlider);
+            auto slider =
+                panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keyOfSlider), keyOfSlider, valuesOfSlider);
             slider->SetNativePointerFieldCount(vm, 1);
             slider->SetNativePointerField(vm, 0, static_cast<void*>(frameNode));
             panda::Local<panda::JSValueRef> params[NUM_2] = { context, slider };

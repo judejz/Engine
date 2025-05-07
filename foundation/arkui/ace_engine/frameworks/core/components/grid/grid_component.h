@@ -29,8 +29,7 @@ class GridComponent : public ComponentGroup {
     DECLARE_ACE_TYPE(GridComponent, ComponentGroup);
 
 public:
-    explicit GridComponent(const std::list<RefPtr<Component>>& children)
-        : ComponentGroup(children)
+    explicit GridComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
     {
         gridController_ = AceType::MakeRefPtr<GridController>();
     }

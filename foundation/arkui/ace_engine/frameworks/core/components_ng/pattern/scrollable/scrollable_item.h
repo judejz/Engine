@@ -23,6 +23,7 @@ namespace OHOS::Ace::NG {
 using MyDeleter = ObjectPoolDeleter<ScrollableItem>;
 class ScrollableItem : public FrameNode {
     DECLARE_ACE_TYPE(ScrollableItem, FrameNode);
+
 public:
     static RefPtr<ScrollableItem> GetOrCreateScrollableItem(
         const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
@@ -42,6 +43,7 @@ public:
     {
         deleter_ = std::forward<MyDeleter>(deleter);
     }
+
 private:
     bool maybeRelease_ = true;
     MyDeleter deleter_;

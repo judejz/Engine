@@ -15,10 +15,10 @@
 
 #include <gtest/gtest.h>
 
+#include "common_notify_callback_test.h"
 #include "netlink_define.h"
 #include "netlink_manager.h"
 #include "notify_callback_stub.h"
-#include "common_notify_callback_test.h"
 
 namespace OHOS {
 namespace nmd {

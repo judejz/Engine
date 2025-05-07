@@ -20,6 +20,7 @@
 
 #include "surface_frame.h"
 #include "surface_type.h"
+
 #include "draw/canvas.h"
 
 class SkCanvas;
@@ -49,6 +50,7 @@ public:
     {
         drawingProxy_ = proxy;
     }
+
 protected:
     DrawingProxy* drawingProxy_;
 };

@@ -154,8 +154,8 @@ void EventTreeRecord::AddGestureSnapshot(int32_t finger, RefPtr<GestureSnapshot>
     gestureTree[finger].emplace_back(gesture);
 }
 
-void EventTreeRecord::AddGestureProcedure(uint64_t id,
-    const std::string& procedure, const std::string& state, const std::string& disposal, int64_t timestamp)
+void EventTreeRecord::AddGestureProcedure(
+    uint64_t id, const std::string& procedure, const std::string& state, const std::string& disposal, int64_t timestamp)
 {
     if (eventTreeList.empty()) {
         return;
@@ -172,8 +172,8 @@ void EventTreeRecord::AddGestureProcedure(uint64_t id,
     iter->second->AddProcedure(procedure, state, disposal, timestamp);
 }
 
-void EventTreeRecord::AddGestureProcedure(uint64_t id,
-    const TouchEvent& point, const std::string& state, const std::string& disposal, int64_t timestamp)
+void EventTreeRecord::AddGestureProcedure(
+    uint64_t id, const TouchEvent& point, const std::string& state, const std::string& disposal, int64_t timestamp)
 {
     if (eventTreeList.empty()) {
         return;
@@ -192,8 +192,8 @@ void EventTreeRecord::AddGestureProcedure(uint64_t id,
     iter->second->AddProcedure(procedure, state, disposal, timestamp);
 }
 
-void EventTreeRecord::Dump(std::list<std::pair<int32_t, std::string>>& dumpList,
-    int32_t depth, int32_t startNumber) const
+void EventTreeRecord::Dump(
+    std::list<std::pair<int32_t, std::string>>& dumpList, int32_t depth, int32_t startNumber) const
 {
     int32_t index = 0;
     int32_t listDepth = depth + 1;
@@ -221,8 +221,8 @@ void EventTreeRecord::Dump(std::list<std::pair<int32_t, std::string>>& dumpList,
         // dump gesture event and procedure:
         dumpList.emplace_back(std::make_pair(listDepth, "event procedures:"));
         for (auto iter = tree.gestureTree.begin(); iter != tree.gestureTree.end(); ++iter) {
-            dumpList.emplace_back(std::make_pair(detailDepth,
-                std::string("finger:").append(std::to_string(iter->first))));
+            dumpList.emplace_back(
+                std::make_pair(detailDepth, std::string("finger:").append(std::to_string(iter->first))));
             for (const auto& item : iter->second) {
                 item->Dump(dumpList, detailDepth + 1);
             }
@@ -230,4 +230,4 @@ void EventTreeRecord::Dump(std::list<std::pair<int32_t, std::string>>& dumpList,
         ++index;
     }
 }
-} // end of namespace
+} // namespace OHOS::Ace::NG

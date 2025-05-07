@@ -17,6 +17,7 @@
 #define ROSEN_RENDER_SERVICE_BASE_PIPELINE_RS_CONTEXT_H
 
 #include <cstdint>
+
 #include "common/rs_macros.h"
 #ifndef ROSEN_CROSS_PLATFORM
 #include "iconsumer_surface.h"
@@ -24,8 +25,8 @@
 #include "sync_fence.h"
 #endif
 #include "animation/rs_render_interactive_implict_animator_map.h"
-#include "pipeline/rs_render_node_map.h"
 #include "pipeline/rs_render_frame_rate_linker_map.h"
+#include "pipeline/rs_render_node_map.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -57,11 +58,7 @@ public:
     };
 #endif
 
-    enum PurgeType {
-        NONE,
-        GENTLY,
-        STRONGLY
-    };
+    enum PurgeType { NONE, GENTLY, STRONGLY };
 
     RSRenderNodeMap& GetMutableNodeMap()
     {
@@ -160,6 +157,7 @@ public:
 
     // save some need sync finish to client animations in list
     void AddSyncFinishAnimationList(NodeId nodeId, AnimationId animationId);
+
 private:
     // This function is used for initialization, should be called once after constructor.
     void Initialize();

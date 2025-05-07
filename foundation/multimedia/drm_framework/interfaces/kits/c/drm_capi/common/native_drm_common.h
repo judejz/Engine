@@ -44,37 +44,37 @@ extern "C" {
 #endif
 
 /**
-  *
-  * @brief Enumerates event types of listener.
-  * @since 11
-  * @version 1.0
-*/
+ *
+ * @brief Enumerates event types of listener.
+ * @since 11
+ * @version 1.0
+ */
 typedef enum DRM_EventType {
-    /**
-     * DRM event base.
-     */
-    EVENT_DRM_BASE = 200,
-    /**
-     * Provision required event.
-     */
-    EVENT_PROVISION_REQUIRED = 201,
-    /**
-     * Media key required event.
-     */
-    EVENT_KEY_REQUIRED = 202,
-    /**
-     * Media key expired event.
-     */
-    EVENT_KEY_EXPIRED = 203,
-    /**
-     * Vendor defined event.
-     */
-    EVENT_VENDOR_DEFINED = 204,
-    /**
-     * Expiration update event.
-     */
-    EVENT_EXPIRATION_UPDATE = 206,
-  } DRM_EventType;
+  /**
+   * DRM event base.
+   */
+  EVENT_DRM_BASE = 200,
+  /**
+   * Provision required event.
+   */
+  EVENT_PROVISION_REQUIRED = 201,
+  /**
+   * Media key required event.
+   */
+  EVENT_KEY_REQUIRED = 202,
+  /**
+   * Media key expired event.
+   */
+  EVENT_KEY_EXPIRED = 203,
+  /**
+   * Vendor defined event.
+   */
+  EVENT_VENDOR_DEFINED = 204,
+  /**
+   * Expiration update event.
+   */
+  EVENT_EXPIRATION_UPDATE = 206,
+} DRM_EventType;
 
 /**
  * @brief Content potection level.
@@ -83,26 +83,26 @@ typedef enum DRM_EventType {
  * @version 1.0
  */
 typedef enum DRM_ContentProtectionLevel {
-    /**
-     * Content potection level unknown.
-     */
-    CONTENT_PROTECTION_LEVEL_UNKNOWN = 0,
-    /**
-     * Content potection level software crypto.
-     */
-    CONTENT_PROTECTION_LEVEL_SW_CRYPTO,
-    /**
-     * Content potection level hardware crypto.
-     */
-    CONTENT_PROTECTION_LEVEL_HW_CRYPTO,
-    /**
-     * Content potection level enhanced hardware crypto.
-     */
-    CONTENT_PROTECTION_LEVEL_ENHANCED_HW_CRYPTO,
-    /**
-     * Content potection level max stub.
-     */
-    CONTENT_PROTECTION_LEVEL_MAX,
+  /**
+   * Content potection level unknown.
+   */
+  CONTENT_PROTECTION_LEVEL_UNKNOWN = 0,
+  /**
+   * Content potection level software crypto.
+   */
+  CONTENT_PROTECTION_LEVEL_SW_CRYPTO,
+  /**
+   * Content potection level hardware crypto.
+   */
+  CONTENT_PROTECTION_LEVEL_HW_CRYPTO,
+  /**
+   * Content potection level enhanced hardware crypto.
+   */
+  CONTENT_PROTECTION_LEVEL_ENHANCED_HW_CRYPTO,
+  /**
+   * Content potection level max stub.
+   */
+  CONTENT_PROTECTION_LEVEL_MAX,
 } DRM_ContentProtectionLevel;
 
 /**
@@ -112,14 +112,14 @@ typedef enum DRM_ContentProtectionLevel {
  * @version 1.0
  */
 typedef enum DRM_MediaKeyType {
-    /**
-     * Media key type offline.
-     */
-    MEDIA_KEY_TYPE_OFFLINE = 0,
-    /**
-     * Media key type online
-     */
-    MEDIA_KEY_TYPE_ONLINE,
+  /**
+   * Media key type offline.
+   */
+  MEDIA_KEY_TYPE_OFFLINE = 0,
+  /**
+   * Media key type online
+   */
+  MEDIA_KEY_TYPE_ONLINE,
 } DRM_MediaKeyType;
 
 /**
@@ -129,30 +129,30 @@ typedef enum DRM_MediaKeyType {
  * @version 1.0
  */
 typedef enum DRM_MediaKeyRequestType {
-    /**
-     * Media key request type unknown.
-     */
-    MEDIA_KEY_REQUEST_TYPE_UNKNOWN = 0,
-    /**
-     * Media key request type initial.
-     */
-    MEDIA_KEY_REQUEST_TYPE_INITIAL,
-    /**
-     * Media key request type renewal.
-     */
-    MEDIA_KEY_REQUEST_TYPE_RENEWAL,
-    /**
-     * Media key request type release.
-     */
-    MEDIA_KEY_REQUEST_TYPE_RELEASE,
-    /**
-     * Media key request type none.
-     */
-    MEDIA_KEY_REQUEST_TYPE_NONE,
-    /**
-     * Media key request type update.
-     */
-    MEDIA_KEY_REQUEST_TYPE_UPDATE,
+  /**
+   * Media key request type unknown.
+   */
+  MEDIA_KEY_REQUEST_TYPE_UNKNOWN = 0,
+  /**
+   * Media key request type initial.
+   */
+  MEDIA_KEY_REQUEST_TYPE_INITIAL,
+  /**
+   * Media key request type renewal.
+   */
+  MEDIA_KEY_REQUEST_TYPE_RENEWAL,
+  /**
+   * Media key request type release.
+   */
+  MEDIA_KEY_REQUEST_TYPE_RELEASE,
+  /**
+   * Media key request type none.
+   */
+  MEDIA_KEY_REQUEST_TYPE_NONE,
+  /**
+   * Media key request type update.
+   */
+  MEDIA_KEY_REQUEST_TYPE_UPDATE,
 } DRM_MediaKeyRequestType;
 
 /**
@@ -162,18 +162,18 @@ typedef enum DRM_MediaKeyRequestType {
  * @version 1.0
  */
 typedef enum DRM_OfflineMediaKeyStatus {
-    /**
-     * Offline media key status unknown.
-     */
-    OFFLINE_MEDIA_KEY_STATUS_UNKNOWN = 0,
-    /**
-     * Offline media key status usable.
-     */
-    OFFLINE_MEDIA_KEY_STATUS_USABLE,
-    /**
-     * Offline media key status inactive.
-     */
-    OFFLINE_MEDIA_KEY_STATUS_INACTIVE,
+  /**
+   * Offline media key status unknown.
+   */
+  OFFLINE_MEDIA_KEY_STATUS_UNKNOWN = 0,
+  /**
+   * Offline media key status usable.
+   */
+  OFFLINE_MEDIA_KEY_STATUS_USABLE,
+  /**
+   * Offline media key status inactive.
+   */
+  OFFLINE_MEDIA_KEY_STATUS_INACTIVE,
 } DRM_OfflineMediaKeyStatus;
 
 /**
@@ -183,26 +183,26 @@ typedef enum DRM_OfflineMediaKeyStatus {
  * @version 1.0
  */
 typedef enum DRM_CertificateStatus {
-    /**
-     * Device already provisioned.
-     */
-    CERT_STATUS_PROVISIONED = 0,
-    /**
-     * Device not provisioned.
-     */
-    CERT_STATUS_NOT_PROVISIONED,
-    /**
-     * Cert already expired.
-     */
-    CERT_STATUS_EXPIRED,
-    /**
-     * Certs are invalid.
-     */
-    CERT_STATUS_INVALID,
-    /**
-     * Get certs status failed.
-     */
-    CERT_STATUS_UNAVAILABLE,
+  /**
+   * Device already provisioned.
+   */
+  CERT_STATUS_PROVISIONED = 0,
+  /**
+   * Device not provisioned.
+   */
+  CERT_STATUS_NOT_PROVISIONED,
+  /**
+   * Cert already expired.
+   */
+  CERT_STATUS_EXPIRED,
+  /**
+   * Certs are invalid.
+   */
+  CERT_STATUS_INVALID,
+  /**
+   * Get certs status failed.
+   */
+  CERT_STATUS_UNAVAILABLE,
 } DRM_CertificateStatus;
 
 /**
@@ -242,34 +242,36 @@ typedef enum DRM_CertificateStatus {
  * @version 1.0
  */
 typedef struct DRM_MediaKeyRequestInfo {
-    /**
-     * Offline or online media key type.
-     */
-    DRM_MediaKeyType type;
-    /**
-     * Initial data len.
-     */
-    int32_t initDataLen;
-    /**
-     * PSSH info.
-     */
-    uint8_t initData[MAX_INIT_DATA_LEN];
-    /**
-     * Media content mime type.
-     */
-    char mimeType[MAX_MIMETYPE_LEN];
-    /**
-     * OptionsData count.
-     */
-    uint32_t optionsCount;
-    /**
-     * Options name the application set to drm framework.
-     */
-    char optionName[MAX_MEDIA_KEY_REQUEST_OPTION_COUNT][MAX_MEDIA_KEY_REQUEST_OPTION_NAME_LEN];
-    /**
-     * Options data the application set to drm framework.
-     */
-    char optionData[MAX_MEDIA_KEY_REQUEST_OPTION_COUNT][MAX_MEDIA_KEY_REQUEST_OPTION_DATA_LEN];
+  /**
+   * Offline or online media key type.
+   */
+  DRM_MediaKeyType type;
+  /**
+   * Initial data len.
+   */
+  int32_t initDataLen;
+  /**
+   * PSSH info.
+   */
+  uint8_t initData[MAX_INIT_DATA_LEN];
+  /**
+   * Media content mime type.
+   */
+  char mimeType[MAX_MIMETYPE_LEN];
+  /**
+   * OptionsData count.
+   */
+  uint32_t optionsCount;
+  /**
+   * Options name the application set to drm framework.
+   */
+  char optionName[MAX_MEDIA_KEY_REQUEST_OPTION_COUNT]
+                 [MAX_MEDIA_KEY_REQUEST_OPTION_NAME_LEN];
+  /**
+   * Options data the application set to drm framework.
+   */
+  char optionData[MAX_MEDIA_KEY_REQUEST_OPTION_COUNT]
+                 [MAX_MEDIA_KEY_REQUEST_OPTION_DATA_LEN];
 } DRM_MediaKeyRequestInfo;
 
 /**
@@ -290,22 +292,22 @@ typedef struct DRM_MediaKeyRequestInfo {
  * @version 1.0
  */
 typedef struct DRM_MediaKeyRequest {
-    /**
-     * Media key request type.
-     */
-    DRM_MediaKeyRequestType type;
-    /**
-     * Media key request data len.
-     */
-    int32_t dataLen;
-    /**
-     * Media key request data sent to media key server.
-     */
-    uint8_t data[MAX_MEDIA_KEY_REQUEST_DATA_LEN];
-    /**
-     * Media key server URL.
-     */
-    char defaultUrl[MAX_DEFAULT_URL_LEN];
+  /**
+   * Media key request type.
+   */
+  DRM_MediaKeyRequestType type;
+  /**
+   * Media key request data len.
+   */
+  int32_t dataLen;
+  /**
+   * Media key request data sent to media key server.
+   */
+  uint8_t data[MAX_MEDIA_KEY_REQUEST_DATA_LEN];
+  /**
+   * Media key server URL.
+   */
+  char defaultUrl[MAX_DEFAULT_URL_LEN];
 } DRM_MediaKeyRequest;
 
 /**
@@ -333,12 +335,12 @@ typedef struct DRM_MediaKeyRequest {
  * @version 1.0
  */
 typedef struct DRM_Statistics {
-    /* Statistics count. */
-    uint32_t statisticsCount;
-    /* Statistics name. */
-    char statisticsName[MAX_STATISTICS_COUNT][MAX_STATISTICS_NAME_LEN];
-    /* Statistics description. */
-    char statisticsDescription[MAX_STATISTICS_COUNT][MAX_STATISTICS_BUFFER_LEN];
+  /* Statistics count. */
+  uint32_t statisticsCount;
+  /* Statistics name. */
+  char statisticsName[MAX_STATISTICS_COUNT][MAX_STATISTICS_NAME_LEN];
+  /* Statistics description. */
+  char statisticsDescription[MAX_STATISTICS_COUNT][MAX_STATISTICS_BUFFER_LEN];
 } DRM_Statistics;
 
 /**
@@ -360,12 +362,12 @@ typedef struct DRM_Statistics {
  * @version 1.0
  */
 typedef struct DRM_OfflineMediakeyIdArray {
-    /* Ids count. */
-    uint32_t idsCount;
-    /* Ids len. */
-    int32_t idsLen[MAX_OFFLINE_MEDIA_KEY_ID_COUNT];
-    /* Ids. */
-    uint8_t ids[MAX_OFFLINE_MEDIA_KEY_ID_COUNT][MAX_OFFLINE_MEDIA_KEY_ID_LEN];
+  /* Ids count. */
+  uint32_t idsCount;
+  /* Ids len. */
+  int32_t idsLen[MAX_OFFLINE_MEDIA_KEY_ID_COUNT];
+  /* Ids. */
+  uint8_t ids[MAX_OFFLINE_MEDIA_KEY_ID_COUNT][MAX_OFFLINE_MEDIA_KEY_ID_LEN];
 } DRM_OfflineMediakeyIdArray;
 
 /**
@@ -393,12 +395,12 @@ typedef struct DRM_OfflineMediakeyIdArray {
  * @version 1.0
  */
 typedef struct DRM_KeysInfo {
-    /* Keys count. */
-    uint32_t keysInfoCount;
-    /* Key id. */
-    uint8_t keyId[MAX_KEY_INFO_COUNT][MAX_KEY_ID_LEN];
-    /* Key status value. */
-    char statusValue[MAX_KEY_INFO_COUNT][MAX_KEY_STATUS_VALUE_LEN];
+  /* Keys count. */
+  uint32_t keysInfoCount;
+  /* Key id. */
+  uint8_t keyId[MAX_KEY_INFO_COUNT][MAX_KEY_ID_LEN];
+  /* Key status value. */
+  char statusValue[MAX_KEY_INFO_COUNT][MAX_KEY_STATUS_VALUE_LEN];
 } DRM_KeysInfo;
 
 /**
@@ -426,12 +428,12 @@ typedef struct DRM_KeysInfo {
  * @version 1.0
  */
 typedef struct DRM_MediaKeyStatus {
-    /* Status count. */
-    uint32_t statusCount;
-    /* Status name. */
-    char statusName[MAX_MEDIA_KEY_STATUS_COUNT][MAX_MEDIA_KEY_STATUS_NAME_LEN];
-    /* Status value. */
-    char statusValue[MAX_MEDIA_KEY_STATUS_COUNT][MAX_MEDIA_KEY_STATUS_VALUE_LEN];
+  /* Status count. */
+  uint32_t statusCount;
+  /* Status name. */
+  char statusName[MAX_MEDIA_KEY_STATUS_COUNT][MAX_MEDIA_KEY_STATUS_NAME_LEN];
+  /* Status value. */
+  char statusValue[MAX_MEDIA_KEY_STATUS_COUNT][MAX_MEDIA_KEY_STATUS_VALUE_LEN];
 } DRM_MediaKeyStatus;
 
 /**
@@ -453,18 +455,18 @@ typedef struct DRM_MediaKeyStatus {
  * @version 1.0
  */
 typedef struct DRM_PsshInfo {
-    /**
-     * Uuid.
-     */
-    uint8_t uuid[DRM_UUID_LEN];
-    /**
-     * PSSH data len.
-     */
-    int32_t dataLen;
-    /**
-     * uint8_t PSSH data.
-     */
-    uint8_t data[MAX_PSSH_DATA_LEN];
+  /**
+   * Uuid.
+   */
+  uint8_t uuid[DRM_UUID_LEN];
+  /**
+   * PSSH data len.
+   */
+  int32_t dataLen;
+  /**
+   * uint8_t PSSH data.
+   */
+  uint8_t data[MAX_PSSH_DATA_LEN];
 } DRM_PsshInfo;
 
 /**
@@ -475,23 +477,25 @@ typedef struct DRM_PsshInfo {
 #define MAX_PSSH_INFO_COUNT 8
 
 /**
- * @brief MediaKeySystemInfo used for player to get media key system info from media source.
+ * @brief MediaKeySystemInfo used for player to get media key system info from
+ * media source.
  * @since 11
  * @version 1.0
  */
 typedef struct DRM_MediaKeySystemInfo {
-    /* PSSH count. */
-    uint32_t psshCount;
-    /* PSSH info. */
-    DRM_PsshInfo psshInfo[MAX_PSSH_INFO_COUNT];
+  /* PSSH count. */
+  uint32_t psshCount;
+  /* PSSH info. */
+  DRM_PsshInfo psshInfo[MAX_PSSH_INFO_COUNT];
 } DRM_MediaKeySystemInfo;
 
 /**
-* @brief Callback for getting media key system information from media source.
-* @since 11
-* @version 1.0
-*/
-typedef void (*DRM_MediaKeySystemInfoCallback)(DRM_MediaKeySystemInfo *mediaKeySystemInfo);
+ * @brief Callback for getting media key system information from media source.
+ * @since 11
+ * @version 1.0
+ */
+typedef void (*DRM_MediaKeySystemInfoCallback)(
+    DRM_MediaKeySystemInfo *mediaKeySystemInfo);
 
 /**
  * @brief Media key system struct.
@@ -526,10 +530,10 @@ typedef struct MediaKeySession MediaKeySession;
  * @version 1.0
  */
 typedef struct DRM_MediaKeySystemDescription {
-    /* Name of DRM plugin. */
-    char name[MAX_MEDIA_KEY_SYSTEM_NAME_LEN];
-    /* uuid. */
-    uint8_t uuid[DRM_UUID_LEN];
+  /* Name of DRM plugin. */
+  char name[MAX_MEDIA_KEY_SYSTEM_NAME_LEN];
+  /* uuid. */
+  uint8_t uuid[DRM_UUID_LEN];
 } DRM_MediaKeySystemDescription;
 
 #ifdef __cplusplus

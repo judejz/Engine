@@ -19,26 +19,25 @@
 
 namespace panda::es2panda::ir {
 
-void TSExternalModuleReference::Iterate(const NodeTraverser &cb) const
-{
-    cb(expr_);
+void TSExternalModuleReference::Iterate(const NodeTraverser &cb) const {
+  cb(expr_);
 }
 
-void TSExternalModuleReference::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSExternalModuleReference"}, {"expression", expr_}});
+void TSExternalModuleReference::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSExternalModuleReference"}, {"expression", expr_}});
 }
 
-void TSExternalModuleReference::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSExternalModuleReference::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSExternalModuleReference::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *TSExternalModuleReference::Check(
+    [[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSExternalModuleReference::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    expr_ = std::get<ir::AstNode *>(cb(expr_))->AsExpression();
+void TSExternalModuleReference::UpdateSelf(
+    const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {
+  expr_ = std::get<ir::AstNode *>(cb(expr_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

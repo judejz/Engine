@@ -146,7 +146,7 @@ public:
     }
 
     void FireOnWillShow();
-    
+
     void SetOnWillHide(std::function<void()>& willHide)
     {
         onWillHide_ = std::move(willHide);
@@ -165,7 +165,7 @@ public:
     {
         return state_;
     }
-    
+
     void SetState(NavDestinationState state)
     {
         state_ = state;

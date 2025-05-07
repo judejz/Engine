@@ -18,61 +18,59 @@
 
 #include <cstdint>
 
+#include "errors.h"               // for ErrCode
+#include "event_handler_errors.h" // for EVENT_HANDLER_ERR_INVALID...
 #include "hilog/log.h"
-#include "errors.h"                         // for ErrCode
-#include "event_handler_errors.h"           // for EVENT_HANDLER_ERR_INVALID...
 
 using OHOS::ErrCode;
 using OHOS::HiviewDFX::HiLog;
 using OHOS::HiviewDFX::HiLogLabel;
 
 namespace {
-constexpr HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN, "EventRunnerNativeInterface"};
+constexpr HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN,
+                              "EventRunnerNativeInterface"};
 }
 
-const EventRunnerNativeImplement *GetEventRunnerNativeObjForThread()
-{
-    return EventRunnerNativeImplement::GetEventRunnerNativeObj();
+const EventRunnerNativeImplement *GetEventRunnerNativeObjForThread() {
+  return EventRunnerNativeImplement::GetEventRunnerNativeObj();
 }
 
-const EventRunnerNativeImplement *CreateEventRunnerNativeObj()
-{
-    return EventRunnerNativeImplement::CreateEventRunnerNativeObj();
+const EventRunnerNativeImplement *CreateEventRunnerNativeObj() {
+  return EventRunnerNativeImplement::CreateEventRunnerNativeObj();
 }
 
-int EventRunnerRun(const EventRunnerNativeImplement *nativeObj)
-{
-    if (nativeObj == nullptr) {
-        HiLog::Error(LABEL, "Input nkd object is null");
-        return OHOS::AppExecFwk::EVENT_HANDLER_ERR_INVALID_PARAM;
-    }
-    return nativeObj->RunEventRunnerNativeObj();
+int EventRunnerRun(const EventRunnerNativeImplement *nativeObj) {
+  if (nativeObj == nullptr) {
+    HiLog::Error(LABEL, "Input nkd object is null");
+    return OHOS::AppExecFwk::EVENT_HANDLER_ERR_INVALID_PARAM;
+  }
+  return nativeObj->RunEventRunnerNativeObj();
 }
 
-int EventRunnerStop(const EventRunnerNativeImplement *nativeObj)
-{
-    if (nativeObj == nullptr) {
-        HiLog::Error(LABEL, "Input nkd object is null");
-        return OHOS::AppExecFwk::EVENT_HANDLER_ERR_INVALID_PARAM;
-    }
-    return nativeObj->StopEventRunnerNativeObj();
+int EventRunnerStop(const EventRunnerNativeImplement *nativeObj) {
+  if (nativeObj == nullptr) {
+    HiLog::Error(LABEL, "Input nkd object is null");
+    return OHOS::AppExecFwk::EVENT_HANDLER_ERR_INVALID_PARAM;
+  }
+  return nativeObj->StopEventRunnerNativeObj();
 }
 
-int EventRunnerAddFileDescriptorListener(const EventRunnerNativeImplement *nativeObj, int32_t fileDescriptor,
-    uint32_t events, const FileDescriptorCallbacks *fileDescriptorCallbacks)
-{
-    if (nativeObj == nullptr) {
-        HiLog::Error(LABEL, "Input nkd object is null");
-        return OHOS::AppExecFwk::EVENT_HANDLER_ERR_INVALID_PARAM;
-    }
-    return nativeObj->AddFileDescriptorListener(fileDescriptor, events, fileDescriptorCallbacks);
+int EventRunnerAddFileDescriptorListener(
+    const EventRunnerNativeImplement *nativeObj, int32_t fileDescriptor,
+    uint32_t events, const FileDescriptorCallbacks *fileDescriptorCallbacks) {
+  if (nativeObj == nullptr) {
+    HiLog::Error(LABEL, "Input nkd object is null");
+    return OHOS::AppExecFwk::EVENT_HANDLER_ERR_INVALID_PARAM;
+  }
+  return nativeObj->AddFileDescriptorListener(fileDescriptor, events,
+                                              fileDescriptorCallbacks);
 }
 
-void EventRunnerRemoveFileDescriptorListener(const EventRunnerNativeImplement *nativeObj, int32_t fileDescriptor)
-{
-    if (nativeObj == nullptr) {
-        HiLog::Error(LABEL, "Input nkd object is null");
-        return;
-    }
-    nativeObj->RemoveFileDescriptorListener(fileDescriptor);
+void EventRunnerRemoveFileDescriptorListener(
+    const EventRunnerNativeImplement *nativeObj, int32_t fileDescriptor) {
+  if (nativeObj == nullptr) {
+    HiLog::Error(LABEL, "Input nkd object is null");
+    return;
+  }
+  nativeObj->RemoveFileDescriptorListener(fileDescriptor);
 }

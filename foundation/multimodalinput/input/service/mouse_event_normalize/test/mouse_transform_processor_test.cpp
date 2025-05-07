@@ -17,9 +17,9 @@
 #include <gtest/gtest.h>
 
 #include "libinput.h"
+#include "mouse_device_state.h"
 #include "mouse_transform_processor.h"
 #include "window_info.h"
-#include "mouse_device_state.h"
 
 namespace OHOS {
 namespace MMI {
@@ -28,53 +28,47 @@ using namespace testing::ext;
 }
 class MouseTransformProcessorTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 
 private:
-    MouseTransformProcessor g_processor_ { 0 };
-    int32_t prePointerSpeed_ { 5 };
-    int32_t prePrimaryButton_ { 0 };
-    int32_t preScrollRows_ { 3 };
-    int32_t preTouchpadPointerSpeed_ { 9 };
-    int32_t preRightClickType_ { 1 };
-    bool preScrollSwitch_ { true };
-    bool preScrollDirection_ { true };
-    bool preTapSwitch_ { true };
+  MouseTransformProcessor g_processor_{0};
+  int32_t prePointerSpeed_{5};
+  int32_t prePrimaryButton_{0};
+  int32_t preScrollRows_{3};
+  int32_t preTouchpadPointerSpeed_{9};
+  int32_t preRightClickType_{1};
+  bool preScrollSwitch_{true};
+  bool preScrollDirection_{true};
+  bool preTapSwitch_{true};
 };
 
-void MouseTransformProcessorTest::SetUpTestCase(void)
-{
+void MouseTransformProcessorTest::SetUpTestCase(void) {}
+
+void MouseTransformProcessorTest::TearDownTestCase(void) {}
+
+void MouseTransformProcessorTest::SetUp() {
+  prePointerSpeed_ = g_processor_.GetPointerSpeed();
+  prePrimaryButton_ = g_processor_.GetMousePrimaryButton();
+  preScrollRows_ = g_processor_.GetMouseScrollRows();
+  g_processor_.GetTouchpadPointerSpeed(preTouchpadPointerSpeed_);
+  g_processor_.GetTouchpadRightClickType(preRightClickType_);
+  g_processor_.GetTouchpadScrollSwitch(preScrollSwitch_);
+  g_processor_.GetTouchpadScrollDirection(preScrollDirection_);
+  g_processor_.GetTouchpadTapSwitch(preTapSwitch_);
 }
 
-void MouseTransformProcessorTest::TearDownTestCase(void)
-{
-}
-
-void MouseTransformProcessorTest::SetUp()
-{
-    prePointerSpeed_ = g_processor_.GetPointerSpeed();
-    prePrimaryButton_ = g_processor_.GetMousePrimaryButton();
-    preScrollRows_ = g_processor_.GetMouseScrollRows();
-    g_processor_.GetTouchpadPointerSpeed(preTouchpadPointerSpeed_);
-    g_processor_.GetTouchpadRightClickType(preRightClickType_);
-    g_processor_.GetTouchpadScrollSwitch(preScrollSwitch_);
-    g_processor_.GetTouchpadScrollDirection(preScrollDirection_);
-    g_processor_.GetTouchpadTapSwitch(preTapSwitch_);
-}
-
-void MouseTransformProcessorTest::TearDown()
-{
-    g_processor_.SetPointerSpeed(prePointerSpeed_);
-    g_processor_.SetMousePrimaryButton(prePrimaryButton_);
-    g_processor_.SetMouseScrollRows(preScrollRows_);
-    g_processor_.SetTouchpadPointerSpeed(preTouchpadPointerSpeed_);
-    g_processor_.SetTouchpadRightClickType(preRightClickType_);
-    g_processor_.SetTouchpadScrollSwitch(preScrollSwitch_);
-    g_processor_.SetTouchpadScrollDirection(preScrollDirection_);
-    g_processor_.SetTouchpadTapSwitch(preTapSwitch_);
+void MouseTransformProcessorTest::TearDown() {
+  g_processor_.SetPointerSpeed(prePointerSpeed_);
+  g_processor_.SetMousePrimaryButton(prePrimaryButton_);
+  g_processor_.SetMouseScrollRows(preScrollRows_);
+  g_processor_.SetTouchpadPointerSpeed(preTouchpadPointerSpeed_);
+  g_processor_.SetTouchpadRightClickType(preRightClickType_);
+  g_processor_.SetTouchpadScrollSwitch(preScrollSwitch_);
+  g_processor_.SetTouchpadScrollDirection(preScrollDirection_);
+  g_processor_.SetTouchpadTapSwitch(preTapSwitch_);
 }
 
 /**
@@ -83,15 +77,15 @@ void MouseTransformProcessorTest::TearDown()
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_Dump_002, TestSize.Level1)
-{
-    std::vector<std::string> args;
-    std::vector<std::string> idNames;
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t fd = 0;
-    processor.Dump(fd, args);
-    ASSERT_EQ(args, idNames);
+HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_Dump_002,
+         TestSize.Level1) {
+  std::vector<std::string> args;
+  std::vector<std::string> idNames;
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t fd = 0;
+  processor.Dump(fd, args);
+  ASSERT_EQ(args, idNames);
 }
 
 /**
@@ -100,14 +94,14 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_Dump_002, Test
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_NormalizeMoveMouse_003, TestSize.Level1)
-{
-    bool isNormalize = false;
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t offsetX = 0;
-    int32_t offsetY = 0;
-    ASSERT_EQ(processor.NormalizeMoveMouse(offsetX, offsetY), isNormalize);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_NormalizeMoveMouse_003, TestSize.Level1) {
+  bool isNormalize = false;
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t offsetX = 0;
+  int32_t offsetY = 0;
+  ASSERT_EQ(processor.NormalizeMoveMouse(offsetX, offsetY), isNormalize);
 }
 
 /**
@@ -116,12 +110,12 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_NormalizeMoveM
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetDisplayId_004, TestSize.Level1)
-{
-    int32_t idNames = -1;
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    ASSERT_EQ(processor.GetDisplayId(), idNames);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_GetDisplayId_004, TestSize.Level1) {
+  int32_t idNames = -1;
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  ASSERT_EQ(processor.GetDisplayId(), idNames);
 }
 
 /**
@@ -130,13 +124,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetDisplayId_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetPointerSpeed_005, TestSize.Level1)
-{
-    int32_t idNames = 0;
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t speed = 5;
-    ASSERT_EQ(processor.SetPointerSpeed(speed), idNames);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetPointerSpeed_005, TestSize.Level1) {
+  int32_t idNames = 0;
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t speed = 5;
+  ASSERT_EQ(processor.SetPointerSpeed(speed), idNames);
 }
 
 /**
@@ -145,14 +139,14 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetPointerSpee
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetPointerSpeed_006, TestSize.Level1)
-{
-    int32_t idNames = 5;
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t speed = 5;
-    processor.SetPointerSpeed(speed);
-    ASSERT_EQ(processor.GetPointerSpeed(), idNames);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetPointerSpeed_006, TestSize.Level1) {
+  int32_t idNames = 5;
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t speed = 5;
+  processor.SetPointerSpeed(speed);
+  ASSERT_EQ(processor.GetPointerSpeed(), idNames);
 }
 
 /**
@@ -161,14 +155,14 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetPointerSpee
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetPointerLocation_008, TestSize.Level1)
-{
-    int32_t idNames = -1;
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t x = 0;
-    int32_t y = 0;
-    ASSERT_EQ(processor.SetPointerLocation(x, y), idNames);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetPointerLocation_008, TestSize.Level1) {
+  int32_t idNames = -1;
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t x = 0;
+  int32_t y = 0;
+  ASSERT_EQ(processor.SetPointerLocation(x, y), idNames);
 }
 
 /**
@@ -177,14 +171,14 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetPointerLoca
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetPointerSpeed_009, TestSize.Level1)
-{
-    int32_t idNames = 1;
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t speed = 0;
-    processor.SetPointerSpeed(speed);
-    ASSERT_EQ(processor.GetPointerSpeed(), idNames);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetPointerSpeed_009, TestSize.Level1) {
+  int32_t idNames = 1;
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t speed = 0;
+  processor.SetPointerSpeed(speed);
+  ASSERT_EQ(processor.GetPointerSpeed(), idNames);
 }
 
 /**
@@ -193,12 +187,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetPointerSpee
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetMousePrimaryButton_010, TestSize.Level1)
-{
-    int32_t deviceId = 1;
-    MouseTransformProcessor processor(deviceId);
-    int32_t primaryButton = 1;
-    ASSERT_TRUE(processor.SetMousePrimaryButton(primaryButton) == RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetMousePrimaryButton_010,
+         TestSize.Level1) {
+  int32_t deviceId = 1;
+  MouseTransformProcessor processor(deviceId);
+  int32_t primaryButton = 1;
+  ASSERT_TRUE(processor.SetMousePrimaryButton(primaryButton) == RET_OK);
 }
 
 /**
@@ -207,14 +202,15 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetMousePrimar
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetMousePrimaryButton_011, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t primaryButton = 1;
-    processor.SetMousePrimaryButton(primaryButton);
-    int32_t primaryButtonRes = 1;
-    ASSERT_TRUE(processor.GetMousePrimaryButton() == primaryButtonRes);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_GetMousePrimaryButton_011,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t primaryButton = 1;
+  processor.SetMousePrimaryButton(primaryButton);
+  int32_t primaryButtonRes = 1;
+  ASSERT_TRUE(processor.GetMousePrimaryButton() == primaryButtonRes);
 }
 
 /**
@@ -223,12 +219,12 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetMousePrimar
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetMouseScrollRows_012, TestSize.Level1)
-{
-    int32_t deviceId = 1;
-    MouseTransformProcessor processor(deviceId);
-    int32_t rows = 1;
-    ASSERT_TRUE(processor.SetMouseScrollRows(rows) == RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetMouseScrollRows_012, TestSize.Level1) {
+  int32_t deviceId = 1;
+  MouseTransformProcessor processor(deviceId);
+  int32_t rows = 1;
+  ASSERT_TRUE(processor.SetMouseScrollRows(rows) == RET_OK);
 }
 
 /**
@@ -237,14 +233,14 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetMouseScroll
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetMouseScrollRows_013, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t rows = 1;
-    processor.SetMouseScrollRows(rows);
-    int32_t newRows = 1;
-    ASSERT_TRUE(processor.GetMouseScrollRows() == newRows);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_GetMouseScrollRows_013, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t rows = 1;
+  processor.SetMouseScrollRows(rows);
+  int32_t newRows = 1;
+  ASSERT_TRUE(processor.GetMouseScrollRows() == newRows);
 }
 /**
  * @tc.name: MouseTransformProcessorTest_SetTouchpadScrollSwitch_014
@@ -252,12 +248,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetMouseScroll
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadScrollSwitch_014, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    bool flag = false;
-    ASSERT_TRUE(processor.SetTouchpadScrollSwitch(flag) == RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetTouchpadScrollSwitch_014,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  bool flag = false;
+  ASSERT_TRUE(processor.SetTouchpadScrollSwitch(flag) == RET_OK);
 }
 
 /**
@@ -266,15 +263,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadScr
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadScrollSwitch_015, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    bool flag = true;
-    processor.SetTouchpadScrollSwitch(flag);
-    bool newFlag = true;
-    ASSERT_TRUE(processor.GetTouchpadScrollSwitch(flag) == RET_OK);
-    ASSERT_TRUE(flag == newFlag);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_GetTouchpadScrollSwitch_015,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  bool flag = true;
+  processor.SetTouchpadScrollSwitch(flag);
+  bool newFlag = true;
+  ASSERT_TRUE(processor.GetTouchpadScrollSwitch(flag) == RET_OK);
+  ASSERT_TRUE(flag == newFlag);
 }
 
 /**
@@ -283,12 +281,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadScr
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadScrollDirection_016, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    bool state = false;
-    ASSERT_TRUE(processor.SetTouchpadScrollDirection(state) == RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetTouchpadScrollDirection_016,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  bool state = false;
+  ASSERT_TRUE(processor.SetTouchpadScrollDirection(state) == RET_OK);
 }
 
 /**
@@ -297,15 +296,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadScr
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadScrollDirection_017, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    bool state = true;
-    processor.SetTouchpadScrollDirection(state);
-    bool newState = true;
-    ASSERT_TRUE(processor.GetTouchpadScrollDirection(state) == RET_OK);
-    ASSERT_TRUE(state == newState);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_GetTouchpadScrollDirection_017,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  bool state = true;
+  processor.SetTouchpadScrollDirection(state);
+  bool newState = true;
+  ASSERT_TRUE(processor.GetTouchpadScrollDirection(state) == RET_OK);
+  ASSERT_TRUE(state == newState);
 }
 
 /**
@@ -314,12 +314,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadScr
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadTapSwitch_018, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    bool flag = false;
-    ASSERT_TRUE(processor.SetTouchpadTapSwitch(flag) == RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetTouchpadTapSwitch_018,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  bool flag = false;
+  ASSERT_TRUE(processor.SetTouchpadTapSwitch(flag) == RET_OK);
 }
 
 /**
@@ -328,15 +329,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadTap
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadTapSwitch_019, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    bool flag = false;
-    processor.SetTouchpadTapSwitch(flag);
-    bool newFlag = false;
-    ASSERT_TRUE(processor.GetTouchpadTapSwitch(flag) == RET_OK);
-    ASSERT_TRUE(flag == newFlag);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_GetTouchpadTapSwitch_019,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  bool flag = false;
+  processor.SetTouchpadTapSwitch(flag);
+  bool newFlag = false;
+  ASSERT_TRUE(processor.GetTouchpadTapSwitch(flag) == RET_OK);
+  ASSERT_TRUE(flag == newFlag);
 }
 
 /**
@@ -345,12 +347,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadTap
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadPointerSpeed_020, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    int32_t speed = 2;
-    ASSERT_TRUE(processor.SetTouchpadPointerSpeed(speed) == RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetTouchpadPointerSpeed_020,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  int32_t speed = 2;
+  ASSERT_TRUE(processor.SetTouchpadPointerSpeed(speed) == RET_OK);
 }
 
 /**
@@ -359,15 +362,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadPoi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadPointerSpeed_021, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    int32_t speed = 2;
-    processor.SetTouchpadPointerSpeed(speed);
-    int32_t newSpeed = 3;
-    ASSERT_TRUE(processor.GetTouchpadPointerSpeed(newSpeed) == RET_OK);
-    ASSERT_TRUE(speed == newSpeed);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_GetTouchpadPointerSpeed_021,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  int32_t speed = 2;
+  processor.SetTouchpadPointerSpeed(speed);
+  int32_t newSpeed = 3;
+  ASSERT_TRUE(processor.GetTouchpadPointerSpeed(newSpeed) == RET_OK);
+  ASSERT_TRUE(speed == newSpeed);
 }
 
 /**
@@ -376,12 +380,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadPoi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadPointerSpeed_022, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    int32_t speed = 8;
-    ASSERT_TRUE(processor.SetTouchpadPointerSpeed(speed) == RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetTouchpadPointerSpeed_022,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  int32_t speed = 8;
+  ASSERT_TRUE(processor.SetTouchpadPointerSpeed(speed) == RET_OK);
 }
 
 /**
@@ -390,15 +395,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadPoi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadPointerSpeed_023, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    int32_t speed = 8;
-    processor.SetTouchpadPointerSpeed(speed);
-    int32_t newSpeed = 7;
-    ASSERT_TRUE(processor.GetTouchpadPointerSpeed(newSpeed) == RET_OK);
-    ASSERT_TRUE(speed == newSpeed);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_GetTouchpadPointerSpeed_023,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  int32_t speed = 8;
+  processor.SetTouchpadPointerSpeed(speed);
+  int32_t newSpeed = 7;
+  ASSERT_TRUE(processor.GetTouchpadPointerSpeed(newSpeed) == RET_OK);
+  ASSERT_TRUE(speed == newSpeed);
 }
 
 /**
@@ -407,12 +413,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadPoi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadRightClickType_024, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    int32_t type = 2;
-    ASSERT_TRUE(processor.SetTouchpadRightClickType(type) == RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_SetTouchpadRightClickType_024,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  int32_t type = 2;
+  ASSERT_TRUE(processor.SetTouchpadRightClickType(type) == RET_OK);
 }
 
 /**
@@ -421,15 +428,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_SetTouchpadRig
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadRightClickType_025, TestSize.Level1)
-{
-    int32_t deviceId = 6;
-    MouseTransformProcessor processor(deviceId);
-    int32_t type = 1;
-    processor.SetTouchpadRightClickType(type);
-    int32_t newType = 3;
-    ASSERT_TRUE(processor.GetTouchpadRightClickType(newType) == RET_OK);
-    ASSERT_TRUE(type == newType);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_GetTouchpadRightClickType_025,
+         TestSize.Level1) {
+  int32_t deviceId = 6;
+  MouseTransformProcessor processor(deviceId);
+  int32_t type = 1;
+  processor.SetTouchpadRightClickType(type);
+  int32_t newType = 3;
+  ASSERT_TRUE(processor.GetTouchpadRightClickType(newType) == RET_OK);
+  ASSERT_TRUE(type == newType);
 }
 
 /**
@@ -438,12 +446,12 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadRig
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetPointerEvent_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    auto ret = processor.GetPointerEvent();
-    ASSERT_NE(ret, nullptr);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_GetPointerEvent_001, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  auto ret = processor.GetPointerEvent();
+  ASSERT_NE(ret, nullptr);
 }
 
 /**
@@ -452,14 +460,14 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetPointerEven
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleMotionInner_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    struct libinput_event* event = nullptr;
-    auto ret = processor.HandleMotionInner(data, event);
-    ASSERT_NE(ret, RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleMotionInner_001, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  struct libinput_event *event = nullptr;
+  auto ret = processor.HandleMotionInner(data, event);
+  ASSERT_NE(ret, RET_OK);
 }
 
 /**
@@ -468,13 +476,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleMotionIn
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_CalculateOffset_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    Direction direction = DIRECTION90;
-    Offset offset;
-    ASSERT_NO_FATAL_FAILURE(processor.CalculateOffset(direction, offset));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_CalculateOffset_001, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  Direction direction = DIRECTION90;
+  Offset offset;
+  ASSERT_NO_FATAL_FAILURE(processor.CalculateOffset(direction, offset));
 }
 
 /**
@@ -483,13 +491,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_CalculateOffse
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_CalculateOffset_002, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    Direction direction = DIRECTION180;
-    Offset offset;
-    ASSERT_NO_FATAL_FAILURE(processor.CalculateOffset(direction, offset));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_CalculateOffset_002, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  Direction direction = DIRECTION180;
+  Offset offset;
+  ASSERT_NO_FATAL_FAILURE(processor.CalculateOffset(direction, offset));
 }
 
 /**
@@ -498,13 +506,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_CalculateOffse
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_CalculateOffset_003, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    Direction direction = DIRECTION270;
-    Offset offset;
-    ASSERT_NO_FATAL_FAILURE(processor.CalculateOffset(direction, offset));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_CalculateOffset_003, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  Direction direction = DIRECTION270;
+  Offset offset;
+  ASSERT_NO_FATAL_FAILURE(processor.CalculateOffset(direction, offset));
 }
 
 /**
@@ -513,14 +521,14 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_CalculateOffse
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleButtonInner_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    struct libinput_event* event = nullptr;
-    auto ret = processor.HandleButtonInner(data, event);
-    ASSERT_NE(ret, RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleButtonInner_001, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  struct libinput_event *event = nullptr;
+  auto ret = processor.HandleButtonInner(data, event);
+  ASSERT_NE(ret, RET_OK);
 }
 
 /**
@@ -529,15 +537,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleButtonIn
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleButtonValueInner_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    uint32_t button = -1;
-    int32_t type = 0;
-    auto ret = processor.HandleButtonValueInner(data, button, type);
-    ASSERT_NE(ret, RET_ERR);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleButtonValueInner_001,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  uint32_t button = -1;
+  int32_t type = 0;
+  auto ret = processor.HandleButtonValueInner(data, button, type);
+  ASSERT_NE(ret, RET_ERR);
 }
 
 /**
@@ -546,15 +555,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleButtonVa
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleButtonValueInner_002, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    uint32_t button = 272;
-    int32_t type = 1;
-    auto ret = processor.HandleButtonValueInner(data, button, type);
-    ASSERT_NE(ret, RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleButtonValueInner_002,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  uint32_t button = 272;
+  int32_t type = 1;
+  auto ret = processor.HandleButtonValueInner(data, button, type);
+  ASSERT_NE(ret, RET_OK);
 }
 
 /**
@@ -563,14 +573,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleButtonVa
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchPadAxisState_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    libinput_pointer_axis_source source = LIBINPUT_POINTER_AXIS_SOURCE_FINGER;
-    int32_t direction = 0;
-    bool tpScrollSwitch = false;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleTouchPadAxisState(source, direction, tpScrollSwitch));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleTouchPadAxisState_001,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  libinput_pointer_axis_source source = LIBINPUT_POINTER_AXIS_SOURCE_FINGER;
+  int32_t direction = 0;
+  bool tpScrollSwitch = false;
+  ASSERT_NO_FATAL_FAILURE(
+      processor.HandleTouchPadAxisState(source, direction, tpScrollSwitch));
 }
 
 /**
@@ -579,13 +591,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchPad
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleAxisInner_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    auto ret = processor.HandleAxisInner(data);
-    ASSERT_NE(ret, RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleAxisInner_001, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  auto ret = processor.HandleAxisInner(data);
+  ASSERT_NE(ret, RET_OK);
 }
 
 /**
@@ -594,13 +606,14 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleAxisInne
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleAxisBeginEndInner_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event* event = nullptr;
-    auto ret = processor.HandleAxisBeginEndInner(event);
-    ASSERT_NE(ret, RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleAxisBeginEndInner_001,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event *event = nullptr;
+  auto ret = processor.HandleAxisBeginEndInner(event);
+  ASSERT_NE(ret, RET_OK);
 }
 
 /**
@@ -609,12 +622,12 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleAxisBegi
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleAxisPostInner_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    PointerEvent::PointerItem pointerItem;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleAxisPostInner(pointerItem));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleAxisPostInner_001, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  PointerEvent::PointerItem pointerItem;
+  ASSERT_NO_FATAL_FAILURE(processor.HandleAxisPostInner(pointerItem));
 }
 
 /**
@@ -623,13 +636,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleAxisPost
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandlePostInner_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    PointerEvent::PointerItem pointerItem;
-    ASSERT_NO_FATAL_FAILURE(processor.HandlePostInner(data, pointerItem));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandlePostInner_001, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  PointerEvent::PointerItem pointerItem;
+  ASSERT_NO_FATAL_FAILURE(processor.HandlePostInner(data, pointerItem));
 }
 
 /**
@@ -638,13 +651,13 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandlePostInne
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_Normalize_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event* event = nullptr;
-    auto ret = processor.Normalize(event);
-    ASSERT_NE(ret, RET_OK);
+HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_Normalize_001,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event *event = nullptr;
+  auto ret = processor.Normalize(event);
+  ASSERT_NE(ret, RET_OK);
 }
 
 /**
@@ -653,15 +666,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_Normalize_001,
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_NormalizeRotateEvent_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event* event = nullptr;
-    int32_t type = 1;
-    double angle = 90.0;
-    auto ret = processor.NormalizeRotateEvent(event, type, angle);
-    ASSERT_NE(ret, RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_NormalizeRotateEvent_001,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event *event = nullptr;
+  int32_t type = 1;
+  double angle = 90.0;
+  auto ret = processor.NormalizeRotateEvent(event, type, angle);
+  ASSERT_NE(ret, RET_OK);
 }
 
 /**
@@ -670,13 +684,14 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_NormalizeRotat
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleMotionMoveMouse_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t offsetX = 10;
-    int32_t offsetY = 20;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleMotionMoveMouse(offsetX, offsetY));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleMotionMoveMouse_001,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t offsetX = 10;
+  int32_t offsetY = 20;
+  ASSERT_NO_FATAL_FAILURE(processor.HandleMotionMoveMouse(offsetX, offsetY));
 }
 
 /**
@@ -685,13 +700,14 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleMotionMo
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleMotionMoveMouse_002, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t offsetX = -1000;
-    int32_t offsetY = 500;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleMotionMoveMouse(offsetX, offsetY));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleMotionMoveMouse_002,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t offsetX = -1000;
+  int32_t offsetY = 500;
+  ASSERT_NO_FATAL_FAILURE(processor.HandleMotionMoveMouse(offsetX, offsetY));
 }
 
 /**
@@ -700,12 +716,12 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleMotionMo
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_OnDisplayLost_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t displayId = -1;
-    ASSERT_NO_FATAL_FAILURE(processor.OnDisplayLost(displayId));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_OnDisplayLost_001, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t displayId = -1;
+  ASSERT_NO_FATAL_FAILURE(processor.OnDisplayLost(displayId));
 }
 
 /**
@@ -714,12 +730,12 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_OnDisplayLost_
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_OnDisplayLost_002, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    int32_t displayId = 1;
-    ASSERT_NO_FATAL_FAILURE(processor.OnDisplayLost(displayId));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_OnDisplayLost_002, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  int32_t displayId = 1;
+  ASSERT_NO_FATAL_FAILURE(processor.OnDisplayLost(displayId));
 }
 
 /**
@@ -728,12 +744,12 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_OnDisplayLost_
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandlePostMoveMouse_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    PointerEvent::PointerItem pointerItem;
-    ASSERT_NO_FATAL_FAILURE(processor.HandlePostMoveMouse(pointerItem));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandlePostMoveMouse_001, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  PointerEvent::PointerItem pointerItem;
+  ASSERT_NO_FATAL_FAILURE(processor.HandlePostMoveMouse(pointerItem));
 }
 
 /**
@@ -742,11 +758,11 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandlePostMove
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_DumpInner_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    ASSERT_NO_FATAL_FAILURE(processor.DumpInner());
+HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_DumpInner_001,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  ASSERT_NO_FATAL_FAILURE(processor.DumpInner());
 }
 
 /**
@@ -755,12 +771,12 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_DumpInner_001,
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadSpeed_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    auto ret = processor.GetTouchpadSpeed();
-    ASSERT_NE(ret, RET_OK);
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_GetTouchpadSpeed_001, TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  auto ret = processor.GetTouchpadSpeed();
+  ASSERT_NE(ret, RET_OK);
 }
 
 /**
@@ -769,14 +785,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_GetTouchpadSpe
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpadRightButton_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    int32_t eventType = 1;
-    uint32_t button = 0x118;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleTouchpadRightButton(data, eventType, button));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleTouchpadRightButton_001,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  int32_t eventType = 1;
+  uint32_t button = 0x118;
+  ASSERT_NO_FATAL_FAILURE(
+      processor.HandleTouchpadRightButton(data, eventType, button));
 }
 
 /**
@@ -785,14 +803,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpad
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpadRightButton_002, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    int32_t eventType = LIBINPUT_EVENT_POINTER_TAP;
-    uint32_t button = MouseDeviceState::LIBINPUT_RIGHT_BUTTON_CODE;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleTouchpadRightButton(data, eventType, button));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleTouchpadRightButton_002,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  int32_t eventType = LIBINPUT_EVENT_POINTER_TAP;
+  uint32_t button = MouseDeviceState::LIBINPUT_RIGHT_BUTTON_CODE;
+  ASSERT_NO_FATAL_FAILURE(
+      processor.HandleTouchpadRightButton(data, eventType, button));
 }
 
 /**
@@ -801,14 +821,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpad
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpadRightButton_003, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    int32_t eventType = LIBINPUT_EVENT_POINTER_BUTTON_TOUCHPAD;
-    uint32_t button = MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleTouchpadRightButton(data, eventType, button));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleTouchpadRightButton_003,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  int32_t eventType = LIBINPUT_EVENT_POINTER_BUTTON_TOUCHPAD;
+  uint32_t button = MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE;
+  ASSERT_NO_FATAL_FAILURE(
+      processor.HandleTouchpadRightButton(data, eventType, button));
 }
 
 /**
@@ -817,14 +839,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpad
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpadLeftButton_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    int32_t eventType = 1;
-    uint32_t button = 0x118;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleTouchpadLeftButton(data, eventType, button));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleTouchpadLeftButton_001,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  int32_t eventType = 1;
+  uint32_t button = 0x118;
+  ASSERT_NO_FATAL_FAILURE(
+      processor.HandleTouchpadLeftButton(data, eventType, button));
 }
 
 /**
@@ -833,14 +857,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpad
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpadLeftButton_002, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    int32_t eventType = 1;
-    uint32_t button = MouseDeviceState::LIBINPUT_RIGHT_BUTTON_CODE;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleTouchpadLeftButton(data, eventType, button));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleTouchpadLeftButton_002,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  int32_t eventType = 1;
+  uint32_t button = MouseDeviceState::LIBINPUT_RIGHT_BUTTON_CODE;
+  ASSERT_NO_FATAL_FAILURE(
+      processor.HandleTouchpadLeftButton(data, eventType, button));
 }
 
 /**
@@ -849,14 +875,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpad
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpadLeftButton_003, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    int32_t eventType = LIBINPUT_EVENT_POINTER_TAP;
-    uint32_t button = MouseDeviceState::LIBINPUT_RIGHT_BUTTON_CODE;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleTouchpadLeftButton(data, eventType, button));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleTouchpadLeftButton_003,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  int32_t eventType = LIBINPUT_EVENT_POINTER_TAP;
+  uint32_t button = MouseDeviceState::LIBINPUT_RIGHT_BUTTON_CODE;
+  ASSERT_NO_FATAL_FAILURE(
+      processor.HandleTouchpadLeftButton(data, eventType, button));
 }
 
 /**
@@ -865,14 +893,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpad
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpadLeftButton_004, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    int32_t eventType = LIBINPUT_EVENT_POINTER_BUTTON_TOUCHPAD;
-    uint32_t button = MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleTouchpadLeftButton(data, eventType, button));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleTouchpadLeftButton_004,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  int32_t eventType = LIBINPUT_EVENT_POINTER_BUTTON_TOUCHPAD;
+  uint32_t button = MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE;
+  ASSERT_NO_FATAL_FAILURE(
+      processor.HandleTouchpadLeftButton(data, eventType, button));
 }
 
 /**
@@ -881,14 +911,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpad
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpadTwoFingerButton_004, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    int32_t eventType = LIBINPUT_EVENT_POINTER_BUTTON_TOUCHPAD;
-    uint32_t button = MouseDeviceState::LIBINPUT_RIGHT_BUTTON_CODE;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleTouchpadTwoFingerButton(data, eventType, button));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleTouchpadTwoFingerButton_004,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  int32_t eventType = LIBINPUT_EVENT_POINTER_BUTTON_TOUCHPAD;
+  uint32_t button = MouseDeviceState::LIBINPUT_RIGHT_BUTTON_CODE;
+  ASSERT_NO_FATAL_FAILURE(
+      processor.HandleTouchpadTwoFingerButton(data, eventType, button));
 }
 
 /**
@@ -897,14 +929,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpad
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpadTwoFingerButton_002, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    int32_t eventType = 1;
-    uint32_t button = 0x118;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleTouchpadTwoFingerButton(data, eventType, button));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_HandleTouchpadTwoFingerButton_002,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  int32_t eventType = 1;
+  uint32_t button = 0x118;
+  ASSERT_NO_FATAL_FAILURE(
+      processor.HandleTouchpadTwoFingerButton(data, eventType, button));
 }
 
 /**
@@ -913,14 +947,16 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_HandleTouchpad
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_TransTouchpadRightButton_001, TestSize.Level1)
-{
-    int32_t deviceId = 0;
-    MouseTransformProcessor processor(deviceId);
-    struct libinput_event_pointer* data = nullptr;
-    int32_t eventType = 1;
-    uint32_t button = MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE;
-    ASSERT_NO_FATAL_FAILURE(processor.HandleTouchpadTwoFingerButton(data, eventType, button));
+HWTEST_F(MouseTransformProcessorTest,
+         MouseTransformProcessorTest_TransTouchpadRightButton_001,
+         TestSize.Level1) {
+  int32_t deviceId = 0;
+  MouseTransformProcessor processor(deviceId);
+  struct libinput_event_pointer *data = nullptr;
+  int32_t eventType = 1;
+  uint32_t button = MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE;
+  ASSERT_NO_FATAL_FAILURE(
+      processor.HandleTouchpadTwoFingerButton(data, eventType, button));
 }
-}
-}
+} // namespace MMI
+} // namespace OHOS

@@ -28,55 +28,52 @@ const std::set<OHOS::AudioStandard::AudioScene> INVALID_AUDIO_SCENES = {
     OHOS::AudioStandard::AUDIO_SCENE_RINGING,
     OHOS::AudioStandard::AUDIO_SCENE_PHONE_CALL,
     OHOS::AudioStandard::AUDIO_SCENE_PHONE_CHAT,
-    OHOS::AudioStandard::AUDIO_SCENE_VOICE_RINGING
-};
-}
+    OHOS::AudioStandard::AUDIO_SCENE_VOICE_RINGING};
+} // namespace
 using OHOS::AudioStandard::OHAudioManager;
-static OHOS::AudioStandard::OHAudioManager *convertManager(OH_AudioManager *audioManager)
-{
-    return (OHAudioManager*) audioManager;
+static OHOS::AudioStandard::OHAudioManager *
+convertManager(OH_AudioManager *audioManager) {
+  return (OHAudioManager *)audioManager;
 }
 
-OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager)
-{
-    if (audioManager == nullptr) {
-        AUDIO_ERR_LOG("invalid OH_AudioManager");
-        return AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM;
-    }
-    OHAudioManager *manager = OHAudioManager::GetInstance();
-    *audioManager = (OH_AudioManager *)manager;
-    return AUDIOCOMMON_RESULT_SUCCESS;
+OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager) {
+  if (audioManager == nullptr) {
+    AUDIO_ERR_LOG("invalid OH_AudioManager");
+    return AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM;
+  }
+  OHAudioManager *manager = OHAudioManager::GetInstance();
+  *audioManager = (OH_AudioManager *)manager;
+  return AUDIOCOMMON_RESULT_SUCCESS;
 }
 
-OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *scene)
-{
-    if (manager == nullptr || scene == nullptr) {
-        AUDIO_ERR_LOG("invalid OH_AudioManager or scene");
-        return AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM;
-    }
-    *scene = static_cast<OH_AudioScene>(convertManager(manager)->GetAudioScene());
-    return AUDIOCOMMON_RESULT_SUCCESS;
+OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager *manager,
+                                       OH_AudioScene *scene) {
+  if (manager == nullptr || scene == nullptr) {
+    AUDIO_ERR_LOG("invalid OH_AudioManager or scene");
+    return AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM;
+  }
+  *scene = static_cast<OH_AudioScene>(convertManager(manager)->GetAudioScene());
+  return AUDIOCOMMON_RESULT_SUCCESS;
 }
 
 namespace OHOS {
 namespace AudioStandard {
-OHAudioManager *OHAudioManager::GetInstance()
-{
-    static OHAudioManager manager;
-    return &manager;
+OHAudioManager *OHAudioManager::GetInstance() {
+  static OHAudioManager manager;
+  return &manager;
 }
 
-AudioScene OHAudioManager::GetAudioScene()
-{
-    AudioScene scene = AudioSystemManager::GetInstance()->GetAudioScene();
-    if (!INVALID_AUDIO_SCENES.count(scene)) {
-        AUDIO_WARNING_LOG("Get scene:%{public}d that is not defined, return defalut!", scene);
-        return AUDIO_SCENE_DEFAULT;
-    }
-    if (scene == AUDIO_SCENE_VOICE_RINGING) {
-        return AUDIO_SCENE_RINGING;
-    }
-    return scene;
+AudioScene OHAudioManager::GetAudioScene() {
+  AudioScene scene = AudioSystemManager::GetInstance()->GetAudioScene();
+  if (!INVALID_AUDIO_SCENES.count(scene)) {
+    AUDIO_WARNING_LOG(
+        "Get scene:%{public}d that is not defined, return defalut!", scene);
+    return AUDIO_SCENE_DEFAULT;
+  }
+  if (scene == AUDIO_SCENE_VOICE_RINGING) {
+    return AUDIO_SCENE_RINGING;
+  }
+  return scene;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

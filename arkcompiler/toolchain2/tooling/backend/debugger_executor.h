@@ -25,41 +25,53 @@ class FrameHandler;
 namespace tooling {
 class DebuggerExecutor {
 public:
-    DebuggerExecutor() = default;
-    ~DebuggerExecutor() = default;
+  DebuggerExecutor() = default;
+  ~DebuggerExecutor() = default;
 
-    static void Initialize(const EcmaVM *vm);
+  static void Initialize(const EcmaVM *vm);
 
-    static Local<JSValueRef> GetValue(const EcmaVM *vm, const FrameHandler *frameHandler, Local<StringRef> name);
-    static bool SetValue(const EcmaVM *vm, FrameHandler *frameHandler,
-                         Local<StringRef> name, Local<JSValueRef> value);
+  static Local<JSValueRef> GetValue(const EcmaVM *vm,
+                                    const FrameHandler *frameHandler,
+                                    Local<StringRef> name);
+  static bool SetValue(const EcmaVM *vm, FrameHandler *frameHandler,
+                       Local<StringRef> name, Local<JSValueRef> value);
 
 private:
-    NO_COPY_SEMANTIC(DebuggerExecutor);
-    NO_MOVE_SEMANTIC(DebuggerExecutor);
+  NO_COPY_SEMANTIC(DebuggerExecutor);
+  NO_MOVE_SEMANTIC(DebuggerExecutor);
 
-    static Local<JSValueRef> DebuggerGetValue(JsiRuntimeCallInfo *runtimeCallInfo);
-    static Local<JSValueRef> DebuggerSetValue(JsiRuntimeCallInfo *runtimeCallInfo);
+  static Local<JSValueRef>
+  DebuggerGetValue(JsiRuntimeCallInfo *runtimeCallInfo);
+  static Local<JSValueRef>
+  DebuggerSetValue(JsiRuntimeCallInfo *runtimeCallInfo);
 
-    static void ThrowException(const EcmaVM *vm, const std::string &error);
+  static void ThrowException(const EcmaVM *vm, const std::string &error);
 
-    static Local<JSValueRef> GetLocalValue(const EcmaVM *vm, const FrameHandler *frameHandler, Local<StringRef> name);
-    static Local<JSValueRef> GetLexicalValue(const EcmaVM *vm, const FrameHandler *frameHandler,
-                                             Local<StringRef> name);
-    static Local<JSValueRef> GetModuleValue(const EcmaVM *vm, const FrameHandler *frameHandler, Local<StringRef> name);
-    static Local<JSValueRef> GetGlobalValue(const EcmaVM *vm, Local<StringRef> name);
+  static Local<JSValueRef> GetLocalValue(const EcmaVM *vm,
+                                         const FrameHandler *frameHandler,
+                                         Local<StringRef> name);
+  static Local<JSValueRef> GetLexicalValue(const EcmaVM *vm,
+                                           const FrameHandler *frameHandler,
+                                           Local<StringRef> name);
+  static Local<JSValueRef> GetModuleValue(const EcmaVM *vm,
+                                          const FrameHandler *frameHandler,
+                                          Local<StringRef> name);
+  static Local<JSValueRef> GetGlobalValue(const EcmaVM *vm,
+                                          Local<StringRef> name);
 
-    static bool SetLocalValue(const EcmaVM *vm, FrameHandler *frameHandler,
+  static bool SetLocalValue(const EcmaVM *vm, FrameHandler *frameHandler,
+                            Local<StringRef> name, Local<JSValueRef> value);
+  static bool SetLexicalValue(const EcmaVM *vm,
+                              const FrameHandler *frameHandler,
                               Local<StringRef> name, Local<JSValueRef> value);
-    static bool SetLexicalValue(const EcmaVM *vm, const FrameHandler *frameHandler,
-                                Local<StringRef> name, Local<JSValueRef> value);
-    static bool SetModuleValue(const EcmaVM *vm, const FrameHandler *frameHandler,
-                               Local<StringRef> name, Local<JSValueRef> value);
-    static bool SetGlobalValue(const EcmaVM *vm, Local<StringRef> name, Local<JSValueRef> value);
+  static bool SetModuleValue(const EcmaVM *vm, const FrameHandler *frameHandler,
+                             Local<StringRef> name, Local<JSValueRef> value);
+  static bool SetGlobalValue(const EcmaVM *vm, Local<StringRef> name,
+                             Local<JSValueRef> value);
 
-    static constexpr uint32_t NUM_ARGS = 2;
+  static constexpr uint32_t NUM_ARGS = 2;
 };
-}  // namespace tooling
-}  // namespace panda::ecmascript
+} // namespace tooling
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_TOOLING_BACKEND_DEBUGGER_EXECUTOR_H
+#endif // ECMASCRIPT_TOOLING_BACKEND_DEBUGGER_EXECUTOR_H

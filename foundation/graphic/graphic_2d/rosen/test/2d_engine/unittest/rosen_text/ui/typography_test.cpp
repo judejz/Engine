@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "font_collection.h"
+#include "gtest/gtest.h"
 #include "typography.h"
 #include "typography_create.h"
 
@@ -34,8 +34,7 @@ using RectWidthStyle = OHOS::Rosen::TextRectWidthStyle;
 #endif
 
 namespace OHOS {
-class OH_Drawing_UI_TypographyTest : public testing::Test {
-};
+class OH_Drawing_UI_TypographyTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_UI_TypographyTest
@@ -46,13 +45,12 @@ HWTEST_F(OH_Drawing_UI_TypographyTest, OH_Drawing_UI_TypographyTest001, TestSize
 {
     TypographyStyle typoStype;
 #ifndef USE_GRAPHIC_TEXT_GINE
-    std::unique_ptr<TypographyCreate> builder = TypographyCreate::CreateRosenBuilder(
-        typoStype, FontCollection::GetInstance());
+    std::unique_ptr<TypographyCreate> builder =
+        TypographyCreate::CreateRosenBuilder(typoStype, FontCollection::GetInstance());
     std::unique_ptr<rosen::Typography> typography = builder->Build();
     auto result = typography->GetRectsForRange(0, 0, RectHeightStyle::TIGHT, RectWidthStyle::TIGHT);
 #else
-    std::unique_ptr<TypographyCreate> builder = TypographyCreate::Create(
-        typoStype, FontCollection::Create());
+    std::unique_ptr<TypographyCreate> builder = TypographyCreate::Create(typoStype, FontCollection::Create());
     std::unique_ptr<Rosen::Typography> typography = builder->CreateTypography();
     auto result = typography->GetTextRectsByBoundary(0, 0, RectHeightStyle::TIGHT, RectWidthStyle::TIGHT);
 #endif
@@ -107,8 +105,8 @@ HWTEST_F(OH_Drawing_UI_TypographyTest, OH_Drawing_UI_TypographyTest001, TestSize
 HWTEST_F(OH_Drawing_UI_TypographyTest, OH_Drawing_UI_DidExceedMaxLinesTest001, TestSize.Level1)
 {
     TypographyStyle typoStype;
-    #ifndef USE_GRAPHIC_TEXT_GINE
+#ifndef USE_GRAPHIC_TEXT_GINE
     result = typography->GetGlyphPositionAtCoordinate();
-    #endif
+#endif
 }
-}
+} // namespace OHOS

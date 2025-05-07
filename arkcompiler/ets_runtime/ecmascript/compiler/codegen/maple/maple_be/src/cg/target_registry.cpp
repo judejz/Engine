@@ -18,26 +18,25 @@
 namespace maplebe {
 using namespace maple;
 static Target *firstTarget = nullptr;
-void TargetRegistry::RegisterTarget(Target &t, const std::string name)
-{
-    // Add to the list of targets.
-    t.next = firstTarget;
-    firstTarget = &t;
-    t.name = name;
+void TargetRegistry::RegisterTarget(Target &t, const std::string name) {
+  // Add to the list of targets.
+  t.next = firstTarget;
+  firstTarget = &t;
+  t.name = name;
 }
 
-// todo: this is an ugly implementation, when there is time, fix this to iterator and findif
-Target *TargetRegistry::lookupTarget(const std::string &targetName)
-{
-    Target* cur = firstTarget;
-    while (cur != nullptr) {
-        if (cur->getName() == targetName) {
-            return cur;
-        }
-        cur = cur->next;
+// todo: this is an ugly implementation, when there is time, fix this to
+// iterator and findif
+Target *TargetRegistry::lookupTarget(const std::string &targetName) {
+  Target *cur = firstTarget;
+  while (cur != nullptr) {
+    if (cur->getName() == targetName) {
+      return cur;
     }
-    CHECK_FATAL_FALSE("I did not find the target! maybe you did not build the target?");
+    cur = cur->next;
+  }
+  CHECK_FATAL_FALSE(
+      "I did not find the target! maybe you did not build the target?");
 }
 
-
-}  /* namespace maplebe */
+} /* namespace maplebe */

@@ -21,6 +21,6 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIRichEditorModifier* GetRichEditorModifier();
 const CJUIRichEditorModifier* GetCJUIRichEditorModifier();
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_RichEditor_MODIFIER_H

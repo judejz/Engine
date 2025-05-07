@@ -19,9 +19,9 @@
 
 #include "cf_api.h"
 #include "cf_param.h"
-#include "cf_type.h"
 #include "cf_result.h"
 #include "cf_test_data.h"
+#include "cf_type.h"
 
 #include "cf_cert_adapter_ability_define.h"
 #include "cf_object_cert.h"
@@ -32,37 +32,30 @@ using namespace CertframeworkTestData;
 namespace {
 class CfObjectCertTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 };
 
-void CfObjectCertTest::SetUpTestCase(void)
-{
-}
+void CfObjectCertTest::SetUpTestCase(void) {}
 
-void CfObjectCertTest::TearDownTestCase(void)
-{
-}
+void CfObjectCertTest::TearDownTestCase(void) {}
 
-void CfObjectCertTest::SetUp()
-{
-}
+void CfObjectCertTest::SetUp() {}
 
-void CfObjectCertTest::TearDown()
-{
-}
+void CfObjectCertTest::TearDown() {}
 
-const static CfEncodingBlob g_cert = { const_cast<uint8_t *>(g_certData01), sizeof(g_certData01), CF_FORMAT_DER };
+const static CfEncodingBlob g_cert = {const_cast<uint8_t *>(g_certData01),
+                                      sizeof(g_certData01), CF_FORMAT_DER};
 
 struct CfCertObjStruct_ {
-    CfBase base;
-    CfCertAdapterAbilityFunc func;
-    CfBase *adapterRes;
+  CfBase base;
+  CfCertAdapterAbilityFunc func;
+  CfBase *adapterRes;
 };
 
 using CfCertObjStruct = CfCertObjStruct_;
@@ -73,11 +66,10 @@ using CfCertObjStruct = CfCertObjStruct_;
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest001, TestSize.Level0)
-{
-    CfBase *obj = nullptr;
-    int32_t ret = CfCertCreate(nullptr, &obj); /* in is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectCertTest, CfObjectCertTest001, TestSize.Level0) {
+  CfBase *obj = nullptr;
+  int32_t ret = CfCertCreate(nullptr, &obj); /* in is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -86,10 +78,9 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest001, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest002, TestSize.Level0)
-{
-    int32_t ret = CfCertCreate(&g_cert, nullptr); /* obj is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectCertTest, CfObjectCertTest002, TestSize.Level0) {
+  int32_t ret = CfCertCreate(&g_cert, nullptr); /* obj is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -98,9 +89,8 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest002, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest003, TestSize.Level0)
-{
-    CfCertDestroy(nullptr); /* obj is nullptr coverage */
+HWTEST_F(CfObjectCertTest, CfObjectCertTest003, TestSize.Level0) {
+  CfCertDestroy(nullptr); /* obj is nullptr coverage */
 }
 
 /**
@@ -109,10 +99,9 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest003, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest004, TestSize.Level0)
-{
-    CfBase *obj = nullptr;
-    CfCertDestroy(&obj); /* *obj is nullptr coverage */
+HWTEST_F(CfObjectCertTest, CfObjectCertTest004, TestSize.Level0) {
+  CfBase *obj = nullptr;
+  CfCertDestroy(&obj); /* *obj is nullptr coverage */
 }
 
 /**
@@ -121,15 +110,14 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest004, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest005, TestSize.Level0)
-{
-    CfCertObjStruct certObj;
-    (void)memset_s(&certObj, sizeof(certObj), 0, sizeof(certObj));
+HWTEST_F(CfObjectCertTest, CfObjectCertTest005, TestSize.Level0) {
+  CfCertObjStruct certObj;
+  (void)memset_s(&certObj, sizeof(certObj), 0, sizeof(certObj));
 
-    certObj.base.type = 0xff; /* baseType magicid invalid */
-    CfBase *base = &certObj.base;
+  certObj.base.type = 0xff; /* baseType magicid invalid */
+  CfBase *base = &certObj.base;
 
-    CfCertDestroy(&base);
+  CfCertDestroy(&base);
 }
 
 /**
@@ -138,13 +126,12 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest005, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest006, TestSize.Level0)
-{
-    CfParamSet in;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    CfParamSet *out = nullptr;
-    int32_t ret = CfCertCheck(nullptr, &in, &out); /* obj is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectCertTest, CfObjectCertTest006, TestSize.Level0) {
+  CfParamSet in;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  CfParamSet *out = nullptr;
+  int32_t ret = CfCertCheck(nullptr, &in, &out); /* obj is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -153,13 +140,12 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest006, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest007, TestSize.Level0)
-{
-    CfBase base;
-    (void)memset_s(&base, sizeof(base), 0, sizeof(base));
-    CfParamSet *out = nullptr;
-    int32_t ret = CfCertCheck(&base, nullptr, &out); /* in is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectCertTest, CfObjectCertTest007, TestSize.Level0) {
+  CfBase base;
+  (void)memset_s(&base, sizeof(base), 0, sizeof(base));
+  CfParamSet *out = nullptr;
+  int32_t ret = CfCertCheck(&base, nullptr, &out); /* in is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -168,14 +154,13 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest007, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest008, TestSize.Level0)
-{
-    CfParamSet in;
-    CfBase base;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    (void)memset_s(&base, sizeof(base), 0, sizeof(base));
-    int32_t ret = CfCertCheck(&base, &in, nullptr); /* out is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectCertTest, CfObjectCertTest008, TestSize.Level0) {
+  CfParamSet in;
+  CfBase base;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  (void)memset_s(&base, sizeof(base), 0, sizeof(base));
+  int32_t ret = CfCertCheck(&base, &in, nullptr); /* out is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -184,18 +169,17 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest008, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest009, TestSize.Level0)
-{
-    CfParamSet in;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    CfParamSet *out = nullptr;
+HWTEST_F(CfObjectCertTest, CfObjectCertTest009, TestSize.Level0) {
+  CfParamSet in;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  CfParamSet *out = nullptr;
 
-    CfCertObjStruct certObj;
-    (void)memset_s(&certObj, sizeof(certObj), 0, sizeof(certObj));
-    certObj.base.type = 0xff; /* baseType magicid invalid */
+  CfCertObjStruct certObj;
+  (void)memset_s(&certObj, sizeof(certObj), 0, sizeof(certObj));
+  certObj.base.type = 0xff; /* baseType magicid invalid */
 
-    int32_t ret = CfCertCheck(&certObj.base, &in, &out);
-    EXPECT_NE(ret, CF_SUCCESS);
+  int32_t ret = CfCertCheck(&certObj.base, &in, &out);
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -204,13 +188,12 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest009, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest010, TestSize.Level0)
-{
-    CfParamSet in;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    CfParamSet *out = nullptr;
-    int32_t ret = CfCertGet(nullptr, &in, &out); /* obj is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectCertTest, CfObjectCertTest010, TestSize.Level0) {
+  CfParamSet in;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  CfParamSet *out = nullptr;
+  int32_t ret = CfCertGet(nullptr, &in, &out); /* obj is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -219,13 +202,12 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest010, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest011, TestSize.Level0)
-{
-    CfBase base;
-    (void)memset_s(&base, sizeof(base), 0, sizeof(base));
-    CfParamSet *out = nullptr;
-    int32_t ret = CfCertGet(&base, nullptr, &out); /* in is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectCertTest, CfObjectCertTest011, TestSize.Level0) {
+  CfBase base;
+  (void)memset_s(&base, sizeof(base), 0, sizeof(base));
+  CfParamSet *out = nullptr;
+  int32_t ret = CfCertGet(&base, nullptr, &out); /* in is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -234,14 +216,13 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest011, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest012, TestSize.Level0)
-{
-    CfParamSet in;
-    CfBase base;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    (void)memset_s(&base, sizeof(base), 0, sizeof(base));
-    int32_t ret = CfCertGet(&base, &in, nullptr); /* out is nullptr */
-    EXPECT_NE(ret, CF_SUCCESS);
+HWTEST_F(CfObjectCertTest, CfObjectCertTest012, TestSize.Level0) {
+  CfParamSet in;
+  CfBase base;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  (void)memset_s(&base, sizeof(base), 0, sizeof(base));
+  int32_t ret = CfCertGet(&base, &in, nullptr); /* out is nullptr */
+  EXPECT_NE(ret, CF_SUCCESS);
 }
 
 /**
@@ -250,18 +231,16 @@ HWTEST_F(CfObjectCertTest, CfObjectCertTest012, TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require: AR000HS2RB /SR000HS2Q1
  */
-HWTEST_F(CfObjectCertTest, CfObjectCertTest013, TestSize.Level0)
-{
-    CfParamSet in;
-    (void)memset_s(&in, sizeof(in), 0, sizeof(in));
-    CfParamSet *out = nullptr;
+HWTEST_F(CfObjectCertTest, CfObjectCertTest013, TestSize.Level0) {
+  CfParamSet in;
+  (void)memset_s(&in, sizeof(in), 0, sizeof(in));
+  CfParamSet *out = nullptr;
 
-    CfCertObjStruct certObj;
-    (void)memset_s(&certObj, sizeof(certObj), 0, sizeof(certObj));
-    certObj.base.type = 0xff; /* baseType magicid invalid */
+  CfCertObjStruct certObj;
+  (void)memset_s(&certObj, sizeof(certObj), 0, sizeof(certObj));
+  certObj.base.type = 0xff; /* baseType magicid invalid */
 
-    int32_t ret = CfCertGet(&certObj.base, &in, &out);
-    EXPECT_NE(ret, CF_SUCCESS);
+  int32_t ret = CfCertGet(&certObj.base, &in, &out);
+  EXPECT_NE(ret, CF_SUCCESS);
 }
-}
-
+} // namespace

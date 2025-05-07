@@ -16,16 +16,15 @@
 #ifndef INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_PHOTO_ALBUM_NAPI_H_
 #define INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_PHOTO_ALBUM_NAPI_H_
 
-#include "photo_album.h"
-
+#include "datashare_values_bucket.h"
 #include "fetch_result.h"
 #include "file_asset.h"
 #include "napi_error.h"
-#include "datashare_values_bucket.h"
+#include "photo_album.h"
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 class PhotoAlbumNapi {
 public:
     EXPORT PhotoAlbumNapi();
@@ -33,8 +32,8 @@ public:
 
     // EXPORT static napi_value Init(napi_env env, napi_value exports);
     EXPORT static napi_value PhotoAccessInit(napi_env env, napi_value exports);
-    EXPORT static napi_value CreatePhotoAlbumNapi(napi_env env, std::unique_ptr<PhotoAlbum> &albumData);
-    EXPORT static napi_value CreatePhotoAlbumNapi(napi_env env, std::shared_ptr<PhotoAlbum> &albumData);
+    EXPORT static napi_value CreatePhotoAlbumNapi(napi_env env, std::unique_ptr<PhotoAlbum>& albumData);
+    EXPORT static napi_value CreatePhotoAlbumNapi(napi_env env, std::shared_ptr<PhotoAlbum>& albumData);
 
     int32_t GetAlbumId() const;
     int32_t GetCount() const;
@@ -60,7 +59,7 @@ public:
 private:
     EXPORT void SetPhotoAlbumNapiProperties();
     EXPORT static napi_value PhotoAlbumNapiConstructor(napi_env env, napi_callback_info info);
-    EXPORT static void PhotoAlbumNapiDestructor(napi_env env, void *nativeObject, void *finalizeHint);
+    EXPORT static void PhotoAlbumNapiDestructor(napi_env env, void* nativeObject, void* finalizeHint);
 
     EXPORT static napi_value JSGetPhotoAlbumType(napi_env env, napi_callback_info info);
     EXPORT static napi_value JSGetPhotoAlbumSubType(napi_env env, napi_callback_info info);
@@ -86,7 +85,7 @@ private:
 
     napi_env env_;
     std::shared_ptr<PhotoAlbum> photoAlbumPtr;
-    static thread_local PhotoAlbum *pAlbumData_;
+    static thread_local PhotoAlbum* pAlbumData_;
     static thread_local napi_ref constructor_;
     static thread_local napi_ref photoAccessConstructor_;
 };
@@ -111,9 +110,9 @@ struct PhotoAlbumNapiAsyncContext : public NapiError {
     napi_deferred deferred;
     napi_ref callbackRef;
 
-    PhotoAlbumNapi *objectInfo;
+    PhotoAlbumNapi* objectInfo;
 };
 } // namespace Media
 } // namespace OHOS
 
-#endif  // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_PHOTO_ALBUM_NAPI_H_
+#endif // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_PHOTO_ALBUM_NAPI_H_

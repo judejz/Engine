@@ -21,19 +21,21 @@
 namespace maplebe {
 class X64CFGOptimizer : public CFGOptimizer {
 public:
-    X64CFGOptimizer(CGFunc &func, MemPool &memPool, LoopAnalysis &loop) : CFGOptimizer(func, memPool, loop) {}
-    ~X64CFGOptimizer() = default;
-    void InitOptimizePatterns() override;
+  X64CFGOptimizer(CGFunc &func, MemPool &memPool, LoopAnalysis &loop)
+      : CFGOptimizer(func, memPool, loop) {}
+  ~X64CFGOptimizer() = default;
+  void InitOptimizePatterns() override;
 };
 
 class X64FlipBRPattern : public FlipBRPattern {
 public:
-    explicit X64FlipBRPattern(CGFunc &func, LoopAnalysis &loop) : FlipBRPattern(func, loop) {}
-    ~X64FlipBRPattern() = default;
+  explicit X64FlipBRPattern(CGFunc &func, LoopAnalysis &loop)
+      : FlipBRPattern(func, loop) {}
+  ~X64FlipBRPattern() = default;
 
 private:
-    uint32 GetJumpTargetIdx(const Insn &insn) override;
-    MOperator FlipConditionOp(MOperator flippedOp) override;
+  uint32 GetJumpTargetIdx(const Insn &insn) override;
+  MOperator FlipConditionOp(MOperator flippedOp) override;
 };
 } /* namespace maplebe */
 

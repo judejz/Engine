@@ -18,7 +18,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-void TexgineCanvas::DrawLine(double x0, double y0, double x1, double y1, const TexginePaint &paint)
+void TexgineCanvas::DrawLine(double x0, double y0, double x1, double y1, const TexginePaint& paint)
 {
     if (canvas_ == nullptr) {
         return;
@@ -42,7 +42,7 @@ void TexgineCanvas::DrawLine(double x0, double y0, double x1, double y1, const T
     }
 }
 
-void TexgineCanvas::DrawRect(const TexgineRect &rect, const TexginePaint &paint) const
+void TexgineCanvas::DrawRect(const TexgineRect& rect, const TexginePaint& paint) const
 {
     if (canvas_ == nullptr || rect.GetRect() == nullptr) {
         return;
@@ -64,7 +64,7 @@ void TexgineCanvas::DrawRect(const TexgineRect &rect, const TexginePaint &paint)
     }
 }
 
-void TexgineCanvas::DrawRRect(const TexgineRect &rect, const TexginePaint &paint) const
+void TexgineCanvas::DrawRRect(const TexgineRect& rect, const TexginePaint& paint) const
 {
     if (canvas_ == nullptr || rect.GetRRect() == nullptr) {
         return;
@@ -87,7 +87,7 @@ void TexgineCanvas::DrawRRect(const TexgineRect &rect, const TexginePaint &paint
 }
 
 void TexgineCanvas::DrawTextBlob(
-    const std::shared_ptr<TexgineTextBlob> &blob, float x, float y, const TexginePaint &paint)
+    const std::shared_ptr<TexgineTextBlob>& blob, float x, float y, const TexginePaint& paint)
 {
     if (canvas_ == nullptr || blob == nullptr) {
         return;
@@ -109,7 +109,7 @@ void TexgineCanvas::DrawTextBlob(
     }
 }
 
-void TexgineCanvas::DrawSymbol(const RSHMSymbolData &symbol, RSPoint locate, const TexginePaint &paint)
+void TexgineCanvas::DrawSymbol(const RSHMSymbolData& symbol, RSPoint locate, const TexginePaint& paint)
 {
     if (canvas_ == nullptr) {
         return;
@@ -131,7 +131,7 @@ void TexgineCanvas::DrawSymbol(const RSHMSymbolData &symbol, RSPoint locate, con
     }
 }
 
-void TexgineCanvas::DrawPath(const RSPath &path, const TexginePaint &paint)
+void TexgineCanvas::DrawPath(const RSPath& path, const TexginePaint& paint)
 {
     if (canvas_ == nullptr) {
         return;
@@ -178,7 +178,7 @@ void TexgineCanvas::Translate(float dx, float dy) const
     canvas_->Translate(dx, dy);
 }
 
-RSCanvas *TexgineCanvas::GetCanvas() const
+RSCanvas* TexgineCanvas::GetCanvas() const
 {
     return canvas_;
 }
@@ -191,7 +191,7 @@ void TexgineCanvas::Restore() const
     canvas_->Restore();
 }
 
-void TexgineCanvas::SetCanvas(RSCanvas *canvas)
+void TexgineCanvas::SetCanvas(RSCanvas* canvas)
 {
     canvas_ = canvas;
 }

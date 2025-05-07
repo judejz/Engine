@@ -43,7 +43,7 @@ bool IsFileExisted(const std::string& filePath)
         LOGE("check filepath fail! %{public}s %{public}d %{public}s", filePath.c_str(), errno, ::strerror(errno));
         return false;
     }
-    struct stat info = {0};
+    struct stat info = { 0 };
     if (stat(newpath, &info) != 0) {
         LOGE("stat filepath fail! %{public}s %{public}d %{public}s", filePath.c_str(), errno, ::strerror(errno));
         return false;
@@ -209,7 +209,7 @@ bool ReadZipFile(const std::string& srcFilePath, ImageStructVec& imgVec, FrameRa
     LOGD("read zip file num: %{public}ld", globalInfo.number_entry);
     for (unsigned long i = 0; i < globalInfo.number_entry; ++i) {
         unz_file_info fileInfo;
-        char filename[MAX_FILE_NAME] = {0};
+        char filename[MAX_FILE_NAME] = { 0 };
         if (unzGetCurrentFileInfo(zipFile, &fileInfo, filename, MAX_FILE_NAME, nullptr, 0, nullptr, 0) != UNZ_OK) {
             return CloseZipFile(zipFile, false);
         }
@@ -254,9 +254,10 @@ void SortZipFile(ImageStructVec& imgVec)
         return;
     }
 
-    sort(imgVec.begin(), imgVec.end(), [](std::shared_ptr<ImageStruct> image1,
-        std::shared_ptr<ImageStruct> image2)
-        -> bool {return image1->fileName < image2->fileName;});
+    sort(imgVec.begin(), imgVec.end(),
+        [](std::shared_ptr<ImageStruct> image1, std::shared_ptr<ImageStruct> image2) -> bool {
+            return image1->fileName < image2->fileName;
+        });
 }
 
 bool ReadImageFile(const unzFile zipFile, const std::string& fileName, ImageStructVec& imgVec,
@@ -269,7 +270,7 @@ bool ReadImageFile(const unzFile zipFile, const std::string& fileName, ImageStru
     int readLen = UNZ_OK;
     int totalLen = 0;
     int size = static_cast<int>(fileSize);
-    char readBuffer[READ_SIZE] = {0};
+    char readBuffer[READ_SIZE] = { 0 };
     std::shared_ptr<ImageStruct> imageStruct = std::make_shared<ImageStruct>();
     imageStruct->memPtr.SetBufferSize(fileSize);
     do {
@@ -282,8 +283,7 @@ bool ReadImageFile(const unzFile zipFile, const std::string& fileName, ImageStru
             LOGE("ReadImageFile memPtr is null");
             return false;
         }
-        if (memcpy_s(imageStruct->memPtr.memBuffer + totalLen, size - totalLen, \
-            readBuffer, readLen) == EOK) {
+        if (memcpy_s(imageStruct->memPtr.memBuffer + totalLen, size - totalLen, readBuffer, readLen) == EOK) {
             totalLen += readLen;
         }
     } while (readLen > 0);
@@ -317,8 +317,8 @@ bool ParseImageConfig(const char* fileBuffer, int totalsize, FrameRateConfig& fr
     return true;
 }
 
-bool CheckImageData(const std::string& fileName, std::shared_ptr<ImageStruct> imageStruct,
-    int32_t bufferLen, ImageStructVec& imgVec)
+bool CheckImageData(
+    const std::string& fileName, std::shared_ptr<ImageStruct> imageStruct, int32_t bufferLen, ImageStructVec& imgVec)
 {
     if (imageStruct->memPtr.memBuffer == nullptr) {
         LOGE("json file buffer is null");

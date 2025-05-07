@@ -21,58 +21,58 @@
 namespace OHOS {
 namespace ImagePlugin {
 struct PropertyAssociation {
-    bool essential;
-    uint16_t propertyIndex;
+  bool essential;
+  uint16_t propertyIndex;
 };
 
 struct PropertyEntry {
-    heif_item_id itemId;
-    std::vector<PropertyAssociation> associations;
+  heif_item_id itemId;
+  std::vector<PropertyAssociation> associations;
 };
 
 class HeifIprpBox : public HeifBox {
 public:
-    HeifIprpBox() : HeifBox(BOX_TYPE_IPRP) {}
+  HeifIprpBox() : HeifBox(BOX_TYPE_IPRP) {}
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 };
 
 class HeifIpcoBox : public HeifBox {
 public:
-    HeifIpcoBox() : HeifBox(BOX_TYPE_IPCO) {}
+  HeifIpcoBox() : HeifBox(BOX_TYPE_IPCO) {}
 
-    heif_error GetProperties(heif_item_id itemId,
-                        const std::shared_ptr<class HeifIpmaBox> &,
-                        std::vector<std::shared_ptr<HeifBox>> &outProperties) const;
+  heif_error
+  GetProperties(heif_item_id itemId, const std::shared_ptr<class HeifIpmaBox> &,
+                std::vector<std::shared_ptr<HeifBox>> &outProperties) const;
 
-    std::shared_ptr<HeifBox> GetProperty(heif_item_id itemId,
-                                         const std::shared_ptr<class HeifIpmaBox> &,
-                                         uint32_t boxType) const;
+  std::shared_ptr<HeifBox>
+  GetProperty(heif_item_id itemId, const std::shared_ptr<class HeifIpmaBox> &,
+              uint32_t boxType) const;
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 };
 
 class HeifIpmaBox : public HeifFullBox {
 public:
-    HeifIpmaBox() : HeifFullBox(BOX_TYPE_IPMA) {}
+  HeifIpmaBox() : HeifFullBox(BOX_TYPE_IPMA) {}
 
-    const std::vector<PropertyAssociation> *GetProperties(heif_item_id itemId) const;
+  const std::vector<PropertyAssociation> *
+  GetProperties(heif_item_id itemId) const;
 
-    void AddProperty(heif_item_id itemId,
-                     PropertyAssociation assoc);
+  void AddProperty(heif_item_id itemId, PropertyAssociation assoc);
 
-    void InferFullBoxVersion() override;
+  void InferFullBoxVersion() override;
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
-    void MergeImpaBoxes(const HeifIpmaBox &b);
+  void MergeImpaBoxes(const HeifIpmaBox &b);
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
-    std::vector<PropertyEntry> entries_;
+  std::vector<PropertyEntry> entries_;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

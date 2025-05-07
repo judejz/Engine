@@ -20,8 +20,7 @@
 namespace panda::compiler {
 using namespace asmjit;
 
-class AsmJitTest : public ::testing::Test {
-};
+class AsmJitTest : public ::testing::Test {};
 
 TEST_F(AsmJitTest, HelloWorld)
 {

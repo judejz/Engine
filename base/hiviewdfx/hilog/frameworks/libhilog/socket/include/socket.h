@@ -24,26 +24,27 @@ namespace OHOS {
 namespace HiviewDFX {
 class Socket {
 public:
-    explicit Socket(int socketType);
-    ~Socket();
-    bool CloseHandler();
-    bool SetHandler(int socketHandler);
-    void SetType(uint32_t socketOption);
-    void SetCredential(struct ucred& cred);
-    uid_t GetUid();
-    pid_t GetPid();
-    int GenerateFD();
-    int Create();
-    int Poll();
-    int Write(const char *data, unsigned int len);
-    int WriteAll(const char *data, unsigned int len);
-    int WriteV(const iovec *vec, unsigned int len);
-    int Read(char *buffer, unsigned int len);
-    int Recv(void *buffer, unsigned int bufferLen, int flags = MSG_PEEK);
+  explicit Socket(int socketType);
+  ~Socket();
+  bool CloseHandler();
+  bool SetHandler(int socketHandler);
+  void SetType(uint32_t socketOption);
+  void SetCredential(struct ucred &cred);
+  uid_t GetUid();
+  pid_t GetPid();
+  int GenerateFD();
+  int Create();
+  int Poll();
+  int Write(const char *data, unsigned int len);
+  int WriteAll(const char *data, unsigned int len);
+  int WriteV(const iovec *vec, unsigned int len);
+  int Read(char *buffer, unsigned int len);
+  int Recv(void *buffer, unsigned int bufferLen, int flags = MSG_PEEK);
+
 protected:
-    int socketHandler = 0;
-    uint32_t socketType;
-    struct ucred socketCred = { 0 };
+  int socketHandler = 0;
+  uint32_t socketType;
+  struct ucred socketCred = {0};
 };
 } // namespace HiviewDFX
 } // namespace OHOS

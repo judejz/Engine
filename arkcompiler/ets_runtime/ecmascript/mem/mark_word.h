@@ -16,8 +16,8 @@
 #ifndef ECMASCRIPT_MEM_MARK_WORD_H
 #define ECMASCRIPT_MEM_MARK_WORD_H
 
-#include <cstdint>
 #include <atomic>
+#include <cstdint>
 
 #include "libpandabase/utils/bit_field.h"
 
@@ -30,46 +30,39 @@ using MarkWordType = uint64_t;
 
 class MarkWord {
 public:
-    // ForwardingAddress mark, this object has been moved and the address points to the newly allocated space.
-    static constexpr MarkWordType TAG_MARK_BIT = 0x02ULL;
+  // ForwardingAddress mark, this object has been moved and the address points
+  // to the newly allocated space.
+  static constexpr MarkWordType TAG_MARK_BIT = 0x02ULL;
 
-    explicit MarkWord(TaggedObject *header)
-    {
-        value_ = reinterpret_cast<volatile std::atomic<MarkWordType> *>(header)->load(std::memory_order_acquire);
-    }
-    ~MarkWord() = default;
-    NO_COPY_SEMANTIC(MarkWord);
-    NO_MOVE_SEMANTIC(MarkWord);
+  explicit MarkWord(TaggedObject *header) {
+    value_ =
+        reinterpret_cast<volatile std::atomic<MarkWordType> *>(header)->load(
+            std::memory_order_acquire);
+  }
+  ~MarkWord() = default;
+  NO_COPY_SEMANTIC(MarkWord);
+  NO_MOVE_SEMANTIC(MarkWord);
 
-    bool IsForwardingAddress()
-    {
-        return (value_ & TAG_MARK_BIT) != 0;
-    }
+  bool IsForwardingAddress() { return (value_ & TAG_MARK_BIT) != 0; }
 
-    TaggedObject *ToForwardingAddress()
-    {
-        return reinterpret_cast<TaggedObject *>(value_ & (~TAG_MARK_BIT));
-    }
+  TaggedObject *ToForwardingAddress() {
+    return reinterpret_cast<TaggedObject *>(value_ & (~TAG_MARK_BIT));
+  }
 
-    static MarkWordType FromForwardingAddress(MarkWordType forwardAddress)
-    {
-        return forwardAddress | TAG_MARK_BIT;
-    }
+  static MarkWordType FromForwardingAddress(MarkWordType forwardAddress) {
+    return forwardAddress | TAG_MARK_BIT;
+  }
 
-    MarkWordType GetValue() const
-    {
-        return value_;
-    }
+  MarkWordType GetValue() const { return value_; }
 
-    JSHClass *GetJSHClass() const
-    {
-        return reinterpret_cast<JSHClass *>(value_ & (~TAG_MARK_BIT));
-    }
+  JSHClass *GetJSHClass() const {
+    return reinterpret_cast<JSHClass *>(value_ & (~TAG_MARK_BIT));
+  }
 
 private:
-    MarkWordType value_ {0};
+  MarkWordType value_{0};
 };
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 
-#endif  // ECMASCRIPT_MEM_MARK_WORD_H
+#endif // ECMASCRIPT_MEM_MARK_WORD_H

@@ -16,10 +16,10 @@
 #ifndef HTTP_MEDIA_DOWNLOADER_UNIT_TEST_H
 #define HTTP_MEDIA_DOWNLOADER_UNIT_TEST_H
 
-#include "http/http_media_downloader.h"
-#include "gtest/gtest.h"
 #include "hls/m3u8.h"
+#include "http/http_media_downloader.h"
 #include "source/source.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace Media {
@@ -27,18 +27,17 @@ namespace Plugins {
 namespace HttpPlugin {
 class HttpMediaDownloaderUnitTest : public testing::Test {
 public:
+  static void SetUpTestCase(void);
 
-    static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
 
-    static void TearDownTestCase(void);
+  void SetUp(void);
 
-    void SetUp(void);
-
-    void TearDown(void);
+  void TearDown(void);
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 
 #endif

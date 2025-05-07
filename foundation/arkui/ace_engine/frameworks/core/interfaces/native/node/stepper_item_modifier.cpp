@@ -92,5 +92,5 @@ const CJUIStepperItemModifier* GetCJUIStepperItemModifier()
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

@@ -16,9 +16,10 @@
 #ifndef OHOS_IPC_MESSAGE_PARCEL_H
 #define OHOS_IPC_MESSAGE_PARCEL_H
 
+#include <string>
+
 #include "parcel.h"
 #include "refbase.h"
-#include <string>
 
 #if !defined(__APPLE__) && !defined(_WIN32) && !defined(__gnu_linux__)
 #include <ashmem.h>
@@ -33,18 +34,18 @@ class MessageParcel : public Parcel {
 public:
     MessageParcel();
     ~MessageParcel();
-    explicit MessageParcel(Allocator *allocator);
-    bool WriteRemoteObject(const sptr<IRemoteObject> &object);
+    explicit MessageParcel(Allocator* allocator);
+    bool WriteRemoteObject(const sptr<IRemoteObject>& object);
     sptr<IRemoteObject> ReadRemoteObject();
     bool WriteFileDescriptor(int fd);
     int ReadFileDescriptor();
     bool ContainFileDescriptors() const;
     bool WriteInterfaceToken(std::u16string name);
     std::u16string ReadInterfaceToken();
-    bool WriteRawData(const void *data, size_t size);
-    const void *ReadRawData(size_t size);
+    bool WriteRawData(const void* data, size_t size);
+    const void* ReadRawData(size_t size);
     bool RestoreRawData(std::shared_ptr<char> rawData, size_t size);
-    const void *GetRawData() const;
+    const void* GetRawData() const;
     size_t GetRawDataSize() const;
     size_t GetRawDataCapacity() const;
     void WriteNoException();
@@ -54,7 +55,7 @@ public:
     {
         needCloseFd_ = true;
     };
-    bool Append(MessageParcel &data);
+    bool Append(MessageParcel& data);
 
 #if !defined(__APPLE__) && !defined(_WIN32) && !defined(__gnu_linux__)
     bool WriteAshmem(sptr<Ashmem> ashmem);
@@ -63,7 +64,7 @@ public:
 
 private:
 #ifndef CONFIG_IPC_SINGLE
-    bool WriteDBinderProxy(const sptr<IRemoteObject> &object, uint32_t handle, uint64_t stubIndex);
+    bool WriteDBinderProxy(const sptr<IRemoteObject>& object, uint32_t handle, uint64_t stubIndex);
 #endif
     static constexpr size_t MAX_RAWDATA_SIZE = 128 * 1024 * 1024; // 128M
     static constexpr size_t MIN_RAWDATA_SIZE = 32 * 1024;         // 32k
@@ -71,8 +72,8 @@ private:
     std::vector<sptr<Parcelable>> holders_;
     int writeRawDataFd_;
     int readRawDataFd_;
-    void *kernelMappedWrite_;
-    void *kernelMappedRead_;
+    void* kernelMappedWrite_;
+    void* kernelMappedRead_;
     std::shared_ptr<char> rawData_;
     size_t rawDataSize_;
 };

@@ -14,25 +14,23 @@
  */
 
 #include "aarch64_targetinfo.h"
-#include "target_registry.h"
 #include "aarch64_cg.h"
 #include "aarch64_emitter.h"
 #include "aarch64_targetmachine.h"
+#include "target_registry.h"
 #include <iostream>
 namespace maplebe {
 
-Target &getTheAArch64Target()
-{
-    static Target TheAArch64Target;
-    return TheAArch64Target;
+Target &getTheAArch64Target() {
+  static Target TheAArch64Target;
+  return TheAArch64Target;
 }
 
-extern "C" void MAPLEInitializeAArch64TargetInfo(MemPool *m)
-{
-    RegisterTarget X(getTheAArch64Target(), "aarch64");
-    RegisterCGFUnc<AArch64CG> Y(getTheAArch64Target());
-    RegisterEmitter<AArch64AsmEmitter> Z(getTheAArch64Target(), m);
-    RegisterTargetMachine<AArch64TargetMachine> A(getTheAArch64Target(), m);
+extern "C" void MAPLEInitializeAArch64TargetInfo(MemPool *m) {
+  RegisterTarget X(getTheAArch64Target(), "aarch64");
+  RegisterCGFUnc<AArch64CG> Y(getTheAArch64Target());
+  RegisterEmitter<AArch64AsmEmitter> Z(getTheAArch64Target(), m);
+  RegisterTargetMachine<AArch64TargetMachine> A(getTheAArch64Target(), m);
 }
 
-}
+} // namespace maplebe

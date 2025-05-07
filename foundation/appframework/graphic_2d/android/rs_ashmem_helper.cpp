@@ -17,87 +17,55 @@
 
 namespace OHOS {
 namespace Rosen {
-std::unique_ptr<AshmemAllocator> AshmemAllocator::CreateAshmemAllocator(size_t size, int mapType)
-{
-    return {};
+std::unique_ptr<AshmemAllocator>
+AshmemAllocator::CreateAshmemAllocator(size_t size, int mapType) {
+  return {};
 }
 
-std::unique_ptr<AshmemAllocator> AshmemAllocator::CreateAshmemAllocatorWithFd(int fd, size_t size, int mapType)
-{
-    return {};
+std::unique_ptr<AshmemAllocator>
+AshmemAllocator::CreateAshmemAllocatorWithFd(int fd, size_t size, int mapType) {
+  return {};
 }
 
-AshmemAllocator::AshmemAllocator(int fd, size_t size)
-    : fd_(fd), size_(size)
-{
+AshmemAllocator::AshmemAllocator(int fd, size_t size) : fd_(fd), size_(size) {}
+
+AshmemAllocator::~AshmemAllocator() {}
+
+bool AshmemAllocator::MapAshmem(int mapType) { return {}; }
+
+bool AshmemAllocator::WriteToAshmem(const void *data, size_t size) {
+  return {};
 }
 
-AshmemAllocator::~AshmemAllocator()
-{
-}
-
-bool AshmemAllocator::MapAshmem(int mapType)
-{
-    return {};
-}
-
-bool AshmemAllocator::WriteToAshmem(const void *data, size_t size)
-{
-    return {};
-}
-
-void* AshmemAllocator::CopyFromAshmem(size_t size)
-{
-    return {};
-}
+void *AshmemAllocator::CopyFromAshmem(size_t size) { return {}; }
 
 // the fd is only valid during the object lifetime
-int AshmemAllocator::GetFd() const
-{
-    return fd_;
-}
+int AshmemAllocator::GetFd() const { return fd_; }
 
-size_t AshmemAllocator::GetSize() const
-{
-    return size_;
-}
+size_t AshmemAllocator::GetSize() const { return size_; }
 
-void* AshmemAllocator::GetData() const
-{
-    return data_;
-}
+void *AshmemAllocator::GetData() const { return data_; }
 
-void AshmemAllocator::Dealloc(void* data)
-{
-}
+void AshmemAllocator::Dealloc(void *data) {}
 
-void* AshmemAllocator::Alloc(size_t size)
-{
-    return {};
-}
+void *AshmemAllocator::Alloc(size_t size) { return {}; }
 
-void* AshmemAllocator::Realloc(void* data, size_t newSize)
-{
-    return {};
-}
+void *AshmemAllocator::Realloc(void *data, size_t newSize) { return {}; }
 
 void RSAshmemHelper::CopyFileDescriptor(
-    MessageParcel* ashmemParcel, std::shared_ptr<MessageParcel>& dataParcel)
-{
+    MessageParcel *ashmemParcel, std::shared_ptr<MessageParcel> &dataParcel) {}
+
+void RSAshmemHelper::InjectFileDescriptor(
+    std::shared_ptr<MessageParcel> &dataParcel, MessageParcel *ashmemParcel) {}
+
+std::shared_ptr<MessageParcel>
+RSAshmemHelper::CreateAshmemParcel(std::shared_ptr<MessageParcel> &dataParcel) {
+  return {};
 }
 
-void RSAshmemHelper::InjectFileDescriptor(std::shared_ptr<MessageParcel>& dataParcel, MessageParcel* ashmemParcel)
-{
-}
-
-std::shared_ptr<MessageParcel> RSAshmemHelper::CreateAshmemParcel(std::shared_ptr<MessageParcel>& dataParcel)
-{
-    return {};
-}
-
-std::shared_ptr<MessageParcel> RSAshmemHelper::ParseFromAshmemParcel(MessageParcel* ashmemParcel)
-{
-    return {};
+std::shared_ptr<MessageParcel>
+RSAshmemHelper::ParseFromAshmemParcel(MessageParcel *ashmemParcel) {
+  return {};
 }
 } // namespace Rosen
 } // namespace OHOS

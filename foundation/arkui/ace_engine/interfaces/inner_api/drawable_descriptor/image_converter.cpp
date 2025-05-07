@@ -59,8 +59,7 @@ SkAlphaType ImageConverter::AlphaTypeToSkAlphaType(Media::AlphaType alphaType)
     }
 }
 
-std::shared_ptr<SkBitmap> ImageConverter::PixelMapToBitmap(
-    const std::shared_ptr<Media::PixelMap>& pixelMap)
+std::shared_ptr<SkBitmap> ImageConverter::PixelMapToBitmap(const std::shared_ptr<Media::PixelMap>& pixelMap)
 {
     auto data = pixelMap->GetPixels();
     SkBitmap bitmap;
@@ -78,8 +77,8 @@ std::shared_ptr<Media::PixelMap> ImageConverter::BitmapToPixelMap(
     auto data = bitMap->getPixels();
     opts.size.width = static_cast<int32_t>(bitMap->width());
     opts.size.height = static_cast<int32_t>(bitMap->height());
-    auto pixelMap = Media::PixelMap::Create(reinterpret_cast<uint32_t*>(data),
-        opts.size.width * opts.size.height, opts);
+    auto pixelMap =
+        Media::PixelMap::Create(reinterpret_cast<uint32_t*>(data), opts.size.width * opts.size.height, opts);
     return pixelMap;
 }
 #else

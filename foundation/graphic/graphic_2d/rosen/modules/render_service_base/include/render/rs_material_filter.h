@@ -20,35 +20,34 @@
 #endif
 
 #include "common/rs_color.h"
-#include "render/rs_hps_blur.h"
-#include "render/rs_skia_filter.h"
-#include "render/rs_kawase_blur.h"
-
-#include "effect/color_filter.h"
 #include "draw/color.h"
+#include "effect/color_filter.h"
 #include "effect/color_matrix.h"
 #include "effect/image_filter.h"
+#include "render/rs_hps_blur.h"
+#include "render/rs_kawase_blur.h"
+#include "render/rs_skia_filter.h"
 
 namespace OHOS {
 namespace Rosen {
 enum MATERIAL_BLUR_STYLE : int {
     // card blur style
-    STYLE_CARD_THIN_LIGHT  = 1,
-    STYLE_CARD_LIGHT       = 2,
+    STYLE_CARD_THIN_LIGHT = 1,
+    STYLE_CARD_LIGHT = 2,
     STYLE_CARD_THICK_LIGHT = 3,
-    STYLE_CARD_THIN_DARK   = 4,
-    STYLE_CARD_DARK        = 5,
-    STYLE_CARD_THICK_DARK  = 6,
+    STYLE_CARD_THIN_DARK = 4,
+    STYLE_CARD_DARK = 5,
+    STYLE_CARD_THICK_DARK = 6,
 
     // background blur style
-    STYLE_BACKGROUND_SMALL_LIGHT  = 101,
+    STYLE_BACKGROUND_SMALL_LIGHT = 101,
     STYLE_BACKGROUND_MEDIUM_LIGHT = 102,
-    STYLE_BACKGROUND_LARGE_LIGHT  = 103,
+    STYLE_BACKGROUND_LARGE_LIGHT = 103,
     STYLE_BACKGROUND_XLARGE_LIGHT = 104,
-    STYLE_BACKGROUND_SMALL_DARK   = 105,
-    STYLE_BACKGROUND_MEDIUM_DARK  = 106,
-    STYLE_BACKGROUND_LARGE_DARK   = 107,
-    STYLE_BACKGROUND_XLARGE_DARK  = 108
+    STYLE_BACKGROUND_SMALL_DARK = 105,
+    STYLE_BACKGROUND_MEDIUM_DARK = 106,
+    STYLE_BACKGROUND_LARGE_DARK = 107,
+    STYLE_BACKGROUND_XLARGE_DARK = 108
 };
 // material blur style params
 struct MaterialParam {
@@ -77,8 +76,8 @@ public:
     std::shared_ptr<RSFilter> Sub(const std::shared_ptr<RSFilter>& rhs) override;
     std::shared_ptr<RSFilter> Multiply(float rhs) override;
     std::shared_ptr<RSFilter> Negate() override;
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const override;
+    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const Drawing::Rect& src,
+        const Drawing::Rect& dst) const override;
     float GetRadius() const;
     float GetSaturation() const;
     float GetBrightness() const;

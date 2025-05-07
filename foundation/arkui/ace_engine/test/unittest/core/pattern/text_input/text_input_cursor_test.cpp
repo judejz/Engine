@@ -489,8 +489,8 @@ HWTEST_F(TextInputCursorTest, OnTextChangedListenerCaretPosition008, TestSize.Le
     };
     auto onCopy = [expectStr](const std::string& str) { EXPECT_EQ(expectStr, str); };
     auto onPaste = [expectStr](const std::string& str) { EXPECT_EQ(expectStr, str); };
-    auto onPasteWithEvent = [expectStr](const std::string& str, NG::TextCommonEvent& event) {
-        EXPECT_EQ(expectStr, str); };
+    auto onPasteWithEvent = [expectStr](
+                                const std::string& str, NG::TextCommonEvent& event) { EXPECT_EQ(expectStr, str); };
     CreateTextField(DEFAULT_TEXT, DEFAULT_PLACE_HOLDER, [&](TextFieldModel& model) -> void {
         model.SetOnCopy(onCopy);
         model.SetOnPaste(onPaste);
@@ -1210,7 +1210,7 @@ HWTEST_F(TextInputCursorTest, SetPreviewTextOperation001, TestSize.Level1)
  */
 HWTEST_F(TextInputCursorTest, SetPreviewTextOperation002, TestSize.Level1)
 {
-        /**
+    /**
      * @tc.steps: Create Text filed node with default text and placeholder
      */
     CreateTextField(DEFAULT_TEXT);
@@ -1482,9 +1482,7 @@ HWTEST_F(TextInputCursorTest, TextInputLineBreakStrategy001, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set lineBreakStrategy GREEDY
@@ -1515,11 +1513,9 @@ HWTEST_F(TextInputCursorTest, OnFocusNodeChange_001, TestSize.Level0)
      */
     CreateTextField();
     auto textFieldNode_1 = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(),
-        []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
     auto textFieldNode_2 = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(),
-        []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
+        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
     textFieldNode_1->SetParent(frameNode_);
     textFieldNode_2->SetParent(frameNode_);
 

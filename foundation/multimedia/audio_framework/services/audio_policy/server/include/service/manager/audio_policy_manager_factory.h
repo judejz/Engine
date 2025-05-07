@@ -16,17 +16,16 @@
 #ifndef ST_AUDIO_POLICY_MANAGER_FACTORY_H
 #define ST_AUDIO_POLICY_MANAGER_FACTORY_H
 
-#include <memory>
 #include "audio_adapter_manager.h"
+#include <memory>
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioPolicyManagerFactory {
 public:
-    static IAudioPolicyInterface& GetAudioPolicyManager(void)
-    {
-        return AudioAdapterManager::GetInstance();
-    }
+  static IAudioPolicyInterface &GetAudioPolicyManager(void) {
+    return AudioAdapterManager::GetInstance();
+  }
 };
 } // namespace AudioStandard
 } // namespace OHOS

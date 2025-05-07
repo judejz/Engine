@@ -33,7 +33,7 @@ int32_t NetFactoryResetCallbackStub::OnNetFactoryReset()
 }
 
 int32_t NetFactoryResetCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+                                                     MessageOption &option)
 {
     NETMGR_LOG_D("Stub call start, code:[%{public}d]", code);
     std::u16string myDescripter = NetFactoryResetCallbackStub::GetDescriptor();

@@ -15,44 +15,39 @@
 
 #include "tsParenthesizedType.h"
 
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void TSParenthesizedType::Iterate(const NodeTraverser &cb) const
-{
-    cb(type_);
+void TSParenthesizedType::Iterate(const NodeTraverser &cb) const { cb(type_); }
+
+void TSParenthesizedType::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSParenthesizedType"}, {"typeAnnotation", type_}});
 }
 
-void TSParenthesizedType::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSParenthesizedType"}, {"typeAnnotation", type_}});
+void TSParenthesizedType::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
+
+checker::Type *TSParenthesizedType::Check(checker::Checker *checker) const {
+  type_->Check(checker);
+  return nullptr;
 }
 
-void TSParenthesizedType::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+checker::Type *TSParenthesizedType::GetType(checker::Checker *checker) const {
+  auto found = checker->NodeCache().find(this);
+  if (found != checker->NodeCache().end()) {
+    return found->second;
+  }
 
-checker::Type *TSParenthesizedType::Check(checker::Checker *checker) const
-{
-    type_->Check(checker);
-    return nullptr;
+  checker::Type *type = type_->AsTypeNode()->GetType(checker);
+  checker->NodeCache().insert({this, type});
+  return type;
 }
 
-checker::Type *TSParenthesizedType::GetType(checker::Checker *checker) const
-{
-    auto found = checker->NodeCache().find(this);
-    if (found != checker->NodeCache().end()) {
-        return found->second;
-    }
-
-    checker::Type *type = type_->AsTypeNode()->GetType(checker);
-    checker->NodeCache().insert({this, type});
-    return type;
+void TSParenthesizedType::UpdateSelf(const NodeUpdater &cb,
+                                     [[maybe_unused]] binder::Binder *binder) {
+  type_ = std::get<ir::AstNode *>(cb(type_))->AsExpression();
 }
 
-void TSParenthesizedType::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    type_ = std::get<ir::AstNode *>(cb(type_))->AsExpression();
-}
-
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

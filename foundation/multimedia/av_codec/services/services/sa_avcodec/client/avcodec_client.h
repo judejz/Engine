@@ -15,9 +15,9 @@
 #ifndef AVCODEC_CLIENT_H
 #define AVCODEC_CLIENT_H
 
-#include "i_avcodec_service.h"
 #include "avcodec_death_recipient.h"
 #include "avcodec_listener_stub.h"
+#include "i_avcodec_service.h"
 #include "i_standard_avcodec_service.h"
 
 #ifdef SUPPORT_CODEC
@@ -34,37 +34,40 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AVCodecClient : public IAVCodecService, public NoCopyable {
 public:
-    AVCodecClient() noexcept;
-    ~AVCodecClient();
+  AVCodecClient() noexcept;
+  ~AVCodecClient();
 
 #ifdef SUPPORT_CODEC
-    int32_t CreateCodecService(std::shared_ptr<ICodecService> &codecClient) override;
-    int32_t DestroyCodecService(std::shared_ptr<ICodecService> codecClient) override;
+  int32_t
+  CreateCodecService(std::shared_ptr<ICodecService> &codecClient) override;
+  int32_t
+  DestroyCodecService(std::shared_ptr<ICodecService> codecClient) override;
 #endif
 
 #ifdef SUPPORT_CODECLIST
-    std::shared_ptr<ICodecListService> CreateCodecListService() override;
-    int32_t DestroyCodecListService(std::shared_ptr<ICodecListService> codecListClient) override;
+  std::shared_ptr<ICodecListService> CreateCodecListService() override;
+  int32_t DestroyCodecListService(
+      std::shared_ptr<ICodecListService> codecListClient) override;
 #endif
 
 private:
-    sptr<IStandardAVCodecService> GetAVCodecProxy();
-    bool IsAlived();
-    static void AVCodecServerDied(pid_t pid);
-    void DoAVCodecServerDied();
+  sptr<IStandardAVCodecService> GetAVCodecProxy();
+  bool IsAlived();
+  static void AVCodecServerDied(pid_t pid);
+  void DoAVCodecServerDied();
 
-    sptr<IStandardAVCodecService> avCodecProxy_ = nullptr;
-    sptr<AVCodecListenerStub> listenerStub_ = nullptr;
-    sptr<AVCodecDeathRecipient> deathRecipient_ = nullptr;
+  sptr<IStandardAVCodecService> avCodecProxy_ = nullptr;
+  sptr<AVCodecListenerStub> listenerStub_ = nullptr;
+  sptr<AVCodecDeathRecipient> deathRecipient_ = nullptr;
 
 #ifdef SUPPORT_CODEC
-    std::list<std::shared_ptr<ICodecService>> codecClientList_;
+  std::list<std::shared_ptr<ICodecService>> codecClientList_;
 #endif
 #ifdef SUPPORT_CODECLIST
-    std::list<std::shared_ptr<ICodecListService>> codecListClientList_;
+  std::list<std::shared_ptr<ICodecListService>> codecListClientList_;
 #endif
 
-    std::mutex mutex_;
+  std::mutex mutex_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

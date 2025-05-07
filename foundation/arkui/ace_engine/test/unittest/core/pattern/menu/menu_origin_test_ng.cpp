@@ -14,12 +14,12 @@
  */
 
 #include <type_traits>
+
 #include "gtest/gtest.h"
 
 #define private public
 #define protected public
 
-#include "base/memory/ace_type.h"
 #include "test/mock/base/mock_pixel_map.h"
 #include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/common/mock_theme_manager.h"
@@ -28,6 +28,7 @@
 #include "test/mock/core/rosen/mock_canvas.h"
 #include "test/mock/core/rosen/testing_canvas.h"
 
+#include "base/memory/ace_type.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/layout/grid_system_manager.h"
 #include "core/components/common/properties/shadow_config.h"
@@ -99,11 +100,11 @@ constexpr int NODEID = 1;
 const SizeF FULL_SCREEN_SIZE(FULL_SCREEN_WIDTH, FULL_SCREEN_HEIGHT);
 const Dimension CONTAINER_OUTER_RADIUS = 16.0_vp;
 constexpr double DIP_SCALE = 1.5;
-const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
-const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" },
-    { "", "icon3" }, { "", "" } };
-const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" },
-    { "", "" }, { "", "icon4_new" } };
+const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
+const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" }, { "", "icon3" },
+    { "", "" } };
+const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" }, { "", "" },
+    { "", "icon4_new" } };
 const V2::ItemDivider ITEM_DIVIDER = { Dimension(5.f), Dimension(10), Dimension(20), Color(0x000000) };
 } // namespace
 class MenuTestNg : public testing::Test {
@@ -1549,8 +1550,8 @@ HWTEST_F(MenuTestNg, MenuPatternTestNg0100, TestSize.Level1)
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
     RefPtr<MenuTheme> menuTheme = AceType::MakeRefPtr<MenuTheme>();
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(menuTheme));
-    auto menuNode = FrameNode::CreateFrameNode(V2::MENU_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<MenuPattern>(TARGET_ID, "", TYPE));
+    auto menuNode = FrameNode::CreateFrameNode(V2::MENU_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+        AceType::MakeRefPtr<MenuPattern>(TARGET_ID, "", TYPE));
     ASSERT_NE(menuNode, nullptr);
     auto menuWrapperNode = FrameNode::CreateFrameNode(V2::MENU_WRAPPER_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<MenuWrapperPattern>(1));
@@ -2341,8 +2342,8 @@ HWTEST_F(MenuTestNg, MenuViewTestNg001, TestSize.Level1)
     RefPtr<MenuTheme> menuTheme = AceType::MakeRefPtr<MenuTheme>();
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(menuTheme));
 
-    auto menuNode = FrameNode::CreateFrameNode(V2::MENU_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<MenuPattern>(TARGET_ID, "", TYPE));
+    auto menuNode = FrameNode::CreateFrameNode(V2::MENU_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+        AceType::MakeRefPtr<MenuPattern>(TARGET_ID, "", TYPE));
     ASSERT_NE(menuNode, nullptr);
 
     menuTheme->bgBlurEffectEnable_ = 0;

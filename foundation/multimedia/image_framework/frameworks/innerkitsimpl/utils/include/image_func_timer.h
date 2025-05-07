@@ -22,12 +22,13 @@ namespace OHOS {
 namespace Media {
 class ImageFuncTimer {
 public:
-    explicit ImageFuncTimer(const std::string &desc);
-    explicit ImageFuncTimer(const char *fmt, ...);
-    ~ImageFuncTimer();
+  explicit ImageFuncTimer(const std::string &desc);
+  explicit ImageFuncTimer(const char *fmt, ...);
+  ~ImageFuncTimer();
+
 private:
-    std::string desc_;
-    uint64_t startTime_;
+  std::string desc_;
+  uint64_t startTime_;
 };
 } // namespace Media
 } // namespace OHOS

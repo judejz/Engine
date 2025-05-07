@@ -21,57 +21,59 @@
 namespace panda::ecmascript {
 class JSWeakMap : public JSObject {
 public:
-    static JSWeakMap *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsJSWeakMap());
-        return static_cast<JSWeakMap *>(object);
-    }
+  static JSWeakMap *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsJSWeakMap());
+    return static_cast<JSWeakMap *>(object);
+  }
 
-    static bool Delete(JSThread *thread, const JSHandle<JSWeakMap> &map, const JSHandle<JSTaggedValue> &key);
+  static bool Delete(JSThread *thread, const JSHandle<JSWeakMap> &map,
+                     const JSHandle<JSTaggedValue> &key);
 
-    static void Set(JSThread *thread, const JSHandle<JSWeakMap> &map, const JSHandle<JSTaggedValue> &key,
-                    const JSHandle<JSTaggedValue> &value);
+  static void Set(JSThread *thread, const JSHandle<JSWeakMap> &map,
+                  const JSHandle<JSTaggedValue> &key,
+                  const JSHandle<JSTaggedValue> &value);
 
-    bool Has(JSThread *thread, JSTaggedValue key) const;
+  bool Has(JSThread *thread, JSTaggedValue key) const;
 
-    JSTaggedValue Get(JSThread *thread, JSTaggedValue key) const;
+  JSTaggedValue Get(JSThread *thread, JSTaggedValue key) const;
 
-    int GetSize() const;
+  int GetSize() const;
 
-    JSTaggedValue GetKey(int entry) const;
+  JSTaggedValue GetKey(int entry) const;
 
-    JSTaggedValue GetValue(int entry) const;
+  JSTaggedValue GetValue(int entry) const;
 
-    static constexpr size_t LINKED_MAP_OFFSET = JSObject::SIZE;
-    ACCESSORS(LinkedMap, LINKED_MAP_OFFSET, SIZE)
+  static constexpr size_t LINKED_MAP_OFFSET = JSObject::SIZE;
+  ACCESSORS(LinkedMap, LINKED_MAP_OFFSET, SIZE)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LINKED_MAP_OFFSET, SIZE)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LINKED_MAP_OFFSET, SIZE)
+  DECL_DUMP()
 };
 
 class JSWeakSet : public JSObject {
 public:
-    static JSWeakSet *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsJSWeakSet());
-        return static_cast<JSWeakSet *>(object);
-    }
-    static bool Delete(JSThread *thread, const JSHandle<JSWeakSet> &set, const JSHandle<JSTaggedValue> &value);
+  static JSWeakSet *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsJSWeakSet());
+    return static_cast<JSWeakSet *>(object);
+  }
+  static bool Delete(JSThread *thread, const JSHandle<JSWeakSet> &set,
+                     const JSHandle<JSTaggedValue> &value);
 
-    static void Add(JSThread *thread, const JSHandle<JSWeakSet> &set, const JSHandle<JSTaggedValue> &value);
+  static void Add(JSThread *thread, const JSHandle<JSWeakSet> &set,
+                  const JSHandle<JSTaggedValue> &value);
 
-    bool Has(JSThread *thread, JSTaggedValue value) const;
+  bool Has(JSThread *thread, JSTaggedValue value) const;
 
-    int GetSize() const;
+  int GetSize() const;
 
-    JSTaggedValue GetValue(int entry) const;
+  JSTaggedValue GetValue(int entry) const;
 
-    static constexpr size_t LINKED_SET_OFFSET = JSObject::SIZE;
-    ACCESSORS(LinkedSet, LINKED_SET_OFFSET, SIZE)
+  static constexpr size_t LINKED_SET_OFFSET = JSObject::SIZE;
+  ACCESSORS(LinkedSet, LINKED_SET_OFFSET, SIZE)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LINKED_SET_OFFSET, SIZE)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LINKED_SET_OFFSET, SIZE)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JS_WEAK_CONTAINER_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JS_WEAK_CONTAINER_H

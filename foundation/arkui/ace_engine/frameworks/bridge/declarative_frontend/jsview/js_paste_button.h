@@ -29,8 +29,7 @@ namespace OHOS::Ace::Framework {
 class JsPasteButtonClickFunction : public JsFunction {
     DECLARE_ACE_TYPE(JsPasteButtonClickFunction, JsFunction)
 public:
-    explicit JsPasteButtonClickFunction(const JSRef<JSFunc>& jsFunction) :
-        JsFunction(JSRef<JSObject>(), jsFunction) {}
+    explicit JsPasteButtonClickFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
 
     ~JsPasteButtonClickFunction() override {};
     void Execute() override
@@ -44,8 +43,8 @@ public:
 class JSPasteButton : public JSViewAbstract, public JSInteractableView {
 public:
     static void JSBind(BindingTarget globalObj);
-    static bool ParseComponentStyle(const JSCallbackInfo& info, PasteButtonPasteDescription& text,
-        PasteButtonIconStyle& icon, int32_t& bg);
+    static bool ParseComponentStyle(
+        const JSCallbackInfo& info, PasteButtonPasteDescription& text, PasteButtonIconStyle& icon, int32_t& bg);
     static void Create(const JSCallbackInfo& info);
     static void JsOnClick(const JSCallbackInfo& info);
 };

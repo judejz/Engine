@@ -65,7 +65,7 @@ static napi_value ConfigurationExport(napi_env env, napi_value exports)
         DECLARE_NAPI_FUNCTION("getLocale", JSConfigurationGetLocale),
     };
     NAPI_CALL(env, napi_define_properties(
-        env, exports, sizeof(configurationDesc) / sizeof(configurationDesc[0]), configurationDesc));
+                       env, exports, sizeof(configurationDesc) / sizeof(configurationDesc[0]), configurationDesc));
     return exports;
 }
 

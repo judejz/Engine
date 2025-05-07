@@ -18,100 +18,93 @@
 #include "agent/debugger_impl.h"
 
 namespace panda::ecmascript::tooling {
-void JSPtHooks::DebuggerStmt([[maybe_unused]] const JSPtLocation &location)
-{
-    LOG_DEBUGGER(VERBOSE) << "JSPHooks: Debugger Statement";
-    [[maybe_unused]] LocalScope scope(debugger_->vm_);
-    debugger_->NotifyPaused({}, DEBUGGERSTMT);
+void JSPtHooks::DebuggerStmt([[maybe_unused]] const JSPtLocation &location) {
+  LOG_DEBUGGER(VERBOSE) << "JSPHooks: Debugger Statement";
+  [[maybe_unused]] LocalScope scope(debugger_->vm_);
+  debugger_->NotifyPaused({}, DEBUGGERSTMT);
 }
 
-void JSPtHooks::Breakpoint(const JSPtLocation &location)
-{
-    LOG_DEBUGGER(VERBOSE) << "JSPtHooks: Breakpoint => " << location.GetMethodId() << ": "
-                         << location.GetBytecodeOffset();
+void JSPtHooks::Breakpoint(const JSPtLocation &location) {
+  LOG_DEBUGGER(VERBOSE) << "JSPtHooks: Breakpoint => " << location.GetMethodId()
+                        << ": " << location.GetBytecodeOffset();
 
-    [[maybe_unused]] LocalScope scope(debugger_->vm_);
-    debugger_->NotifyPaused(location, OTHER);
+  [[maybe_unused]] LocalScope scope(debugger_->vm_);
+  debugger_->NotifyPaused(location, OTHER);
 }
 
-void JSPtHooks::Exception([[maybe_unused]] const JSPtLocation &location)
-{
-    LOG_DEBUGGER(VERBOSE) << "JSPtHooks: Exception";
-    [[maybe_unused]] LocalScope scope(debugger_->vm_);
+void JSPtHooks::Exception([[maybe_unused]] const JSPtLocation &location) {
+  LOG_DEBUGGER(VERBOSE) << "JSPtHooks: Exception";
+  [[maybe_unused]] LocalScope scope(debugger_->vm_);
 
-    debugger_->NotifyPaused({}, EXCEPTION);
+  debugger_->NotifyPaused({}, EXCEPTION);
 }
 
-bool JSPtHooks::SingleStep(const JSPtLocation &location)
-{
-    LOG_DEBUGGER(VERBOSE) << "JSPtHooks: SingleStep => " << location.GetBytecodeOffset();
+bool JSPtHooks::SingleStep(const JSPtLocation &location) {
+  LOG_DEBUGGER(VERBOSE) << "JSPtHooks: SingleStep => "
+                        << location.GetBytecodeOffset();
 
-    [[maybe_unused]] LocalScope scope(debugger_->vm_);
-    if (UNLIKELY(firstTime_)) {
-        firstTime_ = false;
+  [[maybe_unused]] LocalScope scope(debugger_->vm_);
+  if (UNLIKELY(firstTime_)) {
+    firstTime_ = false;
 
-        debugger_->NotifyPaused({}, BREAK_ON_START);
-        return false;
-    }
-
-    // pause or step complete
-    if (debugger_->NotifySingleStep(location)) {
-        debugger_->NotifyPaused({}, OTHER);
-        return true;
-    }
-
-    // temporary "safepoint" to handle possible protocol command
-    debugger_->NotifyHandleProtocolCommand();
-
+    debugger_->NotifyPaused({}, BREAK_ON_START);
     return false;
+  }
+
+  // pause or step complete
+  if (debugger_->NotifySingleStep(location)) {
+    debugger_->NotifyPaused({}, OTHER);
+    return true;
+  }
+
+  // temporary "safepoint" to handle possible protocol command
+  debugger_->NotifyHandleProtocolCommand();
+
+  return false;
 }
 
-bool JSPtHooks::NativeOut()
-{
-    [[maybe_unused]] LocalScope scope(debugger_->vm_);
-    if (debugger_->NotifyNativeOut()) {
-        debugger_->NotifyPaused({}, NATIVE_OUT);
-        return true;
-    }
+bool JSPtHooks::NativeOut() {
+  [[maybe_unused]] LocalScope scope(debugger_->vm_);
+  if (debugger_->NotifyNativeOut()) {
+    debugger_->NotifyPaused({}, NATIVE_OUT);
+    return true;
+  }
 
-    return false;
+  return false;
 }
 
-void JSPtHooks::LoadModule(std::string_view pandaFileName, std::string_view entryPoint)
-{
-    LOG_DEBUGGER(VERBOSE) << "JSPtHooks: LoadModule: " << pandaFileName;
+void JSPtHooks::LoadModule(std::string_view pandaFileName,
+                           std::string_view entryPoint) {
+  LOG_DEBUGGER(VERBOSE) << "JSPtHooks: LoadModule: " << pandaFileName;
 
-    [[maybe_unused]] LocalScope scope(debugger_->vm_);
+  [[maybe_unused]] LocalScope scope(debugger_->vm_);
 
-    if (debugger_->NotifyScriptParsed(pandaFileName.data(), entryPoint)) {
-        firstTime_ = true;
-    }
+  if (debugger_->NotifyScriptParsed(pandaFileName.data(), entryPoint)) {
+    firstTime_ = true;
+  }
 }
 
-void JSPtHooks::NativeCalling(const void *nativeAddress)
-{
-    LOG_DEBUGGER(VERBOSE) << "JSPtHooks: NativeCalling, addr = " << nativeAddress;
+void JSPtHooks::NativeCalling(const void *nativeAddress) {
+  LOG_DEBUGGER(VERBOSE) << "JSPtHooks: NativeCalling, addr = " << nativeAddress;
 
-    [[maybe_unused]] LocalScope scope(debugger_->vm_);
+  [[maybe_unused]] LocalScope scope(debugger_->vm_);
 
-    debugger_->NotifyNativeCalling(nativeAddress);
+  debugger_->NotifyNativeCalling(nativeAddress);
 }
 
-void JSPtHooks::NativeReturn(const void *nativeAddress)
-{
-    [[maybe_unused]] LocalScope scope(debugger_->vm_);
+void JSPtHooks::NativeReturn(const void *nativeAddress) {
+  [[maybe_unused]] LocalScope scope(debugger_->vm_);
 
-    debugger_->NotifyNativeReturn(nativeAddress);
+  debugger_->NotifyNativeReturn(nativeAddress);
 }
 
-void JSPtHooks::SendableMethodEntry(JSHandle<Method> method)
-{
-    LOG_DEBUGGER(VERBOSE) << "JSPtHooks: MethodEntry";
+void JSPtHooks::SendableMethodEntry(JSHandle<Method> method) {
+  LOG_DEBUGGER(VERBOSE) << "JSPtHooks: MethodEntry";
 
-    [[maybe_unused]] LocalScope scope(debugger_->vm_);
+  [[maybe_unused]] LocalScope scope(debugger_->vm_);
 
-    if (debugger_->SendableMethodEntry(method)) {
-        firstTime_ = true;
-    };
+  if (debugger_->SendableMethodEntry(method)) {
+    firstTime_ = true;
+  };
 }
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling

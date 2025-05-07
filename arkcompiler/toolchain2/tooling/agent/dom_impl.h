@@ -25,33 +25,30 @@
 namespace panda::ecmascript::tooling {
 class DomImpl final {
 public:
-    DomImpl() = default;
-    ~DomImpl() = default;
+  DomImpl() = default;
+  ~DomImpl() = default;
 
-    class DispatcherImpl final : public DispatcherBase {
-    public:
-        DispatcherImpl(ProtocolChannel *channel, std::unique_ptr<DomImpl> dom)
-            : DispatcherBase(channel), dom_(std::move(dom)) {}
-        ~DispatcherImpl() override = default;
-        void Disable(const DispatchRequest &request);
-        void Dispatch(const DispatchRequest &request) override;
+  class DispatcherImpl final : public DispatcherBase {
+  public:
+    DispatcherImpl(ProtocolChannel *channel, std::unique_ptr<DomImpl> dom)
+        : DispatcherBase(channel), dom_(std::move(dom)) {}
+    ~DispatcherImpl() override = default;
+    void Disable(const DispatchRequest &request);
+    void Dispatch(const DispatchRequest &request) override;
 
-        enum class Method {
-            DISABLE,
-            UNKNOWN
-        };
-        Method GetMethodEnum(const std::string& method);
+    enum class Method { DISABLE, UNKNOWN };
+    Method GetMethodEnum(const std::string &method);
 
-    private:
-        NO_COPY_SEMANTIC(DispatcherImpl);
-        NO_MOVE_SEMANTIC(DispatcherImpl);
+  private:
+    NO_COPY_SEMANTIC(DispatcherImpl);
+    NO_MOVE_SEMANTIC(DispatcherImpl);
 
-        std::unique_ptr<DomImpl> dom_ {};
-    };
+    std::unique_ptr<DomImpl> dom_{};
+  };
 
 private:
-    NO_COPY_SEMANTIC(DomImpl);
-    NO_MOVE_SEMANTIC(DomImpl);
+  NO_COPY_SEMANTIC(DomImpl);
+  NO_MOVE_SEMANTIC(DomImpl);
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 #endif

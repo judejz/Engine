@@ -22,29 +22,28 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void JSValueRefIsNativePointerValueFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (data == nullptr || size <= 0) {
-            std::cout << "illegal input!";
-            return;
-        }
-        NativePointerCallback callBack = nullptr;
-        Local<NativePointerRef> res = NativePointerRef::New(vm, (void *)(data + size), callBack, (void *)data);
-        res->IsNativePointer(vm);
+void JSValueRefIsNativePointerValueFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (data == nullptr || size <= 0) {
+      std::cout << "illegal input!";
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
+    NativePointerCallback callBack = nullptr;
+    Local<NativePointerRef> res = NativePointerRef::New(
+        vm, (void *)(data + size), callBack, (void *)data);
+    res->IsNativePointer(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefIsNativePointerValueFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefIsNativePointerValueFuzzTest(data, size);
+  return 0;
 }

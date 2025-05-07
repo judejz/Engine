@@ -27,11 +27,7 @@ static constexpr int64_t MS_TO_NS = 1000000;
 static constexpr int64_t SECOND_TO_MS = 1000;
 static constexpr int32_t MAX_FRAME_TIME_FRACTION = 120;
 
-enum class RotationMode {
-    ROTATE_NONE,
-    ROTATE_AUTO,
-    ROTATE_AUTO_REVERSE
-};
+enum class RotationMode { ROTATE_NONE, ROTATE_AUTO, ROTATE_AUTO_REVERSE };
 
 enum class RSInteractiveAnimationPosition : uint8_t {
     START,

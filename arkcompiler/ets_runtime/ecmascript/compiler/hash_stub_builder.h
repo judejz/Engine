@@ -23,19 +23,19 @@
 namespace panda::ecmascript::kungfu {
 class HashStubBuilder : public StubBuilder {
 public:
-    explicit HashStubBuilder(StubBuilder *parent, GateRef glue)
-        : StubBuilder(parent), glue_(glue) {}
-    ~HashStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(HashStubBuilder);
-    NO_COPY_SEMANTIC(HashStubBuilder);
-    void GenerateCircuit() override {}
+  explicit HashStubBuilder(StubBuilder *parent, GateRef glue)
+      : StubBuilder(parent), glue_(glue) {}
+  ~HashStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(HashStubBuilder);
+  NO_COPY_SEMANTIC(HashStubBuilder);
+  void GenerateCircuit() override {}
 
-    GateRef GetHash(GateRef key);
-    
+  GateRef GetHash(GateRef key);
+
 private:
-    void CalcHashcodeForNumber(GateRef key, Variable *res, Label *exit);
+  void CalcHashcodeForNumber(GateRef key, Variable *res, Label *exit);
 
-    GateRef glue_;
+  GateRef glue_;
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_HASH_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_HASH_STUB_BUILDER_H

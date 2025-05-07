@@ -22,24 +22,22 @@
 #include "ecmascript/marker_cell.h"
 
 namespace panda::ecmascript {
-#define DETECTOR_DEFINITION(type, name, index)                                  \
-    inline void PropertyDetector::Invalidate##name(JSHandle<GlobalEnv> env)     \
-    {                                                                           \
-        ASSERT(Is##name##Valid(env));                                           \
-        JSTaggedValue value = env->GetTagged##name();                           \
-        MarkerCell *cell = MarkerCell::Cast(value.GetTaggedObject());           \
-        cell->InvalidatePropertyDetector();                                     \
-    }                                                                           \
-                                                                                \
-    inline bool PropertyDetector::Is##name##Valid(JSHandle<GlobalEnv> env)      \
-    {                                                                           \
-        JSTaggedValue value = env->GetTagged##name();                           \
-        MarkerCell *cell = MarkerCell::Cast(value.GetTaggedObject());           \
-        return !cell->GetIsDetectorInvalid();                                   \
-    }
+#define DETECTOR_DEFINITION(type, name, index)                                 \
+  inline void PropertyDetector::Invalidate##name(JSHandle<GlobalEnv> env) {    \
+    ASSERT(Is##name##Valid(env));                                              \
+    JSTaggedValue value = env->GetTagged##name();                              \
+    MarkerCell *cell = MarkerCell::Cast(value.GetTaggedObject());              \
+    cell->InvalidatePropertyDetector();                                        \
+  }                                                                            \
+                                                                               \
+  inline bool PropertyDetector::Is##name##Valid(JSHandle<GlobalEnv> env) {     \
+    JSTaggedValue value = env->GetTagged##name();                              \
+    MarkerCell *cell = MarkerCell::Cast(value.GetTaggedObject());              \
+    return !cell->GetIsDetectorInvalid();                                      \
+  }
 GLOBAL_ENV_DETECTOR_FIELDS(DETECTOR_DEFINITION)
 #undef DETECTOR_DEFINITION
 
 } // namespace panda::ecmascript
 
-#endif  // PROPERTY_DETECTOR_INL_H
+#endif // PROPERTY_DETECTOR_INL_H

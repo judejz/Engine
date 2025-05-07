@@ -18,13 +18,14 @@
 #include "ability.h"
 #include "ability_context_impl.h"
 #include "ability_info.h"
-#include "base/log/ace_trace.h"
 #include "bundle_container.h"
 #include "cj_ability_stage.h"
 #include "context.h"
 #include "hilog.h"
 #include "js_ability_stage.h"
 #include "runtime.h"
+
+#include "base/log/ace_trace.h"
 
 using namespace OHOS::AppExecFwk;
 namespace OHOS {
@@ -43,7 +44,7 @@ std::shared_ptr<AbilityStage> AbilityStage::Create(
     switch (runtime->GetLanguage()) {
         case Runtime::Language::JS:
             return JsAbilityStage::Create(runtime, hapModuleInfo);
-        
+
         case Runtime::Language::CJ:
             return CJAbilityStage::Create(runtime, hapModuleInfo);
 

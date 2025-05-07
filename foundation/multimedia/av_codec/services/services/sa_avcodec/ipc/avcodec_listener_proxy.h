@@ -15,19 +15,20 @@
 #ifndef AVCODEC_LISTENER_PROXY_H
 #define AVCODEC_LISTENER_PROXY_H
 
-#include "i_standard_avcodec_listener.h"
 #include "avcodec_death_recipient.h"
+#include "i_standard_avcodec_listener.h"
 #include "nocopyable.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
-class AVCodecListenerProxy : public IRemoteProxy<IStandardAVCodecListener>, public NoCopyable {
+class AVCodecListenerProxy : public IRemoteProxy<IStandardAVCodecListener>,
+                             public NoCopyable {
 public:
-    explicit AVCodecListenerProxy(const sptr<IRemoteObject> &impl);
-    virtual ~AVCodecListenerProxy();
+  explicit AVCodecListenerProxy(const sptr<IRemoteObject> &impl);
+  virtual ~AVCodecListenerProxy();
 
 private:
-    static inline BrokerDelegator<AVCodecListenerProxy> delegator_;
+  static inline BrokerDelegator<AVCodecListenerProxy> delegator_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

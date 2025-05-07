@@ -16,10 +16,10 @@
 #ifndef ARKCOMPILER_TOOLCHAIN_CONNECT_SERVER_CONNECT_INSPECTOR_H
 #define ARKCOMPILER_TOOLCHAIN_CONNECT_SERVER_CONNECT_INSPECTOR_H
 
+#include "connect_server.h"
 #include <queue>
 #include <string>
 #include <unordered_map>
-#include "connect_server.h"
 
 namespace OHOS::ArkCompiler::Toolchain {
 #ifdef __cplusplus
@@ -29,35 +29,38 @@ extern "C" {
 #endif /* End of #ifdef __cplusplus */
 
 // old process.
-void StartServer(const std::string& componentName);
+void StartServer(const std::string &componentName);
 
 // socketpair process.
 void StartServerForSocketPair(int socketfd);
 
-void StopServer([[maybe_unused]] const std::string& componentName);
+void StopServer([[maybe_unused]] const std::string &componentName);
 
-void SendMessage(const std::string& message);
+void SendMessage(const std::string &message);
 
-void StoreMessage(int32_t instanceId, const std::string& message);
+void StoreMessage(int32_t instanceId, const std::string &message);
 
-void SendLayoutMessage(const std::string& message);
+void SendLayoutMessage(const std::string &message);
 
 void SendProfilerMessage(const std::string &message);
 
-void SetConnectCallback(const std::function<void(bool)>& callback);
+void SetConnectCallback(const std::function<void(bool)> &callback);
 
-void StoreInspectorInfo(const std::string& jsonTreeStr,  const std::string& jsonSnapshotStr);
+void StoreInspectorInfo(const std::string &jsonTreeStr,
+                        const std::string &jsonSnapshotStr);
 
 void RemoveMessage(int32_t instanceId);
 
 bool WaitForConnection();
 
-void SetDebugModeCallBack(const std::function<void()>& setDebugMode);
+void SetDebugModeCallBack(const std::function<void()> &setDebugMode);
 
-void SetSwitchCallBack(const std::function<void(bool)>& setSwitchStatus,
-    const std::function<void(int32_t)>& createLayoutInfo, int32_t instanceId);
+void SetSwitchCallBack(const std::function<void(bool)> &setSwitchStatus,
+                       const std::function<void(int32_t)> &createLayoutInfo,
+                       int32_t instanceId);
 
-void SetProfilerCallback(const std::function<void(bool)> &setArkUIStateProfilerStatus);
+void SetProfilerCallback(
+    const std::function<void(bool)> &setArkUIStateProfilerStatus);
 
 #ifdef __cplusplus
 #if __cplusplus
@@ -66,26 +69,26 @@ void SetProfilerCallback(const std::function<void(bool)> &setArkUIStateProfilerS
 #endif /* End of #ifdef __cplusplus */
 
 struct LayoutInspectorInfo {
-    std::string tree;
-    std::string snapShot;
+  std::string tree;
+  std::string snapShot;
 };
 
 class ConnectInspector {
 public:
-    ConnectInspector() = default;
-    ~ConnectInspector() = default;
+  ConnectInspector() = default;
+  ~ConnectInspector() = default;
 
-    std::string componentName_;
-    std::unordered_map<int32_t, std::string> infoBuffer_;
-    LayoutInspectorInfo layoutInspectorInfo_;
-    std::unique_ptr<ConnectServer> connectServer_;
-    std::atomic<bool> waitingForDebugger_ = true;
-    std::queue<std::string> ideMsgQueue_;
-    std::function<void(bool)> setSwitchStatus_;
-    std::function<void(bool)> setArkUIStateProfilerStatus_;
-    std::function<void(int32_t)> createLayoutInfo_;
-    std::function<void()> setDebugMode_;
-    int32_t instanceId_ = -1;
+  std::string componentName_;
+  std::unordered_map<int32_t, std::string> infoBuffer_;
+  LayoutInspectorInfo layoutInspectorInfo_;
+  std::unique_ptr<ConnectServer> connectServer_;
+  std::atomic<bool> waitingForDebugger_ = true;
+  std::queue<std::string> ideMsgQueue_;
+  std::function<void(bool)> setSwitchStatus_;
+  std::function<void(bool)> setArkUIStateProfilerStatus_;
+  std::function<void(int32_t)> createLayoutInfo_;
+  std::function<void()> setDebugMode_;
+  int32_t instanceId_ = -1;
 };
 } // namespace OHOS::ArkCompiler::Toolchain
 

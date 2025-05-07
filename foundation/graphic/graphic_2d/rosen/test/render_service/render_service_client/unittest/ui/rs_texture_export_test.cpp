@@ -14,9 +14,10 @@
  */
 
 #include "gtest/gtest.h"
-#include "ui/rs_texture_export.h"
 #include "limit_number.h"
+
 #include "ui/rs_root_node.h"
+#include "ui/rs_texture_export.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -24,9 +25,12 @@ namespace OHOS::Rosen {
 class RSTextureExportTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
-        0.0f, 485.44f, -34.4f,
-        std::numeric_limits<float>::max(), std::numeric_limits<float>::min(),
-        };
+        0.0f,
+        485.44f,
+        -34.4f,
+        std::numeric_limits<float>::max(),
+        std::numeric_limits<float>::min(),
+    };
     static void SetUpTestCase();
     static void TearDownTestCase();
     void SetUp() override;
@@ -37,7 +41,6 @@ void RSTextureExportTest::SetUpTestCase() {}
 void RSTextureExportTest::TearDownTestCase() {}
 void RSTextureExportTest::SetUp() {}
 void RSTextureExportTest::TearDown() {}
-
 
 /**
  * @tc.name: DoTextureExport001
@@ -102,4 +105,4 @@ HWTEST_F(RSTextureExportTest, StopTextureExport, TestSize.Level1)
     res = false;
     ASSERT_TRUE(res == false);
 }
-}
+} // namespace OHOS::Rosen

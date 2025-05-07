@@ -30,53 +30,60 @@
 namespace OHOS {
 namespace HiviewDFX {
 using LogPersisterBuffer = struct {
-    char content[MAX_PERSISTER_BUFFER_SIZE];
-    uint32_t offset;
+  char content[MAX_PERSISTER_BUFFER_SIZE];
+  uint32_t offset;
 };
 
 using CompressAlg = enum {
-    COMPRESS_TYPE_NONE = 0,
-    COMPRESS_TYPE_ZSTD,
-    COMPRESS_TYPE_ZLIB,
+  COMPRESS_TYPE_NONE = 0,
+  COMPRESS_TYPE_ZSTD,
+  COMPRESS_TYPE_ZLIB,
 };
 
 class LogCompress {
 public:
-    LogCompress() = default;
-    virtual ~LogCompress() = default;
-    virtual int Compress(const LogPersisterBuffer &inBuffer, LogPersisterBuffer &compressBuffer) = 0;
-    // Compress Types&Strings Map
-    static std::string CompressType2Str(uint16_t compressType);
-    static uint16_t Str2CompressType(const std::string& str);
+  LogCompress() = default;
+  virtual ~LogCompress() = default;
+  virtual int Compress(const LogPersisterBuffer &inBuffer,
+                       LogPersisterBuffer &compressBuffer) = 0;
+  // Compress Types&Strings Map
+  static std::string CompressType2Str(uint16_t compressType);
+  static uint16_t Str2CompressType(const std::string &str);
+
 private:
-    static StringMap g_CompressTypes;
+  static StringMap g_CompressTypes;
 };
 
 class NoneCompress : public LogCompress {
 public:
-    int Compress(const LogPersisterBuffer &inBuffer, LogPersisterBuffer &compressBuffer) override;
+  int Compress(const LogPersisterBuffer &inBuffer,
+               LogPersisterBuffer &compressBuffer) override;
 };
 
 class ZlibCompress : public LogCompress {
 public:
-    int Compress(const LogPersisterBuffer &inBuffer, LogPersisterBuffer &compressBuffer) override;
-private:
-    static const uint16_t CHUNK = 16384;
-    char buffIn[CHUNK] = {0};
-    char buffOut[CHUNK] = {0};
+  int Compress(const LogPersisterBuffer &inBuffer,
+               LogPersisterBuffer &compressBuffer) override;
 
-    z_stream cStream;
+private:
+  static const uint16_t CHUNK = 16384;
+  char buffIn[CHUNK] = {0};
+  char buffOut[CHUNK] = {0};
+
+  z_stream cStream;
 };
 
 class ZstdCompress : public LogCompress {
 public:
-    int Compress(const LogPersisterBuffer &inBuffer, LogPersisterBuffer &compressBuffer) override;
+  int Compress(const LogPersisterBuffer &inBuffer,
+               LogPersisterBuffer &compressBuffer) override;
+
 private:
 #ifdef USING_ZSTD_COMPRESS
-    static const uint16_t CHUNK = 16384;
-    char buffIn[CHUNK] = {0};
-    char buffOut[CHUNK] = {0};
-    ZSTD_CCtx* cctx;
+  static const uint16_t CHUNK = 16384;
+  char buffIn[CHUNK] = {0};
+  char buffOut[CHUNK] = {0};
+  ZSTD_CCtx *cctx;
 #endif
 };
 } // namespace HiviewDFX

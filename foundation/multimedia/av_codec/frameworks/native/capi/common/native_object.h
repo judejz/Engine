@@ -16,17 +16,18 @@
 #ifndef NATIVE_OBJECT_H
 #define NATIVE_OBJECT_H
 
-#include <memory>
 #include "avsource.h"
-#include "native_avsource.h"
 #include "native_avmagic.h"
+#include "native_avsource.h"
+#include <memory>
 
 struct AVSourceObject : public OH_AVSource {
-    explicit AVSourceObject(const std::shared_ptr<OHOS::MediaAVCodec::AVSource> &source)
-        : OH_AVSource(AVMagic::AVCODEC_MAGIC_AVSOURCE), source_(source) {}
-    ~AVSourceObject() = default;
+  explicit AVSourceObject(
+      const std::shared_ptr<OHOS::MediaAVCodec::AVSource> &source)
+      : OH_AVSource(AVMagic::AVCODEC_MAGIC_AVSOURCE), source_(source) {}
+  ~AVSourceObject() = default;
 
-    const std::shared_ptr<OHOS::MediaAVCodec::AVSource> source_;
+  const std::shared_ptr<OHOS::MediaAVCodec::AVSource> source_;
 };
 
 #endif // NATIVE_OBJECT_H

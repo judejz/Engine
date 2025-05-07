@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-#include "ecmascript/ecma_string.h"
 #include "ecmascript/containers/containers_private.h"
 #include "ecmascript/ecma_string.h"
 #include "ecmascript/ecma_vm.h"
@@ -37,13 +36,12 @@ using namespace panda::ecmascript::containers;
 namespace panda::test {
 class JSAPILightWeightMapIteratorTest : public BaseTestWithScope<false> {
 public:
-    const static int DEFAULT_SIZE = 8;
+  const static int DEFAULT_SIZE = 8;
 
 protected:
-    JSAPILightWeightMap *CreateLightWeightMap()
-    {
-        return EcmaContainerCommon::CreateLightWeightMap(thread);
-    }
+  JSAPILightWeightMap *CreateLightWeightMap() {
+    return EcmaContainerCommon::CreateLightWeightMap(thread);
+  }
 };
 
 /**
@@ -53,46 +51,56 @@ protected:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPILightWeightMapIteratorTest, SpecailReturnOfNextCreateLightWeightMapIterator)
-{
-    JSHandle<JSAPILightWeightMap> jsLightWeightMap(thread, CreateLightWeightMap());
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPILightWeightMapIterator> lightWeightMapIterator = factory->NewJSAPILightWeightMapIterator(
-        jsLightWeightMap, IterationKind::KEY_AND_VALUE);
-    lightWeightMapIterator->SetIteratedLightWeightMap(thread, JSTaggedValue::Undefined());
+HWTEST_F_L0(JSAPILightWeightMapIteratorTest,
+            SpecailReturnOfNextCreateLightWeightMapIterator) {
+  JSHandle<JSAPILightWeightMap> jsLightWeightMap(thread,
+                                                 CreateLightWeightMap());
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPILightWeightMapIterator> lightWeightMapIterator =
+      factory->NewJSAPILightWeightMapIterator(jsLightWeightMap,
+                                              IterationKind::KEY_AND_VALUE);
+  lightWeightMapIterator->SetIteratedLightWeightMap(thread,
+                                                    JSTaggedValue::Undefined());
 
-    // test Next exception
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+  // test Next exception
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPILightWeightMapIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        EXPECT_EXCEPTION();
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result =
+        JSAPILightWeightMapIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    EXPECT_EXCEPTION();
+  }
 
-    // test Next return undefined
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(lightWeightMapIterator.GetTaggedValue());
+  // test Next return undefined
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(lightWeightMapIterator.GetTaggedValue());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPILightWeightMapIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result =
+        JSAPILightWeightMapIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
+  }
 
-    // test CreateLightWeightMapIterator exception
-    {
-        JSHandle<JSTaggedValue> undefined(thread, JSTaggedValue::Undefined());
-        JSHandle<JSTaggedValue> result =
-            JSAPILightWeightMapIterator::CreateLightWeightMapIterator(thread, undefined, IterationKind::KEY_AND_VALUE);
-        EXPECT_EQ(result.GetTaggedValue(), JSTaggedValue::Exception());
-        EXPECT_EXCEPTION();
-    }
+  // test CreateLightWeightMapIterator exception
+  {
+    JSHandle<JSTaggedValue> undefined(thread, JSTaggedValue::Undefined());
+    JSHandle<JSTaggedValue> result =
+        JSAPILightWeightMapIterator::CreateLightWeightMapIterator(
+            thread, undefined, IterationKind::KEY_AND_VALUE);
+    EXPECT_EQ(result.GetTaggedValue(), JSTaggedValue::Exception());
+    EXPECT_EXCEPTION();
+  }
 }
-}  // namespace panda::test
+} // namespace panda::test

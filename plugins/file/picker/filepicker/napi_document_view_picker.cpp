@@ -14,6 +14,7 @@
  */
 
 #include "napi_document_view_picker.h"
+
 #include "js_native_api_types.h"
 
 #ifdef ANDROID_PLATFORM

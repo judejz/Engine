@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
-#include <cstdlib>
-#include <cmath>
 #include "core/components/checkable/render_switch.h"
+
+#include <cmath>
+#include <cstdlib>
 
 #include "base/log/event_report.h"
 #include "core/common/font_manager.h"
@@ -316,7 +317,7 @@ void RenderSwitch::OnDrag(const Offset& updatePoint)
     bool moveRight = pointPositionDelta_ > 0.0;
     bool needChangeStatus = ((needReverse_ == oldChecked_) && moveRight && effectiveMove) ||
                             ((needReverse_ != oldChecked_) && !moveRight && effectiveMove);
-    checked_ = needChangeStatus != oldChecked_;     // reverse [checked_] status if [needChangeStatus] is true
+    checked_ = needChangeStatus != oldChecked_; // reverse [checked_] status if [needChangeStatus] is true
 
     // let A = [needReverse_], B = [oldChecked_], C = [moveRight], D = [excessiveMove],
     // and [A'] represents the reverse of [A].
@@ -331,8 +332,8 @@ void RenderSwitch::OnDrag(const Offset& updatePoint)
     // trackLength: 1. A'BC'D, 2. AB'C'D, 3. ABCD, 4. A'B'CD,
     // so [constrainDeltaToTrackLength] = A'BC'D + AB'C'D + ABCD + A'B'CD = (A'BC' + AB'C' + ABC + A'B'C)D
     //                                  = ((A'B + AB')C' + (AB + A'B')C)D
-    bool constrainDeltaToTrackLength = excessiveMove &&
-        ((!moveRight && (needReverse_ != oldChecked_)) || (moveRight && (needReverse_ == oldChecked_)));
+    bool constrainDeltaToTrackLength = excessiveMove && ((!moveRight && (needReverse_ != oldChecked_)) ||
+                                                            (moveRight && (needReverse_ == oldChecked_)));
     double deltaCoefficient = moveRight ? 1.0 : -1.0;
     if (constrainDeltaToZero) {
         pointPositionDelta_ = 0.0;

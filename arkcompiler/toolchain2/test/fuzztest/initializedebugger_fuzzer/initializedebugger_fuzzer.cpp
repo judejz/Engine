@@ -22,28 +22,30 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::tooling;
 
 namespace OHOS {
-    void InitializeDebuggerFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        option.SetEnableAsmInterpreter(false);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        using OnResponseType = const std::function<void(const void *, const std::string &)>;
-        OnResponseType onResponse = [data, size]([[maybe_unused]] const void *d,
-            [[maybe_unused]] const std::string &s) -> void { d = data + size; };
-        InitializeDebugger(vm, onResponse);
-        UninitializeDebugger(vm);
-        JSNApi::DestroyJSVM(vm);
-    }
+void InitializeDebuggerFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  option.SetEnableAsmInterpreter(false);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  using OnResponseType =
+      const std::function<void(const void *, const std::string &)>;
+  OnResponseType onResponse =
+      [data, size]([[maybe_unused]] const void *d,
+                   [[maybe_unused]] const std::string &s) -> void {
+    d = data + size;
+  };
+  InitializeDebugger(vm, onResponse);
+  UninitializeDebugger(vm);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::InitializeDebuggerFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::InitializeDebuggerFuzzTest(data, size);
+  return 0;
 }

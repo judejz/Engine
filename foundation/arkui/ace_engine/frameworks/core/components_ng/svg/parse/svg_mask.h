@@ -44,10 +44,10 @@ protected:
     bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
 
 private:
-    Dimension x_ = Dimension(-0.1, DimensionUnit::PERCENT); // x-axis default value
-    Dimension y_ = Dimension(-0.1, DimensionUnit::PERCENT); // y-axis default value
+    Dimension x_ = Dimension(-0.1, DimensionUnit::PERCENT);     // x-axis default value
+    Dimension y_ = Dimension(-0.1, DimensionUnit::PERCENT);     // y-axis default value
     Dimension height_ = Dimension(1.2, DimensionUnit::PERCENT); // masking area width default value
-    Dimension width_ = Dimension(1.2, DimensionUnit::PERCENT); // masking area height default  value
+    Dimension width_ = Dimension(1.2, DimensionUnit::PERCENT);  // masking area height default  value
     bool isDefaultMaskUnits_ = true;
     bool isDefaultMaskContentUnits_ = true;
 

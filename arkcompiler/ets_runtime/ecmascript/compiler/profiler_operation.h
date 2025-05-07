@@ -23,134 +23,121 @@
 
 namespace panda::ecmascript::kungfu {
 enum class OperationType : uint8_t {
-    CALL,
-    NATIVE_CALL,
-    GETTER_SETTER_CALL,
-    OPERATION_TYPE,
-    DEFINE_CLASS,
-    CREATE_OBJECT,
-    TRUE_BRANCH,
-    FALSE_BRANCH,
-    TRY_DUMP,
-    TRY_PREDUMP,
-    ITERATOR_FUNC_KIND,
-    TRY_JIT,
+  CALL,
+  NATIVE_CALL,
+  GETTER_SETTER_CALL,
+  OPERATION_TYPE,
+  DEFINE_CLASS,
+  CREATE_OBJECT,
+  TRUE_BRANCH,
+  FALSE_BRANCH,
+  TRY_DUMP,
+  TRY_PREDUMP,
+  ITERATOR_FUNC_KIND,
+  TRY_JIT,
 };
 
 using SlotIDFormat = BytecodeInstruction::Format;
 
-#define COMBINE_TYPE_CALL_BACK(curType, type) \
-    callback.ProfileCombineOpType(            \
-        *(curType), type, [this](GateRef curType, GateRef type)->GateRef{ return Int32Or(curType, type); })
+#define COMBINE_TYPE_CALL_BACK(curType, type)                                  \
+  callback.ProfileCombineOpType(                                               \
+      *(curType), type, [this](GateRef curType, GateRef type) -> GateRef {     \
+        return Int32Or(curType, type);                                         \
+      })
 
-using Callback = std::function<void(const std::initializer_list<GateRef> &, OperationType)>;
+using Callback =
+    std::function<void(const std::initializer_list<GateRef> &, OperationType)>;
 class ProfileOperation {
 public:
-    ProfileOperation() : callback_(nullptr), jitCallback_(nullptr) {}
-    explicit ProfileOperation(Callback callback, Callback jitCallback) : callback_(callback),
-        jitCallback_(jitCallback) {}
+  ProfileOperation() : callback_(nullptr), jitCallback_(nullptr) {}
+  explicit ProfileOperation(Callback callback, Callback jitCallback)
+      : callback_(callback), jitCallback_(jitCallback) {}
 
-    inline bool IsEmpty() const
-    {
-        return callback_ == nullptr;
-    }
+  inline bool IsEmpty() const { return callback_ == nullptr; }
 
-    inline bool IsJitEmpty() const
-    {
-        return jitCallback_ == nullptr;
-    }
+  inline bool IsJitEmpty() const { return jitCallback_ == nullptr; }
 
-    inline void ProfileCall(GateRef func) const
-    {
-        if (callback_) {
-            callback_({ func }, OperationType::CALL);
-        }
+  inline void ProfileCall(GateRef func) const {
+    if (callback_) {
+      callback_({func}, OperationType::CALL);
     }
+  }
 
-    inline void ProfileNativeCall(GateRef func) const
-    {
-        if (callback_) {
-            callback_({ func }, OperationType::NATIVE_CALL);
-        }
+  inline void ProfileNativeCall(GateRef func) const {
+    if (callback_) {
+      callback_({func}, OperationType::NATIVE_CALL);
     }
+  }
 
-    inline void ProfileGetterSetterCall(GateRef func) const
-    {
-        if (callback_) {
-            callback_({ func }, OperationType::GETTER_SETTER_CALL);
-        }
+  inline void ProfileGetterSetterCall(GateRef func) const {
+    if (callback_) {
+      callback_({func}, OperationType::GETTER_SETTER_CALL);
     }
+  }
 
-    inline void ProfileOpType(GateRef type) const
-    {
-        if (callback_) {
-            callback_({ type }, OperationType::OPERATION_TYPE);
-        }
+  inline void ProfileOpType(GateRef type) const {
+    if (callback_) {
+      callback_({type}, OperationType::OPERATION_TYPE);
     }
+  }
 
-    template <typename TypeCombine>
-    inline void ProfileCombineOpType(GateRef curType, GateRef type, TypeCombine combine) const
-    {
-        if (callback_) {
-            GateRef ret = combine(curType, type);
-            callback_({ ret }, OperationType::OPERATION_TYPE);
-        }
+  template <typename TypeCombine>
+  inline void ProfileCombineOpType(GateRef curType, GateRef type,
+                                   TypeCombine combine) const {
+    if (callback_) {
+      GateRef ret = combine(curType, type);
+      callback_({ret}, OperationType::OPERATION_TYPE);
     }
+  }
 
-    inline void ProfileDefineClass(GateRef constructor) const
-    {
-        if (callback_) {
-            callback_({ constructor }, OperationType::DEFINE_CLASS);
-        }
+  inline void ProfileDefineClass(GateRef constructor) const {
+    if (callback_) {
+      callback_({constructor}, OperationType::DEFINE_CLASS);
     }
+  }
 
-    inline void ProfileCreateObject(GateRef newObj) const
-    {
-        if (callback_) {
-            callback_({ newObj }, OperationType::CREATE_OBJECT);
-        }
+  inline void ProfileCreateObject(GateRef newObj) const {
+    if (callback_) {
+      callback_({newObj}, OperationType::CREATE_OBJECT);
     }
+  }
 
-    inline void TryDump() const
-    {
-        if (callback_) {
-            callback_({ }, OperationType::TRY_DUMP);
-        }
+  inline void TryDump() const {
+    if (callback_) {
+      callback_({}, OperationType::TRY_DUMP);
     }
+  }
 
-    inline void TryJitCompile() const
-    {
-        if (callback_) {
-            callback_({ }, OperationType::TRY_JIT);
-        } else if (jitCallback_) {
-            jitCallback_({ }, OperationType::TRY_JIT);
-        }
+  inline void TryJitCompile() const {
+    if (callback_) {
+      callback_({}, OperationType::TRY_JIT);
+    } else if (jitCallback_) {
+      jitCallback_({}, OperationType::TRY_JIT);
     }
+  }
 
-    inline void TryPreDump() const
-    {
-        if (callback_) {
-            callback_({ }, OperationType::TRY_PREDUMP);
-        }
+  inline void TryPreDump() const {
+    if (callback_) {
+      callback_({}, OperationType::TRY_PREDUMP);
     }
+  }
 
-    inline void ProfileBranch(bool isTrue) const
-    {
-        if (callback_) {
-            callback_({}, isTrue ? OperationType::TRUE_BRANCH : OperationType::FALSE_BRANCH);
-        }
+  inline void ProfileBranch(bool isTrue) const {
+    if (callback_) {
+      callback_({}, isTrue ? OperationType::TRUE_BRANCH
+                           : OperationType::FALSE_BRANCH);
     }
+  }
 
-    inline void ProfileGetIterator(GateRef iterator) const
-    {
-        if (callback_) {
-            callback_({ iterator }, OperationType::ITERATOR_FUNC_KIND);
-        }
+  inline void ProfileGetIterator(GateRef iterator) const {
+    if (callback_) {
+      callback_({iterator}, OperationType::ITERATOR_FUNC_KIND);
     }
+  }
 
 private:
-    Callback callback_;
-    Callback jitCallback_;
+  Callback callback_;
+  Callback jitCallback_;
 };
 } // namespace panda::ecmascript::kungfu
 #endif // ECMASCRIPT_COMPILER_PROFILER_OPERATION_H

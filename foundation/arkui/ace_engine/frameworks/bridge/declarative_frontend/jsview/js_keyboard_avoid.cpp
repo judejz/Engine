@@ -51,7 +51,7 @@ void JSKeyboardAvoid::GetKeyboardAvoidMode(const JSCallbackInfo& info)
     CHECK_NULL_VOID(pipeline);
     auto obj = "KeyBoardAvoidMode.OFFSET";
     if (pipeline->IsEnableKeyBoardAvoidMode()) {
-        obj =  "KeyBoardAvoidMode.RESIZE";
+        obj = "KeyBoardAvoidMode.RESIZE";
     }
     auto returnValue = JSVal(ToJSValue(obj));
     auto returnPtr = JSRef<JSVal>::Make(returnValue);

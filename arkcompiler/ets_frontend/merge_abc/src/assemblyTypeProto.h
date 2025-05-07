@@ -17,15 +17,16 @@
 #define MERGE_ABC_ASSEMBLY_TYPE_H
 
 #include "arena_allocator.h"
-#include "assemblyType.pb.h"
 #include "assembly-program.h"
+#include "assemblyType.pb.h"
 
 namespace panda::proto {
 class Type {
 public:
-    static void Serialize(const panda::pandasm::Type type, protoPanda::Type &protoType);
-    static panda::pandasm::Type &Deserialize(const protoPanda::Type &protoType,
-                                             panda::ArenaAllocator *allocator);
+  static void Serialize(const panda::pandasm::Type type,
+                        protoPanda::Type &protoType);
+  static panda::pandasm::Type &Deserialize(const protoPanda::Type &protoType,
+                                           panda::ArenaAllocator *allocator);
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

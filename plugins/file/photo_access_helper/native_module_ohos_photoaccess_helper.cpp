@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include "photo_album_napi.h"
 #include "fetch_file_result_napi.h"
 #include "file_asset_napi.h"
 #include "media_library_napi.h"
-#include "plugin_utils.h"
+#include "photo_album_napi.h"
 #include "photo_picker_napi.h"
+#include "plugin_utils.h"
 #ifdef ANDROID_PLATFORM
 #include "android/java/jni/photo_plugin_jni.h"
 #endif
@@ -52,15 +52,13 @@ static void PhotoAccessHelperJniRegister()
 /*
  * module define
  */
-static napi_module g_photoAccessHelperModule = {
-    .nm_version = 1,
+static napi_module g_photoAccessHelperModule = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = PhotoAccessHelperExport,
     .nm_modname = "file.photoAccessHelper",
-    .nm_priv = reinterpret_cast<void *>(0),
-    .reserved = {0}
-};
+    .nm_priv = reinterpret_cast<void*>(0),
+    .reserved = { 0 } };
 
 /*
  * module register

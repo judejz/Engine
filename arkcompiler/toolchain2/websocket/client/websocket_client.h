@@ -28,48 +28,49 @@
 namespace OHOS::ArkCompiler::Toolchain {
 class WebSocketClient final : public WebSocketBase {
 public:
-    ~WebSocketClient() noexcept override = default;
+  ~WebSocketClient() noexcept override = default;
 
-    void Close();
+  void Close();
 
-    bool InitToolchainWebSocketForPort(int port, uint32_t timeoutLimit = 5);
-    bool InitToolchainWebSocketForSockName(const std::string &sockName, uint32_t timeoutLimit = 5);
-    bool ClientSendWSUpgradeReq();
-    bool ClientRecvWSUpgradeRsp();
+  bool InitToolchainWebSocketForPort(int port, uint32_t timeoutLimit = 5);
+  bool InitToolchainWebSocketForSockName(const std::string &sockName,
+                                         uint32_t timeoutLimit = 5);
+  bool ClientSendWSUpgradeReq();
+  bool ClientRecvWSUpgradeRsp();
 
-    std::string GetSocketStateString();
-
-private:
-    bool DecodeMessage(WebSocketFrame& wsFrame) const override;
-
-    void CloseOnInitFailure();
-    bool ValidateIncomingFrame(const WebSocketFrame& wsFrame) const override;
-    std::string CreateFrame(bool isLast, FrameType frameType) const override;
-    std::string CreateFrame(bool isLast, FrameType frameType, const std::string& payload) const override;
-    std::string CreateFrame(bool isLast, FrameType frameType, std::string&& payload) const override;
+  std::string GetSocketStateString();
 
 private:
-    static constexpr std::array<std::string_view, 4> SOCKET_STATE_NAMES = {
-        "connecting",
-        "open",
-        "closing",
-        "closed"
-    };
+  bool DecodeMessage(WebSocketFrame &wsFrame) const override;
 
-    // May replace default websocket-key with randomly generated, as required by spec.
-    static constexpr char CLIENT_WEBSOCKET_UPGRADE_REQ[] = "GET / HTTP/1.1\r\n"
-                                                                "Connection: Upgrade\r\n"
-                                                                "Pragma: no-cache\r\n"
-                                                                "Cache-Control: no-cache\r\n"
-                                                                "Upgrade: websocket\r\n"
-                                                                "Sec-WebSocket-Version: 13\r\n"
-                                                                "Accept-Encoding: gzip, deflate, br\r\n"
-                                                                "Sec-WebSocket-Key: 64b4B+s5JDlgkdg7NekJ+g==\r\n"
-                                                                "Sec-WebSocket-Extensions: permessage-deflate\r\n"
-                                                                "\r\n";
+  void CloseOnInitFailure();
+  bool ValidateIncomingFrame(const WebSocketFrame &wsFrame) const override;
+  std::string CreateFrame(bool isLast, FrameType frameType) const override;
+  std::string CreateFrame(bool isLast, FrameType frameType,
+                          const std::string &payload) const override;
+  std::string CreateFrame(bool isLast, FrameType frameType,
+                          std::string &&payload) const override;
 
-    static constexpr int NET_SUCCESS = 1;
-    static constexpr uint8_t MASK_KEY[] = {0xa, 0xb, 0xc, 0xd};
+private:
+  static constexpr std::array<std::string_view, 4> SOCKET_STATE_NAMES = {
+      "connecting", "open", "closing", "closed"};
+
+  // May replace default websocket-key with randomly generated, as required by
+  // spec.
+  static constexpr char CLIENT_WEBSOCKET_UPGRADE_REQ[] =
+      "GET / HTTP/1.1\r\n"
+      "Connection: Upgrade\r\n"
+      "Pragma: no-cache\r\n"
+      "Cache-Control: no-cache\r\n"
+      "Upgrade: websocket\r\n"
+      "Sec-WebSocket-Version: 13\r\n"
+      "Accept-Encoding: gzip, deflate, br\r\n"
+      "Sec-WebSocket-Key: 64b4B+s5JDlgkdg7NekJ+g==\r\n"
+      "Sec-WebSocket-Extensions: permessage-deflate\r\n"
+      "\r\n";
+
+  static constexpr int NET_SUCCESS = 1;
+  static constexpr uint8_t MASK_KEY[] = {0xa, 0xb, 0xc, 0xd};
 };
 } // namespace OHOS::ArkCompiler::Toolchain
 

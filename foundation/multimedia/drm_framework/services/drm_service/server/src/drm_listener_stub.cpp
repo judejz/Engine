@@ -12,22 +12,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <cinttypes>
-#include "drm_log.h"
 #include "drm_listener_stub.h"
+#include "drm_log.h"
+#include <cinttypes>
 
 namespace OHOS {
 namespace DrmStandard {
-DrmListenerStub::DrmListenerStub()
-{
-    DRM_DEBUG_LOG("0x%{public}06" PRIXPTR " DrmListenerStub Instances create",
-        (POINTER_MASK & reinterpret_cast<uintptr_t>(this)));
+DrmListenerStub::DrmListenerStub() {
+  DRM_DEBUG_LOG("0x%{public}06" PRIXPTR " DrmListenerStub Instances create",
+                (POINTER_MASK & reinterpret_cast<uintptr_t>(this)));
 }
 
-DrmListenerStub::~DrmListenerStub()
-{
-    DRM_DEBUG_LOG("0x%{public}06" PRIXPTR " DrmListenerStub Instances destroy",
-        (POINTER_MASK & reinterpret_cast<uintptr_t>(this)));
+DrmListenerStub::~DrmListenerStub() {
+  DRM_DEBUG_LOG("0x%{public}06" PRIXPTR " DrmListenerStub Instances destroy",
+                (POINTER_MASK & reinterpret_cast<uintptr_t>(this)));
 }
 } // namespace DrmStandard
 } // namespace OHOS

@@ -22,11 +22,9 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-BackendTexture::BackendTexture() noexcept
-    : isValid_(false) {}
+BackendTexture::BackendTexture() noexcept : isValid_(false) {}
 
-BackendTexture::BackendTexture(bool isValid) noexcept
-    : isValid_(isValid) {}
+BackendTexture::BackendTexture(bool isValid) noexcept : isValid_(isValid) {}
 
 bool BackendTexture::IsValid() const
 {
@@ -54,14 +52,13 @@ bool Image::BuildFromBitmap(const Bitmap& bitmap)
     return imageImplPtr->BuildFromBitmap(bitmap);
 }
 
-std::shared_ptr<Image> Image::MakeFromRaster(const Pixmap& pixmap,
-    RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext)
+std::shared_ptr<Image> Image::MakeFromRaster(
+    const Pixmap& pixmap, RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext)
 {
     return StaticFactory::MakeFromRaster(pixmap, rasterReleaseProc, releaseContext);
 }
 
-std::shared_ptr<Image> Image::MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels,
-    size_t rowBytes)
+std::shared_ptr<Image> Image::MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels, size_t rowBytes)
 {
     return StaticFactory::MakeRasterData(info, pixels, rowBytes);
 }
@@ -88,18 +85,18 @@ bool Image::BuildFromCompressed(GPUContext& gpuContext, const std::shared_ptr<Da
     return imageImplPtr->BuildFromCompressed(gpuContext, data, width, height, type, colorSpace);
 }
 
-bool Image::BuildFromSurface(GPUContext& gpuContext, Surface& surface, TextureOrigin origin,
-    BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace)
+bool Image::BuildFromSurface(GPUContext& gpuContext, Surface& surface, TextureOrigin origin, BitmapFormat bitmapFormat,
+    const std::shared_ptr<ColorSpace>& colorSpace)
 {
     return imageImplPtr->BuildFromSurface(gpuContext, surface, origin, bitmapFormat, colorSpace);
 }
 
 bool Image::BuildFromTexture(GPUContext& gpuContext, const TextureInfo& info, TextureOrigin origin,
-    BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace,
-    void (*deleteFunc)(void*), void* cleanupHelper)
+    BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace, void (*deleteFunc)(void*),
+    void* cleanupHelper)
 {
-    return imageImplPtr->BuildFromTexture(gpuContext, info, origin, bitmapFormat,
-        colorSpace, deleteFunc, cleanupHelper);
+    return imageImplPtr->BuildFromTexture(
+        gpuContext, info, origin, bitmapFormat, colorSpace, deleteFunc, cleanupHelper);
 }
 
 bool Image::BuildSubset(const std::shared_ptr<Image>& image, const RectI& rect, GPUContext& gpuContext)
@@ -168,8 +165,7 @@ bool Image::ReadPixels(Pixmap& pixmap, int x, int y)
     return imageImplPtr->ReadPixels(pixmap, x, y);
 }
 
-bool Image::ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-    int32_t srcX, int32_t srcY) const
+bool Image::ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY) const
 {
     return imageImplPtr->ReadPixels(dstInfo, dstPixels, dstRowBytes, srcX, srcY);
 }

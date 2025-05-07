@@ -22,20 +22,22 @@ namespace panda::ecmascript::kungfu {
 class PassData;
 class PreCompileChecker {
 public:
-    PreCompileChecker(PassData* data, Circuit* circuit, const std::string& methodName, bool enableLog)
-        : data_(data), acc_(circuit), methodName_(methodName), enableLog_(enableLog) {}
-    
-    bool Run();
+  PreCompileChecker(PassData *data, Circuit *circuit,
+                    const std::string &methodName, bool enableLog)
+      : data_(data), acc_(circuit), methodName_(methodName),
+        enableLog_(enableLog) {}
+
+  bool Run();
 
 private:
-    bool HasReturnCheck() const;
-    bool HasDebuggerStmt() const;
-    void PrintAbortInfo(const std::string& checkName) const;
-    PassData* data_;
-    GateAccessor acc_;
-    const std::string methodName_;
-    bool enableLog_;
+  bool HasReturnCheck() const;
+  bool HasDebuggerStmt() const;
+  void PrintAbortInfo(const std::string &checkName) const;
+  PassData *data_;
+  GateAccessor acc_;
+  const std::string methodName_;
+  bool enableLog_;
 };
-}
+} // namespace panda::ecmascript::kungfu
 
 #endif

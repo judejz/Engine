@@ -24,11 +24,11 @@ class PandaGen;
 
 class Destructuring {
 public:
-    Destructuring() = delete;
+  Destructuring() = delete;
 
-    static void Compile(PandaGen *pg, const ir::Expression *pattern);
+  static void Compile(PandaGen *pg, const ir::Expression *pattern);
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

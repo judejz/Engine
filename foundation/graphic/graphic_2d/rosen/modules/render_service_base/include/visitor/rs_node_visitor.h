@@ -59,8 +59,8 @@ public:
     virtual void ProcessSurfaceRenderNode(RSSurfaceRenderNode& node) = 0;
     virtual void ProcessEffectRenderNode(RSEffectRenderNode& node) = 0;
 
-    virtual void AddSurfaceChangedCallBack(uint64_t id,
-        const std::function<void(float, float, float, float)>& callback) {};
+    virtual void AddSurfaceChangedCallBack(
+        uint64_t id, const std::function<void(float, float, float, float)>& callback) {};
     virtual void RemoveSurfaceChangedCallBack(uint64_t id) {};
 };
 

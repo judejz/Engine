@@ -147,7 +147,7 @@ public:
 
     bool IsSubWindow() const
     {
-        return windowType_  == OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
+        return windowType_ == OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
     }
     // event process
     bool ProcessBackPressed();
@@ -284,7 +284,7 @@ public:
 
     void SetUpThreadInfo();
 
-    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context>GetContext() const
+    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> GetContext() const
     {
         return context_;
     }

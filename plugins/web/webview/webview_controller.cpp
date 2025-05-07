@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+#include "webview_controller.h"
+
 #include "inner_api/plugin_utils_inner.h"
 #include "log.h"
-#include "webview_controller.h"
 
 namespace OHOS::Plugin {
 thread_local std::vector<std::shared_ptr<AsyncEvaluteJSResultCallbackInfo>>
@@ -52,8 +53,8 @@ bool WebviewController::EraseAsyncCallbackInfo(const AsyncEvaluteJSResultCallbac
 
 bool WebviewController::ExcuteAsyncCallbackInfo(const std::string& result, int32_t asyncCallbackInfoId)
 {
-    LOGI("WebviewController OnReceiveValue result: %{public}s, asyncCallbackInfoId: %{public}d.",
-        result.c_str(), asyncCallbackInfoId);
+    LOGI("WebviewController OnReceiveValue result: %{public}s, asyncCallbackInfoId: %{public}d.", result.c_str(),
+        asyncCallbackInfoId);
     for (const auto& asyncCallbackInfo : asyncCallbackInfoContainer_) {
         if (!asyncCallbackInfo) {
             continue;
@@ -69,12 +70,11 @@ bool WebviewController::ExcuteAsyncCallbackInfo(const std::string& result, int32
     return false;
 }
 
-WebHistoryItem::WebHistoryItem(const WebHistoryItem& other) : historyUrl(other.historyUrl),
-    historyRawUrl(other.historyRawUrl), title(other.title)
+WebHistoryItem::WebHistoryItem(const WebHistoryItem& other)
+    : historyUrl(other.historyUrl), historyRawUrl(other.historyRawUrl), title(other.title)
 {}
 
-WebHistoryList::WebHistoryList(const WebHistoryList& other) : currentIndex_(other.currentIndex_),
-    size_(other.size_)
+WebHistoryList::WebHistoryList(const WebHistoryList& other) : currentIndex_(other.currentIndex_), size_(other.size_)
 {
     for (const auto& webHistoryItem : other.webHistoryItemContainer_) {
         if (!webHistoryItem) {

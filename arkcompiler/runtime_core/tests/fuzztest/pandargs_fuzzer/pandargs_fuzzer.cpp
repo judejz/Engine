@@ -18,24 +18,24 @@
 #include "utils/pandargs.h"
 
 namespace OHOS {
-    void PandargsFuzzTest(const uint8_t* data, size_t size)
-    {
-        std::string str(data, data + size);
-        panda::arg_list_t arg = {str};
-        panda::PandArg<panda::arg_list_t> pandarg_arg("list", arg, "Sample arg_list_t argument", "a");
+void PandargsFuzzTest(const uint8_t *data, size_t size)
+{
+    std::string str(data, data + size);
+    panda::arg_list_t arg = {str};
+    panda::PandArg<panda::arg_list_t> pandarg_arg("list", arg, "Sample arg_list_t argument", "a");
 
-        panda::PandArg<uint64_t> pandarg("uint64", static_cast<uint64_t>(size), "Sample uint64 argument");
-        pandarg.GetValue();
-        pandarg.SetValue(1);
-        pandarg.ResetDefaultValue();
+    panda::PandArg<uint64_t> pandarg("uint64", static_cast<uint64_t>(size), "Sample uint64 argument");
+    pandarg.GetValue();
+    pandarg.SetValue(1);
+    pandarg.ResetDefaultValue();
 
-        panda::PandArg<std::string> pandarg_string("string", str, "Sample string argument");
-        panda::PandArg<bool> pandarg_bool("bool", false, "Sample boolean argument");
-    }
+    panda::PandArg<std::string> pandarg_string("string", str, "Sample string argument");
+    panda::PandArg<bool> pandarg_bool("bool", false, "Sample boolean argument");
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::PandargsFuzzTest(data, size);

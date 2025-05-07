@@ -34,44 +34,44 @@ using VmDeathCallback = std::function<bool()>;
 using Scenario = std::function<bool()>;
 
 enum class DebugEvent {
-    BREAKPOINT,
-    LOAD_MODULE,
-    PAUSED,
-    STEP_COMPLETE,
-    EXCEPTION,
-    METHOD_ENTRY,
-    SINGLE_STEP,
-    VM_START,
-    VM_INITIALIZATION,
-    VM_DEATH,
-    UNINITIALIZED,
-    DROPFRAME,
-    CHECK_COMPLETE
+  BREAKPOINT,
+  LOAD_MODULE,
+  PAUSED,
+  STEP_COMPLETE,
+  EXCEPTION,
+  METHOD_ENTRY,
+  SINGLE_STEP,
+  VM_START,
+  VM_INITIALIZATION,
+  VM_DEATH,
+  UNINITIALIZED,
+  DROPFRAME,
+  CHECK_COMPLETE
 };
 
 std::ostream &operator<<(std::ostream &out, DebugEvent value);
 
 struct TestEvents {
-    DebuggerStmtCallback debuggerStmt;
-    BreakpointCallback breakpoint;
-    LoadModuleCallback loadModule;
-    ExceptionCallback exception;
-    SingleStepCallback singleStep;
-    NativeOutCallback nativeOut;
-    VmStartCallback vmStart;
-    VmDeathCallback vmDeath;
+  DebuggerStmtCallback debuggerStmt;
+  BreakpointCallback breakpoint;
+  LoadModuleCallback loadModule;
+  ExceptionCallback exception;
+  SingleStepCallback singleStep;
+  NativeOutCallback nativeOut;
+  VmStartCallback vmStart;
+  VmDeathCallback vmDeath;
 
-    Scenario scenario;
-    const EcmaVM *vm_ {nullptr};
-    JSDebugger *debugInterface_ {nullptr};
-    DebuggerImpl *debugger_ {nullptr};
-    RuntimeImpl *runtime_ {nullptr};
-    TestChannel *channel_ {nullptr};
-    TestEvents();
-    virtual ~TestEvents() = default;
+  Scenario scenario;
+  const EcmaVM *vm_{nullptr};
+  JSDebugger *debugInterface_{nullptr};
+  DebuggerImpl *debugger_{nullptr};
+  RuntimeImpl *runtime_{nullptr};
+  TestChannel *channel_{nullptr};
+  TestEvents();
+  virtual ~TestEvents() = default;
 
-    virtual std::pair<std::string, std::string> GetEntryPoint() = 0;
+  virtual std::pair<std::string, std::string> GetEntryPoint() = 0;
 };
-}  // namespace panda::ecmascript::tooling::test
+} // namespace panda::ecmascript::tooling::test
 
-#endif  // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_EVENTS_H
+#endif // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_EVENTS_H

@@ -30,10 +30,10 @@ public:
     static int GetInstanceId(ArkUIRuntimeCallInfo* runtimeCallInfo);
     static void SetDrawFunc(const RefPtr<FrameNode>& frameNode, ArkUIRuntimeCallInfo* runtimeCallInfo);
     static void SetCustomFunc(const RefPtr<FrameNode>& frameNode, ArkUIRuntimeCallInfo* runtimeCallInfo);
-    static std::function<void(LayoutConstraintF& layoutConstraint)> GetMeasureFunc(EcmaVM* vm,
-        Local<panda::ObjectRef> obj);
+    static std::function<void(LayoutConstraintF& layoutConstraint)> GetMeasureFunc(
+        EcmaVM* vm, Local<panda::ObjectRef> obj);
     static void FireMeasureCallback(EcmaVM* vm, JsWeak<panda::CopyableGlobal<panda::ObjectRef>> object,
-    LayoutConstraintF& layoutConstraint, Local<panda::StringRef> funcName);
+        LayoutConstraintF& layoutConstraint, Local<panda::StringRef> funcName);
     static void FireLayoutCallback(EcmaVM* vm, JsWeak<panda::CopyableGlobal<panda::ObjectRef>> object,
         OffsetF& position, Local<panda::StringRef> funcName);
     static std::function<void(OffsetF& position)> GetLayoutFunc(EcmaVM* vm, Local<panda::ObjectRef> obj);

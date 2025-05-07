@@ -22,29 +22,25 @@ using namespace OHOS::AppExecFwk;
 
 class EventHandlerSetGetRemoveModuleTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void EventHandlerSetGetRemoveModuleTest::SetUpTestCase(void)
-{}
+void EventHandlerSetGetRemoveModuleTest::SetUpTestCase(void) {}
 
-void EventHandlerSetGetRemoveModuleTest::TearDownTestCase(void)
-{}
+void EventHandlerSetGetRemoveModuleTest::TearDownTestCase(void) {}
 
-void EventHandlerSetGetRemoveModuleTest::SetUp(void)
-{
-    /**
-     * @tc.setup: Set the value of flags to the default.
-     */
-    CommonUtils::EventRunSet(false);
-    CommonUtils::TaskCalledSet(false);
+void EventHandlerSetGetRemoveModuleTest::SetUp(void) {
+  /**
+   * @tc.setup: Set the value of flags to the default.
+   */
+  CommonUtils::EventRunSet(false);
+  CommonUtils::TaskCalledSet(false);
 }
 
-void EventHandlerSetGetRemoveModuleTest::TearDown(void)
-{}
+void EventHandlerSetGetRemoveModuleTest::TearDown(void) {}
 
 /**
  * @tc.name: SetRunner001
@@ -52,18 +48,17 @@ void EventHandlerSetGetRemoveModuleTest::TearDown(void)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, SetRunner001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set the event runner for current handler.
-     * @tc.expected: step1. Set successfully and the event can be send.
-     */
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(nullptr);
-    handler->SetEventRunner(myRunner);
-    bool result = handler->SendEvent(STOP_EVENT_ID);
-    myRunner->Run();
-    EXPECT_TRUE(result);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, SetRunner001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set the event runner for current handler.
+   * @tc.expected: step1. Set successfully and the event can be send.
+   */
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(nullptr);
+  handler->SetEventRunner(myRunner);
+  bool result = handler->SendEvent(STOP_EVENT_ID);
+  myRunner->Run();
+  EXPECT_TRUE(result);
 }
 
 /**
@@ -72,17 +67,16 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, SetRunner001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, SetRunner002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Set a null event runner for current handler.
-     * @tc.expected: step1. Set failed and the event can not be send.
-     */
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    handler->SetEventRunner(nullptr);
-    bool allowSend = handler->SendEvent(Random());
-    EXPECT_FALSE(allowSend);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, SetRunner002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Set a null event runner for current handler.
+   * @tc.expected: step1. Set failed and the event can not be send.
+   */
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  handler->SetEventRunner(nullptr);
+  bool allowSend = handler->SendEvent(Random());
+  EXPECT_FALSE(allowSend);
 }
 
 /**
@@ -91,16 +85,15 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, SetRunner002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, GetRunner001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Get the event runner of current handler.
-     * @tc.expected: step1. The got runner has the same addr as created runner.
-     */
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    auto currentRunner = handler->GetEventRunner();
-    EXPECT_EQ(myRunner, currentRunner);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, GetRunner001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Get the event runner of current handler.
+   * @tc.expected: step1. The got runner has the same addr as created runner.
+   */
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  auto currentRunner = handler->GetEventRunner();
+  EXPECT_EQ(myRunner, currentRunner);
 }
 
 /**
@@ -109,15 +102,15 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, GetRunner001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, GetRunner002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Get the event runner of handler which not loaded the runner.
-     * @tc.expected: step1. Return a nullptr.
-     */
-    auto handler = std::make_shared<MyEventHandler>(nullptr);
-    auto currentRunner = handler->GetEventRunner();
-    EXPECT_EQ(nullptr, currentRunner);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, GetRunner002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Get the event runner of handler which not loaded the
+   * runner.
+   * @tc.expected: step1. Return a nullptr.
+   */
+  auto handler = std::make_shared<MyEventHandler>(nullptr);
+  auto currentRunner = handler->GetEventRunner();
+  EXPECT_EQ(nullptr, currentRunner);
 }
 
 /**
@@ -126,19 +119,19 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, GetRunner002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, DistributeEvent001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create and distribute the event.
-     * @tc.expected: step1. Distribute successfully and the event handled.
-     */
-    auto event = InnerEvent::Get(RUN_EVENT_ID);
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, DistributeEvent001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create and distribute the event.
+   * @tc.expected: step1. Distribute successfully and the event handled.
+   */
+  auto event = InnerEvent::Get(RUN_EVENT_ID);
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
 
-    handler->DistributeEvent(event);
-    bool result = CommonUtils::EventRunGet();
-    EXPECT_TRUE(result);
+  handler->DistributeEvent(event);
+  bool result = CommonUtils::EventRunGet();
+  EXPECT_TRUE(result);
 }
 
 /**
@@ -147,20 +140,20 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, DistributeEvent001, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, DistributeEvent002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create and distribute the task.
-     * @tc.expected: step1. Distribute successfully and the task executed.
-     */
-    auto f = []() { CommonUtils::TaskCalledSet(true); };
-    auto event = InnerEvent::Get(f);
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, DistributeEvent002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create and distribute the task.
+   * @tc.expected: step1. Distribute successfully and the task executed.
+   */
+  auto f = []() { CommonUtils::TaskCalledSet(true); };
+  auto event = InnerEvent::Get(f);
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
 
-    handler->DistributeEvent(event);
-    bool result = CommonUtils::TaskCalledGet();
-    EXPECT_TRUE(result);
+  handler->DistributeEvent(event);
+  bool result = CommonUtils::TaskCalledGet();
+  EXPECT_TRUE(result);
 }
 
 /**
@@ -169,19 +162,19 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, DistributeEvent002, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, DistributeEvent003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Distribute a null event.
-     * @tc.expected: step1. Distribute failed and the event not handled.
-     */
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    auto nullPtr = InnerEvent::Pointer(nullptr, nullptr);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, DistributeEvent003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Distribute a null event.
+   * @tc.expected: step1. Distribute failed and the event not handled.
+   */
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  auto nullPtr = InnerEvent::Pointer(nullptr, nullptr);
 
-    handler->DistributeEvent(nullPtr);
-    bool result = CommonUtils::EventRunGet();
-    EXPECT_FALSE(result);
+  handler->DistributeEvent(nullPtr);
+  bool result = CommonUtils::EventRunGet();
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -190,21 +183,21 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, DistributeEvent003, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, CurrentHandler001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Get current handler when handler running.
-     * @tc.expected: step1. Get successfully and the same as created handler.
-     */
-    auto myRunner = EventRunner::Create();
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    std::shared_ptr<EventHandler> myHandler;
-    auto f = [&myHandler, &handler]() { myHandler = handler->Current(); };
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, CurrentHandler001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Get current handler when handler running.
+   * @tc.expected: step1. Get successfully and the same as created handler.
+   */
+  auto myRunner = EventRunner::Create();
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  std::shared_ptr<EventHandler> myHandler;
+  auto f = [&myHandler, &handler]() { myHandler = handler->Current(); };
 
-    handler->PostTask(f);
-    uint32_t sleepTime = 20000;
-    usleep(sleepTime);
-    EXPECT_EQ(handler, myHandler);
+  handler->PostTask(f);
+  uint32_t sleepTime = 20000;
+  usleep(sleepTime);
+  EXPECT_EQ(handler, myHandler);
 }
 
 /**
@@ -213,17 +206,17 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, CurrentHandler001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, CurrentHandler002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Get current handler when handler not running.
-     * @tc.expected: step1. Return a nullptr.
-     */
-    auto myRunner = EventRunner::Create();
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    std::shared_ptr<EventHandler> myHandler = handler->Current();
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, CurrentHandler002,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Get current handler when handler not running.
+   * @tc.expected: step1. Return a nullptr.
+   */
+  auto myRunner = EventRunner::Create();
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  std::shared_ptr<EventHandler> myHandler = handler->Current();
 
-    EXPECT_EQ(nullptr, myHandler);
+  EXPECT_EQ(nullptr, myHandler);
 }
 
 /**
@@ -232,28 +225,29 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, CurrentHandler002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, CurrentHandler003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Get current handler when handler running in different handler.
-     * @tc.expected: step1. Get successfully and the same as created handler.
-     */
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    std::shared_ptr<EventHandler> myHandler;
-    auto f = [&handler, &myHandler]() {
-        auto inRunner = EventRunner::Create(false);
-        auto inHandler = std::make_shared<MyEventHandler>(inRunner);
-        auto fIn = [&inHandler]() { EXPECT_EQ(inHandler, inHandler->Current()); };
-        inHandler->PostTask(fIn);
-        inHandler->SendEvent(STOP_EVENT_ID);
-        inRunner->Run();
-        myHandler = handler->Current();
-    };
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, CurrentHandler003,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Get current handler when handler running in different
+   * handler.
+   * @tc.expected: step1. Get successfully and the same as created handler.
+   */
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  std::shared_ptr<EventHandler> myHandler;
+  auto f = [&handler, &myHandler]() {
+    auto inRunner = EventRunner::Create(false);
+    auto inHandler = std::make_shared<MyEventHandler>(inRunner);
+    auto fIn = [&inHandler]() { EXPECT_EQ(inHandler, inHandler->Current()); };
+    inHandler->PostTask(fIn);
+    inHandler->SendEvent(STOP_EVENT_ID);
+    inRunner->Run();
+    myHandler = handler->Current();
+  };
 
-    handler->PostTask(f);
-    handler->SendEvent(STOP_EVENT_ID);
-    myRunner->Run();
+  handler->PostTask(f);
+  handler->SendEvent(STOP_EVENT_ID);
+  myRunner->Run();
 }
 
 /**
@@ -262,33 +256,32 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, CurrentHandler003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Send multi events to event queue.
-     */
-    int64_t delayTime = 0;
-    uint32_t taskCalledCount = 0;
-    uint32_t expectResult = 0;
-    auto f = [&taskCalledCount]() { taskCalledCount++; };
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Send multi events to event queue.
+   */
+  int64_t delayTime = 0;
+  uint32_t taskCalledCount = 0;
+  uint32_t expectResult = 0;
+  auto f = [&taskCalledCount]() { taskCalledCount++; };
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
 
-    for (uint32_t i = 0; i < 2; ++i) {
-        handler->PostTask(f, delayTime, EventQueue::Priority::HIGH);
-        delayTime++;
-    }
+  for (uint32_t i = 0; i < 2; ++i) {
+    handler->PostTask(f, delayTime, EventQueue::Priority::HIGH);
+    delayTime++;
+  }
 
-    /**
-     * @tc.steps: step2. Remove all events, and run the runner.
-     * @tc.expected: step2. Remove successfully and no event run.
-     */
-    handler->RemoveAllEvents();
-    int64_t param = 0;
-    int64_t offsetTime = 3;
-    handler->SendEvent(STOP_EVENT_ID, param, delayTime + offsetTime);
-    myRunner->Run();
-    EXPECT_EQ(expectResult, taskCalledCount);
+  /**
+   * @tc.steps: step2. Remove all events, and run the runner.
+   * @tc.expected: step2. Remove successfully and no event run.
+   */
+  handler->RemoveAllEvents();
+  int64_t param = 0;
+  int64_t offsetTime = 3;
+  handler->SendEvent(STOP_EVENT_ID, param, delayTime + offsetTime);
+  myRunner->Run();
+  EXPECT_EQ(expectResult, taskCalledCount);
 }
 
 /**
@@ -297,16 +290,15 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove002, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Remove all events without runner.
-     * @tc.expected: step1. Remove failed.
-     */
-    auto handler = std::make_shared<MyEventHandler>(nullptr);
-    handler->RemoveAllEvents();
-    bool result = handler->SendEvent(RUN_EVENT_ID);
-    EXPECT_FALSE(result);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove002, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Remove all events without runner.
+   * @tc.expected: step1. Remove failed.
+   */
+  auto handler = std::make_shared<MyEventHandler>(nullptr);
+  handler->RemoveAllEvents();
+  bool result = handler->SendEvent(RUN_EVENT_ID);
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -315,24 +307,23 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove003, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Send event to event queue.
-     */
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    handler->SendEvent(RUN_EVENT_ID);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove003, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Send event to event queue.
+   */
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  handler->SendEvent(RUN_EVENT_ID);
 
-    /**
-     * @tc.steps: step2. Remove the event by eventId.
-     * @tc.expected: step2. Remove successfully and removed event not run.
-     */
-    handler->RemoveEvent(RUN_EVENT_ID);
-    handler->SendEvent(STOP_EVENT_ID);
-    myRunner->Run();
-    bool result = CommonUtils::EventRunGet();
-    EXPECT_FALSE(result);
+  /**
+   * @tc.steps: step2. Remove the event by eventId.
+   * @tc.expected: step2. Remove successfully and removed event not run.
+   */
+  handler->RemoveEvent(RUN_EVENT_ID);
+  handler->SendEvent(STOP_EVENT_ID);
+  myRunner->Run();
+  bool result = CommonUtils::EventRunGet();
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -341,16 +332,15 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove004, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Remove an event by eventId without runner.
-     * @tc.expected: step1. Remove failed.
-     */
-    auto handler = std::make_shared<MyEventHandler>(nullptr);
-    handler->RemoveEvent(Random());
-    bool result = handler->SendEvent(RUN_EVENT_ID);
-    EXPECT_FALSE(result);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove004, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Remove an event by eventId without runner.
+   * @tc.expected: step1. Remove failed.
+   */
+  auto handler = std::make_shared<MyEventHandler>(nullptr);
+  handler->RemoveEvent(Random());
+  bool result = handler->SendEvent(RUN_EVENT_ID);
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -359,25 +349,24 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove005, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Send event to event queue.
-     */
-    int64_t param = 0;
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    handler->SendEvent(RUN_EVENT_ID, param, 0);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove005, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Send event to event queue.
+   */
+  int64_t param = 0;
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  handler->SendEvent(RUN_EVENT_ID, param, 0);
 
-    /**
-     * @tc.steps: step2. Remove the event by eventId and param.
-     * @tc.expected: step2. Remove successfully and removed event not run.
-     */
-    handler->RemoveEvent(RUN_EVENT_ID, param);
-    handler->SendEvent(STOP_EVENT_ID);
-    myRunner->Run();
-    bool result = CommonUtils::EventRunGet();
-    EXPECT_FALSE(result);
+  /**
+   * @tc.steps: step2. Remove the event by eventId and param.
+   * @tc.expected: step2. Remove successfully and removed event not run.
+   */
+  handler->RemoveEvent(RUN_EVENT_ID, param);
+  handler->SendEvent(STOP_EVENT_ID);
+  myRunner->Run();
+  bool result = CommonUtils::EventRunGet();
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -386,17 +375,16 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove006, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Remove an event by eventId and param without runner.
-     * @tc.expected: step1. Remove failed.
-     */
-    int64_t param = 0;
-    auto handler = std::make_shared<MyEventHandler>(nullptr);
-    handler->RemoveEvent(Random(), param);
-    bool result = handler->SendEvent(RUN_EVENT_ID);
-    EXPECT_FALSE(result);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove006, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Remove an event by eventId and param without runner.
+   * @tc.expected: step1. Remove failed.
+   */
+  int64_t param = 0;
+  auto handler = std::make_shared<MyEventHandler>(nullptr);
+  handler->RemoveEvent(Random(), param);
+  bool result = handler->SendEvent(RUN_EVENT_ID);
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -405,26 +393,25 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove006, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove007, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Post a task to event queue.
-     */
-    string taskName = std::to_string(Random());
-    auto f = []() { CommonUtils::TaskCalledSet(true); };
-    auto myRunner = EventRunner::Create(false);
-    auto handler = std::make_shared<MyEventHandler>(myRunner);
-    handler->PostTask(f, taskName);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove007, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Post a task to event queue.
+   */
+  string taskName = std::to_string(Random());
+  auto f = []() { CommonUtils::TaskCalledSet(true); };
+  auto myRunner = EventRunner::Create(false);
+  auto handler = std::make_shared<MyEventHandler>(myRunner);
+  handler->PostTask(f, taskName);
 
-    /**
-     * @tc.steps: step2. Remove the task by name.
-     * @tc.expected: step2. Remove successfully and removed task not run.
-     */
-    handler->RemoveTask(taskName);
-    handler->SendEvent(STOP_EVENT_ID);
-    myRunner->Run();
-    bool result = CommonUtils::TaskCalledGet();
-    EXPECT_FALSE(result);
+  /**
+   * @tc.steps: step2. Remove the task by name.
+   * @tc.expected: step2. Remove successfully and removed task not run.
+   */
+  handler->RemoveTask(taskName);
+  handler->SendEvent(STOP_EVENT_ID);
+  myRunner->Run();
+  bool result = CommonUtils::TaskCalledGet();
+  EXPECT_FALSE(result);
 }
 
 /**
@@ -433,15 +420,14 @@ HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove007, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: SR000BTOPD SR000BTOPJ SR000BTOPM
  */
-HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove008, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Remove a task by name without runner.
-     * @tc.expected: step1. Remove failed.
-     */
-    string taskName = std::to_string(Random());
-    auto handler = std::make_shared<MyEventHandler>(nullptr);
-    handler->RemoveTask(taskName);
-    bool result = handler->SendEvent(RUN_EVENT_ID);
-    EXPECT_FALSE(result);
+HWTEST_F(EventHandlerSetGetRemoveModuleTest, Remove008, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Remove a task by name without runner.
+   * @tc.expected: step1. Remove failed.
+   */
+  string taskName = std::to_string(Random());
+  auto handler = std::make_shared<MyEventHandler>(nullptr);
+  handler->RemoveTask(taskName);
+  bool result = handler->SendEvent(RUN_EVENT_ID);
+  EXPECT_FALSE(result);
 }

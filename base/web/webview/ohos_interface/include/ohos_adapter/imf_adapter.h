@@ -169,8 +169,9 @@ public:
 
     virtual void SetNeedUnderLine(bool isNeedUnderline) = 0;
 
-    virtual void AutoFillWithIMFEvent(bool isUsername, bool isOtherAccount, bool isNewPassword,
-        const std::string& content) {}
+    virtual void AutoFillWithIMFEvent(
+        bool isUsername, bool isOtherAccount, bool isNewPassword, const std::string& content)
+    {}
 };
 
 class IMFAdapter {

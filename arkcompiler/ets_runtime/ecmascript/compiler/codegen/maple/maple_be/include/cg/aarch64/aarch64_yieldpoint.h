@@ -23,14 +23,15 @@ using namespace maple;
 
 class AArch64YieldPointInsertion : public YieldPointInsertion {
 public:
-    explicit AArch64YieldPointInsertion(CGFunc &func, LoopAnalysis &loop) : YieldPointInsertion(func, loop) {}
+  explicit AArch64YieldPointInsertion(CGFunc &func, LoopAnalysis &loop)
+      : YieldPointInsertion(func, loop) {}
 
-    ~AArch64YieldPointInsertion() override = default;
+  ~AArch64YieldPointInsertion() override = default;
 
-    void Run() override;
+  void Run() override;
 
 private:
-    void InsertYieldPoint();
+  void InsertYieldPoint();
 };
 } /* namespace maplebe */
 

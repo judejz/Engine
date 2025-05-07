@@ -20,7 +20,8 @@ namespace panda::abc2program {
 
 AbcFieldProcessor::AbcFieldProcessor(panda_file::File::EntityId entity_id, Abc2ProgramEntityContainer &entity_container,
                                      pandasm::Record &record)
-    : AbcFileEntityProcessor(entity_id, entity_container), record_(record),
+    : AbcFileEntityProcessor(entity_id, entity_container),
+      record_(record),
       type_converter_(entity_container),
       field_(pandasm::Field(LANG_ECMA))
 {
@@ -77,18 +78,18 @@ void AbcFieldProcessor::FillMetaDataValue()
             if (record_.name == ES_MODULE_RECORD || field_.name == MODULE_RECORD_IDX) {
                 entity_container_.AddModuleLiteralArrayId(val);
                 auto module_literal_array_id_name = entity_container_.GetLiteralArrayIdName(val);
-                field_.metadata->SetValue(pandasm::ScalarValue::Create<pandasm::Value::Type::LITERALARRAY>(
-                    module_literal_array_id_name));
+                field_.metadata->SetValue(
+                    pandasm::ScalarValue::Create<pandasm::Value::Type::LITERALARRAY>(module_literal_array_id_name));
             } else if (record_.name == ES_SCOPE_NAMES_RECORD || field_.name == SCOPE_NAMES) {
                 entity_container_.AddUnnestedLiteralArrayId(val);
                 auto literal_array_id_name = entity_container_.GetLiteralArrayIdName(val);
-                field_.metadata->SetValue(pandasm::ScalarValue::Create<pandasm::Value::Type::LITERALARRAY>(
-                    literal_array_id_name));
+                field_.metadata->SetValue(
+                    pandasm::ScalarValue::Create<pandasm::Value::Type::LITERALARRAY>(literal_array_id_name));
             } else if (field_.name == MODULE_REQUEST_PAHSE_IDX) {
                 entity_container_.AddModuleRequestPhaseId(val);
                 auto module_literal_array_id_name = entity_container_.GetLiteralArrayIdName(val);
-                field_.metadata->SetValue(pandasm::ScalarValue::Create<pandasm::Value::Type::LITERALARRAY>(
-                    module_literal_array_id_name));
+                field_.metadata->SetValue(
+                    pandasm::ScalarValue::Create<pandasm::Value::Type::LITERALARRAY>(module_literal_array_id_name));
             } else if (field_.name == JSON_FILE_CONTENT) {
                 auto json_string_id = panda_file::File::EntityId(val);
                 field_.metadata->SetValue(pandasm::ScalarValue::Create<pandasm::Value::Type::STRING>(

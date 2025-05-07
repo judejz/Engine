@@ -26,11 +26,11 @@ namespace Global {
 namespace I18n {
 class IndexUtil {
 public:
-    explicit IndexUtil(const std::string &localeTag);
+    explicit IndexUtil(const std::string& localeTag);
     ~IndexUtil();
     std::vector<std::string> GetIndexList();
-    void AddLocale(const std::string &localeTag);
-    std::string GetIndex(const std::string &String);
+    void AddLocale(const std::string& localeTag);
+    std::string GetIndex(const std::string& String);
 
 private:
     std::unique_ptr<icu::AlphabeticIndex> index;

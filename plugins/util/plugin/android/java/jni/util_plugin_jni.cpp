@@ -14,14 +14,14 @@
  */
 #include "plugins/util/plugin/android/java/jni/util_plugin_jni.h"
 
-#include <jni.h>
-#include <string>
-#include <locale>
 #include <codecvt>
+#include <jni.h>
+#include <locale>
+#include <string>
 
+#include "inner_api/plugin_utils_inner.h"
 #include "log.h"
 #include "plugin_utils.h"
-#include "inner_api/plugin_utils_inner.h"
 
 namespace OHOS::Plugin {
 namespace {
@@ -78,10 +78,10 @@ void UtilPluginJni::NativeInit(JNIEnv* env, jobject jobj)
     env->DeleteLocalRef(cls);
 }
 
-static jstring StringToJavaString(JNIEnv* env, const std::string &string)
+static jstring StringToJavaString(JNIEnv* env, const std::string& string)
 {
     std::u16string str = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(string);
-    return env->NewString(reinterpret_cast<const jchar *>(str.data()), str.length());
+    return env->NewString(reinterpret_cast<const jchar*>(str.data()), str.length());
 }
 
 static jstring charToLatin1JavaString(JNIEnv* env, const char* charData)
@@ -89,15 +89,15 @@ static jstring charToLatin1JavaString(JNIEnv* env, const char* charData)
     jclass strClass = env->FindClass("java/lang/String");
     jmethodID ctorID = env->GetMethodID(strClass, "<init>", "([BLjava/lang/String;)V");
     jbyteArray bytes = env->NewByteArray(strlen(charData));
-    env->SetByteArrayRegion(bytes, 0, strlen(charData), (jbyte*) charData);
+    env->SetByteArrayRegion(bytes, 0, strlen(charData), (jbyte*)charData);
     jstring encoding = env->NewStringUTF("latin1");
-    return (jstring) env->NewObject(strClass, ctorID, bytes, encoding);
+    return (jstring)env->NewObject(strClass, ctorID, bytes, encoding);
 }
 
 std::string hexTostring(const std::string& str)
 {
     std::string result = "";
-    for (size_t i = 0; i < str.length(); i += 2) {   // 2: two hex characters combined to one character
+    for (size_t i = 0; i < str.length(); i += 2) { // 2: two hex characters combined to one character
         std::string byte = str.substr(i, 2);
         char chr = (char)(int)strtol(byte.c_str(), NULL, 16);
         if (chr == NULL) {
@@ -144,12 +144,12 @@ std::string UtilPluginJni::Decode(std::string input, std::string encoding)
 
     const char* inputData = input.data();
     const char* encodingData = encoding.data();
-    
+
     jstring jinput = charToLatin1JavaString(env, inputData);
     jstring jencoding = charToLatin1JavaString(env, encodingData);
-    
-    jresult = static_cast<jstring>(
-        env->CallObjectMethod(g_pluginClass.globalRef, g_pluginClass.decode, jinput, jencoding));
+
+    jresult =
+        static_cast<jstring>(env->CallObjectMethod(g_pluginClass.globalRef, g_pluginClass.decode, jinput, jencoding));
     if (env->ExceptionCheck()) {
         LOGE("Util JNI: call decode failed");
         env->ExceptionDescribe();

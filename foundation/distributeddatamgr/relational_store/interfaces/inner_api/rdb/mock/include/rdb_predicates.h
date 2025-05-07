@@ -16,27 +16,26 @@
 #ifndef NATIVE_RDB_RDBPREDICATES_H
 #define NATIVE_RDB_RDBPREDICATES_H
 
-
 #include "abs_rdb_predicates.h"
 
 namespace OHOS {
 namespace NativeRdb {
 class RdbPredicates : public AbsRdbPredicates {
 public:
-    explicit RdbPredicates(const std::string &tableName);
-    ~RdbPredicates() override {}
+  explicit RdbPredicates(const std::string &tableName);
+  ~RdbPredicates() override {}
 
-    std::string GetJoinClause() const override;
-    RdbPredicates *CrossJoin(const std::string &tableName);
-    RdbPredicates *InnerJoin(const std::string &tableName);
-    RdbPredicates *LeftOuterJoin(const std::string &tableName);
-    RdbPredicates *Using(const std::vector<std::string> &fields);
-    RdbPredicates *On(const std::vector<std::string> &clauses);
+  std::string GetJoinClause() const override;
+  RdbPredicates *CrossJoin(const std::string &tableName);
+  RdbPredicates *InnerJoin(const std::string &tableName);
+  RdbPredicates *LeftOuterJoin(const std::string &tableName);
+  RdbPredicates *Using(const std::vector<std::string> &fields);
+  RdbPredicates *On(const std::vector<std::string> &clauses);
 
 private:
-    std::string ProcessJoins() const;
-    std::string GetGrammar(int type) const;
-    RdbPredicates *Join(int join, const std::string &tableName);
+  std::string ProcessJoins() const;
+  std::string GetGrammar(int type) const;
+  RdbPredicates *Join(int join, const std::string &tableName);
 };
 } // namespace NativeRdb
 } // namespace OHOS

@@ -14,15 +14,13 @@
  */
 
 #include "vsync_connection_proxy.h"
+
 #include "graphic_common.h"
 #include "vsync_log.h"
 
 namespace OHOS {
 namespace Rosen {
-VSyncConnectionProxy::VSyncConnectionProxy(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<IVSyncConnection>(impl)
-{
-}
+VSyncConnectionProxy::VSyncConnectionProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IVSyncConnection>(impl) {}
 
 VsyncError VSyncConnectionProxy::RequestNextVSync()
 {
@@ -78,7 +76,7 @@ VsyncError VSyncConnectionProxy::SetUiDvsyncConfig(int32_t bufferCount)
     return VSYNC_ERROR_OK;
 }
 
-VsyncError VSyncConnectionProxy::GetReceiveFd(int32_t &fd)
+VsyncError VSyncConnectionProxy::GetReceiveFd(int32_t& fd)
 {
     MessageOption opt;
     MessageParcel arg;
@@ -129,5 +127,5 @@ VsyncError VSyncConnectionProxy::Destroy()
     }
     return VSYNC_ERROR_OK;
 }
-} // namespace Vsync
+} // namespace Rosen
 } // namespace OHOS

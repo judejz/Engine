@@ -16,12 +16,12 @@
 #ifndef NAPI_COMMON_H
 #define NAPI_COMMON_H
 
-#include <string>
-#include <vector>
-#include "napi/native_api.h"
-#include "napi/native_node_api.h"
 #include "base_context.h"
 #include "event_context.h"
+#include "napi/native_api.h"
+#include "napi/native_node_api.h"
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace NetManagerStandard {

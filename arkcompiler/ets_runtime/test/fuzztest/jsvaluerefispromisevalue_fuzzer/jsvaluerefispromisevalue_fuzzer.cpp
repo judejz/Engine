@@ -22,37 +22,35 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-Local<JSValueRef> RejectCallback(JsiRuntimeCallInfo *info)
-{
-    EscapeLocalScope scope(info->GetVM());
-    return scope.Escape(ArrayRef::New(info->GetVM(), info->GetArgsNumber()));
+Local<JSValueRef> RejectCallback(JsiRuntimeCallInfo *info) {
+  EscapeLocalScope scope(info->GetVM());
+  return scope.Escape(ArrayRef::New(info->GetVM(), info->GetArgsNumber()));
 }
 
-void JSValueRefIsPromiseValueFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        std::cout << "illegal input!";
-        return;
-    }
-    Local<PromiseCapabilityRef> capability = PromiseCapabilityRef::New(vm);
-    Local<PromiseRef> promise = capability->GetPromise(vm);
-    FunctionCallback nativeFunc = RejectCallback;
-    NativePointerCallback deleter = nullptr;
-    Local<FunctionRef> reject = FunctionRef::New(vm, nativeFunc, deleter, (void *)(data + size));
-    Local<PromiseRef> catchPromise = promise->Catch(vm, reject);
-    promise->IsPromise(vm);
-    catchPromise->IsPromise(vm);
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefIsPromiseValueFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    std::cout << "illegal input!";
+    return;
+  }
+  Local<PromiseCapabilityRef> capability = PromiseCapabilityRef::New(vm);
+  Local<PromiseRef> promise = capability->GetPromise(vm);
+  FunctionCallback nativeFunc = RejectCallback;
+  NativePointerCallback deleter = nullptr;
+  Local<FunctionRef> reject =
+      FunctionRef::New(vm, nativeFunc, deleter, (void *)(data + size));
+  Local<PromiseRef> catchPromise = promise->Catch(vm, reject);
+  promise->IsPromise(vm);
+  catchPromise->IsPromise(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefIsPromiseValueFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefIsPromiseValueFuzzTest(data, size);
+  return 0;
 }

@@ -26,26 +26,26 @@ namespace OHOS {
 namespace MetadataManager {
 // GSERROR_OK for success, GSERROR_API_FAILED for fail
 template <typename T>
-static GSError ConvertMetadataToVec(const T& metadata, std::vector<uint8_t>& data)
-{
-    data.resize(sizeof(T));
-    if (memcpy_s(data.data(), data.size(), &metadata, sizeof(T)) != EOK) {
-        return GSERROR_API_FAILED;
-    }
-    return GSERROR_OK;
+static GSError ConvertMetadataToVec(const T &metadata,
+                                    std::vector<uint8_t> &data) {
+  data.resize(sizeof(T));
+  if (memcpy_s(data.data(), data.size(), &metadata, sizeof(T)) != EOK) {
+    return GSERROR_API_FAILED;
+  }
+  return GSERROR_OK;
 }
 
 template <typename T>
-static int32_t ConvertVecToMetadata(const std::vector<uint8_t>& data, T& metadata)
-{
-    if (data.size() != sizeof(T)) {
-        return GSERROR_NOT_SUPPORT;
-    }
+static int32_t ConvertVecToMetadata(const std::vector<uint8_t> &data,
+                                    T &metadata) {
+  if (data.size() != sizeof(T)) {
+    return GSERROR_NOT_SUPPORT;
+  }
 
-    if (memcpy_s(&metadata, sizeof(T), data.data(), data.size()) != EOK) {
-        return GSERROR_API_FAILED;
-    }
-    return GSERROR_OK;
+  if (memcpy_s(&metadata, sizeof(T), data.data(), data.size()) != EOK) {
+    return GSERROR_API_FAILED;
+  }
+  return GSERROR_OK;
 }
 } // namespace MetadataManager
 } // namespace OHOS

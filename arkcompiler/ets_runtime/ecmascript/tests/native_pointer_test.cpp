@@ -27,25 +27,24 @@ using namespace panda::ecmascript;
 using FunctionPtr = void (*)(panda::ecmascript::JSHandle<EcmaString> &);
 
 namespace panda::test {
-class NativePointerTest : public BaseTestWithScope<false> {
-};
+class NativePointerTest : public BaseTestWithScope<false> {};
 
-HWTEST_F_L0(NativePointerTest, Print)
-{
-    // mock object needed in test
-    char array[] = "Hello World!";
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-    JSHandle<EcmaString> str = factory->NewFromASCII(array);
-    EXPECT_TRUE(*str != nullptr);
+HWTEST_F_L0(NativePointerTest, Print) {
+  // mock object needed in test
+  char array[] = "Hello World!";
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+  JSHandle<EcmaString> str = factory->NewFromASCII(array);
+  EXPECT_TRUE(*str != nullptr);
 
-    JSHandle<JSFunction> jsFunction = factory->NewJSFunction(env);
-    EXPECT_TRUE(*jsFunction != nullptr);
+  JSHandle<JSFunction> jsFunction = factory->NewJSFunction(env);
+  EXPECT_TRUE(*jsFunction != nullptr);
 
-    JSHandle<Method> target = factory->NewMethodForNativeFunction(nullptr);
-    jsFunction->SetMethod(thread, target.GetTaggedValue());
+  JSHandle<Method> target = factory->NewMethodForNativeFunction(nullptr);
+  jsFunction->SetMethod(thread, target.GetTaggedValue());
 
-    // run cpp methed 'Print'
-    ASSERT_EQ(Method::Cast(target.GetTaggedValue().GetTaggedObject()), jsFunction->GetCallTarget());
+  // run cpp methed 'Print'
+  ASSERT_EQ(Method::Cast(target.GetTaggedValue().GetTaggedObject()),
+            jsFunction->GetCallTarget());
 }
-}  // namespace panda::test
+} // namespace panda::test

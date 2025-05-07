@@ -12,18 +12,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <securec.h>
-#include <gtest/gtest.h>
-#include <surface.h>
-#include <consumer_surface.h>
-#include <native_window.h>
 #include "buffer_consumer_listener.h"
-#include "sync_fence.h"
-#include <message_option.h>
-#include <message_parcel.h>
-#include "transact_surface_delegator_stub.h"
 #include "buffer_log.h"
 #include "producer_surface_delegator.h"
+#include "sync_fence.h"
+#include "transact_surface_delegator_stub.h"
+#include <consumer_surface.h>
+#include <gtest/gtest.h>
+#include <message_option.h>
+#include <message_parcel.h>
+#include <native_window.h>
+#include <securec.h>
+#include <surface.h>
 
 using namespace testing;
 using namespace testing::ext;
@@ -31,64 +31,62 @@ using namespace testing::ext;
 namespace OHOS::Rosen {
 class TransactSurfaceDelegatorStubTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    static inline sptr<TransactSurfaceDelegatorStub> tsd = nullptr;
-    static inline sptr<ProducerSurfaceDelegator> surfaceDelegator = nullptr;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  static inline sptr<TransactSurfaceDelegatorStub> tsd = nullptr;
+  static inline sptr<ProducerSurfaceDelegator> surfaceDelegator = nullptr;
 };
 
-void TransactSurfaceDelegatorStubTest::SetUpTestCase()
-{
-    tsd = new TransactSurfaceDelegatorStub();
-    surfaceDelegator = ProducerSurfaceDelegator::Create();
+void TransactSurfaceDelegatorStubTest::SetUpTestCase() {
+  tsd = new TransactSurfaceDelegatorStub();
+  surfaceDelegator = ProducerSurfaceDelegator::Create();
 }
 
-void TransactSurfaceDelegatorStubTest::TearDownTestCase()
-{
-    tsd = nullptr;
-    surfaceDelegator = nullptr;
-}
-
-/*
-* Function: SetClient
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetClient
-*                  2. check ret
- */
-HWTEST_F(TransactSurfaceDelegatorStubTest, SetClient001, Function | MediumTest | Level2)
-{
-    bool ret = tsd->SetClient(surfaceDelegator->AsObject());
-    EXPECT_EQ(ret, true);
+void TransactSurfaceDelegatorStubTest::TearDownTestCase() {
+  tsd = nullptr;
+  surfaceDelegator = nullptr;
 }
 
 /*
-* Function: SendSelfProxy
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SendSelfProxy
-*                  2. check ret
+ * Function: SetClient
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetClient
+ *                  2. check ret
  */
-HWTEST_F(TransactSurfaceDelegatorStubTest, SendSelfProxy001, Function | MediumTest | Level2)
-{
-    int ret = tsd->SendSelfProxy();
-    ASSERT_EQ(ret, ERR_NONE);
+HWTEST_F(TransactSurfaceDelegatorStubTest, SetClient001,
+         Function | MediumTest | Level2) {
+  bool ret = tsd->SetClient(surfaceDelegator->AsObject());
+  EXPECT_EQ(ret, true);
 }
 
 /*
-* Function: ReadNativeHandle
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ReadNativeHandle
-*                  2. check ret
+ * Function: SendSelfProxy
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SendSelfProxy
+ *                  2. check ret
  */
-HWTEST_F(TransactSurfaceDelegatorStubTest, ReadNativeHandle001, Function | MediumTest | Level2)
-{
-    MessageParcel input;
-    NativeHandleT* buffer = tsd->ReadNativeHandle(input);
-    EXPECT_EQ(buffer, nullptr);
+HWTEST_F(TransactSurfaceDelegatorStubTest, SendSelfProxy001,
+         Function | MediumTest | Level2) {
+  int ret = tsd->SendSelfProxy();
+  ASSERT_EQ(ret, ERR_NONE);
+}
+
+/*
+ * Function: ReadNativeHandle
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ReadNativeHandle
+ *                  2. check ret
+ */
+HWTEST_F(TransactSurfaceDelegatorStubTest, ReadNativeHandle001,
+         Function | MediumTest | Level2) {
+  MessageParcel input;
+  NativeHandleT *buffer = tsd->ReadNativeHandle(input);
+  EXPECT_EQ(buffer, nullptr);
 }
 } // namespace OHOS::Rosen

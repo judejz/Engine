@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_grid_row_bridge.h"
+
 #include "bridge/declarative_frontend/engine/jsi/jsi_types.h"
 #include "core/components/common/layout/constants.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
@@ -54,8 +55,8 @@ ArkUINativeModuleValue GridRowBridge::SetAlignItems(ArkUIRuntimeCallInfo* runtim
             alignItem == static_cast<int32_t>(OHOS::Ace::FlexAlign::STRETCH)) {
             GetArkUINodeModifiers()->getGridRowModifier()->setAlignItems(nativeNode, alignItem);
         } else if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)) {
-            GetArkUINodeModifiers()->getGridRowModifier()->setAlignItems(nativeNode,
-                static_cast<int32_t>(OHOS::Ace::FlexAlign::FLEX_START));
+            GetArkUINodeModifiers()->getGridRowModifier()->setAlignItems(
+                nativeNode, static_cast<int32_t>(OHOS::Ace::FlexAlign::FLEX_START));
         }
     } else {
         GetArkUINodeModifiers()->getGridRowModifier()->resetAlignItems(nativeNode);
@@ -121,7 +122,7 @@ ArkUINativeModuleValue GridRowBridge::SetBreakpoints(ArkUIRuntimeCallInfo* runti
     }
     auto arrayVal = panda::Local<panda::ArrayRef>(secondArg);
     auto length = arrayVal->Length(vm);
-    if (length <= 0 || length > (MAX_NUMBER_BREAKPOINT-1)) {
+    if (length <= 0 || length > (MAX_NUMBER_BREAKPOINT - 1)) {
         GetArkUINodeModifiers()->getGridRowModifier()->setBreakpoints(
             nativeNode, reference, pointValues.data(), pointStr.data(), size);
         return panda::JSValueRef::Undefined(vm);
@@ -138,8 +139,8 @@ ArkUINativeModuleValue GridRowBridge::SetBreakpoints(ArkUIRuntimeCallInfo* runti
         pointStr.push_back(calcStr.c_str());
         size++;
     }
-    GetArkUINodeModifiers()->getGridRowModifier()->setBreakpoints(nativeNode, reference, pointValues.data(),
-        pointStr.data(), size);
+    GetArkUINodeModifiers()->getGridRowModifier()->setBreakpoints(
+        nativeNode, reference, pointValues.data(), pointStr.data(), size);
     return panda::JSValueRef::Undefined(vm);
 }
 ArkUINativeModuleValue GridRowBridge::ResetBreakpoints(ArkUIRuntimeCallInfo* runtimeCallInfo)
@@ -303,7 +304,7 @@ ArkUINativeModuleValue GridRowBridge::ResetGutter(ArkUIRuntimeCallInfo* runtimeC
 
 ArkUINativeModuleValue GridRowBridge::SetOnBreakpointChange(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
     Local<JSValueRef> callbackArg = runtimeCallInfo->GetCallArgRef(1);
@@ -315,17 +316,16 @@ ArkUINativeModuleValue GridRowBridge::SetOnBreakpointChange(ArkUIRuntimeCallInfo
         return panda::JSValueRef::Undefined(vm);
     }
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(const std::string&)> callback = [vm, frameNode,
-        func = panda::CopyableGlobal(vm, func)](const std::string& changeStr) {
+    std::function<void(const std::string&)> callback = [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
+                                                           const std::string& changeStr) {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
-        panda::Local<panda::JSValueRef> params[1] = {
-            panda::StringRef::NewFromUtf8(vm, changeStr.c_str()) };
+        panda::Local<panda::JSValueRef> params[1] = { panda::StringRef::NewFromUtf8(vm, changeStr.c_str()) };
         func->Call(vm, func.ToLocal(), params, 1);
     };
-    GetArkUINodeModifiers()->getGridRowModifier()->setOnBreakpointChange(nativeNode,
-        reinterpret_cast<void*>(&callback));
+    GetArkUINodeModifiers()->getGridRowModifier()->setOnBreakpointChange(
+        nativeNode, reinterpret_cast<void*>(&callback));
 
     return panda::JSValueRef::Undefined(vm);
 }
@@ -339,4 +339,4 @@ ArkUINativeModuleValue GridRowBridge::ResetOnBreakpointChange(ArkUIRuntimeCallIn
     GetArkUINodeModifiers()->getGridRowModifier()->resetOnBreakpointChange(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

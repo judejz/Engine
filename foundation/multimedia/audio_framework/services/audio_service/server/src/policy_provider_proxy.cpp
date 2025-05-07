@@ -17,109 +17,124 @@
 #endif
 
 #include "policy_provider_proxy.h"
-#include "audio_service_log.h"
 #include "audio_errors.h"
+#include "audio_service_log.h"
 
 namespace OHOS {
 namespace AudioStandard {
-PolicyProviderProxy::PolicyProviderProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IPolicyProviderIpc>(impl)
-{
+PolicyProviderProxy::PolicyProviderProxy(const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<IPolicyProviderIpc>(impl) {}
+
+PolicyProviderProxy::~PolicyProviderProxy() {}
+
+int32_t
+PolicyProviderProxy::GetProcessDeviceInfo(const AudioProcessConfig &config,
+                                          DeviceInfo &deviceInfo) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+
+  CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR,
+                           "Write descriptor failed!");
+
+  ProcessConfig::WriteConfigToParcel(config, data);
+  int ret = Remote()->SendRequest(IPolicyProviderMsg::GET_DEVICE_INFO, data,
+                                  reply, option);
+  CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED,
+                           "GetProcessDeviceInfo failed, error: %{public}d",
+                           ret);
+  deviceInfo.Unmarshalling(reply);
+  return SUCCESS;
 }
 
-PolicyProviderProxy::~PolicyProviderProxy()
-{
+int32_t PolicyProviderProxy::InitSharedVolume(
+    std::shared_ptr<AudioSharedMemory> &buffer) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+
+  CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR,
+                           "Write descriptor failed!");
+
+  int ret = Remote()->SendRequest(IPolicyProviderMsg::INIT_VOLUME_MAP, data,
+                                  reply, option);
+  CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED,
+                           "InitSharedVolume failed, error: %{public}d", ret);
+  buffer = AudioSharedMemory::ReadFromParcel(reply);
+  CHECK_AND_RETURN_RET_LOG(buffer != nullptr, ERR_OPERATION_FAILED,
+                           "ReadFromParcel failed");
+  return SUCCESS;
 }
 
-int32_t PolicyProviderProxy::GetProcessDeviceInfo(const AudioProcessConfig &config, DeviceInfo &deviceInfo)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+int32_t PolicyProviderProxy::SetWakeUpAudioCapturerFromAudioServer(
+    const AudioProcessConfig &config) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR, "Write descriptor failed!");
+  CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR,
+                           "Write descriptor failed!");
 
-    ProcessConfig::WriteConfigToParcel(config, data);
-    int ret = Remote()->SendRequest(IPolicyProviderMsg::GET_DEVICE_INFO, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED, "GetProcessDeviceInfo failed, error: %{public}d",
-        ret);
-    deviceInfo.Unmarshalling(reply);
-    return SUCCESS;
+  ProcessConfig::WriteConfigToParcel(config, data);
+  int ret = Remote()->SendRequest(IPolicyProviderMsg::SET_WAKEUP_ADUIO_CAPTURER,
+                                  data, reply, option);
+  CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED,
+                           "failed, error: %{public}d", ret);
+
+  return reply.ReadInt32();
 }
 
-int32_t PolicyProviderProxy::InitSharedVolume(std::shared_ptr<AudioSharedMemory> &buffer)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+int32_t PolicyProviderProxy::NotifyCapturerAdded(AudioCapturerInfo capturerInfo,
+                                                 AudioStreamInfo streamInfo,
+                                                 uint32_t sessionId) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR, "Write descriptor failed!");
+  CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR,
+                           "Write descriptor failed!");
+  capturerInfo.Marshalling(data);
+  streamInfo.Marshalling(data);
+  data.WriteUint32(sessionId);
 
-    int ret = Remote()->SendRequest(IPolicyProviderMsg::INIT_VOLUME_MAP, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED, "InitSharedVolume failed, error: %{public}d", ret);
-    buffer = AudioSharedMemory::ReadFromParcel(reply);
-    CHECK_AND_RETURN_RET_LOG(buffer != nullptr, ERR_OPERATION_FAILED, "ReadFromParcel failed");
-    return SUCCESS;
+  int ret = Remote()->SendRequest(IPolicyProviderMsg::SET_AUDIO_CAPTURER, data,
+                                  reply, option);
+  CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED,
+                           "failed, error: %{public}d", ret);
+
+  return reply.ReadInt32();
 }
 
-int32_t PolicyProviderProxy::SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+int32_t PolicyProviderProxy::NotifyWakeUpCapturerRemoved() {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR, "Write descriptor failed!");
+  CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR,
+                           "Write descriptor failed!");
 
-    ProcessConfig::WriteConfigToParcel(config, data);
-    int ret = Remote()->SendRequest(IPolicyProviderMsg::SET_WAKEUP_ADUIO_CAPTURER, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED, "failed, error: %{public}d", ret);
+  int ret = Remote()->SendRequest(IPolicyProviderMsg::REMOVE_WAKEUP_CAPUTER,
+                                  data, reply, option);
+  CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED,
+                           "failed, error: %{public}d", ret);
 
-    return reply.ReadInt32();
+  return reply.ReadInt32();
 }
 
-int32_t PolicyProviderProxy::NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-    uint32_t sessionId)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+bool PolicyProviderProxy::IsAbsVolumeSupported() {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR, "Write descriptor failed!");
-    capturerInfo.Marshalling(data);
-    streamInfo.Marshalling(data);
-    data.WriteUint32(sessionId);
+  CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR,
+                           "Write descriptor failed!");
 
-    int ret = Remote()->SendRequest(IPolicyProviderMsg::SET_AUDIO_CAPTURER, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED, "failed, error: %{public}d", ret);
+  int ret = Remote()->SendRequest(IPolicyProviderMsg::IS_ABS_VOLUME_SUPPORTED,
+                                  data, reply, option);
+  CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED,
+                           "failed, error: %{public}d", ret);
 
-    return reply.ReadInt32();
-}
-
-int32_t PolicyProviderProxy::NotifyWakeUpCapturerRemoved()
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR, "Write descriptor failed!");
-
-    int ret = Remote()->SendRequest(IPolicyProviderMsg::REMOVE_WAKEUP_CAPUTER, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED, "failed, error: %{public}d", ret);
-
-    return reply.ReadInt32();
-}
-
-bool PolicyProviderProxy::IsAbsVolumeSupported()
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR, "Write descriptor failed!");
-
-    int ret = Remote()->SendRequest(IPolicyProviderMsg::IS_ABS_VOLUME_SUPPORTED, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED, "failed, error: %{public}d", ret);
-
-    return reply.ReadBool();
+  return reply.ReadBool();
 }
 } // namespace AudioStandard
 } // namespace OHOS

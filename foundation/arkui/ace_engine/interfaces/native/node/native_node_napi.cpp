@@ -206,8 +206,7 @@ int32_t OH_ArkUI_GetDrawableDescriptorFromResourceNapiValue(
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_ErrorCode  OH_ArkUI_GetNavigationId(
-    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
+ArkUI_ErrorCode OH_ArkUI_GetNavigationId(ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
 {
     CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(buffer, ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -216,8 +215,7 @@ ArkUI_ErrorCode  OH_ArkUI_GetNavigationId(
     CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
     CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
-    auto ret =
-        navigationAPI->getNavigationId(node->uiNodeHandle, buffer, bufferSize, writeLength);
+    auto ret = navigationAPI->getNavigationId(node->uiNodeHandle, buffer, bufferSize, writeLength);
     return static_cast<ArkUI_ErrorCode>(ret);
 }
 
@@ -231,8 +229,7 @@ ArkUI_ErrorCode OH_ArkUI_GetNavDestinationName(
     CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
     CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
-    auto ret =
-        navigationAPI->getNavDestinationName(node->uiNodeHandle, buffer, bufferSize, writeLength);
+    auto ret = navigationAPI->getNavDestinationName(node->uiNodeHandle, buffer, bufferSize, writeLength);
     return static_cast<ArkUI_ErrorCode>(ret);
 }
 
@@ -259,8 +256,7 @@ ArkUI_ErrorCode OH_ArkUI_GetNavDestinationNameByIndex(
     CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
     CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
-    auto ret =
-        navigationAPI->getNavDesNameByIndex(node->uiNodeHandle, index, buffer, bufferSize, writeLength);
+    auto ret = navigationAPI->getNavDesNameByIndex(node->uiNodeHandle, index, buffer, bufferSize, writeLength);
     return static_cast<ArkUI_ErrorCode>(ret);
 }
 
@@ -274,8 +270,7 @@ ArkUI_ErrorCode OH_ArkUI_GetNavDestinationId(
     CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
     CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
-    auto ret =
-        navigationAPI->getNavDestinationId(node->uiNodeHandle, buffer, bufferSize, writeLength);
+    auto ret = navigationAPI->getNavDestinationId(node->uiNodeHandle, buffer, bufferSize, writeLength);
     return static_cast<ArkUI_ErrorCode>(ret);
 }
 
@@ -350,8 +345,7 @@ ArkUI_ErrorCode OH_ArkUI_GetRouterPageName(
     CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
     CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
-    auto ret =
-        navigationAPI->getRouterPageName(node->uiNodeHandle, buffer, bufferSize, writeLength);
+    auto ret = navigationAPI->getRouterPageName(node->uiNodeHandle, buffer, bufferSize, writeLength);
     return static_cast<ArkUI_ErrorCode>(ret);
 }
 
@@ -365,8 +359,7 @@ ArkUI_ErrorCode OH_ArkUI_GetRouterPagePath(
     CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
     CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
-    auto ret =
-        navigationAPI->getRouterPagePath(node->uiNodeHandle, buffer, bufferSize, writeLength);
+    auto ret = navigationAPI->getRouterPagePath(node->uiNodeHandle, buffer, bufferSize, writeLength);
     return static_cast<ArkUI_ErrorCode>(ret);
 }
 
@@ -387,8 +380,7 @@ ArkUI_ErrorCode OH_ArkUI_GetRouterPageState(ArkUI_NodeHandle node, ArkUI_RouterP
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetRouterPageId(
-    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
+ArkUI_ErrorCode OH_ArkUI_GetRouterPageId(ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
 {
     CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(buffer, ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -397,8 +389,7 @@ ArkUI_ErrorCode OH_ArkUI_GetRouterPageId(
     CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
     CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
-    auto ret =
-        navigationAPI->getRouterPageId(node->uiNodeHandle, buffer, bufferSize, writeLength);
+    auto ret = navigationAPI->getRouterPageId(node->uiNodeHandle, buffer, bufferSize, writeLength);
     return static_cast<ArkUI_ErrorCode>(ret);
 }
 }

@@ -35,11 +35,11 @@ public:
     }
     virtual void RecycleListItem(size_t index) = 0;
     virtual size_t TotalCount() = 0;
-    virtual size_t FindPreviousStickyListItem(size_t  /* index */)
+    virtual size_t FindPreviousStickyListItem(size_t /* index */)
     {
         return INVALID_INDEX;
     }
-    virtual size_t FindItemStartIndex(size_t  /* index */)
+    virtual size_t FindItemStartIndex(size_t /* index */)
     {
         return 0;
     }

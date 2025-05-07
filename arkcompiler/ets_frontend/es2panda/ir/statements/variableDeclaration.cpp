@@ -17,68 +17,64 @@
 
 #include <binder/scope.h>
 #include <binder/variable.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
 #include <ir/statements/variableDeclarator.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void VariableDeclaration::Iterate(const NodeTraverser &cb) const
-{
-    for (auto *it : declarators_) {
-        cb(it);
-    }
+void VariableDeclaration::Iterate(const NodeTraverser &cb) const {
+  for (auto *it : declarators_) {
+    cb(it);
+  }
 }
 
-void VariableDeclaration::Dump(ir::AstDumper *dumper) const
-{
-    const char *kind = nullptr;
+void VariableDeclaration::Dump(ir::AstDumper *dumper) const {
+  const char *kind = nullptr;
 
-    switch (kind_) {
-        case VariableDeclarationKind::CONST: {
-            kind = "const";
-            break;
-        }
-        case VariableDeclarationKind::LET: {
-            kind = "let";
-            break;
-        }
-        case VariableDeclarationKind::VAR: {
-            kind = "var";
-            break;
-        }
-        default: {
-            UNREACHABLE();
-        }
-    }
+  switch (kind_) {
+  case VariableDeclarationKind::CONST: {
+    kind = "const";
+    break;
+  }
+  case VariableDeclarationKind::LET: {
+    kind = "let";
+    break;
+  }
+  case VariableDeclarationKind::VAR: {
+    kind = "var";
+    break;
+  }
+  default: {
+    UNREACHABLE();
+  }
+  }
 
-    dumper->Add({{"type", "VariableDeclaration"},
-                 {"declarations", declarators_},
-                 {"kind", kind},
-                 {"declare", AstDumper::Optional(declare_)}});
+  dumper->Add({{"type", "VariableDeclaration"},
+               {"declarations", declarators_},
+               {"kind", kind},
+               {"declare", AstDumper::Optional(declare_)}});
 }
 
-void VariableDeclaration::Compile(compiler::PandaGen *pg) const
-{
-    for (const auto *it : declarators_) {
-        it->Compile(pg);
-    }
+void VariableDeclaration::Compile(compiler::PandaGen *pg) const {
+  for (const auto *it : declarators_) {
+    it->Compile(pg);
+  }
 }
 
-checker::Type *VariableDeclaration::Check(checker::Checker *checker) const
-{
-    for (auto *it : declarators_) {
-        it->Check(checker);
-    }
+checker::Type *VariableDeclaration::Check(checker::Checker *checker) const {
+  for (auto *it : declarators_) {
+    it->Check(checker);
+  }
 
-    return nullptr;
+  return nullptr;
 }
 
-void VariableDeclaration::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    for (auto iter = declarators_.begin(); iter != declarators_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsVariableDeclarator();
-    }
+void VariableDeclaration::UpdateSelf(const NodeUpdater &cb,
+                                     [[maybe_unused]] binder::Binder *binder) {
+  for (auto iter = declarators_.begin(); iter != declarators_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsVariableDeclarator();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

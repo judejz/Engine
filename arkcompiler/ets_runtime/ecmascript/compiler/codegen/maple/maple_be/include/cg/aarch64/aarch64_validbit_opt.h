@@ -16,19 +16,19 @@
 #ifndef MAPLEBE_INCLUDE_CG_AARCH64_VALIDBIT_OPT_H
 #define MAPLEBE_INCLUDE_CG_AARCH64_VALIDBIT_OPT_H
 
+#include "aarch64_cgfunc.h"
 #include "cg_validbit_opt.h"
 #include "operand.h"
-#include "aarch64_cgfunc.h"
 
 namespace maplebe {
 class AArch64ValidBitOpt : public ValidBitOpt {
 public:
-    AArch64ValidBitOpt(CGFunc &f, CGSSAInfo &info) : ValidBitOpt(f, info) {}
-    ~AArch64ValidBitOpt() override = default;
+  AArch64ValidBitOpt(CGFunc &f, CGSSAInfo &info) : ValidBitOpt(f, info) {}
+  ~AArch64ValidBitOpt() override = default;
 
-    void DoOpt(BB &bb, Insn &insn) override;
-    void SetValidBits(Insn &insn) override;
-    bool SetPhiValidBits(Insn &insn) override;
+  void DoOpt(BB &bb, Insn &insn) override;
+  void SetValidBits(Insn &insn) override;
+  bool SetPhiValidBits(Insn &insn) override;
 };
 
 /*
@@ -43,24 +43,21 @@ public:
  */
 class AndValidBitPattern : public ValidBitPattern {
 public:
-    AndValidBitPattern(CGFunc &cgFunc, CGSSAInfo &info) : ValidBitPattern(cgFunc, info) {}
-    ~AndValidBitPattern() override
-    {
-        desReg = nullptr;
-        srcReg = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "AndValidBitPattern";
-    }
+  AndValidBitPattern(CGFunc &cgFunc, CGSSAInfo &info)
+      : ValidBitPattern(cgFunc, info) {}
+  ~AndValidBitPattern() override {
+    desReg = nullptr;
+    srcReg = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "AndValidBitPattern"; }
 
 private:
-    bool CheckImmValidBit(int64 andImm, uint32 andImmVB, int64 shiftImm) const;
-    MOperator newMop = MOP_undef;
-    RegOperand *desReg = nullptr;
-    RegOperand *srcReg = nullptr;
+  bool CheckImmValidBit(int64 andImm, uint32 andImmVB, int64 shiftImm) const;
+  MOperator newMop = MOP_undef;
+  RegOperand *desReg = nullptr;
+  RegOperand *srcReg = nullptr;
 };
 
 /*
@@ -76,23 +73,20 @@ private:
  */
 class ExtValidBitPattern : public ValidBitPattern {
 public:
-    ExtValidBitPattern(CGFunc &cgFunc, CGSSAInfo &info) : ValidBitPattern(cgFunc, info) {}
-    ~ExtValidBitPattern() override
-    {
-        newDstOpnd = nullptr;
-        newSrcOpnd = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "ExtValidBitPattern";
-    }
+  ExtValidBitPattern(CGFunc &cgFunc, CGSSAInfo &info)
+      : ValidBitPattern(cgFunc, info) {}
+  ~ExtValidBitPattern() override {
+    newDstOpnd = nullptr;
+    newSrcOpnd = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "ExtValidBitPattern"; }
 
 private:
-    RegOperand *newDstOpnd = nullptr;
-    RegOperand *newSrcOpnd = nullptr;
-    MOperator newMop = MOP_undef;
+  RegOperand *newDstOpnd = nullptr;
+  RegOperand *newSrcOpnd = nullptr;
+  MOperator newMop = MOP_undef;
 };
 
 /*
@@ -121,23 +115,18 @@ private:
  */
 class CmpCsetVBPattern : public ValidBitPattern {
 public:
-    CmpCsetVBPattern(CGFunc &cgFunc, CGSSAInfo &info) : ValidBitPattern(cgFunc, info) {}
-    ~CmpCsetVBPattern() override
-    {
-        cmpInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &csetInsn) override;
-    bool CheckCondition(Insn &csetInsn) override;
-    std::string GetPatternName() override
-    {
-        return "CmpCsetPattern";
-    };
+  CmpCsetVBPattern(CGFunc &cgFunc, CGSSAInfo &info)
+      : ValidBitPattern(cgFunc, info) {}
+  ~CmpCsetVBPattern() override { cmpInsn = nullptr; }
+  void Run(BB &bb, Insn &csetInsn) override;
+  bool CheckCondition(Insn &csetInsn) override;
+  std::string GetPatternName() override { return "CmpCsetPattern"; };
 
 private:
-    bool IsContinuousCmpCset(const Insn &curInsn);
-    bool OpndDefByOneValidBit(const Insn &defInsn);
-    Insn *cmpInsn = nullptr;
-    int64 cmpConstVal = -1;
+  bool IsContinuousCmpCset(const Insn &curInsn);
+  bool OpndDefByOneValidBit(const Insn &defInsn);
+  Insn *cmpInsn = nullptr;
+  int64 cmpConstVal = -1;
 };
 
 /*
@@ -148,24 +137,19 @@ private:
  */
 class CmpBranchesPattern : public ValidBitPattern {
 public:
-    CmpBranchesPattern(CGFunc &cgFunc, CGSSAInfo &info) : ValidBitPattern(cgFunc, info) {}
-    ~CmpBranchesPattern() override
-    {
-        prevCmpInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "CmpBranchesPattern";
-    };
+  CmpBranchesPattern(CGFunc &cgFunc, CGSSAInfo &info)
+      : ValidBitPattern(cgFunc, info) {}
+  ~CmpBranchesPattern() override { prevCmpInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "CmpBranchesPattern"; };
 
 private:
-    void SelectNewMop(MOperator mop);
-    Insn *prevCmpInsn = nullptr;
-    int64 newImmVal = -1;
-    MOperator newMop = MOP_undef;
-    bool is64Bit = false;
+  void SelectNewMop(MOperator mop);
+  Insn *prevCmpInsn = nullptr;
+  int64 newImmVal = -1;
+  MOperator newMop = MOP_undef;
+  bool is64Bit = false;
 };
 } /* namespace maplebe */
 #endif /* MAPLEBE_INCLUDE_CG_AARCH64_VALIDBIT_OPT_H */

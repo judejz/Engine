@@ -22,26 +22,26 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void JSValueRefToBooleanValueFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        std::cout << "illegal input!";
-        return;
-    }
-    bool inputBool = size % 2 ? true : false; // 2:Cannot divide by 2 as true, otherwise it is false
-    Local<BooleanRef> resBool = BooleanRef::New(vm, inputBool);
-    resBool->ToBoolean(vm);
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefToBooleanValueFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    std::cout << "illegal input!";
+    return;
+  }
+  bool inputBool =
+      size % 2 ? true
+               : false; // 2:Cannot divide by 2 as true, otherwise it is false
+  Local<BooleanRef> resBool = BooleanRef::New(vm, inputBool);
+  resBool->ToBoolean(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefToBooleanValueFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefToBooleanValueFuzzTest(data, size);
+  return 0;
 }

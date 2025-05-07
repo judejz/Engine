@@ -76,8 +76,7 @@ void NetActivate::TimeOutNetAvailable()
 
 bool NetActivate::MatchRequestAndNetwork(sptr<NetSupplier> supplier, bool skipCheckIdent)
 {
-    NETMGR_LOG_D("supplier[%{public}d, %{public}s], request[%{public}d]",
-                 (supplier ? supplier->GetSupplierId() : 0),
+    NETMGR_LOG_D("supplier[%{public}d, %{public}s], request[%{public}d]", (supplier ? supplier->GetSupplierId() : 0),
                  (supplier ? supplier->GetNetSupplierIdent().c_str() : "nullptr"), requestId_);
     if (supplier == nullptr) {
         NETMGR_LOG_E("Supplier is null");
@@ -93,8 +92,7 @@ bool NetActivate::MatchRequestAndNetwork(sptr<NetSupplier> supplier, bool skipCh
                      supplier->GetSupplierId(), requestId_);
         return false;
     }
-    if (!CompareByNetworkIdent(supplier->GetNetSupplierIdent(), supplier->GetNetSupplierType(),
-        skipCheckIdent)) {
+    if (!CompareByNetworkIdent(supplier->GetNetSupplierIdent(), supplier->GetNetSupplierType(), skipCheckIdent)) {
         NETMGR_LOG_W("Supplier[%{public}d], request[%{public}d], Supplier ident is not matched",
                      supplier->GetSupplierId(), requestId_);
         return false;

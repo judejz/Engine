@@ -131,11 +131,11 @@ void RSPropertyAnimation::OnUpdateStagingValue(bool isFirstStart)
 void RSPropertyAnimation::UpdateStagingValueOnInteractiveFinish(RSInteractiveAnimationPosition pos)
 {
     auto targetValue = endValue_;
-    if (pos ==RSInteractiveAnimationPosition::START) {
+    if (pos == RSInteractiveAnimationPosition::START) {
         targetValue = startValue_;
-    } else if (pos ==RSInteractiveAnimationPosition::END) {
+    } else if (pos == RSInteractiveAnimationPosition::END) {
         targetValue = endValue_;
-    } else if (pos ==RSInteractiveAnimationPosition::CURRENT) {
+    } else if (pos == RSInteractiveAnimationPosition::CURRENT) {
         if (IsUiAnimation() && property_ != nullptr) {
             property_->SetValueFromRender(property_->GetRenderProperty());
             return;

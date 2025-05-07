@@ -15,22 +15,22 @@
 #ifndef ECMASCRIPT_DFX_VMSTAT_JIT_WARMUP_PROFILER_H
 #define ECMASCRIPT_DFX_VMSTAT_JIT_WARMUP_PROFILER_H
 
-#include <unordered_map>
 #include "ecmascript/mem/c_string.h"
+#include <unordered_map>
 
 namespace panda::ecmascript {
 class JitWarmupProfiler {
 public:
-    static JitWarmupProfiler* GetInstance()
-    {
-        static JitWarmupProfiler profiler;
-        return &profiler;
-    }
-    ~JitWarmupProfiler() {}
-    
-    std::unordered_map<CString, bool> profMap_;
+  static JitWarmupProfiler *GetInstance() {
+    static JitWarmupProfiler profiler;
+    return &profiler;
+  }
+  ~JitWarmupProfiler() {}
+
+  std::unordered_map<CString, bool> profMap_;
+
 private:
-    JitWarmupProfiler() {}
+  JitWarmupProfiler() {}
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_DFX_VMSTAT_JIT_WARMUP_PROFILER_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_DFX_VMSTAT_JIT_WARMUP_PROFILER_H

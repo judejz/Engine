@@ -16,68 +16,62 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_COMMON_INCLUDE_MEMORY_MANAGER_H
 #define FRAMEWORKS_INNERKITSIMPL_COMMON_INCLUDE_MEMORY_MANAGER_H
 
-#include <cstdint>
+#include "image_type.h"
 #include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <string>
-#include "image_type.h"
 
 namespace OHOS {
 namespace Media {
 struct MemoryData {
-    void* data;
-    size_t size;
-    const char* tag;
-    Size desiredSize;
-    PixelFormat format;
+  void *data;
+  size_t size;
+  const char *tag;
+  Size desiredSize;
+  PixelFormat format;
 };
 
 class AbsMemory {
 public:
-    virtual ~AbsMemory() {};
-    virtual uint32_t Create();
-    virtual uint32_t Release();
-    virtual AllocatorType GetType();
-    MemoryData data;
-    MemoryData extend;
+  virtual ~AbsMemory(){};
+  virtual uint32_t Create();
+  virtual uint32_t Release();
+  virtual AllocatorType GetType();
+  MemoryData data;
+  MemoryData extend;
 };
 class HeapMemory : public AbsMemory {
 public:
-    ~HeapMemory() = default;
-    uint32_t Create() override;
-    uint32_t Release() override;
-    AllocatorType GetType() override
-    {
-        return AllocatorType::HEAP_ALLOC;
-    }
+  ~HeapMemory() = default;
+  uint32_t Create() override;
+  uint32_t Release() override;
+  AllocatorType GetType() override { return AllocatorType::HEAP_ALLOC; }
 };
 class SharedMemory : public AbsMemory {
 public:
-    ~SharedMemory() = default;
-    uint32_t Create() override;
-    uint32_t Release() override;
-    AllocatorType GetType() override
-    {
-        return AllocatorType::SHARE_MEM_ALLOC;
-    }
+  ~SharedMemory() = default;
+  uint32_t Create() override;
+  uint32_t Release() override;
+  AllocatorType GetType() override { return AllocatorType::SHARE_MEM_ALLOC; }
 };
 class DmaMemory : public AbsMemory {
 public:
-    ~DmaMemory() = default;
-    uint32_t Create() override;
-    uint32_t Release() override;
-    AllocatorType GetType() override
-    {
-        return AllocatorType::DMA_ALLOC;
-    }
+  ~DmaMemory() = default;
+  uint32_t Create() override;
+  uint32_t Release() override;
+  AllocatorType GetType() override { return AllocatorType::DMA_ALLOC; }
 };
 
 class MemoryManager {
 public:
-    static std::unique_ptr<AbsMemory> CreateMemory(AllocatorType type, MemoryData &data);
-    static std::unique_ptr<AbsMemory> CreateMemory(AllocatorType type, MemoryData &data, MemoryData &extend);
-    static std::unique_ptr<AbsMemory> TransMemoryType(const AbsMemory &source, AllocatorType target,
-        std::string tag);
+  static std::unique_ptr<AbsMemory> CreateMemory(AllocatorType type,
+                                                 MemoryData &data);
+  static std::unique_ptr<AbsMemory>
+  CreateMemory(AllocatorType type, MemoryData &data, MemoryData &extend);
+  static std::unique_ptr<AbsMemory> TransMemoryType(const AbsMemory &source,
+                                                    AllocatorType target,
+                                                    std::string tag);
 };
 } // namespace Media
 } // namespace OHOS

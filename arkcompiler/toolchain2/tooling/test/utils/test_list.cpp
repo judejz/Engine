@@ -18,59 +18,53 @@
 #include "test/utils/test_util.h"
 
 // testcase list
+#include "test/testcases/js_dropframe_test.h"
 #include "test/testcases/js_range_error_test.h"
 #include "test/testcases/js_single_step_test.h"
 #include "test/testcases/js_step_into_test.h"
-#include "test/testcases/js_step_over_test.h"
 #include "test/testcases/js_step_out_test.h"
+#include "test/testcases/js_step_over_test.h"
 #include "test/testcases/js_syntax_exception_test.h"
 #include "test/testcases/js_throw_exception_test.h"
 #include "test/testcases/js_variable_first_test.h"
 #include "test/testcases/js_variable_second_test.h"
-#include "test/testcases/js_dropframe_test.h"
 
 namespace panda::ecmascript::tooling::test {
 static std::string g_currentTestName = "";
 
-static void RegisterTests()
-{
-    // Register testcases
-    TestUtil::RegisterTest("JsSingleStepTest", GetJsSingleStepTest());
-    TestUtil::RegisterTest("JsRangeErrorTest", GetJsRangeErrorTest());
-    TestUtil::RegisterTest("JsSyntaxExceptionTest", GetJsSyntaxExceptionTest());
-    TestUtil::RegisterTest("JsThrowExceptionTest", GetJsThrowExceptionTest());
-    TestUtil::RegisterTest("JsStepIntoTest", GetJsStepIntoTest());
-    TestUtil::RegisterTest("JsStepOverTest", GetJsStepOverTest());
-    TestUtil::RegisterTest("JsStepOutTest", GetJsStepOutTest());
-    TestUtil::RegisterTest("JSDropFrameTest", GetJsDropFrameTest());
-    TestUtil::RegisterTest("JsVariableFirstTest", GetJsVariableFirstTest());
-    TestUtil::RegisterTest("JsVariableSecondTest", GetJsVariableSecondTest());
+static void RegisterTests() {
+  // Register testcases
+  TestUtil::RegisterTest("JsSingleStepTest", GetJsSingleStepTest());
+  TestUtil::RegisterTest("JsRangeErrorTest", GetJsRangeErrorTest());
+  TestUtil::RegisterTest("JsSyntaxExceptionTest", GetJsSyntaxExceptionTest());
+  TestUtil::RegisterTest("JsThrowExceptionTest", GetJsThrowExceptionTest());
+  TestUtil::RegisterTest("JsStepIntoTest", GetJsStepIntoTest());
+  TestUtil::RegisterTest("JsStepOverTest", GetJsStepOverTest());
+  TestUtil::RegisterTest("JsStepOutTest", GetJsStepOutTest());
+  TestUtil::RegisterTest("JSDropFrameTest", GetJsDropFrameTest());
+  TestUtil::RegisterTest("JsVariableFirstTest", GetJsVariableFirstTest());
+  TestUtil::RegisterTest("JsVariableSecondTest", GetJsVariableSecondTest());
 }
 
-std::vector<const char *> GetTestList()
-{
-    RegisterTests();
-    std::vector<const char *> res;
+std::vector<const char *> GetTestList() {
+  RegisterTests();
+  std::vector<const char *> res;
 
-    auto &tests = TestUtil::GetTests();
-    for (const auto &entry : tests) {
-        res.push_back(entry.first.c_str());
-    }
-    return res;
+  auto &tests = TestUtil::GetTests();
+  for (const auto &entry : tests) {
+    res.push_back(entry.first.c_str());
+  }
+  return res;
 }
 
-void SetCurrentTestName(const std::string &testName)
-{
-    g_currentTestName = testName;
+void SetCurrentTestName(const std::string &testName) {
+  g_currentTestName = testName;
 }
 
-std::string GetCurrentTestName()
-{
-    return g_currentTestName;
-}
+std::string GetCurrentTestName() { return g_currentTestName; }
 
-std::pair<std::string, std::string> GetTestEntryPoint(const std::string &testName)
-{
-    return TestUtil::GetTest(testName)->GetEntryPoint();
+std::pair<std::string, std::string>
+GetTestEntryPoint(const std::string &testName) {
+  return TestUtil::GetTest(testName)->GetEntryPoint();
 }
-}  // namespace panda::ecmascript::tooling::test
+} // namespace panda::ecmascript::tooling::test

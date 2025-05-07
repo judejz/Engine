@@ -16,15 +16,16 @@
 #ifndef FILTER_H
 #define FILTER_H
 
+#include <GLES3/gl32.h>
+#include <fstream>
+#include <iostream>
 #include <memory>
+#include <sstream>
 #include <string>
 #include <vector>
-#include <iostream>
-#include <fstream>
-#include <sstream>
-#include <GLES3/gl32.h>
-#include "program.h"
+
 #include "ec_log.h"
+#include "program.h"
 
 namespace OHOS {
 namespace Rosen {

@@ -21,28 +21,29 @@
 namespace OHOS {
 namespace HiviewDFX {
 struct LogContent {
-    uint8_t level;
-    uint8_t type;
-    uint32_t pid;
-    uint32_t tid;
-    uint32_t domain;
-    uint32_t tv_sec;
-    uint32_t tv_nsec;
-    uint32_t mono_sec;
-    const char *tag;
-    const char *log;
+  uint8_t level;
+  uint8_t type;
+  uint32_t pid;
+  uint32_t tid;
+  uint32_t domain;
+  uint32_t tv_sec;
+  uint32_t tv_nsec;
+  uint32_t mono_sec;
+  const char *tag;
+  const char *log;
 };
 
 struct LogFormat {
-    bool colorful;
-    FormatTime timeFormat;
-    FormatTimeAccu timeAccuFormat;
-    bool year;
-    bool zone;
-    bool wrap;
+  bool colorful;
+  FormatTime timeFormat;
+  FormatTimeAccu timeAccuFormat;
+  bool year;
+  bool zone;
+  bool wrap;
 };
 
-void LogPrintWithFormat(const LogContent& content, const LogFormat& format, std::ostream& out = std::cout);
+void LogPrintWithFormat(const LogContent &content, const LogFormat &format,
+                        std::ostream &out = std::cout);
 } // namespace HiviewDFX
 } // namespace OHOS
 #endif /* LOG_PRINT_H */

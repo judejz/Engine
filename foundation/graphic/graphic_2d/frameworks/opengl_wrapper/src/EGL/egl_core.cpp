@@ -42,27 +42,27 @@ GlHookTable g_glHookSingle;
 #undef HOOK_API_ENTRY
 #define HOOK_API_ENTRY(r, api, ...) #api,
 
-char const * const gWrapperApiNames[EGL_API_NUM] = {
+char const* const gWrapperApiNames[EGL_API_NUM] = {
 #include "wrapper_hook_entries.in"
     nullptr
 };
 
-char const * const gEglApiNames[EGL_API_NUM] = {
+char const* const gEglApiNames[EGL_API_NUM] = {
 #include "egl_hook_entries.in"
     nullptr
 };
 
-char const * const gGlApiNames1[GL_API_NUM] = {
+char const* const gGlApiNames1[GL_API_NUM] = {
 #include "gl1_hook_entries.in"
     nullptr
 };
 
-char const * const gGlApiNames2[GL_API_NUM] = {
+char const* const gGlApiNames2[GL_API_NUM] = {
 #include "gl2_hook_entries.in"
     nullptr
 };
 
-char const * const gGlApiNames3[GL_API_NUM] = {
+char const* const gGlApiNames3[GL_API_NUM] = {
 #include "gl3_hook_entries.in"
     nullptr
 };
@@ -75,8 +75,8 @@ static EglPreInitializer preInitializer;
 void WrapperHookTableInit() noexcept
 {
     WLOGD("");
-    char const * const *apiName = gWrapperApiNames;
-    EglWrapperFuncPointer *curr = reinterpret_cast<EglWrapperFuncPointer*>(&gWrapperHook.wrapper);
+    char const* const* apiName = gWrapperApiNames;
+    EglWrapperFuncPointer* curr = reinterpret_cast<EglWrapperFuncPointer*>(&gWrapperHook.wrapper);
     while (*apiName) {
         std::string name = *apiName;
         EglWrapperFuncPointer addr = FindEglWrapperApi(name);

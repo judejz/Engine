@@ -16,35 +16,33 @@
 #ifndef MAPLEBE_INCLUDE_CG_X64_X64_PEEP_H
 #define MAPLEBE_INCLUDE_CG_X64_X64_PEEP_H
 
-#include <vector>
 #include "peep.h"
+#include <vector>
 
 namespace maplebe {
 class X64CGPeepHole : public CGPeepHole {
 public:
-    /* normal constructor */
-    X64CGPeepHole(CGFunc &f, MemPool *memPool) : CGPeepHole(f, memPool) {};
-    /* constructor for ssa */
-    X64CGPeepHole(CGFunc &f, MemPool *memPool, CGSSAInfo *cgssaInfo) : CGPeepHole(f, memPool, cgssaInfo) {};
-    ~X64CGPeepHole() = default;
-    void Run() override;
-    bool DoSSAOptimize(BB &bb, Insn &insn) override;
-    void DoNormalOptimize(BB &bb, Insn &insn) override;
+  /* normal constructor */
+  X64CGPeepHole(CGFunc &f, MemPool *memPool) : CGPeepHole(f, memPool){};
+  /* constructor for ssa */
+  X64CGPeepHole(CGFunc &f, MemPool *memPool, CGSSAInfo *cgssaInfo)
+      : CGPeepHole(f, memPool, cgssaInfo){};
+  ~X64CGPeepHole() = default;
+  void Run() override;
+  bool DoSSAOptimize(BB &bb, Insn &insn) override;
+  void DoNormalOptimize(BB &bb, Insn &insn) override;
 };
 
 class X64RemoveMovingtoSameRegPattern : public CGPeepPattern {
 public:
-    X64RemoveMovingtoSameRegPattern(CGFunc &cgFunc,
-        BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn)
-    {
-    }
-    ~X64RemoveMovingtoSameRegPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "X64RemoveMovingtoSameRegPattern";
-    }
+  X64RemoveMovingtoSameRegPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~X64RemoveMovingtoSameRegPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "X64RemoveMovingtoSameRegPattern";
+  }
 };
 
 } /* namespace maplebe */

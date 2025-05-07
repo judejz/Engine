@@ -14,132 +14,122 @@
  */
 
 #include "test_screen_capture.h"
-#include <sync_fence.h>
 #include "securec.h"
+#include <sync_fence.h>
 
 using namespace std;
 using namespace OHOS;
 using namespace OHOS::Media;
 
-void TestScreenCaptureCallbackTest::OnError(ScreenCaptureErrorType errorType, int32_t errorCode)
-{
-    cout << "Error received, errorType: " << errorType << " errorCode: " << errorCode << endl;
+void TestScreenCaptureCallbackTest::OnError(ScreenCaptureErrorType errorType,
+                                            int32_t errorCode) {
+  cout << "Error received, errorType: " << errorType
+       << " errorCode: " << errorCode << endl;
 }
 
-void TestScreenCaptureCallbackTest::OnAudioBufferAvailable(bool isReady, AudioCaptureSourceType type)
-{
-    cout << "OnAudioBufferAvailable received: " << isReady << ", AudioCaptureSourceType: " << type << endl;
+void TestScreenCaptureCallbackTest::OnAudioBufferAvailable(
+    bool isReady, AudioCaptureSourceType type) {
+  cout << "OnAudioBufferAvailable received: " << isReady
+       << ", AudioCaptureSourceType: " << type << endl;
 }
 
-void TestScreenCaptureCallbackTest::OnVideoBufferAvailable(bool isReady)
-{
-    cout << "OnVideoBufferAvailable received: " << isReady << endl;
+void TestScreenCaptureCallbackTest::OnVideoBufferAvailable(bool isReady) {
+  cout << "OnVideoBufferAvailable received: " << isReady << endl;
 }
 
-TestScreenCapture::TestScreenCapture()
-{
+TestScreenCapture::TestScreenCapture() {}
+
+TestScreenCapture::~TestScreenCapture() {}
+
+bool TestScreenCapture::CreateScreenCapture() {
+  screenCapture = ScreenCaptureFactory::CreateScreenCapture();
+  if (screenCapture == nullptr) {
+    return false;
+  }
+  return true;
 }
 
-TestScreenCapture::~TestScreenCapture()
-{
+int32_t TestScreenCapture::SetScreenCaptureCallback(
+    const std::shared_ptr<ScreenCaptureCallBack> &callback) {
+  if (screenCapture == nullptr) {
+    return MSERR_INVALID_OPERATION;
+  }
+  return screenCapture->SetScreenCaptureCallback(callback);
 }
 
-bool TestScreenCapture::CreateScreenCapture()
-{
-    screenCapture = ScreenCaptureFactory::CreateScreenCapture();
-    if (screenCapture == nullptr) {
-        return false;
-    }
-    return true;
+int32_t TestScreenCapture::Init(AVScreenCaptureConfig config) {
+  if (screenCapture == nullptr) {
+    return MSERR_INVALID_OPERATION;
+  }
+  return screenCapture->Init(config);
 }
 
-int32_t TestScreenCapture::SetScreenCaptureCallback(const std::shared_ptr<ScreenCaptureCallBack>& callback)
-{
-    if (screenCapture == nullptr) {
-        return MSERR_INVALID_OPERATION;
-    }
-    return screenCapture->SetScreenCaptureCallback(callback);
+int32_t TestScreenCapture::StartScreenCapture() {
+  if (screenCapture == nullptr) {
+    return MSERR_INVALID_OPERATION;
+  }
+  return screenCapture->StartScreenCapture();
 }
 
-int32_t TestScreenCapture::Init(AVScreenCaptureConfig config)
-{
-    if (screenCapture == nullptr) {
-        return MSERR_INVALID_OPERATION;
-    }
-    return screenCapture->Init(config);
+int32_t TestScreenCapture::StopScreenCapture() {
+  if (screenCapture == nullptr) {
+    return MSERR_INVALID_OPERATION;
+  }
+  return screenCapture->StopScreenCapture();
 }
 
-int32_t TestScreenCapture::StartScreenCapture()
-{
-    if (screenCapture == nullptr) {
-        return MSERR_INVALID_OPERATION;
-    }
-    return screenCapture->StartScreenCapture();
+int32_t TestScreenCapture::Release() {
+  if (screenCapture == nullptr) {
+    return MSERR_INVALID_OPERATION;
+  }
+  screenCapture->Release();
+  screenCapture = nullptr;
+  return MSERR_OK;
 }
 
-int32_t TestScreenCapture::StopScreenCapture()
-{
-    if (screenCapture == nullptr) {
-        return MSERR_INVALID_OPERATION;
-    }
-    return screenCapture->StopScreenCapture();
+int32_t TestScreenCapture::SetMicrophoneEnabled(bool isMicrophone) {
+  if (screenCapture == nullptr) {
+    return MSERR_INVALID_OPERATION;
+  }
+  return screenCapture->SetMicrophoneEnabled(isMicrophone);
 }
 
-int32_t TestScreenCapture::Release()
-{
-    if (screenCapture == nullptr) {
-        return MSERR_INVALID_OPERATION;
-    }
-    screenCapture->Release();
-    screenCapture = nullptr;
-    return MSERR_OK;
+int32_t TestScreenCapture::SetCanvasRotation(bool canvasRotation) {
+  if (screenCapture == nullptr) {
+    return MSERR_INVALID_OPERATION;
+  }
+  return screenCapture->SetCanvasRotation(canvasRotation);
 }
 
-int32_t TestScreenCapture::SetMicrophoneEnabled(bool isMicrophone)
-{
-    if (screenCapture == nullptr) {
-        return MSERR_INVALID_OPERATION;
-    }
-    return screenCapture->SetMicrophoneEnabled(isMicrophone);
+int32_t
+TestScreenCapture::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer,
+                                      AudioCaptureSourceType type) {
+  if (screenCapture == nullptr) {
+    return MSERR_INVALID_OPERATION;
+  }
+  return screenCapture->AcquireAudioBuffer(audioBuffer, type);
 }
 
-int32_t TestScreenCapture::SetCanvasRotation(bool canvasRotation)
-{
-    if (screenCapture == nullptr) {
-        return MSERR_INVALID_OPERATION;
-    }
-    return screenCapture->SetCanvasRotation(canvasRotation);
+sptr<OHOS::SurfaceBuffer>
+TestScreenCapture::AcquireVideoBuffer(int32_t &fence, int64_t &timestamp,
+                                      Rect &damage) {
+  if (screenCapture == nullptr) {
+    cout << "error! screenCapture == nullptr!" << endl;
+    return nullptr;
+  }
+  return screenCapture->AcquireVideoBuffer(fence, timestamp, damage);
 }
 
-int32_t TestScreenCapture::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer, AudioCaptureSourceType type)
-{
-    if (screenCapture == nullptr) {
-        return MSERR_INVALID_OPERATION;
-    }
-    return screenCapture->AcquireAudioBuffer(audioBuffer, type);
+int32_t TestScreenCapture::ReleaseAudioBuffer(AudioCaptureSourceType type) {
+  if (screenCapture == nullptr) {
+    return MSERR_INVALID_OPERATION;
+  }
+  return screenCapture->ReleaseAudioBuffer(type);
 }
 
-sptr<OHOS::SurfaceBuffer> TestScreenCapture::AcquireVideoBuffer(int32_t &fence, int64_t &timestamp, Rect &damage)
-{
-    if (screenCapture == nullptr) {
-        cout << "error! screenCapture == nullptr!" << endl;
-        return nullptr;
-    }
-    return screenCapture->AcquireVideoBuffer(fence, timestamp, damage);
-}
-
-int32_t TestScreenCapture::ReleaseAudioBuffer(AudioCaptureSourceType type)
-{
-    if (screenCapture == nullptr) {
-        return MSERR_INVALID_OPERATION;
-    }
-    return screenCapture->ReleaseAudioBuffer(type);
-}
-
-int32_t TestScreenCapture::ReleaseVideoBuffer()
-{
-    if (screenCapture == nullptr) {
-        return MSERR_INVALID_OPERATION;
-    }
-    return screenCapture->ReleaseVideoBuffer();
+int32_t TestScreenCapture::ReleaseVideoBuffer() {
+  if (screenCapture == nullptr) {
+    return MSERR_INVALID_OPERATION;
+  }
+  return screenCapture->ReleaseVideoBuffer();
 }

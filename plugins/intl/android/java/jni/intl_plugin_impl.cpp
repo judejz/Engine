@@ -14,9 +14,10 @@
  */
 
 #include "plugins/intl/android/java/jni/intl_plugin_impl.h"
-#include "plugins/intl/android/java/jni/intl_plugin_jni.h"
 
 #include <string>
+
+#include "plugins/intl/android/java/jni/intl_plugin_jni.h"
 
 namespace OHOS::Plugin {
 std::unique_ptr<INTL> INTL::Create()

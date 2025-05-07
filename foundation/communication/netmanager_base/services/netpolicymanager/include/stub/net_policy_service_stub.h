@@ -19,8 +19,8 @@
 #include <map>
 
 #include "ffrt.h"
-#include "iremote_stub.h"
 #include "i_net_policy_service.h"
+#include "iremote_stub.h"
 #include "net_policy_event_handler.h"
 
 namespace OHOS {

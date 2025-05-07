@@ -16,6 +16,8 @@
 #ifndef FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_MMI_EVENT_CONVERTOR_H
 #define FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_MMI_EVENT_CONVERTOR_H
 
+#include "pointer_event.h"
+
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/vector.h"
 #include "base/log/log.h"
@@ -25,7 +27,6 @@
 #include "core/event/mouse_event.h"
 #include "core/event/pointer_event.h"
 #include "core/event/touch_event.h"
-#include "pointer_event.h"
 
 namespace OHOS::Ace::Platform {
 namespace {

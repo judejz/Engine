@@ -15,17 +15,17 @@
 
 #include "napi_web_download_item.h"
 
+#include <cstring>
 #include <js_native_api.h>
 #include <js_native_api_types.h>
 #include <napi/native_api.h>
 #include <securec.h>
-#include <cstring>
 
 #include "business_error.h"
 #include "nweb_c_api.h"
 #include "nweb_log.h"
-#include "web_download_item.h"
 #include "web_download.pb.h"
+#include "web_download_item.h"
 #include "web_errors.h"
 
 namespace download {
@@ -195,13 +195,13 @@ napi_value NapiWebDownloadItem::JS_GetMethod(napi_env env, napi_callback_info cb
 {
     WVLOG_I("[DOWNLOAD] NapiWebDownloadItem::JS_GetMethod");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
 
     napi_value methodValue;
     napi_status status = napi_create_string_utf8(env, webDownloadItem->method.c_str(), NAPI_AUTO_LENGTH, &methodValue);
@@ -216,13 +216,13 @@ napi_value NapiWebDownloadItem::JS_GetMimeType(napi_env env, napi_callback_info 
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_GetMimeType");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
 
     napi_value mimeTypeValue;
     napi_status status =
@@ -238,13 +238,13 @@ napi_value NapiWebDownloadItem::JS_GetUrl(napi_env env, napi_callback_info cbinf
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_GetUrl");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] NapiWebDownloadItem::JS_GetUrl webDownloadItem is null");
         return nullptr;
@@ -263,13 +263,13 @@ napi_value NapiWebDownloadItem::JS_GetSuggestedFileName(napi_env env, napi_callb
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_GetSuggestedFileName");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] NapiWebDownloadItem::JS_GetSuggestedFileName webDownloadItem is null");
         return nullptr;
@@ -289,13 +289,13 @@ napi_value NapiWebDownloadItem::JS_GetCurrentSpeed(napi_env env, napi_callback_i
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_GetCurrentSpeed");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] NapiWebDownloadItem::JS_GetCurrentSpeed webDownloadItem is null");
         return nullptr;
@@ -314,13 +314,13 @@ napi_value NapiWebDownloadItem::JS_GetPercentComplete(napi_env env, napi_callbac
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_GetPercentComplete");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] NapiWebDownloadItem::JS_GetPercentComplete webDownloadItem is null");
         return nullptr;
@@ -339,13 +339,13 @@ napi_value NapiWebDownloadItem::JS_GetTotalBytes(napi_env env, napi_callback_inf
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_GetTotalBytes");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] NapiWebDownloadItem::JS_GetTotalBytes webDownloadItem is null");
         return nullptr;
@@ -364,13 +364,13 @@ napi_value NapiWebDownloadItem::JS_GetReceivedBytes(napi_env env, napi_callback_
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_GetReceivedBytes");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] NapiWebDownloadItem::JS_GetReceivedBytes webDownloadItem is null");
         return nullptr;
@@ -389,12 +389,12 @@ napi_value NapiWebDownloadItem::JS_GetState(napi_env env, napi_callback_info cbi
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_GetState");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
 
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] unwrap webDownloadItem failed");
@@ -410,13 +410,13 @@ napi_value NapiWebDownloadItem::JS_GetLastErrorCode(napi_env env, napi_callback_
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_GetLastErrorCode");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
 
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] unwrap webDownloadItem failed");
@@ -432,13 +432,13 @@ napi_value NapiWebDownloadItem::JS_GetGuid(napi_env env, napi_callback_info cbin
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_GetGuid");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
 
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] unwrap webDownloadItem failed");
@@ -458,13 +458,13 @@ napi_value NapiWebDownloadItem::JS_GetFullPath(napi_env env, napi_callback_info 
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_GetFullPath");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    WebDownloadItem *webDownloadItem = nullptr;
+    void* data = nullptr;
+    WebDownloadItem* webDownloadItem = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
 
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] unwrap webDownloadItem failed");
@@ -484,11 +484,11 @@ napi_value NapiWebDownloadItem::JS_Continue(napi_env env, napi_callback_info cbi
 {
     WVLOG_I("NapiWebDownloadItem::JS_Continue");
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, cbinfo, nullptr, nullptr, &thisVar, &data);
 
-    WebDownloadItem *webDownloadItem = nullptr;
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    WebDownloadItem* webDownloadItem = nullptr;
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
 
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] unwrap webDownloadItem failed");
@@ -503,11 +503,11 @@ napi_value NapiWebDownloadItem::JS_Cancel(napi_env env, napi_callback_info cbinf
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_Cancel is called");
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, cbinfo, nullptr, nullptr, &thisVar, &data);
 
-    WebDownloadItem *webDownloadItem = nullptr;
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    WebDownloadItem* webDownloadItem = nullptr;
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
 
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] unwrap webDownloadItem failed");
@@ -527,11 +527,11 @@ napi_value NapiWebDownloadItem::JS_Pause(napi_env env, napi_callback_info cbinfo
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_Pause is called");
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, cbinfo, nullptr, nullptr, &thisVar, &data);
 
-    WebDownloadItem *webDownloadItem = nullptr;
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    WebDownloadItem* webDownloadItem = nullptr;
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
 
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] unwrap webDownloadItem failed");
@@ -539,8 +539,7 @@ napi_value NapiWebDownloadItem::JS_Pause(napi_env env, napi_callback_info cbinfo
     }
     NWebDownloadItemState state = WebDownload_GetItemStateByGuid(webDownloadItem->guid);
     WVLOG_D("[DOWNLOAD] pause state %{public}d", static_cast<int>(state));
-    if (state != NWebDownloadItemState::IN_PROGRESS &&
-            state != NWebDownloadItemState::PENDING) {
+    if (state != NWebDownloadItemState::IN_PROGRESS && state != NWebDownloadItemState::PENDING) {
         BusinessError::ThrowErrorByErrcode(env, DOWNLOAD_NOT_START);
         return nullptr;
     }
@@ -558,11 +557,11 @@ napi_value NapiWebDownloadItem::JS_Resume(napi_env env, napi_callback_info cbinf
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_Resume is called");
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, cbinfo, nullptr, nullptr, &thisVar, &data);
 
-    WebDownloadItem *webDownloadItem = nullptr;
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    WebDownloadItem* webDownloadItem = nullptr;
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
 
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] unwrap webDownloadItem failed");
@@ -591,15 +590,15 @@ napi_value NapiWebDownloadItem::JS_Constructor(napi_env env, napi_callback_info 
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::JS_Constructor is called");
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, cbinfo, nullptr, nullptr, &thisVar, &data);
 
-    WebDownloadItem *webDownloadItem = new WebDownloadItem(env);
+    WebDownloadItem* webDownloadItem = new WebDownloadItem(env);
 
     napi_wrap(
         env, thisVar, webDownloadItem,
-        [](napi_env /* env */, void *data, void * /* hint */) {
-            WebDownloadItem *webDownloadItem = (WebDownloadItem *)data;
+        [](napi_env /* env */, void* data, void* /* hint */) {
+            WebDownloadItem* webDownloadItem = (WebDownloadItem*)data;
             delete webDownloadItem;
         },
         nullptr, nullptr);
@@ -611,9 +610,9 @@ napi_value NapiWebDownloadItem::JS_Start(napi_env env, napi_callback_info cbinfo
 {
     WVLOG_I("NapiWebDownloadItem::JS_Start");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
 
     napi_valuetype value_type = napi_undefined;
@@ -621,8 +620,8 @@ napi_value NapiWebDownloadItem::JS_Start(napi_env env, napi_callback_info cbinfo
 
     size_t pathLen = 0;
     napi_get_value_string_utf8(env, argv[0], nullptr, 0, &pathLen);
-    WebDownloadItem *webDownloadItem = nullptr;
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
+    WebDownloadItem* webDownloadItem = nullptr;
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
 
     if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] unwrap webDownloadItem failed");
@@ -634,7 +633,7 @@ napi_value NapiWebDownloadItem::JS_Start(napi_env env, napi_callback_info cbinfo
     napi_get_value_string_utf8(env, argv[0], stringValue, pathLen + 1, &jsStringLength);
     if (jsStringLength != pathLen) {
         BusinessError::ThrowErrorByErrcode(env, PARAM_CHECK_ERROR,
-                "BusinessError: 401. Parameter error. The type of 'downloadPath' must be a valid path string.");
+            "BusinessError: 401. Parameter error. The type of 'downloadPath' must be a valid path string.");
         return nullptr;
     }
     webDownloadItem->downloadPath = std::string(stringValue);
@@ -643,7 +642,7 @@ napi_value NapiWebDownloadItem::JS_Start(napi_env env, napi_callback_info cbinfo
     return nullptr;
 }
 
-void SetWebDownloadPb(browser_service::WebDownload &webDownloadPb, const WebDownloadItem *webDownloadItem)
+void SetWebDownloadPb(browser_service::WebDownload& webDownloadPb, const WebDownloadItem* webDownloadItem)
 {
     webDownloadPb.set_web_download_id(webDownloadItem->webDownloadId);
     webDownloadPb.set_current_speed(webDownloadItem->currentSpeed);
@@ -669,12 +668,12 @@ void SetWebDownloadPb(browser_service::WebDownload &webDownloadPb, const WebDown
 napi_value NapiWebDownloadItem::JS_Serialize(napi_env env, napi_callback_info cbinfo)
 {
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, cbinfo, nullptr, nullptr, &thisVar, &data);
 
-    WebDownloadItem *webDownloadItem = nullptr;
-    napi_unwrap(env, thisVar, (void **)&webDownloadItem);
-    if(!webDownloadItem) {
+    WebDownloadItem* webDownloadItem = nullptr;
+    napi_unwrap(env, thisVar, (void**)&webDownloadItem);
+    if (!webDownloadItem) {
         WVLOG_E("[DOWNLOAD] NapiWebDownloadItem::JS_Serialize webDownloadItem is null");
         return nullptr;
     }
@@ -685,9 +684,9 @@ napi_value NapiWebDownloadItem::JS_Serialize(napi_env env, napi_callback_info cb
     std::string webDownloadValue;
     webDownloadPb.SerializeToString(&webDownloadValue);
     napi_value arraybuffer;
-    void *bufferData = nullptr;
+    void* bufferData = nullptr;
 
-    napi_status status = napi_create_arraybuffer(env, webDownloadValue.length(), (void **)&bufferData, &arraybuffer);
+    napi_status status = napi_create_arraybuffer(env, webDownloadValue.length(), (void**)&bufferData, &arraybuffer);
     if (status != napi_ok) {
         WVLOG_E("[DOWNLOAD] create array buffer failed, status: %{public}d", status);
         return nullptr;
@@ -699,8 +698,8 @@ napi_value NapiWebDownloadItem::JS_Serialize(napi_env env, napi_callback_info cb
     napi_ref arraybufferRef;
     napi_create_reference(env, arraybuffer, 1, &arraybufferRef);
     napi_value typedArray;
-    status = napi_create_typedarray(env, napi_typedarray_type::napi_uint8_array, webDownloadValue.length(), arraybuffer,
-        0, &typedArray);
+    status = napi_create_typedarray(
+        env, napi_typedarray_type::napi_uint8_array, webDownloadValue.length(), arraybuffer, 0, &typedArray);
     if (status != napi_ok) {
         WVLOG_E("[DOWNLOAD] create typed array failed, status: %{public}d", status);
         napi_delete_reference(env, arraybufferRef);
@@ -713,23 +712,23 @@ napi_value NapiWebDownloadItem::JS_Deserialize(napi_env env, napi_callback_info 
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadItem::Deserialize");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, &data);
     WVLOG_D("[DOWNLOAD] UnSerialize argc: %{public}d", int(argc));
     napi_value arraybuffer;
     size_t bufLen;
 
-    void *buf;
+    void* buf;
     napi_status status = napi_get_typedarray_info(env, argv[0], nullptr, &bufLen, &buf, &arraybuffer, nullptr);
     if (status != napi_ok) {
-        BusinessError::ThrowErrorByErrcode(env, PARAM_CHECK_ERROR,
-                "BusinessError: 401. Parameter error. The type of 'serializedData' must be array.");
+        BusinessError::ThrowErrorByErrcode(
+            env, PARAM_CHECK_ERROR, "BusinessError: 401. Parameter error. The type of 'serializedData' must be array.");
         return nullptr;
     }
 
-    char *buffer = (char *)buf;
+    char* buffer = (char*)buf;
     browser_service::WebDownload webDownloadPb;
     bool result = webDownloadPb.ParseFromArray(buffer, bufLen);
     if (!result) {
@@ -737,7 +736,7 @@ napi_value NapiWebDownloadItem::JS_Deserialize(napi_env env, napi_callback_info 
         return nullptr;
     }
 
-    WebDownloadItem *webDownloadItem = new WebDownloadItem(env);
+    WebDownloadItem* webDownloadItem = new WebDownloadItem(env);
     webDownloadItem->webDownloadId = webDownloadPb.web_download_id();
     webDownloadItem->currentSpeed = webDownloadPb.current_speed();
     webDownloadItem->percentComplete = webDownloadPb.percent_complete();
@@ -762,8 +761,8 @@ napi_value NapiWebDownloadItem::JS_Deserialize(napi_env env, napi_callback_info 
     napi_create_object(env, &webDownloadUnserialized);
     napi_wrap(
         env, webDownloadUnserialized, webDownloadItem,
-        [](napi_env /* env */, void *data, void * /* hint */) {
-            WebDownloadItem *download = (WebDownloadItem *)data;
+        [](napi_env /* env */, void* data, void* /* hint */) {
+            WebDownloadItem* download = (WebDownloadItem*)data;
             delete download;
         },
         nullptr, nullptr);
@@ -810,8 +809,7 @@ void NapiWebDownloadItem::ExportWebDownloadItemClass(napi_env env, napi_value* e
         DECLARE_NAPI_FUNCTION("getFullPath", JS_GetFullPath),
         DECLARE_NAPI_FUNCTION("getGuid", JS_GetGuid),
         DECLARE_NAPI_FUNCTION("serialize", JS_Serialize),
-        {"deserialize", nullptr, JS_Deserialize, nullptr, nullptr, nullptr,
-         napi_static, nullptr},
+        { "deserialize", nullptr, JS_Deserialize, nullptr, nullptr, nullptr, napi_static, nullptr },
 
     };
     napi_value webDownloadClass = nullptr;
@@ -825,33 +823,18 @@ void NapiWebDownloadItem::ExportWebDownloadStateEnum(napi_env env, napi_value* e
     napi_value webDownloadStateTypeEnum = nullptr;
     napi_property_descriptor webDownloadStateProperties[] = {
         DECLARE_NAPI_STATIC_PROPERTY(
-            "IN_PROGRESS",
-            ToInt32Value(
-                env, static_cast<int32_t>(NWebDownloadItemState::IN_PROGRESS))),
+            "IN_PROGRESS", ToInt32Value(env, static_cast<int32_t>(NWebDownloadItemState::IN_PROGRESS))),
         DECLARE_NAPI_STATIC_PROPERTY(
-            "COMPLETED",
-            ToInt32Value(
-                env, static_cast<int32_t>(NWebDownloadItemState::COMPLETE))),
+            "COMPLETED", ToInt32Value(env, static_cast<int32_t>(NWebDownloadItemState::COMPLETE))),
         DECLARE_NAPI_STATIC_PROPERTY(
-            "CANCELED",
-            ToInt32Value(
-                env, static_cast<int32_t>(NWebDownloadItemState::CANCELED))),
+            "CANCELED", ToInt32Value(env, static_cast<int32_t>(NWebDownloadItemState::CANCELED))),
         DECLARE_NAPI_STATIC_PROPERTY(
-            "INTERRUPTED",
-            ToInt32Value(
-                env, static_cast<int32_t>(NWebDownloadItemState::INTERRUPTED))),
+            "INTERRUPTED", ToInt32Value(env, static_cast<int32_t>(NWebDownloadItemState::INTERRUPTED))),
         DECLARE_NAPI_STATIC_PROPERTY(
-            "PENDING",
-            ToInt32Value(
-                env, static_cast<int32_t>(NWebDownloadItemState::PENDING))),
+            "PENDING", ToInt32Value(env, static_cast<int32_t>(NWebDownloadItemState::PENDING))),
+        DECLARE_NAPI_STATIC_PROPERTY("PAUSED", ToInt32Value(env, static_cast<int32_t>(NWebDownloadItemState::PAUSED))),
         DECLARE_NAPI_STATIC_PROPERTY(
-            "PAUSED",
-            ToInt32Value(
-                env, static_cast<int32_t>(NWebDownloadItemState::PAUSED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "UNKNOWN", ToInt32Value(
-                env, static_cast<int32_t>(
-                NWebDownloadItemState::MAX_DOWNLOAD_STATE))),
+            "UNKNOWN", ToInt32Value(env, static_cast<int32_t>(NWebDownloadItemState::MAX_DOWNLOAD_STATE))),
     };
     napi_define_class(env, WEB_DOWNLOAD_STATE_ENUM_NAME.c_str(), WEB_DOWNLOAD_STATE_ENUM_NAME.length(),
         CreateEnumConstructor, nullptr, sizeof(webDownloadStateProperties) / sizeof(webDownloadStateProperties[0]),
@@ -864,175 +847,68 @@ void NapiWebDownloadItem::ExportWebDownloadErrorCodeEnum(napi_env env, napi_valu
     napi_value webDownloadErrorCodeEnum = nullptr;
     napi_property_descriptor webDownloadErrorCodeEnumProperties[] = {
         DECLARE_NAPI_STATIC_PROPERTY(
-            "ERROR_UNKNOWN",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_NONE))),
+            "ERROR_UNKNOWN", ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_NONE))),
         DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_FAILED",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_FILE_FAILED))),
+            "FILE_FAILED", ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_FAILED))),
+        DECLARE_NAPI_STATIC_PROPERTY("FILE_ACCESS_DENIED",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_ACCESS_DENIED))),
+        DECLARE_NAPI_STATIC_PROPERTY("FILE_NO_SPACE",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_NO_SPACE))),
+        DECLARE_NAPI_STATIC_PROPERTY("FILE_NAME_TOO_LONG",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_NAME_TOO_LONG))),
+        DECLARE_NAPI_STATIC_PROPERTY("FILE_TOO_LARGE",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_TOO_LARGE))),
+        DECLARE_NAPI_STATIC_PROPERTY("FILE_VIRUS_INFECTED",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_VIRUS_INFECTED))),
+        DECLARE_NAPI_STATIC_PROPERTY("FILE_TRANSIENT_ERROR",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_TRANSIENT_ERROR))),
         DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_ACCESS_DENIED",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_FILE_ACCESS_DENIED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_NO_SPACE",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_FILE_NO_SPACE))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_NAME_TOO_LONG",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_FILE_NAME_TOO_LONG))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_TOO_LARGE",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_FILE_TOO_LARGE))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_VIRUS_INFECTED",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_FILE_VIRUS_INFECTED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_TRANSIENT_ERROR",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_FILE_TRANSIENT_ERROR))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_BLOCKED",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_FILE_BLOCKED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_SECURITY_CHECK_FAILED",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::
-                        DOWNLOAD_INTERRUPT_REASON_FILE_SECURITY_CHECK_FAILED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_TOO_SHORT",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_FILE_TOO_SHORT))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_HASH_MISMATCH",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_FILE_HASH_MISMATCH))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "FILE_SAME_AS_SOURCE",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_FILE_SAME_AS_SOURCE))),
+            "FILE_BLOCKED", ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_BLOCKED))),
+        DECLARE_NAPI_STATIC_PROPERTY("FILE_SECURITY_CHECK_FAILED",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_SECURITY_CHECK_FAILED))),
+        DECLARE_NAPI_STATIC_PROPERTY("FILE_TOO_SHORT",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_TOO_SHORT))),
+        DECLARE_NAPI_STATIC_PROPERTY("FILE_HASH_MISMATCH",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_HASH_MISMATCH))),
+        DECLARE_NAPI_STATIC_PROPERTY("FILE_SAME_AS_SOURCE",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_FILE_SAME_AS_SOURCE))),
 
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "NETWORK_FAILED",
+        DECLARE_NAPI_STATIC_PROPERTY("NETWORK_FAILED",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_NETWORK_FAILED))),
+        DECLARE_NAPI_STATIC_PROPERTY("NETWORK_TIMEOUT",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_NETWORK_TIMEOUT))),
+        DECLARE_NAPI_STATIC_PROPERTY("NETWORK_DISCONNECTED",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_NETWORK_DISCONNECTED))),
+        DECLARE_NAPI_STATIC_PROPERTY("NETWORK_SERVER_DOWN",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_NETWORK_SERVER_DOWN))),
+        DECLARE_NAPI_STATIC_PROPERTY("NETWORK_INVALID_REQUEST",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_NETWORK_INVALID_REQUEST))),
+        DECLARE_NAPI_STATIC_PROPERTY("SERVER_FAILED",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_SERVER_FAILED))),
+        DECLARE_NAPI_STATIC_PROPERTY("SERVER_NO_RANGE",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_SERVER_NO_RANGE))),
+        DECLARE_NAPI_STATIC_PROPERTY("SERVER_BAD_CONTENT",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_SERVER_BAD_CONTENT))),
+        DECLARE_NAPI_STATIC_PROPERTY("SERVER_UNAUTHORIZED",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_SERVER_UNAUTHORIZED))),
+        DECLARE_NAPI_STATIC_PROPERTY("SERVER_CERT_PROBLEM",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_SERVER_CERT_PROBLEM))),
+        DECLARE_NAPI_STATIC_PROPERTY("SERVER_FORBIDDEN",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_SERVER_FORBIDDEN))),
+        DECLARE_NAPI_STATIC_PROPERTY("SERVER_UNREACHABLE",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_SERVER_UNREACHABLE))),
+        DECLARE_NAPI_STATIC_PROPERTY("SERVER_CONTENT_LENGTH_MISMATCH",
             ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_NETWORK_FAILED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "NETWORK_TIMEOUT",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_NETWORK_TIMEOUT))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "NETWORK_DISCONNECTED",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_NETWORK_DISCONNECTED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "NETWORK_SERVER_DOWN",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_NETWORK_SERVER_DOWN))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "NETWORK_INVALID_REQUEST",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::
-                            DOWNLOAD_INTERRUPT_REASON_NETWORK_INVALID_REQUEST))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "SERVER_FAILED",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_SERVER_FAILED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "SERVER_NO_RANGE",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_SERVER_NO_RANGE))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "SERVER_BAD_CONTENT",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_SERVER_BAD_CONTENT))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "SERVER_UNAUTHORIZED",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_SERVER_UNAUTHORIZED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "SERVER_CERT_PROBLEM",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_SERVER_CERT_PROBLEM))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "SERVER_FORBIDDEN",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_SERVER_FORBIDDEN))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "SERVER_UNREACHABLE",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::DOWNLOAD_INTERRUPT_REASON_SERVER_UNREACHABLE))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "SERVER_CONTENT_LENGTH_MISMATCH",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::
-                        DOWNLOAD_INTERRUPT_REASON_SERVER_CONTENT_LENGTH_MISMATCH))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "SERVER_CROSS_ORIGIN_REDIRECT",
-            ToInt32Value(
-                env,
-                static_cast<int32_t>(
-                    download::
-                        DOWNLOAD_INTERRUPT_REASON_SERVER_CROSS_ORIGIN_REDIRECT))),
+                env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_SERVER_CONTENT_LENGTH_MISMATCH))),
+        DECLARE_NAPI_STATIC_PROPERTY("SERVER_CROSS_ORIGIN_REDIRECT",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_SERVER_CROSS_ORIGIN_REDIRECT))),
 
+        DECLARE_NAPI_STATIC_PROPERTY("USER_CANCELED",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_USER_CANCELED))),
+        DECLARE_NAPI_STATIC_PROPERTY("USER_SHUTDOWN",
+            ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_USER_SHUTDOWN))),
         DECLARE_NAPI_STATIC_PROPERTY(
-            "USER_CANCELED",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_USER_CANCELED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "USER_SHUTDOWN",
-            ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_USER_SHUTDOWN))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "CRASH", ToInt32Value(
-                env, static_cast<int32_t>(
-                        download::DOWNLOAD_INTERRUPT_REASON_CRASH))),
+            "CRASH", ToInt32Value(env, static_cast<int32_t>(download::DOWNLOAD_INTERRUPT_REASON_CRASH))),
     };
 
     napi_define_class(env, WEB_DOWNLOAD_ERROR_CODE_ENUM_NAME.c_str(), WEB_DOWNLOAD_ERROR_CODE_ENUM_NAME.length(),
@@ -1042,7 +918,7 @@ void NapiWebDownloadItem::ExportWebDownloadErrorCodeEnum(napi_env env, napi_valu
     napi_set_named_property(env, *exportsPointer, WEB_DOWNLOAD_ERROR_CODE_ENUM_NAME.c_str(), webDownloadErrorCodeEnum);
 }
 
-napi_status NapiWebDownloadItem::DefineProperties(napi_env env, napi_value *object)
+napi_status NapiWebDownloadItem::DefineProperties(napi_env env, napi_value* object)
 {
     napi_property_descriptor properties[] = {
         DECLARE_NAPI_FUNCTION("getCurrentSpeed", JS_GetCurrentSpeed),
@@ -1063,8 +939,7 @@ napi_status NapiWebDownloadItem::DefineProperties(napi_env env, napi_value *obje
         DECLARE_NAPI_FUNCTION("getFullPath", JS_GetFullPath),
         DECLARE_NAPI_FUNCTION("getGuid", JS_GetGuid),
         DECLARE_NAPI_FUNCTION("serialize", JS_Serialize),
-        {"deserialize", nullptr, JS_Deserialize, nullptr, nullptr, nullptr,
-         napi_static, nullptr},
+        { "deserialize", nullptr, JS_Deserialize, nullptr, nullptr, nullptr, napi_static, nullptr },
     };
     return napi_define_properties(env, *object, sizeof(properties) / sizeof(properties[0]), properties);
 }

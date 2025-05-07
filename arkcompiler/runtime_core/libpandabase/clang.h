@@ -34,7 +34,7 @@
 #define SHARED_CAPABILITY(x) THREAD_ANNOTATION_ATTRIBUTE__(shared_capability(x))
 
 // NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
-#define LOCKABLE  THREAD_ANNOTATION_ATTRIBUTE__(lockable)
+#define LOCKABLE THREAD_ANNOTATION_ATTRIBUTE__(lockable)
 
 // NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
 #define SCOPED_CAPABILITY THREAD_ANNOTATION_ATTRIBUTE__(scoped_lockable)

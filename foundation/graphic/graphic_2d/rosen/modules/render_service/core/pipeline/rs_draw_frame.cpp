@@ -18,6 +18,8 @@
 #include <hitrace_meter.h>
 #include <parameters.h>
 
+#include "rs_frame_report.h"
+#include "rs_profiler.h"
 #include "rs_trace.h"
 
 #include "memory/rs_memory_manager.h"
@@ -27,9 +29,6 @@
 #include "pipeline/rs_uifirst_manager.h"
 #include "pipeline/rs_uni_render_thread.h"
 #include "property/rs_filter_cache_manager.h"
-#include "rs_frame_report.h"
-
-#include "rs_profiler.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -136,9 +135,9 @@ void RSDrawFrame::PostDirectCompositionJankStats(const JankDurationParams& rsPar
 {
     RS_TRACE_NAME_FMT("PostDirectCompositionJankStats, parallel type %d", static_cast<int>(rsParallelType_));
     switch (rsParallelType_) {
-        case RsParallelType::RS_PARALLEL_TYPE_SYNC: // wait until render finish in render thread
+        case RsParallelType::RS_PARALLEL_TYPE_SYNC:          // wait until render finish in render thread
         case RsParallelType::RS_PARALLEL_TYPE_SINGLE_THREAD: // render in main thread
-        case RsParallelType::RS_PARALLEL_TYPE_ASYNC: // wait until sync finish in render thread
+        case RsParallelType::RS_PARALLEL_TYPE_ASYNC:         // wait until sync finish in render thread
         default: {
             bool isReportTaskDelayed = unirenderInstance_.IsMainLooping();
             auto task = [rsParams, isReportTaskDelayed]() -> void {
@@ -218,13 +217,10 @@ void RSDrawFrame::JankStatsRenderFrameEnd(bool doJankStats)
     if (renderThreadParams == nullptr) {
         return;
     }
-    RSJankStats::GetInstance().SetOnVsyncStartTime(
-        renderThreadParams->GetOnVsyncStartTime(),
-        renderThreadParams->GetOnVsyncStartTimeSteady(),
-        renderThreadParams->GetOnVsyncStartTimeSteadyFloat());
+    RSJankStats::GetInstance().SetOnVsyncStartTime(renderThreadParams->GetOnVsyncStartTime(),
+        renderThreadParams->GetOnVsyncStartTimeSteady(), renderThreadParams->GetOnVsyncStartTimeSteadyFloat());
     RSJankStats::GetInstance().SetImplicitAnimationEnd(renderThreadParams->GetImplicitAnimationEnd());
-    RSJankStats::GetInstance().SetEndTime(
-        unirenderInstance_.GetSkipJankAnimatorFrame(),
+    RSJankStats::GetInstance().SetEndTime(unirenderInstance_.GetSkipJankAnimatorFrame(),
         unirenderInstance_.GetDiscardJankFrames() || renderThreadParams->GetDiscardJankFrames(),
         unirenderInstance_.GetDynamicRefreshRate());
     unirenderInstance_.SetDiscardJankFrames(false);

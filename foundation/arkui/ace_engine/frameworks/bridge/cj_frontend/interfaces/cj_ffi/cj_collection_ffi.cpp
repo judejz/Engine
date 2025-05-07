@@ -15,17 +15,17 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_collection_ffi.h"
 
-#include "cj_lambda.h"
-
 #include <string>
 #include <vector>
+
+#include "cj_lambda.h"
 
 NavigationItem::NavigationItem(const NavigationItemFFI& source)
 {
     value = source.value;
     icon = source.icon;
     builderFFI = source.builder;
-    builder = CJLambda::Create(reinterpret_cast<void(*)()>(builderFFI));
+    builder = CJLambda::Create(reinterpret_cast<void (*)()>(builderFFI));
 }
 
 extern "C" {

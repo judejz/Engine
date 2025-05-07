@@ -27,62 +27,56 @@
 namespace panda::ecmascript {
 class FileStream : public Stream {
 public:
-    explicit FileStream(const std::string &fileName);
-    ~FileStream() override;
+  explicit FileStream(const std::string &fileName);
+  ~FileStream() override;
 
-    void EndOfStream() override;
+  void EndOfStream() override;
 
-    // Get chunk's size
-    int GetSize() override
-    {
-        const static int fileChunkSize = static_cast<int>(10_KB);
-        return fileChunkSize;
-    }
+  // Get chunk's size
+  int GetSize() override {
+    const static int fileChunkSize = static_cast<int>(10_KB);
+    return fileChunkSize;
+  }
 
-    // Writes the chunk of data into the stream
-    bool WriteChunk(char* data, int32_t size) override;
-    bool Good() override;
-    void UpdateHeapStats([[maybe_unused]] HeapStat* data, [[maybe_unused]] int32_t count) override
-    {
-    }
-    void UpdateLastSeenObjectId([[maybe_unused]]int32_t lastSeenObjectId, [[maybe_unused]]int64_t timeStampUs) override
-    {
-    }
+  // Writes the chunk of data into the stream
+  bool WriteChunk(char *data, int32_t size) override;
+  bool Good() override;
+  void UpdateHeapStats([[maybe_unused]] HeapStat *data,
+                       [[maybe_unused]] int32_t count) override {}
+  void UpdateLastSeenObjectId([[maybe_unused]] int32_t lastSeenObjectId,
+                              [[maybe_unused]] int64_t timeStampUs) override {}
 
 private:
-    void Initialize(const std::string &fileName);
-    std::pair<bool, std::string> FilePathValid(const std::string &fileName);
+  void Initialize(const std::string &fileName);
+  std::pair<bool, std::string> FilePathValid(const std::string &fileName);
 
-    std::fstream fileStream_;
+  std::fstream fileStream_;
 };
 
 class FileDescriptorStream : public Stream {
 public:
-    explicit FileDescriptorStream(int32_t fd): fd_(fd) {}
-    ~FileDescriptorStream() override = default;
+  explicit FileDescriptorStream(int32_t fd) : fd_(fd) {}
+  ~FileDescriptorStream() override = default;
 
-    void EndOfStream() override;
+  void EndOfStream() override;
 
-    // Get chunk's size
-    int GetSize() override
-    {
-        const static int fileChunkSize = static_cast<int>(10_KB);
-        return fileChunkSize;
-    }
+  // Get chunk's size
+  int GetSize() override {
+    const static int fileChunkSize = static_cast<int>(10_KB);
+    return fileChunkSize;
+  }
 
-    // Writes the chunk of data into the stream
-    bool WriteChunk(char *data, int32_t size) override;
-    bool Good() override;
-    void UpdateHeapStats([[maybe_unused]] HeapStat* data, [[maybe_unused]] int32_t count) override
-    {
-    }
-    void UpdateLastSeenObjectId([[maybe_unused]]int32_t lastSeenObjectId, [[maybe_unused]]int64_t timeStampUs) override
-    {
-    }
+  // Writes the chunk of data into the stream
+  bool WriteChunk(char *data, int32_t size) override;
+  bool Good() override;
+  void UpdateHeapStats([[maybe_unused]] HeapStat *data,
+                       [[maybe_unused]] int32_t count) override {}
+  void UpdateLastSeenObjectId([[maybe_unused]] int32_t lastSeenObjectId,
+                              [[maybe_unused]] int64_t timeStampUs) override {}
 
 private:
-    int32_t fd_;
+  int32_t fd_;
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_DFX_HPROF_FILE_STREAM_H
+#endif // ECMASCRIPT_DFX_HPROF_FILE_STREAM_H

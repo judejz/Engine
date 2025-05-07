@@ -22,11 +22,11 @@ class PandaGen;
 
 class Function {
 public:
-    Function() = delete;
+  Function() = delete;
 
-    static void Compile(PandaGen *pg);
+  static void Compile(PandaGen *pg);
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

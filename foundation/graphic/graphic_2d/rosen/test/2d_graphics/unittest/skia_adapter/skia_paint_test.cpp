@@ -14,6 +14,7 @@
  */
 
 #include <cstddef>
+
 #include "core/SkPaint.h"
 #include "gtest/gtest.h"
 #define private public
@@ -225,7 +226,7 @@ HWTEST_F(SkiaPaintTest, GetFillPath001, TestSize.Level1)
     pen.SetWidth(10);
     Path srcPath;
     Path dstPath;
-    srcPath.LineTo(100, 100); // 100: x, y
+    srcPath.LineTo(100, 100);  // 100: x, y
     Rect rect(0, 0, 100, 100); // 100: right, bottom
     Matrix matrix;
     bool ret = false;

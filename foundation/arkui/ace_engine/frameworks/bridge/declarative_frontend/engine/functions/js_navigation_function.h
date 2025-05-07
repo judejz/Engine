@@ -37,8 +37,8 @@ public:
         ExecuteJS();
     }
 
-    JSRef<JSVal> Execute(RefPtr<NG::NavDestinationContext> from,
-        RefPtr<NG::NavDestinationContext> to, NG::NavigationOperation operation);
+    JSRef<JSVal> Execute(RefPtr<NG::NavDestinationContext> from, RefPtr<NG::NavDestinationContext> to,
+        NG::NavigationOperation operation);
 
     void Execute(const RefPtr<NG::NavigationTransitionProxy>& proxy);
 };

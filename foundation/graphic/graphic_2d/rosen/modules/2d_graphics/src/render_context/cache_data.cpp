@@ -1,35 +1,35 @@
 /*
-* Copyright (c) 2022 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2022 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "cache_data.h"
+
 #include <cerrno>
 #include <chrono>
-#include <sys/mman.h>
-#include <sys/stat.h>
 #include <cstring>
 #include <securec.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+
 #include "render_context_log.h"
 
 namespace OHOS {
 namespace Rosen {
-CacheData::CacheData(const size_t maxKeySize, const size_t maxValueSize,
-    const size_t maxTotalSize, const std::string& fileName)
-    : maxKeySize_(maxKeySize),
-    maxValueSize_(maxValueSize),
-    maxTotalSize_(maxTotalSize),
-    cacheDir_(fileName) {}
+CacheData::CacheData(
+    const size_t maxKeySize, const size_t maxValueSize, const size_t maxTotalSize, const std::string& fileName)
+    : maxKeySize_(maxKeySize), maxValueSize_(maxValueSize), maxTotalSize_(maxTotalSize), cacheDir_(fileName)
+{}
 
 CacheData::~CacheData() {}
 
@@ -65,13 +65,13 @@ void CacheData::ReadFromFile()
         close(fd);
         return;
     }
-    void *buffer = mmap(nullptr, fileSize, PROT_READ, MAP_PRIVATE, fd, 0);
+    void* buffer = mmap(nullptr, fileSize, PROT_READ, MAP_PRIVATE, fd, 0);
     if (buffer == MAP_FAILED) {
         LOGD("abandon, because of mmap failure:");
         close(fd);
         return;
     }
-    uint8_t *shaderBuffer = reinterpret_cast<uint8_t*>(buffer);
+    uint8_t* shaderBuffer = reinterpret_cast<uint8_t*>(buffer);
     if (DeSerialize(shaderBuffer, fileSize) < 0) {
         LOGD("abandon, because fail to read file contents");
     }
@@ -105,7 +105,7 @@ void CacheData::WriteToFile()
         close(fd);
         return;
     }
-    uint8_t *buffer = new uint8_t[cacheSize];
+    uint8_t* buffer = new uint8_t[cacheSize];
     if (!buffer) {
         LOGD("abandon, because fail to allocate buffer for cache content");
         close(fd);
@@ -131,10 +131,10 @@ void CacheData::WriteToFile()
     close(fd);
 }
 
-void CacheData::Rewrite(const void *key, const size_t keySize, const void *value, const size_t valueSize)
+void CacheData::Rewrite(const void* key, const size_t keySize, const void* value, const size_t valueSize)
 {
-    if (maxKeySize_ < keySize || maxValueSize_ < valueSize ||
-        maxTotalSize_ < keySize + valueSize || keySize == 0 || valueSize <= 0) {
+    if (maxKeySize_ < keySize || maxValueSize_ < valueSize || maxTotalSize_ < keySize + valueSize || keySize == 0 ||
+        valueSize <= 0) {
         LOGD("abandon, because of illegal content size");
         return;
     }
@@ -183,59 +183,59 @@ void CacheData::Rewrite(const void *key, const size_t keySize, const void *value
     cleanThreshold_ = 0;
 }
 
-std::tuple<CacheData::ErrorCode, size_t> CacheData::Get(const void *key, const size_t keySize,
-    void *value, const size_t valueSize)
+std::tuple<CacheData::ErrorCode, size_t> CacheData::Get(
+    const void* key, const size_t keySize, void* value, const size_t valueSize)
 {
     if (maxKeySize_ < keySize) {
         LOGD("abandon, because the key is too large");
-        return {ErrorCode::VALUE_SIZE_OVER_MAX_SIZE, 0};
+        return { ErrorCode::VALUE_SIZE_OVER_MAX_SIZE, 0 };
     }
     std::shared_ptr<DataPointer> fakeDataPointer(std::make_shared<DataPointer>(key, keySize, false));
     ShaderPointer fakeShaderPointer(fakeDataPointer, nullptr);
     auto index = std::lower_bound(shaderPointers_.begin(), shaderPointers_.end(), fakeShaderPointer);
     if (index == shaderPointers_.end() || fakeShaderPointer < *index) {
         LOGD("abandon, because no key is found");
-        return {ErrorCode::KEY_NOT_FOUND, 0};
+        return { ErrorCode::KEY_NOT_FOUND, 0 };
     }
-    std::shared_ptr <DataPointer> valuePointer(index->GetValuePointer());
+    std::shared_ptr<DataPointer> valuePointer(index->GetValuePointer());
     size_t valuePointerSize = valuePointer->GetSize();
     if (valuePointerSize > valueSize) {
         LOGD("abandon, because of insufficient buffer space");
-        return {ErrorCode::VALUE_SIZE_TOO_SAMLL, valuePointerSize};
+        return { ErrorCode::VALUE_SIZE_TOO_SAMLL, valuePointerSize };
     }
     if (memcpy_s(value, valueSize, valuePointer->GetData(), valuePointerSize)) {
         LOGD("abandon, failed to copy content");
-        return {ErrorCode::COPY_FAILED, 0};
+        return { ErrorCode::COPY_FAILED, 0 };
     }
-    return {ErrorCode::NO_ERR, valuePointerSize};
+    return { ErrorCode::NO_ERR, valuePointerSize };
 }
 
 size_t CacheData::SerializedSize() const
 {
     size_t size = Align4(sizeof(Header));
-    for (const ShaderPointer &p: shaderPointers_) {
-        std::shared_ptr <DataPointer> const &keyPointer = p.GetKeyPointer();
-        std::shared_ptr <DataPointer> const &valuePointer = p.GetValuePointer();
+    for (const ShaderPointer& p : shaderPointers_) {
+        std::shared_ptr<DataPointer> const& keyPointer = p.GetKeyPointer();
+        std::shared_ptr<DataPointer> const& valuePointer = p.GetValuePointer();
         size += Align4(sizeof(ShaderData) + keyPointer->GetSize() + valuePointer->GetSize());
     }
     return size;
 }
 
-int CacheData::Serialize(uint8_t *buffer, const size_t size) const
+int CacheData::Serialize(uint8_t* buffer, const size_t size) const
 {
     if (size < sizeof(Header)) {
         LOGD("abandon because of insufficient buffer space.");
         return -EINVAL;
     }
-    Header *header = reinterpret_cast<Header *>(buffer);
+    Header* header = reinterpret_cast<Header*>(buffer);
     header->numShaders_ = shaderPointers_.size();
     size_t byteOffset = Align4(sizeof(Header));
     size_t headSize = sizeof(ShaderData);
 
-    uint8_t *byteBuffer = reinterpret_cast<uint8_t *>(buffer);
-    for (const ShaderPointer &p: shaderPointers_) {
-        std::shared_ptr<DataPointer> const &keyPointer = p.GetKeyPointer();
-        std::shared_ptr<DataPointer> const &valuePointer = p.GetValuePointer();
+    uint8_t* byteBuffer = reinterpret_cast<uint8_t*>(buffer);
+    for (const ShaderPointer& p : shaderPointers_) {
+        std::shared_ptr<DataPointer> const& keyPointer = p.GetKeyPointer();
+        std::shared_ptr<DataPointer> const& valuePointer = p.GetValuePointer();
         size_t keySize = keyPointer->GetSize();
         size_t valueSize = valuePointer->GetSize();
         size_t pairSize = sizeof(ShaderData) + keySize + valueSize;
@@ -245,7 +245,7 @@ int CacheData::Serialize(uint8_t *buffer, const size_t size) const
             return -EINVAL;
         }
 
-        ShaderData *shaderBuffer = reinterpret_cast<ShaderData *>(&byteBuffer[byteOffset]);
+        ShaderData* shaderBuffer = reinterpret_cast<ShaderData*>(&byteBuffer[byteOffset]);
         shaderBuffer->keySize_ = keySize;
         shaderBuffer->valueSize_ = valueSize;
         size_t sizeLeft = size - byteOffset - headSize;
@@ -258,8 +258,8 @@ int CacheData::Serialize(uint8_t *buffer, const size_t size) const
             return -EINVAL;
         }
         if (alignedSize > pairSize) {
-            auto ret = memset_s(shaderBuffer->data_ + keySize + valueSize, alignedSize - pairSize, 0,
-                alignedSize - pairSize);
+            auto ret =
+                memset_s(shaderBuffer->data_ + keySize + valueSize, alignedSize - pairSize, 0, alignedSize - pairSize);
             if (ret != EOK) {
                 LOGD("abandon, failed to memset_s");
                 return -EINVAL;
@@ -270,25 +270,25 @@ int CacheData::Serialize(uint8_t *buffer, const size_t size) const
     return 0;
 }
 
-int CacheData::DeSerialize(uint8_t const *buffer, const size_t size)
+int CacheData::DeSerialize(uint8_t const* buffer, const size_t size)
 {
     shaderPointers_.clear();
     if (size < sizeof(Header)) {
         LOGD("abandon, not enough room for cache header");
     }
 
-    const Header *header = reinterpret_cast<const Header *>(buffer);
+    const Header* header = reinterpret_cast<const Header*>(buffer);
     size_t numShaders = header->numShaders_;
     size_t byteOffset = Align4(sizeof(Header));
 
-    const uint8_t *byteBuffer = reinterpret_cast<const uint8_t *>(buffer);
+    const uint8_t* byteBuffer = reinterpret_cast<const uint8_t*>(buffer);
     for (size_t i = 0; i < numShaders; i++) {
         if (byteOffset + sizeof(ShaderData) > size) {
             shaderPointers_.clear();
             LOGD("abandon because of insufficient buffer space");
             return -EINVAL;
         }
-        const ShaderData *shaderBuffer = reinterpret_cast<const ShaderData *>(&byteBuffer[byteOffset]);
+        const ShaderData* shaderBuffer = reinterpret_cast<const ShaderData*>(&byteBuffer[byteOffset]);
         size_t keySize = shaderBuffer->keySize_;
         size_t valueSize = shaderBuffer->valueSize_;
         size_t pairSize = sizeof(ShaderData) + keySize + valueSize;
@@ -299,7 +299,7 @@ int CacheData::DeSerialize(uint8_t const *buffer, const size_t size)
             return -EINVAL;
         }
 
-        const uint8_t *data = shaderBuffer->data_;
+        const uint8_t* data = shaderBuffer->data_;
         Rewrite(data, keySize, data + keySize, valueSize);
         byteOffset += alignedSize;
     }
@@ -384,17 +384,15 @@ size_t CacheData::Clean(const size_t removeIndex)
         LOGD("illegal shader index, abandon cleaning");
         return 0;
     }
-    const ShaderPointer &shader(shaderPointers_[removeIndex]);
+    const ShaderPointer& shader(shaderPointers_[removeIndex]);
     size_t reducedSize = shader.GetKeyPointer()->GetSize() + shader.GetValuePointer()->GetSize();
     totalSize_ -= reducedSize;
     shaderPointers_.erase(shaderPointers_.begin() + removeIndex);
     return reducedSize;
 }
 
-CacheData::DataPointer::DataPointer(const void *data, size_t size, bool ifOccupy)
-    : pointer_(nullptr),
-    size_(size),
-    toFree_(ifOccupy)
+CacheData::DataPointer::DataPointer(const void* data, size_t size, bool ifOccupy)
+    : pointer_(nullptr), size_(size), toFree_(ifOccupy)
 {
     if (ifOccupy) {
         pointer_ = malloc(size);
@@ -403,7 +401,7 @@ CacheData::DataPointer::DataPointer(const void *data, size_t size, bool ifOccupy
     }
 
     if (data != nullptr && ifOccupy) {
-        if (memcpy_s(const_cast<void *>(pointer_), size, data, size)) {
+        if (memcpy_s(const_cast<void*>(pointer_), size, data, size)) {
             LOGD("abandon: failed to copy data");
             return;
         }
@@ -413,20 +411,20 @@ CacheData::DataPointer::DataPointer(const void *data, size_t size, bool ifOccupy
 CacheData::DataPointer::~DataPointer()
 {
     if (toFree_) {
-        free(const_cast<void *>(pointer_));
+        free(const_cast<void*>(pointer_));
         pointer_ = nullptr;
     }
 }
 
 CacheData::ShaderPointer::ShaderPointer() {}
 
-CacheData::ShaderPointer::ShaderPointer(const std::shared_ptr <DataPointer> &key,
-                                        const std::shared_ptr <DataPointer> &value)
-    : keyPointer_(key),
-    valuePointer_(value) {}
+CacheData::ShaderPointer::ShaderPointer(
+    const std::shared_ptr<DataPointer>& key, const std::shared_ptr<DataPointer>& value)
+    : keyPointer_(key), valuePointer_(value)
+{}
 
-CacheData::ShaderPointer::ShaderPointer(const ShaderPointer &sp)
-    : keyPointer_(sp.keyPointer_),
-    valuePointer_(sp.valuePointer_) {}
-}   // namespace Rosen
-}   // namespace OHOS
+CacheData::ShaderPointer::ShaderPointer(const ShaderPointer& sp)
+    : keyPointer_(sp.keyPointer_), valuePointer_(sp.valuePointer_)
+{}
+} // namespace Rosen
+} // namespace OHOS

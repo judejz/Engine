@@ -27,8 +27,8 @@ public:
     static RSExtNodeOperation& GetInstance();
     ~RSExtNodeOperation() = default;
     bool CheckNeedToProcess(std::string xcomponentId);
-    void ProcessRSExtNode(std::string xcomponentId,
-        uint64_t nodeId, float x, float y, std::shared_ptr<RSSurfaceNode> surfaceNode);
+    void ProcessRSExtNode(
+        std::string xcomponentId, uint64_t nodeId, float x, float y, std::shared_ptr<RSSurfaceNode> surfaceNode);
 
 private:
     RSExtNodeOperation() = default;

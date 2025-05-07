@@ -14,6 +14,7 @@
  */
 
 #include <gtest/gtest.h>
+
 #include "soc_perf_client_adapter_impl.h"
 
 using namespace testing;
@@ -30,17 +31,13 @@ public:
     void TearDown();
 };
 
-void SocPerfAdapterTest::SetUpTestCase(void)
-{}
+void SocPerfAdapterTest::SetUpTestCase(void) {}
 
-void SocPerfAdapterTest::TearDownTestCase(void)
-{}
+void SocPerfAdapterTest::TearDownTestCase(void) {}
 
-void SocPerfAdapterTest::SetUp(void)
-{}
+void SocPerfAdapterTest::SetUp(void) {}
 
-void SocPerfAdapterTest::TearDown(void)
-{}
+void SocPerfAdapterTest::TearDown(void) {}
 
 /**
  * @tc.name: SocPerfAdapterTest_001.
@@ -58,4 +55,4 @@ HWTEST_F(SocPerfAdapterTest, SocPerfAdapterTest_001, TestSize.Level1)
     socPerfClient->ApplySocPerfConfigByIdEx(SOC_PERF_CONFIG_ID, true);
     socPerfClient->ApplySocPerfConfigByIdEx(0, true);
 }
-} // namespace NWeb
+} // namespace OHOS::NWeb

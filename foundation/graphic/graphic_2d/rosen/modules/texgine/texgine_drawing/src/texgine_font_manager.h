@@ -19,7 +19,6 @@
 #include <memory>
 
 #include "drawing.h"
-
 #include "texgine_font_style.h"
 #include "texgine_font_style_set.h"
 #include "texgine_typeface.h"
@@ -53,18 +52,17 @@ public:
      *        character    The character what you want to match typeface
      * @return Will return nullptr if no family can be found
      */
-    std::shared_ptr<TexgineTypeface> MatchFamilyStyleCharacter(const std::string &familyName,
-        const TexgineFontStyle &style, const char* bcp47[], int bcp47Count, int32_t character);
+    std::shared_ptr<TexgineTypeface> MatchFamilyStyleCharacter(const std::string& familyName,
+        const TexgineFontStyle& style, const char* bcp47[], int bcp47Count, int32_t character);
 
     /*
      * @brief Get the font style set
      * @param familyName The family names of user setting
      * @return Never return nullptr, will return an empty set if the name is NULL
      */
-    std::shared_ptr<TexgineFontStyleSet> MatchFamily(const std::string &familyName);
+    std::shared_ptr<TexgineFontStyleSet> MatchFamily(const std::string& familyName);
 
-    std::shared_ptr<TexgineTypeface> MatchFamilyStyle(const std::string &familyName,
-        const TexgineFontStyle &style);
+    std::shared_ptr<TexgineTypeface> MatchFamilyStyle(const std::string& familyName, const TexgineFontStyle& style);
 
 private:
     std::shared_ptr<RSFontMgr> fontMgr_ = nullptr;

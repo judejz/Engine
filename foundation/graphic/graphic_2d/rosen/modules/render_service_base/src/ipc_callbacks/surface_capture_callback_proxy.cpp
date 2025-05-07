@@ -14,16 +14,17 @@
  */
 
 #include "surface_capture_callback_proxy.h"
+
 #include <message_option.h>
 #include <message_parcel.h>
+
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
 RSSurfaceCaptureCallbackProxy::RSSurfaceCaptureCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSISurfaceCaptureCallback>(impl)
-{
-}
+{}
 
 void RSSurfaceCaptureCallbackProxy::OnSurfaceCapture(NodeId id, Media::PixelMap* pixelmap)
 {

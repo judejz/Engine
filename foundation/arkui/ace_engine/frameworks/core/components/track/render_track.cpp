@@ -169,10 +169,9 @@ Size RenderTrack::Measure()
     if ((NearEqual(GetLayoutParam().GetMaxSize().Width(), Size::INFINITE_SIZE) && direction_ == Axis::HORIZONTAL) ||
         (NearEqual(GetLayoutParam().GetMaxSize().Height(), Size::INFINITE_SIZE) && direction_ == Axis::VERTICAL)) {
         auto defaultWidth = theme_ != nullptr ? NormalizeToPx(theme_->GetTrackWidth()) : 0.0;
-        defaultWidth =
-            std::min(defaultWidth, std::min(GetLayoutParam().GetMaxSize().Width(), defaultWidth));
-        return direction_ == Axis::HORIZONTAL ?
-            Size(defaultWidth, paintData_.thickness) : Size(paintData_.thickness, defaultWidth);
+        defaultWidth = std::min(defaultWidth, std::min(GetLayoutParam().GetMaxSize().Width(), defaultWidth));
+        return direction_ == Axis::HORIZONTAL ? Size(defaultWidth, paintData_.thickness)
+                                              : Size(paintData_.thickness, defaultWidth);
     }
     Size layoutSize;
     if (direction_ == Axis::VERTICAL) {
@@ -264,8 +263,7 @@ Size RenderCapsuleTrack::Measure()
     double height = GetLayoutParam().GetMaxSize().Height();
     if (GetLayoutParam().GetMaxSize().IsInfinite()) {
         width = theme_ != nullptr ? NormalizeToPx(theme_->GetTrackWidth()) : 0.0;
-        width =
-            std::min(width, std::min(GetLayoutParam().GetMaxSize().Width(), width));
+        width = std::min(width, std::min(GetLayoutParam().GetMaxSize().Width(), width));
         height = width / 2.0;
     }
     return Size(width, height);

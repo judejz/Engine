@@ -16,8 +16,8 @@
 #ifndef CODECLIST_SERVER_H
 #define CODECLIST_SERVER_H
 
-#include "i_codeclist_service.h"
 #include "codeclist_core.h"
+#include "i_codeclist_service.h"
 #include "nocopyable.h"
 
 namespace OHOS {
@@ -25,18 +25,19 @@ namespace MediaAVCodec {
 using namespace Media;
 class CodecListServer : public ICodecListService, public NoCopyable {
 public:
-    static std::shared_ptr<ICodecListService> Create();
-    CodecListServer();
-    virtual ~CodecListServer();
+  static std::shared_ptr<ICodecListService> Create();
+  CodecListServer();
+  virtual ~CodecListServer();
 
-    std::string FindDecoder(const Format &format) override;
-    std::string FindEncoder(const Format &format) override;
-    int32_t GetCapability(CapabilityData &capabilityData, const std::string &mime, const bool isEncoder,
-                          const AVCodecCategory &category) override;
+  std::string FindDecoder(const Format &format) override;
+  std::string FindEncoder(const Format &format) override;
+  int32_t GetCapability(CapabilityData &capabilityData, const std::string &mime,
+                        const bool isEncoder,
+                        const AVCodecCategory &category) override;
 
 private:
-    bool Init();
-    std::shared_ptr<CodecListCore> codecListCore_;
+  bool Init();
+  std::shared_ptr<CodecListCore> codecListCore_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

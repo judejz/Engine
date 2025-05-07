@@ -13,41 +13,39 @@
  * limitations under the License.
  */
 
-#include "ecmascript/napi/include/jsnapi.h"
-#include "ecmascript/log_wrapper.h"
-#include "ecmascript/base/string_helper.h"
 #include "newbigintbyint64_fuzzer.h"
+#include "ecmascript/base/string_helper.h"
+#include "ecmascript/log_wrapper.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void NewBigIntByInt64FuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        int64_t input = 0;
-        size_t maxByteLen = 8;
-        if (size > maxByteLen) {
-            size = maxByteLen;
-        }
-        if (memcpy_s(&input, maxByteLen, data, size) != EOK) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        BigIntRef::New(vm, input);
-        JSNApi::DestroyJSVM(vm);
-    }
+void NewBigIntByInt64FuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  int64_t input = 0;
+  size_t maxByteLen = 8;
+  if (size > maxByteLen) {
+    size = maxByteLen;
+  }
+  if (memcpy_s(&input, maxByteLen, data, size) != EOK) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  BigIntRef::New(vm, input);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::NewBigIntByInt64FuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::NewBigIntByInt64FuzzTest(data, size);
+  return 0;
 }

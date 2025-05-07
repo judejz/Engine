@@ -29,39 +29,44 @@ namespace OHOS {
 namespace AudioStandard {
 class IAudioDeviceManager {
 public:
-    IAudioDeviceManager() = default;
-    virtual ~IAudioDeviceManager() = default;
+  IAudioDeviceManager() = default;
+  virtual ~IAudioDeviceManager() = default;
 
-    virtual int32_t GetAllAdapters() = 0;
-    virtual struct AudioAdapterDescriptor *GetTargetAdapterDesc(const std::string &adapterName, bool isMmap) = 0;
-    virtual std::shared_ptr<IAudioDeviceAdapter> LoadAdapters(const std::string &adapterName, bool isMmap) = 0;
-    virtual int32_t UnloadAdapter(const std::string &adapterName) = 0;
-    virtual int32_t Release() = 0;
+  virtual int32_t GetAllAdapters() = 0;
+  virtual struct AudioAdapterDescriptor *
+  GetTargetAdapterDesc(const std::string &adapterName, bool isMmap) = 0;
+  virtual std::shared_ptr<IAudioDeviceAdapter>
+  LoadAdapters(const std::string &adapterName, bool isMmap) = 0;
+  virtual int32_t UnloadAdapter(const std::string &adapterName) = 0;
+  virtual int32_t Release() = 0;
 };
 
 class AudioDeviceManagerFactory {
 public:
-    static AudioDeviceManagerFactory &GetInstance();
-    std::shared_ptr<IAudioDeviceManager> CreatDeviceManager(const AudioDeviceManagerType audioMgrType);
-    int32_t DestoryDeviceManager(const AudioDeviceManagerType audioMgrType);
+  static AudioDeviceManagerFactory &GetInstance();
+  std::shared_ptr<IAudioDeviceManager>
+  CreatDeviceManager(const AudioDeviceManagerType audioMgrType);
+  int32_t DestoryDeviceManager(const AudioDeviceManagerType audioMgrType);
 
 private:
-    AudioDeviceManagerFactory() = default;
-    ~AudioDeviceManagerFactory() = default;
+  AudioDeviceManagerFactory() = default;
+  ~AudioDeviceManagerFactory() = default;
 
-    AudioDeviceManagerFactory(const AudioDeviceManagerFactory &) = delete;
-    AudioDeviceManagerFactory &operator=(const AudioDeviceManagerFactory &) = delete;
-    AudioDeviceManagerFactory(AudioDeviceManagerFactory &&) = delete;
-    AudioDeviceManagerFactory &operator=(AudioDeviceManagerFactory &&) = delete;
+  AudioDeviceManagerFactory(const AudioDeviceManagerFactory &) = delete;
+  AudioDeviceManagerFactory &
+  operator=(const AudioDeviceManagerFactory &) = delete;
+  AudioDeviceManagerFactory(AudioDeviceManagerFactory &&) = delete;
+  AudioDeviceManagerFactory &operator=(AudioDeviceManagerFactory &&) = delete;
 
-    std::shared_ptr<IAudioDeviceManager> InitLocalAudioMgr();
-    std::shared_ptr<IAudioDeviceManager> InitRemoteAudioMgr();
-    std::shared_ptr<IAudioDeviceManager> InitBluetoothAudioMgr();
+  std::shared_ptr<IAudioDeviceManager> InitLocalAudioMgr();
+  std::shared_ptr<IAudioDeviceManager> InitRemoteAudioMgr();
+  std::shared_ptr<IAudioDeviceManager> InitBluetoothAudioMgr();
 
 private:
-    std::mutex devMgrFactoryMtx_;
-    std::map<AudioDeviceManagerType, std::shared_ptr<IAudioDeviceManager>> allHdiDevMgr_;
+  std::mutex devMgrFactoryMtx_;
+  std::map<AudioDeviceManagerType, std::shared_ptr<IAudioDeviceManager>>
+      allHdiDevMgr_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // I_AUDIO_DEVICE_MANAGER_H

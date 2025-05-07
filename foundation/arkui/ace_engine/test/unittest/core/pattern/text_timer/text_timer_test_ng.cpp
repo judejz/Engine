@@ -769,10 +769,10 @@ HWTEST_F(TextTimerTestNg, TextTimerTest011, TestSize.Level1)
     auto pattern = frameNode->GetPattern<TextTimerPattern>();
     ASSERT_NE(pattern, nullptr);
     auto node = [](TextTimerConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_COUNT_DOWN, config.isCountDown_);
-                EXPECT_EQ(INPUT_COUNT, config.count_);
-                return nullptr;
-            };
+        EXPECT_EQ(IS_COUNT_DOWN, config.isCountDown_);
+        EXPECT_EQ(INPUT_COUNT, config.count_);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -800,12 +800,12 @@ HWTEST_F(TextTimerTestNg, TextTimerTest012, TestSize.Level1)
     auto pattern = frameNode->GetPattern<TextTimerPattern>();
     ASSERT_NE(pattern, nullptr);
     auto node = [](TextTimerConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_COUNT_DOWN_2, config.isCountDown_);
-                EXPECT_EQ(INPUT_COUNT_2, config.count_);
-                return nullptr;
-            };
+        EXPECT_EQ(IS_COUNT_DOWN_2, config.isCountDown_);
+        EXPECT_EQ(INPUT_COUNT_2, config.count_);
+        return nullptr;
+    };
 
-     /**
+    /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
      */
     pattern->SetBuilderFunc(node);
@@ -831,11 +831,11 @@ HWTEST_F(TextTimerTestNg, TextTimerTest013, TestSize.Level1)
     ASSERT_NE(pattern, nullptr);
     pattern->InitTimerDisplay();
     auto node = [](TextTimerConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_COUNT_DOWN_2, config.isCountDown_);
-                EXPECT_EQ(INPUT_COUNT_2, config.count_);
-                EXPECT_EQ(false, config.started_);
-                return nullptr;
-            };
+        EXPECT_EQ(IS_COUNT_DOWN_2, config.isCountDown_);
+        EXPECT_EQ(INPUT_COUNT_2, config.count_);
+        EXPECT_EQ(false, config.started_);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
@@ -847,11 +847,11 @@ HWTEST_F(TextTimerTestNg, TextTimerTest013, TestSize.Level1)
      * @tc.steps: step2. start timer and check value.
      */
     auto nextNode = [](TextTimerConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_COUNT_DOWN_2, config.isCountDown_);
-                EXPECT_EQ(INPUT_COUNT_2, config.count_);
-                EXPECT_TRUE(config.started_);
-                return nullptr;
-            };
+        EXPECT_EQ(IS_COUNT_DOWN_2, config.isCountDown_);
+        EXPECT_EQ(INPUT_COUNT_2, config.count_);
+        EXPECT_TRUE(config.started_);
+        return nullptr;
+    };
     pattern->HandleStart();
     pattern->SetBuilderFunc(nextNode);
     pattern->BuildContentModifierNode();
@@ -872,9 +872,9 @@ HWTEST_F(TextTimerTestNg, TextTimerTest014, TestSize.Level1)
     auto pattern = frameNode->GetPattern<TextTimerPattern>();
     ASSERT_NE(pattern, nullptr);
     auto node = [](TextTimerConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(ELAPSED_TIME_1, config.elapsedTime_);
-                return nullptr;
-            };
+        EXPECT_EQ(ELAPSED_TIME_1, config.elapsedTime_);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step2. Tick timer and check value.

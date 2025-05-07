@@ -16,31 +16,31 @@
 #ifndef AVCODEC_SAMPLE_SAMPLE_BASE_H
 #define AVCODEC_SAMPLE_SAMPLE_BASE_H
 
+#include "sample_info.h"
 #include <fstream>
 #include <thread>
-#include "sample_info.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
 class SampleBase {
 public:
-    virtual ~SampleBase() {};
+  virtual ~SampleBase(){};
 
-    virtual int32_t Create(SampleInfo sampleInfo) = 0;
-    virtual int32_t Start() = 0;
-    virtual int32_t WaitForDone();
+  virtual int32_t Create(SampleInfo sampleInfo) = 0;
+  virtual int32_t Start() = 0;
+  virtual int32_t WaitForDone();
 
 protected:
-    std::mutex mutex_;
-    std::condition_variable doneCond_;
+  std::mutex mutex_;
+  std::condition_variable doneCond_;
 };
 
 class SampleFactory {
 public:
-    static std::shared_ptr<SampleBase> CreateSample(const SampleInfo &info);
+  static std::shared_ptr<SampleBase> CreateSample(const SampleInfo &info);
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_SAMPLE_BASE_H

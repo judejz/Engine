@@ -26,25 +26,25 @@
 
 namespace OHOS::Rosen {
 /* check condition related to argc/argv, return and logging. */
-#define NAPI_CHECK_ARGS_RETURN_VOID(context, condition, specifyStatus, message, code)               \
-    do {                                                               \
-        if (!(condition)) {                                            \
-            (context)->status = specifyStatus;                         \
-            (context)->errMessage = std::string(message);                      \
-            (context)->errCode = static_cast<int32_t>(code);                      \
-            TEXT_LOGE("test (" #condition ") failed: " message);           \
-            return;                                                    \
-        }                                                              \
+#define NAPI_CHECK_ARGS_RETURN_VOID(context, condition, specifyStatus, message, code) \
+    do {                                                                              \
+        if (!(condition)) {                                                           \
+            (context)->status = specifyStatus;                                        \
+            (context)->errMessage = std::string(message);                             \
+            (context)->errCode = static_cast<int32_t>(code);                          \
+            TEXT_LOGE("test (" #condition ") failed: " message);                      \
+            return;                                                                   \
+        }                                                                             \
     } while (0)
 
-#define NAPI_CHECK_STATUS_RETURN_VOID(context, message, code)                        \
-    do {                                                               \
-        if ((context)->status != napi_ok) {                               \
-            (context)->errMessage = std::string(message);                      \
-            (context)->errCode = code;                      \
-            TEXT_LOGE("test (context->status == napi_ok) failed: " message);  \
-            return;                                                    \
-        }                                                              \
+#define NAPI_CHECK_STATUS_RETURN_VOID(context, message, code)                \
+    do {                                                                     \
+        if ((context)->status != napi_ok) {                                  \
+            (context)->errMessage = std::string(message);                    \
+            (context)->errCode = code;                                       \
+            TEXT_LOGE("test (context->status == napi_ok) failed: " message); \
+            return;                                                          \
+        }                                                                    \
     } while (0)
 
 using NapiCbInfoParser = std::function<void(size_t argc, napi_value* argv)>;
@@ -53,8 +53,8 @@ using NapiAsyncComplete = std::function<void(napi_value&)>;
 
 struct ContextBase {
     virtual ~ContextBase();
-    void GetCbInfo(napi_env env, napi_callback_info info, NapiCbInfoParser parser = NapiCbInfoParser(),
-                   bool sync = false);
+    void GetCbInfo(
+        napi_env env, napi_callback_info info, NapiCbInfoParser parser = NapiCbInfoParser(), bool sync = false);
 
     napi_env env = nullptr;
     napi_value output = nullptr;
@@ -82,8 +82,7 @@ private:
 class NapiAsyncWork {
 public:
     static napi_value Enqueue(napi_env env, std::shared_ptr<ContextBase> contextBase, const std::string& name,
-                              NapiAsyncExecute execute = NapiAsyncExecute(),
-                              NapiAsyncComplete complete = NapiAsyncComplete());
+        NapiAsyncExecute execute = NapiAsyncExecute(), NapiAsyncComplete complete = NapiAsyncComplete());
 
 private:
     enum {

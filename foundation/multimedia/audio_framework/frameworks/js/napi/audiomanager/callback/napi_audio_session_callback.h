@@ -27,25 +27,25 @@ const std::string AUDIO_SESSION_CALLBACK_NAME = "audioSessionDeactivated";
 
 class NapiAudioSessionCallback : public AudioSessionCallback {
 public:
-    explicit NapiAudioSessionCallback(napi_env env);
-    virtual ~NapiAudioSessionCallback();
-    
-    void OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent);
-    void SaveCallbackReference(napi_value args);
-    
+  explicit NapiAudioSessionCallback(napi_env env);
+  virtual ~NapiAudioSessionCallback();
+
+  void OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent);
+  void SaveCallbackReference(napi_value args);
+
 private:
-    struct AudioSessionJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        AudioSessionDeactiveEvent audioSessionDeactiveEvent;
-    };
+  struct AudioSessionJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    AudioSessionDeactiveEvent audioSessionDeactiveEvent;
+  };
 
-    void OnJsCallbackAudioSession(std::unique_ptr<AudioSessionJsCallback> &jsCb);
-    static void WorkCallbackAudioSessionChangeDone(uv_work_t *work, int status);
+  void OnJsCallbackAudioSession(std::unique_ptr<AudioSessionJsCallback> &jsCb);
+  static void WorkCallbackAudioSessionChangeDone(uv_work_t *work, int status);
 
-    std::shared_ptr<AutoRef> audioSessionJsCallback_ = nullptr;
-    std::mutex mutex_;
-    napi_env env_;
+  std::shared_ptr<AutoRef> audioSessionJsCallback_ = nullptr;
+  std::mutex mutex_;
+  napi_env env_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

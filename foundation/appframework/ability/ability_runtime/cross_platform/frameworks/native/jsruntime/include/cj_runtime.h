@@ -16,13 +16,13 @@
 #ifndef ABILITY_RUNTIME_CJ_RUNTIME_H
 #define ABILITY_RUNTIME_CJ_RUNTIME_H
 
-#include <unordered_map>
 #include <map>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
-#include "runtime.h"
 #include "cj_envsetup.h"
+#include "runtime.h"
 
 using AppLibPathMap = std::map<std::string, std::vector<std::string>>;
 using AppLibPathVec = std::vector<std::string>;
@@ -61,7 +61,10 @@ public:
     // void DoCleanWorkAfterStageCleaned() override {};
     // void SetModuleLoadChecker(const std::shared_ptr<ModuleCheckerDelegate> moduleCheckerDelegate) const override {}
     // void SetDeviceDisconnectCallback(const std::function<bool()> &cb) override {};
-    bool IsAppLibLoaded() const { return appLibLoaded_; }
+    bool IsAppLibLoaded() const
+    {
+        return appLibLoaded_;
+    }
     void UnLoadCJAppLibrary();
     // void DestroyHeapProfiler() override {};
     // void ForceFullGC() override {};

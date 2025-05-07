@@ -23,8 +23,8 @@
 #include "adapter/preview/external/multimodalinput/pointer_event.h"
 #include "base/utils/noncopyable.h"
 #include "core/common/ace_view.h"
-#include "core/event/key_event_recognizer.h"
 #include "core/common/thread_model_impl.h"
+#include "core/event/key_event_recognizer.h"
 
 namespace OHOS::Ace::Platform {
 using ReleaseCallback = std::function<void()>;
@@ -49,13 +49,13 @@ public:
         ACE_DCHECK(callback);
         touchEventCallback_ = std::move(callback);
     }
-    
+
     void RegisterKeyEventCallback(KeyEventCallback&& callback) override
     {
         ACE_DCHECK(callback);
         keyEventCallback_ = std::move(callback);
     }
-    
+
     void RegisterMouseEventCallback(MouseEventCallback&& callback) override
     {
         ACE_DCHECK(callback);
@@ -67,13 +67,13 @@ public:
         ACE_DCHECK(callback);
         axisEventCallback_ = std::move(callback);
     }
-    
+
     void RegisterRotationEventCallback(RotationEventCallBack&& callback) override
     {
         ACE_DCHECK(callback);
         rotationEventCallBack_ = std::move(callback);
     }
-    
+
     void RegisterDragEventCallback(DragEventCallBack&& callback) override {}
 
     void RegisterCardViewPositionCallback(CardViewPositionCallBack&& callback) override
@@ -181,8 +181,8 @@ public:
         return threadModelImpl_.get();
     }
 
-    void NotifySurfaceChanged(
-        int32_t width, int32_t height, WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED,
+    void NotifySurfaceChanged(int32_t width, int32_t height,
+        WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED,
         const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr);
 
     bool HandleMouseEvent(const MouseEvent& mouseEvent);

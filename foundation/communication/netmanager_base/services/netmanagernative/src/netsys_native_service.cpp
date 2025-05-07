@@ -14,19 +14,19 @@
  */
 
 #include <csignal>
-#include <sys/types.h>
 #include <regex>
+#include <sys/types.h>
 #include <thread>
 #include <unistd.h>
 
-#include "iservice_registry.h"
-#include "system_ability_definition.h"
 #include "bpf_loader.h"
 #include "bpf_path.h"
+#include "iservice_registry.h"
 #include "net_manager_constants.h"
 #include "netmanager_base_common_utils.h"
 #include "netnative_log_wrapper.h"
 #include "netsys_native_service.h"
+#include "system_ability_definition.h"
 #ifdef ENABLE_NETSYS_ACCESS_POLICY_DIAG_LISTEN
 #include "bpf_ring_buffer.h"
 #endif
@@ -865,7 +865,7 @@ int32_t NetsysNativeService::GetCookieStats(uint64_t &stats, uint32_t type, uint
     return bpfStats_->GetCookieStats(stats, static_cast<OHOS::NetManagerStandard::StatsType>(type), cookie);
 }
 
-int32_t NetsysNativeService::GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn)
+int32_t NetsysNativeService::GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn)
 {
     NETNATIVE_LOGI("GetNetworkSharingType");
     std::lock_guard<std::mutex> guard(instanceLock_);
@@ -1010,7 +1010,7 @@ int32_t NetsysNativeService::SetNicTrafficAllowed(const std::vector<std::string>
     }
     bool ret = false;
     std::vector<std::string> cmds;
-    for (const std::string& ifaceName : ifaceNames) {
+    for (const std::string &ifaceName : ifaceNames) {
         if (allowed) {
             NETNATIVE_LOG_D("SetNicTrafficAllowed %{public}s allowed", ifaceName.c_str());
             cmds.push_back("-t raw -D OUTPUT -o " + ifaceName + " -j DROP");

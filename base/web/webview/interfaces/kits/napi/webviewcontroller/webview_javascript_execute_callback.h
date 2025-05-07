@@ -25,14 +25,7 @@
 #include "nweb_web_message.h"
 
 namespace OHOS::NWeb {
-enum class JsMessageType : int {
-    NOTSUPPORT = 0,
-    STRING,
-    NUMBER,
-    BOOLEAN,
-    ARRAYBUFFER,
-    ARRAY
-};
+enum class JsMessageType : int { NOTSUPPORT = 0, STRING, NUMBER, BOOLEAN, ARRAYBUFFER, ARRAY };
 
 class NapiJsMessageExt {
 public:

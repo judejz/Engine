@@ -66,8 +66,8 @@ public:
 
     void UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menuScale, bool isRedragStart) override;
 
-    void ContextMenuSwitchDragPreviewAnimationtNG(const RefPtr<NG::FrameNode>& dragPreviewNode,
-        const NG::OffsetF& offset) override {};
+    void ContextMenuSwitchDragPreviewAnimationtNG(
+        const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset) override {};
 
     void UpdatePreviewPosition() override {};
 
@@ -140,7 +140,7 @@ public:
 
     void CloseCustomDialog(const int32_t dialogId) override {}
 
-    void CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)> &&callback) override {}
+    void CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback) override {}
 
     void OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback) override;
 
@@ -149,7 +149,8 @@ public:
     void CloseCustomDialogNG(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback) override {}
 
     void UpdateCustomDialogNG(const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps,
-        std::function<void(int32_t)>&& callback) override {}
+        std::function<void(int32_t)>&& callback) override
+    {}
 
     const RefPtr<NG::OverlayManager> GetOverlayManager() override;
 
@@ -187,7 +188,8 @@ public:
     }
 
     RefPtr<NG::FrameNode> ShowDialogNGWithNode(
-        const DialogProperties& dialogProps, const RefPtr<NG::UINode>& customNode) override {}
+        const DialogProperties& dialogProps, const RefPtr<NG::UINode>& customNode) override
+    {}
 
 private:
     void InitSubwindow(const RefPtr<Platform::AceContainerSG>& parentContainer);

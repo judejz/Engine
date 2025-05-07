@@ -75,8 +75,8 @@ public:
 
     RefPtr<FrameNode> columnNode_;
     RefPtr<DatePickerColumnPattern> columnPattern_;
-    PickerDate limitStartDate_ = PickerDate(1900, 1, 31); //1900, 1, 31 is the limit start date
-    PickerDate limitEndDate_ = PickerDate(2100, 12, 31); //2100, 12, 31 is the limit end date
+    PickerDate limitStartDate_ = PickerDate(1900, 1, 31); // 1900, 1, 31 is the limit start date
+    PickerDate limitEndDate_ = PickerDate(2100, 12, 31);  // 2100, 12, 31 is the limit end date
 };
 
 class TestNode : public UINode {
@@ -168,7 +168,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles002, TestSi
     info1.fontWeight = FontWeight::W100;
     info2.fontWeight = FontWeight::W200;
     info3.fontWeight = FontWeight::W400;
-    
+
     buttonInfos.push_back(info1);
     buttonInfos.push_back(info2);
     buttonInfos.push_back(info3);
@@ -186,7 +186,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles002, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -235,7 +235,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles003, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -274,7 +274,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles004, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -314,7 +314,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles005, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -323,7 +323,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles005, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetFontStyleValue();
     EXPECT_EQ(testval, Ace::FontStyle::ITALIC);
 }
@@ -355,7 +355,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles006, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -364,7 +364,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles006, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetTypeValue();
     EXPECT_EQ(testval, ButtonType::CIRCLE);
 }
@@ -396,7 +396,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles007, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -405,7 +405,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles007, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetButtonStyleValue();
     EXPECT_EQ(testval, ButtonStyleMode::EMPHASIZE);
 }
@@ -437,7 +437,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles008, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -446,7 +446,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles008, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetButtonRoleValue();
     EXPECT_EQ(testval, ButtonRole::ERROR);
 }
@@ -481,7 +481,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles009, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -492,7 +492,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles009, TestSi
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval = layoutProperty->GetButtonRoleValue();
     EXPECT_EQ(testval, ButtonRole::ERROR);
-    
+
     sizet++;
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval2 = layoutProperty->GetButtonRoleValue();
@@ -529,7 +529,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles010, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -540,7 +540,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles010, TestSi
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval = layoutProperty->GetButtonStyleValue();
     EXPECT_EQ(testval, ButtonStyleMode::EMPHASIZE);
-    
+
     sizet++;
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval2 = layoutProperty->GetButtonStyleValue();
@@ -577,7 +577,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles011, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -586,13 +586,13 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles011, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetTypeValue();
     EXPECT_EQ(testval, ButtonType::CIRCLE);
 
     sizet++;
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval2 = layoutProperty->GetTypeValue();
     EXPECT_EQ(testval2, ButtonType::CAPSULE);
 }
@@ -627,7 +627,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles012, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -636,13 +636,13 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles012, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetFontStyleValue();
     EXPECT_EQ(testval, Ace::FontStyle::ITALIC);
 
     sizet++;
     DatePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval2 = layoutProperty->GetFontStyleValue();
     EXPECT_EQ(testval2, Ace::FontStyle::NONE);
 }
@@ -676,7 +676,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles013, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -724,7 +724,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles014, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -770,7 +770,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles015, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -809,7 +809,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles016, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -848,7 +848,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles017, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -887,7 +887,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles018, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -898,7 +898,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles018, TestSi
 
     auto testval = layoutProperty->GetFontSizeValue();
     EXPECT_EQ(testval, Dimension(1));
-    
+
     auto testval3 = layoutProperty->GetFontColorValue();
     EXPECT_EQ(testval3, Color::BLACK);
 }
@@ -930,7 +930,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles019, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -941,7 +941,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles019, TestSi
 
     auto testval = layoutProperty->GetFontSizeValue();
     EXPECT_EQ(testval, Dimension(0));
-    
+
     auto testval3 = layoutProperty->GetFontColorValue();
     EXPECT_EQ(testval3, Color::GREEN);
 }
@@ -973,7 +973,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles020, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -984,7 +984,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles020, TestSi
 
     auto testval = layoutProperty->GetFontSizeValue();
     EXPECT_EQ(testval, Dimension(100));
-    
+
     auto testval3 = layoutProperty->GetFontColorValue();
     EXPECT_EQ(testval3, Color::FOREGROUND);
 }
@@ -1018,7 +1018,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles021, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1065,7 +1065,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles022, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1115,7 +1115,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles023, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1169,7 +1169,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles024, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1222,7 +1222,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerDialogViewUpdateButtonStyles025, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1270,7 +1270,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerViewUpdate001, TestSize.Level1)
      * @tc.expected: normalTextStyle is correct.
      */
     PickerTextStyle data;
-    data.fontSize = Dimension(10); //10 is fontsize of datepicker
+    data.fontSize = Dimension(10); // 10 is fontsize of datepicker
     data.textColor = Color::RED;
     data.fontWeight = Ace::FontWeight::BOLD;
     DatePickerModel::GetInstance()->SetNormalTextStyle(theme, data);
@@ -1278,7 +1278,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerViewUpdate001, TestSize.Level1)
     pickerProperty = frameNode->GetLayoutProperty<DataPickerRowLayoutProperty>();
     ASSERT_NE(pickerProperty, nullptr);
     EXPECT_EQ(Color::RED, pickerProperty->GetColor().value());
-    EXPECT_EQ(Dimension(10), pickerProperty->GetFontSize().value()); //10 is fontsize of datepicker
+    EXPECT_EQ(Dimension(10), pickerProperty->GetFontSize().value()); // 10 is fontsize of datepicker
     EXPECT_EQ(Ace::FontWeight::BOLD, pickerProperty->GetWeight().value());
 
     /**
@@ -1340,7 +1340,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerViewUpdate002, TestSize.Level1)
      * @tc.expected: disappearTextStyle is correct.
      */
     PickerTextStyle data;
-    data.fontSize = Dimension(10); //10 is fontsize of datepicker
+    data.fontSize = Dimension(10); // 10 is fontsize of datepicker
     data.textColor = Color::RED;
     data.fontWeight = Ace::FontWeight::BOLD;
     DatePickerModel::GetInstance()->SetDisappearTextStyle(theme, data);
@@ -1348,7 +1348,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerViewUpdate002, TestSize.Level1)
     pickerProperty = frameNode->GetLayoutProperty<DataPickerRowLayoutProperty>();
     ASSERT_NE(pickerProperty, nullptr);
     EXPECT_EQ(Color::RED, pickerProperty->GetDisappearColor().value());
-    EXPECT_EQ(Dimension(10), pickerProperty->GetDisappearFontSize().value()); //10 is fontsize of datepicker
+    EXPECT_EQ(Dimension(10), pickerProperty->GetDisappearFontSize().value()); // 10 is fontsize of datepicker
     EXPECT_EQ(Ace::FontWeight::BOLD, pickerProperty->GetDisappearWeight().value());
 
     /**
@@ -1410,7 +1410,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerViewUpdate003, TestSize.Level1)
      * @tc.expected: selectedTextStyle is correct.
      */
     PickerTextStyle data;
-    data.fontSize = Dimension(10); //10 is fontsize of datepicker
+    data.fontSize = Dimension(10); // 10 is fontsize of datepicker
     data.textColor = Color::RED;
     data.fontWeight = Ace::FontWeight::BOLD;
     DatePickerModel::GetInstance()->SetSelectedTextStyle(theme, data);
@@ -1418,7 +1418,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerViewUpdate003, TestSize.Level1)
     pickerProperty = frameNode->GetLayoutProperty<DataPickerRowLayoutProperty>();
     ASSERT_NE(pickerProperty, nullptr);
     EXPECT_EQ(Color::RED, pickerProperty->GetSelectedColor().value());
-    EXPECT_EQ(Dimension(10), pickerProperty->GetSelectedFontSize().value()); //10 is fontsize of datepicker
+    EXPECT_EQ(Dimension(10), pickerProperty->GetSelectedFontSize().value()); // 10 is fontsize of datepicker
     EXPECT_EQ(Ace::FontWeight::BOLD, pickerProperty->GetSelectedWeight().value());
 
     /**
@@ -1551,14 +1551,14 @@ HWTEST_F(DatePickerTestUpdate, DataPickerViewUpdate006, TestSize.Level1)
      * @tc.steps: step2. update startDate and endDate
      * @tc.expected: startDate and endDate are correct.
      */
-    DatePickerModel::GetInstance()->SetStartDate(PickerDate(1990, 1, 1)); //1990 is year of start date
-    DatePickerModel::GetInstance()->SetEndDate(PickerDate(2090, 1, 1));   //2090 is year of end date
+    DatePickerModel::GetInstance()->SetStartDate(PickerDate(1990, 1, 1)); // 1990 is year of start date
+    DatePickerModel::GetInstance()->SetEndDate(PickerDate(2090, 1, 1));   // 2090 is year of end date
     pickerProperty = frameNode->GetLayoutProperty<DataPickerRowLayoutProperty>();
     ASSERT_NE(pickerProperty, nullptr);
-    EXPECT_EQ(1990, pickerProperty->GetStartDate()->year); //1990 is year of start date
+    EXPECT_EQ(1990, pickerProperty->GetStartDate()->year); // 1990 is year of start date
     EXPECT_EQ(1, pickerProperty->GetStartDate()->month);
     EXPECT_EQ(1, pickerProperty->GetStartDate()->day);
-    EXPECT_EQ(2090, pickerProperty->GetEndDate()->year); //2090 is year of end date
+    EXPECT_EQ(2090, pickerProperty->GetEndDate()->year); // 2090 is year of end date
     EXPECT_EQ(1, pickerProperty->GetEndDate()->month);
     EXPECT_EQ(1, pickerProperty->GetEndDate()->day);
 
@@ -1567,7 +1567,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerViewUpdate006, TestSize.Level1)
      * @tc.expected: startDate and endDate are correct.
      */
     DatePickerModel::GetInstance()->SetStartDate(PickerDate(0, 0, 0));
-    DatePickerModel::GetInstance()->SetEndDate(PickerDate(3000, 13, 32)); //3000, 13, 32 is the end date
+    DatePickerModel::GetInstance()->SetEndDate(PickerDate(3000, 13, 32)); // 3000, 13, 32 is the end date
     pickerProperty = frameNode->GetLayoutProperty<DataPickerRowLayoutProperty>();
     ASSERT_NE(pickerProperty, nullptr);
     EXPECT_EQ(limitStartDate_.GetYear(), pickerProperty->GetStartDate()->year);
@@ -1617,10 +1617,10 @@ HWTEST_F(DatePickerTestUpdate, DataPickerViewUpdate007, TestSize.Level1)
      * @tc.steps: step2. update selectedDate
      * @tc.expected: selectedDate is correct.
      */
-    DatePickerModel::GetInstance()->SetSelectedDate(PickerDate(1990, 1, 1)); //1990 is year of start date
+    DatePickerModel::GetInstance()->SetSelectedDate(PickerDate(1990, 1, 1)); // 1990 is year of start date
     pickerProperty = frameNode->GetLayoutProperty<DataPickerRowLayoutProperty>();
     ASSERT_NE(pickerProperty, nullptr);
-    EXPECT_EQ(1990, pickerProperty->GetSelectedDate()->year); //1990 is year of start date
+    EXPECT_EQ(1990, pickerProperty->GetSelectedDate()->year); // 1990 is year of start date
     EXPECT_EQ(1, pickerProperty->GetSelectedDate()->month);
     EXPECT_EQ(1, pickerProperty->GetSelectedDate()->day);
 
@@ -1640,7 +1640,7 @@ HWTEST_F(DatePickerTestUpdate, DataPickerViewUpdate007, TestSize.Level1)
      * @tc.steps: step4. update selectedDate invalid value
      * @tc.expected: selectedDate is correct.
      */
-    DatePickerModel::GetInstance()->SetSelectedDate(PickerDate(3000, 13, 32)); //3000, 13, 32 is the end date
+    DatePickerModel::GetInstance()->SetSelectedDate(PickerDate(3000, 13, 32)); // 3000, 13, 32 is the end date
     pickerProperty = frameNode->GetLayoutProperty<DataPickerRowLayoutProperty>();
     ASSERT_NE(pickerProperty, nullptr);
     EXPECT_EQ(limitEndDate_.GetYear(), pickerProperty->GetSelectedDate()->year);

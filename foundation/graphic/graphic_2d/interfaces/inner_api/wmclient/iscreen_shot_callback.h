@@ -24,7 +24,7 @@ namespace OHOS {
 class IScreenShotCallback {
 public:
     virtual ~IScreenShotCallback() = default;
-    virtual void OnScreenShot(const struct WMImageInfo &info) = 0;
+    virtual void OnScreenShot(const struct WMImageInfo& info) = 0;
 };
 } // namespace OHOS
 

@@ -19,8 +19,8 @@
 #include <cstdint>
 #include <string>
 
-#include "net_connect_adapter.h"
 #include "net_conn_callback_stub.h"
+#include "net_connect_adapter.h"
 
 namespace OHOS::NWeb {
 using namespace OHOS::NetManagerStandard;
@@ -30,16 +30,16 @@ public:
 
     ~NetConnectCallbackImpl() override = default;
 
-    int32_t NetAvailable(sptr<NetHandle> &netHandle) override;
-    int32_t NetCapabilitiesChange(sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap) override;
-    int32_t NetConnectionPropertiesChange(sptr<NetHandle> &netHandle, const sptr<NetLinkInfo> &info) override;
-    int32_t NetLost(sptr<NetHandle> &netHandle) override;
+    int32_t NetAvailable(sptr<NetHandle>& netHandle) override;
+    int32_t NetCapabilitiesChange(sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap) override;
+    int32_t NetConnectionPropertiesChange(sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info) override;
+    int32_t NetLost(sptr<NetHandle>& netHandle) override;
     int32_t NetUnavailable() override;
-    int32_t NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked) override;
+    int32_t NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked) override;
 
 private:
     std::shared_ptr<NetConnCallback> cb_ = nullptr;
 };
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
-#endif  // NET_CONNECT_CALLBACK_IMPL_H
+#endif // NET_CONNECT_CALLBACK_IMPL_H

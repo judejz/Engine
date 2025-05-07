@@ -34,12 +34,9 @@ const std::unordered_map<std::string, std::function<std::string(const HyperlinkC
 void HyperlinkComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("address: ").append(GetAddress()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("content: ").append(GetContent()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("color: ").append(GetColor()));
+    DumpLog::GetInstance().AddDesc(std::string("address: ").append(GetAddress()));
+    DumpLog::GetInstance().AddDesc(std::string("content: ").append(GetContent()));
+    DumpLog::GetInstance().AddDesc(std::string("color: ").append(GetColor()));
 }
 
 std::unique_ptr<JsonValue> HyperlinkComposedElement::ToJsonObject() const

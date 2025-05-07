@@ -13,63 +13,56 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "inner_event.h"
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS::AppExecFwk;
 
 class LibEventHandlerInnerEventTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void LibEventHandlerInnerEventTest::SetUpTestCase(void)
-{}
+void LibEventHandlerInnerEventTest::SetUpTestCase(void) {}
 
-void LibEventHandlerInnerEventTest::TearDownTestCase(void)
-{}
+void LibEventHandlerInnerEventTest::TearDownTestCase(void) {}
 
-void LibEventHandlerInnerEventTest::SetUp(void)
-{}
+void LibEventHandlerInnerEventTest::SetUp(void) {}
 
-void LibEventHandlerInnerEventTest::TearDown(void)
-{}
-
+void LibEventHandlerInnerEventTest::TearDown(void) {}
 
 /*
  * @tc.name: TraceInfo001
  * @tc.desc: Invoke TraceInfo interface verify whether it is normal
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerInnerEventTest, TraceInfo001, TestSize.Level1)
-{
-    uint32_t eventId = 0;
-    int64_t eventParam = 0;
-    auto event = InnerEvent::Get(eventId, eventParam);
-    std::string result = event->TraceInfo();
-    EXPECT_EQ("Et:NA", result);
+HWTEST_F(LibEventHandlerInnerEventTest, TraceInfo001, TestSize.Level1) {
+  uint32_t eventId = 0;
+  int64_t eventParam = 0;
+  auto event = InnerEvent::Get(eventId, eventParam);
+  std::string result = event->TraceInfo();
+  EXPECT_EQ("Et:NA", result);
 }
-
 
 /*
  * @tc.name: GetEventPointer001
  * @tc.desc: Invoke GetEventPointer001 interface verify whether it is normal
  * @tc.type: FUNC
  */
-HWTEST_F(LibEventHandlerInnerEventTest, GetEventPointer001, TestSize.Level1)
-{
-    string taskName("taskName");
-    bool callbackCalled = false;
-    auto f = [&callbackCalled]() { callbackCalled = true; };
-    InnerEvent::Pointer event = InnerEvent::Get(f, taskName);
-    auto getName = event->GetTaskName();
-    EXPECT_EQ(taskName, getName);
-    // execute callback function, check whether the callback function is the one we set
-    (event->GetTaskCallback())();
-    // drop event, execute destructor function
-    EXPECT_TRUE(callbackCalled);
+HWTEST_F(LibEventHandlerInnerEventTest, GetEventPointer001, TestSize.Level1) {
+  string taskName("taskName");
+  bool callbackCalled = false;
+  auto f = [&callbackCalled]() { callbackCalled = true; };
+  InnerEvent::Pointer event = InnerEvent::Get(f, taskName);
+  auto getName = event->GetTaskName();
+  EXPECT_EQ(taskName, getName);
+  // execute callback function, check whether the callback function is the one
+  // we set
+  (event->GetTaskCallback())();
+  // drop event, execute destructor function
+  EXPECT_TRUE(callbackCalled);
 }

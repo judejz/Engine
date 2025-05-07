@@ -21,23 +21,23 @@ namespace panda::es2panda::ir {
 
 void TSThisType::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void TSThisType::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSThisType"}});
+void TSThisType::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSThisType"}});
 }
 
 void TSThisType::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSThisType::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSThisType::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *TSThisType::GetType([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSThisType::GetType([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSThisType::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void TSThisType::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                            [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

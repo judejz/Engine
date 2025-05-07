@@ -17,7 +17,6 @@
 #define FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_MOCK_I_REMOTE_OBJECT_FORM_H
 
 #include "gmock/gmock.h"
-
 #include "iremote_broker.h"
 #include "iremote_object.h"
 
@@ -29,9 +28,9 @@ public:
 
     ~MockFormIRemoteObject() {}
 
-    MOCK_METHOD(int, SendRequest, (uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option));
-    MOCK_METHOD(int, OnRemoteRequest, (uint32_t code, MessageParcel &data, MessageParcel &reply,
-        MessageOption &option));
+    MOCK_METHOD(int, SendRequest, (uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option));
+    MOCK_METHOD(
+        int, OnRemoteRequest, (uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option));
 };
 } // namespace AppExecFwk
 } // namespace OHOS

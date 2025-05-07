@@ -14,7 +14,9 @@
  */
 
 #include "vulkan_render_backend.h"
+
 #include <iostream>
+
 #include "drawing_utils.h"
 #include "skia_adapter/skia_surface.h"
 #include "surface_ohos_vulkan.h"
@@ -62,5 +64,5 @@ Drawing::Canvas* VulkanRenderBackend::AcquireDrCanvas(std::unique_ptr<SurfaceFra
     drSurface_ = vulkan_frame->GetSurface();
     return vulkan_frame->GetCanvas();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

@@ -16,13 +16,13 @@
 #ifndef RECORDERSETORIENTATIONHINT_FUZZER
 #define RECORDERSETORIENTATIONHINT_FUZZER
 
-#include <cstdint>
-#include <unistd.h>
+#include "test_recorder.h"
 #include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fcntl.h>
-#include "test_recorder.h"
+#include <unistd.h>
 
 #define FUZZ_PROJECT_NAME "recordersetorientationhint_fuzzer"
 
@@ -30,11 +30,11 @@ namespace OHOS {
 namespace Media {
 class RecorderSetOrientationHintFuzzer : public TestRecorder {
 public:
-    RecorderSetOrientationHintFuzzer();
-    ~RecorderSetOrientationHintFuzzer();
-    bool FuzzRecorderSetOrientationHint(uint8_t *data, size_t size);
+  RecorderSetOrientationHintFuzzer();
+  ~RecorderSetOrientationHintFuzzer();
+  bool FuzzRecorderSetOrientationHint(uint8_t *data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzTestRecorderSetOrientationHint(uint8_t *data, size_t size);
-}
+} // namespace OHOS
 #endif

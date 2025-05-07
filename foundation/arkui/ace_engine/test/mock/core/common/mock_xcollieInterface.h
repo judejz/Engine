@@ -23,10 +23,10 @@
 #include "base/utils/utils.h"
 #include "core/common/xcollie/xcollieInterface.h"
 
-
 namespace OHOS::Ace {
 class XcollieInterfaceImpl : public XcollieInterface {
     DECLARE_ACE_TYPE(XcollieInterfaceImpl, XcollieInterface);
+
 public:
 };
 } // namespace OHOS::Ace

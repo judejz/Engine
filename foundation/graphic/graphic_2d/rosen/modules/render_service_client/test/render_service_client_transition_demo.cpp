@@ -67,8 +67,8 @@ public:
         context.canvas->save();
         SkPath path;
         path.addCircle(context.width / NUMBER_HALF, context.height / NUMBER_HALF,
-            radius_->Get() * sqrt(pow(context.width / NUMBER_HALF, NUMBER_TWO) +
-            pow(context.height / NUMBER_HALF, NUMBER_TWO)));
+            radius_->Get() *
+                sqrt(pow(context.width / NUMBER_HALF, NUMBER_TWO) + pow(context.height / NUMBER_HALF, NUMBER_TWO)));
         context.canvas->clipPath(path);
         SkRect rect = SkRect::MakeXYWH(0, 0, context.width, context.height);
         SkPaint p;
@@ -191,8 +191,8 @@ public:
         }
         for (int i = 0; i < clipPieces_; i++) {
             context.canvas->save();
-            SkRect clipRect = SkRect::MakeXYWH(context.width / clipPieces_ * i, 0,
-                clipWidth * context.width / clipPieces_, context.height);
+            SkRect clipRect = SkRect::MakeXYWH(
+                context.width / clipPieces_ * i, 0, clipWidth * context.width / clipPieces_, context.height);
             context.canvas->clipRect(clipRect);
             SkRect rect = SkRect::MakeXYWH(0, 0, context.width, context.height);
             SkPaint p;
@@ -245,9 +245,9 @@ public:
         }
         for (int i = 0; i < clipPieces_; i++) {
             context.canvas->save();
-            SkRect clipRect = SkRect::MakeXYWH(
-                context.width / clipPieces_ * (i + 1) - clipWidth * context.width / clipPieces_, 0,
-                clipWidth * context.width / clipPieces_, context.height);
+            SkRect clipRect =
+                SkRect::MakeXYWH(context.width / clipPieces_ * (i + 1) - clipWidth * context.width / clipPieces_, 0,
+                    clipWidth * context.width / clipPieces_, context.height);
             context.canvas->clipRect(clipRect);
             SkRect rect = SkRect::MakeXYWH(0, 0, context.width, context.height);
             SkPaint p;
@@ -300,8 +300,8 @@ public:
         }
         for (int i = 0; i < clipPieces_; i++) {
             context.canvas->save();
-            SkRect clipRect = SkRect::MakeXYWH(0, context.height / clipPieces_ * i,
-                context.width, clipHeight * context.height / clipPieces_);
+            SkRect clipRect = SkRect::MakeXYWH(
+                0, context.height / clipPieces_ * i, context.width, clipHeight * context.height / clipPieces_);
             context.canvas->clipRect(clipRect);
             SkRect rect = SkRect::MakeXYWH(0, 0, context.width, context.height);
             SkPaint p;
@@ -347,7 +347,7 @@ private:
 void Transition1()
 {
     nodes.emplace_back(RSCanvasNode::Create());
-    nodes[0]->SetBounds({ 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT});
+    nodes[0]->SetBounds({ 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT });
     // define custom modifier for transition
     auto transitionModifier1 = std::make_shared<TransitionModifier1>();
     auto transitionModifier2 = std::make_shared<TransitionModifier2>();
@@ -364,11 +364,9 @@ void Transition1()
     // set duration as 2000 millisecond
     protocol.SetDuration(ANIMATION_DURATION);
     // create transition-in animation
-    RSNode::Animate(protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() {
-        rootNode->AddChild(nodes[0]);
-    }, []() {
-        std::cout << "nodes0 appears" << std::endl;
-    });
+    RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() { rootNode->AddChild(nodes[0]); },
+        []() { std::cout << "nodes0 appears" << std::endl; });
     uint64_t timeStamp = START_NUMBER;
     bool hasRunningAnimation = true;
     while (hasRunningAnimation) {
@@ -384,7 +382,7 @@ void Transition1()
 void Transition2()
 {
     nodes.emplace_back(RSCanvasNode::Create());
-    nodes[1]->SetBounds({ 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT});
+    nodes[1]->SetBounds({ 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT });
     // define custom modifier for transition
     auto transitionModifier2 = std::make_shared<TransitionModifier2>();
     auto transitionModifier3 = std::make_shared<TransitionModifier3>();
@@ -402,18 +400,14 @@ void Transition2()
     // set duration as 2000 millisecond
     protocol.SetDuration(ANIMATION_DURATION);
     // create transition-out animation
-    RSNode::Animate(protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() {
-        rootNode->RemoveChild(nodes[0]);
-    }, []() {
-        std::cout << "nodes0 disappears" << std::endl;
-    });
+    RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() { rootNode->RemoveChild(nodes[0]); },
+        []() { std::cout << "nodes0 disappears" << std::endl; });
     protocol.SetStartDelay(ANIMATION_DELAY_TIME);
     // create transition-in animation
-    RSNode::Animate(protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() {
-        rootNode->AddChild(nodes[1]);
-    }, []() {
-        std::cout << "nodes1 appears" << std::endl;
-    });
+    RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() { rootNode->AddChild(nodes[1]); },
+        []() { std::cout << "nodes1 appears" << std::endl; });
     uint64_t timeStamp = START_NUMBER;
     bool hasRunningAnimation = true;
     while (hasRunningAnimation) {
@@ -429,7 +423,7 @@ void Transition2()
 void Transition3()
 {
     nodes.emplace_back(RSCanvasNode::Create());
-    nodes[NUMBER_TWO]->SetBounds({ 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT});
+    nodes[NUMBER_TWO]->SetBounds({ 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT });
     // define custom modifier for transition
     auto transitionModifier4 = std::make_shared<TransitionModifier4>();
     auto transitionModifier5 = std::make_shared<TransitionModifier5>();
@@ -447,17 +441,13 @@ void Transition3()
     // set duration as 2000 millisecond
     protocol.SetDuration(ANIMATION_DURATION);
     // create transition-out animation
-    RSNode::Animate(protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() {
-        rootNode->RemoveChild(nodes[1]);
-    }, []() {
-        std::cout << "nodes1 disappears" << std::endl;
-    });
+    RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() { rootNode->RemoveChild(nodes[1]); },
+        []() { std::cout << "nodes1 disappears" << std::endl; });
     // create transition-in animation
-    RSNode::Animate(protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() {
-        rootNode->AddChild(nodes[NUMBER_TWO]);
-    }, []() {
-        std::cout << "nodes2 appears" << std::endl;
-    });
+    RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() { rootNode->AddChild(nodes[NUMBER_TWO]); },
+        []() { std::cout << "nodes2 appears" << std::endl; });
     uint64_t timeStamp = START_NUMBER;
     bool hasRunningAnimation = true;
     while (hasRunningAnimation) {
@@ -477,11 +467,9 @@ void Transition4()
     // set duration as 2000 millisecond
     protocol.SetDuration(ANIMATION_DURATION);
     // create transition-out animation
-    RSNode::Animate(protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() {
-        rootNode->RemoveChild(nodes[NUMBER_TWO]);
-    }, []() {
-        std::cout << "nodes2 disappears" << std::endl;
-    });
+    RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() { rootNode->RemoveChild(nodes[NUMBER_TWO]); },
+        []() { std::cout << "nodes2 disappears" << std::endl; });
     uint64_t timeStamp = START_NUMBER;
     bool hasRunningAnimation = true;
     while (hasRunningAnimation) {

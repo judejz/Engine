@@ -20,9 +20,9 @@ namespace OHOS {
 namespace MediaAVCodec {
 class CodecListDemo {
 public:
-    CodecListDemo() = default;
-    ~CodecListDemo() = default;
-    void RunCase();
+  CodecListDemo() = default;
+  ~CodecListDemo() = default;
+  void RunCase();
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

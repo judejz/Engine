@@ -26,11 +26,12 @@
 #include <ui/rs_display_node.h>
 #include <ui/rs_surface_extractor.h>
 
-#include "draw/canvas.h"
 #include "event_handler.h"
 #include "log.h"
 #include "util.h"
 #include "vsync_receiver.h"
+
+#include "draw/canvas.h"
 
 namespace OHOS {
 class BootCompileProgress {
@@ -71,4 +72,4 @@ private:
 };
 } // namespace OHOS
 
-#endif //FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_COMPILEPROGRESS_H
+#endif // FRAMEWORKS_BOOTANIMATION_INCLUDE_BOOT_COMPILEPROGRESS_H

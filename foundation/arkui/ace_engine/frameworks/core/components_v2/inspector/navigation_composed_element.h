@@ -49,9 +49,8 @@ public:
 
 private:
     RefPtr<RenderNavigationContainer> GetRenderNavigation() const;
-
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_NAVIGATION_VIEW_COMPOSED_ELEMENT_H

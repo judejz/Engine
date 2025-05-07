@@ -24,10 +24,10 @@ using namespace testing::ext;
 namespace {
 class CryptoDsaVerifyTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void CryptoDsaVerifyTest::SetUpTestCase() {}
@@ -37,81 +37,75 @@ void CryptoDsaVerifyTest::TearDown() {}
 
 static const char *g_hcfVerifyClass = "HcfVerify";
 
-HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest001, TestSize.Level0)
-{
-    HcfVerify *verify = nullptr;
-    HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
+HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest001, TestSize.Level0) {
+  HcfVerify *verify = nullptr;
+  HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(verify, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(verify, nullptr);
 
-    const char *verifyClassName = verify->base.getClass();
-    HcfObjDestroy(verify);
-    ASSERT_STREQ(verifyClassName, g_hcfVerifyClass);
+  const char *verifyClassName = verify->base.getClass();
+  HcfObjDestroy(verify);
+  ASSERT_STREQ(verifyClassName, g_hcfVerifyClass);
 }
 
-HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest002, TestSize.Level0)
-{
-    HcfVerify *verify = nullptr;
-    HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
+HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest002, TestSize.Level0) {
+  HcfVerify *verify = nullptr;
+  HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(verify, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(verify, nullptr);
 
-    verify->base.destroy(&(verify->base));
+  verify->base.destroy(&(verify->base));
 }
 
-HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest003, TestSize.Level0)
-{
-    HcfVerify *verify = nullptr;
-    HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
+HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest003, TestSize.Level0) {
+  HcfVerify *verify = nullptr;
+  HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(verify, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(verify, nullptr);
 
-    const char *alg = verify->getAlgoName(verify);
-    HcfObjDestroy(verify);
-    ASSERT_STREQ(alg, "DSA2048|NoHash");
+  const char *alg = verify->getAlgoName(verify);
+  HcfObjDestroy(verify);
+  ASSERT_STREQ(alg, "DSA2048|NoHash");
 }
 
-HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest004, TestSize.Level0)
-{
-    HcfVerify *verify = nullptr;
-    HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
+HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest004, TestSize.Level0) {
+  HcfVerify *verify = nullptr;
+  HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(verify, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(verify, nullptr);
 
-    ret = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, 0);
-    HcfObjDestroy(verify);
-    ASSERT_EQ(ret, HCF_NOT_SUPPORT);
+  ret = verify->setVerifySpecInt(verify, PSS_SALT_LEN_INT, 0);
+  HcfObjDestroy(verify);
+  ASSERT_EQ(ret, HCF_NOT_SUPPORT);
 }
 
-HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest105, TestSize.Level0)
-{
-    HcfVerify *verify = nullptr;
-    HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
+HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest105, TestSize.Level0) {
+  HcfVerify *verify = nullptr;
+  HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(verify, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(verify, nullptr);
 
-    int32_t returnInt;
-    ret = verify->getVerifySpecInt(verify, PSS_SALT_LEN_INT, &returnInt);
-    HcfObjDestroy(verify);
-    ASSERT_EQ(ret, HCF_NOT_SUPPORT);
+  int32_t returnInt;
+  ret = verify->getVerifySpecInt(verify, PSS_SALT_LEN_INT, &returnInt);
+  HcfObjDestroy(verify);
+  ASSERT_EQ(ret, HCF_NOT_SUPPORT);
 }
 
-HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest106, TestSize.Level0)
-{
-    HcfVerify *verify = nullptr;
-    HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
+HWTEST_F(CryptoDsaVerifyTest, CryptoDsaVerifyTest106, TestSize.Level0) {
+  HcfVerify *verify = nullptr;
+  HcfResult ret = HcfVerifyCreate("DSA2048|NoHash", &verify);
 
-    ASSERT_EQ(ret, HCF_SUCCESS);
-    ASSERT_NE(verify, nullptr);
+  ASSERT_EQ(ret, HCF_SUCCESS);
+  ASSERT_NE(verify, nullptr);
 
-    char *returnC = nullptr;
-    ret = verify->getVerifySpecString(verify, PSS_MGF_NAME_STR, &returnC);
-    HcfObjDestroy(verify);
-    ASSERT_EQ(ret, HCF_NOT_SUPPORT);
+  char *returnC = nullptr;
+  ret = verify->getVerifySpecString(verify, PSS_MGF_NAME_STR, &returnC);
+  HcfObjDestroy(verify);
+  ASSERT_EQ(ret, HCF_NOT_SUPPORT);
 }
-}
+} // namespace

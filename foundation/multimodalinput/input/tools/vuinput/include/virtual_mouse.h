@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualMouse : public VirtualDevice {
 public:
-    VirtualMouse();
-    DISALLOW_COPY_AND_MOVE(VirtualMouse);
-    ~VirtualMouse() = default;
+  VirtualMouse();
+  DISALLOW_COPY_AND_MOVE(VirtualMouse);
+  ~VirtualMouse() = default;
 };
 } // namespace MMI
 } // namespace OHOS

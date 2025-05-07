@@ -16,9 +16,9 @@
 #ifndef DASH_SEG_TEMPLATE_NODE_H
 #define DASH_SEG_TEMPLATE_NODE_H
 
-#include <cstdint>
 #include "i_dash_mpd_node.h"
 #include "mpd_parser_def.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace Media {
@@ -27,26 +27,27 @@ namespace HttpPlugin {
 
 class DashSegTemplateNode : public IDashMpdNode {
 public:
-    DashSegTemplateNode();
-    ~DashSegTemplateNode() override;
+  DashSegTemplateNode();
+  ~DashSegTemplateNode() override;
 
-    void ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement) override;
-    void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
-    void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
-    void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
-    void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
-    void GetAttr(const std::string &attrName, double &dAttrVal) override;
+  void ParseNode(std::shared_ptr<XmlParser> xmlParser,
+                 std::shared_ptr<XmlElement> rootElement) override;
+  void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
+  void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
+  void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
+  void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
+  void GetAttr(const std::string &attrName, double &dAttrVal) override;
 
 private:
-    static constexpr int32_t DASH_SEG_TEMPLATE_ATTR_NUM = 4;
-    static constexpr const char *segTemplateAttrs_[DASH_SEG_TEMPLATE_ATTR_NUM] = {"media", "index", "initialization",
-                                                                                  "bitstreamSwitching"};
+  static constexpr int32_t DASH_SEG_TEMPLATE_ATTR_NUM = 4;
+  static constexpr const char *segTemplateAttrs_[DASH_SEG_TEMPLATE_ATTR_NUM] = {
+      "media", "index", "initialization", "bitstreamSwitching"};
 
-    NodeAttr segTemplateAttr_[DASH_SEG_TEMPLATE_ATTR_NUM];
-    IDashMpdNode *multySegBaseNode_{nullptr};
+  NodeAttr segTemplateAttr_[DASH_SEG_TEMPLATE_ATTR_NUM];
+  IDashMpdNode *multySegBaseNode_{nullptr};
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_SEG_TEMPLATE_NODE_H

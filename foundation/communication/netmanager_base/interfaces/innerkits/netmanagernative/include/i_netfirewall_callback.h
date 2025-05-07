@@ -16,8 +16,8 @@
 #ifndef I_NETFIREWALL_CALLBACK_H
 #define I_NETFIREWALL_CALLBACK_H
 
-#include "netfirewall_parcel.h"
 #include "iremote_broker.h"
+#include "netfirewall_parcel.h"
 
 namespace OHOS {
 namespace NetsysNative {

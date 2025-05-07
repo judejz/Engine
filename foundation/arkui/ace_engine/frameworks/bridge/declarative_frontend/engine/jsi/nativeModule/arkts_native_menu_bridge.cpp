@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_menu_bridge.h"
+
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 
@@ -57,7 +58,7 @@ ArkUIMenuDividerOptions BuildMenuDividerOptions(EcmaVM* vm, Local<JSValueRef> st
     }
     endMarginOption.value = endMargin.Value();
     endMarginOption.units = static_cast<int32_t>(endMargin.Unit());
-    
+
     ArkUIMenuDividerOptions dividerOptions;
     dividerOptions.strokeWidth = strokeWidthOption;
     dividerOptions.color = color.GetValue();
@@ -76,8 +77,8 @@ ArkUINativeModuleValue SetMenuDivider(ArkUIRuntimeCallInfo* runtimeCallInfo, boo
     Local<JSValueRef> startMarginArg = runtimeCallInfo->GetCallArgRef(ARG_INDEX_3);
     Local<JSValueRef> endMarginArg = runtimeCallInfo->GetCallArgRef(ARG_INDEX_4);
     auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    if (strokeWidthArg->IsUndefined() && colorArg->IsUndefined() && startMarginArg->IsUndefined()
-        && endMarginArg->IsUndefined()) {
+    if (strokeWidthArg->IsUndefined() && colorArg->IsUndefined() && startMarginArg->IsUndefined() &&
+        endMarginArg->IsUndefined()) {
         if (isGroupDivider) {
             GetArkUINodeModifiers()->getMenuModifier()->resetMenuItemGroupDivider(nativeNode);
         } else {
@@ -85,8 +86,7 @@ ArkUINativeModuleValue SetMenuDivider(ArkUIRuntimeCallInfo* runtimeCallInfo, boo
         }
         return panda::JSValueRef::Undefined(vm);
     }
-    auto dividerOptions = BuildMenuDividerOptions(vm, strokeWidthArg, colorArg, startMarginArg,
-        endMarginArg);
+    auto dividerOptions = BuildMenuDividerOptions(vm, strokeWidthArg, colorArg, startMarginArg, endMarginArg);
     if (isGroupDivider) {
         GetArkUINodeModifiers()->getMenuModifier()->setMenuItemGroupDivider(nativeNode, &dividerOptions);
     } else {
@@ -333,8 +333,8 @@ ArkUINativeModuleValue MenuBridge::SetSubMenuExpandingMode(ArkUIRuntimeCallInfo*
         return panda::JSValueRef::Undefined(vm);
     }
     if (secondArg->IsNumber()) {
-        GetArkUINodeModifiers()->getMenuModifier()->setSubMenuExpandingMode(nativeNode,
-            secondArg->ToNumber(vm)->Value());
+        GetArkUINodeModifiers()->getMenuModifier()->setSubMenuExpandingMode(
+            nativeNode, secondArg->ToNumber(vm)->Value());
     } else {
         GetArkUINodeModifiers()->getMenuModifier()->resetSubMenuExpandingMode(nativeNode);
     }

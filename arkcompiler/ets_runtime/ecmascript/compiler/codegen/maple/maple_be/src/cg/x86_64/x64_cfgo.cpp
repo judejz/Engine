@@ -18,21 +18,20 @@
 
 namespace maplebe {
 /* Initialize cfg optimization patterns */
-void X64CFGOptimizer::InitOptimizePatterns()
-{
-    // The SequentialJumpPattern is not supported until the interface is optimized.
-    diffPassPatterns.emplace_back(memPool->New<X64FlipBRPattern>(*cgFunc, loopInfo));
-    diffPassPatterns.emplace_back(memPool->New<DuplicateBBPattern>(*cgFunc));
-    diffPassPatterns.emplace_back(memPool->New<UnreachBBPattern>(*cgFunc));
-    diffPassPatterns.emplace_back(memPool->New<EmptyBBPattern>(*cgFunc));
+void X64CFGOptimizer::InitOptimizePatterns() {
+  // The SequentialJumpPattern is not supported until the interface is
+  // optimized.
+  diffPassPatterns.emplace_back(
+      memPool->New<X64FlipBRPattern>(*cgFunc, loopInfo));
+  diffPassPatterns.emplace_back(memPool->New<DuplicateBBPattern>(*cgFunc));
+  diffPassPatterns.emplace_back(memPool->New<UnreachBBPattern>(*cgFunc));
+  diffPassPatterns.emplace_back(memPool->New<EmptyBBPattern>(*cgFunc));
 }
 
-uint32 X64FlipBRPattern::GetJumpTargetIdx(const Insn &insn)
-{
-    return x64::GetJumpTargetIdx(insn);
+uint32 X64FlipBRPattern::GetJumpTargetIdx(const Insn &insn) {
+  return x64::GetJumpTargetIdx(insn);
 }
-MOperator X64FlipBRPattern::FlipConditionOp(MOperator flippedOp)
-{
-    return x64::FlipConditionOp(flippedOp);
+MOperator X64FlipBRPattern::FlipConditionOp(MOperator flippedOp) {
+  return x64::FlipConditionOp(flippedOp);
 }
-}  // namespace maplebe
+} // namespace maplebe

@@ -16,18 +16,17 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_VIRTUAL_RS_WINDOW_H
 #define FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_VIRTUAL_RS_WINDOW_H
 
-#include <memory>
 #include <map>
+#include <memory>
 
-
-#include "base/log/log.h"
-#include "base/utils/noncopyable.h"
-
+#include "foundation/appframework/window_manager/interfaces/innerkits/wm/window_interface.h"
+#include "foundation/appframework/window_manager/interfaces/innerkits/wm/wm_common.h"
 #include "refbase.h"
 #include "render_service_client/core/ui/rs_surface_node.h"
 #include "vsync_receiver.h"
-#include "foundation/appframework/window_manager/interfaces/innerkits/wm/wm_common.h"
-#include "foundation/appframework/window_manager/interfaces/innerkits/wm/window_interface.h"
+
+#include "base/log/log.h"
+#include "base/utils/noncopyable.h"
 #include "core/event/touch_event.h"
 
 class NativeEngine;
@@ -45,7 +44,7 @@ namespace AbilityRuntime::Platform {
 class Context;
 class Configuration;
 class Ability;
-}
+} // namespace AbilityRuntime::Platform
 
 namespace Ace::Platform {
 class UIContent;
@@ -103,7 +102,7 @@ public:
      *
      * @param info Occupied area info when occupied changed.
      */
-    virtual void OnSizeChange(const Rect &rect, OccupiedAreaType type) {}
+    virtual void OnSizeChange(const Rect& rect, OccupiedAreaType type) {}
 };
 
 /**
@@ -129,12 +128,10 @@ public:
     static std::shared_ptr<Window> Create(
         std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context, void* windowView);
 
-    static std::shared_ptr<Window> CreateSubWindow(
-        std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context,
+    static std::shared_ptr<Window> CreateSubWindow(std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context,
         std::shared_ptr<OHOS::Rosen::WindowOption> option);
     /* create a window, zOrder is Max, provide a surfaceNode to draw drag path */
-    static std::shared_ptr<Window> CreateDragWindow(
-        std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context);
+    static std::shared_ptr<Window> CreateDragWindow(std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context);
     explicit Window(std::shared_ptr<AbilityRuntime::Platform::Context> context, uint32_t windowId);
     virtual ~Window() override;
     static std::vector<std::shared_ptr<Window>> GetSubWindow(uint32_t parentId);
@@ -146,7 +143,7 @@ public:
     WMError Hide();
     WMError MoveWindowTo(int32_t x, int32_t y);
     WMError ResizeWindowTo(int32_t width, int32_t height);
-   
+
     bool CreateVSyncReceiver(std::shared_ptr<AppExecFwk::EventHandler> handler);
     void RequestNextVsync(std::function<void(int64_t, void*)> callback);
 
@@ -164,15 +161,14 @@ public:
     bool ProcessBackPressed();
     bool ProcessPointerEvent(const std::vector<uint8_t>& data);
     bool ProcessPointerEventTargetHitTest(const std::vector<uint8_t>& data, const std::string& target);
-    bool ProcessKeyEvent(int32_t keyCode, int32_t keyAction,
-        int32_t repeatTime, int64_t timeStamp = 0, int64_t timeStampStart = 0, int32_t metaKey = 0);
+    bool ProcessKeyEvent(int32_t keyCode, int32_t keyAction, int32_t repeatTime, int64_t timeStamp = 0,
+        int64_t timeStampStart = 0, int32_t metaKey = 0);
 
-    WMError SetUIContent(const std::string& contentInfo,
-        NativeEngine* engine, napi_value storage, bool isdistributed,
+    WMError SetUIContent(const std::string& contentInfo, NativeEngine* engine, napi_value storage, bool isdistributed,
         AbilityRuntime::Platform::Ability* ability, bool loadContentByName);
 
     Ace::Platform::UIContent* GetUIContent();
-        
+
     WMError SetBackgroundColor(uint32_t color);
 
     uint32_t GetBackgroundColor() const
@@ -192,9 +188,9 @@ public:
     void RegisterWindowDestroyedListener(const NotifyNativeWinDestroyFunc& func);
     void RegisterWillTerminateListener(const NotifyWillTerminateFunc& func);
 
-    WMError RegisterOccupiedAreaChangeListener(const sptr<IOccupiedAreaChangeListener> &listener);
-    WMError UnregisterOccupiedAreaChangeListener(const sptr<IOccupiedAreaChangeListener> &listener);
-    WMError RegisterAvoidAreaChangeListener(const sptr<IAvoidAreaChangedListener> &listener);
+    WMError RegisterOccupiedAreaChangeListener(const sptr<IOccupiedAreaChangeListener>& listener);
+    WMError UnregisterOccupiedAreaChangeListener(const sptr<IOccupiedAreaChangeListener>& listener);
+    WMError RegisterAvoidAreaChangeListener(const sptr<IAvoidAreaChangedListener>& listener);
     WMError RegisterTouchOutsideListener(const sptr<ITouchOutsideListener>& listener);
     WMError UnregisterTouchOutsideListener(const sptr<ITouchOutsideListener>& listener);
     WMError RegisterSurfaceNodeListener(const sptr<IWindowSurfaceNodeListener>& listener);
@@ -209,7 +205,7 @@ public:
 
     bool IsSubWindow() const
     {
-        return windowType_  == OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
+        return windowType_ == OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
     }
 
     uint32_t GetWindowId() const
@@ -232,7 +228,7 @@ public:
     {
         return isWindowShow_;
     }
-  
+
     std::string& GetWindowName()
     {
         return name_;
@@ -263,7 +259,7 @@ public:
         return density_;
     }
 
-    void UpdateOtherWindowFocusStateToFalse(Window *window);
+    void UpdateOtherWindowFocusStateToFalse(Window* window);
     SystemBarProperty GetSystemBarPropertyByType(WindowType type) const;
     void SetRequestedOrientation(Orientation);
     WMError RegisterLifeCycleListener(const sptr<IWindowLifeCycle>& listener);
@@ -286,10 +282,11 @@ public:
     WMError SetTouchHotAreas(const std::vector<Rect>& rects);
     WMError RequestFocus();
     bool IsFocused() const;
-    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context>GetContext() const
+    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> GetContext() const
     {
         return context_;
     }
+
 private:
     void SetWindowView(WindowView* windowView);
     void SetWindowName(const std::string& windowName);
@@ -311,31 +308,34 @@ private:
     bool isFullScreen_ = false;
     template<typename T1, typename T2, typename Ret>
     using EnableIfSame = typename std::enable_if<std::is_same_v<T1, T2>, Ret>::type;
-    template<typename T> WMError RegisterListener(std::vector<sptr<T>>& holder, const sptr<T>& listener);
-    template<typename T> WMError UnregisterListener(std::vector<sptr<T>>& holder, const sptr<T>& listener);
-    template<typename T> void ClearUselessListeners(std::map<uint32_t, T>& listeners, uint32_t winId)
+    template<typename T>
+    WMError RegisterListener(std::vector<sptr<T>>& holder, const sptr<T>& listener);
+    template<typename T>
+    WMError UnregisterListener(std::vector<sptr<T>>& holder, const sptr<T>& listener);
+    template<typename T>
+    void ClearUselessListeners(std::map<uint32_t, T>& listeners, uint32_t winId)
     {
         listeners.erase(winId);
     }
-    template <typename T>
+    template<typename T>
     inline EnableIfSame<T, IOccupiedAreaChangeListener, std::vector<sptr<IOccupiedAreaChangeListener>>> GetListeners()
     {
         std::vector<sptr<IOccupiedAreaChangeListener>> occupiedAreaChangeListeners;
         {
             std::lock_guard<std::recursive_mutex> lock(globalMutex_);
-            for (auto &listener : occupiedAreaChangeListeners_[GetWindowId()]) {
+            for (auto& listener : occupiedAreaChangeListeners_[GetWindowId()]) {
                 occupiedAreaChangeListeners.push_back(listener);
             }
         }
         return occupiedAreaChangeListeners;
     }
-    template <typename T>
+    template<typename T>
     inline EnableIfSame<T, IAvoidAreaChangedListener, std::vector<sptr<IAvoidAreaChangedListener>>> GetListeners()
     {
         std::vector<sptr<IAvoidAreaChangedListener>> avoidAreaChangedListeners;
         {
             std::lock_guard<std::recursive_mutex> lock(globalMutex_);
-            for (auto &listener : avoidAreaChangedListeners_[GetWindowId()]) {
+            for (auto& listener : avoidAreaChangedListeners_[GetWindowId()]) {
                 avoidAreaChangedListeners.push_back(listener);
             }
         }
@@ -408,7 +408,7 @@ private:
             CALL_LIFECYCLE_LISTENER(AfterBackground, lifecycleListeners);
         }
     }
-  
+
     inline void NotifyAfterActive()
     {
         auto lifecycleListeners = GetListeners<IWindowLifeCycle>();
@@ -435,7 +435,7 @@ private:
 private:
     int32_t surfaceWidth_ = 0;
     int32_t surfaceHeight_ = 0;
-    Rect rect_ = {0, 0, 0, 0};
+    Rect rect_ = { 0, 0, 0, 0 };
     std::string name_;
     float density_ = 0;
     std::shared_ptr<RSSurfaceNode> surfaceNode_;
@@ -448,7 +448,7 @@ private:
     std::shared_ptr<VSyncReceiver> receiver_ = nullptr;
 
     std::unordered_map<WindowType, SystemBarProperty> sysBarPropMap_ {
-        { WindowType::WINDOW_TYPE_STATUS_BAR,     SystemBarProperty() },
+        { WindowType::WINDOW_TYPE_STATUS_BAR, SystemBarProperty() },
         { WindowType::WINDOW_TYPE_NAVIGATION_BAR, SystemBarProperty() },
         { WindowType::WINDOW_TYPE_NAVIGATION_INDICATOR, SystemBarProperty() },
     };

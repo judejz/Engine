@@ -36,17 +36,17 @@ namespace {
 bool g_subscribeCommonEventRet = true;
 bool g_unSubscribeCommonEventRet = true;
 using Want = OHOS::AAFwk::Want;
-} //namespace
+} // namespace
 namespace EventFwk {
-bool CommonEventManager::SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber> &subscriber)
+bool CommonEventManager::SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber)
 {
     return g_subscribeCommonEventRet;
 }
-bool CommonEventManager::UnSubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber> &subscriber)
+bool CommonEventManager::UnSubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber)
 {
     return g_unSubscribeCommonEventRet;
 }
-}
+} // namespace EventFwk
 
 #if defined(NWEB_ENTERPRISE_DEVICE_MANAGER_ENABLE)
 namespace EDM {
@@ -57,7 +57,7 @@ std::shared_ptr<BrowserProxy> BrowserProxy::GetBrowserProxy()
 {
     return g_browserProxy;
 }
-}
+} // namespace EDM
 #endif
 
 namespace NWeb {
@@ -69,17 +69,13 @@ public:
     void TearDown();
 };
 
-void EnterpriseDeviceImplTest::SetUpTestCase(void)
-{}
+void EnterpriseDeviceImplTest::SetUpTestCase(void) {}
 
-void EnterpriseDeviceImplTest::TearDownTestCase(void)
-{}
+void EnterpriseDeviceImplTest::TearDownTestCase(void) {}
 
-void EnterpriseDeviceImplTest::SetUp(void)
-{}
+void EnterpriseDeviceImplTest::SetUp(void) {}
 
-void EnterpriseDeviceImplTest::TearDown(void)
-{}
+void EnterpriseDeviceImplTest::TearDown(void) {}
 
 class MockEdmPolicyChangedEventCallbackAdapter : public EdmPolicyChangedEventCallbackAdapter {
 public:
@@ -148,5 +144,5 @@ HWTEST_F(EnterpriseDeviceImplTest, EnterpriseDeviceImplTest_OnReceiveEvent_002, 
     result->OnReceiveEvent(test);
 }
 #endif
-}
+} // namespace NWeb
 } // namespace OHOS

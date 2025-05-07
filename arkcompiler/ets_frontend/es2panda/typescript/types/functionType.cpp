@@ -19,44 +19,44 @@
 
 namespace panda::es2panda::checker {
 
-void FunctionType::ToString(std::stringstream &ss) const
-{
-    static std::unordered_set<const FunctionType *> stack;
+void FunctionType::ToString(std::stringstream &ss) const {
+  static std::unordered_set<const FunctionType *> stack;
 
-    if (stack.find(this) != stack.end()) {
-        stack.erase(this);
-        ss << "...";
-        return;
+  if (stack.find(this) != stack.end()) {
+    stack.erase(this);
+    ss << "...";
+    return;
+  }
+
+  stack.insert(this);
+
+  if (desc_->callSignatures.size() > 1) {
+    ss << "{ ";
+  }
+
+  for (auto it = desc_->callSignatures.begin();
+       it != desc_->callSignatures.end(); it++) {
+    (*it)->ToString(ss, variable_, desc_->callSignatures.size() > 1);
+    if (std::next(it) != desc_->callSignatures.end()) {
+      ss << ", ";
     }
+  }
 
-    stack.insert(this);
-
-    if (desc_->callSignatures.size() > 1) {
-        ss << "{ ";
-    }
-
-    for (auto it = desc_->callSignatures.begin(); it != desc_->callSignatures.end(); it++) {
-        (*it)->ToString(ss, variable_, desc_->callSignatures.size() > 1);
-        if (std::next(it) != desc_->callSignatures.end()) {
-            ss << ", ";
-        }
-    }
-
-    if (desc_->callSignatures.size() > 1) {
-        ss << " }";
-    }
+  if (desc_->callSignatures.size() > 1) {
+    ss << " }";
+  }
 }
 
-TypeFacts FunctionType::GetTypeFacts() const
-{
-    return TypeFacts::FUNCTION_FACTS;
+TypeFacts FunctionType::GetTypeFacts() const {
+  return TypeFacts::FUNCTION_FACTS;
 }
 
-Type *FunctionType::Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes)
-{
-    ObjectDescriptor *copiedDesc = allocator->New<ObjectDescriptor>(allocator);
-    desc_->Copy(allocator, copiedDesc, relation, globalTypes);
-    return allocator->New<FunctionType>(copiedDesc);
+Type *FunctionType::Instantiate(ArenaAllocator *allocator,
+                                TypeRelation *relation,
+                                GlobalTypesHolder *globalTypes) {
+  ObjectDescriptor *copiedDesc = allocator->New<ObjectDescriptor>(allocator);
+  desc_->Copy(allocator, copiedDesc, relation, globalTypes);
+  return allocator->New<FunctionType>(copiedDesc);
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

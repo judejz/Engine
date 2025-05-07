@@ -20,37 +20,28 @@
 namespace OHOS {
 namespace Media {
 namespace Plugin {
-Muxer::Muxer (uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<MuxerPlugin> plugin)
+Muxer::Muxer(uint32_t pkgVer, uint32_t apiVer,
+             std::shared_ptr<MuxerPlugin> plugin)
     : Base(pkgVer, apiVer, plugin), muxer_(std::move(plugin)) {}
 
-Status Muxer::SetTrackParameter(uint32_t trackId, Plugin::Tag tag, const Plugin::ValueType& value)
-{
-    return muxer_->SetTrackParameter(trackId, tag, value);
+Status Muxer::SetTrackParameter(uint32_t trackId, Plugin::Tag tag,
+                                const Plugin::ValueType &value) {
+  return muxer_->SetTrackParameter(trackId, tag, value);
 }
-Status Muxer::GetTrackParameter(uint32_t trackId, Plugin::Tag tag, Plugin::ValueType& value)
-{
-    return muxer_->GetTrackParameter(trackId, tag, value);
+Status Muxer::GetTrackParameter(uint32_t trackId, Plugin::Tag tag,
+                                Plugin::ValueType &value) {
+  return muxer_->GetTrackParameter(trackId, tag, value);
 }
-Status Muxer::AddTrack(uint32_t& trackId)
-{
-    return muxer_->AddTrack(trackId);
+Status Muxer::AddTrack(uint32_t &trackId) { return muxer_->AddTrack(trackId); }
+Status Muxer::SetDataSink(const std::shared_ptr<DataSinkHelper> &dataSink) {
+  return muxer_->SetDataSink(
+      std::make_shared<DataSinkWrapper>(pkgVersion_, dataSink));
 }
-Status Muxer::SetDataSink(const std::shared_ptr<DataSinkHelper>& dataSink)
-{
-    return muxer_->SetDataSink(std::make_shared<DataSinkWrapper>(pkgVersion_, dataSink));
+Status Muxer::WriteHeader() { return muxer_->WriteHeader(); }
+Status Muxer::WriteFrame(const std::shared_ptr<Buffer> &buffer) {
+  return muxer_->WriteFrame(buffer);
 }
-Status Muxer::WriteHeader()
-{
-    return muxer_->WriteHeader();
-}
-Status Muxer::WriteFrame(const std::shared_ptr<Buffer>& buffer)
-{
-    return muxer_->WriteFrame(buffer);
-}
-Status Muxer::WriteTrailer()
-{
-    return muxer_->WriteTrailer();
-}
+Status Muxer::WriteTrailer() { return muxer_->WriteTrailer(); }
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

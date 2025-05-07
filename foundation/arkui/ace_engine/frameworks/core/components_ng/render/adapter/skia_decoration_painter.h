@@ -67,8 +67,7 @@ public:
     static void PaintGrayScale(const SkRRect& rRect, SkCanvas* canvas, float grayscale);
     static void PaintBrightness(const SkRRect& rRect, SkCanvas* canvas, float brightness);
     static void PaintContrast(const SkRRect& rRect, SkCanvas* canvas, float contrast);
-    static void PaintColorBlend(
-        const SkRRect& rRect, SkCanvas* canvas, const Color& colorBlend);
+    static void PaintColorBlend(const SkRRect& rRect, SkCanvas* canvas, const Color& colorBlend);
     static void PaintSaturate(const SkRRect& rRect, SkCanvas* canvas, float saturate);
     static void PaintSepia(const SkRRect& rRect, SkCanvas* canvas, float sepia);
     static void PaintInvert(const SkRRect& rRect, SkCanvas* canvas, float invert);

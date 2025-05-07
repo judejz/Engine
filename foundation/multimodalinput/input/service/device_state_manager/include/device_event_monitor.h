@@ -24,39 +24,43 @@
 #include "common_event_support.h"
 #include "define_multimodal.h"
 #include "mmi_log.h"
-#include "want.h"
 #include "util.h"
+#include "want.h"
 
 namespace OHOS {
 namespace MMI {
 enum StateType {
-    CALL_STATUS_ACTIVE = 0,
-    CALL_STATUS_HOLDING = 1,
-    CALL_STATUS_DIALING = 2,
-    CALL_STATUS_ALERTING = 3,
-    CALL_STATUS_INCOMING = 4,
-    CALL_STATUS_WAITING = 5,
-    CALL_STATUS_DISCONNECTED = 6,
-    CALL_STATUS_DISCONNECTING = 7,
-    CALL_STATUS_IDLE = 8
+  CALL_STATUS_ACTIVE = 0,
+  CALL_STATUS_HOLDING = 1,
+  CALL_STATUS_DIALING = 2,
+  CALL_STATUS_ALERTING = 3,
+  CALL_STATUS_INCOMING = 4,
+  CALL_STATUS_WAITING = 5,
+  CALL_STATUS_DISCONNECTED = 6,
+  CALL_STATUS_DISCONNECTING = 7,
+  CALL_STATUS_IDLE = 8
 };
 
 class DeviceEventMonitor final {
-    DECLARE_DELAYED_SINGLETON(DeviceEventMonitor);
-    public:
-        DISALLOW_COPY_AND_MOVE(DeviceEventMonitor);
+  DECLARE_DELAYED_SINGLETON(DeviceEventMonitor);
 
-        void InitCommonEventSubscriber();
-        void SetCallState(const EventFwk::CommonEventData &eventData, int32_t callState);
-        int32_t GetCallState();
-        void SetHasHandleRingMute(bool hasHandleRingMute);
-    private:
-        bool hasInit_ { false };
-        int32_t callState_ { -1 };
-        bool hasHandleRingMute_ { false };
-        std::mutex stateMutex_;
+public:
+  DISALLOW_COPY_AND_MOVE(DeviceEventMonitor);
+
+  void InitCommonEventSubscriber();
+  void SetCallState(const EventFwk::CommonEventData &eventData,
+                    int32_t callState);
+  int32_t GetCallState();
+  void SetHasHandleRingMute(bool hasHandleRingMute);
+
+private:
+  bool hasInit_{false};
+  int32_t callState_{-1};
+  bool hasHandleRingMute_{false};
+  std::mutex stateMutex_;
 };
-#define DEVICE_MONITOR ::OHOS::DelayedSingleton<DeviceEventMonitor>::GetInstance()
+#define DEVICE_MONITOR                                                         \
+  ::OHOS::DelayedSingleton<DeviceEventMonitor>::GetInstance()
 } // namespace MMI
 } // namespace OHOS
 #endif // DEVICE_EVENT_MONITOR_H

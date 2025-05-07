@@ -16,28 +16,29 @@
 #ifndef PLATFORM_INTERFACE_NATIVE_LOG_H
 #define PLATFORM_INTERFACE_NATIVE_LOG_H
 
+#include "base/log/log.h"
 #include <cstdint>
 #include <string>
-#include "base/log/log.h"
 
 #define __FILENAME__ strrchr(__FILE__, '/') + 1
 
 namespace OHOS::HiviewDFX::Hilog::Platform {
 
 enum class LogLevel : uint32_t {
-    Debug = 0,
-    Info,
-    Warn,
-    Error,
-    Fatal,
+  Debug = 0,
+  Info,
+  Warn,
+  Error,
+  Fatal,
 };
 
-void LogPrint(OHOS::Ace::LogLevel level, const char* fmt, ...);
-void LogPrint(OHOS::Ace::LogLevel level, const char* fmt, va_list args);
+void LogPrint(OHOS::Ace::LogLevel level, const char *fmt, ...);
+void LogPrint(OHOS::Ace::LogLevel level, const char *fmt, va_list args);
 
-#define LOG_PRINT(Level, fmt, ...) \
-    OHOS::Ace::Platform::LogPrint(OHOS::HiviewDFX::Hilog::Platform::LogLevel::Level, \
-        "[%-20s(%s)] " fmt, __FILENAME__, __FUNCTION__, ##__VA_ARGS__)
+#define LOG_PRINT(Level, fmt, ...)                                             \
+  OHOS::Ace::Platform::LogPrint(                                               \
+      OHOS::HiviewDFX::Hilog::Platform::LogLevel::Level, "[%-20s(%s)] " fmt,   \
+      __FILENAME__, __FUNCTION__, ##__VA_ARGS__)
 } // namespace OHOS::HiviewDFX::Hilog::Platform
 
 #endif // PLATFORM_INTERFACE_NATIVE_LOG_H

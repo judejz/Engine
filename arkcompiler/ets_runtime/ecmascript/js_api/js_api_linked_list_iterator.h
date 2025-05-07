@@ -22,23 +22,25 @@
 namespace panda::ecmascript {
 class JSAPILinkedListIterator : public JSObject {
 public:
-    static JSAPILinkedListIterator *Cast(TaggedObject *obj)
-    {
-        ASSERT(JSTaggedValue(obj).IsJSAPILinkedListIterator());
-        return static_cast<JSAPILinkedListIterator *>(obj);
-    }
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
-    static JSHandle<JSTaggedValue> CreateLinkedListIterator(JSThread *thread, JSHandle<JSTaggedValue> &obj);
-    static constexpr size_t ITERATED_LINKED_LIST_OFFSET = JSObject::SIZE;
-    ACCESSORS(IteratedLinkedList, ITERATED_LINKED_LIST_OFFSET, DATA_INDEX_OFFSET);
-    ACCESSORS_PRIMITIVE_FIELD(DataIndex, uint32_t, DATA_INDEX_OFFSET, NEXT_INDEX_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static JSAPILinkedListIterator *Cast(TaggedObject *obj) {
+    ASSERT(JSTaggedValue(obj).IsJSAPILinkedListIterator());
+    return static_cast<JSAPILinkedListIterator *>(obj);
+  }
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static JSHandle<JSTaggedValue>
+  CreateLinkedListIterator(JSThread *thread, JSHandle<JSTaggedValue> &obj);
+  static constexpr size_t ITERATED_LINKED_LIST_OFFSET = JSObject::SIZE;
+  ACCESSORS(IteratedLinkedList, ITERATED_LINKED_LIST_OFFSET, DATA_INDEX_OFFSET);
+  ACCESSORS_PRIMITIVE_FIELD(DataIndex, uint32_t, DATA_INDEX_OFFSET,
+                            NEXT_INDEX_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_LINKED_LIST_OFFSET, DATA_INDEX_OFFSET)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_LINKED_LIST_OFFSET,
+                                  DATA_INDEX_OFFSET)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_API_JS_API_LINKED_LIST_ITERATOR_H
+#endif // ECMASCRIPT_JS_API_JS_API_LINKED_LIST_ITERATOR_H

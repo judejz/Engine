@@ -29,7 +29,7 @@ std::shared_ptr<DynamicFileFontProvider> DynamicFileFontProvider::Create() noexc
     return std::make_shared<DynamicFileFontProvider>();
 }
 
-int DynamicFileFontProvider::LoadFont(const std::string &familyName, const std::string &path) noexcept(true)
+int DynamicFileFontProvider::LoadFont(const std::string& familyName, const std::string& path) noexcept(true)
 {
     LOGEX_FUNC_LINE_DEBUG(DEBUG) << "loading font: '" << path << "'";
 #ifdef BUILD_NON_SDK_VER

@@ -17,10 +17,11 @@
 
 #ifndef PREVIEW
 
-#include "cj_lambda.h"
-#include "core/components_ng/pattern/web/richtext_model_ng.h"
-
 #include <string>
+
+#include "cj_lambda.h"
+
+#include "core/components_ng/pattern/web/richtext_model_ng.h"
 
 using namespace OHOS::Ace;
 
@@ -31,26 +32,22 @@ void FfiOHOSAceFrameworkRichTextCreate(const char* content)
     RichTextModel::GetInstance()->Create(string);
 }
 
-void FfiOHOSAceFrameworkRichTextOnStart(void(*callback)())
+void FfiOHOSAceFrameworkRichTextOnStart(void (*callback)())
 {
-    auto lambda = [onStart = CJLambda::Create(callback)](const BaseEventInfo* info) {
-        onStart();
-    };
+    auto lambda = [onStart = CJLambda::Create(callback)](const BaseEventInfo* info) { onStart(); };
     RichTextModel::GetInstance()->SetOnPageStart(lambda);
 }
 
-void FfiOHOSAceFrameworkRichTextOnComplete(void(*callback)())
+void FfiOHOSAceFrameworkRichTextOnComplete(void (*callback)())
 {
-    auto lambda = [onComplete = CJLambda::Create(callback)](const BaseEventInfo* info) {
-        onComplete();
-    };
+    auto lambda = [onComplete = CJLambda::Create(callback)](const BaseEventInfo* info) { onComplete(); };
     RichTextModel::GetInstance()->SetOnPageFinish(lambda);
 }
 }
 #else
 extern "C" {
 void FfiOHOSAceFrameworkRichTextCreate(const char* content) {}
-void FfiOHOSAceFrameworkRichTextOnStart(void(*callback)()) {}
-void FfiOHOSAceFrameworkRichTextOnComplete(void(*callback)()) {}
+void FfiOHOSAceFrameworkRichTextOnStart(void (*callback)()) {}
+void FfiOHOSAceFrameworkRichTextOnComplete(void (*callback)()) {}
 }
 #endif

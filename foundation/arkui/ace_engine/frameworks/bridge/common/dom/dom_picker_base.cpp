@@ -237,22 +237,25 @@ bool DOMPickerBase::SetSpecializedStyle(const std::pair<std::string, std::string
 
 bool DOMPickerBase::SetOptionStyleOperators(const std::pair<std::string, std::string>& style)
 {
-    static const LinearMapNode<void (*)(const DOMPickerBase&,
-        const std::string&, TextStyle&, TextStyle&, TextStyle&, TextStyle&)>
+    static const LinearMapNode<void (*)(
+        const DOMPickerBase&, const std::string&, TextStyle&, TextStyle&, TextStyle&, TextStyle&)>
         optionStyleOperators[] = {
             { DOM_TEXT_COLOR, [](const DOMPickerBase& node, const std::string& val, TextStyle& normal, TextStyle&,
-                              TextStyle&, TextStyle&) { normal.SetTextColor(node.ParseColor(val)); } },
-            { DOM_PICKER_DISAPPEAR_COLOR, [](const DOMPickerBase& node, const std::string& val,
-                TextStyle&, TextStyle&, TextStyle&, TextStyle& style) { style.SetTextColor(node.ParseColor(val)); } },
-            { DOM_PICKER_DISAPPEAR_FONT_SIZE, [](const DOMPickerBase& node, const std::string& val,
-                TextStyle&, TextStyle&, TextStyle&, TextStyle& style) {
-                style.SetFontSize(node.ParseDimension(val));
-                style.SetAdaptMaxFontSize(node.ParseDimension(val)); } },
+                                  TextStyle&, TextStyle&) { normal.SetTextColor(node.ParseColor(val)); } },
+            { DOM_PICKER_DISAPPEAR_COLOR,
+                [](const DOMPickerBase& node, const std::string& val, TextStyle&, TextStyle&, TextStyle&,
+                    TextStyle& style) { style.SetTextColor(node.ParseColor(val)); } },
+            { DOM_PICKER_DISAPPEAR_FONT_SIZE,
+                [](const DOMPickerBase& node, const std::string& val, TextStyle&, TextStyle&, TextStyle&,
+                    TextStyle& style) {
+                    style.SetFontSize(node.ParseDimension(val));
+                    style.SetAdaptMaxFontSize(node.ParseDimension(val));
+                } },
             { DOM_PICKER_FOCUS_COLOR, [](const DOMPickerBase& node, const std::string& val, TextStyle&, TextStyle&,
-                                      TextStyle& focus, TextStyle&) { focus.SetTextColor(node.ParseColor(val)); } },
+                                          TextStyle& focus, TextStyle&) { focus.SetTextColor(node.ParseColor(val)); } },
             { DOM_PICKER_FOCUS_SIZE,
-                [](const DOMPickerBase& node, const std::string& val,
-                    TextStyle&, TextStyle&, TextStyle& focus, TextStyle&) {
+                [](const DOMPickerBase& node, const std::string& val, TextStyle&, TextStyle&, TextStyle& focus,
+                    TextStyle&) {
                     focus.SetFontSize(node.ParseDimension(val));
                     focus.SetAdaptMaxFontSize(node.ParseDimension(val));
                 } },
@@ -265,17 +268,17 @@ bool DOMPickerBase::SetOptionStyleOperators(const std::pair<std::string, std::st
                     disappear.SetFontFamilies(node.ParseFontFamilies(val));
                 } },
             { DOM_TEXT_FONT_SIZE,
-                [](const DOMPickerBase& node, const std::string& val,
-                    TextStyle& normal, TextStyle&, TextStyle&, TextStyle&) {
+                [](const DOMPickerBase& node, const std::string& val, TextStyle& normal, TextStyle&, TextStyle&,
+                    TextStyle&) {
                     normal.SetFontSize(node.ParseDimension(val));
                     normal.SetAdaptMaxFontSize(node.ParseDimension(val));
                 } },
-            { DOM_PICKER_SELECT_COLOR, [](const DOMPickerBase& node, const std::string& val,
-                                       TextStyle&, TextStyle& select,
-                                       TextStyle&, TextStyle&) { select.SetTextColor(node.ParseColor(val)); } },
+            { DOM_PICKER_SELECT_COLOR,
+                [](const DOMPickerBase& node, const std::string& val, TextStyle&, TextStyle& select, TextStyle&,
+                    TextStyle&) { select.SetTextColor(node.ParseColor(val)); } },
             { DOM_PICKER_SELECT_SIZE,
-                [](const DOMPickerBase& node, const std::string& val,
-                    TextStyle&, TextStyle& select, TextStyle&, TextStyle&) {
+                [](const DOMPickerBase& node, const std::string& val, TextStyle&, TextStyle& select, TextStyle&,
+                    TextStyle&) {
                     select.SetFontSize(node.ParseDimension(val));
                     select.SetAdaptMaxFontSize(node.ParseDimension(val));
                 } },
@@ -291,8 +294,8 @@ bool DOMPickerBase::SetOptionStyleOperators(const std::pair<std::string, std::st
         auto selectStyle = theme->GetOptionStyle(true, false);
         auto focusStyle = theme->GetOptionStyle(true, true);
         auto disappearStyle = theme->GetDisappearOptionStyle();
-        optionStyleOperators[styleIter].value(*this, style.second,
-            normalStyle, selectStyle, focusStyle, disappearStyle);
+        optionStyleOperators[styleIter].value(
+            *this, style.second, normalStyle, selectStyle, focusStyle, disappearStyle);
         theme->SetOptionStyle(false, false, normalStyle);
         theme->SetOptionStyle(true, false, selectStyle);
         theme->SetOptionStyle(true, true, focusStyle);
@@ -499,7 +502,7 @@ void DOMPickerBase::CompositeComponents()
             (start.GetYear() == end.GetYear() && start.GetMonth() > end.GetMonth()) ||
             (start.GetYear() == end.GetYear() && start.GetMonth() == end.GetMonth() && start.GetDay() > end.GetDay())) {
             // invalidate => use default start date and end date.
-            picker->SetStartDate(DEFAULT_PICKER_DATE); // default start date is 1970-1-1 from FA document.
+            picker->SetStartDate(DEFAULT_PICKER_DATE);   // default start date is 1970-1-1 from FA document.
             picker->SetEndDate(DEFAULT_END_PICKER_DATE); // default end date is 2100-12-31 from FA document.
         }
     }
@@ -519,14 +522,11 @@ bool DOMPickerBase::CreatePicker()
     // Operator map for type.
     static const std::unordered_map<std::string, void (*)(RefPtr<PickerBaseComponent>&)> pickerOperators = {
         { DOM_PICKER_TYPE_TIME,
-            [](RefPtr<PickerBaseComponent>& pickerBase) {
-                pickerBase = AceType::MakeRefPtr<PickerTimeComponent>(); } },
+            [](RefPtr<PickerBaseComponent>& pickerBase) { pickerBase = AceType::MakeRefPtr<PickerTimeComponent>(); } },
         { DOM_PICKER_TYPE_DATE,
-            [](RefPtr<PickerBaseComponent>& pickerBase) {
-                pickerBase = AceType::MakeRefPtr<PickerDateComponent>(); } },
+            [](RefPtr<PickerBaseComponent>& pickerBase) { pickerBase = AceType::MakeRefPtr<PickerDateComponent>(); } },
         { DOM_PICKER_TYPE_TEXT,
-            [](RefPtr<PickerBaseComponent>& pickerBase) {
-                pickerBase = AceType::MakeRefPtr<PickerTextComponent>(); } },
+            [](RefPtr<PickerBaseComponent>& pickerBase) { pickerBase = AceType::MakeRefPtr<PickerTextComponent>(); } },
         { DOM_PICKER_TYPE_MULTITEXT,
             [](RefPtr<PickerBaseComponent>& pickerBase) {
                 pickerBase = AceType::MakeRefPtr<PickerMultiTextComponent>();

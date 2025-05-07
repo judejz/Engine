@@ -24,30 +24,33 @@ extern "C" {
 namespace OHOS {
 namespace HiviewDFX {
 using napiParam = struct {
-    napi_valuetype type;
-    std::string val;
+  napi_valuetype type;
+  std::string val;
 };
 
 class HilogNapiBase {
 public:
-    static napi_value Debug(napi_env env, napi_callback_info info);
-    static napi_value HilogImpl(napi_env env, napi_callback_info info, int level, bool isAppLog);
-    static napi_value Info(napi_env env, napi_callback_info info);
-    static napi_value Error(napi_env env, napi_callback_info info);
-    static napi_value Warn(napi_env env, napi_callback_info info);
-    static napi_value Fatal(napi_env env, napi_callback_info info);
-    static napi_value SysLogDebug(napi_env env, napi_callback_info info);
-    static napi_value SysLogInfo(napi_env env, napi_callback_info info);
-    static napi_value SysLogWarn(napi_env env, napi_callback_info info);
-    static napi_value SysLogError(napi_env env, napi_callback_info info);
-    static napi_value SysLogFatal(napi_env env, napi_callback_info info);
-    static napi_value IsLoggable(napi_env env, napi_callback_info info);
+  static napi_value Debug(napi_env env, napi_callback_info info);
+  static napi_value HilogImpl(napi_env env, napi_callback_info info, int level,
+                              bool isAppLog);
+  static napi_value Info(napi_env env, napi_callback_info info);
+  static napi_value Error(napi_env env, napi_callback_info info);
+  static napi_value Warn(napi_env env, napi_callback_info info);
+  static napi_value Fatal(napi_env env, napi_callback_info info);
+  static napi_value SysLogDebug(napi_env env, napi_callback_info info);
+  static napi_value SysLogInfo(napi_env env, napi_callback_info info);
+  static napi_value SysLogWarn(napi_env env, napi_callback_info info);
+  static napi_value SysLogError(napi_env env, napi_callback_info info);
+  static napi_value SysLogFatal(napi_env env, napi_callback_info info);
+  static napi_value IsLoggable(napi_env env, napi_callback_info info);
+
 private:
-    static napi_value parseNapiValue(napi_env env, napi_callback_info info,
-        napi_value element, std::vector<napiParam>& params);
+  static napi_value parseNapiValue(napi_env env, napi_callback_info info,
+                                   napi_value element,
+                                   std::vector<napiParam> &params);
 };
-}  // namespace HiviewDFX
-}  // namespace OHOS
+} // namespace HiviewDFX
+} // namespace OHOS
 
 #ifdef __cplusplus
 }

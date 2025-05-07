@@ -18,24 +18,24 @@
 #ifdef GTEST_API_
 #define private public
 #endif
-#include "iservice_registry.h"
-#include "system_ability_definition.h"
 #include "bundle_mgr_proxy.h"
-#include "net_mgr_log_wrapper.h"
+#include "iservice_registry.h"
 #include "net_manager_constants.h"
+#include "net_mgr_log_wrapper.h"
 #include "network_security_config.h"
+#include "system_ability_definition.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-    using namespace testing::ext;
+using namespace testing::ext;
 
-    const std::string TEST_TRUST_ANCHORS(R"([{"certificates": "@resource/raw/ca"}])");
+const std::string TEST_TRUST_ANCHORS(R"([{"certificates": "@resource/raw/ca"}])");
 
-    const std::string TEST_DOMAINS(R"([{"include-subdomains": false, "name": "baidu.com"},
+const std::string TEST_DOMAINS(R"([{"include-subdomains": false, "name": "baidu.com"},
                                        {"include-subdomains": true, "name": "taobao.com"}])");
 
-    const std::string TEST_PINSET(R"({
+const std::string TEST_PINSET(R"({
                     "expiration": "2024-8-6",
                     "pin": [
                     {"digest-algorithm": "sha256", "digest": "Q9TCQAWqP4t+eq41xnKaUgJdrPWqyG5L+Ni2YzMhqdY="},
@@ -61,7 +61,7 @@ void NetworkSecurityConfigTest::SetUp() {}
 
 void NetworkSecurityConfigTest::TearDown() {}
 
-void BuildTestJsonObject(std::string &content, cJSON* &json)
+void BuildTestJsonObject(std::string &content, cJSON *&json)
 {
     json = cJSON_Parse(content.c_str());
 }
@@ -256,5 +256,5 @@ HWTEST_F(NetworkSecurityConfigTest, GetPinSetForHostName001, TestSize.Level1)
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-}
-}
+} // namespace NetManagerStandard
+} // namespace OHOS

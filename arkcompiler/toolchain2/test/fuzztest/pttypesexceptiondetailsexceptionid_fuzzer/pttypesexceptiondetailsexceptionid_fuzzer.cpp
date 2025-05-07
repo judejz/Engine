@@ -22,26 +22,25 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::tooling;
 
 namespace OHOS {
-    void PtTypesExceptionDetailsExceptionIdFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (size <= 0 || data == NULL) {
-            return;
-        }
-        ExceptionDetails details;
-        int32_t id = (int32_t)*data;
-        details.SetExceptionId(id);
-        details.GetExceptionId();
-        JSNApi::DestroyJSVM(vm);
-    }
+void PtTypesExceptionDetailsExceptionIdFuzzTest(const uint8_t *data,
+                                                size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (size <= 0 || data == NULL) {
+    return;
+  }
+  ExceptionDetails details;
+  int32_t id = (int32_t)*data;
+  details.SetExceptionId(id);
+  details.GetExceptionId();
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::PtTypesExceptionDetailsExceptionIdFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::PtTypesExceptionDetailsExceptionIdFuzzTest(data, size);
+  return 0;
 }

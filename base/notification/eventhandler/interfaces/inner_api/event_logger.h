@@ -19,15 +19,15 @@
 #include <cinttypes>
 #include <functional>
 #include <future>
-#include <string>
 #include <sstream>
+#include <string>
 
 #include "hilog/log.h"
 
 namespace OHOS {
 namespace AppExecFwk {
 inline constexpr uint32_t EH_LOG_DOMAIN = 0xD001201;
-#define EH_LOG_LIMIT_INTERVALS 10000 //ms
+#define EH_LOG_LIMIT_INTERVALS 10000 // ms
 } // namespace AppExecFwk
 } // namespace OHOS
 
@@ -40,103 +40,118 @@ inline constexpr uint32_t EH_LOG_DOMAIN = 0xD001201;
 #endif
 
 #ifndef EH_FILE_NAME
-#define EH_FILE_NAME   (strrchr((__FILE__), '/') ? strrchr((__FILE__), '/') + 1 : (__FILE__))
+#define EH_FILE_NAME                                                           \
+  (strrchr((__FILE__), '/') ? strrchr((__FILE__), '/') + 1 : (__FILE__))
 #endif
 
 #ifndef EH_LINE_INFO
-#define EH_LINE_INFO   EH_FILE_NAME, __LINE__
+#define EH_LINE_INFO EH_FILE_NAME, __LINE__
 #endif
 
-#define DEFINE_EH_HILOG_LABEL(name) \
-    static const constexpr char* EH_LOG_LABEL = (name)
+#define DEFINE_EH_HILOG_LABEL(name)                                            \
+  static const constexpr char *EH_LOG_LABEL = (name)
 
-#define HILOGD(fmt, ...) do { \
-    if (HiLogIsLoggable(OHOS::AppExecFwk::EH_LOG_DOMAIN, EH_LOG_LABEL, LOG_DEBUG)) { \
-        ((void)HILOG_IMPL(LOG_CORE, LOG_DEBUG, EH_LOG_DOMAIN, EH_LOG_LABEL, fmt, ##__VA_ARGS__)); \
-    } \
-} while (0)
+#define HILOGD(fmt, ...)                                                       \
+  do {                                                                         \
+    if (HiLogIsLoggable(OHOS::AppExecFwk::EH_LOG_DOMAIN, EH_LOG_LABEL,         \
+                        LOG_DEBUG)) {                                          \
+      ((void)HILOG_IMPL(LOG_CORE, LOG_DEBUG, EH_LOG_DOMAIN, EH_LOG_LABEL, fmt, \
+                        ##__VA_ARGS__));                                       \
+    }                                                                          \
+  } while (0)
 
-#define HILOGI(fmt, ...) do { \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_INFO, EH_LOG_DOMAIN, EH_LOG_LABEL, fmt, ##__VA_ARGS__)); \
-} while (0)
+#define HILOGI(fmt, ...)                                                       \
+  do {                                                                         \
+    ((void)HILOG_IMPL(LOG_CORE, LOG_INFO, EH_LOG_DOMAIN, EH_LOG_LABEL, fmt,    \
+                      ##__VA_ARGS__));                                         \
+  } while (0)
 
-#define HILOGW(fmt, ...) do { \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_WARN, EH_LOG_DOMAIN, EH_LOG_LABEL, fmt, ##__VA_ARGS__)); \
-} while (0)
+#define HILOGW(fmt, ...)                                                       \
+  do {                                                                         \
+    ((void)HILOG_IMPL(LOG_CORE, LOG_WARN, EH_LOG_DOMAIN, EH_LOG_LABEL, fmt,    \
+                      ##__VA_ARGS__));                                         \
+  } while (0)
 
-#define HILOGE(fmt, ...) do { \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_ERROR, EH_LOG_DOMAIN, EH_LOG_LABEL, fmt, ##__VA_ARGS__)); \
-} while (0)
+#define HILOGE(fmt, ...)                                                       \
+  do {                                                                         \
+    ((void)HILOG_IMPL(LOG_CORE, LOG_ERROR, EH_LOG_DOMAIN, EH_LOG_LABEL, fmt,   \
+                      ##__VA_ARGS__));                                         \
+  } while (0)
 
-#define HILOGF(fmt, ...) do { \
-    ((void)HILOG_IMPL(LOG_CORE, LOG_FATAL, EH_LOG_DOMAIN, EH_LOG_LABEL, fmt, ##__VA_ARGS__)); \
-} while (0)
+#define HILOGF(fmt, ...)                                                       \
+  do {                                                                         \
+    ((void)HILOG_IMPL(LOG_CORE, LOG_FATAL, EH_LOG_DOMAIN, EH_LOG_LABEL, fmt,   \
+                      ##__VA_ARGS__));                                         \
+  } while (0)
 
-#define EH_PRINT_LIMIT(type, level, intervals, canPrint)                               \
-do {                                                                                    \
-    static auto last = std::chrono::time_point<std::chrono::system_clock, std::chrono::milliseconds>();   \
-    static uint32_t supressed = 0;                                                      \
-    auto now = std::chrono::time_point_cast<std::chrono::milliseconds>(std::chrono::system_clock::now()); \
-    auto duration = now - last;                                                         \
-    if (duration.count() >= (intervals)) {                                              \
-        last = now;                                                                     \
-        uint32_t supressedCnt = supressed;                                              \
-        supressed = 0;                                                                  \
-        if (supressedCnt != 0) {                                                        \
-            ((void)HILOG_IMPL((type), (level), EH_LOG_DOMAIN, EH_LOG_LABEL,    \
-            "[(%{public}s:%{public}d)]log suppressed cnt %{public}u",         \
-            __FUNCTION__, __LINE__, supressedCnt));                       \
-        }                                                                               \
-        (canPrint) = true;                                                              \
-    } else {                                                                            \
-        supressed++;                                                                    \
-        (canPrint) = false;                                                             \
-    }                                                                                   \
-} while (0)
+#define EH_PRINT_LIMIT(type, level, intervals, canPrint)                       \
+  do {                                                                         \
+    static auto last = std::chrono::time_point<std::chrono::system_clock,      \
+                                               std::chrono::milliseconds>();   \
+    static uint32_t supressed = 0;                                             \
+    auto now = std::chrono::time_point_cast<std::chrono::milliseconds>(        \
+        std::chrono::system_clock::now());                                     \
+    auto duration = now - last;                                                \
+    if (duration.count() >= (intervals)) {                                     \
+      last = now;                                                              \
+      uint32_t supressedCnt = supressed;                                       \
+      supressed = 0;                                                           \
+      if (supressedCnt != 0) {                                                 \
+        ((void)HILOG_IMPL(                                                     \
+            (type), (level), EH_LOG_DOMAIN, EH_LOG_LABEL,                      \
+            "[(%{public}s:%{public}d)]log suppressed cnt %{public}u",          \
+            __FUNCTION__, __LINE__, supressedCnt));                            \
+      }                                                                        \
+      (canPrint) = true;                                                       \
+    } else {                                                                   \
+      supressed++;                                                             \
+      (canPrint) = false;                                                      \
+    }                                                                          \
+  } while (0)
 
-#define EH_LOGF_LIMIT(fmt, ...)                                        \
-do {                                                                    \
-    bool can = true;                                                    \
-    EH_PRINT_LIMIT(LOG_CORE, LOG_FATAL, EH_LOG_LIMIT_INTERVALS, can); \
-    if (can) {                                                          \
-        HILOGF(fmt, ##__VA_ARGS__);                                   \
-    }                                                                   \
-} while (0)
+#define EH_LOGF_LIMIT(fmt, ...)                                                \
+  do {                                                                         \
+    bool can = true;                                                           \
+    EH_PRINT_LIMIT(LOG_CORE, LOG_FATAL, EH_LOG_LIMIT_INTERVALS, can);          \
+    if (can) {                                                                 \
+      HILOGF(fmt, ##__VA_ARGS__);                                              \
+    }                                                                          \
+  } while (0)
 
-#define EH_LOGE_LIMIT(fmt, ...)                                        \
-do {                                                                    \
-    bool can = true;                                                    \
-    EH_PRINT_LIMIT(LOG_CORE, LOG_ERROR, EH_LOG_LIMIT_INTERVALS, can); \
-    if (can) {                                                          \
-        HILOGE(fmt, ##__VA_ARGS__);                                   \
-    }                                                                   \
-} while (0)
+#define EH_LOGE_LIMIT(fmt, ...)                                                \
+  do {                                                                         \
+    bool can = true;                                                           \
+    EH_PRINT_LIMIT(LOG_CORE, LOG_ERROR, EH_LOG_LIMIT_INTERVALS, can);          \
+    if (can) {                                                                 \
+      HILOGE(fmt, ##__VA_ARGS__);                                              \
+    }                                                                          \
+  } while (0)
 
-#define EH_LOGW_LIMIT(fmt, ...)                                        \
-do {                                                                    \
-    bool can = true;                                                    \
-    EH_PRINT_LIMIT(LOG_CORE, LOG_WARN, EH_LOG_LIMIT_INTERVALS, can);  \
-    if (can) {                                                          \
-        HILOGW(fmt, ##__VA_ARGS__);                                   \
-    }                                                                   \
-} while (0)
+#define EH_LOGW_LIMIT(fmt, ...)                                                \
+  do {                                                                         \
+    bool can = true;                                                           \
+    EH_PRINT_LIMIT(LOG_CORE, LOG_WARN, EH_LOG_LIMIT_INTERVALS, can);           \
+    if (can) {                                                                 \
+      HILOGW(fmt, ##__VA_ARGS__);                                              \
+    }                                                                          \
+  } while (0)
 
-#define EH_LOGI_LIMIT(fmt, ...)                                        \
-do {                                                                    \
-    bool can = true;                                                    \
-    EH_PRINT_LIMIT(LOG_CORE, LOG_INFO, EH_LOG_LIMIT_INTERVALS, can);  \
-    if (can) {                                                          \
-        HILOGI(fmt, ##__VA_ARGS__);                                   \
-    }                                                                   \
-} while (0)
+#define EH_LOGI_LIMIT(fmt, ...)                                                \
+  do {                                                                         \
+    bool can = true;                                                           \
+    EH_PRINT_LIMIT(LOG_CORE, LOG_INFO, EH_LOG_LIMIT_INTERVALS, can);           \
+    if (can) {                                                                 \
+      HILOGI(fmt, ##__VA_ARGS__);                                              \
+    }                                                                          \
+  } while (0)
 
-#define EH_LOGD_LIMIT(fmt, ...)                                        \
-do {                                                                    \
-    bool can = true;                                                    \
-    EH_PRINT_LIMIT(LOG_CORE, LOG_DEBUG, EH_LOG_LIMIT_INTERVALS, can); \
-    if (can) {                                                          \
-        HILOGD(fmt, ##__VA_ARGS__);                                   \
-    }                                                                   \
-} while (0)
+#define EH_LOGD_LIMIT(fmt, ...)                                                \
+  do {                                                                         \
+    bool can = true;                                                           \
+    EH_PRINT_LIMIT(LOG_CORE, LOG_DEBUG, EH_LOG_LIMIT_INTERVALS, can);          \
+    if (can) {                                                                 \
+      HILOGD(fmt, ##__VA_ARGS__);                                              \
+    }                                                                          \
+  } while (0)
 
 #endif // BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_LOGGER_H

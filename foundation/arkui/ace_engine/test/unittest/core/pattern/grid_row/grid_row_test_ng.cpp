@@ -951,7 +951,7 @@ HWTEST_F(GridRowTestNg, ItemAlign009, TestSize.Level1)
     auto frameRect = layoutWrapper->GetOrCreateChildByIndex(0)->GetGeometryNode()->GetFrameRect();
     auto columnWidth = frameRect.Width();
     auto columnHeight = frameRect.Height();
-    EXPECT_EQ(frameRect.GetX(), DEFAULT_GRID_ROW_WIDTH-DEFAULT_SPAN_WIDTH);
+    EXPECT_EQ(frameRect.GetX(), DEFAULT_GRID_ROW_WIDTH - DEFAULT_SPAN_WIDTH);
     EXPECT_EQ(frameRect.GetY(), 0);
     EXPECT_EQ(columnWidth, DEFAULT_SPAN_WIDTH);
     EXPECT_EQ(columnHeight, TEST_ALIGN_HEIGHT);
@@ -1008,7 +1008,7 @@ HWTEST_F(GridRowTestNg, ItemAlign010, TestSize.Level1)
     frameRect = layoutWrapper->GetOrCreateChildByIndex(1)->GetGeometryNode()->GetFrameRect();
     columnWidth = frameRect.Width();
     columnHeight = frameRect.Height();
-    EXPECT_EQ(frameRect.GetX(), DEFAULT_GRID_ROW_WIDTH - DEFAULT_SPAN_WIDTH  * 2);
+    EXPECT_EQ(frameRect.GetX(), DEFAULT_GRID_ROW_WIDTH - DEFAULT_SPAN_WIDTH * 2);
     EXPECT_EQ(frameRect.GetY(), 0);
     EXPECT_EQ(columnWidth, DEFAULT_SPAN_WIDTH);
     EXPECT_EQ(columnHeight, TEST_ALIGN_HEIGHT);

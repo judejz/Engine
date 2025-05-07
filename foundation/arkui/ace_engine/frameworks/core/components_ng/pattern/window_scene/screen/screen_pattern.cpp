@@ -65,8 +65,8 @@ ScreenPattern::ScreenPattern(const sptr<Rosen::ScreenSession>& screenSession)
 {
     screenSession_ = screenSession;
     if (screenSession_ != nullptr) {
-        screenSession_->SetUpdateToInputManagerCallback(std::bind(&ScreenPattern::UpdateToInputManager,
-            this, std::placeholders::_1));
+        screenSession_->SetUpdateToInputManagerCallback(
+            std::bind(&ScreenPattern::UpdateToInputManager, this, std::placeholders::_1));
     }
 }
 
@@ -131,17 +131,16 @@ void ScreenPattern::UpdateToInputManager(float rotation)
         screenMaxHeight_,
     };
     MMI::WindowInfo windowInfo = {
-        .id = 0,    // root scene id 0
+        .id = 0, // root scene id 0
         .pid = pid,
         .uid = uid,
         .area = screenRect,
         .defaultHotAreas = { screenRect },
         .pointerHotAreas = { screenRect },
         .agentWindowId = 0, // root scene id 0
-        .flags = 0  // touchable
+        .flags = 0          // touchable
     };
-    MMI::DisplayInfo displayInfo = {
-        .id = screenId,
+    MMI::DisplayInfo displayInfo = { .id = screenId,
         .x = paintRect.Left(),
         .y = paintRect.Top(),
         .width = paintRect.Width(),
@@ -149,34 +148,29 @@ void ScreenPattern::UpdateToInputManager(float rotation)
         .dpi = dpi,
         .name = "display" + std::to_string(screenId),
         .uniq = "default" + std::to_string(screenId),
-        .direction = ConvertDegreeToMMIRotation(rotation)
-    };
+        .direction = ConvertDegreeToMMIRotation(rotation) };
     InputManagerUpdateDisplayInfo(paintRect, displayInfo, windowInfo);
 }
 
-void ScreenPattern::InputManagerUpdateDisplayInfo(RectF paintRect,
-    MMI::DisplayInfo displayInfo, MMI::WindowInfo windowInfo)
+void ScreenPattern::InputManagerUpdateDisplayInfo(
+    RectF paintRect, MMI::DisplayInfo displayInfo, MMI::WindowInfo windowInfo)
 {
     std::lock_guard<std::mutex> lock(g_vecLock);
     DeduplicateDisplayInfo();
     g_displayInfoVector.insert(g_displayInfoVector.begin(), displayInfo);
 
-    MMI::DisplayGroupInfo displayGroupInfo = {
-        .width = paintRect.Width(),
+    MMI::DisplayGroupInfo displayGroupInfo = { .width = paintRect.Width(),
         .height = paintRect.Height(),
         .focusWindowId = 0, // root scene id 0
         .windowsInfo = { windowInfo },
-        .displaysInfo = g_displayInfoVector
-    };
+        .displaysInfo = g_displayInfoVector };
 }
 
 void ScreenPattern::DeduplicateDisplayInfo()
 {
     auto screenId = screenSession_->GetScreenId();
     auto it = std::remove_if(g_displayInfoVector.begin(), g_displayInfoVector.end(),
-        [screenId](MMI::DisplayInfo displayInfo) {
-            return displayInfo.id == static_cast<int32_t>(screenId);
-        });
+        [screenId](MMI::DisplayInfo displayInfo) { return displayInfo.id == static_cast<int32_t>(screenId); });
     g_displayInfoVector.erase(it, g_displayInfoVector.end());
 }
 
@@ -193,8 +187,8 @@ bool ScreenPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty,
     auto rootScene = static_cast<Rosen::RootScene*>(window->GetRSWindow().GetRefPtr());
     CHECK_NULL_RETURN(rootScene, false);
     auto screenBounds = screenSession_->GetScreenProperty().GetBounds();
-    Rosen::Rect rect = { screenBounds.rect_.left_, screenBounds.rect_.top_,
-        screenBounds.rect_.width_, screenBounds.rect_.height_ };
+    Rosen::Rect rect = { screenBounds.rect_.left_, screenBounds.rect_.top_, screenBounds.rect_.width_,
+        screenBounds.rect_.height_ };
     float density = GetDensityInCurrentResolution();
     rootScene->SetDisplayDensity(density);
     int32_t orientation = static_cast<int32_t>(screenSession_->GetScreenProperty().GetDisplayOrientation());

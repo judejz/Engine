@@ -19,16 +19,16 @@
 #include "ecmascript/ohos/enable_aot_list_helper.h"
 
 namespace panda::test {
-class MockEnableAotJitListHelper : public ecmascript::ohos::EnableAotJitListHelper {
+class MockEnableAotJitListHelper
+    : public ecmascript::ohos::EnableAotJitListHelper {
 public:
-    explicit MockEnableAotJitListHelper(
-        const std::string &enableListName): ecmascript::ohos::EnableAotJitListHelper(enableListName)
-    {}
+  explicit MockEnableAotJitListHelper(const std::string &enableListName)
+      : ecmascript::ohos::EnableAotJitListHelper(enableListName) {}
 
-    MockEnableAotJitListHelper() = default;
-    ~MockEnableAotJitListHelper() = default;
+  MockEnableAotJitListHelper() = default;
+  ~MockEnableAotJitListHelper() = default;
 
-    bool IsEnabledByArkProfiler() const override;
+  bool IsEnabledByArkProfiler() const override;
 };
-};  // namespace panda::test
+};     // namespace panda::test
 #endif // MOCK_ECMASCRIPT_ENABLE_AOT_LIST_HELPER_H

@@ -19,23 +19,23 @@
 #include "nweb_create_window.h"
 
 namespace OHOS {
-    std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
-    bool RegisterArkJSfunctionFuzzTest(const uint8_t* data, size_t size)
-    {
-        if ((data == nullptr) || (size == 0)) {
-            return true;
-        }
-        g_nweb = NWeb::GetNwebForTest();
-        if (g_nweb == nullptr) {
-            return true;
-        }
-        const std::string object_name((const char *)data, size);
-        const std::vector<std::string> method_list;
-        const int32_t object_id = 1;
-        g_nweb->RegisterArkJSfunction(object_name, method_list, object_id);
+std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
+bool RegisterArkJSfunctionFuzzTest(const uint8_t* data, size_t size)
+{
+    if ((data == nullptr) || (size == 0)) {
         return true;
     }
+    g_nweb = NWeb::GetNwebForTest();
+    if (g_nweb == nullptr) {
+        return true;
+    }
+    const std::string object_name((const char*)data, size);
+    const std::vector<std::string> method_list;
+    const int32_t object_id = 1;
+    g_nweb->RegisterArkJSfunction(object_name, method_list, object_id);
+    return true;
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

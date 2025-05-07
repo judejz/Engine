@@ -17,9 +17,11 @@
  * @addtogroup rawfile
  * @{
  *
- * @brief Provides native functions for the resource manager to operate raw file directories and their raw files.
+ * @brief Provides native functions for the resource manager to operate raw file
+ * directories and their raw files.
  *
- * You can use the resource manager to traverse, open, seek, read, and close raw files.
+ * You can use the resource manager to traverse, open, seek, read, and close raw
+ * files.
  *
  * @since 8
  * @version 1.0
@@ -30,7 +32,8 @@
  *
  * @brief Declares native functions for the resource manager.
  *
- * You can use the resource manager to open raw files for subsequent operations, such as seeking and reading.
+ * You can use the resource manager to open raw files for subsequent operations,
+ * such as seeking and reading.
  *
  * @since 8
  * @version 1.0
@@ -51,8 +54,9 @@ struct NativeResourceManager;
 /**
  * @brief Presents the resource manager.
  *
- * This class encapsulates the native implementation of the JavaScript resource manager. The pointer to a
- * <b>ResourceManager</b> object can be obtained by calling {@link OH_ResourceManager_InitNativeResourceManager}.
+ * This class encapsulates the native implementation of the JavaScript resource
+ * manager. The pointer to a <b>ResourceManager</b> object can be obtained by
+ * calling {@link OH_ResourceManager_InitNativeResourceManager}.
  *
  * @since 8
  * @version 1.0
@@ -60,17 +64,20 @@ struct NativeResourceManager;
 typedef struct NativeResourceManager NativeResourceManager;
 
 /**
- * @brief Obtains the native resource manager based on the JavaScipt resource manager.
+ * @brief Obtains the native resource manager based on the JavaScipt resource
+ * manager.
  *
  * You need to obtain the resource manager to process raw files as required.
  *
- * @param env Indicates the pointer to the JavaScipt Native Interface (napi) environment.
+ * @param env Indicates the pointer to the JavaScipt Native Interface (napi)
+ * environment.
  * @param jsResMgr Indicates the JavaScipt resource manager.
  * @return Returns the pointer to {@link NativeResourceManager}.
  * @since 8
  * @version 1.0
  */
-NativeResourceManager *OH_ResourceManager_InitNativeResourceManager(napi_env env, napi_value jsResMgr);
+NativeResourceManager *
+OH_ResourceManager_InitNativeResourceManager(napi_env env, napi_value jsResMgr);
 
 /**
  * @brief Releases the native resource manager.
@@ -81,71 +88,85 @@ NativeResourceManager *OH_ResourceManager_InitNativeResourceManager(napi_env env
  * @since 8
  * @version 1.0
  */
-void OH_ResourceManager_ReleaseNativeResourceManager(NativeResourceManager *resMgr);
+void OH_ResourceManager_ReleaseNativeResourceManager(
+    NativeResourceManager *resMgr);
 
 /**
  * @brief Opens a raw file directory.
  *
  * After it is opened, you can traverse its raw files.
  *
- * @param mgr Indicates the pointer to {@link NativeResourceManager} obtained by calling
+ * @param mgr Indicates the pointer to {@link NativeResourceManager} obtained by
+ * calling
  * {@link OH_ResourceManager_InitNativeResourceManager}.
- * @param dirName Indicates the name of the raw file directory to open. You can pass an empty string to open the
- * top-level raw file directory.
- * @return Returns the pointer to {@link RawDir}. After you finish using the pointer, call
+ * @param dirName Indicates the name of the raw file directory to open. You can
+ * pass an empty string to open the top-level raw file directory.
+ * @return Returns the pointer to {@link RawDir}. After you finish using the
+ * pointer, call
  * {@link OH_ResourceManager_CloseRawDir} to release it.
  * @see OH_ResourceManager_InitNativeResourceManager
  * @see OH_ResourceManager_CloseRawDir
  * @since 8
  * @version 1.0
  */
-RawDir *OH_ResourceManager_OpenRawDir(const NativeResourceManager *mgr, const char *dirName);
+RawDir *OH_ResourceManager_OpenRawDir(const NativeResourceManager *mgr,
+                                      const char *dirName);
 
 /**
  * @brief Opens a raw file.
  *
  * After it is opened, you can read its data.
  *
- * @param mgr Indicates the pointer to {@link NativeResourceManager} obtained by calling
+ * @param mgr Indicates the pointer to {@link NativeResourceManager} obtained by
+ * calling
  * {@link OH_ResourceManager_InitNativeResourceManager}.
- * @param fileName Indicates the file path relative to the top-level raw file directory.
- * @return Returns the pointer to {@link RawFile}. After you finish using the pointer, call
+ * @param fileName Indicates the file path relative to the top-level raw file
+ * directory.
+ * @return Returns the pointer to {@link RawFile}. After you finish using the
+ * pointer, call
  * {@link OH_ResourceManager_CloseRawFile} to release it.
  * @see OH_ResourceManager_InitNativeResourceManager
  * @see OH_ResourceManager_CloseRawFile
  * @since 8
  * @version 1.0
  */
-RawFile *OH_ResourceManager_OpenRawFile(const NativeResourceManager *mgr, const char *fileName);
+RawFile *OH_ResourceManager_OpenRawFile(const NativeResourceManager *mgr,
+                                        const char *fileName);
 
 /**
  * @brief Opens a raw file.
  *
  * After it is opened, you can read its data.
  *
- * @param mgr Indicates the pointer to {@link NativeResourceManager} obtained by calling
+ * @param mgr Indicates the pointer to {@link NativeResourceManager} obtained by
+ * calling
  * {@link OH_ResourceManager_InitNativeResourceManager}.
- * @param fileName Indicates the file path relative to the top-level raw file directory.
- * @return Returns the pointer to {@link RawFile64}. After you finish using the pointer, call
+ * @param fileName Indicates the file path relative to the top-level raw file
+ * directory.
+ * @return Returns the pointer to {@link RawFile64}. After you finish using the
+ * pointer, call
  * {@link OH_ResourceManager_CloseRawFile64} to release it.
  * @see OH_ResourceManager_InitNativeResourceManager
  * @see OH_ResourceManager_CloseRawFile64
  * @since 11
  * @version 1.0
  */
-RawFile64 *OH_ResourceManager_OpenRawFile64(const NativeResourceManager *mgr, const char *fileName);
+RawFile64 *OH_ResourceManager_OpenRawFile64(const NativeResourceManager *mgr,
+                                            const char *fileName);
 
 /**
  * @brief Whether the rawfile resource is a directory or not.
  *
- * @param mgr Indicates the pointer to {@link NativeResourceManager} obtained by calling
+ * @param mgr Indicates the pointer to {@link NativeResourceManager} obtained by
+ * calling
  * {@link OH_ResourceManager_InitNativeResourceManager}.
  * @param path Indicates the rawfile resource relative path.
  * @return Returns true means the file path is directory, else false.
  * @since 12
  * @version 1.0
  */
-bool OH_ResourceManager_IsRawDir(const NativeResourceManager *mgr, const char *path);
+bool OH_ResourceManager_IsRawDir(const NativeResourceManager *mgr,
+                                 const char *path);
 
 #ifdef __cplusplus
 };

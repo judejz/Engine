@@ -122,7 +122,7 @@ void Disassembler::Serialize(std::ostream &os, bool add_separators, bool print_i
 
     if (add_separators) {
         os << "# ====================\n"
-        "# STRING\n\n";
+              "# STRING\n\n";
     }
 
     LOG(DEBUG, DISASSEMBLER) << "[serializing strings]";
@@ -415,18 +415,17 @@ std::vector<std::string> Disassembler::GetModuleLiteralArray(panda_file::File::E
     std::stringstream module_requests_stringstream;
     module_requests_stringstream << "\tMODULE_REQUEST_ARRAY: {\n";
     for (size_t index = 0; index < request_modules_offset.size(); ++index) {
-        module_requests_stringstream << "\t\t" << index <<
-            " : " << GetStringByOffset(request_modules_offset[index]) << ",\n";
+        module_requests_stringstream << "\t\t" << index << " : " << GetStringByOffset(request_modules_offset[index])
+                                     << ",\n";
     }
     module_requests_stringstream << "\t}";
     module_literal_array.push_back(module_requests_stringstream.str());
-    mda.EnumerateModuleRecord([&](panda_file::ModuleTag tag, uint32_t export_name_offset,
-                                  uint32_t request_module_idx, uint32_t import_name_offset,
-                                  uint32_t local_name_offset) {
+    mda.EnumerateModuleRecord([&](panda_file::ModuleTag tag, uint32_t export_name_offset, uint32_t request_module_idx,
+                                  uint32_t import_name_offset, uint32_t local_name_offset) {
         std::stringstream ss;
         ss << "\tModuleTag: " << ModuleTagToString(tag);
-        if (tag == panda_file::ModuleTag::REGULAR_IMPORT ||
-            tag == panda_file::ModuleTag::NAMESPACE_IMPORT || tag == panda_file::ModuleTag::LOCAL_EXPORT) {
+        if (tag == panda_file::ModuleTag::REGULAR_IMPORT || tag == panda_file::ModuleTag::NAMESPACE_IMPORT ||
+            tag == panda_file::ModuleTag::LOCAL_EXPORT) {
             if (!IsValidOffset(local_name_offset)) {
                 LOG(FATAL, DISASSEMBLER) << "Get invalid local name offset!" << std::endl;
             }
@@ -536,8 +535,8 @@ void Disassembler::GetMethodAnnotations(pandasm::Function &method, const panda_f
         panda_file::AnnotationDataAccessor ada(*file_, annotation_id);
         auto *annotation_name = reinterpret_cast<const char *>(file_->GetStringData(ada.GetClassId()).data);
         if (std::strcmp("L_ESConcurrentModuleRequestsAnnotation;", annotation_name) == 0) {
-            CreateAnnotationElement(ada, method, MODULE_REQUEST_ANN_NAME,
-                                    "ConcurrentModuleRequest", "concurrentModuleRequestIdx");
+            CreateAnnotationElement(ada, method, MODULE_REQUEST_ANN_NAME, "ConcurrentModuleRequest",
+                                    "concurrentModuleRequestIdx");
         } else if (std::strcmp("L_ESSlotNumberAnnotation;", annotation_name) == 0) {
             CreateAnnotationElement(ada, method, SLOT_NUMBER_ANN_NAME, "SlotNumber", "slotNumberIdx");
         }
@@ -571,13 +570,12 @@ void Disassembler::AddAnnotationElement(pandasm::Function &method, const std::st
     }
 
     std::vector<pandasm::AnnotationData> method_annotation = method.metadata->GetAnnotations();
-    const auto ann_iter = std::find_if(method_annotation.begin(), method_annotation.end(),
-                                       [&](pandasm::AnnotationData &ann) -> bool {
-        return ann.GetName() == annotation_name;
-    });
+    const auto ann_iter =
+        std::find_if(method_annotation.begin(), method_annotation.end(),
+                     [&](pandasm::AnnotationData &ann) -> bool { return ann.GetName() == annotation_name; });
 
-    pandasm::AnnotationElement annotation_element(key,
-        std::make_unique<pandasm::ScalarValue>(pandasm::ScalarValue::Create<pandasm::Value::Type::U32>(value)));
+    pandasm::AnnotationElement annotation_element(
+        key, std::make_unique<pandasm::ScalarValue>(pandasm::ScalarValue::Create<pandasm::Value::Type::U32>(value)));
     const bool is_annotation = ann_iter != method_annotation.end();
     if (is_annotation) {
         ann_iter->AddElement(std::move(annotation_element));
@@ -907,8 +905,7 @@ void Disassembler::GetMetaData(pandasm::Record *record, const panda_file::File::
     }
 }
 
-void Disassembler::GetMetaData(pandasm::Field *field,
-                               const panda_file::File::EntityId &field_id,
+void Disassembler::GetMetaData(pandasm::Field *field, const panda_file::File::EntityId &field_id,
                                bool is_scope_names_record)
 {
     LOG(DEBUG, DISASSEMBLER) << "[getting metadata]\nfield id: " << field_id << " (0x" << std::hex << field_id << ")";
@@ -1300,7 +1297,7 @@ std::string Disassembler::SerializeModuleLiteralArray(const std::vector<std::str
 
     std::stringstream ss;
     ss << "{ ";
-    ss << (module_array.size() - 1); // Only needs to show the count of module tag, exclude module request array
+    ss << (module_array.size() - 1);  // Only needs to show the count of module tag, exclude module request array
     ss << " [\n";
     for (size_t index = 0; index < module_array.size(); index++) {
         ss << module_array[index] << ";\n";
@@ -1600,7 +1597,9 @@ void Disassembler::SerializeMethodAnnotations(const pandasm::Function &method, s
             continue;
         }
         uint32_t idx = elements.size() - 1;
-        ss << "\t" << "u32" << " " << elements.back().GetName() << " { ";
+        ss << "\t"
+           << "u32"
+           << " " << elements.back().GetName() << " { ";
         for (const auto &elem : elements) {
             ss << "0x" << std::hex << elem.GetValue()->GetAsScalar()->GetValue<uint32_t>();
             if (idx > 0) {
@@ -1706,7 +1705,7 @@ void Disassembler::Serialize(const pandasm::Function &method, std::ostream &os, 
 void Disassembler::SerializeStrings(const panda_file::File::EntityId &offset, const std::string &name_value,
                                     std::ostream &os) const
 {
-    os << "[offset:0x" << std::hex <<offset<< ", name_value:" << name_value<< "]" <<std::endl;
+    os << "[offset:0x" << std::hex << offset << ", name_value:" << name_value << "]" << std::endl;
 }
 
 void Disassembler::Serialize(const pandasm::Function::CatchBlock &catch_block, std::ostream &os) const
@@ -1849,8 +1848,7 @@ pandasm::Opcode Disassembler::BytecodeOpcodeToPandasmOpcode(uint8_t o) const
     return BytecodeOpcodeToPandasmOpcode(BytecodeInstruction::Opcode(o));
 }
 
-std::string Disassembler::IDToString(BytecodeInstruction bc_ins, panda_file::File::EntityId method_id,
-                                     size_t idx) const
+std::string Disassembler::IDToString(BytecodeInstruction bc_ins, panda_file::File::EntityId method_id, size_t idx) const
 {
     std::stringstream name;
     const auto offset = file_->ResolveOffsetByIndex(method_id, bc_ins.GetId(idx).AsIndex());
@@ -1972,7 +1970,7 @@ IdList Disassembler::GetInstructions(pandasm::Function *method, panda_file::File
         // In some case, the end label can be after the last instruction
         // Creating an invalid instruction for the label to make sure it can be serialized
         if (pair.first == instruction_count) {
-            pandasm::Ins ins{};
+            pandasm::Ins ins {};
             ins.opcode = pandasm::Opcode::INVALID;
             method->AddInstruction(ins);
         }

@@ -20,42 +20,34 @@
 #include "sqlite_utils.h"
 
 namespace DistributedDB {
-SQLiteStorageExecutor::SQLiteStorageExecutor(sqlite3 *dbHandle, bool writable, bool isMemDb)
-    : StorageExecutor(writable),
-      dbHandle_(dbHandle),
-      isMemDb_(isMemDb)
-{}
+SQLiteStorageExecutor::SQLiteStorageExecutor(sqlite3 *dbHandle, bool writable,
+                                             bool isMemDb)
+    : StorageExecutor(writable), dbHandle_(dbHandle), isMemDb_(isMemDb) {}
 
-SQLiteStorageExecutor::~SQLiteStorageExecutor()
-{
-    if (dbHandle_ != nullptr) {
-        (void)sqlite3_close_v2(dbHandle_);
-        dbHandle_ = nullptr;
-    }
+SQLiteStorageExecutor::~SQLiteStorageExecutor() {
+  if (dbHandle_ != nullptr) {
+    (void)sqlite3_close_v2(dbHandle_);
+    dbHandle_ = nullptr;
+  }
 }
 
-int SQLiteStorageExecutor::Reset()
-{
-    if (dbHandle_ != nullptr) {
-        // Set the handle to be valid, release the heap memory as much as possible.
-        sqlite3_db_release_memory(dbHandle_);
-        return E_OK;
-    }
-    return -E_INVALID_DB;
-}
-
-int SQLiteStorageExecutor::GetDbHandle(sqlite3 *&dbHandle) const
-{
-    if (dbHandle_ == nullptr) {
-        LOGE("Can not get dbhandle from executor!");
-        return -E_NOT_FOUND;
-    }
-    dbHandle = dbHandle_;
+int SQLiteStorageExecutor::Reset() {
+  if (dbHandle_ != nullptr) {
+    // Set the handle to be valid, release the heap memory as much as possible.
+    sqlite3_db_release_memory(dbHandle_);
     return E_OK;
+  }
+  return -E_INVALID_DB;
 }
 
-bool SQLiteStorageExecutor::IsMemory() const
-{
-    return isMemDb_;
+int SQLiteStorageExecutor::GetDbHandle(sqlite3 *&dbHandle) const {
+  if (dbHandle_ == nullptr) {
+    LOGE("Can not get dbhandle from executor!");
+    return -E_NOT_FOUND;
+  }
+  dbHandle = dbHandle_;
+  return E_OK;
 }
+
+bool SQLiteStorageExecutor::IsMemory() const { return isMemDb_; }
 } // namespace DistributedDB

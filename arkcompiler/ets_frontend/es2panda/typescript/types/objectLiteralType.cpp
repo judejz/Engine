@@ -23,71 +23,71 @@ namespace panda::es2panda::checker {
 
 class Checker;
 
-void ObjectLiteralType::ToString(std::stringstream &ss) const
-{
-    ss << "{ ";
+void ObjectLiteralType::ToString(std::stringstream &ss) const {
+  ss << "{ ";
 
-    if (desc_->stringIndexInfo) {
-        desc_->stringIndexInfo->ToString(ss, false);
-        ss << "; ";
+  if (desc_->stringIndexInfo) {
+    desc_->stringIndexInfo->ToString(ss, false);
+    ss << "; ";
+  }
+
+  if (desc_->numberIndexInfo) {
+    desc_->numberIndexInfo->ToString(ss, true);
+    ss << "; ";
+  }
+
+  for (auto *it : desc_->callSignatures) {
+    it->ToString(ss, nullptr, true);
+    ss << "; ";
+  }
+
+  for (auto *it : desc_->constructSignatures) {
+    ss << "new ";
+    it->ToString(ss, nullptr, true);
+    ss << "; ";
+  }
+
+  for (auto *it : desc_->properties) {
+    if (it->HasFlag(binder::VariableFlags::READONLY)) {
+      ss << "readonly ";
+    }
+    ss << it->Name();
+
+    if (it->HasFlag(binder::VariableFlags::OPTIONAL)) {
+      ss << "?";
+    }
+    if (it->HasFlag(binder::VariableFlags::PROPERTY)) {
+      ss << ": ";
     }
 
-    if (desc_->numberIndexInfo) {
-        desc_->numberIndexInfo->ToString(ss, true);
-        ss << "; ";
+    if (it->TsType()) {
+      it->TsType()->ToString(ss);
+    } else {
+      ss << "any";
     }
 
-    for (auto *it : desc_->callSignatures) {
-        it->ToString(ss, nullptr, true);
-        ss << "; ";
-    }
+    ss << "; ";
+  }
 
-    for (auto *it : desc_->constructSignatures) {
-        ss << "new ";
-        it->ToString(ss, nullptr, true);
-        ss << "; ";
-    }
-
-    for (auto *it : desc_->properties) {
-        if (it->HasFlag(binder::VariableFlags::READONLY)) {
-            ss << "readonly ";
-        }
-        ss << it->Name();
-
-        if (it->HasFlag(binder::VariableFlags::OPTIONAL)) {
-            ss << "?";
-        }
-        if (it->HasFlag(binder::VariableFlags::PROPERTY)) {
-            ss << ": ";
-        }
-
-        if (it->TsType()) {
-            it->TsType()->ToString(ss);
-        } else {
-            ss << "any";
-        }
-
-        ss << "; ";
-    }
-
-    ss << "}";
+  ss << "}";
 }
 
-TypeFacts ObjectLiteralType::GetTypeFacts() const
-{
-    if (desc_->properties.empty() && desc_->callSignatures.empty() && desc_->constructSignatures.empty() &&
-        !desc_->numberIndexInfo && !desc_->stringIndexInfo) {
-        return TypeFacts::EMPTY_OBJECT_FACTS;
-    }
+TypeFacts ObjectLiteralType::GetTypeFacts() const {
+  if (desc_->properties.empty() && desc_->callSignatures.empty() &&
+      desc_->constructSignatures.empty() && !desc_->numberIndexInfo &&
+      !desc_->stringIndexInfo) {
+    return TypeFacts::EMPTY_OBJECT_FACTS;
+  }
 
-    return TypeFacts::OBJECT_FACTS;
+  return TypeFacts::OBJECT_FACTS;
 }
 
-Type *ObjectLiteralType::Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes)
-{
-    ObjectDescriptor *copiedDesc = allocator->New<ObjectDescriptor>(allocator);
-    desc_->Copy(allocator, copiedDesc, relation, globalTypes);
-    return allocator->New<ObjectLiteralType>(copiedDesc);
+Type *ObjectLiteralType::Instantiate(ArenaAllocator *allocator,
+                                     TypeRelation *relation,
+                                     GlobalTypesHolder *globalTypes) {
+  ObjectDescriptor *copiedDesc = allocator->New<ObjectDescriptor>(allocator);
+  desc_->Copy(allocator, copiedDesc, relation, globalTypes);
+  return allocator->New<ObjectLiteralType>(copiedDesc);
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

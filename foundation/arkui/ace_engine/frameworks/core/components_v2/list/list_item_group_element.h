@@ -16,11 +16,10 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_LIST_LIST_ITEM_GROUP_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_LIST_LIST_ITEM_GROUP_ELEMENT_H
 
-#include "core/components_v2/list/list_item_element.h"
-
 #include "core/components_v2/common/element_proxy.h"
-#include "core/components_v2/list/render_list_item_group.h"
+#include "core/components_v2/list/list_item_element.h"
 #include "core/components_v2/list/list_item_generator.h"
+#include "core/components_v2/list/render_list_item_group.h"
 #include "core/focus/focus_node.h"
 #include "core/pipeline/base/render_element.h"
 
@@ -44,6 +43,7 @@ public:
     void RecycleListItem(size_t index) override;
     size_t TotalCount() override;
     void OnPostFlush() override;
+
 private:
     RefPtr<Element> OnUpdateElement(const RefPtr<Element>& element, const RefPtr<Component>& component) override;
     RefPtr<RenderNode> CreateRenderNode() override;

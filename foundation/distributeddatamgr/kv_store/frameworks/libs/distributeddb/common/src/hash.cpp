@@ -16,31 +16,30 @@
 #include "hash.h"
 
 namespace DistributedDB {
-uint64_t Hash::HashFunc(const std::string &input)
-{
-    uint64_t hash = 0;
-    size_t idx = 0;
+uint64_t Hash::HashFunc(const std::string &input) {
+  uint64_t hash = 0;
+  size_t idx = 0;
 
-    for (idx = 0; idx < input.size(); idx++) {
-        hash = (hash * PRIME_SEED) + input.at(idx);
-    }
+  for (idx = 0; idx < input.size(); idx++) {
+    hash = (hash * PRIME_SEED) + input.at(idx);
+  }
 
-    return hash;
+  return hash;
 }
 
-uint32_t Hash::Hash32Func(const std::string &input)
-{
-    uint32_t hash = 0;
-    size_t idx = 0;
+uint32_t Hash::Hash32Func(const std::string &input) {
+  uint32_t hash = 0;
+  size_t idx = 0;
 
-    for (idx = 0; idx < input.size(); idx++) {
-        hash = (hash << 4) + input.at(idx); // left shift the lowest 4 bits for 4 bits.
-        uint32_t x = (hash & 0xf0000000);
-        if (x != 0) {
-            hash ^= (x >> 24); // right shift the high byte for 24 bits.
-        }
-        hash &= ~x;
+  for (idx = 0; idx < input.size(); idx++) {
+    hash =
+        (hash << 4) + input.at(idx); // left shift the lowest 4 bits for 4 bits.
+    uint32_t x = (hash & 0xf0000000);
+    if (x != 0) {
+      hash ^= (x >> 24); // right shift the high byte for 24 bits.
     }
-    return (hash & 0x7fffffff);
+    hash &= ~x;
+  }
+  return (hash & 0x7fffffff);
 }
 } // namespace DistributedDB

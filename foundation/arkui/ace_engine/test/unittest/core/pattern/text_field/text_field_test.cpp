@@ -518,8 +518,7 @@ HWTEST_F(TextFieldCaretTest, OnTextChangedListenerCaretPosition004, TestSize.Lev
     /**
      * @tc.expected: Check if the new text and cursor position are correct
      */
-    EXPECT_EQ(pattern->contentController_->
-        GetTextValue().compare("abcde" + DEFAULT_TEXT + "abc"), 0);
+    EXPECT_EQ(pattern->contentController_->GetTextValue().compare("abcde" + DEFAULT_TEXT + "abc"), 0);
     EXPECT_EQ(pattern->GetTextSelectController()->GetCaretIndex(), 5);
 }
 

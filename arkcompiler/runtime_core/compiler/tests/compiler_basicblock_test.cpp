@@ -50,7 +50,7 @@ public:
 HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_001, TestSize.Level1)
 {
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
-    graph_test_.TestBuildGraphFromFile(pfile, [&](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&](Graph *graph, std::string &method_name) {
         Marker mrk = 4;  // 4: It's a random number
         auto start_block = graph->GetStartBlock();
         auto end_block = graph->GetEndBlock();
@@ -79,7 +79,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_002, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -108,7 +108,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_003, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -134,7 +134,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_004, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -156,7 +156,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_005, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -182,7 +182,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_006, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
     options.SetCompilerUseSafepoint(false);
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -211,8 +211,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_007, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph,
-        std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -242,7 +241,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_008, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "testTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -267,8 +266,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_009, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph,
-        std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -296,7 +294,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_010, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func2";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -322,41 +320,41 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_011, TestSize.Level1)
     bool status = false;
     bool status1 = false;
     bool status2 = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status, &status1, &status2](Graph* graph,
-        std::string &method_name) {
-        if (test_method_name != method_name) {
-            return;
-        }
+    graph_test_.TestBuildGraphFromFile(
+        pfile, [&test_method_name, &status, &status1, &status2](Graph *graph, std::string &method_name) {
+            if (test_method_name != method_name) {
+                return;
+            }
 
-        EXPECT_NE(graph, nullptr);
-        uint32_t id = 2;
-        for (auto block : graph->GetBlocksRPO()) {
-            if (block->IsTry()) {
-                status = true;
-                Loop loop(graph->GetAllocator(), block, id);
-                loop.SetIsIrreducible(true);
-                EXPECT_TRUE(loop.IsIrreducible());
-                block->SetLoop(&loop);
-                EXPECT_NE(block->GetLoop(), nullptr);
-                block->InvalidateLoopIfIrreducible();
+            EXPECT_NE(graph, nullptr);
+            uint32_t id = 2;
+            for (auto block : graph->GetBlocksRPO()) {
+                if (block->IsTry()) {
+                    status = true;
+                    Loop loop(graph->GetAllocator(), block, id);
+                    loop.SetIsIrreducible(true);
+                    EXPECT_TRUE(loop.IsIrreducible());
+                    block->SetLoop(&loop);
+                    EXPECT_NE(block->GetLoop(), nullptr);
+                    block->InvalidateLoopIfIrreducible();
+                }
+                if (block->IsTryBegin()) {
+                    status1 = true;
+                    Loop loop1(graph->GetAllocator(), block, id);
+                    block->SetLoop(&loop1);
+                    EXPECT_NE(block->GetLoop(), nullptr);
+                    block->InvalidateLoopIfIrreducible();
+                }
+                if (block->IsTryEnd()) {
+                    status2 = true;
+                    Loop loop2(graph->GetAllocator(), graph->GetEndBlock(), id);
+                    loop2.SetIsIrreducible(true);
+                    EXPECT_TRUE(loop2.IsIrreducible());
+                    block->SetLoop(&loop2);
+                    EXPECT_NE(block->GetLoop(), nullptr);
+                }
             }
-            if (block->IsTryBegin()) {
-                status1 = true;
-                Loop loop1(graph->GetAllocator(), block, id);
-                block->SetLoop(&loop1);
-                EXPECT_NE(block->GetLoop(), nullptr);
-                block->InvalidateLoopIfIrreducible();
-            }
-            if (block->IsTryEnd()) {
-                status2 = true;
-                Loop loop2(graph->GetAllocator(), graph->GetEndBlock(), id);
-                loop2.SetIsIrreducible(true);
-                EXPECT_TRUE(loop2.IsIrreducible());
-                block->SetLoop(&loop2);
-                EXPECT_NE(block->GetLoop(), nullptr);
-            }
-        }
-    });
+        });
     EXPECT_TRUE(status);
     EXPECT_TRUE(status1);
     EXPECT_TRUE(status2);
@@ -373,7 +371,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_012, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "moduleTryCatch.abc";
     const char *test_method_name = "func2";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -401,7 +399,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_013, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "styleTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -433,33 +431,33 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_014, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
     bool status1 = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status, &status1](Graph* graph,
-        std::string &method_name) {
-        if (test_method_name != method_name) {
-            return;
-        }
+    graph_test_.TestBuildGraphFromFile(pfile,
+                                       [&test_method_name, &status, &status1](Graph *graph, std::string &method_name) {
+                                           if (test_method_name != method_name) {
+                                               return;
+                                           }
 
-        EXPECT_NE(graph, nullptr);
-        for (auto bb : graph->GetBlocksRPO()) {
-            if (bb->IsTry() && bb->IsLoopValid()) {
-                auto inst = bb->GetLastInst();
-                EXPECT_NE(bb->SplitBlockAfterInstruction(inst, false), nullptr);
-                EXPECT_NE(bb->SplitBlockAfterInstruction(inst, true), nullptr);
-                status = true;
-                break;
-            }
-        }
+                                           EXPECT_NE(graph, nullptr);
+                                           for (auto bb : graph->GetBlocksRPO()) {
+                                               if (bb->IsTry() && bb->IsLoopValid()) {
+                                                   auto inst = bb->GetLastInst();
+                                                   EXPECT_NE(bb->SplitBlockAfterInstruction(inst, false), nullptr);
+                                                   EXPECT_NE(bb->SplitBlockAfterInstruction(inst, true), nullptr);
+                                                   status = true;
+                                                   break;
+                                               }
+                                           }
 
-        for (auto bb : graph->GetVectorBlocks()) {
-            for (auto inst : bb->AllInsts()) {
-                if (inst->IsPhi() || bb->IsStartBlock() || bb->IsEndBlock()) {
-                    continue;
-                }
-                status1 = true;
-                EXPECT_NE(bb->SplitBlockAfterInstruction(inst, true), nullptr);
-            }
-        }
-    });
+                                           for (auto bb : graph->GetVectorBlocks()) {
+                                               for (auto inst : bb->AllInsts()) {
+                                                   if (inst->IsPhi() || bb->IsStartBlock() || bb->IsEndBlock()) {
+                                                       continue;
+                                                   }
+                                                   status1 = true;
+                                                   EXPECT_NE(bb->SplitBlockAfterInstruction(inst, true), nullptr);
+                                               }
+                                           }
+                                       });
     EXPECT_TRUE(status);
     EXPECT_TRUE(status1);
 }
@@ -476,30 +474,30 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_015, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
     bool status1 = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status, &status1](Graph* graph,
-        std::string &method_name) {
-        if (test_method_name != method_name) {
-            return;
-        }
-        EXPECT_NE(graph, nullptr);
-        auto end_block = graph->GetEndBlock();
-        for (auto bb : graph->GetBlocksRPO()) {
-            for (auto inst : bb->AllInsts()) {
-                if (inst->GetOpcode() == Opcode::IfImm) {
-                    status = true;
-                    EXPECT_TRUE(bb->IsIfBlock());
-                    bb->GetLastInst()->SetOpcode(Opcode::If);
-                    EXPECT_TRUE(bb->IsIfBlock());
-                }
-                if (inst->IsTry()) {
-                    status1 = true;
-                    EXPECT_FALSE(bb->IsIfBlock());
-                }
+    graph_test_.TestBuildGraphFromFile(pfile,
+                                       [&test_method_name, &status, &status1](Graph *graph, std::string &method_name) {
+                                           if (test_method_name != method_name) {
+                                               return;
+                                           }
+                                           EXPECT_NE(graph, nullptr);
+                                           auto end_block = graph->GetEndBlock();
+                                           for (auto bb : graph->GetBlocksRPO()) {
+                                               for (auto inst : bb->AllInsts()) {
+                                                   if (inst->GetOpcode() == Opcode::IfImm) {
+                                                       status = true;
+                                                       EXPECT_TRUE(bb->IsIfBlock());
+                                                       bb->GetLastInst()->SetOpcode(Opcode::If);
+                                                       EXPECT_TRUE(bb->IsIfBlock());
+                                                   }
+                                                   if (inst->IsTry()) {
+                                                       status1 = true;
+                                                       EXPECT_FALSE(bb->IsIfBlock());
+                                                   }
 
-                EXPECT_FALSE(end_block->IsIfBlock());
-            }
-        }
-    });
+                                                   EXPECT_FALSE(end_block->IsIfBlock());
+                                               }
+                                           }
+                                       });
     EXPECT_TRUE(status);
 }
 
@@ -514,7 +512,7 @@ HWTEST_F(CompilerBasicBlockTest, compiler_basicblock_test_016, TestSize.Level1)
     std::string pfile = GRAPH_TEST_ABC_DIR "testTryCatch.abc";
     const char *test_method_name = "func_main_0";
     bool status = false;
-    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [&test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }

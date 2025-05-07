@@ -26,4 +26,4 @@ public:
     static int ReportCreateWebInstanceTime(uint32_t nwebId, int64_t usedTime);
 };
 } // namespace OHOS::NWeb
-#endif  // OHOS_NWEB_HISYSEVENT_H
+#endif // OHOS_NWEB_HISYSEVENT_H

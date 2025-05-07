@@ -25,33 +25,30 @@
 namespace panda::ecmascript::tooling {
 class CssImpl final {
 public:
-    CssImpl() = default;
-    ~CssImpl() = default;
+  CssImpl() = default;
+  ~CssImpl() = default;
 
-    class DispatcherImpl final : public DispatcherBase {
-    public:
-        DispatcherImpl(ProtocolChannel *channel, std::unique_ptr<CssImpl> css)
-            : DispatcherBase(channel), css_(std::move(css)) {}
-        ~DispatcherImpl() override = default;
-        void Disable(const DispatchRequest &request);
-        void Dispatch(const DispatchRequest &request) override;
+  class DispatcherImpl final : public DispatcherBase {
+  public:
+    DispatcherImpl(ProtocolChannel *channel, std::unique_ptr<CssImpl> css)
+        : DispatcherBase(channel), css_(std::move(css)) {}
+    ~DispatcherImpl() override = default;
+    void Disable(const DispatchRequest &request);
+    void Dispatch(const DispatchRequest &request) override;
 
-        enum class Method {
-            DISABLE,
-            UNKNOWN
-        };
-        Method GetMethodEnum(const std::string& method);
+    enum class Method { DISABLE, UNKNOWN };
+    Method GetMethodEnum(const std::string &method);
 
-    private:
-        NO_COPY_SEMANTIC(DispatcherImpl);
-        NO_MOVE_SEMANTIC(DispatcherImpl);
+  private:
+    NO_COPY_SEMANTIC(DispatcherImpl);
+    NO_MOVE_SEMANTIC(DispatcherImpl);
 
-        std::unique_ptr<CssImpl> css_ {};
-    };
+    std::unique_ptr<CssImpl> css_{};
+  };
 
 private:
-    NO_COPY_SEMANTIC(CssImpl);
-    NO_MOVE_SEMANTIC(CssImpl);
+  NO_COPY_SEMANTIC(CssImpl);
+  NO_MOVE_SEMANTIC(CssImpl);
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 #endif

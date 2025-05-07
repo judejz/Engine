@@ -37,16 +37,13 @@ static const std::string HTTPAUTH_REALM_COL = "realm";
 static const std::string HTTPAUTH_USERNAME_COL = "username";
 static const std::string HTTPAUTH_PASSWORD_COL = "password";
 
-static const std::string CREATE_TABLE = "CREATE TABLE " + HTTPAUTH_TABLE_NAME
-    + " (" + ID_COL + " INTEGER PRIMARY KEY, "
-    + HTTPAUTH_HOST_COL + " TEXT, " + HTTPAUTH_REALM_COL
-    + " TEXT, " + HTTPAUTH_USERNAME_COL + " TEXT, "
-    + HTTPAUTH_PASSWORD_COL + " BLOB," + " UNIQUE ("
-    + HTTPAUTH_HOST_COL + ", " + HTTPAUTH_REALM_COL
-    + ") ON CONFLICT REPLACE);";
+static const std::string CREATE_TABLE =
+    "CREATE TABLE " + HTTPAUTH_TABLE_NAME + " (" + ID_COL + " INTEGER PRIMARY KEY, " + HTTPAUTH_HOST_COL + " TEXT, " +
+    HTTPAUTH_REALM_COL + " TEXT, " + HTTPAUTH_USERNAME_COL + " TEXT, " + HTTPAUTH_PASSWORD_COL + " BLOB," +
+    " UNIQUE (" + HTTPAUTH_HOST_COL + ", " + HTTPAUTH_REALM_COL + ") ON CONFLICT REPLACE);";
 
 const std::string WEB_PATH = "/web";
-}
+} // namespace
 
 int32_t DataBaseRdbOpenCallBack::OnCreate(OHOS::NativeRdb::RdbStore& store)
 {
@@ -54,8 +51,8 @@ int32_t DataBaseRdbOpenCallBack::OnCreate(OHOS::NativeRdb::RdbStore& store)
     return store.ExecuteSql(CREATE_TABLE);
 }
 
-int32_t DataBaseRdbOpenCallBack::OnUpgrade(OHOS::NativeRdb::RdbStore& rdbStore,
-    int32_t currentVersion, int32_t targetVersion)
+int32_t DataBaseRdbOpenCallBack::OnUpgrade(
+    OHOS::NativeRdb::RdbStore& rdbStore, int32_t currentVersion, int32_t targetVersion)
 {
     WVLOG_I("webdatabase rdb upgrade");
     return OHOS::NativeRdb::E_OK;
@@ -106,8 +103,8 @@ OhosWebDataBaseAdapterImpl::OhosWebDataBaseAdapterImpl()
     WVLOG_I("webdatabase create rdb store end");
 }
 
-void OhosWebDataBaseAdapterImpl::SaveHttpAuthCredentials(const std::string& host, const std::string& realm,
-    const std::string& username, const char* password)
+void OhosWebDataBaseAdapterImpl::SaveHttpAuthCredentials(
+    const std::string& host, const std::string& realm, const std::string& username, const char* password)
 {
     WVLOG_I("webdatabase save http auth info");
     if (host.empty() || username.empty() || password == nullptr) {
@@ -135,8 +132,8 @@ void OhosWebDataBaseAdapterImpl::SaveHttpAuthCredentials(const std::string& host
     WVLOG_I("webdatabase save http auth info end");
 }
 
-void OhosWebDataBaseAdapterImpl::GetHttpAuthCredentials(const std::string& host, const std::string& realm,
-    std::string& username, char* password, uint32_t passwordSize)
+void OhosWebDataBaseAdapterImpl::GetHttpAuthCredentials(
+    const std::string& host, const std::string& realm, std::string& username, char* password, uint32_t passwordSize)
 {
     WVLOG_I("webdatabase get username and password");
     if (host.empty() || password == nullptr || passwordSize == 0) {

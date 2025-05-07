@@ -50,7 +50,7 @@ const std::map<int32_t, DistributorParam> distributorParamList_ = {
 
 std::map<int32_t, std::unique_ptr<WrapperDistributor>> distributorMap_;
 
-bool CreateNetlinkDistributor(int32_t netlinkType, const DistributorParam &param, std::mutex& externMutex)
+bool CreateNetlinkDistributor(int32_t netlinkType, const DistributorParam &param, std::mutex &externMutex)
 {
     sockaddr_nl sockAddr;
     int32_t size = BUFFER_SIZE;

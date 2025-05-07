@@ -19,35 +19,35 @@
 #include "libpandabase/mem/pool_manager.h"
 
 namespace OHOS {
-    void MakeReadExecFuzzTest(const uint8_t* data, size_t size)
+void MakeReadExecFuzzTest(const uint8_t *data, size_t size)
+{
     {
-        {
-            // T* is nullptr
-            panda::os::mem::MapRange<uint8_t> tmp(nullptr, 0);
-            tmp.MakeReadExec();
-        }
+        // T* is nullptr
+        panda::os::mem::MapRange<uint8_t> tmp(nullptr, 0);
+        tmp.MakeReadExec();
+    }
 
+    {
+        // T* is not nullptr
+        constexpr size_t MB = 1024 * 1024;
+        panda::mem::MemConfig::Initialize(0, 32 * MB, 0, 32 * MB);  // internal_size and code_size are set to 32MB
+        panda::PoolManager::Initialize();
         {
-            // T* is not nullptr
-            constexpr size_t MB = 1024 * 1024;
-            panda::mem::MemConfig::Initialize(0, 32 * MB, 0, 32 * MB); // internal_size and code_size are set to 32MB
-            panda::PoolManager::Initialize();
-            {
-                panda::BaseMemStats stats;
-                panda::CodeAllocator ca(&stats);
-                uint8_t* buff = const_cast<uint8_t*>(data);
-                ca.AllocateCode(size, static_cast<void*>(buff));
-                panda::os::mem::MapRange<std::byte> map_range = ca.AllocateCodeUnprotected(8U);
-                ca.ProtectCode(map_range);
-            }
-            panda::PoolManager::Finalize();
-            panda::mem::MemConfig::Finalize();
+            panda::BaseMemStats stats;
+            panda::CodeAllocator ca(&stats);
+            uint8_t *buff = const_cast<uint8_t *>(data);
+            ca.AllocateCode(size, static_cast<void *>(buff));
+            panda::os::mem::MapRange<std::byte> map_range = ca.AllocateCodeUnprotected(8U);
+            ca.ProtectCode(map_range);
         }
+        panda::PoolManager::Finalize();
+        panda::mem::MemConfig::Finalize();
     }
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::MakeReadExecFuzzTest(data, size);

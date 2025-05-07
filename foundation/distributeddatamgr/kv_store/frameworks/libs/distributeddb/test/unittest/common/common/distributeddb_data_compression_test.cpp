@@ -16,8 +16,8 @@
 #include <gtest/gtest.h>
 #include <vector>
 
-#include "distributeddb_tools_unit_test.h"
 #include "data_compression.h"
+#include "distributeddb_tools_unit_test.h"
 
 using namespace testing::ext;
 using namespace DistributedDB;
@@ -56,132 +56,140 @@ unsigned char g_srcStr[] =
 #endif
 class DistributedDBDataCompressionTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void DistributedDBDataCompressionTest::SetUpTestCase(void)
-{}
+void DistributedDBDataCompressionTest::SetUpTestCase(void) {}
 
-void DistributedDBDataCompressionTest::TearDownTestCase(void)
-{}
+void DistributedDBDataCompressionTest::TearDownTestCase(void) {}
 
-void DistributedDBDataCompressionTest::SetUp(void)
-{
-    DistributedDBToolsUnitTest::PrintTestCaseInfo();
+void DistributedDBDataCompressionTest::SetUp(void) {
+  DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBDataCompressionTest::TearDown(void)
-{}
+void DistributedDBDataCompressionTest::TearDown(void) {}
 
 /**
-  * @tc.name: DataCompression1
-  * @tc.desc: To test the function compress and uncompress works well in normal situation.
-  * @tc.type: FUNC
-  * @tc.require: AR000G3QTT
-  * @tc.author: lidongwei
-  */
-HWTEST_F(DistributedDBDataCompressionTest, DataCompression1, TestSize.Level1)
-{
-    /**
-     * @tc.steps:step1. Prepare a source data. And compress it.
-     * @tc.expected: step1. Compress successfully. Compressed data length is less than srcLen.
-     */
+ * @tc.name: DataCompression1
+ * @tc.desc: To test the function compress and uncompress works well in normal
+ * situation.
+ * @tc.type: FUNC
+ * @tc.require: AR000G3QTT
+ * @tc.author: lidongwei
+ */
+HWTEST_F(DistributedDBDataCompressionTest, DataCompression1, TestSize.Level1) {
+  /**
+   * @tc.steps:step1. Prepare a source data. And compress it.
+   * @tc.expected: step1. Compress successfully. Compressed data length is less
+   * than srcLen.
+   */
 #ifndef OMIT_ZLIB
-    const int origLen = static_cast<int>(sizeof(g_srcStr));
-    vector<uint8_t> srcData(g_srcStr, g_srcStr + sizeof(g_srcStr));
+  const int origLen = static_cast<int>(sizeof(g_srcStr));
+  vector<uint8_t> srcData(g_srcStr, g_srcStr + sizeof(g_srcStr));
 
-    vector<uint8_t> compressedData;
-    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Compress(srcData, compressedData), E_OK);
-    EXPECT_LT(compressedData.size(), srcData.size());
+  vector<uint8_t> compressedData;
+  EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)
+                ->Compress(srcData, compressedData),
+            E_OK);
+  EXPECT_LT(compressedData.size(), srcData.size());
 
-    /**
-     * @tc.steps:step2. Uncompress the compressed data.
-     * @tc.expected: step2. Uncompress successfully. Uncompressed data equals to source data.
-     */
-    vector<uint8_t> uncompressedData;
-    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Uncompress(
-        compressedData, uncompressedData, origLen), E_OK);
-    EXPECT_EQ(srcData, uncompressedData);
+  /**
+   * @tc.steps:step2. Uncompress the compressed data.
+   * @tc.expected: step2. Uncompress successfully. Uncompressed data equals to
+   * source data.
+   */
+  vector<uint8_t> uncompressedData;
+  EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)
+                ->Uncompress(compressedData, uncompressedData, origLen),
+            E_OK);
+  EXPECT_EQ(srcData, uncompressedData);
 #endif // OMIT_ZLIB
 }
 
 /**
-  * @tc.name: DataCompression2
-  * @tc.desc: To test uncompress failed when compressed is destroyed.
-  * @tc.type: FUNC
-  * @tc.require: AR000G3QTT
-  * @tc.author: lidongwei
-  */
-HWTEST_F(DistributedDBDataCompressionTest, DataCompression2, TestSize.Level1)
-{
-    /**
-     * @tc.steps:step1. Prepare a source data. And compress it.
-     * @tc.expected: step1. Compress successfully. Compressed data length is less than srcLen.
-     */
+ * @tc.name: DataCompression2
+ * @tc.desc: To test uncompress failed when compressed is destroyed.
+ * @tc.type: FUNC
+ * @tc.require: AR000G3QTT
+ * @tc.author: lidongwei
+ */
+HWTEST_F(DistributedDBDataCompressionTest, DataCompression2, TestSize.Level1) {
+  /**
+   * @tc.steps:step1. Prepare a source data. And compress it.
+   * @tc.expected: step1. Compress successfully. Compressed data length is less
+   * than srcLen.
+   */
 #ifndef OMIT_ZLIB
-    const int origLen = static_cast<int>(sizeof(g_srcStr));
-    vector<uint8_t> srcData(g_srcStr, g_srcStr + sizeof(g_srcStr));
+  const int origLen = static_cast<int>(sizeof(g_srcStr));
+  vector<uint8_t> srcData(g_srcStr, g_srcStr + sizeof(g_srcStr));
 
-    vector<uint8_t> compressedData;
-    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Compress(srcData, compressedData), E_OK);
-    EXPECT_LT(compressedData.size(), srcData.size());
+  vector<uint8_t> compressedData;
+  EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)
+                ->Compress(srcData, compressedData),
+            E_OK);
+  EXPECT_LT(compressedData.size(), srcData.size());
 
-    /**
-     * @tc.steps:step2. Destroy the compressed data.
-     */
-    *(compressedData.begin()) = ~*(compressedData.begin());
+  /**
+   * @tc.steps:step2. Destroy the compressed data.
+   */
+  *(compressedData.begin()) = ~*(compressedData.begin());
 
-    /**
-     * @tc.steps:step3. Uncompress the compressed data.
-     * @tc.expected: step3. Uncompressed failed and return -E_SYSTEM_API_FAIL.
-     */
-    vector<uint8_t> uncompressedData;
-    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Uncompress(
-        compressedData, uncompressedData, origLen), -E_SYSTEM_API_FAIL);
+  /**
+   * @tc.steps:step3. Uncompress the compressed data.
+   * @tc.expected: step3. Uncompressed failed and return -E_SYSTEM_API_FAIL.
+   */
+  vector<uint8_t> uncompressedData;
+  EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)
+                ->Uncompress(compressedData, uncompressedData, origLen),
+            -E_SYSTEM_API_FAIL);
 #endif // OMIT_ZLIB
 }
 
 /**
   * @tc.name: DataCompression3
-  * @tc.desc: To test uncompress works when bufferLen is larger but under 30M limit,
-              and uncompress failed when bufferLen is beyond the 30M limit.
+  * @tc.desc: To test uncompress works when bufferLen is larger but under 30M
+  limit, and uncompress failed when bufferLen is beyond the 30M limit.
   * @tc.type: FUNC
   * @tc.require: AR000G3QTT
   * @tc.author: lidongwei
   */
-HWTEST_F(DistributedDBDataCompressionTest, DataCompression3, TestSize.Level1)
-{
-    /**
-     * @tc.steps:step1. Prepare a source data. And compress it.
-     * @tc.expected: step1. Compress successfully. Compressed data length is less than srcLen.
-     */
+HWTEST_F(DistributedDBDataCompressionTest, DataCompression3, TestSize.Level1) {
+  /**
+   * @tc.steps:step1. Prepare a source data. And compress it.
+   * @tc.expected: step1. Compress successfully. Compressed data length is less
+   * than srcLen.
+   */
 #ifndef OMIT_ZLIB
-    vector<uint8_t> srcData(g_srcStr, g_srcStr + sizeof(g_srcStr));
+  vector<uint8_t> srcData(g_srcStr, g_srcStr + sizeof(g_srcStr));
 
-    vector<uint8_t> compressedData;
-    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Compress(srcData, compressedData), E_OK);
-    EXPECT_LT(compressedData.size(), srcData.size());
+  vector<uint8_t> compressedData;
+  EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)
+                ->Compress(srcData, compressedData),
+            E_OK);
+  EXPECT_LT(compressedData.size(), srcData.size());
 
-    /**
-     * @tc.steps:step2. Set origLen a larger num under 30M limit. And uncompress.
-     * @tc.expected: step1. Uncompress successfully.
-     */
-    vector<uint8_t> uncompressedData;
-    int incorrectLen = 10000;
-    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Uncompress(
-        compressedData, uncompressedData, incorrectLen), E_OK);
-    EXPECT_EQ(srcData, uncompressedData);
+  /**
+   * @tc.steps:step2. Set origLen a larger num under 30M limit. And uncompress.
+   * @tc.expected: step1. Uncompress successfully.
+   */
+  vector<uint8_t> uncompressedData;
+  int incorrectLen = 10000;
+  EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)
+                ->Uncompress(compressedData, uncompressedData, incorrectLen),
+            E_OK);
+  EXPECT_EQ(srcData, uncompressedData);
 
-    /**
-     * @tc.steps:step2. Set origLen a larger num beyond 30M limit. And uncompress.
-     * @tc.expected: step1. Uncompress failed and return E_INVALID_ARGS.
-     */
-    uncompressedData.clear();
-    incorrectLen = 31457281; // 30M + 1
-    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Uncompress(
-        compressedData, uncompressedData, incorrectLen), -E_INVALID_ARGS);
+  /**
+   * @tc.steps:step2. Set origLen a larger num beyond 30M limit. And uncompress.
+   * @tc.expected: step1. Uncompress failed and return E_INVALID_ARGS.
+   */
+  uncompressedData.clear();
+  incorrectLen = 31457281; // 30M + 1
+  EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)
+                ->Uncompress(compressedData, uncompressedData, incorrectLen),
+            -E_INVALID_ARGS);
 #endif // OMIT_ZLIB
 }

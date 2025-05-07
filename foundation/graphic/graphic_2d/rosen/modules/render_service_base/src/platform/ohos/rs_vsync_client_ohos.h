@@ -16,10 +16,10 @@
 #define RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_OHOS_H
 
 #include <atomic>
+#include <event_handler.h>
 #include <functional>
 #include <vector>
 
-#include <event_handler.h>
 #include "vsync_receiver.h"
 
 #include "platform/drawing/rs_vsync_client.h"

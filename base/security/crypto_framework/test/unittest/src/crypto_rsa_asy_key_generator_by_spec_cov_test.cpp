@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "securec.h"
+#include <gtest/gtest.h>
 
 #include "asy_key_generator.h"
 #include "asy_key_generator_spi.h"
@@ -32,10 +32,10 @@ using namespace testing::ext;
 namespace {
 class CryptoRsaAsyKeyGeneratorBySpecCovTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void CryptoRsaAsyKeyGeneratorBySpecCovTest::SetUpTestCase() {}
@@ -92,938 +92,959 @@ constexpr unsigned char CORRECT_D[] =
     "\x72\x1a\x12\xdf\x79\x8e\x44\xf7\xcf\xce\x0c\x49\x81\x47\xa9\xb1";
 
 const char *g_rsaAlgName = "RSA";
+} // namespace
+
+static const char *GetMockClass(void) { return "Mock"; }
+
+static HcfObjectBase obj = {.getClass = GetMockClass, .destroy = nullptr};
+
+static void RemoveLastChar(const unsigned char *str, unsigned char *dest,
+                           uint32_t destLen) {
+  for (size_t i = 0; i < destLen; i++) {
+    dest[i] = str[i];
+  }
+  return;
 }
 
-static const char *GetMockClass(void)
-{
-    return "Mock";
-}
-
-static HcfObjectBase obj = {
-    .getClass = GetMockClass,
-    .destroy = nullptr
-};
-
-static void RemoveLastChar(const unsigned char *str, unsigned char *dest, uint32_t destLen)
-{
-    for (size_t i = 0; i < destLen; i++) {
-        dest[i] = str[i];
-    }
-    return;
-}
-
-static void EndianSwap(unsigned char *pData, int startIndex, int length)
-{
-    int cnt = length / 2;
-    int start = startIndex;
-    int end  = startIndex + length - 1;
-    unsigned char tmp;
-    for (int i = 0; i < cnt; i++) {
-        tmp = pData[start + i];
-        pData[start + i] = pData[end - i];
-        pData[end - i] = tmp;
-    }
+static void EndianSwap(unsigned char *pData, int startIndex, int length) {
+  int cnt = length / 2;
+  int start = startIndex;
+  int end = startIndex + length - 1;
+  unsigned char tmp;
+  for (int i = 0; i < cnt; i++) {
+    tmp = pData[start + i];
+    pData[start + i] = pData[end - i];
+    pData[end - i] = tmp;
+  }
 }
 
 // 2048 defined the length of byte array
-static void GenerateRsa2048CorrectCommonKeySpec(unsigned char *dataN, HcfRsaCommParamsSpec *returnSpec)
-{
-    RemoveLastChar(CORRECT_N, dataN, RSA_2048_N_BYTE_SIZE);
-    if (!IsBigEndian()) {
-        // the device is not big endian
-        EndianSwap(dataN, 0, RSA_2048_N_BYTE_SIZE);
-    }
-    returnSpec->n.data = dataN;
-    returnSpec->n.len = RSA_2048_N_BYTE_SIZE;
-    returnSpec->base.algName = const_cast<char *>(g_rsaAlgName);
-    returnSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
-    return;
+static void
+GenerateRsa2048CorrectCommonKeySpec(unsigned char *dataN,
+                                    HcfRsaCommParamsSpec *returnSpec) {
+  RemoveLastChar(CORRECT_N, dataN, RSA_2048_N_BYTE_SIZE);
+  if (!IsBigEndian()) {
+    // the device is not big endian
+    EndianSwap(dataN, 0, RSA_2048_N_BYTE_SIZE);
+  }
+  returnSpec->n.data = dataN;
+  returnSpec->n.len = RSA_2048_N_BYTE_SIZE;
+  returnSpec->base.algName = const_cast<char *>(g_rsaAlgName);
+  returnSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
+  return;
 }
 
-static void GenerateRsa2048CorrectKeyPairSpec(unsigned char *dataN, unsigned char *dataE, unsigned char *dataD,
-    HcfRsaKeyPairParamsSpec *returnPairSpec)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
-    RemoveLastChar(CORRECT_E, dataE, RSA_2048_E_BYTE_SIZE);
-    RemoveLastChar(CORRECT_D, dataD, RSA_2048_D_BYTE_SIZE);
-    if (!IsBigEndian()) {
-        // the device is not big endian
-        EndianSwap(dataE, 0, RSA_2048_E_BYTE_SIZE);
-        EndianSwap(dataD, 0, RSA_2048_D_BYTE_SIZE);
-    }
-    returnPairSpec->pk.data = dataE;
-    returnPairSpec->pk.len = RSA_2048_E_BYTE_SIZE;
-    returnPairSpec->sk.data = dataD;
-    returnPairSpec->sk.len = RSA_2048_D_BYTE_SIZE;
-    returnPairSpec->base = rsaCommSpec;
-    returnPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
+static void
+GenerateRsa2048CorrectKeyPairSpec(unsigned char *dataN, unsigned char *dataE,
+                                  unsigned char *dataD,
+                                  HcfRsaKeyPairParamsSpec *returnPairSpec) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+  RemoveLastChar(CORRECT_E, dataE, RSA_2048_E_BYTE_SIZE);
+  RemoveLastChar(CORRECT_D, dataD, RSA_2048_D_BYTE_SIZE);
+  if (!IsBigEndian()) {
+    // the device is not big endian
+    EndianSwap(dataE, 0, RSA_2048_E_BYTE_SIZE);
+    EndianSwap(dataD, 0, RSA_2048_D_BYTE_SIZE);
+  }
+  returnPairSpec->pk.data = dataE;
+  returnPairSpec->pk.len = RSA_2048_E_BYTE_SIZE;
+  returnPairSpec->sk.data = dataD;
+  returnPairSpec->sk.len = RSA_2048_D_BYTE_SIZE;
+  returnPairSpec->base = rsaCommSpec;
+  returnPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
 }
 
 // spec generator spi
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest001, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest001, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    res = spiObj->engineGenerateKeyPairBySpec(nullptr, nullptr, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(spiObj);
+  res = spiObj->engineGenerateKeyPairBySpec(nullptr, nullptr, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest002, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest002, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    res = spiObj->engineGenerateKeyPairBySpec(spiObj, nullptr, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(spiObj);
+  res = spiObj->engineGenerateKeyPairBySpec(spiObj, nullptr, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest003, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest003, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = spiObj->engineGenerateKeyPairBySpec(spiObj, nullptr, &keyPair);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = spiObj->engineGenerateKeyPairBySpec(spiObj, nullptr, &keyPair);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(keyPair, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest004, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.base.base.algName = const_cast<char *>(g_invalidAlgName);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest004, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.base.base.algName = const_cast<char *>(g_invalidAlgName);
 
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = spiObj->engineGenerateKeyPairBySpec(spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &keyPair);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = spiObj->engineGenerateKeyPairBySpec(
+      spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &keyPair);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(keyPair, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest005, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.base.base.specType = HCF_COMMON_PARAMS_SPEC;
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest005, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.base.base.specType = HCF_COMMON_PARAMS_SPEC;
 
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = spiObj->engineGenerateKeyPairBySpec(spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &keyPair);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(keyPair, nullptr);
-    HcfObjDestroy(spiObj);
+  HcfKeyPair *keyPair = nullptr;
+  res = spiObj->engineGenerateKeyPairBySpec(
+      spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &keyPair);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(keyPair, nullptr);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest006, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.base.base.specType = HCF_COMMON_PARAMS_SPEC;
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest006, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.base.base.specType = HCF_COMMON_PARAMS_SPEC;
 
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = spiObj->engineGenerateKeyPairBySpec(reinterpret_cast<HcfAsyKeyGeneratorSpi *>(&obj),
-        reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &keyPair);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(keyPair, nullptr);
-    HcfObjDestroy(spiObj);
+  HcfKeyPair *keyPair = nullptr;
+  res = spiObj->engineGenerateKeyPairBySpec(
+      reinterpret_cast<HcfAsyKeyGeneratorSpi *>(&obj),
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &keyPair);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(keyPair, nullptr);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest007, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest007, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    res = spiObj->engineGeneratePriKeyBySpec(nullptr, nullptr, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(spiObj);
+  res = spiObj->engineGeneratePriKeyBySpec(nullptr, nullptr, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest008, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest008, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    res = spiObj->engineGeneratePriKeyBySpec(spiObj, nullptr, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(spiObj);
+  res = spiObj->engineGeneratePriKeyBySpec(spiObj, nullptr, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest009, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest009, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfPriKey *priKey = nullptr;
-    res = spiObj->engineGeneratePriKeyBySpec(spiObj, nullptr, &priKey);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(priKey, nullptr);
+  HcfPriKey *priKey = nullptr;
+  res = spiObj->engineGeneratePriKeyBySpec(spiObj, nullptr, &priKey);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(priKey, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest010, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.base.base.algName = const_cast<char *>(g_invalidAlgName);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest010, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.base.base.algName = const_cast<char *>(g_invalidAlgName);
 
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfPriKey *priKey = nullptr;
-    res = spiObj->engineGeneratePriKeyBySpec(spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &priKey);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(priKey, nullptr);
+  HcfPriKey *priKey = nullptr;
+  res = spiObj->engineGeneratePriKeyBySpec(
+      spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &priKey);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(priKey, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest011, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.base.base.specType = HCF_COMMON_PARAMS_SPEC;
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest011, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.base.base.specType = HCF_COMMON_PARAMS_SPEC;
 
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfPriKey *priKey = nullptr;
-    res = spiObj->engineGeneratePriKeyBySpec(spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &priKey);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(priKey, nullptr);
-    HcfObjDestroy(spiObj);
+  HcfPriKey *priKey = nullptr;
+  res = spiObj->engineGeneratePriKeyBySpec(
+      spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &priKey);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(priKey, nullptr);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest012, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest012, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfPriKey *priKey = nullptr;
-    res = spiObj->engineGeneratePriKeyBySpec(reinterpret_cast<HcfAsyKeyGeneratorSpi *>(&obj),
-        reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &priKey);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(priKey, nullptr);
-    HcfObjDestroy(spiObj);
+  HcfPriKey *priKey = nullptr;
+  res = spiObj->engineGeneratePriKeyBySpec(
+      reinterpret_cast<HcfAsyKeyGeneratorSpi *>(&obj),
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &priKey);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(priKey, nullptr);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest013, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest013, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    res = spiObj->engineGeneratePubKeyBySpec(nullptr, nullptr, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(spiObj);
+  res = spiObj->engineGeneratePubKeyBySpec(nullptr, nullptr, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest014, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest014, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    res = spiObj->engineGeneratePubKeyBySpec(spiObj, nullptr, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(spiObj);
+  res = spiObj->engineGeneratePubKeyBySpec(spiObj, nullptr, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest015, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest015, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfPubKey *pubKey = nullptr;
-    res = spiObj->engineGeneratePubKeyBySpec(spiObj, nullptr, &pubKey);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(pubKey, nullptr);
+  HcfPubKey *pubKey = nullptr;
+  res = spiObj->engineGeneratePubKeyBySpec(spiObj, nullptr, &pubKey);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(pubKey, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest016, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.base.base.algName = const_cast<char *>(g_invalidAlgName);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest016, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.base.base.algName = const_cast<char *>(g_invalidAlgName);
 
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfPubKey *pubKey = nullptr;
-    res = spiObj->engineGeneratePubKeyBySpec(spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &pubKey);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(pubKey, nullptr);
+  HcfPubKey *pubKey = nullptr;
+  res = spiObj->engineGeneratePubKeyBySpec(
+      spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &pubKey);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(pubKey, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest017, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
-    rsaPairSpec.base.base.specType = HCF_COMMON_PARAMS_SPEC;
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest017, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+  rsaPairSpec.base.base.specType = HCF_COMMON_PARAMS_SPEC;
 
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfPubKey *pubKey = nullptr;
-    res = spiObj->engineGeneratePubKeyBySpec(spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &pubKey);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(pubKey, nullptr);
-    HcfObjDestroy(spiObj);
+  HcfPubKey *pubKey = nullptr;
+  res = spiObj->engineGeneratePubKeyBySpec(
+      spiObj, reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &pubKey);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(pubKey, nullptr);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest018, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest018, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfPubKey *pubKey = nullptr;
-    res = spiObj->engineGeneratePubKeyBySpec(reinterpret_cast<HcfAsyKeyGeneratorSpi *>(&obj),
-        reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &pubKey);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(pubKey, nullptr);
-    HcfObjDestroy(spiObj);
+  HcfPubKey *pubKey = nullptr;
+  res = spiObj->engineGeneratePubKeyBySpec(
+      reinterpret_cast<HcfAsyKeyGeneratorSpi *>(&obj),
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &pubKey);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(pubKey, nullptr);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest019, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest019, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    res = keyPair->pubKey->getAsyKeySpecBigInteger(nullptr, RSA_N_BN, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  res = keyPair->pubKey->getAsyKeySpecBigInteger(nullptr, RSA_N_BN, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest020, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest020, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    res = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, RSA_N_BN, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  res = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, RSA_N_BN,
+                                                 nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest021, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest021, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfBigInteger retN = { .data = nullptr, .len = 0 };
-    res = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, RSA_SK_BN, &retN);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(retN.data, nullptr);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfBigInteger retN = {.data = nullptr, .len = 0};
+  res = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, RSA_SK_BN,
+                                                 &retN);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(retN.data, nullptr);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest022, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest022, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfBigInteger retN = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, RSA_PK_BN, &retN);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(retN.data, nullptr);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfBigInteger retN = {.data = nullptr, .len = 0};
+  res = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, RSA_PK_BN,
+                                                 &retN);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(retN.data, nullptr);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest023, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest023, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfBigInteger retN = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, RSA_PK_BN, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(retN.data, nullptr);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfBigInteger retN = {.data = nullptr, .len = 0};
+  res = keyPair->priKey->getAsyKeySpecBigInteger(keyPair->priKey, RSA_PK_BN,
+                                                 nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(retN.data, nullptr);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest024, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest024, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfBigInteger retN = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->getAsyKeySpecBigInteger(nullptr, RSA_PK_BN, &retN);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(retN.data, nullptr);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfBigInteger retN = {.data = nullptr, .len = 0};
+  res = keyPair->priKey->getAsyKeySpecBigInteger(nullptr, RSA_PK_BN, &retN);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(retN.data, nullptr);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest025, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest025, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfAsyKeyGenerator *generatorEcc = nullptr;
-    res = HcfAsyKeyGeneratorCreate("ECC256", &generatorEcc);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPairEcc = nullptr;
-    res = generatorEcc->generateKeyPair(generatorEcc, nullptr, &keyPairEcc);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPairEcc, nullptr);
+  HcfAsyKeyGenerator *generatorEcc = nullptr;
+  res = HcfAsyKeyGeneratorCreate("ECC256", &generatorEcc);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPairEcc = nullptr;
+  res = generatorEcc->generateKeyPair(generatorEcc, nullptr, &keyPairEcc);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPairEcc, nullptr);
 
-    HcfBigInteger retN = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->getAsyKeySpecBigInteger(keyPairEcc->priKey, RSA_PK_BN, &retN);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(retN.data, nullptr);
+  HcfBigInteger retN = {.data = nullptr, .len = 0};
+  res = keyPair->priKey->getAsyKeySpecBigInteger(keyPairEcc->priKey, RSA_PK_BN,
+                                                 &retN);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(retN.data, nullptr);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(keyPairEcc);
-    HcfObjDestroy(generatorEcc);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(keyPairEcc);
+  HcfObjDestroy(generatorEcc);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest026, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest026, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfAsyKeyGenerator *generatorEcc = nullptr;
-    res = HcfAsyKeyGeneratorCreate("ECC256", &generatorEcc);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPairEcc = nullptr;
-    res = generatorEcc->generateKeyPair(generatorEcc, nullptr, &keyPairEcc);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPairEcc, nullptr);
+  HcfAsyKeyGenerator *generatorEcc = nullptr;
+  res = HcfAsyKeyGeneratorCreate("ECC256", &generatorEcc);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPairEcc = nullptr;
+  res = generatorEcc->generateKeyPair(generatorEcc, nullptr, &keyPairEcc);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPairEcc, nullptr);
 
-
-    HcfBigInteger retN = { .data = nullptr, .len = 0 };
-    res = keyPair->pubKey->getAsyKeySpecBigInteger(keyPairEcc->pubKey, RSA_SK_BN, &retN);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(retN.data, nullptr);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(keyPairEcc);
-    HcfObjDestroy(generatorEcc);
+  HcfBigInteger retN = {.data = nullptr, .len = 0};
+  res = keyPair->pubKey->getAsyKeySpecBigInteger(keyPairEcc->pubKey, RSA_SK_BN,
+                                                 &retN);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(retN.data, nullptr);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(keyPairEcc);
+  HcfObjDestroy(generatorEcc);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest033, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest033, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = spiObj->engineGenerateKeyPair(reinterpret_cast<HcfAsyKeyGeneratorSpi *>(&obj), &keyPair);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = spiObj->engineGenerateKeyPair(
+      reinterpret_cast<HcfAsyKeyGeneratorSpi *>(&obj), &keyPair);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(keyPair, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest034, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest034, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    res = spiObj->engineConvertKey(nullptr, nullptr, nullptr, nullptr, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+  res = spiObj->engineConvertKey(nullptr, nullptr, nullptr, nullptr, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest035, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest035, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = spiObj->engineConvertKey(spiObj, nullptr, nullptr, nullptr, &keyPair);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = spiObj->engineConvertKey(spiObj, nullptr, nullptr, nullptr, &keyPair);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(keyPair, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest036, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest036, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfBlob pubBlob = { .data = nullptr, .len = 0 };
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfBlob pubBlob = {.data = nullptr, .len = 0};
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = spiObj->engineConvertKey(reinterpret_cast<HcfAsyKeyGeneratorSpi *>(&obj),
-        nullptr, &pubBlob, nullptr, &keyPair);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res =
+      spiObj->engineConvertKey(reinterpret_cast<HcfAsyKeyGeneratorSpi *>(&obj),
+                               nullptr, &pubBlob, nullptr, &keyPair);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(keyPair, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest037, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest037, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfBlob pubBlob = { .data = nullptr, .len = 0 };
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfBlob pubBlob = {.data = nullptr, .len = 0};
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = spiObj->engineConvertKey(spiObj, nullptr, &pubBlob, nullptr, &keyPair);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = spiObj->engineConvertKey(spiObj, nullptr, &pubBlob, nullptr, &keyPair);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(keyPair, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest038, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest038, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfBlob pubBlob = { .data = nullptr, .len = OPENSSL_RSA_KEY_SIZE_2048 };
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfBlob pubBlob = {.data = nullptr, .len = OPENSSL_RSA_KEY_SIZE_2048};
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = spiObj->engineConvertKey(spiObj, nullptr, &pubBlob, nullptr, &keyPair);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = spiObj->engineConvertKey(spiObj, nullptr, &pubBlob, nullptr, &keyPair);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(keyPair, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest039, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest039, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfBlob priBlob = { .data = nullptr, .len = 0 };
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfBlob priBlob = {.data = nullptr, .len = 0};
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = spiObj->engineConvertKey(spiObj, nullptr, nullptr, &priBlob, &keyPair);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = spiObj->engineConvertKey(spiObj, nullptr, nullptr, &priBlob, &keyPair);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(keyPair, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest040, TestSize.Level0)
-{
-    HcfAsyKeyGeneratorSpi *spiObj = nullptr;
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_RSA,
-        .bits = OPENSSL_RSA_KEY_SIZE_2048,
-        .primes = 0,
-    };
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest040, TestSize.Level0) {
+  HcfAsyKeyGeneratorSpi *spiObj = nullptr;
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_RSA,
+      .bits = OPENSSL_RSA_KEY_SIZE_2048,
+      .primes = 0,
+  };
 
-    HcfBlob priBlob = { .data = nullptr, .len = OPENSSL_RSA_KEY_SIZE_2048 };
-    HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(spiObj, nullptr);
+  HcfBlob priBlob = {.data = nullptr, .len = OPENSSL_RSA_KEY_SIZE_2048};
+  HcfResult res = HcfAsyKeyGeneratorSpiRsaCreate(&params, &spiObj);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(spiObj, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = spiObj->engineConvertKey(spiObj, nullptr, nullptr, &priBlob, &keyPair);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = spiObj->engineConvertKey(spiObj, nullptr, nullptr, &priBlob, &keyPair);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(keyPair, nullptr);
 
-    HcfObjDestroy(spiObj);
+  HcfObjDestroy(spiObj);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest041, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest041, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    res = keyPair->priKey->base.getEncoded(nullptr, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+  res = keyPair->priKey->base.getEncoded(nullptr, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest, CryptoRsaAsyKeyGeneratorBySpecCovTest042, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaAsyKeyGeneratorBySpecCovTest,
+         CryptoRsaAsyKeyGeneratorBySpecCovTest042, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    res = keyPair->pubKey->base.getEncoded(nullptr, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+  res = keyPair->pubKey->base.getEncoded(nullptr, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
-}
+} // namespace

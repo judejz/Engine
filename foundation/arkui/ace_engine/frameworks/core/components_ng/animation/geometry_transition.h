@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_ANIMATION_GEOMETRY_TRANSITION_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_ANIMATION_GEOMETRY_TRANSITION_H
 
+#include "base/geometry/ng/rect_t.h"
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
-#include "base/geometry/ng/rect_t.h"
 #include "core/components/common/properties/animation_option.h"
 
 namespace OHOS::Ace::NG {
@@ -30,8 +30,8 @@ class GeometryTransition : public AceType {
     DECLARE_ACE_TYPE(GeometryTransition, AceType);
 
 public:
-    explicit GeometryTransition(const std::string& id,
-        bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
+    explicit GeometryTransition(
+        const std::string& id, bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
     ~GeometryTransition() override = default;
 
     bool IsNodeInAndActive(const WeakPtr<FrameNode>& frameNode) const;
@@ -44,7 +44,7 @@ public:
     {
         return id_;
     }
-    
+
     bool GetFollowWithoutTransition() const
     {
         return followWithoutTransition_;

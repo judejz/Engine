@@ -40,7 +40,7 @@ struct AsyncCallbackInfoCancel {
 
 napi_value NapiCancel(napi_env env, napi_callback_info info);
 napi_value NapiCancelAll(napi_env env, napi_callback_info info);
-}  // namespace NotificationNapi
-}  // namespace OHOS
+} // namespace NotificationNapi
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_FRAMEWORKS_JS_NAPI_INCLUDE_CANCEL_H
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_FRAMEWORKS_JS_NAPI_INCLUDE_CANCEL_H

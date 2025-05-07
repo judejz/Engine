@@ -14,6 +14,7 @@
  */
 
 #include "swiper_test_ng.h"
+
 #include "core/components_ng/pattern/swiper/swiper_paint_method.h"
 #include "core/components_ng/pattern/swiper_indicator/dot_indicator/overlength_dot_indicator_paint_method.h"
 namespace OHOS::Ace::NG {
@@ -196,11 +197,11 @@ HWTEST_F(SwiperOverLengthIndicatorModifierTestNg, OverlengthDotIndicatorModifier
 {
     OverlengthDotIndicatorModifier dotIndicatorModifier;
     dotIndicatorModifier.animationEndIndex_ = 1;
-    dotIndicatorModifier.turnPageRate_= 0.f;
+    dotIndicatorModifier.turnPageRate_ = 0.f;
     auto animationEndIndex = dotIndicatorModifier.CalcTargetIndexOnDrag();
     EXPECT_EQ(animationEndIndex, 1);
 
-    dotIndicatorModifier.turnPageRate_= 0.5f;
+    dotIndicatorModifier.turnPageRate_ = 0.5f;
     animationEndIndex = dotIndicatorModifier.CalcTargetIndexOnDrag();
     EXPECT_EQ(animationEndIndex, 1);
 
@@ -325,4 +326,4 @@ HWTEST_F(SwiperOverLengthIndicatorModifierTestNg, OverlengthDotIndicatorModifier
     EXPECT_EQ(dotIndicatorModifier.targetSelectedIndex_, 8);
 }
 
-}
+} // namespace OHOS::Ace::NG

@@ -20,29 +20,29 @@
 #include <sys/mman.h>
 
 #include "include/core/SkRect.h"
+#include "offscreen_render/rs_offscreen_render_thread.h"
 #include "rs_trace.h"
 
 #include "common/rs_common_def.h"
 #include "common/rs_obj_abs_geometry.h"
 #include "drawable/rs_canvas_drawing_render_node_drawable.h"
 #include "drawable/rs_render_node_drawable_adapter.h"
-#include "offscreen_render/rs_offscreen_render_thread.h"
 #include "pipeline/rs_canvas_drawing_render_node.h"
 #include "pipeline/rs_dirty_region_manager.h"
 #include "pipeline/rs_divided_render_util.h"
 #include "pipeline/rs_main_thread.h"
+#include "pipeline/rs_render_engine.h"
 #include "pipeline/rs_uni_render_judgement.h"
 #include "pipeline/rs_uni_render_thread.h"
 #include "pipeline/rs_uni_render_util.h"
 #include "platform/common/rs_log.h"
 #include "render/rs_drawing_filter.h"
 #include "render/rs_skia_filter.h"
-#include "pipeline/rs_render_engine.h"
 
 namespace OHOS {
 namespace Rosen {
 
-const int FAKE_WIDTH = 10; // When the width and height of the node are not set, use the fake width
+const int FAKE_WIDTH = 10;  // When the width and height of the node are not set, use the fake width
 const int FAKE_HEIGHT = 10; // When the width and height of the node are not set, use the fake height
 
 RSUniUICapture::RSUniUICapture(NodeId nodeId, const RSSurfaceCaptureConfig& captureConfig)
@@ -53,8 +53,8 @@ RSUniUICapture::RSUniUICapture(NodeId nodeId, const RSSurfaceCaptureConfig& capt
 
 std::shared_ptr<Media::PixelMap> RSUniUICapture::TakeLocalCapture()
 {
-    if (ROSEN_EQ(captureConfig_.scaleX, 0.f) || ROSEN_EQ(captureConfig_.scaleY, 0.f) ||
-        captureConfig_.scaleX < 0.f || captureConfig_.scaleY < 0.f) {
+    if (ROSEN_EQ(captureConfig_.scaleX, 0.f) || ROSEN_EQ(captureConfig_.scaleY, 0.f) || captureConfig_.scaleX < 0.f ||
+        captureConfig_.scaleY < 0.f) {
         RS_LOGE("RSUniUICapture::TakeLocalCapture: scale is invalid.");
         return nullptr;
     }
@@ -63,8 +63,7 @@ std::shared_ptr<Media::PixelMap> RSUniUICapture::TakeLocalCapture()
         RS_LOGE("RSUniUICapture::TakeLocalCapture node is nullptr return");
         return nullptr;
     }
-    std::shared_ptr<RSUniUICaptureVisitor> visitor =
-        std::make_shared<RSUniUICaptureVisitor>(nodeId_, captureConfig_);
+    std::shared_ptr<RSUniUICaptureVisitor> visitor = std::make_shared<RSUniUICaptureVisitor>(nodeId_, captureConfig_);
     auto recordingCanvas = std::make_shared<ExtendRecordingCanvas>(FAKE_WIDTH, FAKE_HEIGHT, false);
     PostTaskToRSRecord(recordingCanvas, node, visitor);
     auto drawCallList = recordingCanvas->GetDrawCmdList();
@@ -109,8 +108,7 @@ std::shared_ptr<Media::PixelMap> RSUniUICapture::TakeLocalCapture()
     return pixelmap;
 }
 
-bool RSUniUICapture::CopyDataToPixelMap(std::shared_ptr<Drawing::Image> img,
-    std::shared_ptr<Media::PixelMap> pixelmap)
+bool RSUniUICapture::CopyDataToPixelMap(std::shared_ptr<Drawing::Image> img, std::shared_ptr<Media::PixelMap> pixelmap)
 {
     auto size = pixelmap->GetRowBytes() * pixelmap->GetHeight();
     Drawing::ImageInfo info = Drawing::ImageInfo(pixelmap->GetWidth(), pixelmap->GetHeight(),
@@ -152,7 +150,7 @@ bool RSUniUICapture::CopyDataToPixelMap(std::shared_ptr<Drawing::Image> img,
     *static_cast<int32_t*>(fdPtr) = fd;
     pixelmap->SetPixelsAddr(data, fdPtr, size, Media::AllocatorType::SHARE_MEM_ALLOC, nullptr);
 #else
-    auto data = static_cast<uint8_t *>(size);
+    auto data = static_cast<uint8_t*>(size);
     if (data == nullptr) {
         RS_LOGE("RSUniUICapture::CopyDataToPixelMap data is nullptr");
         return false;
@@ -178,8 +176,7 @@ std::shared_ptr<Media::PixelMap> RSUniUICapture::CreatePixelMapByNode(std::share
     return Media::PixelMap::Create(opts);
 }
 
-std::shared_ptr<Drawing::Surface> RSUniUICapture::CreateSurface(
-    const std::shared_ptr<Media::PixelMap>& pixelmap)
+std::shared_ptr<Drawing::Surface> RSUniUICapture::CreateSurface(const std::shared_ptr<Media::PixelMap>& pixelmap)
 {
     if (pixelmap == nullptr) {
         RS_LOGE("RSUniUICapture::CreateSurface: pixelmap == nullptr");
@@ -191,8 +188,8 @@ std::shared_ptr<Drawing::Surface> RSUniUICapture::CreateSurface(
         return nullptr;
     }
 
-    Drawing::ImageInfo info = Drawing::ImageInfo{pixelmap->GetWidth(), pixelmap->GetHeight(),
-        Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL};
+    Drawing::ImageInfo info = Drawing::ImageInfo { pixelmap->GetWidth(), pixelmap->GetHeight(),
+        Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
     if (!isUniRender_) {
         return Drawing::Surface::MakeRasterDirect(info, address, pixelmap->GetRowBytes());
     }
@@ -215,8 +212,7 @@ std::shared_ptr<Drawing::Surface> RSUniUICapture::CreateSurface(
     return surface;
 }
 
-RSUniUICapture::RSUniUICaptureVisitor::RSUniUICaptureVisitor(NodeId nodeId,
-    const RSSurfaceCaptureConfig& captureConfig)
+RSUniUICapture::RSUniUICaptureVisitor::RSUniUICaptureVisitor(NodeId nodeId, const RSSurfaceCaptureConfig& captureConfig)
     : nodeId_(nodeId), captureConfig_(captureConfig)
 {
     isUniRender_ = RSUniRenderJudgement::IsUniRender();
@@ -386,9 +382,8 @@ void RSUniUICapture::RSUniUICaptureVisitor::ProcessSurfaceRenderNodeWithUni(RSSu
     }
     auto& geoPtr = (node.GetRenderProperties().GetBoundsGeometry());
     if (geoPtr == nullptr) {
-        RS_LOGI(
-            "RSUniUICaptureVisitor::ProcessSurfaceRenderNode node:%{public}" PRIu64 ", get geoPtr failed",
-                node.GetId());
+        RS_LOGI("RSUniUICaptureVisitor::ProcessSurfaceRenderNode node:%{public}" PRIu64 ", get geoPtr failed",
+            node.GetId());
         return;
     }
     Drawing::AutoCanvasRestore acr(*canvas_, true);
@@ -424,8 +419,7 @@ void RSUniUICapture::RSUniUICaptureVisitor::ProcessSurfaceViewWithUni(RSSurfaceR
         RSPropertiesPainter::DrawOutline(property, *canvas_);
     }
     if (isSelfDrawingSurface && !property.GetCornerRadius().IsZero()) {
-        canvas_->ClipRoundRect(RSPropertiesPainter::RRect2DrawingRRect(absClipRRect),
-            Drawing::ClipOp::INTERSECT, true);
+        canvas_->ClipRoundRect(RSPropertiesPainter::RRect2DrawingRRect(absClipRRect), Drawing::ClipOp::INTERSECT, true);
     } else {
         canvas_->ClipRect(Drawing::Rect(0, 0, boundsWidth, boundsHeight), Drawing::ClipOp::INTERSECT, false);
     }

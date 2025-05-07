@@ -15,9 +15,9 @@
 
 #include "gtest/gtest.h"
 
-#include "ui/rs_frame_rate_policy.h"
-#include "transaction/rs_hgm_config_data.h"
 #include "modifier/rs_modifier_type.h"
+#include "transaction/rs_hgm_config_data.h"
+#include "ui/rs_frame_rate_policy.h"
 
 using namespace testing;
 using namespace testing::ext;

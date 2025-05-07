@@ -29,28 +29,29 @@
 namespace DistributedDB {
 class InterceptedDataImpl : public InterceptedData {
 public:
-    InterceptedDataImpl(std::vector<SingleVerKvEntry *> dataItems, const std::function<int(const Value&)> &checkSchema);
-    virtual ~InterceptedDataImpl();
-    DISABLE_COPY_ASSIGN_MOVE(InterceptedDataImpl);
+  InterceptedDataImpl(std::vector<SingleVerKvEntry *> dataItems,
+                      const std::function<int(const Value &)> &checkSchema);
+  virtual ~InterceptedDataImpl();
+  DISABLE_COPY_ASSIGN_MOVE(InterceptedDataImpl);
 
-    std::vector<KVEntry> GetEntries() override;
-    DBStatus ModifyKey(size_t index, const Key &newKey) override;
-    DBStatus ModifyValue(size_t index, const Value &newValue) override;
+  std::vector<KVEntry> GetEntries() override;
+  DBStatus ModifyKey(size_t index, const Key &newKey) override;
+  DBStatus ModifyValue(size_t index, const Value &newValue) override;
 
-    bool IsError() const;
+  bool IsError() const;
 
 private:
-    bool CheckIndex(size_t index);
-    void GetKvEntries();
+  bool CheckIndex(size_t index);
+  void GetKvEntries();
 
-    bool kvEntriesReady_;
-    bool isError_;
-    size_t totalLength_;
-    size_t maxPacketSize_;
-    std::function<int(const Value &)> checkSchema_;
-    std::vector<SingleVerKvEntry *> dataItems_;
-    std::vector<KVEntry> kvEntries_;
-    std::vector<size_t> indexes_;
+  bool kvEntriesReady_;
+  bool isError_;
+  size_t totalLength_;
+  size_t maxPacketSize_;
+  std::function<int(const Value &)> checkSchema_;
+  std::vector<SingleVerKvEntry *> dataItems_;
+  std::vector<KVEntry> kvEntries_;
+  std::vector<size_t> indexes_;
 };
 } // namespace DistributedDB
 #endif // INTERCEPTED_DATA_IMPL_H

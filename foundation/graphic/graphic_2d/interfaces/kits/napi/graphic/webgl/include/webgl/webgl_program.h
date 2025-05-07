@@ -56,6 +56,7 @@ public:
     ~WebGLProgram();
     bool AttachShader(uint32_t index, uint32_t shaderId);
     bool DetachShader(uint32_t index, uint32_t shaderId);
+
 private:
     GLuint attachedShader_[2] = { 0 }; // 2 is default attachShader type : Vertex shader and Fragment shader.
     uint32_t programId_;

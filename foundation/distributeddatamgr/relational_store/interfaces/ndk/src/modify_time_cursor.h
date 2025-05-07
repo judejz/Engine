@@ -15,37 +15,36 @@
 
 #ifndef RELATIONAL_MODIFY_TIME_CURSOR_H
 #define RELATIONAL_MODIFY_TIME_CURSOR_H
-#include "relational_cursor.h"
 #include "rdb_store.h"
+#include "relational_cursor.h"
 #include "result_set.h"
 namespace OHOS::RdbNdk {
 class ModifyTimeCursor : public RelationalCursor {
 public:
-    using ResultSet = OHOS::NativeRdb::ResultSet;
-    using ModifyTime = OHOS::NativeRdb::RdbStore::ModifyTime;
-    using PRIKey = OHOS::NativeRdb::RdbStore::PRIKey;
-    explicit ModifyTimeCursor(ModifyTime &&modifyTime);
-    ~ModifyTimeCursor() override = default;
+  using ResultSet = OHOS::NativeRdb::ResultSet;
+  using ModifyTime = OHOS::NativeRdb::RdbStore::ModifyTime;
+  using PRIKey = OHOS::NativeRdb::RdbStore::PRIKey;
+  explicit ModifyTimeCursor(ModifyTime &&modifyTime);
+  ~ModifyTimeCursor() override = default;
 
 protected:
-    int GetSize(int32_t columnIndex, size_t *size) override;
-    int GetText(int32_t columnIndex, char *value, int length) override;
-    int GetInt64(int32_t columnIndex, int64_t *value) override;
-    int GetReal(int32_t columnIndex, double *value) override;
+  int GetSize(int32_t columnIndex, size_t *size) override;
+  int GetText(int32_t columnIndex, char *value, int length) override;
+  int GetInt64(int32_t columnIndex, int64_t *value) override;
+  int GetReal(int32_t columnIndex, double *value) override;
 
 private:
-    inline PRIKey ConvertPRIKey()
-    {
-        std::vector<uint8_t> hash;
-        std::shared_ptr<ResultSet> result = modifyTime_;
-        if (result == nullptr) {
-            return PRIKey();
-        }
-        result->GetBlob(0, hash);
-        return modifyTime_.GetOriginKey(hash);
+  inline PRIKey ConvertPRIKey() {
+    std::vector<uint8_t> hash;
+    std::shared_ptr<ResultSet> result = modifyTime_;
+    if (result == nullptr) {
+      return PRIKey();
     }
+    result->GetBlob(0, hash);
+    return modifyTime_.GetOriginKey(hash);
+  }
 
-    ModifyTime modifyTime_;
+  ModifyTime modifyTime_;
 };
 } // namespace OHOS::RdbNdk
 #endif // RELATIONAL_MODIFY_TIME_CURSOR_H

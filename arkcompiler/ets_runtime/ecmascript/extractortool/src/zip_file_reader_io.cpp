@@ -17,36 +17,35 @@
 
 #include <cstdlib>
 
-
 namespace panda {
 namespace ecmascript {
-std::string ZipFileReaderIo::ReadBuffer(size_t startPos, size_t bufferSize)
-{
-    std::string result;
-    if (fd_ < 0 || startPos + bufferSize > fileLen_) {
-        return result;
-    }
-
-    result.resize(bufferSize);
-    if (!ReadBuffer(reinterpret_cast<uint8_t*>(result.data()), startPos, bufferSize)) {
-        result.clear();
-    }
-
+std::string ZipFileReaderIo::ReadBuffer(size_t startPos, size_t bufferSize) {
+  std::string result;
+  if (fd_ < 0 || startPos + bufferSize > fileLen_) {
     return result;
+  }
+
+  result.resize(bufferSize);
+  if (!ReadBuffer(reinterpret_cast<uint8_t *>(result.data()), startPos,
+                  bufferSize)) {
+    result.clear();
+  }
+
+  return result;
 }
 
-bool ZipFileReaderIo::ReadBuffer(uint8_t *dst, size_t startPos, size_t bufferSize)
-{
-    if (dst == nullptr || fd_ < 0 || startPos + bufferSize > fileLen_) {
-        return false;
-    }
+bool ZipFileReaderIo::ReadBuffer(uint8_t *dst, size_t startPos,
+                                 size_t bufferSize) {
+  if (dst == nullptr || fd_ < 0 || startPos + bufferSize > fileLen_) {
+    return false;
+  }
 
-    auto const readCount = pread(fd_, dst, bufferSize, startPos);
-    if (readCount < 0 || static_cast<size_t>(readCount) < bufferSize) {
-        return false;
-    }
+  auto const readCount = pread(fd_, dst, bufferSize, startPos);
+  if (readCount < 0 || static_cast<size_t>(readCount) < bufferSize) {
+    return false;
+  }
 
-    return true;
+  return true;
 }
-}
-}
+} // namespace ecmascript
+} // namespace panda

@@ -32,9 +32,7 @@ static void MarkBlocksRec(Marker mrk, BasicBlock *block)
     }
 }
 
-Graph::~Graph()
-{
-}
+Graph::~Graph() {}
 
 void Graph::RemoveUnreachableBlocks()
 {

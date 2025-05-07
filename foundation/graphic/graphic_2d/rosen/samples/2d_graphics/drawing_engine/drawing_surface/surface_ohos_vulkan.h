@@ -17,12 +17,14 @@
 #define SURFACE_OHOS_VULKAN_H
 
 #include <vulkan_window.h>
-#include "surface.h"
-#include "window.h"
-#include "surface_ohos.h"
-#include "surface_frame_ohos_vulkan.h"
-#include "rs_surface_ohos_vulkan.h"
+
 #include "native_buffer_utils.h"
+#include "rs_surface_ohos_vulkan.h"
+#include "surface.h"
+#include "surface_frame_ohos_vulkan.h"
+#include "surface_ohos.h"
+#include "window.h"
+
 #include "platform/common/rs_system_properties.h"
 
 namespace OHOS {
@@ -42,17 +44,18 @@ public:
     bool FlushFrame(std::unique_ptr<SurfaceFrame>& frame) override;
     bool NativeFlushFrame(std::unique_ptr<SurfaceFrame>& frame) override;
     SkCanvas* GetSkCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
-    int32_t RequestNativeWindowBuffer(NativeWindowBuffer** nativeWindowBuffer,
-        int32_t width, int32_t height, int& fenceFd);
+    int32_t RequestNativeWindowBuffer(
+        NativeWindowBuffer** nativeWindowBuffer, int32_t width, int32_t height, int& fenceFd);
 
     void CreateVkSemaphore(
         VkSemaphore* semaphore, RsVulkanContext& vkContext, NativeBufferUtils::NativeSurfaceInfo& nativeSurface);
     Drawing::Canvas* GetCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
+
 private:
     void SetNativeWindowInfo(int32_t width, int32_t height);
     std::unique_ptr<SurfaceFrameOhosVulkan> frame_;
-    struct NativeWindow *mNativeWindow_ = nullptr;
-    vulkan::VulkanWindow *mVulkanWindow_ = nullptr;
+    struct NativeWindow* mNativeWindow_ = nullptr;
+    vulkan::VulkanWindow* mVulkanWindow_ = nullptr;
     std::list<NativeWindowBuffer*> surfaceList_;
     std::unordered_map<NativeWindowBuffer*, NativeBufferUtils::NativeSurfaceInfo> surfaceMap_;
     std::shared_ptr<Drawing::GPUContext> drContext_;

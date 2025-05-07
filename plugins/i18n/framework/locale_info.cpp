@@ -13,13 +13,14 @@
  * limitations under the License.
  */
 
+#include "locale_info.h"
+
 #include "algorithm"
 #include "locale_config.h"
 #include "map"
 #include "memory"
 #include "ohos/init_data.h"
 #include "set"
-#include "locale_info.h"
 
 namespace OHOS {
 namespace Global {
@@ -30,7 +31,7 @@ std::set<std::string> LocaleInfo::allValidLocales = GetValidLocales();
 std::set<std::string> LocaleInfo::GetValidLocales()
 {
     int32_t validCount = 1;
-    const Locale *validLocales = Locale::getAvailableLocales(validCount);
+    const Locale* validLocales = Locale::getAvailableLocales(validCount);
     std::set<std::string> allValidLocales;
     for (int i = 0; i < validCount; i++) {
         allValidLocales.insert(validLocales[i].getLanguage());
@@ -53,7 +54,7 @@ void LocaleInfo::ResetFinalLocaleStatus()
     configs = {};
 }
 
-void LocaleInfo::InitLocaleInfo(const std::string &localeTag, std::map<std::string, std::string> &configMap)
+void LocaleInfo::InitLocaleInfo(const std::string& localeTag, std::map<std::string, std::string>& configMap)
 {
     UErrorCode status = U_ZERO_ERROR;
     configs = configMap;
@@ -78,20 +79,20 @@ void LocaleInfo::InitLocaleInfo(const std::string &localeTag, std::map<std::stri
     }
 }
 
-LocaleInfo::LocaleInfo(const std::string &localeTag)
+LocaleInfo::LocaleInfo(const std::string& localeTag)
 {
     std::map<std::string, std::string> configMap;
     InitLocaleInfo(localeTag, configMap);
 }
 
-LocaleInfo::LocaleInfo(const std::string &localeTag, std::map<std::string, std::string> &configMap)
+LocaleInfo::LocaleInfo(const std::string& localeTag, std::map<std::string, std::string>& configMap)
 {
     InitLocaleInfo(localeTag, configMap);
 }
 
 LocaleInfo::~LocaleInfo() {}
 
-void LocaleInfo::ComputeFinalLocaleTag(const std::string &localeTag)
+void LocaleInfo::ComputeFinalLocaleTag(const std::string& localeTag)
 {
     if (localeTag.find("-u-") == std::string::npos) {
         finalLocaleTag = localeTag;
@@ -131,7 +132,7 @@ void LocaleInfo::ComputeFinalLocaleTag(const std::string &localeTag)
     }
 }
 
-void LocaleInfo::ParseLocaleTag(const std::string &localeTag)
+void LocaleInfo::ParseLocaleTag(const std::string& localeTag)
 {
     std::string flag = "-";
     if (localeTag.find(hourCycleTag) != std::string::npos) {

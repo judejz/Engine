@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualRemoteControl : public VirtualDevice {
 public:
-    VirtualRemoteControl();
-    DISALLOW_COPY_AND_MOVE(VirtualRemoteControl);
-    ~VirtualRemoteControl() = default;
+  VirtualRemoteControl();
+  DISALLOW_COPY_AND_MOVE(VirtualRemoteControl);
+  ~VirtualRemoteControl() = default;
 };
 } // namespace MMI
 } // namespace OHOS

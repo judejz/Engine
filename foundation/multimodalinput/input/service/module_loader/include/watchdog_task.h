@@ -21,17 +21,17 @@
 namespace OHOS {
 namespace MMI {
 class WatchdogTask {
-    DECLARE_DELAYED_SINGLETON(WatchdogTask);
+  DECLARE_DELAYED_SINGLETON(WatchdogTask);
 
 public:
-    DISALLOW_COPY_AND_MOVE(WatchdogTask);
-    bool IsNumberic(const std::string &str);
-    bool IsProcessDebug(int32_t pid);
-    std::string GetSelfProcName();
-    std::string GetFirstLine(const std::string& path);
-    std::string GetProcessNameFromProcCmdline(int32_t pid);
-    std::string GetBlockDescription(uint64_t interval);
-    void SendEvent(const std::string &msg, const std::string &eventName);
+  DISALLOW_COPY_AND_MOVE(WatchdogTask);
+  bool IsNumberic(const std::string &str);
+  bool IsProcessDebug(int32_t pid);
+  std::string GetSelfProcName();
+  std::string GetFirstLine(const std::string &path);
+  std::string GetProcessNameFromProcCmdline(int32_t pid);
+  std::string GetBlockDescription(uint64_t interval);
+  void SendEvent(const std::string &msg, const std::string &eventName);
 };
 #define WATCHDOG_TASK ::OHOS::DelayedSingleton<WatchdogTask>::GetInstance()
 } // namespace MMI

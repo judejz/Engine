@@ -17,18 +17,17 @@
 #define MOCK_MOCK_SURFACE_H
 
 #include <atomic>
+#include <ibuffer_producer.h>
 #include <map>
 #include <string>
-
 #include <surface.h>
-#include <ibuffer_producer.h>
 
 namespace OHOS {
 class MockSurface : public Surface {
 public:
     MockSurface() {};
 
-    GSError GetProducerInitInfo(ProducerInitInfo &info) override
+    GSError GetProducerInitInfo(ProducerInitInfo& info) override
     {
         return GSERROR_NOT_SUPPORT;
     }
@@ -43,14 +42,13 @@ public:
         return nullptr;
     }
 
-    GSError RequestBuffer(sptr<SurfaceBuffer>& buffer,
-                          int32_t &fence, BufferRequestConfig &config) override
+    GSError RequestBuffer(sptr<SurfaceBuffer>& buffer, int32_t& fence, BufferRequestConfig& config) override
     {
         return GSERROR_NOT_SUPPORT;
     }
 
-    GSError RequestBuffers(std::vector<sptr<SurfaceBuffer>> &buffers,
-        std::vector<sptr<SyncFence>> &fences, BufferRequestConfig &config)
+    GSError RequestBuffers(
+        std::vector<sptr<SurfaceBuffer>>& buffers, std::vector<sptr<SyncFence>>& fences, BufferRequestConfig& config)
     {
         return GSERROR_NOT_SUPPORT;
     }
@@ -60,14 +58,12 @@ public:
         return GSERROR_NOT_SUPPORT;
     }
 
-    GSError FlushBuffer(sptr<SurfaceBuffer>& buffer,
-                        int32_t fence, BufferFlushConfig &config) override
+    GSError FlushBuffer(sptr<SurfaceBuffer>& buffer, int32_t fence, BufferFlushConfig& config) override
     {
         return GSERROR_NOT_SUPPORT;
     }
 
-    GSError AcquireBuffer(sptr<SurfaceBuffer>& buffer, int32_t &fence,
-                          int64_t &timestamp, Rect &damage) override
+    GSError AcquireBuffer(sptr<SurfaceBuffer>& buffer, int32_t& fence, int64_t& timestamp, Rect& damage) override
     {
         return GSERROR_NOT_SUPPORT;
     }
@@ -76,35 +72,33 @@ public:
         return GSERROR_NOT_SUPPORT;
     }
 
-    GSError RequestBuffer(sptr<SurfaceBuffer>& buffer,
-                          sptr<SyncFence>& fence, BufferRequestConfig &config) override
+    GSError RequestBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, BufferRequestConfig& config) override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError FlushBuffer(sptr<SurfaceBuffer>& buffer,
-                        const sptr<SyncFence>& fence, BufferFlushConfig &config) override
-    {
-        return GSERROR_NOT_SUPPORT;
-    }
-
-    GSError FlushBuffers(const std::vector<sptr<SurfaceBuffer>> &buffers,
-        const std::vector<sptr<SyncFence>> &fences, const std::vector<BufferFlushConfigWithDamages> &configs) override
+    GSError FlushBuffer(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence, BufferFlushConfig& config) override
     {
         return GSERROR_NOT_SUPPORT;
     }
 
-    GSError GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer,
-                                  sptr<SyncFence>& fence, float matrix[16], bool isUseNewMatrix = false) override
+    GSError FlushBuffers(const std::vector<sptr<SurfaceBuffer>>& buffers, const std::vector<sptr<SyncFence>>& fences,
+        const std::vector<BufferFlushConfigWithDamages>& configs) override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError FlushBuffer(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence,
-                        BufferFlushConfigWithDamages &config) override
+
+    GSError GetLastFlushedBuffer(
+        sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16], bool isUseNewMatrix = false) override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError AcquireBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence,
-                          int64_t &timestamp, Rect &damage) override
+    GSError FlushBuffer(
+        sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence, BufferFlushConfigWithDamages& config) override
+    {
+        return GSERROR_NOT_SUPPORT;
+    }
+    GSError AcquireBuffer(
+        sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, int64_t& timestamp, Rect& damage) override
     {
         return GSERROR_NOT_SUPPORT;
     }
@@ -173,11 +167,11 @@ public:
         return -1;
     }
 
-    GSError SetUserData(const std::string &key, const std::string &val) override
+    GSError SetUserData(const std::string& key, const std::string& val) override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    std::string GetUserData(const std::string &key) override
+    std::string GetUserData(const std::string& key) override
     {
         return "";
     }
@@ -186,7 +180,7 @@ public:
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError RegisterConsumerListener(IBufferConsumerListenerClazz *listener) override
+    GSError RegisterConsumerListener(IBufferConsumerListenerClazz* listener) override
     {
         return GSERROR_NOT_SUPPORT;
     }
@@ -207,7 +201,7 @@ public:
         return GSERROR_NOT_SUPPORT;
     }
 
-    void Dump(std::string &result) const override {};
+    void Dump(std::string& result) const override {};
 
     // Call carefully. This interface will empty all caches of the current process
     GSError CleanCache(bool cleanAll = false) override
@@ -228,7 +222,7 @@ public:
         return GraphicTransformType::GRAPHIC_ROTATE_NONE;
     }
 
-    GSError IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo> &infos, std::vector<bool> &supporteds) override
+    GSError IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo>& infos, std::vector<bool>& supporteds) override
     {
         return GSERROR_NOT_SUPPORT;
     }
@@ -237,7 +231,7 @@ public:
     {
         return GSERROR_NOT_SUPPORT;
     }
-    
+
     GSError Disconnect() override
     {
         return GSERROR_NOT_SUPPORT;
@@ -246,32 +240,31 @@ public:
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError GetScalingMode(uint32_t sequence, ScalingMode &scalingMode) override
+    GSError GetScalingMode(uint32_t sequence, ScalingMode& scalingMode) override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError SetMetaData(uint32_t sequence, const std::vector<GraphicHDRMetaData> &metaData) override
+    GSError SetMetaData(uint32_t sequence, const std::vector<GraphicHDRMetaData>& metaData) override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key, const std::vector<uint8_t> &metaData) override
+    GSError SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key, const std::vector<uint8_t>& metaData) override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError QueryMetaDataType(uint32_t sequence, HDRMetaDataType &type) const override
+    GSError QueryMetaDataType(uint32_t sequence, HDRMetaDataType& type) const override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData> &metaData) const override
+    GSError GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData>& metaData) const override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey &key,
-                           std::vector<uint8_t> &metaData) const override
+    GSError GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey& key, std::vector<uint8_t>& metaData) const override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError SetTunnelHandle(const GraphicExtDataHandle *handle) override
+    GSError SetTunnelHandle(const GraphicExtDataHandle* handle) override
     {
         return GSERROR_NOT_SUPPORT;
     }
@@ -279,11 +272,11 @@ public:
     {
         return nullptr;
     }
-    GSError SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp &timestamp) override
+    GSError SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp& timestamp) override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t &time) const override
+    GSError GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t& time) const override
     {
         return GSERROR_NOT_SUPPORT;
     }
@@ -331,11 +324,11 @@ public:
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError RegisterUserDataChangeListener(const std::string &funcName, OnUserDataChangeFunc func) override
+    GSError RegisterUserDataChangeListener(const std::string& funcName, OnUserDataChangeFunc func) override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    GSError UnRegisterUserDataChangeListener(const std::string &funcName) override
+    GSError UnRegisterUserDataChangeListener(const std::string& funcName) override
     {
         return GSERROR_NOT_SUPPORT;
     }
@@ -381,12 +374,12 @@ public:
         return GSERROR_NOT_SUPPORT;
     }
 
-    OHSurfaceSource GetSurfaceSourceType() const  override
+    OHSurfaceSource GetSurfaceSourceType() const override
     {
         return OH_SURFACE_SOURCE_DEFAULT;
     }
 
-    GSError SetSurfaceAppFrameworkType(std::string appFrameworkType)  override
+    GSError SetSurfaceAppFrameworkType(std::string appFrameworkType) override
     {
         return GSERROR_NOT_SUPPORT;
     }
@@ -398,7 +391,7 @@ public:
 
     void SetBufferHold(bool hold) override {}
 
-    GSError SetScalingMode(ScalingMode scalingMode)  override
+    GSError SetScalingMode(ScalingMode scalingMode) override
     {
         return GSERROR_NOT_SUPPORT;
     }
@@ -407,27 +400,28 @@ public:
     {
         return nullptr;
     }
-    
+
     GSError SetHdrWhitePointBrightness(float brightness) override
     {
         return GSERROR_NOT_SUPPORT;
     }
-    
+
     GSError SetSdrWhitePointBrightness(float brightness) override
     {
         return GSERROR_NOT_SUPPORT;
     }
 
-    GSError AcquireLastFlushedBuffer(sptr<SurfaceBuffer> &buffer, sptr<SyncFence> &fence,
-        float matrix[16], uint32_t matrixSize, bool isUseNewMatrix) override
+    GSError AcquireLastFlushedBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16],
+        uint32_t matrixSize, bool isUseNewMatrix) override
     {
         return GSERROR_NOT_SUPPORT;
     }
 
-    GSError ReleaseLastFlushedBuffer(sptr<SurfaceBuffer> buffer)  override
+    GSError ReleaseLastFlushedBuffer(sptr<SurfaceBuffer> buffer) override
     {
         return GSERROR_NOT_SUPPORT;
     }
+
 private:
     uint64_t queueId_ = 0;
     int32_t instanceId_ = -1;

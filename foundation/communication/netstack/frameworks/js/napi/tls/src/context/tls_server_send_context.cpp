@@ -28,75 +28,86 @@ namespace OHOS {
 namespace NetStack {
 namespace TlsSocketServer {
 namespace {
-constexpr std::string_view PARSE_ERROR = "options is not type of TLSServerSendOptions";
+constexpr std::string_view PARSE_ERROR =
+    "options is not type of TLSServerSendOptions";
 } // namespace
 
-TLSServerSendContext::TLSServerSendContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TLSServerSendContext::TLSServerSendContext(napi_env env, EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void TLSServerSendContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
+void TLSServerSendContext::ParseParams(napi_value *params, size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
+  if (NapiUtils::GetValueType(GetEnv(), params[TlsSocket::ARG_INDEX_0]) ==
+      napi_string) {
+    m_sendData = NapiUtils::GetStringFromValueUtf8(
+        GetEnv(), params[TlsSocket::ARG_INDEX_0]);
+    if (m_sendData.empty()) {
+      NETSTACK_LOGE("string data is empty");
+      if (paramsCount == TlsSocket::PARAM_OPTIONS_AND_CALLBACK &&
+          SetCallback(params[1]) != napi_ok) {
+        NETSTACK_LOGE("failed to set callback");
+      }
+      return;
     }
-    if (NapiUtils::GetValueType(GetEnv(), params[TlsSocket::ARG_INDEX_0]) == napi_string) {
-        m_sendData = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[TlsSocket::ARG_INDEX_0]);
-        if (m_sendData.empty()) {
-            NETSTACK_LOGE("string data is empty");
-            if (paramsCount == TlsSocket::PARAM_OPTIONS_AND_CALLBACK && SetCallback(params[1]) != napi_ok) {
-                NETSTACK_LOGE("failed to set callback");
-            }
-            return;
-        }
-    }
+  }
 
-    if (NapiUtils::ValueIsArrayBuffer(GetEnv(), params[TlsSocket::ARG_INDEX_0])) {
-        size_t length = 0;
-        void *data = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), params[TlsSocket::ARG_INDEX_0], &length);
-        if (data == nullptr || length == 0) {
-            NETSTACK_LOGE("arraybuffer data is empty");
-            if (paramsCount == TlsSocket::PARAM_OPTIONS_AND_CALLBACK && SetCallback(params[1]) != napi_ok) {
-                NETSTACK_LOGE("failed to set callback");
-            }
-            return;
-        }
-        m_sendData.append(reinterpret_cast<char *>(data), length);
+  if (NapiUtils::ValueIsArrayBuffer(GetEnv(), params[TlsSocket::ARG_INDEX_0])) {
+    size_t length = 0;
+    void *data = NapiUtils::GetInfoFromArrayBufferValue(
+        GetEnv(), params[TlsSocket::ARG_INDEX_0], &length);
+    if (data == nullptr || length == 0) {
+      NETSTACK_LOGE("arraybuffer data is empty");
+      if (paramsCount == TlsSocket::PARAM_OPTIONS_AND_CALLBACK &&
+          SetCallback(params[1]) != napi_ok) {
+        NETSTACK_LOGE("failed to set callback");
+      }
+      return;
     }
+    m_sendData.append(reinterpret_cast<char *>(data), length);
+  }
 
-    if (paramsCount == TlsSocket::PARAM_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[TlsSocket::ARG_INDEX_1]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
+  if (paramsCount == TlsSocket::PARAM_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[TlsSocket::ARG_INDEX_1]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-bool TLSServerSendContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == TlsSocket::PARAM_JUST_OPTIONS) {
-        if (NapiUtils::GetValueType(GetEnv(), params[TlsSocket::ARG_INDEX_0]) != napi_string &&
-            !NapiUtils::ValueIsArrayBuffer(GetEnv(), params[TlsSocket::ARG_INDEX_0])) {
-            NETSTACK_LOGE("first param is not string or arraybuffer");
-            SetNeedThrowException(true);
-            SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
-            return false;
-        }
-        return true;
+bool TLSServerSendContext::CheckParamsType(napi_value *params,
+                                           size_t paramsCount) {
+  if (paramsCount == TlsSocket::PARAM_JUST_OPTIONS) {
+    if (NapiUtils::GetValueType(GetEnv(), params[TlsSocket::ARG_INDEX_0]) !=
+            napi_string &&
+        !NapiUtils::ValueIsArrayBuffer(GetEnv(),
+                                       params[TlsSocket::ARG_INDEX_0])) {
+      NETSTACK_LOGE("first param is not string or arraybuffer");
+      SetNeedThrowException(true);
+      SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
+      return false;
     }
+    return true;
+  }
 
-    if (paramsCount == TlsSocket::PARAM_OPTIONS_AND_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[TlsSocket::ARG_INDEX_0]) != napi_string &&
-            !NapiUtils::ValueIsArrayBuffer(GetEnv(), params[TlsSocket::ARG_INDEX_0])) {
-            NETSTACK_LOGE("first param is not string or arraybuffer");
-            SetNeedThrowException(true);
-            SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
-            return false;
-        }
-        if (NapiUtils::GetValueType(GetEnv(), params[TlsSocket::ARG_INDEX_1]) != napi_function) {
-            NETSTACK_LOGE("second param is not function");
-            return false;
-        }
-        return true;
+  if (paramsCount == TlsSocket::PARAM_OPTIONS_AND_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[TlsSocket::ARG_INDEX_0]) !=
+            napi_string &&
+        !NapiUtils::ValueIsArrayBuffer(GetEnv(),
+                                       params[TlsSocket::ARG_INDEX_0])) {
+      NETSTACK_LOGE("first param is not string or arraybuffer");
+      SetNeedThrowException(true);
+      SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
+      return false;
     }
-    return false;
+    if (NapiUtils::GetValueType(GetEnv(), params[TlsSocket::ARG_INDEX_1]) !=
+        napi_function) {
+      NETSTACK_LOGE("second param is not function");
+      return false;
+    }
+    return true;
+  }
+  return false;
 }
 } // namespace TlsSocketServer
 } // namespace NetStack

@@ -19,9 +19,8 @@
 #include "accesstoken_kit.h"
 
 #define private public
-#include "net_proxy_adapter_impl.h"
-
 #include "net_conn_client.h"
+#include "net_proxy_adapter_impl.h"
 #include "token_setproc.h"
 
 using namespace testing;
@@ -35,33 +34,33 @@ namespace OHOS::EventFwk {
 namespace {
 bool g_subscribeCommonEventRet = true;
 bool g_unSubscribeCommonEventRet = true;
-}
-bool CommonEventManager::SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber> &subscriber)
+} // namespace
+bool CommonEventManager::SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber)
 {
     return g_subscribeCommonEventRet;
 }
 
-bool CommonEventManager::UnSubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber> &subscriber)
+bool CommonEventManager::UnSubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber)
 {
     return g_unSubscribeCommonEventRet;
 }
-}
+} // namespace OHOS::EventFwk
 
 namespace OHOS::NetManagerStandard {
 class NetConnClientMock : public NetConnClient {
 public:
-    MOCK_METHOD1(GetGlobalHttpProxy, int32_t(HttpProxy &));
-    MOCK_METHOD1(GetDefaultHttpProxy, int32_t(HttpProxy &));
+    MOCK_METHOD1(GetGlobalHttpProxy, int32_t(HttpProxy&));
+    MOCK_METHOD1(GetDefaultHttpProxy, int32_t(HttpProxy&));
 };
-NetConnClientMock *g_mock = nullptr;
-NetConnClient &NetConnClient::GetInstance()
+NetConnClientMock* g_mock = nullptr;
+NetConnClient& NetConnClient::GetInstance()
 {
     if (!g_mock) {
         g_mock = new NetConnClientMock();
     }
     return *g_mock;
 }
-}
+} // namespace OHOS::NetManagerStandard
 
 namespace OHOS::NWeb {
 namespace {
@@ -110,34 +109,34 @@ PermissionDef testInternetPermDef = {
 };
 
 PermissionStateFull testState = {
-    .grantFlags = {2},
-    .grantStatus = {PermissionState::PERMISSION_GRANTED},
+    .grantFlags = { 2 },
+    .grantStatus = { PermissionState::PERMISSION_GRANTED },
     .isGeneral = true,
     .permissionName = "ohos.permission.GET_NETWORK_INFO",
-    .resDeviceID = {"local"},
+    .resDeviceID = { "local" },
 };
 
 PermissionStateFull testInternalState = {
     .permissionName = "ohos.permission.CONNECTIVITY_INTERNAL",
     .isGeneral = true,
-    .resDeviceID = {"local"},
-    .grantStatus = {PermissionState::PERMISSION_GRANTED},
-    .grantFlags = {2},
+    .resDeviceID = { "local" },
+    .grantStatus = { PermissionState::PERMISSION_GRANTED },
+    .grantFlags = { 2 },
 };
 
 PermissionStateFull testInternetState = {
     .permissionName = "ohos.permission.INTERNET",
     .isGeneral = true,
-    .resDeviceID = {"local"},
-    .grantStatus = {PermissionState::PERMISSION_GRANTED},
-    .grantFlags = {2},
+    .resDeviceID = { "local" },
+    .grantStatus = { PermissionState::PERMISSION_GRANTED },
+    .grantFlags = { 2 },
 };
 
 HapPolicyParams testPolicyPrams = {
     .apl = APL_SYSTEM_BASIC,
     .domain = "test.domain",
-    .permList = {testPermDef, testInternalPermDef, testInternetPermDef},
-    .permStateList = {testState, testInternalState, testInternetState},
+    .permList = { testPermDef, testInternalPermDef, testInternetPermDef },
+    .permStateList = { testState, testInternalState, testInternetState },
 };
 } // namespace
 
@@ -177,10 +176,11 @@ private:
 };
 
 class MockNetProxyEventCallbackAdapter : public NetProxyEventCallbackAdapter {
-    public:
-        MockNetProxyEventCallbackAdapter() = default;
-        void Changed(const std::string& host, const uint16_t& port, const std::string& pacUrl,
-                     const std::vector<std::string>& exclusionList) {}
+public:
+    MockNetProxyEventCallbackAdapter() = default;
+    void Changed(const std::string& host, const uint16_t& port, const std::string& pacUrl,
+        const std::vector<std::string>& exclusionList)
+    {}
 };
 
 /**
@@ -193,14 +193,13 @@ HWTEST_F(NetProxyAdapterTest, NetProxyAdapterTest_OnReceiveEvent_001, TestSize.L
 {
     EventFwk::MatchingSkills skill = EventFwk::MatchingSkills();
     EventFwk::CommonEventSubscribeInfo info(skill);
-    std::shared_ptr<NetProxyEventCallbackAdapter> eventCallback =
-        std::make_shared<MockNetProxyEventCallbackAdapter>();
+    std::shared_ptr<NetProxyEventCallbackAdapter> eventCallback = std::make_shared<MockNetProxyEventCallbackAdapter>();
     NetProxyEventSubscriber criber(info, eventCallback);
     EXPECT_NE(criber.eventCallback_, nullptr);
     EventFwk::CommonEventData data;
 
     AccessToken token;
-    HttpProxy httpProxy = {"tes.web.com", 0, {}};
+    HttpProxy httpProxy = { "tes.web.com", 0, {} };
     int32_t ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     EXPECT_EQ(ret, 0);
     criber.OnReceiveEvent(data);
@@ -242,8 +241,7 @@ HWTEST_F(NetProxyAdapterTest, NetProxyAdapterTest_RegNetProxyEvent_002, TestSize
     EXPECT_EQ(NetProxyAdapterImpl::GetInstance().cb_, nullptr);
     bool result = NetProxyAdapterImpl::GetInstance().StartListen();
     EXPECT_FALSE(result);
-    std::shared_ptr<NetProxyEventCallbackAdapter> eventCallback =
-        std::make_shared<MockNetProxyEventCallbackAdapter>();
+    std::shared_ptr<NetProxyEventCallbackAdapter> eventCallback = std::make_shared<MockNetProxyEventCallbackAdapter>();
     NetProxyAdapterImpl::GetInstance().RegNetProxyEvent(eventCallback);
     EXPECT_NE(NetProxyAdapterImpl::GetInstance().cb_, nullptr);
     result = NetProxyAdapterImpl::GetInstance().StartListen();
@@ -316,7 +314,7 @@ HWTEST_F(NetProxyAdapterTest, NetProxyAdapterTest_GetProperty_003, TestSize.Leve
 HWTEST_F(NetProxyAdapterTest, NetProxyAdapterTest_Encode_004, TestSize.Level1)
 {
     std::string source = "";
-    std::string  result = Base64::Encode(source);
+    std::string result = Base64::Encode(source);
     EXPECT_TRUE(result.empty());
     result = Base64::Decode(source);
     EXPECT_TRUE(result.empty());

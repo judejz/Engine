@@ -25,8 +25,8 @@ using namespace NWebError;
 
 void WebviewHasImageCallback::OnReceiveValue(bool result)
 {
-    uv_loop_s *loop = nullptr;
-    uv_work_t *work = nullptr;
+    uv_loop_s* loop = nullptr;
+    uv_work_t* work = nullptr;
 
     napi_get_uv_event_loop(env_, &loop);
     if (loop == nullptr) {
@@ -37,7 +37,7 @@ void WebviewHasImageCallback::OnReceiveValue(bool result)
         return;
     }
 
-    HasImageParam *param = new (std::nothrow) HasImageParam();
+    HasImageParam* param = new (std::nothrow) HasImageParam();
     if (param == nullptr) {
         delete work;
         return;
@@ -49,7 +49,8 @@ void WebviewHasImageCallback::OnReceiveValue(bool result)
 
     work->data = reinterpret_cast<void*>(param);
 
-    int ret = uv_queue_work_with_qos(loop, work, [](uv_work_t *work) {}, UvAfterWorkCb, uv_qos_user_initiated);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, UvAfterWorkCb, uv_qos_user_initiated);
     if (ret != 0) {
         if (param != nullptr) {
             delete param;
@@ -68,7 +69,7 @@ void WebviewHasImageCallback::UvAfterWorkCb(uv_work_t* work, int status)
     if (!work) {
         return;
     }
-    HasImageParam *param = reinterpret_cast<HasImageParam*>(work->data);
+    HasImageParam* param = reinterpret_cast<HasImageParam*>(work->data);
     if (!param) {
         delete work;
         work = nullptr;
@@ -93,16 +94,15 @@ void WebviewHasImageCallback::UvAfterWorkCb(uv_work_t* work, int status)
     work = nullptr;
 }
 
-void WebviewHasImageCallback::UvAfterWorkCbAsync(napi_env env, napi_ref callbackRef,
-    bool result)
+void WebviewHasImageCallback::UvAfterWorkCbAsync(napi_env env, napi_ref callbackRef, bool result)
 {
-    napi_value setResult[INTEGER_TWO] = {0};
+    napi_value setResult[INTEGER_TWO] = { 0 };
     napi_get_undefined(env, &setResult[INTEGER_ZERO]);
     napi_status getBooleanResult = napi_get_boolean(env, result, &setResult[INTEGER_ONE]);
     if (getBooleanResult != napi_ok) {
         napi_get_boolean(env, false, &setResult[INTEGER_ONE]);
     }
-    napi_value args[INTEGER_TWO] = {setResult[INTEGER_ZERO], setResult[INTEGER_ONE]};
+    napi_value args[INTEGER_TWO] = { setResult[INTEGER_ZERO], setResult[INTEGER_ONE] };
     napi_value callback = nullptr;
     napi_get_reference_value(env, callbackRef, &callback);
     napi_value callbackResult = nullptr;
@@ -111,8 +111,7 @@ void WebviewHasImageCallback::UvAfterWorkCbAsync(napi_env env, napi_ref callback
     napi_delete_reference(env, callbackRef);
 }
 
-void WebviewHasImageCallback::UvAfterWorkCbPromise(napi_env env, napi_deferred deferred,
-    bool result)
+void WebviewHasImageCallback::UvAfterWorkCbPromise(napi_env env, napi_deferred deferred, bool result)
 {
     napi_value setResult;
     napi_status getBooleanResult = napi_get_boolean(env, result, &setResult);
@@ -122,4 +121,4 @@ void WebviewHasImageCallback::UvAfterWorkCbPromise(napi_env env, napi_deferred d
     napi_resolve_deferred(env, deferred, setResult);
 }
 
-} // namespace NWeb
+} // namespace OHOS::NWeb

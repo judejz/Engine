@@ -15,14 +15,14 @@
 
 #include "navigation_controller_helper.h"
 
+#include "ui_content_impl.h"
+
 #include "base/log/log_wrapper.h"
 #include "core/common/ace_engine.h"
-#include "ui_content_impl.h"
 
 namespace OHOS {
 namespace Ace {
-extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_GetNavigationController(
-    UIContent* uiContent, const char* navigationId)
+extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_GetNavigationController(UIContent* uiContent, const char* navigationId)
 {
     return NavigationControllerHelper::GetNavigationController(uiContent, navigationId);
 }

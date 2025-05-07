@@ -28,7 +28,7 @@ bool IsValidMessage(const std::shared_ptr<NetsysEventMessage> &message)
            message->GetSubSys() != NetsysEventMessage::SubSys::UNKNOWN;
 }
 } // namespace
-WrapperDistributor::WrapperDistributor(int32_t socket, const int32_t format, std::mutex& externMutex)
+WrapperDistributor::WrapperDistributor(int32_t socket, const int32_t format, std::mutex &externMutex)
     : netlinkCallbacksMutex_(externMutex)
 {
     NETNATIVE_LOG_D("WrapperDistributor::WrapperDistributor: Socket: %{public}d, Format: %{public}d", socket, format);
@@ -240,8 +240,8 @@ void WrapperDistributor::NotifyQuotaLimitReache(const std::string &labelName, co
     }
 }
 
-void WrapperDistributor::NotifyInterfaceAddressUpdate(const std::string &addr, const std::string &ifName,
-                                                      int32_t flags, int32_t scope)
+void WrapperDistributor::NotifyInterfaceAddressUpdate(const std::string &addr, const std::string &ifName, int32_t flags,
+                                                      int32_t scope)
 {
     NETNATIVE_LOG_D("OnInterfaceAddressUpdated: %{public}s, %{public}s, %{public}d, %{public}d",
                     ToAnonymousIp(addr).c_str(), ifName.c_str(), flags, scope);
@@ -257,8 +257,8 @@ void WrapperDistributor::NotifyInterfaceAddressUpdate(const std::string &addr, c
     }
 }
 
-void WrapperDistributor::NotifyInterfaceAddressRemove(const std::string &addr, const std::string &ifName,
-                                                      int32_t flags, int32_t scope)
+void WrapperDistributor::NotifyInterfaceAddressRemove(const std::string &addr, const std::string &ifName, int32_t flags,
+                                                      int32_t scope)
 {
     NETNATIVE_LOG_D("NotifyInterfaceAddressRemove: %{public}s, %{public}s, %{public}d, %{public}d",
                     ToAnonymousIp(addr).c_str(), ifName.c_str(), flags, scope);

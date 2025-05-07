@@ -16,18 +16,19 @@
 #ifndef OHOS_JS_TEXT_UTILS_H
 #define OHOS_JS_TEXT_UTILS_H
 
+#include <codecvt>
 #include <map>
+
+#include "log_wrapper.h"
 #include "native_engine/native_engine.h"
 #include "native_engine/native_value.h"
-#include "utils/point.h"
-
-#include "draw/color.h"
-#include "log_wrapper.h"
 #include "text_style.h"
 #include "typography.h"
 #include "typography_create.h"
 #include "typography_style.h"
-#include <codecvt>
+
+#include "draw/color.h"
+#include "utils/point.h"
 
 namespace OHOS::Rosen {
 constexpr size_t ARGC_ONE = 1;
@@ -62,19 +63,19 @@ enum class ResourceType {
 enum class TextErrorCode : int32_t {
     ERROR = -1,
     OK = 0,
-    ERROR_NO_PERMISSION = 201, // the value do not change. It is defined on all system
-    ERROR_INVALID_PARAM = 401, // the value do not change. It is defined on all system
-    ERROR_DEVICE_NOT_SUPPORT = 801, // the value do not change. It is defined on all system
+    ERROR_NO_PERMISSION = 201,             // the value do not change. It is defined on all system
+    ERROR_INVALID_PARAM = 401,             // the value do not change. It is defined on all system
+    ERROR_DEVICE_NOT_SUPPORT = 801,        // the value do not change. It is defined on all system
     ERROR_ABNORMAL_PARAM_VALUE = 18600001, // the value do not change. It is defined on color manager system
-    ERR_NO_MEMORY = 8800100, // no memory
+    ERR_NO_MEMORY = 8800100,               // no memory
 };
 
-#define GET_UNWRAP_PARAM(argc, value)                                                                                  \
-    do {                                                                                                               \
-        if ((napi_unwrap(env, argv[argc], reinterpret_cast<void**>(&value)) != napi_ok) || value == nullptr) {         \
-            return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM,                                          \
-                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");            \
-        }                                                                                                              \
+#define GET_UNWRAP_PARAM(argc, value)                                                                          \
+    do {                                                                                                       \
+        if ((napi_unwrap(env, argv[argc], reinterpret_cast<void**>(&value)) != napi_ok) || value == nullptr) { \
+            return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM,                                     \
+                std::string("Incorrect ") + __FUNCTION__ + " parameter" + std::to_string(argc) + " type.");    \
+        }                                                                                                      \
     } while (0)
 
 template<class T>
@@ -92,8 +93,8 @@ T* CheckParamsAndGetThis(const napi_env env, napi_callback_info info, const char
     }
     napi_value& resObject = propertyNameValue ? propertyNameValue : object;
     if (resObject) {
-        return napi_unwrap(env, resObject, (void **)(&pointerValue)) == napi_ok ?
-            reinterpret_cast<T*>(pointerValue) : nullptr;
+        return napi_unwrap(env, resObject, (void**)(&pointerValue)) == napi_ok ? reinterpret_cast<T*>(pointerValue)
+                                                                               : nullptr;
     }
     return nullptr;
 }
@@ -169,8 +170,8 @@ napi_value CreateJsValue(napi_env env, const T& value)
     } else if constexpr (std::is_enum_v<ValueType>) {
         return CreateJsNumber(env, static_cast<std::make_signed_t<ValueType>>(value));
     } else if constexpr (std::is_same_v<ValueType, const char*>) {
-        (value != nullptr) ? napi_create_string_utf8(env, value, strlen(value), &result) :
-            napi_get_undefined(env, &result);
+        (value != nullptr) ? napi_create_string_utf8(env, value, strlen(value), &result)
+                           : napi_get_undefined(env, &result);
         return result;
     }
 }
@@ -325,7 +326,7 @@ napi_value CreateJsError(napi_env env, int32_t errCode, const std::string& messa
 
 napi_value NapiThrowError(napi_env env, TextErrorCode err, const std::string& message);
 
-inline std::u16string Str8ToStr16(const std::string &str)
+inline std::u16string Str8ToStr16(const std::string& str)
 {
     return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(str);
 }
@@ -350,8 +351,7 @@ inline void SetBoolValueFromJS(napi_env env, napi_value argValue, const std::str
     ConvertFromJsValue(env, tempValue, cValue);
 }
 
-inline napi_value GetPositionWithAffinityAndConvertToJsValue(napi_env env,
-    IndexAndAffinity* positionWithAffinity)
+inline napi_value GetPositionWithAffinityAndConvertToJsValue(napi_env env, IndexAndAffinity* positionWithAffinity)
 {
     napi_value objValue = nullptr;
     napi_create_object(env, &objValue);
@@ -473,7 +473,7 @@ inline void SetLineMetricsSizeTValueFromJS(napi_env env, napi_value argValue, co
     cValue = static_cast<size_t>(tempValuechild);
 }
 
-bool OnMakeFontFamilies(napi_env& env, napi_value jsValue, std::vector<std::string> &fontFamilies);
+bool OnMakeFontFamilies(napi_env& env, napi_value jsValue, std::vector<std::string>& fontFamilies);
 
 bool SetColorFromJS(napi_env env, napi_value argValue, const std::string& str, Drawing::Color& colorSrc);
 

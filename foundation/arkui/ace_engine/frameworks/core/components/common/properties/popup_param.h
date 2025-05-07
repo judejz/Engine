@@ -470,7 +470,7 @@ public:
         return transitionEffects_;
     }
 
-    void SetIsCaretMode (bool isCaretMode)
+    void SetIsCaretMode(bool isCaretMode)
     {
         isCaretMode_ = isCaretMode;
     }

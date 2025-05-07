@@ -18,73 +18,78 @@
 
 #include "iremote_object.h"
 
+#include "audio_concurrency_callback.h"
+#include "audio_concurrency_parser.h"
 #include "audio_info.h"
 #include "audio_log.h"
-#include "audio_concurrency_callback.h"
-#include "i_audio_concurrency_event_dispatcher.h"
-#include "audio_concurrency_parser.h"
 #include "audio_policy_server_handler.h"
+#include "i_audio_concurrency_event_dispatcher.h"
 
 namespace OHOS {
 namespace AudioStandard {
 
-class AudioConcurrencyService : public std::enable_shared_from_this<AudioConcurrencyService>,
-                                public IAudioConcurrencyEventDispatcher {
+class AudioConcurrencyService
+    : public std::enable_shared_from_this<AudioConcurrencyService>,
+      public IAudioConcurrencyEventDispatcher {
 public:
-    AudioConcurrencyService()
-    {
-        AUDIO_INFO_LOG("ctor");
-    }
-    virtual ~AudioConcurrencyService()
-    {
-        AUDIO_ERR_LOG("dtor");
-    }
-    void Init();
-    void DispatchConcurrencyEventWithSessionId(uint32_t sessionID) override;
-    int32_t SetAudioConcurrencyCallback(const uint32_t sessionID, const sptr<IRemoteObject> &object);
-    int32_t UnsetAudioConcurrencyCallback(const uint32_t sessionID);
-    void SetCallbackHandler(std::shared_ptr<AudioPolicyServerHandler> handler);
-    int32_t ActivateAudioConcurrency(AudioPipeType incomingPipeType,
-        const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos,
-        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos);
+  AudioConcurrencyService() { AUDIO_INFO_LOG("ctor"); }
+  virtual ~AudioConcurrencyService() { AUDIO_ERR_LOG("dtor"); }
+  void Init();
+  void DispatchConcurrencyEventWithSessionId(uint32_t sessionID) override;
+  int32_t SetAudioConcurrencyCallback(const uint32_t sessionID,
+                                      const sptr<IRemoteObject> &object);
+  int32_t UnsetAudioConcurrencyCallback(const uint32_t sessionID);
+  void SetCallbackHandler(std::shared_ptr<AudioPolicyServerHandler> handler);
+  int32_t ActivateAudioConcurrency(
+      AudioPipeType incomingPipeType,
+      const std::vector<std::unique_ptr<AudioRendererChangeInfo>>
+          &audioRendererChangeInfos,
+      const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>
+          &audioCapturerChangeInfos);
+
 private:
-    // Inner class for death handler
-    class AudioConcurrencyDeathRecipient : public IRemoteObject::DeathRecipient {
-    public:
-        explicit AudioConcurrencyDeathRecipient(
-            const std::shared_ptr<AudioConcurrencyService> &service, uint32_t sessionID);
-        virtual ~AudioConcurrencyDeathRecipient() = default;
+  // Inner class for death handler
+  class AudioConcurrencyDeathRecipient : public IRemoteObject::DeathRecipient {
+  public:
+    explicit AudioConcurrencyDeathRecipient(
+        const std::shared_ptr<AudioConcurrencyService> &service,
+        uint32_t sessionID);
+    virtual ~AudioConcurrencyDeathRecipient() = default;
 
-        DISALLOW_COPY_AND_MOVE(AudioConcurrencyDeathRecipient);
+    DISALLOW_COPY_AND_MOVE(AudioConcurrencyDeathRecipient);
 
-        void OnRemoteDied(const wptr<IRemoteObject> &remote);
+    void OnRemoteDied(const wptr<IRemoteObject> &remote);
 
-    private:
-        const std::weak_ptr<AudioConcurrencyService> service_;
-        const uint32_t sessionID_;
-    };
-    // Inner class for callback
-    class AudioConcurrencyClient {
-    public:
-        explicit AudioConcurrencyClient(const std::shared_ptr<AudioConcurrencyCallback> &callback,
-            const sptr<IRemoteObject> &object, const sptr<AudioConcurrencyDeathRecipient> &deathRecipient,
-            uint32_t sessionID);
-        virtual ~AudioConcurrencyClient();
+  private:
+    const std::weak_ptr<AudioConcurrencyService> service_;
+    const uint32_t sessionID_;
+  };
+  // Inner class for callback
+  class AudioConcurrencyClient {
+  public:
+    explicit AudioConcurrencyClient(
+        const std::shared_ptr<AudioConcurrencyCallback> &callback,
+        const sptr<IRemoteObject> &object,
+        const sptr<AudioConcurrencyDeathRecipient> &deathRecipient,
+        uint32_t sessionID);
+    virtual ~AudioConcurrencyClient();
 
-        DISALLOW_COPY_AND_MOVE(AudioConcurrencyClient);
+    DISALLOW_COPY_AND_MOVE(AudioConcurrencyClient);
 
-        void OnConcedeStream();
+    void OnConcedeStream();
 
-    private:
-        const std::shared_ptr<AudioConcurrencyCallback> callback_;
-        const sptr<IRemoteObject> object_;
-        sptr<AudioConcurrencyDeathRecipient> deathRecipient_;
-        const uint32_t sessionID_;
-    };
-    std::map<int32_t /*sessionId*/, std::shared_ptr<AudioConcurrencyClient>> concurrencyClients_ = {};
-    std::map<std::pair<AudioPipeType, AudioPipeType>, ConcurrencyAction> concurrencyCfgMap_ = {};
-    std::shared_ptr<AudioPolicyServerHandler> handler_;
-    std::mutex cbMapMutex_;
+  private:
+    const std::shared_ptr<AudioConcurrencyCallback> callback_;
+    const sptr<IRemoteObject> object_;
+    sptr<AudioConcurrencyDeathRecipient> deathRecipient_;
+    const uint32_t sessionID_;
+  };
+  std::map<int32_t /*sessionId*/, std::shared_ptr<AudioConcurrencyClient>>
+      concurrencyClients_ = {};
+  std::map<std::pair<AudioPipeType, AudioPipeType>, ConcurrencyAction>
+      concurrencyCfgMap_ = {};
+  std::shared_ptr<AudioPolicyServerHandler> handler_;
+  std::mutex cbMapMutex_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -16,20 +16,20 @@
 #define SYMKEY_IMPL_H
 
 #include "ffi_remote_data.h"
-#include "sym_key.h"
 #include "key_impl.h"
+#include "sym_key.h"
 
 namespace OHOS {
 namespace CryptoFramework {
 class SymKeyImpl : public KeyImpl {
-    DECL_TYPE(SymKeyImpl, OHOS::FFI::FFIData)
+  DECL_TYPE(SymKeyImpl, OHOS::FFI::FFIData)
 public:
-    explicit SymKeyImpl(HcfSymKey *symKey);
-    ~SymKeyImpl() override;
-    HcfSymKey *GetSymKey() const;
-    void ClearMem();
+  explicit SymKeyImpl(HcfSymKey *symKey);
+  ~SymKeyImpl() override;
+  HcfSymKey *GetSymKey() const;
+  void ClearMem();
 };
-}
-}
+} // namespace CryptoFramework
+} // namespace OHOS
 
 #endif

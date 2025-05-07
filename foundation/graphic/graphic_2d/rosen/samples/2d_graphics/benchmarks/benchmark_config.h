@@ -33,9 +33,9 @@ class BenchmarkConfig {
 public:
     BenchmarkConfig() {}
     ~BenchmarkConfig() {}
-    static void SetBenchMarkType(const std::string &type);
+    static void SetBenchMarkType(const std::string& type);
     static enum BenchMarkName benchMarkType_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

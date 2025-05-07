@@ -14,7 +14,6 @@
  */
 
 #include "napi/native_node_api.h"
-
 #include "net_server.h"
 
 /*

@@ -82,12 +82,12 @@ public:
 
         if (inst1->GetOpcode() != inst2->GetOpcode() || inst1->GetType() != inst2->GetType() ||
             inst1->GetInputsCount() != inst2->GetInputsCount()) {
-                inst_compare_map_.erase(inst1);
-                return false;
+            inst_compare_map_.erase(inst1);
+            return false;
         }
 
-        bool result = (inst1->GetOpcode() != Opcode::Phi) ?
-                      CompareNonPhiInputs(inst1, inst2) : ComparePhiInputs(inst1, inst2);
+        bool result =
+            (inst1->GetOpcode() != Opcode::Phi) ? CompareNonPhiInputs(inst1, inst2) : ComparePhiInputs(inst1, inst2);
         if (!result) {
             inst_compare_map_.erase(inst1);
             return false;
@@ -214,12 +214,13 @@ public:
         }
 
         if (!CompareInputTypes(inst1, inst2) || !CompareSaveStateInst(inst1, inst2)) {
-                inst_compare_map_.erase(inst1);
-                return false;
+            inst_compare_map_.erase(inst1);
+            return false;
         }
 
         return true;
     }
+
 private:
     std::unordered_map<Inst *, Inst *> inst_compare_map_;
     std::unordered_map<BasicBlock *, BasicBlock *> bb_map_;
@@ -229,9 +230,7 @@ private:
         auto inst1_begin = inst1->GetInputs().begin();
         auto inst1_end = inst1->GetInputs().end();
         auto inst2_begin = inst2->GetInputs().begin();
-        auto eq_lambda = [this](Input input1, Input input2) {
-            return Compare(input1.GetInst(), input2.GetInst());
-        };
+        auto eq_lambda = [this](Input input1, Input input2) { return Compare(input1.GetInst(), input2.GetInst()); };
         return std::equal(inst1_begin, inst1_end, inst2_begin, eq_lambda);
     }
 

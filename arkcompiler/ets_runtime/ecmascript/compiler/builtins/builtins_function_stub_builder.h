@@ -20,21 +20,24 @@
 namespace panda::ecmascript::kungfu {
 class BuiltinsFunctionStubBuilder : public BuiltinsStubBuilder {
 public:
-    explicit BuiltinsFunctionStubBuilder(StubBuilder *parent)
-        : BuiltinsStubBuilder(parent) {}
-    ~BuiltinsFunctionStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(BuiltinsFunctionStubBuilder);
-    NO_COPY_SEMANTIC(BuiltinsFunctionStubBuilder);
-    void GenerateCircuit() override {}
-#define DECLARE_BUILTINS_FUNCTION_STUB_BUILDER(method, ...)           \
-    void method(GateRef glue, GateRef thisValue, GateRef numArgs, Variable* res, Label *exit, Label *slowPath);
-BUILTINS_WITH_FUNCTION_STUB_BUILDER(DECLARE_BUILTINS_FUNCTION_STUB_BUILDER)
+  explicit BuiltinsFunctionStubBuilder(StubBuilder *parent)
+      : BuiltinsStubBuilder(parent) {}
+  ~BuiltinsFunctionStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(BuiltinsFunctionStubBuilder);
+  NO_COPY_SEMANTIC(BuiltinsFunctionStubBuilder);
+  void GenerateCircuit() override {}
+#define DECLARE_BUILTINS_FUNCTION_STUB_BUILDER(method, ...)                    \
+  void method(GateRef glue, GateRef thisValue, GateRef numArgs, Variable *res, \
+              Label *exit, Label *slowPath);
+  BUILTINS_WITH_FUNCTION_STUB_BUILDER(DECLARE_BUILTINS_FUNCTION_STUB_BUILDER)
 #undef DECLARE_BUILTINS_FUNCTION_STUB_BUILDER
 
-    GateRef BuildArgumentsListFastElements(GateRef glue, GateRef arrayObj);
+  GateRef BuildArgumentsListFastElements(GateRef glue, GateRef arrayObj);
+
 private:
-    GateRef MakeArgListWithHole(GateRef glue, GateRef argv, GateRef length);
-    GateRef NewTaggedArrayFromArgs(GateRef glue, GateRef startIndex, GateRef length, GateRef numArgs);
+  GateRef MakeArgListWithHole(GateRef glue, GateRef argv, GateRef length);
+  GateRef NewTaggedArrayFromArgs(GateRef glue, GateRef startIndex,
+                                 GateRef length, GateRef numArgs);
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTINS_FUNCTION_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTINS_FUNCTION_STUB_BUILDER_H

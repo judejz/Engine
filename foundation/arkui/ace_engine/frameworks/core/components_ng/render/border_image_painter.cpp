@@ -126,8 +126,7 @@ void BorderImagePainter::InitBorderImageWidth()
         widthProp_.topDimen->NormalizeToPx(dipScale_, 0.0, lpxScale_, paintSize_.Height(), topWidth_);
     }
     if (GreatNotEqual(imageBottom.GetBorderImageWidth().Value(), 0.0)) {
-        imageBottom.GetBorderImageWidth().NormalizeToPx(
-            dipScale_, 0.0, lpxScale_, paintSize_.Height(), bottomWidth_);
+        imageBottom.GetBorderImageWidth().NormalizeToPx(dipScale_, 0.0, lpxScale_, paintSize_.Height(), bottomWidth_);
     } else if (hasWidthProp_) {
         widthProp_.bottomDimen->NormalizeToPx(dipScale_, 0.0, lpxScale_, paintSize_.Height(), bottomWidth_);
     }
@@ -165,8 +164,7 @@ void BorderImagePainter::InitBorderImageOutset()
         widthProp_.topDimen->NormalizeToPx(dipScale_, 0.0, lpxScale_, paintSize_.Height(), topOutset_);
     }
     if (GreatNotEqual(imageBottom.GetBorderImageOutset().Value(), 0.0)) {
-        imageBottom.GetBorderImageOutset().NormalizeToPx(
-            dipScale_, 0.0, lpxScale_, paintSize_.Height(), bottomOutset_);
+        imageBottom.GetBorderImageOutset().NormalizeToPx(dipScale_, 0.0, lpxScale_, paintSize_.Height(), bottomOutset_);
     } else if (hasWidthProp_) {
         widthProp_.bottomDimen->NormalizeToPx(dipScale_, 0.0, lpxScale_, paintSize_.Height(), bottomOutset_);
     }

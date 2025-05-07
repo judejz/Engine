@@ -22,44 +22,45 @@ namespace Media {
 namespace Pipeline {
 class StrictMonotonicPtsCal : public PtsCalibrationStrategy {
 public:
-    StrictMonotonicPtsCal() = default;
-    ~StrictMonotonicPtsCal() override = default;
-    void CorrectPts(const AVBufferPtr& ptr) override
-    {
-        if (firstSeenBuffer_) {
-            if (startTime_ != HST_TIME_NONE) {
-                if (std::abs(ptr->pts - startTime_) > startTimeDiffThreshold_ || ptr->pts < 0) {
-                    ptr->pts = startTime_;
-                }
-            }
-            firstSeenBuffer_ = false;
-        } else if (lastPts_ > 0) {
-            auto predictedPts = lastPts_ + lastDuration_;
-
-            if (std::abs(predictedPts - ptr->pts) < ptsDiffThreshold_ && ptr->pts > 0) {
-                // do not need to changed
-            } else if (std::abs(predictedPts - ptr->dts) < ptsDiffThreshold_ && ptr->dts > 0) {
-                ptr->pts = ptr->dts;
-            } else {
-                ptr->pts = predictedPts;
-            }
+  StrictMonotonicPtsCal() = default;
+  ~StrictMonotonicPtsCal() override = default;
+  void CorrectPts(const AVBufferPtr &ptr) override {
+    if (firstSeenBuffer_) {
+      if (startTime_ != HST_TIME_NONE) {
+        if (std::abs(ptr->pts - startTime_) > startTimeDiffThreshold_ ||
+            ptr->pts < 0) {
+          ptr->pts = startTime_;
         }
-        lastPts_ = ptr->pts;
-        lastDuration_ = ptr->duration;
+      }
+      firstSeenBuffer_ = false;
+    } else if (lastPts_ > 0) {
+      auto predictedPts = lastPts_ + lastDuration_;
+
+      if (std::abs(predictedPts - ptr->pts) < ptsDiffThreshold_ &&
+          ptr->pts > 0) {
+        // do not need to changed
+      } else if (std::abs(predictedPts - ptr->dts) < ptsDiffThreshold_ &&
+                 ptr->dts > 0) {
+        ptr->pts = ptr->dts;
+      } else {
+        ptr->pts = predictedPts;
+      }
     }
+    lastPts_ = ptr->pts;
+    lastDuration_ = ptr->duration;
+  }
 
 protected:
-    void ResetImpl() override
-    {
-        lastPts_ = HST_TIME_NONE;
-        lastDuration_ = 0;
-        firstSeenBuffer_ = true;
-    }
+  void ResetImpl() override {
+    lastPts_ = HST_TIME_NONE;
+    lastDuration_ = 0;
+    firstSeenBuffer_ = true;
+  }
 
 private:
-    bool firstSeenBuffer_ {true};
-    int64_t lastPts_ {HST_TIME_NONE};
-    int64_t lastDuration_ {0};
+  bool firstSeenBuffer_{true};
+  int64_t lastPts_{HST_TIME_NONE};
+  int64_t lastDuration_{0};
 };
 } // namespace Pipeline
 } // namespace Media

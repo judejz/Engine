@@ -20,49 +20,44 @@
 
 namespace panda::es2panda::checker {
 
-void ArrayType::ToString(std::stringstream &ss) const
-{
-    bool elemIsUnion = (element_->TypeFlags() == TypeFlag::UNION);
-    if (elemIsUnion) {
-        ss << "(";
+void ArrayType::ToString(std::stringstream &ss) const {
+  bool elemIsUnion = (element_->TypeFlags() == TypeFlag::UNION);
+  if (elemIsUnion) {
+    ss << "(";
+  }
+  ElementType()->ToString(ss);
+  if (elemIsUnion) {
+    ss << ")";
+  }
+  ss << "[]";
+}
+
+void ArrayType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsArrayType()) {
+    relation->IsIdenticalTo(element_, other->AsArrayType()->ElementType());
+  }
+}
+
+void ArrayType::AssignmentTarget(TypeRelation *relation, Type *source) {
+  if (source->IsArrayType()) {
+    relation->IsAssignableTo(source->AsArrayType()->ElementType(), element_);
+  } else if (source->IsObjectType() && source->AsObjectType()->IsTupleType()) {
+    ObjectType *sourceObj = source->AsObjectType();
+    for (auto *it : sourceObj->Properties()) {
+      if (!relation->IsAssignableTo(it->TsType(), element_)) {
+        return;
+      }
     }
-    ElementType()->ToString(ss);
-    if (elemIsUnion) {
-        ss << ")";
-    }
-    ss << "[]";
+    relation->Result(true);
+  }
 }
 
-void ArrayType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsArrayType()) {
-        relation->IsIdenticalTo(element_, other->AsArrayType()->ElementType());
-    }
+TypeFacts ArrayType::GetTypeFacts() const { return TypeFacts::OBJECT_FACTS; }
+
+Type *ArrayType::Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                             GlobalTypesHolder *globalTypes) {
+  return allocator->New<ArrayType>(
+      element_->Instantiate(allocator, relation, globalTypes));
 }
 
-void ArrayType::AssignmentTarget(TypeRelation *relation, Type *source)
-{
-    if (source->IsArrayType()) {
-        relation->IsAssignableTo(source->AsArrayType()->ElementType(), element_);
-    } else if (source->IsObjectType() && source->AsObjectType()->IsTupleType()) {
-        ObjectType *sourceObj = source->AsObjectType();
-        for (auto *it : sourceObj->Properties()) {
-            if (!relation->IsAssignableTo(it->TsType(), element_)) {
-                return;
-            }
-        }
-        relation->Result(true);
-    }
-}
-
-TypeFacts ArrayType::GetTypeFacts() const
-{
-    return TypeFacts::OBJECT_FACTS;
-}
-
-Type *ArrayType::Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes)
-{
-    return allocator->New<ArrayType>(element_->Instantiate(allocator, relation, globalTypes));
-}
-
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

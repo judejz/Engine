@@ -16,6 +16,7 @@
 #include "gtest/gtest.h"
 #include "limit_number.h"
 #include "surface.h"
+
 #include "pipeline/rs_base_render_util.h"
 #include "pipeline/rs_render_service_listener.h"
 
@@ -111,7 +112,7 @@ HWTEST_F(RSDropFrameProcessorTest, TestDropFrame001, TestSize.Level1)
         ASSERT_EQ(ret, OHOS::GSERROR_OK);
         usleep(40000); // every frame wait 40 microseconds
     }
-    
+
     // create RSHardwareProcessor
     RSBaseRenderUtil::DropFrameProcess(*rsNode->GetRSSurfaceHandler());
     ASSERT_EQ(2, rsNode->GetRSSurfaceHandler()->GetAvailableBufferCount());

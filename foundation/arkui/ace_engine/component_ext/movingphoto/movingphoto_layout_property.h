@@ -17,6 +17,7 @@
 #define COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_LAYOUT_PROPERTY_H
 
 #include "movingphoto_styles.h"
+
 #include "base/geometry/ng/size_t.h"
 #include "base/geometry/size.h"
 #include "core/components/common/layout/constants.h"

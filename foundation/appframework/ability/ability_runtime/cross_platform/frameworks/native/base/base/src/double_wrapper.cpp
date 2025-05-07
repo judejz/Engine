@@ -19,7 +19,7 @@ namespace OHOS {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Double, Object, IDouble);
 
-ErrCode Double::GetValue(double &value) /* [out] */
+ErrCode Double::GetValue(double& value) /* [out] */
 {
     VALIDATE_NOT_NULL(&value);
 
@@ -27,9 +27,9 @@ ErrCode Double::GetValue(double &value) /* [out] */
     return ERR_OK;
 }
 
-bool Double::Equals(IObject &other) /* [in] */
+bool Double::Equals(IObject& other) /* [in] */
 {
-    Double *otherObj = static_cast<Double *>(IDouble::Query(&other));
+    Double* otherObj = static_cast<Double*>(IDouble::Query(&other));
     return otherObj != nullptr && otherObj->value_ == value_;
 }
 
@@ -44,14 +44,14 @@ sptr<IDouble> Double::Box(double value) /* [in] */
     return object;
 }
 
-double Double::Unbox(IDouble *object) /* [in] */
+double Double::Unbox(IDouble* object) /* [in] */
 {
     double value;
     object->GetValue(value);
     return value;
 }
 
-sptr<IDouble> Double::Parse(const std::string &str) /* [in] */
+sptr<IDouble> Double::Parse(const std::string& str) /* [in] */
 {
     sptr<IDouble> object;
     std::size_t idx;
@@ -61,5 +61,5 @@ sptr<IDouble> Double::Parse(const std::string &str) /* [in] */
     }
     return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

@@ -16,29 +16,36 @@
 #ifndef OHOS_DRM_MEDIA_KEY_SYSTEM_FACTORY_SERVICE_PROXY_H
 #define OHOS_DRM_MEDIA_KEY_SYSTEM_FACTORY_SERVICE_PROXY_H
 
-#include <hilog/log.h>
-#include "iremote_proxy.h"
 #include "i_mediakeysystemfactory_service.h"
+#include "iremote_proxy.h"
+#include <hilog/log.h>
 
 namespace OHOS {
 namespace DrmStandard {
-class MediaKeySystemFactoryServiceProxy : public IRemoteProxy<IMediaKeySystemFactoryService> {
+class MediaKeySystemFactoryServiceProxy
+    : public IRemoteProxy<IMediaKeySystemFactoryService> {
 public:
-    explicit MediaKeySystemFactoryServiceProxy(const sptr<IRemoteObject> &impl);
-    virtual ~MediaKeySystemFactoryServiceProxy() = default;
-    int32_t IsMediaKeySystemSupported(std::string &name, bool *isSurpported) override;
-    int32_t IsMediaKeySystemSupported(std::string &name, std::string &mimeType, bool *isSurpported) override;
-    int32_t IsMediaKeySystemSupported(std::string &name, std::string &mimeType, int32_t securityLevel,
-        bool *isSurpported) override;
-    int32_t GetMediaKeySystems(std::map<std::string, std::string> &keySystemNames) override;
-    int32_t GetMediaKeySystemUuid(std::string &name, std::string &uuid) override;
-    int32_t CreateMediaKeySystem(std::string &name, sptr<IMediaKeySystemService> &mediaKeySystemProxy) override;
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
+  explicit MediaKeySystemFactoryServiceProxy(const sptr<IRemoteObject> &impl);
+  virtual ~MediaKeySystemFactoryServiceProxy() = default;
+  int32_t IsMediaKeySystemSupported(std::string &name,
+                                    bool *isSurpported) override;
+  int32_t IsMediaKeySystemSupported(std::string &name, std::string &mimeType,
+                                    bool *isSurpported) override;
+  int32_t IsMediaKeySystemSupported(std::string &name, std::string &mimeType,
+                                    int32_t securityLevel,
+                                    bool *isSurpported) override;
+  int32_t GetMediaKeySystems(
+      std::map<std::string, std::string> &keySystemNames) override;
+  int32_t GetMediaKeySystemUuid(std::string &name, std::string &uuid) override;
+  int32_t CreateMediaKeySystem(
+      std::string &name,
+      sptr<IMediaKeySystemService> &mediaKeySystemProxy) override;
+  int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
 
 private:
-    static inline BrokerDelegator<MediaKeySystemFactoryServiceProxy> delegator_;
+  static inline BrokerDelegator<MediaKeySystemFactoryServiceProxy> delegator_;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // OHOS_DRM_MEDIA_KEY_SYSTEM_FACTORY_SERVICE_PROXY_H

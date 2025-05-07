@@ -20,16 +20,16 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::binder {
 class LoopScope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::ir {
 
@@ -37,63 +37,39 @@ class Expression;
 
 class ForOfStatement : public LoopStatement {
 public:
-    explicit ForOfStatement(binder::LoopScope *scope, AstNode *left, Expression *right, Statement *body, bool isAwait)
-        : LoopStatement(AstNodeType::FOR_OF_STATEMENT, scope),
-          left_(left),
-          right_(right),
-          body_(body),
-          isAwait_(isAwait)
-    {
-    }
+  explicit ForOfStatement(binder::LoopScope *scope, AstNode *left,
+                          Expression *right, Statement *body, bool isAwait)
+      : LoopStatement(AstNodeType::FOR_OF_STATEMENT, scope), left_(left),
+        right_(right), body_(body), isAwait_(isAwait) {}
 
-    AstNode *Left()
-    {
-        return left_;
-    }
+  AstNode *Left() { return left_; }
 
-    const AstNode *Left() const
-    {
-        return left_;
-    }
+  const AstNode *Left() const { return left_; }
 
-    Expression *Right()
-    {
-        return right_;
-    }
+  Expression *Right() { return right_; }
 
-    const Expression *Right() const
-    {
-        return right_;
-    }
+  const Expression *Right() const { return right_; }
 
-    Statement *Body()
-    {
-        return body_;
-    }
+  Statement *Body() { return body_; }
 
-    const Statement *Body() const
-    {
-        return body_;
-    }
+  const Statement *Body() const { return body_; }
 
-    bool IsAwait() const
-    {
-        return isAwait_;
-    }
+  bool IsAwait() const { return isAwait_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
 
 private:
-    AstNode *left_;
-    Expression *right_;
-    Statement *body_;
-    bool isAwait_;
+  AstNode *left_;
+  Expression *right_;
+  Statement *body_;
+  bool isAwait_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

@@ -23,129 +23,143 @@ using namespace panda::ecmascript::base;
 
 namespace panda::test {
 using ArgsPosition = BuiltinsBase::ArgsPosition;
-class BuiltinsBaseTest : public BaseTestWithScope<false> {
-};
+class BuiltinsBaseTest : public BaseTestWithScope<false> {};
 
 /**
  * @tc.name: GetArgsArray
- * @tc.desc: Create msgs through "CreateEcmaRuntimeCallInfo" function,Set ArgsNumber and CallArg ,then call
- *           the "GetArgsArray" function to get an array value is within expectations.
+ * @tc.desc: Create msgs through "CreateEcmaRuntimeCallInfo" function,Set
+ * ArgsNumber and CallArg ,then call the "GetArgsArray" function to get an array
+ * value is within expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(BuiltinsBaseTest, GetArgsArray)
-{
-    uint32_t argvLength = 10;
-    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), argvLength);
-    ecmaRuntimeCallInfo->SetCallArg(0, JSTaggedValue(1));
-    ecmaRuntimeCallInfo->SetCallArg(1, JSTaggedValue(2));
-    ecmaRuntimeCallInfo->SetCallArg(2, JSTaggedValue(3));
+HWTEST_F_L0(BuiltinsBaseTest, GetArgsArray) {
+  uint32_t argvLength = 10;
+  auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), argvLength);
+  ecmaRuntimeCallInfo->SetCallArg(0, JSTaggedValue(1));
+  ecmaRuntimeCallInfo->SetCallArg(1, JSTaggedValue(2));
+  ecmaRuntimeCallInfo->SetCallArg(2, JSTaggedValue(3));
 
-    [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-    JSHandle<TaggedArray> resultArray = BuiltinsBase::GetArgsArray(ecmaRuntimeCallInfo);
-    TestHelper::TearDownFrame(thread, prev);
+  [[maybe_unused]] auto prev =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+  JSHandle<TaggedArray> resultArray =
+      BuiltinsBase::GetArgsArray(ecmaRuntimeCallInfo);
+  TestHelper::TearDownFrame(thread, prev);
 
-    EXPECT_EQ(resultArray->GetLength(), 3U);
-    EXPECT_EQ(resultArray->Get(0).GetInt(), 1);
-    EXPECT_EQ(resultArray->Get(1).GetInt(), 2);
-    EXPECT_EQ(resultArray->Get(2).GetInt(), 3);
+  EXPECT_EQ(resultArray->GetLength(), 3U);
+  EXPECT_EQ(resultArray->Get(0).GetInt(), 1);
+  EXPECT_EQ(resultArray->Get(1).GetInt(), 2);
+  EXPECT_EQ(resultArray->Get(2).GetInt(), 3);
 }
 
 /**
  * @tc.name: BuiltinsBase_info_Get
- * @tc.desc: Create msgs through "CreateEcmaRuntimeCallInfo" function,then through "SetFunction","SetThis","SetCallArg"
- *           function set msgs,check result returned through "GetConstructor","GetFunction","GetThis","GetCallArg"
+ * @tc.desc: Create msgs through "CreateEcmaRuntimeCallInfo" function,then
+ * through "SetFunction","SetThis","SetCallArg" function set msgs,check result
+ * returned through "GetConstructor","GetFunction","GetThis","GetCallArg"
  *           function from BuiltinsBase is within expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(BuiltinsBaseTest, BuiltinsBase_info_Get)
-{
-    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-    JSHandle<JSFunction> handleFunction(env->GetProxyFunction());
-    JSHandle<JSObject> handleNewTarget(thread, env->GetGlobalObject());
+HWTEST_F_L0(BuiltinsBaseTest, BuiltinsBase_info_Get) {
+  JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+  JSHandle<JSFunction> handleFunction(env->GetProxyFunction());
+  JSHandle<JSObject> handleNewTarget(thread, env->GetGlobalObject());
 
-    auto ecmaRuntimeCallInfo1 = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 10);
-    ecmaRuntimeCallInfo1->SetFunction(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo1->SetThis(JSTaggedValue::Undefined());
-    ecmaRuntimeCallInfo1->SetCallArg(0, JSTaggedValue(ArgsPosition::FIRST));
-    ecmaRuntimeCallInfo1->SetCallArg(1, JSTaggedValue(ArgsPosition::SECOND));
-    ecmaRuntimeCallInfo1->SetCallArg(2, JSTaggedValue(ArgsPosition::FOURTH));
-    [[maybe_unused]] auto prev1 = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo1);
+  auto ecmaRuntimeCallInfo1 = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue::Undefined(), 10);
+  ecmaRuntimeCallInfo1->SetFunction(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo1->SetThis(JSTaggedValue::Undefined());
+  ecmaRuntimeCallInfo1->SetCallArg(0, JSTaggedValue(ArgsPosition::FIRST));
+  ecmaRuntimeCallInfo1->SetCallArg(1, JSTaggedValue(ArgsPosition::SECOND));
+  ecmaRuntimeCallInfo1->SetCallArg(2, JSTaggedValue(ArgsPosition::FOURTH));
+  [[maybe_unused]] auto prev1 =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo1);
 
-    EXPECT_TRUE(BuiltinsBase::GetConstructor(ecmaRuntimeCallInfo1)->IsUndefined());
-    EXPECT_TRUE(BuiltinsBase::GetNewTarget(ecmaRuntimeCallInfo1)->IsUndefined());
-    EXPECT_EQ(BuiltinsBase::GetCallArg(ecmaRuntimeCallInfo1, 0)->GetInt(), 0);
-    EXPECT_EQ(BuiltinsBase::GetCallArg(ecmaRuntimeCallInfo1, 1)->GetInt(), 1);
-    EXPECT_EQ(BuiltinsBase::GetCallArg(ecmaRuntimeCallInfo1, 2)->GetInt(), 3);
-    TestHelper::TearDownFrame(thread, prev1);
+  EXPECT_TRUE(
+      BuiltinsBase::GetConstructor(ecmaRuntimeCallInfo1)->IsUndefined());
+  EXPECT_TRUE(BuiltinsBase::GetNewTarget(ecmaRuntimeCallInfo1)->IsUndefined());
+  EXPECT_EQ(BuiltinsBase::GetCallArg(ecmaRuntimeCallInfo1, 0)->GetInt(), 0);
+  EXPECT_EQ(BuiltinsBase::GetCallArg(ecmaRuntimeCallInfo1, 1)->GetInt(), 1);
+  EXPECT_EQ(BuiltinsBase::GetCallArg(ecmaRuntimeCallInfo1, 2)->GetInt(), 3);
+  TestHelper::TearDownFrame(thread, prev1);
 
-    auto ecmaRuntimeCallInfo2 = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue(*handleNewTarget), 6);
-    ecmaRuntimeCallInfo2->SetFunction(handleFunction.GetTaggedValue());
-    ecmaRuntimeCallInfo2->SetThis(handleNewTarget.GetTaggedValue());
-    ecmaRuntimeCallInfo2->SetCallArg(0, JSTaggedValue::Undefined());
-    [[maybe_unused]] auto prev2 = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo2);
+  auto ecmaRuntimeCallInfo2 = TestHelper::CreateEcmaRuntimeCallInfo(
+      thread, JSTaggedValue(*handleNewTarget), 6);
+  ecmaRuntimeCallInfo2->SetFunction(handleFunction.GetTaggedValue());
+  ecmaRuntimeCallInfo2->SetThis(handleNewTarget.GetTaggedValue());
+  ecmaRuntimeCallInfo2->SetCallArg(0, JSTaggedValue::Undefined());
+  [[maybe_unused]] auto prev2 =
+      TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo2);
 
-    EXPECT_TRUE(BuiltinsBase::GetConstructor(ecmaRuntimeCallInfo2)->IsJSFunction());
-    EXPECT_TRUE(BuiltinsBase::GetNewTarget(ecmaRuntimeCallInfo2)->IsJSGlobalObject());
-    EXPECT_TRUE(BuiltinsBase::GetCallArg(ecmaRuntimeCallInfo2, 0)->IsUndefined());
-    TestHelper::TearDownFrame(thread, prev2);
+  EXPECT_TRUE(
+      BuiltinsBase::GetConstructor(ecmaRuntimeCallInfo2)->IsJSFunction());
+  EXPECT_TRUE(
+      BuiltinsBase::GetNewTarget(ecmaRuntimeCallInfo2)->IsJSGlobalObject());
+  EXPECT_TRUE(BuiltinsBase::GetCallArg(ecmaRuntimeCallInfo2, 0)->IsUndefined());
+  TestHelper::TearDownFrame(thread, prev2);
 }
 
 /**
  * @tc.name: GetTaggedString
- * @tc.desc: Check whether the result returned through "GetTaggedString" function is within expectations.
+ * @tc.desc: Check whether the result returned through "GetTaggedString"
+ * function is within expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(BuiltinsBaseTest, GetTaggedString)
-{
-    char BuiltinsBaseStr1[] = "BuiltinsBase";
-    JSTaggedValue resultStr1 = BuiltinsBase::GetTaggedString(thread, BuiltinsBaseStr1);
-    EXPECT_TRUE(resultStr1.IsString());
-    JSHandle<EcmaString> handleEcmaStr1(thread, resultStr1);
-    EXPECT_STREQ(EcmaStringAccessor(handleEcmaStr1).ToCString().c_str(), "BuiltinsBase");
+HWTEST_F_L0(BuiltinsBaseTest, GetTaggedString) {
+  char BuiltinsBaseStr1[] = "BuiltinsBase";
+  JSTaggedValue resultStr1 =
+      BuiltinsBase::GetTaggedString(thread, BuiltinsBaseStr1);
+  EXPECT_TRUE(resultStr1.IsString());
+  JSHandle<EcmaString> handleEcmaStr1(thread, resultStr1);
+  EXPECT_STREQ(EcmaStringAccessor(handleEcmaStr1).ToCString().c_str(),
+               "BuiltinsBase");
 
-    char BuiltinsBaseStr2[] = ""; // Empty String
-    JSTaggedValue resultStr2 = BuiltinsBase::GetTaggedString(thread, BuiltinsBaseStr2);
-    EXPECT_TRUE(resultStr2.IsString());
-    JSHandle<EcmaString> handleEcmaStr2(thread, resultStr2);
-    EXPECT_STREQ(EcmaStringAccessor(handleEcmaStr2).ToCString().c_str(), "");
+  char BuiltinsBaseStr2[] = ""; // Empty String
+  JSTaggedValue resultStr2 =
+      BuiltinsBase::GetTaggedString(thread, BuiltinsBaseStr2);
+  EXPECT_TRUE(resultStr2.IsString());
+  JSHandle<EcmaString> handleEcmaStr2(thread, resultStr2);
+  EXPECT_STREQ(EcmaStringAccessor(handleEcmaStr2).ToCString().c_str(), "");
 }
 
 /**
  * @tc.name: GetTaggedInt
- * @tc.desc: Check whether the result returned through "GetTaggedInt" function is within expectations.
+ * @tc.desc: Check whether the result returned through "GetTaggedInt" function
+ * is within expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(BuiltinsBaseTest, GetTaggedInt)
-{
-    EXPECT_EQ(BuiltinsBase::GetTaggedInt(1).GetInt(), 1);
-    EXPECT_EQ(BuiltinsBase::GetTaggedInt(9).GetInt(), 9);
+HWTEST_F_L0(BuiltinsBaseTest, GetTaggedInt) {
+  EXPECT_EQ(BuiltinsBase::GetTaggedInt(1).GetInt(), 1);
+  EXPECT_EQ(BuiltinsBase::GetTaggedInt(9).GetInt(), 9);
 }
 
 /**
  * @tc.name: GetTaggedDouble
- * @tc.desc: Check whether the result returned through "GetTaggedDouble" function is within expectations.
+ * @tc.desc: Check whether the result returned through "GetTaggedDouble"
+ * function is within expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(BuiltinsBaseTest, GetTaggedDouble)
-{
-    EXPECT_EQ(BuiltinsBase::GetTaggedDouble(1.1100).GetNumber(), 1.1100);
-    EXPECT_EQ(BuiltinsBase::GetTaggedDouble(9.1200).GetNumber(), 9.1200);
+HWTEST_F_L0(BuiltinsBaseTest, GetTaggedDouble) {
+  EXPECT_EQ(BuiltinsBase::GetTaggedDouble(1.1100).GetNumber(), 1.1100);
+  EXPECT_EQ(BuiltinsBase::GetTaggedDouble(9.1200).GetNumber(), 9.1200);
 }
 
 /**
  * @tc.name: GetTaggedBoolean
- * @tc.desc: Check whether the result returned through "GetTaggedBoolean" function is within expectations.
+ * @tc.desc: Check whether the result returned through "GetTaggedBoolean"
+ * function is within expectations.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(BuiltinsBaseTest, GetTaggedBoolean)
-{
-    EXPECT_EQ(BuiltinsBase::GetTaggedBoolean(false).GetRawData(), JSTaggedValue::False().GetRawData());
-    EXPECT_EQ(BuiltinsBase::GetTaggedBoolean(true).GetRawData(),  JSTaggedValue::True().GetRawData());
+HWTEST_F_L0(BuiltinsBaseTest, GetTaggedBoolean) {
+  EXPECT_EQ(BuiltinsBase::GetTaggedBoolean(false).GetRawData(),
+            JSTaggedValue::False().GetRawData());
+  EXPECT_EQ(BuiltinsBase::GetTaggedBoolean(true).GetRawData(),
+            JSTaggedValue::True().GetRawData());
 }
-}  // namespace panda::test
+} // namespace panda::test

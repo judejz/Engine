@@ -20,26 +20,24 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::base;
 
 namespace panda::test {
-class FilePathHelperTest : public BaseTestWithScope<false> {
-};
+class FilePathHelperTest : public BaseTestWithScope<false> {};
 
-HWTEST_F_L0(FilePathHelperTest, RealPath)
-{
-    std::string filePath = "__FilePathHelperTest.test";
-    EXPECT_TRUE(std::fopen(filePath.c_str(), "r") == nullptr);
+HWTEST_F_L0(FilePathHelperTest, RealPath) {
+  std::string filePath = "__FilePathHelperTest.test";
+  EXPECT_TRUE(std::fopen(filePath.c_str(), "r") == nullptr);
 
-    std::string realPath;
-    bool result = RealPath(filePath, realPath, false);
-    EXPECT_EQ(result, true);
+  std::string realPath;
+  bool result = RealPath(filePath, realPath, false);
+  EXPECT_EQ(result, true);
 
-    std::fstream stream {};
-    stream.open(realPath, std::ios::out);
-    EXPECT_EQ(stream.good(), true);
-    EXPECT_TRUE(std::fopen(realPath.c_str(), "r") != nullptr);
+  std::fstream stream{};
+  stream.open(realPath, std::ios::out);
+  EXPECT_EQ(stream.good(), true);
+  EXPECT_TRUE(std::fopen(realPath.c_str(), "r") != nullptr);
 
-    stream.close();
-    stream.clear();
-    std::remove(filePath.c_str());
-    std::remove(realPath.c_str());
+  stream.close();
+  stream.clear();
+  std::remove(filePath.c_str());
+  std::remove(realPath.c_str());
 }
-}  // namespace panda::test
+} // namespace panda::test

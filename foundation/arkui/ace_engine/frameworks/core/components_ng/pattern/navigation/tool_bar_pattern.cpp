@@ -170,8 +170,8 @@ void NavToolbarPattern::ShowDialogWithNode(const RefPtr<BarItemNode>& barItemNod
         CHECK_NULL_VOID(theme);
         message = Localization::GetInstance()->GetEntryLetters("common.more");
         if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-            dialogNode_ = AgingAdapationDialogUtil::ShowLongPressDialog(
-                message, SymbolSourceInfo(theme->GetMoreSymbolId()));
+            dialogNode_ =
+                AgingAdapationDialogUtil::ShowLongPressDialog(message, SymbolSourceInfo(theme->GetMoreSymbolId()));
             return;
         }
         auto info = ImageSourceInfo("");

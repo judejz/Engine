@@ -29,6 +29,7 @@ using ListDividerMap = std::map<int32_t, ListDivider>;
 
 class RefDividerMap : public AceType {
     DECLARE_ACE_TYPE(RefDividerMap, AceType);
+
 public:
     void SetMap(const ListDividerMap& map)
     {
@@ -39,20 +40,23 @@ public:
     }
     const ListDividerMap& GetMap() const
     {
-        return  refMap_;
+        return refMap_;
     }
+
 private:
     ListDividerMap refMap_;
 };
 
 class ListDividerArithmetic : public CustomAnimatableArithmetic {
     DECLARE_ACE_TYPE(ListDividerArithmetic, CustomAnimatableArithmetic);
+
 public:
     ListDividerArithmetic() = default;
     ~ListDividerArithmetic() override = default;
-   
+
     ListDividerArithmetic(const ListDividerMap& dividerMap, RefPtr<RefDividerMap> ref)
-        : dividermap_(dividerMap), refDivider_(ref) {}
+        : dividermap_(dividerMap), refDivider_(ref)
+    {}
 
     RefPtr<CustomAnimatableArithmetic> Add(const RefPtr<CustomAnimatableArithmetic>& value) const override
     {

@@ -24,13 +24,12 @@ static napi_module mmiIntentionCodeModule = {
     .nm_filename = nullptr,
     .nm_register_func = JsIntentionCode::Export,
     .nm_modname = "multimodalInput.intentionCode",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    napi_module_register(&mmiIntentionCodeModule);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  napi_module_register(&mmiIntentionCodeModule);
 }
 } // namespace MMI
 } // namespace OHOS

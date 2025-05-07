@@ -31,7 +31,6 @@ const char SELECTION_END[] = "selectionEnd";
 const char IS_DELETE[] = "isDelete";
 const char APPEND_TEXT[] = "appendText";
 
-
 } // namespace
 
 void TextEditingValue::ParseFromJson(const JsonValue& json)
@@ -138,7 +137,6 @@ void TextEditingValue::UpdateCompose(int32_t start, int32_t end)
     compose.Update(start, end);
 }
 #endif
-
 
 void TextEditingValue::SelectionAwareTextManipulation(const TextManipulation& manipulation)
 {

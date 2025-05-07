@@ -25,7 +25,7 @@ static const int32_t CREATE_MAX_PARA = 2;
 static const int32_t SUBSCRIBE_MAX_PARA = 2;
 static const int32_t UNSUBSCRIBE_MAX_PARA = 2;
 static const int32_t STR_MAX_SIZE = 256;
-static const int32_t STR_DATA_MAX_SIZE = 64 * 1024;  // 64KB
+static const int32_t STR_DATA_MAX_SIZE = 64 * 1024; // 64KB
 static const int32_t ARGS_TWO_EVENT = 2;
 static const int32_t ARGS_THREE = 3;
 static const int32_t PARAM0_EVENT = 0;
@@ -266,7 +266,7 @@ napi_value ParseParametersBySubscribe(const napi_env& env, const napi_value (&ar
     napi_valuetype valuetype;
     // argv[0]:subscriber
     NAPI_CALL(env, napi_typeof(env, argv[0], &valuetype));
-    
+
     if (valuetype != napi_object) {
         LOGE("Wrong argument type for arg0. Subscribe expected.");
         return nullptr;
@@ -672,7 +672,7 @@ napi_value GetDataByPublish(const napi_env& env, const napi_value& value, std::s
 {
     napi_valuetype valuetype;
     napi_value result = nullptr;
-    char str[STR_DATA_MAX_SIZE] = {0};
+    char str[STR_DATA_MAX_SIZE] = { 0 };
     bool hasProperty = false;
     size_t strLen = 0;
 

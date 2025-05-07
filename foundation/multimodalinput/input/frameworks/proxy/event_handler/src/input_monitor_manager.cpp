@@ -26,28 +26,28 @@ namespace MMI {
 InputMonitorManager::InputMonitorManager() {}
 InputMonitorManager::~InputMonitorManager() {}
 
-int32_t InputMonitorManager::AddMonitor(std::shared_ptr<IInputEventConsumer> monitor, HandleEventType eventType)
-{
-    CHKPR(monitor, INVALID_HANDLER_ID);
-    return AddHandler(InputHandlerType::MONITOR, monitor, eventType);
+int32_t
+InputMonitorManager::AddMonitor(std::shared_ptr<IInputEventConsumer> monitor,
+                                HandleEventType eventType) {
+  CHKPR(monitor, INVALID_HANDLER_ID);
+  return AddHandler(InputHandlerType::MONITOR, monitor, eventType);
 }
 
-void InputMonitorManager::RemoveMonitor(int32_t monitorId)
-{
-    RemoveHandler(monitorId, InputHandlerType::MONITOR);
+void InputMonitorManager::RemoveMonitor(int32_t monitorId) {
+  RemoveHandler(monitorId, InputHandlerType::MONITOR);
 }
 
-void InputMonitorManager::MarkConsumed(int32_t monitorId, int32_t eventId)
-{
-    MMI_HILOGD("Mark consumed state, monitor:%{public}d,event:%{public}d", monitorId, eventId);
-    if (!HasHandler(monitorId)) {
-        MMI_HILOGW("Failed to find the monitorId");
-        return;
-    }
-    int32_t ret = MULTIMODAL_INPUT_CONNECT_MGR->MarkEventConsumed(eventId);
-    if (ret != RET_OK) {
-        MMI_HILOGE("Send to server failed, ret:%{public}d", ret);
-    }
+void InputMonitorManager::MarkConsumed(int32_t monitorId, int32_t eventId) {
+  MMI_HILOGD("Mark consumed state, monitor:%{public}d,event:%{public}d",
+             monitorId, eventId);
+  if (!HasHandler(monitorId)) {
+    MMI_HILOGW("Failed to find the monitorId");
+    return;
+  }
+  int32_t ret = MULTIMODAL_INPUT_CONNECT_MGR->MarkEventConsumed(eventId);
+  if (ret != RET_OK) {
+    MMI_HILOGE("Send to server failed, ret:%{public}d", ret);
+  }
 }
 } // namespace MMI
 } // namespace OHOS

@@ -26,7 +26,7 @@ extern "C" {
 /**
  * Track the beginning of a context.
  */
-void StartTrace(uint64_t label, const std::string& value, float limit = -1);
+void StartTrace(uint64_t label, const std::string &value, float limit = -1);
 
 /**
  * Track the end of a context.

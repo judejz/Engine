@@ -16,32 +16,34 @@
 #ifndef OHOS_DRM_MEDIA_DECRYPT_MODULE_SERVICE_STUB_H
 #define OHOS_DRM_MEDIA_DECRYPT_MODULE_SERVICE_STUB_H
 
-#include <mutex>
-#include <map>
-#include <iostream>
-#include <vector>
-#include "remote_request_code.h"
-#include "iremote_stub.h"
 #include "drm_death_recipient.h"
 #include "i_drm_listener.h"
 #include "i_mediadecryptmodule_service.h"
+#include "iremote_stub.h"
+#include "remote_request_code.h"
+#include <iostream>
+#include <map>
+#include <mutex>
+#include <vector>
 
 namespace OHOS {
 namespace DrmStandard {
-class MediaDecryptModuleServiceStub : public IRemoteStub<IMediaDecryptModuleService> {
+class MediaDecryptModuleServiceStub
+    : public IRemoteStub<IMediaDecryptModuleService> {
 public:
-    MediaDecryptModuleServiceStub();
-    ~MediaDecryptModuleServiceStub();
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-        MessageOption &option) override;
+  MediaDecryptModuleServiceStub();
+  ~MediaDecryptModuleServiceStub();
+  virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                                  MessageParcel &reply,
+                                  MessageOption &option) override;
 
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
+  int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
 
 private:
-    void MediaDecryptModuleClientDied(pid_t pid);
-    std::recursive_mutex decryptModuleStubMutex_;
-    sptr<DrmDeathRecipient> deathRecipient_ = nullptr;
-    sptr<IDrmListener> clientListener_ = nullptr;
+  void MediaDecryptModuleClientDied(pid_t pid);
+  std::recursive_mutex decryptModuleStubMutex_;
+  sptr<DrmDeathRecipient> deathRecipient_ = nullptr;
+  sptr<IDrmListener> clientListener_ = nullptr;
 };
 } // namespace DrmStandard
 } // namespace OHOS

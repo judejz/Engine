@@ -118,8 +118,7 @@ RefPtr<PixelMap> CreatePixelMapFromNapiValue(const shared_ptr<JsRuntime>& runtim
         LOGE("pixelMapNapiEntry is null");
         return nullptr;
     }
-    void* pixmapPtrAddr =
-        pixelMapNapiEntry(reinterpret_cast<napi_env>(nativeEngine), napiValue);
+    void* pixmapPtrAddr = pixelMapNapiEntry(reinterpret_cast<napi_env>(nativeEngine), napiValue);
     if (pixmapPtrAddr == nullptr) {
         LOGE(" Failed to get pixmap pointer");
         return nullptr;
@@ -758,8 +757,8 @@ std::string GetDeviceInfo()
     std::string tmp = SystemProperties::GetApiVersion();
     if (tmp != SystemProperties::INVALID_PARAM) {
         char* tmpEnd = nullptr;
-        infoList->Put("apiVersion", static_cast<int32_t>(
-	    std::strtol(SystemProperties::GetApiVersion().c_str(), &tmpEnd, SYSTEM_BASE)));
+        infoList->Put("apiVersion",
+            static_cast<int32_t>(std::strtol(SystemProperties::GetApiVersion().c_str(), &tmpEnd, SYSTEM_BASE)));
     } else {
         infoList->Put("apiVersion", "N/A");
     }
@@ -1793,8 +1792,8 @@ shared_ptr<JsValue> JsHandleAnimator(
     }
     if (!arg) {
         LOGE("arg is nullptr");
-        runtime->ThrowError("Parameter error. The number of parameters must be greater than or equal to 1.",
-            ERROR_CODE_PARAM_INVALID);
+        runtime->ThrowError(
+            "Parameter error. The number of parameters must be greater than or equal to 1.", ERROR_CODE_PARAM_INVALID);
         return runtime->NewNull();
     }
     auto page = GetStagingPage(runtime);
@@ -1805,8 +1804,8 @@ shared_ptr<JsValue> JsHandleAnimator(
     std::string arguments = arg->ToString(runtime);
     // argv[1] is "1" when input null.
     if (arguments == "\"1\"") {
-        runtime->ThrowError("Parameter error. The number of parameters must be greater than or equal to 1.",
-            ERROR_CODE_PARAM_INVALID);
+        runtime->ThrowError(
+            "Parameter error. The number of parameters must be greater than or equal to 1.", ERROR_CODE_PARAM_INVALID);
         return runtime->NewNull();
     }
     if (methodName == ANIMATOR_CREATE_ANIMATOR || methodName == ANIMATOR_CREATE) {
@@ -2201,8 +2200,8 @@ shared_ptr<JsValue> JsCallComponent(const shared_ptr<JsRuntime>& runtime, const 
             if (node == nullptr) {
                 LOGE("node is nullptr");
             }
-            auto command = Referenced::MakeRefPtr<JsCommandAppendElement>(node ? node->GetTag() : "", childNodeId,
-			    nodeId);
+            auto command =
+                Referenced::MakeRefPtr<JsCommandAppendElement>(node ? node->GetTag() : "", childNodeId, nodeId);
             sPage->PushCommand(command);
             if (!sPage->CheckPageCreated() && sPage->GetCommandSize() > FRAGMENT_SIZE) {
                 sPage->FlushCommands();
@@ -2259,10 +2258,7 @@ std::shared_ptr<JsValue> AppClearData(const shared_ptr<JsRuntime>& runtime, cons
         while (iter != JsiEngineInstance::dataMap_.end()) {
             std::string key = iter->first;
             std::string val = iter->second;
-            strResult.append("\"")
-                .append(key)
-                .append("\":")
-                .append(val);
+            strResult.append("\"").append(key).append("\":").append(val);
             ++iter;
             if (iter != JsiEngineInstance::dataMap_.end()) {
                 strResult.append(",");
@@ -3218,7 +3214,7 @@ void JsiEngine::RegisterAssetFunc()
 {
     auto weakDelegate = WeakPtr(engineInstance_->GetDelegate());
     auto&& assetFunc = [weakDelegate](const std::string& uri, uint8_t** buff, size_t* buffSize,
-        std::vector<uint8_t>& content, std::string& ami, bool& useSecureMem, bool isRestricted) {
+                           std::vector<uint8_t>& content, std::string& ami, bool& useSecureMem, bool isRestricted) {
         LOGI("WorkerCore RegisterAssetFunc called");
         auto delegate = weakDelegate.Upgrade();
         if (delegate == nullptr) {
@@ -3295,7 +3291,7 @@ void JsiEngine::GetLoadOptions(std::string& optionStr, bool isMainPage, bool has
     optionStr = renderOption->ToString();
 }
 
-bool JsiEngine::ExecuteAbc(const std::string &fileName)
+bool JsiEngine::ExecuteAbc(const std::string& fileName)
 {
     auto runtime = engineInstance_->GetJsRuntime();
     auto delegate = engineInstance_->GetDelegate();

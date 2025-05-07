@@ -23,72 +23,73 @@
 namespace panda::ecmascript::kungfu {
 class NTypeHCRLowering : public PassVisitor {
 public:
-    NTypeHCRLowering(Circuit *circuit, RPOVisitor *visitor, PassContext *ctx, const CString &recordName,
-                     const MethodLiteral *methodLiteral, Chunk* chunk)
-        : PassVisitor(circuit, chunk, visitor),
-          circuit_(circuit),
-          acc_(circuit),
-          compilationEnv_(ctx->GetCompilationEnv()),
-          builder_(circuit, ctx->GetCompilerConfig()),
-          dependEntry_(circuit->GetDependRoot()),
-          jsPandaFile_(ctx->GetJSPandaFile()),
-          recordName_(recordName),
-          methodLiteral_(methodLiteral),
-          profiling_(ctx->GetCompilerConfig()->IsProfiling()),
-          traceBc_(ctx->GetCompilerConfig()->IsTraceBC()),
-          glue_(acc_.GetGlueFromArgList()) {}
+  NTypeHCRLowering(Circuit *circuit, RPOVisitor *visitor, PassContext *ctx,
+                   const CString &recordName,
+                   const MethodLiteral *methodLiteral, Chunk *chunk)
+      : PassVisitor(circuit, chunk, visitor), circuit_(circuit), acc_(circuit),
+        compilationEnv_(ctx->GetCompilationEnv()),
+        builder_(circuit, ctx->GetCompilerConfig()),
+        dependEntry_(circuit->GetDependRoot()),
+        jsPandaFile_(ctx->GetJSPandaFile()), recordName_(recordName),
+        methodLiteral_(methodLiteral),
+        profiling_(ctx->GetCompilerConfig()->IsProfiling()),
+        traceBc_(ctx->GetCompilerConfig()->IsTraceBC()),
+        glue_(acc_.GetGlueFromArgList()) {}
 
-    ~NTypeHCRLowering() = default;
-    GateRef VisitGate(GateRef gate) override;
+  ~NTypeHCRLowering() = default;
+  GateRef VisitGate(GateRef gate) override;
+
 private:
-    static constexpr int MAX_TAGGED_ARRAY_LENGTH = 50;
-    void Lower(GateRef gate);
-    void LowerCreateArray(GateRef gate, GateRef glue);
-    void LowerCreateArrayWithBuffer(GateRef gate, GateRef glue);
-    void LowerCreateArguments(GateRef gate, GateRef glue);
-    void LowerCreateEmptyArray(GateRef gate, GateRef glue);
-    void LowerCreateArrayWithOwn(GateRef gate, GateRef glue);
-    void LowerStoreModuleVar(GateRef gate, GateRef glue);
-    void LowerLdLocalModuleVar(GateRef gate);
+  static constexpr int MAX_TAGGED_ARRAY_LENGTH = 50;
+  void Lower(GateRef gate);
+  void LowerCreateArray(GateRef gate, GateRef glue);
+  void LowerCreateArrayWithBuffer(GateRef gate, GateRef glue);
+  void LowerCreateArguments(GateRef gate, GateRef glue);
+  void LowerCreateEmptyArray(GateRef gate, GateRef glue);
+  void LowerCreateArrayWithOwn(GateRef gate, GateRef glue);
+  void LowerStoreModuleVar(GateRef gate, GateRef glue);
+  void LowerLdLocalModuleVar(GateRef gate);
 
-    GateRef LoadFromConstPool(GateRef unsharedConstPool, size_t index, size_t valVecType);
-    GateRef NewActualArgv(GateRef gate, GateRef glue);
-    GateRef NewJSArrayLiteral(GateRef glue, GateRef gate, GateRef elements, GateRef length, uint32_t hintLength = 0);
-    GateRef NewTaggedArray(size_t length, GateRef glue);
-    GateRef CreateElementsWithLength(GateRef gate, GateRef glue, size_t arrayLength);
-    GateRef LowerCallRuntime(GateRef glue, GateRef hirGate, int index, const std::vector<GateRef> &args,
-                             bool useLabel = false);
-    void ReplaceGateWithPendingException(GateRef gate, GateRef state, GateRef depend, GateRef value);
+  GateRef LoadFromConstPool(GateRef unsharedConstPool, size_t index,
+                            size_t valVecType);
+  GateRef NewActualArgv(GateRef gate, GateRef glue);
+  GateRef NewJSArrayLiteral(GateRef glue, GateRef gate, GateRef elements,
+                            GateRef length, uint32_t hintLength = 0);
+  GateRef NewTaggedArray(size_t length, GateRef glue);
+  GateRef CreateElementsWithLength(GateRef gate, GateRef glue,
+                                   size_t arrayLength);
+  GateRef LowerCallRuntime(GateRef glue, GateRef hirGate, int index,
+                           const std::vector<GateRef> &args,
+                           bool useLabel = false);
+  void ReplaceGateWithPendingException(GateRef gate, GateRef state,
+                                       GateRef depend, GateRef value);
 
-    GateRef GetFrameState(GateRef gate) const
-    {
-        return acc_.GetFrameState(gate);
-    }
+  GateRef GetFrameState(GateRef gate) const { return acc_.GetFrameState(gate); }
 
-    JSTaggedValue GetConstantpoolValue(uint32_t cpId)
-    {
-        return compilationEnv_->FindConstpool(jsPandaFile_, cpId);
-    }
+  JSTaggedValue GetConstantpoolValue(uint32_t cpId) {
+    return compilationEnv_->FindConstpool(jsPandaFile_, cpId);
+  }
 
-    JSTaggedValue GetArrayLiteralValue(uint32_t cpId, uint32_t cpIdx)
-    {
-        JSTaggedValue cp = GetConstantpoolValue(cpId);
-        JSTaggedValue unsharedCp = compilationEnv_->FindOrCreateUnsharedConstpool(cp);
-        return compilationEnv_->GetArrayLiteralFromCache(unsharedCp, cpIdx, recordName_);
-    }
+  JSTaggedValue GetArrayLiteralValue(uint32_t cpId, uint32_t cpIdx) {
+    JSTaggedValue cp = GetConstantpoolValue(cpId);
+    JSTaggedValue unsharedCp =
+        compilationEnv_->FindOrCreateUnsharedConstpool(cp);
+    return compilationEnv_->GetArrayLiteralFromCache(unsharedCp, cpIdx,
+                                                     recordName_);
+  }
 
-    Circuit *circuit_ {nullptr};
-    GateAccessor acc_;
-    CompilationEnv *compilationEnv_ {nullptr};
-    CircuitBuilder builder_;
-    GateRef dependEntry_;
-    const JSPandaFile *jsPandaFile_ {nullptr};
-    const CString &recordName_;
-    const MethodLiteral *methodLiteral_ {nullptr};
-    panda_file::File::EntityId methodId_ {0};
-    bool profiling_ {false};
-    bool traceBc_ {false};
-    GateRef glue_ {Circuit::NullGate()};
+  Circuit *circuit_{nullptr};
+  GateAccessor acc_;
+  CompilationEnv *compilationEnv_{nullptr};
+  CircuitBuilder builder_;
+  GateRef dependEntry_;
+  const JSPandaFile *jsPandaFile_{nullptr};
+  const CString &recordName_;
+  const MethodLiteral *methodLiteral_{nullptr};
+  panda_file::File::EntityId methodId_{0};
+  bool profiling_{false};
+  bool traceBc_{false};
+  GateRef glue_{Circuit::NullGate()};
 };
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_NTYPE_HCR_LOWERING_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_NTYPE_HCR_LOWERING_H

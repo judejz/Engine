@@ -105,13 +105,14 @@ public:
         return false;
     }
     static bool CheckTextureSize(GLsizei offset, GLsizei w, GLsizei real);
-    static const std::vector<GLenum> &GetSupportInternalFormatGroup1();
-    static const std::vector<GLenum> &GetSupportInternalFormatGroup2();
+    static const std::vector<GLenum>& GetSupportInternalFormatGroup1();
+    static const std::vector<GLenum>& GetSupportInternalFormatGroup2();
     static const std::vector<GLenum>& GetSupportedInternalFormats();
     static const std::vector<GLenum>& GetSupportedFormats();
     static const std::vector<GLenum>& GetSupportedTypes();
     static const std::set<TextureFormatTypeMap, TextureFormatTypeMapCompare>& GetSupportedFormatTypeMaps();
     static BufferDataType ChangeToBufferDataType(GLenum type);
+
 private:
     const TextureLevelInfo* GetTextureLevel(GLenum target, GLint level) const;
     GLenum target_ { 0 };
@@ -148,7 +149,7 @@ struct TextureLevelInfo {
     GLsizei height { 0 };
     GLsizei depth { 0 };
     GLenum type { 0 };
-    void Dump(const std::string &info, GLenum target, GLint level) const;
+    void Dump(const std::string& info, GLenum target, GLint level) const;
 };
 
 struct TextureFormatTypeMap {
@@ -159,11 +160,11 @@ struct TextureFormatTypeMap {
 };
 
 struct TextureFormatTypeMapCompare {
-    bool operator() (const TextureFormatTypeMap& lhs, const TextureFormatTypeMap& rhs) const
+    bool operator()(const TextureFormatTypeMap& lhs, const TextureFormatTypeMap& rhs) const
     {
         return (lhs.internalFormat < rhs.internalFormat ||
-            ((lhs.internalFormat == rhs.internalFormat) && (lhs.format < rhs.format)) ||
-            ((lhs.internalFormat == rhs.internalFormat) && (lhs.format == rhs.format) && (lhs.type < rhs.type)));
+                ((lhs.internalFormat == rhs.internalFormat) && (lhs.format < rhs.format)) ||
+                ((lhs.internalFormat == rhs.internalFormat) && (lhs.format == rhs.format) && (lhs.type < rhs.type)));
     }
 };
 } // namespace Rosen

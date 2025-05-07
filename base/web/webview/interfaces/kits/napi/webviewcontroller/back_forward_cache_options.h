@@ -50,7 +50,7 @@ private:
     bool mediaTakeOver_ = false;
 };
 
-}
-}
+} // namespace NWeb
+} // namespace OHOS
 
 #endif

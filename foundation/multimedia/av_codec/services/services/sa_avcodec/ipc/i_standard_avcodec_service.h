@@ -25,18 +25,20 @@ namespace OHOS {
 namespace MediaAVCodec {
 class IStandardAVCodecService : public IRemoteBroker {
 public:
-    /**
-     * sub system ability ID
-     */
-    enum AVCodecSystemAbility : int32_t {
-        AVCODEC_CODECLIST,
-        AVCODEC_CODEC,
-    };
+  /**
+   * sub system ability ID
+   */
+  enum AVCodecSystemAbility : int32_t {
+    AVCODEC_CODECLIST,
+    AVCODEC_CODEC,
+  };
 
-    virtual int32_t GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
-        const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &stubObject) = 0;
+  virtual int32_t
+  GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
+                      const sptr<IRemoteObject> &listener,
+                      sptr<IRemoteObject> &stubObject) = 0;
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecServiceInterface");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecServiceInterface");
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

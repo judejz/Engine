@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "image_receiver_impl.h"
+#include <gtest/gtest.h>
 
 namespace OHOS {
 namespace Multimedia {
@@ -23,8 +23,8 @@ using namespace OHOS::Media;
 
 class ImageReceiverImplTest : public testing::Test {
 public:
-    ImageReceiverImplTest() {}
-    ~ImageReceiverImplTest() {}
+  ImageReceiverImplTest() {}
+  ~ImageReceiverImplTest() {}
 };
 
 /**
@@ -32,23 +32,22 @@ public:
  * @tc.desc: test ImageReceiverImpl
  * @tc.type: FUNC
  */
-HWTEST_F(ImageReceiverImplTest, ImageReceiverImplTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageReceiverImplTest: ImageReceiverImplTest001 start";
-    ImageReceiverImpl imageReceiverNull(nullptr);
-    CSize size;
-    imageReceiverNull.GetSize(&size);
-    int32_t capacity;
-    imageReceiverNull.GetCapacity(&capacity);
-    int32_t format;
-    imageReceiverNull.GetFormat(&format);
-    imageReceiverNull.GetReceivingSurfaceId();
-    imageReceiverNull.ReadNextImage();
-    imageReceiverNull.ReadLatestImage();
-    imageReceiverNull.Release();
-    ImageReceiverImpl::CreateImageReceiver(0, 0, 0, 0);
-    ImageReceiverImpl::CreateImageReceiver(100, 100, 2000, 8);
-    GTEST_LOG_(INFO) << "ImageReceiverImplTest: ImageReceiverImplTest001 end";
+HWTEST_F(ImageReceiverImplTest, ImageReceiverImplTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageReceiverImplTest: ImageReceiverImplTest001 start";
+  ImageReceiverImpl imageReceiverNull(nullptr);
+  CSize size;
+  imageReceiverNull.GetSize(&size);
+  int32_t capacity;
+  imageReceiverNull.GetCapacity(&capacity);
+  int32_t format;
+  imageReceiverNull.GetFormat(&format);
+  imageReceiverNull.GetReceivingSurfaceId();
+  imageReceiverNull.ReadNextImage();
+  imageReceiverNull.ReadLatestImage();
+  imageReceiverNull.Release();
+  ImageReceiverImpl::CreateImageReceiver(0, 0, 0, 0);
+  ImageReceiverImpl::CreateImageReceiver(100, 100, 2000, 8);
+  GTEST_LOG_(INFO) << "ImageReceiverImplTest: ImageReceiverImplTest001 end";
 }
 
 /**
@@ -56,21 +55,20 @@ HWTEST_F(ImageReceiverImplTest, ImageReceiverImplTest001, TestSize.Level3)
  * @tc.desc: test ImageReceiverImpl
  * @tc.type: FUNC
  */
-HWTEST_F(ImageReceiverImplTest, ImageReceiverImplTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageReceiverImplTest: ImageReceiverImplTest002 start";
-    auto imageReceiver = ImageReceiver::CreateImageReceiver(100, 100, 2000, 8);
-    ImageReceiverImpl imageReceiverNull(imageReceiver);
-    CSize size;
-    imageReceiverNull.GetSize(&size);
-    int32_t capacity;
-    imageReceiverNull.GetCapacity(&capacity);
-    int32_t format;
-    imageReceiverNull.GetFormat(&format);
-    imageReceiverNull.GetReceivingSurfaceId();
-    imageReceiverNull.ReadNextImage();
-    imageReceiverNull.ReadLatestImage();
-    GTEST_LOG_(INFO) << "ImageReceiverImplTest: ImageReceiverImplTest002 end";
+HWTEST_F(ImageReceiverImplTest, ImageReceiverImplTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageReceiverImplTest: ImageReceiverImplTest002 start";
+  auto imageReceiver = ImageReceiver::CreateImageReceiver(100, 100, 2000, 8);
+  ImageReceiverImpl imageReceiverNull(imageReceiver);
+  CSize size;
+  imageReceiverNull.GetSize(&size);
+  int32_t capacity;
+  imageReceiverNull.GetCapacity(&capacity);
+  int32_t format;
+  imageReceiverNull.GetFormat(&format);
+  imageReceiverNull.GetReceivingSurfaceId();
+  imageReceiverNull.ReadNextImage();
+  imageReceiverNull.ReadLatestImage();
+  GTEST_LOG_(INFO) << "ImageReceiverImplTest: ImageReceiverImplTest002 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

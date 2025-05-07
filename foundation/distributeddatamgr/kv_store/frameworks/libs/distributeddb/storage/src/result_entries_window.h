@@ -16,34 +16,34 @@
 #ifndef RESULT_ENTRIES_WINDOW_H
 #define RESULT_ENTRIES_WINDOW_H
 
-#include "macro_utils.h"
 #include "ikvdb_raw_cursor.h"
+#include "macro_utils.h"
 
 namespace DistributedDB {
 class ResultEntriesWindow {
 public:
-    ResultEntriesWindow();
-    ~ResultEntriesWindow();
-    int Init(IKvDBRawCursor *rawCursor, int64_t windowSize, double scale);
-    DISABLE_COPY_ASSIGN_MOVE(ResultEntriesWindow);
-    int GetTotalCount() const;
-    int GetCurrentPosition() const;
-    bool MoveToPosition(int position);
-    int GetEntry(Entry &entry) const;
+  ResultEntriesWindow();
+  ~ResultEntriesWindow();
+  int Init(IKvDBRawCursor *rawCursor, int64_t windowSize, double scale);
+  DISABLE_COPY_ASSIGN_MOVE(ResultEntriesWindow);
+  int GetTotalCount() const;
+  int GetCurrentPosition() const;
+  bool MoveToPosition(int position);
+  int GetEntry(Entry &entry) const;
 
 private:
-    void ResetWindow();
-    int SetCursor(int begin, int target);
-    int LoadData(int begin, int target) const;
+  void ResetWindow();
+  int SetCursor(int begin, int target);
+  int LoadData(int begin, int target) const;
 
 private:
-    static const int64_t MAX_WINDOW_SIZE = 0xFFFFFFFFL; // 4G - 1
-    mutable IKvDBRawCursor *rawCursor_;
-    int64_t windowSize_;
-    int totalCount_;
-    mutable std::vector<Entry> buffer_;
-    int begin_;
-    int currentPosition_;
+  static const int64_t MAX_WINDOW_SIZE = 0xFFFFFFFFL; // 4G - 1
+  mutable IKvDBRawCursor *rawCursor_;
+  int64_t windowSize_;
+  int totalCount_;
+  mutable std::vector<Entry> buffer_;
+  int begin_;
+  int currentPosition_;
 };
 } // namespace DistributedDB
 

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <array>
 #include <algorithm>
+#include <array>
 
 #include "base64_utils.h"
 
@@ -109,9 +109,7 @@ std::string Encode(const std::string &source)
             continue;
         }
         MakeCharFour(charArrayThree, charArrayFour);
-        std::for_each(charArrayFour.begin(), charArrayFour.end(), [&ret](uint8_t idx) {
-            ret += BASE64_CHARS[idx];
-        });
+        std::for_each(charArrayFour.begin(), charArrayFour.end(), [&ret](uint8_t idx) { ret += BASE64_CHARS[idx]; });
         index = 0;
     }
     if (index == 0) {
@@ -153,9 +151,8 @@ std::string Decode(const std::string &encoded)
             charArrayFour[index] = BASE64_CHARS.find(static_cast<char>(charArrayFour[index]));
         }
         MakeCharTree(charArrayFour, charArrayThree);
-        std::for_each(charArrayThree.begin(), charArrayThree.end(), [&ret](uint8_t idx) {
-            ret += static_cast<char>(idx);
-        });
+        std::for_each(charArrayThree.begin(), charArrayThree.end(),
+                      [&ret](uint8_t idx) { ret += static_cast<char>(idx); });
         index = 0;
     }
     if (index == 0) {

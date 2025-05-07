@@ -14,7 +14,6 @@
  */
 
 #include "gtest/gtest.h"
-
 #include "interfaces/inner_api/ace/navigation_controller.h"
 
 using namespace testing;

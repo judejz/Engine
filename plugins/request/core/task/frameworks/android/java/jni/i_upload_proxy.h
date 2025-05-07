@@ -20,7 +20,7 @@
 #include <string>
 
 namespace OHOS::Plugin::Request {
-using UploadCallback = std::function<void(int64_t taskId, const std::string &type, const std::string &params)>;
+using UploadCallback = std::function<void(int64_t taskId, const std::string& type, const std::string& params)>;
 class IUploadProxy {
 public:
     virtual ~IUploadProxy() = default;

@@ -15,9 +15,9 @@
 
 #include "dumpheapsnapshot2_fuzzer.h"
 
-#include "ecmascript/napi/include/jsnapi.h"
-#include "ecmascript/napi/include/dfx_jsnapi.h"
 #include "ecmascript/ecma_string-inl.h"
+#include "ecmascript/napi/include/dfx_jsnapi.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
@@ -25,37 +25,35 @@ using namespace panda::ecmascript;
 #define MAXBYTELEN sizeof(int)
 
 namespace OHOS {
-    void DumpHeapSnapshot2FuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        DumpFormat dumpFormat = DumpFormat::JSON;
-        if (size <= 0) {
-            return;
-        }
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&dumpFormat, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        DumpSnapShotOption dumpOption;
-        dumpOption.dumpFormat = dumpFormat;
-        dumpOption.isVmMode = true;
-        dumpOption.isPrivate = false;
-        dumpOption.captureNumericValue = false;
-        std::string path(data, data + size);
-        DFXJSNApi::DumpHeapSnapshot(vm, path, dumpOption);
-        JSNApi::DestroyJSVM(vm);
-    }
+void DumpHeapSnapshot2FuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  DumpFormat dumpFormat = DumpFormat::JSON;
+  if (size <= 0) {
+    return;
+  }
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&dumpFormat, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  DumpSnapShotOption dumpOption;
+  dumpOption.dumpFormat = dumpFormat;
+  dumpOption.isVmMode = true;
+  dumpOption.isPrivate = false;
+  dumpOption.captureNumericValue = false;
+  std::string path(data, data + size);
+  DFXJSNApi::DumpHeapSnapshot(vm, path, dumpOption);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::DumpHeapSnapshot2FuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::DumpHeapSnapshot2FuzzTest(data, size);
+  return 0;
 }

@@ -16,30 +16,32 @@
 #define LOG_TAG "IpcStreamListenerImpl"
 #endif
 
-#include "cinttypes"
 #include "ipc_stream_listener_impl.h"
-#include "audio_service_log.h"
 #include "audio_errors.h"
+#include "audio_service_log.h"
+#include "cinttypes"
 
 namespace OHOS {
 namespace AudioStandard {
-IpcStreamListenerImpl::IpcStreamListenerImpl(std::shared_ptr<IStreamListener> innerListener)
-{
-    if (innerListener == nullptr) {
-        AUDIO_ERR_LOG("IpcStreamListenerImpl() find null rendererInClinet");
-    }
-    innerListener_ = innerListener;
+IpcStreamListenerImpl::IpcStreamListenerImpl(
+    std::shared_ptr<IStreamListener> innerListener) {
+  if (innerListener == nullptr) {
+    AUDIO_ERR_LOG("IpcStreamListenerImpl() find null rendererInClinet");
+  }
+  innerListener_ = innerListener;
 }
 
-int32_t IpcStreamListenerImpl::OnOperationHandled(Operation operation, int64_t result)
-{
-    std::shared_ptr<IStreamListener> listener = innerListener_.lock();
-    if (listener == nullptr) {
-        AUDIO_WARNING_LOG("OnOperationHandled() find innerListener_ is null, operation:%{public}d result:"
-            "%{public}" PRId64".", operation, result);
-        return ERR_ILLEGAL_STATE;
-    }
-    return listener->OnOperationHandled(operation, result);
+int32_t IpcStreamListenerImpl::OnOperationHandled(Operation operation,
+                                                  int64_t result) {
+  std::shared_ptr<IStreamListener> listener = innerListener_.lock();
+  if (listener == nullptr) {
+    AUDIO_WARNING_LOG("OnOperationHandled() find innerListener_ is null, "
+                      "operation:%{public}d result:"
+                      "%{public}" PRId64 ".",
+                      operation, result);
+    return ERR_ILLEGAL_STATE;
+  }
+  return listener->OnOperationHandled(operation, result);
 }
 } // namespace AudioStandard
 } // namespace OHOS

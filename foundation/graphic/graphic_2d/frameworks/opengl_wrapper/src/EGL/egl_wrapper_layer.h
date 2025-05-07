@@ -14,25 +14,29 @@
  */
 #ifndef FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_LAYER_H
 #define FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_LAYER_H
+#include <EGL/egl.h>
 #include <string>
 #include <vector>
-#include <EGL/egl.h>
+
 #include "egl_defs.h"
 #include "egl_system_layers_manager.h"
 
 namespace OHOS {
-using GetNextLayerAddr = void *(*)(void *, const char *);
-using LayerInitFunc = EglWrapperFuncPointer (*)(const void *, GetNextLayerAddr);
-using LayerSetupFunc = EglWrapperFuncPointer (*)(const char *, EglWrapperFuncPointer);
+using GetNextLayerAddr = void* (*)(void*, const char*);
+using LayerInitFunc = EglWrapperFuncPointer (*)(const void*, GetNextLayerAddr);
+using LayerSetupFunc = EglWrapperFuncPointer (*)(const char*, EglWrapperFuncPointer);
 using FunctionTable = std::map<std::string, EglWrapperFuncPointer>;
 
 class EglWrapperLayer {
 public:
     static EglWrapperLayer& GetInstance();
     ~EglWrapperLayer();
-    bool Init(EglWrapperDispatchTable *table);
+    bool Init(EglWrapperDispatchTable* table);
 #if USE_IGRAPHICS_EXTENDS_HOOKS
-    bool GetIGraphicsLogicStatus() { return iGraphicsLogic; }
+    bool GetIGraphicsLogicStatus()
+    {
+        return iGraphicsLogic;
+    }
 #endif
     bool InitBundleInfo();
 
@@ -40,8 +44,8 @@ private:
     EglWrapperLayer() : initialized_(false) {};
     bool LoadLayers(void);
     bool LoadLayerFuncs(std::string realLayerPath);
-    void InitLayers(EglWrapperDispatchTable *table);
-    void SetupLayerFuncTbl(EglWrapperDispatchTable *table);
+    void InitLayers(EglWrapperDispatchTable* table);
+    void SetupLayerFuncTbl(EglWrapperDispatchTable* table);
 
     std::vector<LayerInitFunc> layerInit_;
     std::vector<LayerSetupFunc> layerSetup_;

@@ -13,28 +13,25 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_font.h"
 
 using namespace testing;
 using namespace testing::ext;
 
-void SkFont::setSize(SkScalar size)
-{
-}
+void SkFont::setSize(SkScalar size) {}
 
-SkScalar SkFont::getMetrics(SkFontMetrics *metrics) const
+SkScalar SkFont::getMetrics(SkFontMetrics* metrics) const
 {
-    return 1.0;     // set getMetrics return value
+    return 1.0; // set getMetrics return value
 }
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineFontTest : public testing::Test {
-};
+class TexgineFontTest : public testing::Test {};
 
 /**
  * @tc.name:SetTypeface
@@ -48,7 +45,7 @@ HWTEST_F(TexgineFontTest, SetTypeface, TestSize.Level1)
     std::shared_ptr<TexgineTypeface> tt2 = std::make_shared<TexgineTypeface>();
     EXPECT_NO_THROW({
         tf->SetTypeface(tt1);
-    tf->SetTypeface(tt2);
+        tf->SetTypeface(tt2);
     });
 }
 
@@ -60,9 +57,7 @@ HWTEST_F(TexgineFontTest, SetTypeface, TestSize.Level1)
 HWTEST_F(TexgineFontTest, SetSize, TestSize.Level1)
 {
     std::shared_ptr<TexgineFont> tf = std::make_shared<TexgineFont>();
-    EXPECT_NO_THROW({
-        tf->SetSize(0.0);
-    });
+    EXPECT_NO_THROW({ tf->SetSize(0.0); });
 }
 
 /**

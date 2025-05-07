@@ -20,26 +20,29 @@
 namespace panda::ecmascript::kungfu {
 class BuiltinsNumberStubBuilder : public BuiltinsStubBuilder {
 public:
-    explicit BuiltinsNumberStubBuilder(StubBuilder *parent)
-        : BuiltinsStubBuilder(parent) {}
-    BuiltinsNumberStubBuilder(BuiltinsStubBuilder *parent, GateRef glue, GateRef thisValue, GateRef numArgs)
-        : BuiltinsStubBuilder(parent), glue_(glue), thisValue_(thisValue), numArgs_(numArgs) {}
-    ~BuiltinsNumberStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(BuiltinsNumberStubBuilder);
-    NO_COPY_SEMANTIC(BuiltinsNumberStubBuilder);
-    void GenerateCircuit() override {}
-#define DECLARE_BUILTINS_NUMBER_STUB_BUILDER(method, ...)           \
-    void method(Variable *result, Label *exit, Label *slowPath);
-BUILTINS_WITH_NUMBER_STUB_BUILDER(DECLARE_BUILTINS_NUMBER_STUB_BUILDER)
+  explicit BuiltinsNumberStubBuilder(StubBuilder *parent)
+      : BuiltinsStubBuilder(parent) {}
+  BuiltinsNumberStubBuilder(BuiltinsStubBuilder *parent, GateRef glue,
+                            GateRef thisValue, GateRef numArgs)
+      : BuiltinsStubBuilder(parent), glue_(glue), thisValue_(thisValue),
+        numArgs_(numArgs) {}
+  ~BuiltinsNumberStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(BuiltinsNumberStubBuilder);
+  NO_COPY_SEMANTIC(BuiltinsNumberStubBuilder);
+  void GenerateCircuit() override {}
+#define DECLARE_BUILTINS_NUMBER_STUB_BUILDER(method, ...)                      \
+  void method(Variable *result, Label *exit, Label *slowPath);
+  BUILTINS_WITH_NUMBER_STUB_BUILDER(DECLARE_BUILTINS_NUMBER_STUB_BUILDER)
 #undef DECLARE_BUILTINS_NUMBER_STUB_BUILDER
 
-    void GenNumberConstructor(GateRef nativeCode, GateRef func, GateRef newTarget);
-    GateRef NumberToString(GateRef number, GateRef radix);
+  void GenNumberConstructor(GateRef nativeCode, GateRef func,
+                            GateRef newTarget);
+  GateRef NumberToString(GateRef number, GateRef radix);
 
 private:
-    GateRef glue_ { Circuit::NullGate() };
-    GateRef thisValue_ { Circuit::NullGate() };
-    GateRef numArgs_ { Circuit::NullGate() };
+  GateRef glue_{Circuit::NullGate()};
+  GateRef thisValue_{Circuit::NullGate()};
+  GateRef numArgs_{Circuit::NullGate()};
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTINS_NUMBER_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTINS_NUMBER_STUB_BUILDER_H

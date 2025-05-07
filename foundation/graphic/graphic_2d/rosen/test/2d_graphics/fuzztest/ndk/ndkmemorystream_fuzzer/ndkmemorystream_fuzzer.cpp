@@ -18,11 +18,10 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "drawing_memory_stream.h"
 #include "get_object.h"
 #include "rosen_text/typography.h"
 #include "rosen_text/typography_create.h"
-
-#include "drawing_memory_stream.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -54,14 +53,13 @@ void NativeDrawingMemoryStreamTest(const uint8_t* data, size_t size)
     OH_Drawing_MemoryStreamCreate(nullptr, 0, copyData);
 
     if (str != nullptr) {
-        delete [] str;
+        delete[] str;
         str = nullptr;
     }
 
     OH_Drawing_MemoryStreamDestroy(memoryStream);
     OH_Drawing_MemoryStreamDestroy(nullptr);
 }
-
 
 } // namespace Drawing
 } // namespace Rosen

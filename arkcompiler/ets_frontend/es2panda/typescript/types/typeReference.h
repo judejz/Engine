@@ -22,28 +22,24 @@ namespace panda::es2panda::checker {
 
 class TypeReference : public Type {
 public:
-    explicit TypeReference(Type **ref) : Type(TypeFlag::TYPE_REFERENCE), ref_(ref) {}
+  explicit TypeReference(Type **ref)
+      : Type(TypeFlag::TYPE_REFERENCE), ref_(ref) {}
 
-    Type *Ref()
-    {
-        return *ref_;
-    }
+  Type *Ref() { return *ref_; }
 
-    const Type *Ref() const
-    {
-        return *ref_;
-    }
+  const Type *Ref() const { return *ref_; }
 
-    void ToString(std::stringstream &ss) const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-    TypeFacts GetTypeFacts() const override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
+  TypeFacts GetTypeFacts() const override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 
 private:
-    Type **ref_;
+  Type **ref_;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* ES2PANDA_COMPILER_TYPESCRIPT_TYPES_TYPE_REFERENCE_H */

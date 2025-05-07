@@ -16,12 +16,14 @@
 #ifndef ROSEN_TEXT_ADAPTER_TXT_TEXT_LINE_BASE_H
 #define ROSEN_TEXT_ADAPTER_TXT_TEXT_LINE_BASE_H
 
-#include "rosen_text/text_line_base.h"
-#include "txt/text_line_base.h"
-#include "draw/canvas.h" // Drawing
-#include "rosen_text/typography.h"
 #include <memory>
 #include <utility>
+
+#include "rosen_text/text_line_base.h"
+#include "rosen_text/typography.h"
+#include "txt/text_line_base.h"
+
+#include "draw/canvas.h" // Drawing
 
 namespace OHOS {
 namespace Rosen {
@@ -32,7 +34,7 @@ public:
     size_t GetGlyphCount() const override;
     std::vector<std::unique_ptr<Run>> GetGlyphRuns() const override;
     Boundary GetTextRange() const override;
-    void Paint(Drawing::Canvas *canvas, double x, double y) override;
+    void Paint(Drawing::Canvas* canvas, double x, double y) override;
 
 private:
     std::unique_ptr<SPText::TextLineBase> textlinebase_ = nullptr;

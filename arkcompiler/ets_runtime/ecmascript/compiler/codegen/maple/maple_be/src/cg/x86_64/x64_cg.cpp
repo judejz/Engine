@@ -31,60 +31,44 @@ void X64CG::EnrollTargetPhases(maple::MaplePhaseManager *pm) const {
 #include "x64_phases.def"
 }
 
-CGFunc *X64CG::CreateCGFunc(MIRModule &mod, MIRFunction &mirFunc, BECommon &bec, MemPool &memPool,
-                            StackMemPool &stackMp, MapleAllocator &mallocator, uint32 funcId)
-{
-    return memPool.New<X64CGFunc>(mod, *this, mirFunc, bec, memPool, stackMp, mallocator, funcId);
+CGFunc *X64CG::CreateCGFunc(MIRModule &mod, MIRFunction &mirFunc, BECommon &bec,
+                            MemPool &memPool, StackMemPool &stackMp,
+                            MapleAllocator &mallocator, uint32 funcId) {
+  return memPool.New<X64CGFunc>(mod, *this, mirFunc, bec, memPool, stackMp,
+                                mallocator, funcId);
 }
 
-bool X64CG::IsEffectiveCopy(Insn &insn) const
-{
-    return false;
+bool X64CG::IsEffectiveCopy(Insn &insn) const { return false; }
+bool X64CG::IsTargetInsn(MOperator mOp) const {
+  return (mOp >= MOP_movb_r_r && mOp <= MOP_pseudo_ret_int);
 }
-bool X64CG::IsTargetInsn(MOperator mOp) const
-{
-    return (mOp >= MOP_movb_r_r && mOp <= MOP_pseudo_ret_int);
-}
-bool X64CG::IsClinitInsn(MOperator mOp) const
-{
-    return false;
-}
-bool X64CG::IsPseudoInsn(MOperator mOp) const
-{
-    return false;
+bool X64CG::IsClinitInsn(MOperator mOp) const { return false; }
+bool X64CG::IsPseudoInsn(MOperator mOp) const { return false; }
+
+Insn &X64CG::BuildPhiInsn(RegOperand &defOpnd, Operand &listParam) {
+  CHECK_FATAL(false, "NIY");
+  Insn *a = nullptr;
+  return *a;
 }
 
-Insn &X64CG::BuildPhiInsn(RegOperand &defOpnd, Operand &listParam)
-{
-    CHECK_FATAL(false, "NIY");
-    Insn *a = nullptr;
-    return *a;
+PhiOperand &X64CG::CreatePhiOperand(MemPool &mp, MapleAllocator &mAllocator) {
+  CHECK_FATAL(false, "NIY");
+  PhiOperand *a = nullptr;
+  return *a;
 }
 
-PhiOperand &X64CG::CreatePhiOperand(MemPool &mp, MapleAllocator &mAllocator)
-{
-    CHECK_FATAL(false, "NIY");
-    PhiOperand *a = nullptr;
-    return *a;
+void X64CG::DumpTargetOperand(Operand &opnd, const OpndDesc &opndDesc) const {
+  X64OpndDumpVisitor visitor(opndDesc);
+  opnd.Accept(visitor);
 }
 
-void X64CG::DumpTargetOperand(Operand &opnd, const OpndDesc &opndDesc) const
-{
-    X64OpndDumpVisitor visitor(opndDesc);
-    opnd.Accept(visitor);
-}
-
-bool X64CG::IsExclusiveFunc(MIRFunction &mirFunc)
-{
-    return false;
-}
+bool X64CG::IsExclusiveFunc(MIRFunction &mirFunc) { return false; }
 
 /* NOTE: Consider making be_common a field of CG. */
 void X64CG::GenerateObjectMaps(BECommon &beCommon) {}
 
 /* Used for GCTIB pattern merging */
-std::string X64CG::FindGCTIBPatternName(const std::string &name) const
-{
-    return "";
+std::string X64CG::FindGCTIBPatternName(const std::string &name) const {
+  return "";
 }
-}  // namespace maplebe
+} // namespace maplebe

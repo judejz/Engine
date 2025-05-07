@@ -16,30 +16,24 @@
 #ifndef MAPLEBE_INCLUDE_CG_ARGS_H
 #define MAPLEBE_INCLUDE_CG_ARGS_H
 
-#include "cgfunc.h"
 #include "cg_phase.h"
+#include "cgfunc.h"
 
 namespace maplebe {
 class MoveRegArgs {
 public:
-    explicit MoveRegArgs(CGFunc &func) : cgFunc(&func) {}
+  explicit MoveRegArgs(CGFunc &func) : cgFunc(&func) {}
 
-    virtual ~MoveRegArgs() = default;
+  virtual ~MoveRegArgs() = default;
 
-    virtual void Run() {}
+  virtual void Run() {}
 
-    std::string PhaseName() const
-    {
-        return "moveargs";
-    }
+  std::string PhaseName() const { return "moveargs"; }
 
-    const CGFunc *GetCGFunc() const
-    {
-        return cgFunc;
-    }
+  const CGFunc *GetCGFunc() const { return cgFunc; }
 
 protected:
-    CGFunc *cgFunc;
+  CGFunc *cgFunc;
 };
 
 MAPLE_FUNC_PHASE_DECLARE_BEGIN(CgMoveRegArgs, maplebe::CGFunc)

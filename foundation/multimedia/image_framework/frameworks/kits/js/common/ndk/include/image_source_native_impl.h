@@ -14,9 +14,9 @@
  */
 #ifndef FRAMEWORKS_KITS_JS_COMMON_INCLUDE_IMAGE_SOURCE_NATIVE_IMPL_H
 #define FRAMEWORKS_KITS_JS_COMMON_INCLUDE_IMAGE_SOURCE_NATIVE_IMPL_H
-#include <stdint.h>
 #include "image_source.h"
 #include "image_source_native.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -24,20 +24,23 @@ extern "C" {
 
 struct OH_ImageSourceNative {
 public:
-    OH_ImageSourceNative(std::shared_ptr<OHOS::Media::ImageSource> imageSource);
-    OH_ImageSourceNative(char *uri, size_t size, OHOS::Media::SourceOptions ops);
-    OH_ImageSourceNative(int32_t fd, OHOS::Media::SourceOptions ops);
-    OH_ImageSourceNative(uint8_t *data, size_t dataSize, OHOS::Media::SourceOptions ops);
-    OH_ImageSourceNative(RawFileDescriptor rawFile, OHOS::Media::SourceOptions ops);
-    ~OH_ImageSourceNative();
-    std::shared_ptr<OHOS::Media::ImageSource> GetInnerImageSource();
-    std::string filePath_ = "";
-    int fileDescriptor_ = -1;
-    void *fileBuffer_ = nullptr;
-    size_t fileBufferSize_ = 0;
+  OH_ImageSourceNative(std::shared_ptr<OHOS::Media::ImageSource> imageSource);
+  OH_ImageSourceNative(char *uri, size_t size, OHOS::Media::SourceOptions ops);
+  OH_ImageSourceNative(int32_t fd, OHOS::Media::SourceOptions ops);
+  OH_ImageSourceNative(uint8_t *data, size_t dataSize,
+                       OHOS::Media::SourceOptions ops);
+  OH_ImageSourceNative(RawFileDescriptor rawFile,
+                       OHOS::Media::SourceOptions ops);
+  ~OH_ImageSourceNative();
+  std::shared_ptr<OHOS::Media::ImageSource> GetInnerImageSource();
+  std::string filePath_ = "";
+  int fileDescriptor_ = -1;
+  void *fileBuffer_ = nullptr;
+  size_t fileBufferSize_ = 0;
+
 private:
-    std::string UrlToPath(const std::string &path);
-    std::shared_ptr<OHOS::Media::ImageSource> innerImageSource_;
+  std::string UrlToPath(const std::string &path);
+  std::shared_ptr<OHOS::Media::ImageSource> innerImageSource_;
 };
 
 #ifdef __cplusplus

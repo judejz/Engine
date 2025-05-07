@@ -226,7 +226,8 @@ public:
     }
 
 #if defined(PREVIEW)
-    int32_t GetChildrenSize() {
+    int32_t GetChildrenSize()
+    {
         return children_.size();
     }
 #endif

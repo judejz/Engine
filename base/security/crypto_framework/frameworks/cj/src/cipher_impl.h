@@ -15,31 +15,33 @@
 #ifndef CIPHER_IMPL_H
 #define CIPHER_IMPL_H
 
-#include "ffi_remote_data.h"
 #include "algorithm_parameter.h"
-#include "key.h"
-#include "cipher.h"
 #include "blob.h"
+#include "cipher.h"
+#include "ffi_remote_data.h"
+#include "key.h"
 
 namespace OHOS {
 namespace CryptoFramework {
 class CipherImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(CipherImpl, OHOS::FFI::FFIData)
+  DECL_TYPE(CipherImpl, OHOS::FFI::FFIData)
 public:
-    explicit CipherImpl(HcfCipher *cipher);
-    ~CipherImpl();
-    HcfResult CipherInit(HcfCryptoMode opMode, HcfKey *key, HcfParamsSpec *params);
-    HcfResult CipherUpdate(HcfBlob *input, HcfBlob *output);
-    HcfResult CipherDoFinal(HcfBlob *input, HcfBlob *output);
-    HcfResult SetCipherSpec(CipherSpecItem item, HcfBlob pSource);
-    HcfResult GetCipherSpecString(CipherSpecItem item, char **returnString);
-    HcfResult GetCipherSpecUint8Array(CipherSpecItem item, HcfBlob *returnUint8Array);
-    const char *GetAlgorithm(int32_t* errCode);
+  explicit CipherImpl(HcfCipher *cipher);
+  ~CipherImpl();
+  HcfResult CipherInit(HcfCryptoMode opMode, HcfKey *key,
+                       HcfParamsSpec *params);
+  HcfResult CipherUpdate(HcfBlob *input, HcfBlob *output);
+  HcfResult CipherDoFinal(HcfBlob *input, HcfBlob *output);
+  HcfResult SetCipherSpec(CipherSpecItem item, HcfBlob pSource);
+  HcfResult GetCipherSpecString(CipherSpecItem item, char **returnString);
+  HcfResult GetCipherSpecUint8Array(CipherSpecItem item,
+                                    HcfBlob *returnUint8Array);
+  const char *GetAlgorithm(int32_t *errCode);
 
 private:
-    HcfCipher *cipher_;
+  HcfCipher *cipher_;
 };
-}
-}
+} // namespace CryptoFramework
+} // namespace OHOS
 
 #endif

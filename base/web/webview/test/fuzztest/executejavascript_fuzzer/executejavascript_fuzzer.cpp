@@ -19,21 +19,21 @@
 #include "nweb_create_window.h"
 
 namespace OHOS {
-    std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
-    bool ExecuteJavaScriptFuzzTest(const uint8_t* data, size_t size)
-    {
-        if ((data == nullptr) || (size == 0)) {
-            return true;
-        }
-        g_nweb = NWeb::GetNwebForTest();
-        if (g_nweb == nullptr) {
-            return true;
-        }
-        std::string code(reinterpret_cast<const char*>(data), size);
-        g_nweb->ExecuteJavaScript(code);
+std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
+bool ExecuteJavaScriptFuzzTest(const uint8_t* data, size_t size)
+{
+    if ((data == nullptr) || (size == 0)) {
         return true;
     }
+    g_nweb = NWeb::GetNwebForTest();
+    if (g_nweb == nullptr) {
+        return true;
+    }
+    std::string code(reinterpret_cast<const char*>(data), size);
+    g_nweb->ExecuteJavaScript(code);
+    return true;
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

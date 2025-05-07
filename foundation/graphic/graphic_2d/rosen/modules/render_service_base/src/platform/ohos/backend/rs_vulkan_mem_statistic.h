@@ -52,7 +52,7 @@ public:
         }
     }
 
-    void DumpMemoryStatistics(Drawing::TraceMemoryDump *memoryDump)
+    void DumpMemoryStatistics(Drawing::TraceMemoryDump* memoryDump)
     {
         std::lock_guard<std::mutex> lock(mMutex);
         if (!memoryDump) {
@@ -73,7 +73,7 @@ private:
     std::mutex mMutex;
 };
 
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

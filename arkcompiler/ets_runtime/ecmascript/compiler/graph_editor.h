@@ -24,26 +24,28 @@ namespace panda::ecmascript::kungfu {
 
 class GraphEditor {
 public:
-    GraphEditor(Circuit *circuit)
-        : circuit_(circuit), acc_(circuit),
-        chunk_(circuit->chunk()), workList_(circuit->chunk()) {}
+  GraphEditor(Circuit *circuit)
+      : circuit_(circuit), acc_(circuit), chunk_(circuit->chunk()),
+        workList_(circuit->chunk()) {}
 
-    ~GraphEditor() = default;
+  ~GraphEditor() = default;
 
-    static void RemoveDeadState(Circuit* circuit, GateRef gate);
-    static void EliminateRedundantPhi(Circuit* circuit, bool enableLog, const std::string& methodName);
+  static void RemoveDeadState(Circuit *circuit, GateRef gate);
+  static void EliminateRedundantPhi(Circuit *circuit, bool enableLog,
+                                    const std::string &methodName);
+
 private:
-    void ReplaceGate(GateRef gate);
-    void RemoveGate();
-    void PropagateGate(const Edge& edge);
-    void PropagateMerge(const Edge& edge);
-    void EliminatePhi();
-    bool HasOsrDeoptUse(GateRef gate);
+  void ReplaceGate(GateRef gate);
+  void RemoveGate();
+  void PropagateGate(const Edge &edge);
+  void PropagateMerge(const Edge &edge);
+  void EliminatePhi();
+  bool HasOsrDeoptUse(GateRef gate);
 
-    Circuit *circuit_ {nullptr};
-    GateAccessor acc_;
-    Chunk* chunk_ {nullptr};
-    ChunkVector<Edge> workList_;
+  Circuit *circuit_{nullptr};
+  GateAccessor acc_;
+  Chunk *chunk_{nullptr};
+  ChunkVector<Edge> workList_;
 };
-}  // panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_GRAPH_EDITOR_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_GRAPH_EDITOR_H

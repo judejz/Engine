@@ -23,38 +23,36 @@
 
 namespace panda::es2panda::binder {
 
-bool Decl::IsSendableClassDecl() const
-{
-    return node_ && node_->IsClassDefinition() && node_->AsClassDefinition()->IsSendable();
+bool Decl::IsSendableClassDecl() const {
+  return node_ && node_->IsClassDefinition() &&
+         node_->AsClassDefinition()->IsSendable();
 }
 
-bool Decl::IsSendableFunctionDecl() const
-{
-    return node_ && node_->IsScriptFunction() && node_->AsScriptFunction()->IsSendable();
+bool Decl::IsSendableFunctionDecl() const {
+  return node_ && node_->IsScriptFunction() &&
+         node_->AsScriptFunction()->IsSendable();
 }
 
-bool Decl::NeedSetInSendableEnv(Scope *scope) const
-{
-    if (!scope->IsModuleScope()) {
-        return false;
-    }
-
-    // sendable env will not be effective before api 12
-    if (scope->AsModuleScope()->Program()->TargetApiVersion() < 12) {
-        return false;
-    }
-    return IsSendableClassDecl() || IsSendableFunctionDecl();
-}
-
-bool NamespaceDecl::IsInstantiated() const
-{
-    auto tsModules = Decls();
-    for (auto *it : tsModules) {
-        if (it->IsInstantiated()) {
-            return true;
-        }
-    }
+bool Decl::NeedSetInSendableEnv(Scope *scope) const {
+  if (!scope->IsModuleScope()) {
     return false;
+  }
+
+  // sendable env will not be effective before api 12
+  if (scope->AsModuleScope()->Program()->TargetApiVersion() < 12) {
+    return false;
+  }
+  return IsSendableClassDecl() || IsSendableFunctionDecl();
 }
 
-}  // namespace panda::es2panda::binder
+bool NamespaceDecl::IsInstantiated() const {
+  auto tsModules = Decls();
+  for (auto *it : tsModules) {
+    if (it->IsInstantiated()) {
+      return true;
+    }
+  }
+  return false;
+}
+
+} // namespace panda::es2panda::binder

@@ -46,8 +46,8 @@ class RunningLock {
 public:
     RunningLock() = default;
     virtual ~RunningLock() = default;
-    static std::shared_ptr<RunningLock> Create(const std::string &name, RunningLockType type);
-    virtual void Init(RunningLockAsyncCallbackInfo *ptr) = 0;
+    static std::shared_ptr<RunningLock> Create(const std::string& name, RunningLockType type);
+    virtual void Init(RunningLockAsyncCallbackInfo* ptr) = 0;
     virtual bool IsUsed() = 0;
     /**
      * Acquires a runninglock.
@@ -71,18 +71,18 @@ namespace {
 constexpr int RESULT_SIZE = 2;
 constexpr int RUNNINGLOCK_NAME_MAX = 512;
 constexpr int CREATRUNNINGLOCK_ARGC = 3;
-}  // namespace
+} // namespace
 
 struct RunningLockAsyncCallbackInfo {
     napi_env env = nullptr;
     napi_async_work asyncWork = nullptr;
     napi_ref callbackRef = nullptr;
     napi_deferred deferred = nullptr;
-    char name[RUNNINGLOCK_NAME_MAX] = {0};
+    char name[RUNNINGLOCK_NAME_MAX] = { 0 };
     size_t nameLen = 0;
     RunningLockType type = RunningLockType::RUNNINGLOCK_BUTT;
     std::shared_ptr<RunningLock> runningLock;
 };
-}  // namespace OHOS::Plugin
+} // namespace OHOS::Plugin
 
-#endif  // PLUGINS_RUNNINGLOCK_RUNNINGLOCK_H
+#endif // PLUGINS_RUNNINGLOCK_RUNNINGLOCK_H

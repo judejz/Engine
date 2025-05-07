@@ -26,7 +26,8 @@
 #include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemSoundVibrator"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI,
+                                               "SystemSoundVibrator"};
 }
 
 namespace OHOS {
@@ -52,76 +53,75 @@ const std::unordered_map<VibrationType, std::string> EFFECT_ID_MAP = {
 };
 #endif
 
-int32_t SystemSoundVibrator::StartVibrator(VibrationType type)
-{
-    MEDIA_LOGD("StartVibrator: for vibration type %{public}d", type);
-    int32_t result = MSERR_OK;
+int32_t SystemSoundVibrator::StartVibrator(VibrationType type) {
+  MEDIA_LOGD("StartVibrator: for vibration type %{public}d", type);
+  int32_t result = MSERR_OK;
 #ifdef SUPPORT_VIBRATOR
-    bool setUsageRet = Sensors::SetUsage(VIBRATOR_USAGE_MAP.at(type));
-    bool setLoopRet = Sensors::SetLoopCount(LOOP_COUNT_MAP.at(type));
-    result = Sensors::StartVibrator(EFFECT_ID_MAP.at(type).c_str());
-    MEDIA_LOGI("StartVibrator: setUsageRet %{public}d, setLoopRet %{public}d, startRet %{public}d",
-        setUsageRet, setLoopRet, result);
+  bool setUsageRet = Sensors::SetUsage(VIBRATOR_USAGE_MAP.at(type));
+  bool setLoopRet = Sensors::SetLoopCount(LOOP_COUNT_MAP.at(type));
+  result = Sensors::StartVibrator(EFFECT_ID_MAP.at(type).c_str());
+  MEDIA_LOGI("StartVibrator: setUsageRet %{public}d, setLoopRet %{public}d, "
+             "startRet %{public}d",
+             setUsageRet, setLoopRet, result);
 #endif
-    return result;
+  return result;
 }
 
-int32_t SystemSoundVibrator::StartVibratorForSystemTone(const std::string &hapticUri)
-{
-    MEDIA_LOGI("Start vibrator with hapticUri %{public}s", hapticUri.c_str());
-    int32_t result = MSERR_OK;
+int32_t
+SystemSoundVibrator::StartVibratorForSystemTone(const std::string &hapticUri) {
+  MEDIA_LOGI("Start vibrator with hapticUri %{public}s", hapticUri.c_str());
+  int32_t result = MSERR_OK;
 #ifdef SUPPORT_VIBRATOR
-    if (!(Sensors::IsSupportVibratorCustom())) {
-        MEDIA_LOGE("Custom vibration is not supported for this device!");
-        return MSERR_INVALID_OPERATION;
-    }
-    int32_t fd = ExtractFd(hapticUri);
+  if (!(Sensors::IsSupportVibratorCustom())) {
+    MEDIA_LOGE("Custom vibration is not supported for this device!");
+    return MSERR_INVALID_OPERATION;
+  }
+  int32_t fd = ExtractFd(hapticUri);
+  if (fd == -1) {
+    MEDIA_LOGI("hapticUri is not fd. Try to open it");
+    fd = open(hapticUri.c_str(), O_RDONLY);
     if (fd == -1) {
-        MEDIA_LOGI("hapticUri is not fd. Try to open it");
-        fd = open(hapticUri.c_str(), O_RDONLY);
-        if (fd == -1) {
-            MEDIA_LOGE("Failed to open hapticUri!");
-            return MSERR_OPEN_FILE_FAILED;
-        }
+      MEDIA_LOGE("Failed to open hapticUri!");
+      return MSERR_OPEN_FILE_FAILED;
     }
+  }
 
-    struct stat64 statbuf = { 0 };
-    if (fstat64(fd, &statbuf) != 0) {
-        MEDIA_LOGE("Failed to open fd and get size.");
-        return MSERR_OPEN_FILE_FAILED;
-    }
-    Sensors::SetUsage(USAGE_NOTIFICATION);
-    Sensors::SetLoopCount(1);
-    result = Sensors::PlayVibratorCustom(fd, 0, statbuf.st_size);
+  struct stat64 statbuf = {0};
+  if (fstat64(fd, &statbuf) != 0) {
+    MEDIA_LOGE("Failed to open fd and get size.");
+    return MSERR_OPEN_FILE_FAILED;
+  }
+  Sensors::SetUsage(USAGE_NOTIFICATION);
+  Sensors::SetLoopCount(1);
+  result = Sensors::PlayVibratorCustom(fd, 0, statbuf.st_size);
 #endif
-    return result;
+  return result;
 }
 
-int32_t SystemSoundVibrator::ExtractFd(const std::string& hapticsUri)
-{
-    if (hapticsUri.size() <= PREFIX.size() || hapticsUri.substr(0, PREFIX.length()) != PREFIX) {
-        MEDIA_LOGW("ExtractFd: Input does not start with the required PREFIX.");
-        return -1;
-    }
+int32_t SystemSoundVibrator::ExtractFd(const std::string &hapticsUri) {
+  if (hapticsUri.size() <= PREFIX.size() ||
+      hapticsUri.substr(0, PREFIX.length()) != PREFIX) {
+    MEDIA_LOGW("ExtractFd: Input does not start with the required PREFIX.");
+    return -1;
+  }
 
-    std::string numberPart = hapticsUri.substr(PREFIX.length());
-    for (char c : numberPart) {
-        if (!std::isdigit(c)) {
-            MEDIA_LOGE("ExtractFd: The part after the PREFIX is not all digits.");
-            return -1;
-        }
+  std::string numberPart = hapticsUri.substr(PREFIX.length());
+  for (char c : numberPart) {
+    if (!std::isdigit(c)) {
+      MEDIA_LOGE("ExtractFd: The part after the PREFIX is not all digits.");
+      return -1;
     }
-    return std::stoi(numberPart);
+  }
+  return std::stoi(numberPart);
 }
 
-int32_t SystemSoundVibrator::StopVibrator()
-{
-    int32_t result = MSERR_OK;
+int32_t SystemSoundVibrator::StopVibrator() {
+  int32_t result = MSERR_OK;
 #ifdef SUPPORT_VIBRATOR
-    result = Sensors::Cancel();
-    MEDIA_LOGI("StopVibrator: %{public}d", result);
+  result = Sensors::Cancel();
+  MEDIA_LOGI("StopVibrator: %{public}d", result);
 #endif
-    return result;
+  return result;
 }
-} // namesapce AudioStandard
+} // namespace Media
 } // namespace OHOS

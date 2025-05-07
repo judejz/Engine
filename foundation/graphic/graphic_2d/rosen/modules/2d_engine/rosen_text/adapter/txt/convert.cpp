@@ -19,38 +19,38 @@ namespace OHOS {
 namespace Rosen {
 namespace AdapterTxt {
 std::shared_ptr<OHOS::Rosen::AdapterTxt::FontCollection> Convert(
-    const std::shared_ptr<OHOS::Rosen::FontCollection> &fontCollection)
+    const std::shared_ptr<OHOS::Rosen::FontCollection>& fontCollection)
 {
     return std::static_pointer_cast<OHOS::Rosen::AdapterTxt::FontCollection>(fontCollection);
 }
 
-IndexAndAffinity Convert(const txt::Paragraph::PositionWithAffinity &pos)
+IndexAndAffinity Convert(const txt::Paragraph::PositionWithAffinity& pos)
 {
     return { pos.position, static_cast<Affinity>(pos.affinity) };
 }
 
-Boundary Convert(const txt::Paragraph::Range<size_t> &range)
+Boundary Convert(const txt::Paragraph::Range<size_t>& range)
 {
     return { range.start, range.end };
 }
 
-TextRect Convert(const txt::Paragraph::TextBox &box)
+TextRect Convert(const txt::Paragraph::TextBox& box)
 {
     Drawing::RectF rect(box.rect.fLeft, box.rect.fTop, box.rect.fRight, box.rect.fBottom);
     return { rect, static_cast<TextDirection>(box.direction) };
 }
 
-txt::Paragraph::RectHeightStyle Convert(const TextRectHeightStyle &style)
+txt::Paragraph::RectHeightStyle Convert(const TextRectHeightStyle& style)
 {
     return static_cast<txt::Paragraph::RectHeightStyle>(style);
 }
 
-txt::Paragraph::RectWidthStyle Convert(const TextRectWidthStyle &style)
+txt::Paragraph::RectWidthStyle Convert(const TextRectWidthStyle& style)
 {
     return static_cast<txt::Paragraph::RectWidthStyle>(style);
 }
 
-txt::ParagraphStyle Convert(const TypographyStyle &style)
+txt::ParagraphStyle Convert(const TypographyStyle& style)
 {
     return {
         .font_weight = static_cast<txt::FontWeight>(style.fontWeight),
@@ -81,25 +81,26 @@ txt::ParagraphStyle Convert(const TypographyStyle &style)
     };
 }
 
-txt::PlaceholderRun Convert(const PlaceholderSpan &run)
+txt::PlaceholderRun Convert(const PlaceholderSpan& run)
 {
     return {
-        run.width, run.height,
+        run.width,
+        run.height,
         static_cast<txt::PlaceholderAlignment>(run.alignment),
         static_cast<txt::TextBaseline>(run.baseline),
         run.baselineOffset,
     };
 }
 
-txt::TextStyle Convert(const TextStyle &style)
+txt::TextStyle Convert(const TextStyle& style)
 {
     txt::TextStyle textStyle;
-    auto color = SkColorSetARGB(
-        style.color.GetAlpha(), style.color.GetRed(), style.color.GetGreen(), style.color.GetBlue());
+    auto color =
+        SkColorSetARGB(style.color.GetAlpha(), style.color.GetRed(), style.color.GetGreen(), style.color.GetBlue());
     textStyle.color = color;
     textStyle.decoration = style.decoration;
-    auto decorationColor = SkColorSetARGB(style.decorationColor.GetAlpha(),
-        style.decorationColor.GetRed(), style.decorationColor.GetGreen(), style.decorationColor.GetBlue());
+    auto decorationColor = SkColorSetARGB(style.decorationColor.GetAlpha(), style.decorationColor.GetRed(),
+        style.decorationColor.GetGreen(), style.decorationColor.GetBlue());
     textStyle.decoration_color = decorationColor;
     textStyle.decoration_style = static_cast<txt::TextDecorationStyle>(style.decorationStyle);
     textStyle.decoration_thickness_multiplier = style.decorationThicknessScale;
@@ -128,13 +129,13 @@ txt::TextStyle Convert(const TextStyle &style)
     textStyle.foreground_brush = style.foregroundBrush.value_or(RSBrush());
 
     textStyle.isSymbolGlyph = style.isSymbolGlyph;
-    for (const auto &[color, offset, radius] : style.shadows) {
+    for (const auto& [color, offset, radius] : style.shadows) {
         auto shadowColor = SkColorSetARGB(color.GetAlpha(), color.GetRed(), color.GetGreen(), color.GetBlue());
-        auto shadowOffset = RSPoint{ offset.GetX(), offset.GetY() };
+        auto shadowOffset = RSPoint { offset.GetX(), offset.GetY() };
         textStyle.text_shadows.emplace_back(shadowColor, shadowOffset, radius);
     }
 
-    for (const auto &[tag, value] : style.fontFeatures.GetFontFeatures()) {
+    for (const auto& [tag, value] : style.fontFeatures.GetFontFeatures()) {
         textStyle.font_features.SetFeature(tag, value);
     }
     return textStyle;

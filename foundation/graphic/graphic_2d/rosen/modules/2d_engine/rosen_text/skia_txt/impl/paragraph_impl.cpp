@@ -18,12 +18,13 @@
 #include <algorithm>
 #include <numeric>
 
-#include "include/core/SkMatrix.h"
 #include "drawing_painter_impl.h"
-#include "skia_adapter/skia_convert_utils.h"
-#include "text/font_metrics.h"
+#include "include/core/SkMatrix.h"
 #include "paragraph_builder_impl.h"
+#include "skia_adapter/skia_convert_utils.h"
 #include "text_line_impl.h"
+
+#include "text/font_metrics.h"
 #include "utils/txt_log.h"
 
 namespace OHOS {
@@ -44,8 +45,7 @@ FontWeight GetTxtFontWeight(int fontWeight)
 
 FontStyle GetTxtFontStyle(RSFontStyle::Slant slant)
 {
-    return slant == RSFontStyle::Slant::UPRIGHT_SLANT ?
-        FontStyle::NORMAL : FontStyle::ITALIC;
+    return slant == RSFontStyle::Slant::UPRIGHT_SLANT ? FontStyle::NORMAL : FontStyle::ITALIC;
 }
 
 std::vector<TextBox> GetTxtTextBoxes(const std::vector<skt::TextBox>& skiaBoxes)
@@ -225,13 +225,12 @@ void ParagraphImpl::Paint(Drawing::Canvas* canvas, Drawing::Path* path, double h
     paragraph_->paint(&painter, path, hOffset, vOffset);
 }
 
-std::vector<TextBox> ParagraphImpl::GetRectsForRange(size_t start, size_t end,
-    RectHeightStyle rectHeightStyle, RectWidthStyle rectWidthStyle)
+std::vector<TextBox> ParagraphImpl::GetRectsForRange(
+    size_t start, size_t end, RectHeightStyle rectHeightStyle, RectWidthStyle rectWidthStyle)
 {
     RecordDifferentPthreadCall(__FUNCTION__);
-    std::vector<skt::TextBox> boxes =
-        paragraph_->getRectsForRange(start, end, static_cast<skt::RectHeightStyle>(rectHeightStyle),
-            static_cast<skt::RectWidthStyle>(rectWidthStyle));
+    std::vector<skt::TextBox> boxes = paragraph_->getRectsForRange(start, end,
+        static_cast<skt::RectHeightStyle>(rectHeightStyle), static_cast<skt::RectWidthStyle>(rectWidthStyle));
     return GetTxtTextBoxes(boxes);
 }
 
@@ -258,7 +257,7 @@ Range<size_t> ParagraphImpl::GetWordBoundary(size_t offset)
 Range<size_t> ParagraphImpl::GetActualTextRange(int lineNumber, bool includeSpaces)
 {
     RecordDifferentPthreadCall(__FUNCTION__);
-    if (lineNumber >=0 && lineNumber <= static_cast<int>(paragraph_->lineNumber())) {
+    if (lineNumber >= 0 && lineNumber <= static_cast<int>(paragraph_->lineNumber())) {
         skt::SkRange<size_t> range = paragraph_->getActualTextRange(lineNumber, includeSpaces);
         return Range<size_t>(range.start, range.end);
     } else {
@@ -285,7 +284,7 @@ bool ParagraphImpl::GetLineMetricsAt(int lineNumber, skt::LineMetrics* lineMetri
 TextStyle ParagraphImpl::SkStyleToTextStyle(const skt::TextStyle& skStyle)
 {
     RecordDifferentPthreadCall(__FUNCTION__);
-    
+
     TextStyle txt;
     txt.color = skStyle.getColor();
     txt.decoration = static_cast<TextDecoration>(skStyle.getDecorationType());
@@ -338,8 +337,8 @@ Drawing::FontMetrics ParagraphImpl::GetFontMetricsResult(const SPText::TextStyle
     return fontMetrics;
 }
 
-bool ParagraphImpl::GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
-    std::vector<Drawing::FontMetrics>& fontMetrics)
+bool ParagraphImpl::GetLineFontMetrics(
+    const size_t lineNumber, size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics)
 {
     if (!paragraph_) {
         return false;
@@ -371,8 +370,8 @@ std::unique_ptr<Paragraph> ParagraphImpl::CloneSelf()
     }
     std::vector<PaintRecord> paints = paints_;
     std::unique_ptr<skt::Paragraph> sktParagraph = paragraph_->CloneSelf();
-    std::unique_ptr<ParagraphImpl> paragraph = std::make_unique<ParagraphImpl>(std::move(sktParagraph),
-        std::move(paints));
+    std::unique_ptr<ParagraphImpl> paragraph =
+        std::make_unique<ParagraphImpl>(std::move(sktParagraph), std::move(paints));
     return paragraph;
 }
 
@@ -382,8 +381,8 @@ void ParagraphImpl::UpdateColor(size_t from, size_t to, const RSColor& color)
     if (!paragraph_) {
         return;
     }
-    auto unresolvedPaintID = paragraph_->updateColor(from, to,
-        SkColorSetARGB(color.GetAlpha(), color.GetRed(), color.GetGreen(), color.GetBlue()));
+    auto unresolvedPaintID = paragraph_->updateColor(
+        from, to, SkColorSetARGB(color.GetAlpha(), color.GetRed(), color.GetGreen(), color.GetBlue()));
     for (auto paintID : unresolvedPaintID) {
         paints_[paintID].SetColor(color);
     }
@@ -393,8 +392,7 @@ void ParagraphImpl::RecordDifferentPthreadCall(const char* caller) const
 {
     pthread_t currenetThreadId = pthread_self();
     if (threadId_ != currenetThreadId) {
-        TXT_LOGD("New pthread access paragraph builder, old %{public}lu, caller %{public}s",
-            threadId_, caller);
+        TXT_LOGD("New pthread access paragraph builder, old %{public}lu, caller %{public}s", threadId_, caller);
         threadId_ = currenetThreadId;
     }
 }

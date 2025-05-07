@@ -14,23 +14,24 @@
  */
 
 #include "ecmascript/compiler/ir_module.h"
-#include "ecmascript/jspandafile/js_pandafile_manager.h"
 #include "ecmascript/jspandafile/debug_info_extractor.h"
+#include "ecmascript/jspandafile/js_pandafile_manager.h"
 
 namespace panda::ecmascript::kungfu {
 
 std::string IRModule::GetFuncName(const MethodLiteral *methodLiteral,
-                                  const JSPandaFile *jsPandaFile)
-{
-    std::string fileName(jsPandaFile->GetJSPandaFileDesc());
-    std::string name = MethodLiteral::GetMethodName(jsPandaFile, methodLiteral->GetMethodId());
-    auto methodId = methodLiteral->GetMethodId();
-    DebugInfoExtractor *debugExtractor =
-        JSPandaFileManager::GetInstance()->GetJSPtExtractor(jsPandaFile);
-    std::string url = debugExtractor->GetSourceFile(methodId);
-    auto offset = methodLiteral->GetMethodId().GetOffset();
-    name += std::string("@") + url + std::string("@") + std::to_string(offset) + std::string("@") + fileName;
-    return name;
+                                  const JSPandaFile *jsPandaFile) {
+  std::string fileName(jsPandaFile->GetJSPandaFileDesc());
+  std::string name =
+      MethodLiteral::GetMethodName(jsPandaFile, methodLiteral->GetMethodId());
+  auto methodId = methodLiteral->GetMethodId();
+  DebugInfoExtractor *debugExtractor =
+      JSPandaFileManager::GetInstance()->GetJSPtExtractor(jsPandaFile);
+  std::string url = debugExtractor->GetSourceFile(methodId);
+  auto offset = methodLiteral->GetMethodId().GetOffset();
+  name += std::string("@") + url + std::string("@") + std::to_string(offset) +
+          std::string("@") + fileName;
+  return name;
 }
 
-}  // namespace panda::ecmascript::kungfu
+} // namespace panda::ecmascript::kungfu

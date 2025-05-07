@@ -16,10 +16,9 @@
 #ifndef RS_SURFACE_FACTORY_H
 #define RS_SURFACE_FACTORY_H
 
-#include "render_context_base.h"
-
-#include "rs_render_surface.h"
 #include "drawing_context.h"
+#include "render_context_base.h"
+#include "rs_render_surface.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -28,6 +27,6 @@ public:
     static std::shared_ptr<RSRenderSurface> CreateRSSurface(const PlatformName& platformName,
         const sptr<Surface>& surface, std::shared_ptr<DrawingContext> drawingContext = nullptr);
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

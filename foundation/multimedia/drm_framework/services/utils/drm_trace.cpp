@@ -13,19 +13,15 @@
  * limitations under the License.
  */
 
-#include <drm_trace.h>
 #include "hitrace_meter.h"
+#include <drm_trace.h>
 
 namespace OHOS {
 namespace DrmStandard {
-DrmTrace::DrmTrace(const std::string& funcName)
-{
-    StartTrace(HITRACE_TAG_DRM, funcName);
+DrmTrace::DrmTrace(const std::string &funcName) {
+  StartTrace(HITRACE_TAG_DRM, funcName);
 }
 
-DrmTrace::~DrmTrace()
-{
-    FinishTrace(HITRACE_TAG_DRM);
-}
+DrmTrace::~DrmTrace() { FinishTrace(HITRACE_TAG_DRM); }
 } // namespace DrmStandard
 } // namespace OHOS

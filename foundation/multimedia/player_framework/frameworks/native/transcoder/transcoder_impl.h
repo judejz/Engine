@@ -16,36 +16,37 @@
 #ifndef TRANSCODER_IMPL_H
 #define TRANSCODER_IMPL_H
 
-#include "transcoder.h"
-#include "nocopyable.h"
 #include "i_transcoder_service.h"
+#include "nocopyable.h"
+#include "transcoder.h"
 
 namespace OHOS {
 namespace Media {
 class TransCoderImpl : public TransCoder, public NoCopyable {
 public:
-    TransCoderImpl();
-    ~TransCoderImpl();
+  TransCoderImpl();
+  ~TransCoderImpl();
 
-    int32_t SetVideoEncoder(VideoCodecFormat encoder) override;
-    int32_t SetVideoEncodingBitRate(int32_t rate) override;
-    int32_t SetVideoSize(int32_t width, int32_t height) override;
-    int32_t SetAudioEncoder(AudioCodecFormat encoder) override;
-    int32_t SetAudioEncodingBitRate(int32_t bitRate) override;
-    int32_t SetOutputFormat(OutputFormatType format) override;
-    int32_t SetInputFile(int32_t fd, int64_t offset, int64_t size) override;
-    int32_t SetOutputFile(int32_t fd) override;
-    int32_t SetTransCoderCallback(const std::shared_ptr<TransCoderCallback> &callback) override;
-    int32_t Prepare() override;
-    int32_t Start() override;
-    int32_t Pause() override;
-    int32_t Resume() override;
-    int32_t Cancel() override;
-    int32_t Release() override;
-    int32_t Init();
+  int32_t SetVideoEncoder(VideoCodecFormat encoder) override;
+  int32_t SetVideoEncodingBitRate(int32_t rate) override;
+  int32_t SetVideoSize(int32_t width, int32_t height) override;
+  int32_t SetAudioEncoder(AudioCodecFormat encoder) override;
+  int32_t SetAudioEncodingBitRate(int32_t bitRate) override;
+  int32_t SetOutputFormat(OutputFormatType format) override;
+  int32_t SetInputFile(int32_t fd, int64_t offset, int64_t size) override;
+  int32_t SetOutputFile(int32_t fd) override;
+  int32_t SetTransCoderCallback(
+      const std::shared_ptr<TransCoderCallback> &callback) override;
+  int32_t Prepare() override;
+  int32_t Start() override;
+  int32_t Pause() override;
+  int32_t Resume() override;
+  int32_t Cancel() override;
+  int32_t Release() override;
+  int32_t Init();
 
 private:
-    std::shared_ptr<ITransCoderService> transCoderService_ = nullptr;
+  std::shared_ptr<ITransCoderService> transCoderService_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

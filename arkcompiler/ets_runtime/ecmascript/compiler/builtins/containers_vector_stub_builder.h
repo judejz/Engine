@@ -21,29 +21,27 @@
 namespace panda::ecmascript::kungfu {
 class ContainersVectorStubBuilder : public StubBuilder {
 public:
-    explicit ContainersVectorStubBuilder(StubBuilder *parent)
-        : StubBuilder(parent) {}
-    ~ContainersVectorStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(ContainersVectorStubBuilder);
-    NO_COPY_SEMANTIC(ContainersVectorStubBuilder);
-    void GenerateCircuit() override {}
-    GateRef GetSize(GateRef obj)
-    {
-        return Load(VariableType::INT32(), obj, IntPtr(JSAPIVector::ELEMENT_COUNT_OFFSET));
-    }
+  explicit ContainersVectorStubBuilder(StubBuilder *parent)
+      : StubBuilder(parent) {}
+  ~ContainersVectorStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(ContainersVectorStubBuilder);
+  NO_COPY_SEMANTIC(ContainersVectorStubBuilder);
+  void GenerateCircuit() override {}
+  GateRef GetSize(GateRef obj) {
+    return Load(VariableType::INT32(), obj,
+                IntPtr(JSAPIVector::ELEMENT_COUNT_OFFSET));
+  }
 
-    GateRef Get(GateRef obj, GateRef index)
-    {
-        GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
-        GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
-        return GetValueFromTaggedArray(elements, index);
-    }
-    void Set(GateRef glue, GateRef obj, GateRef index, GateRef value)
-    {
-        GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
-        GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
-        SetValueToTaggedArray(VariableType::JS_ANY(), glue, elements, index, value);
-    }
+  GateRef Get(GateRef obj, GateRef index) {
+    GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
+    GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
+    return GetValueFromTaggedArray(elements, index);
+  }
+  void Set(GateRef glue, GateRef obj, GateRef index, GateRef value) {
+    GateRef elementsOffset = IntPtr(JSObject::ELEMENTS_OFFSET);
+    GateRef elements = Load(VariableType::JS_POINTER(), obj, elementsOffset);
+    SetValueToTaggedArray(VariableType::JS_ANY(), glue, elements, index, value);
+  }
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_VECTOR_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_VECTOR_STUB_BUILDER_H

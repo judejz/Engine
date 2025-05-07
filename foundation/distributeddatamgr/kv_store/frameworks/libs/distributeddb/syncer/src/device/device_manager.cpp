@@ -26,147 +26,141 @@
 #include "sync_types.h"
 
 namespace DistributedDB {
-DeviceManager::DeviceManager() : communicator_(nullptr)
-{
+DeviceManager::DeviceManager() : communicator_(nullptr) {}
+
+DeviceManager::~DeviceManager() {
+  if (communicator_ != nullptr) {
+    RefObject::DecObjRef(communicator_);
+    communicator_ = nullptr;
+  }
 }
 
-DeviceManager::~DeviceManager()
-{
-    if (communicator_ != nullptr) {
-        RefObject::DecObjRef(communicator_);
-        communicator_ = nullptr;
-    }
-}
+uint32_t DeviceManager::CalculateLen() { return Parcel::GetUInt64Len(); }
 
-uint32_t DeviceManager::CalculateLen()
-{
-    return Parcel::GetUInt64Len();
-}
-
-int DeviceManager::RegisterTransformFunc()
-{
-    TransformFunc func;
-    func.computeFunc = [](const Message *msg) {
-        (void) msg;
-        return DeviceManager::CalculateLen();
-    };
-    // LocalDataChanged has no dataPct
-    func.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg) {
-        (void) buffer;
-        (void) length;
-        (void) inMsg;
-        return E_OK;
-    };
-    func.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg) {
-        (void) buffer;
-        (void) length;
-        (void) inMsg;
-        return E_OK;
-    };
-    return MessageTransform::RegTransformFunction(LOCAL_DATA_CHANGED, func);
+int DeviceManager::RegisterTransformFunc() {
+  TransformFunc func;
+  func.computeFunc = [](const Message *msg) {
+    (void)msg;
+    return DeviceManager::CalculateLen();
+  };
+  // LocalDataChanged has no dataPct
+  func.serializeFunc = [](uint8_t *buffer, uint32_t length,
+                          const Message *inMsg) {
+    (void)buffer;
+    (void)length;
+    (void)inMsg;
+    return E_OK;
+  };
+  func.deserializeFunc = [](const uint8_t *buffer, uint32_t length,
+                            Message *inMsg) {
+    (void)buffer;
+    (void)length;
+    (void)inMsg;
+    return E_OK;
+  };
+  return MessageTransform::RegTransformFunction(LOCAL_DATA_CHANGED, func);
 }
 
 // Initialize the DeviceManager
-int DeviceManager::Initialize(ICommunicator *communicator, const std::function<void(std::string)> &onlineCallback,
-    const std::function<void(std::string)> &offlineCallback)
-{
-    if (communicator == nullptr) {
-        return -E_INVALID_ARGS;
+int DeviceManager::Initialize(
+    ICommunicator *communicator,
+    const std::function<void(std::string)> &onlineCallback,
+    const std::function<void(std::string)> &offlineCallback) {
+  if (communicator == nullptr) {
+    return -E_INVALID_ARGS;
+  }
+  RefObject::IncObjRef(communicator);
+  communicator_ = communicator;
+  RegDeviceOnLineCallBack(onlineCallback);
+  RegDeviceOffLineCallBack(offlineCallback);
+  return E_OK;
+}
+
+void DeviceManager::RegDeviceOnLineCallBack(
+    const std::function<void(std::string)> &callback) {
+  onlineCallback_ = callback;
+}
+
+void DeviceManager::RegDeviceOffLineCallBack(
+    const std::function<void(std::string)> &callback) {
+  offlineCallback_ = callback;
+}
+
+void DeviceManager::OnDeviceConnectCallback(const std::string &targetDev,
+                                            bool isConnect) {
+  if (targetDev.empty()) {
+    LOGE("[DeviceManager] DeviceConnectCallback invalid device!");
+  }
+  if (isConnect) {
+    {
+      std::lock_guard<std::mutex> lockOnline(devicesLock_);
+      devices_.insert(targetDev);
     }
-    RefObject::IncObjRef(communicator);
-    communicator_ = communicator;
-    RegDeviceOnLineCallBack(onlineCallback);
-    RegDeviceOffLineCallBack(offlineCallback);
-    return E_OK;
-}
-
-void DeviceManager::RegDeviceOnLineCallBack(const std::function<void(std::string)> &callback)
-{
-    onlineCallback_ = callback;
-}
-
-void DeviceManager::RegDeviceOffLineCallBack(const std::function<void(std::string)> &callback)
-{
-    offlineCallback_ = callback;
-}
-
-void DeviceManager::OnDeviceConnectCallback(const std::string &targetDev, bool isConnect)
-{
-    if (targetDev.empty()) {
-        LOGE("[DeviceManager] DeviceConnectCallback invalid device!");
+    if (onlineCallback_) {
+      onlineCallback_(targetDev);
+      LOGD("[DeviceManager] DeviceConnectCallback call online callback");
     }
-    if (isConnect) {
-        {
-            std::lock_guard<std::mutex> lockOnline(devicesLock_);
-            devices_.insert(targetDev);
-        }
-        if (onlineCallback_) {
-            onlineCallback_(targetDev);
-            LOGD("[DeviceManager] DeviceConnectCallback call online callback");
-        }
-    } else {
-        {
-            std::lock_guard<std::mutex> lockOffline(devicesLock_);
-            devices_.erase(targetDev);
-        }
-        if (offlineCallback_) {
-            offlineCallback_(targetDev);
-        }
+  } else {
+    {
+      std::lock_guard<std::mutex> lockOffline(devicesLock_);
+      devices_.erase(targetDev);
     }
+    if (offlineCallback_) {
+      offlineCallback_(targetDev);
+    }
+  }
 }
 
-void DeviceManager::GetOnlineDevices(std::vector<std::string> &devices) const
-{
-    std::lock_guard<std::mutex> lock(devicesLock_);
-    devices.assign(devices_.begin(), devices_.end());
+void DeviceManager::GetOnlineDevices(std::vector<std::string> &devices) const {
+  std::lock_guard<std::mutex> lock(devicesLock_);
+  devices.assign(devices_.begin(), devices_.end());
 }
 
 #ifndef OMIT_MULTI_VER
-int DeviceManager::SendBroadCast(uint32_t msgId)
-{
-    if (msgId == LOCAL_DATA_CHANGED) {
-        return SendLocalDataChanged();
-    }
-    LOGE("[DeviceManager] invalid BroadCast msgId:%u", msgId);
-    return -E_INVALID_ARGS;
+int DeviceManager::SendBroadCast(uint32_t msgId) {
+  if (msgId == LOCAL_DATA_CHANGED) {
+    return SendLocalDataChanged();
+  }
+  LOGE("[DeviceManager] invalid BroadCast msgId:%u", msgId);
+  return -E_INVALID_ARGS;
 }
 
-int DeviceManager::SendLocalDataChanged()
-{
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
-    if (performance != nullptr) {
-        performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_SEND_LOCAL_DATA_CHANGED_TO_COMMIT_REQUEST_RECV);
+int DeviceManager::SendLocalDataChanged() {
+  PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+  if (performance != nullptr) {
+    performance->StepTimeRecordStart(
+        MV_TEST_RECORDS::RECORD_SEND_LOCAL_DATA_CHANGED_TO_COMMIT_REQUEST_RECV);
+  }
+  std::vector<std::string> copyDevices;
+  GetOnlineDevices(copyDevices);
+  if (copyDevices.empty()) {
+    LOGI("[DeviceManager] no device online to SendLocalDataChanged!");
+  }
+  for (const auto &deviceId : copyDevices) {
+    Message *msg = new (std::nothrow) Message();
+    if (msg == nullptr) {
+      LOGE("[DeviceManager] Message alloc failed when SendBroadCast!");
+      return -E_OUT_OF_MEMORY;
     }
-    std::vector<std::string> copyDevices;
-    GetOnlineDevices(copyDevices);
-    if (copyDevices.empty()) {
-        LOGI("[DeviceManager] no device online to SendLocalDataChanged!");
+    msg->SetMessageId(LOCAL_DATA_CHANGED);
+    msg->SetTarget(deviceId);
+    SendConfig conf = {false, false, SEND_TIME_OUT, {}};
+    int errCode = communicator_->SendMessage(deviceId, msg, conf);
+    if (errCode != E_OK) {
+      LOGE("[DeviceManager] SendLocalDataChanged to dev %s{private} failed. "
+           "err %d",
+           deviceId.c_str(), errCode);
+      delete msg;
+      msg = nullptr;
     }
-    for (const auto &deviceId : copyDevices) {
-        Message *msg = new (std::nothrow) Message();
-        if (msg == nullptr) {
-            LOGE("[DeviceManager] Message alloc failed when SendBroadCast!");
-            return -E_OUT_OF_MEMORY;
-        }
-        msg->SetMessageId(LOCAL_DATA_CHANGED);
-        msg->SetTarget(deviceId);
-        SendConfig conf = {false, false, SEND_TIME_OUT, {}};
-        int errCode = communicator_->SendMessage(deviceId, msg, conf);
-        if (errCode != E_OK) {
-            LOGE("[DeviceManager] SendLocalDataChanged to dev %s{private} failed. err %d",
-                deviceId.c_str(), errCode);
-            delete msg;
-            msg = nullptr;
-        }
-    }
-    return E_OK;
+  }
+  return E_OK;
 }
 #endif // OMIT_MULTI_VER
 
-bool DeviceManager::IsDeviceOnline(const std::string &deviceId) const
-{
-    std::lock_guard<std::mutex> lock(devicesLock_);
-    auto iter = std::find(devices_.begin(), devices_.end(), deviceId);
-    return (iter != devices_.end());
+bool DeviceManager::IsDeviceOnline(const std::string &deviceId) const {
+  std::lock_guard<std::mutex> lock(devicesLock_);
+  auto iter = std::find(devices_.begin(), devices_.end(), deviceId);
+  return (iter != devices_.end());
 }
 } // namespace DistributedDB

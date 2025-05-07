@@ -28,24 +28,24 @@
 #define LOG_DOMAIN 0xD001201
 #define LOG_TAG "Emitter"
 
-#define LOGI(...)                                           \
-if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_INFO)) {       \
-    HILOG_INFO(LOG_CORE, ##__VA_ARGS__);                    \
-}
+#define LOGI(...)                                                              \
+  if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_INFO)) {                        \
+    HILOG_INFO(LOG_CORE, ##__VA_ARGS__);                                       \
+  }
 
-#define LOGD(...)                                           \
-if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_DEBUG)) {       \
-    HILOG_DEBUG(LOG_CORE, ##__VA_ARGS__);                    \
-}
+#define LOGD(...)                                                              \
+  if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_DEBUG)) {                       \
+    HILOG_DEBUG(LOG_CORE, ##__VA_ARGS__);                                      \
+  }
 
-#define LOGW(...)                                           \
-if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_WARN)) {      \
-    HILOG_WARN(LOG_CORE, __VA_ARGS__);                     \
-}
+#define LOGW(...)                                                              \
+  if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_WARN)) {                        \
+    HILOG_WARN(LOG_CORE, __VA_ARGS__);                                         \
+  }
 
-#define LOGE(...)                                           \
-if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_ERROR)) {      \
-    HILOG_ERROR(LOG_CORE, __VA_ARGS__);                     \
-}
+#define LOGE(...)                                                              \
+  if (HiLogIsLoggable(LOG_DOMAIN, LOG_TAG, LOG_ERROR)) {                       \
+    HILOG_ERROR(LOG_CORE, __VA_ARGS__);                                        \
+  }
 
 #endif // EMITTER_LOG_H

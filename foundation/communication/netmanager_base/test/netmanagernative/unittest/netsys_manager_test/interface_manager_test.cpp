@@ -20,8 +20,8 @@
 #define protected public
 #endif
 #include "interface_manager.h"
-#include "netsys_controller.h"
 #include "net_manager_constants.h"
+#include "netsys_controller.h"
 namespace OHOS {
 namespace nmd {
 namespace {

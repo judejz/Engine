@@ -20,49 +20,47 @@
 
 namespace panda::es2panda::ir {
 
-void TSTypeParameter::Iterate(const NodeTraverser &cb) const
-{
-    cb(name_);
+void TSTypeParameter::Iterate(const NodeTraverser &cb) const {
+  cb(name_);
 
-    if (constraint_) {
-        cb(constraint_);
-    }
+  if (constraint_) {
+    cb(constraint_);
+  }
 
-    if (defaultType_) {
-        cb(defaultType_);
-    }
+  if (defaultType_) {
+    cb(defaultType_);
+  }
 }
 
-void TSTypeParameter::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({
-        {"type", "TSTypeParameter"},
-        {"name", name_},
-        {"constraint", AstDumper::Optional(constraint_)},
-        {"default", AstDumper::Optional(defaultType_)},
-        {"in", isTypeIn_},
-        {"out", isTypeOut_},
-    });
+void TSTypeParameter::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({
+      {"type", "TSTypeParameter"},
+      {"name", name_},
+      {"constraint", AstDumper::Optional(constraint_)},
+      {"default", AstDumper::Optional(defaultType_)},
+      {"in", isTypeIn_},
+      {"out", isTypeOut_},
+  });
 }
 
 void TSTypeParameter::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSTypeParameter::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSTypeParameter::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSTypeParameter::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    name_ = std::get<ir::AstNode *>(cb(name_))->AsIdentifier();
+void TSTypeParameter::UpdateSelf(const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {
+  name_ = std::get<ir::AstNode *>(cb(name_))->AsIdentifier();
 
-    if (constraint_) {
-        constraint_ = std::get<ir::AstNode *>(cb(constraint_))->AsExpression();
-    }
+  if (constraint_) {
+    constraint_ = std::get<ir::AstNode *>(cb(constraint_))->AsExpression();
+  }
 
-    if (defaultType_) {
-        defaultType_ = std::get<ir::AstNode *>(cb(defaultType_))->AsExpression();
-    }
+  if (defaultType_) {
+    defaultType_ = std::get<ir::AstNode *>(cb(defaultType_))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

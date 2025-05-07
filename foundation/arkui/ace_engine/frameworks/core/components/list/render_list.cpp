@@ -723,8 +723,8 @@ void RenderList::SetGroupState(int32_t index, bool expand)
     }
 }
 
-bool RenderList::TouchTest(const Point& globalPoint, const Point& parentLocalPoint,
-    const TouchRestrict& touchRestrict, TouchTestResult& result)
+bool RenderList::TouchTest(const Point& globalPoint, const Point& parentLocalPoint, const TouchRestrict& touchRestrict,
+    TouchTestResult& result)
 {
     RefPtr<RenderNode> parent = GetParent().Upgrade();
     RefPtr<RenderMultiChildScroll> scroll = AceType::DynamicCast<RenderMultiChildScroll>(parent);

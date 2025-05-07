@@ -23,8 +23,8 @@
 
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
-#include "core/common/frontend.h"
 #include "core/common/container.h"
+#include "core/common/frontend.h"
 #include "core/components_ng/pattern/navigation/navigation_declaration.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
 
@@ -56,10 +56,10 @@ struct NavDestinationInfo {
         : navigationId(std::move(id)), name(std::move(name)), state(state)
     {}
 
-    NavDestinationInfo(std::string id, std::string name, NavDestinationState state,
-        int32_t index, napi_value param, std::string navDesId)
-        : navigationId(std::move(id)), name(std::move(name)), state(state),
-          index(index), param(param), navDestinationId(std::move(navDesId))
+    NavDestinationInfo(std::string id, std::string name, NavDestinationState state, int32_t index, napi_value param,
+        std::string navDesId)
+        : navigationId(std::move(id)), name(std::move(name)), state(state), index(index), param(param),
+          navDestinationId(std::move(navDesId))
     {}
 };
 
@@ -135,7 +135,7 @@ struct TabContentInfo {
     TabContentInfo(std::string tabContentId, int32_t tabContentUniqueId, TabContentState state, int32_t index,
         std::string id, int32_t uniqueId)
         : tabContentId(std::move(tabContentId)), tabContentUniqueId(tabContentUniqueId), state(state), index(index),
-        id(std::move(id)), uniqueId(uniqueId)
+          id(std::move(id)), uniqueId(uniqueId)
     {}
 };
 
@@ -148,16 +148,16 @@ public:
     void NotifyScrollEventStateChange(const WeakPtr<AceType>& weakPattern, ScrollEventType scrollEvent);
     void NotifyRouterPageStateChange(const RefPtr<PageInfo>& pageInfo, RouterPageState state);
     void NotifyDensityChange(double density);
-    void NotifyWillClick(const GestureEvent& gestureEventInfo,
-        const ClickInfo& clickInfo, const RefPtr<FrameNode>& frameNode);
-    void NotifyDidClick(const GestureEvent& gestureEventInfo,
-        const ClickInfo& clickInfo, const RefPtr<FrameNode>& frameNode);
+    void NotifyWillClick(
+        const GestureEvent& gestureEventInfo, const ClickInfo& clickInfo, const RefPtr<FrameNode>& frameNode);
+    void NotifyDidClick(
+        const GestureEvent& gestureEventInfo, const ClickInfo& clickInfo, const RefPtr<FrameNode>& frameNode);
     void NotifyTabContentStateUpdate(const TabContentInfo& info);
     std::shared_ptr<NavDestinationInfo> GetNavigationState(const RefPtr<AceType>& node);
     std::shared_ptr<ScrollEventInfo> GetScrollEventState(const RefPtr<AceType>& node);
     std::shared_ptr<RouterPageInfoNG> GetRouterPageState(const RefPtr<AceType>& node);
-    void NotifyNavDestinationSwitch(std::optional<NavDestinationInfo>&& from,
-        std::optional<NavDestinationInfo>&& to, NavigationOperation operation);
+    void NotifyNavDestinationSwitch(std::optional<NavDestinationInfo>&& from, std::optional<NavDestinationInfo>&& to,
+        NavigationOperation operation);
     using NavigationHandleFunc = void (*)(const NavDestinationInfo& info);
     using ScrollEventHandleFunc = void (*)(const std::string&, int32_t, ScrollEventType, float);
     using RouterPageHandleFunc = void (*)(AbilityContextInfo&, const RouterPageInfoNG&);
@@ -183,6 +183,7 @@ public:
     void SetWillClickFunc(WillClickHandleFunc func);
     void SetDidClickFunc(DidClickHandleFunc func);
     void SetHandleTabContentStateUpdateFunc(TabContentStateHandleFunc func);
+
 private:
     NavigationHandleFunc navigationHandleFunc_ = nullptr;
     ScrollEventHandleFunc scrollEventHandleFunc_ = nullptr;

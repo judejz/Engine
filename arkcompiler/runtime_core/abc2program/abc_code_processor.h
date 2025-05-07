@@ -22,7 +22,6 @@
 #include "common/abc_code_converter.h"
 #include "code_data_accessor-inl.h"
 
-
 namespace panda::abc2program {
 
 class AbcCodeProcessor : public AbcFileEntityProcessor {
@@ -50,10 +49,7 @@ private:
                              pandasm::Function::CatchBlock &pa_catch_block) const;
     void FillLocalVariableTable();
     template <typename T>
-    void SkipToNextEntryIfNeeded(uint32_t &idx,
-                                 uint32_t &offset_start,
-                                 uint32_t &offset_end,
-                                 uint32_t inst_idx,
+    void SkipToNextEntryIfNeeded(uint32_t &idx, uint32_t &offset_start, uint32_t &offset_end, uint32_t inst_idx,
                                  const T &table);
     void FillInsDebug();
     uint32_t GetInstIdxByInstPc(uint32_t inst_pc) const;

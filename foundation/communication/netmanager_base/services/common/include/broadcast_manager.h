@@ -16,17 +16,17 @@
 #ifndef BROADCAST_MANAGER_H
 #define BROADCAST_MANAGER_H
 
-#include <string>
 #include <map>
+#include <string>
 
 namespace OHOS {
 namespace NetManagerStandard {
 struct BroadcastInfo {
-    std::string     action;
-    std::string     data;
-    std::string     permission;
-    int32_t         code;
-    bool            ordered;
+    std::string action;
+    std::string data;
+    std::string permission;
+    int32_t code;
+    bool ordered;
     BroadcastInfo() : code(0), ordered(true) {}
 };
 
@@ -50,8 +50,7 @@ public:
     bool SendBroadcast(const BroadcastInfo &info, const std::map<std::string, std::string> &param);
 
 private:
-    template <typename T>
-    bool SendBroadcastEx(const BroadcastInfo &info, const std::map<std::string, T> &param);
+    template <typename T> bool SendBroadcastEx(const BroadcastInfo &info, const std::map<std::string, T> &param);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

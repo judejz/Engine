@@ -17,57 +17,57 @@
 
 namespace OHOS {
 namespace NativeRdb {
-std::string StringUtils::SurroundWithQuote(const std::string &value, const std::string &quote)
-{
-    if (value.empty()) {
-        return value;
-    }
-    return quote + value + quote;
+std::string StringUtils::SurroundWithQuote(const std::string &value,
+                                           const std::string &quote) {
+  if (value.empty()) {
+    return value;
+  }
+  return quote + value + quote;
 }
 
 // Join array members as parameters of a function call.
-std::string StringUtils::SurroundWithFunction(const std::string &function, const std::string &separator,
-    const std::vector<std::string> &array)
-{
-    std::string builder(function);
-    builder += "(";
-    bool isFirst = true;
-    for (const auto &text : array) {
-        if (!isFirst) {
-            builder = builder + " " + separator + " ";
-        } else {
-            isFirst = false;
-        }
-        builder += text;
+std::string
+StringUtils::SurroundWithFunction(const std::string &function,
+                                  const std::string &separator,
+                                  const std::vector<std::string> &array) {
+  std::string builder(function);
+  builder += "(";
+  bool isFirst = true;
+  for (const auto &text : array) {
+    if (!isFirst) {
+      builder = builder + " " + separator + " ";
+    } else {
+      isFirst = false;
     }
-    builder += ")";
-    return builder;
+    builder += text;
+  }
+  builder += ")";
+  return builder;
 }
 
-std::vector<std::string> StringUtils::Split(const std::string &str, const std::string &delim)
-{
-    std::vector<std::string> res;
-    size_t pos = 0;
-    while (pos < str.size()) {
-        size_t found = str.find(delim, pos);
-        if (found == std::string::npos) {
-            res.push_back(str.substr(pos));
-            break;
-        }
-        res.push_back(str.substr(pos, found - pos));
-        pos = found + delim.size();
+std::vector<std::string> StringUtils::Split(const std::string &str,
+                                            const std::string &delim) {
+  std::vector<std::string> res;
+  size_t pos = 0;
+  while (pos < str.size()) {
+    size_t found = str.find(delim, pos);
+    if (found == std::string::npos) {
+      res.push_back(str.substr(pos));
+      break;
     }
-    return res;
+    res.push_back(str.substr(pos, found - pos));
+    pos = found + delim.size();
+  }
+  return res;
 }
 
-std::string StringUtils::ExtractFilePath(const std::string& fileFullName)
-{
-    return std::string(fileFullName).substr(0, fileFullName.rfind("/") + 1);
+std::string StringUtils::ExtractFilePath(const std::string &fileFullName) {
+  return std::string(fileFullName).substr(0, fileFullName.rfind("/") + 1);
 }
 
-std::string StringUtils::ExtractFileName(const std::string& fileFullName)
-{
-    return std::string(fileFullName).substr(fileFullName.rfind("/") + 1, fileFullName.size());
+std::string StringUtils::ExtractFileName(const std::string &fileFullName) {
+  return std::string(fileFullName)
+      .substr(fileFullName.rfind("/") + 1, fileFullName.size());
 }
 
 StringUtils::StringUtils() {}

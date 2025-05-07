@@ -13,45 +13,44 @@
  * limitations under the License.
  */
 
-
 #ifndef MOCK_NATIVE_INCLUDE_PARCEL_H
 #define MOCK_NATIVE_INCLUDE_PARCEL_H
 
-#include <string>
-#include <vector>
 #include "nocopyable.h"
 #include "refbase.h"
+#include <string>
+#include <vector>
 
 namespace OHOS {
 class Parcel;
 
 class Parcelable : public virtual RefBase {
 public:
-    virtual ~Parcelable() = default;
+  virtual ~Parcelable() = default;
 
-    Parcelable();
-    explicit Parcelable(bool asRemote);
+  Parcelable();
+  explicit Parcelable(bool asRemote);
 };
 
 class Parcel {
 public:
-    Parcel();
+  Parcel();
 
-    ~Parcel();
+  ~Parcel();
 
-    size_t GetDataCapacity() const;
+  size_t GetDataCapacity() const;
 
-    bool SetDataCapacity(size_t newCapacity);
+  bool SetDataCapacity(size_t newCapacity);
 
-    bool WriteInt32(int32_t value);
+  bool WriteInt32(int32_t value);
 
-    int32_t ReadInt32();
+  int32_t ReadInt32();
 
-    uint32_t ReadUint32();
+  uint32_t ReadUint32();
 
-    bool ReadInt32(int32_t &value);
+  bool ReadInt32(int32_t &value);
 
-    const uint8_t *ReadBuffer(size_t length);
+  const uint8_t *ReadBuffer(size_t length);
 };
 } // namespace OHOS
 #endif // MOCK_NATIVE_INCLUDE_PARCEL_H

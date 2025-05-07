@@ -19,22 +19,18 @@
 
 namespace panda::es2panda::compiler {
 
-size_t InlineCache::Size() const
-{
-    return size_;
+size_t InlineCache::Size() const { return size_; }
+
+uint32_t InlineCache::Offset(uint32_t slotSize) {
+  uint32_t offset = size_ + slotSize;
+
+  constexpr uint32_t LIMIT = std::numeric_limits<uint16_t>::max();
+  if (offset > LIMIT) {
+    return LIMIT;
+  }
+
+  size_ = offset;
+  return offset;
 }
 
-uint32_t InlineCache::Offset(uint32_t slotSize)
-{
-    uint32_t offset = size_ + slotSize;
-
-    constexpr uint32_t LIMIT = std::numeric_limits<uint16_t>::max();
-    if (offset > LIMIT) {
-        return LIMIT;
-    }
-
-    size_ = offset;
-    return offset;
-}
-
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

@@ -365,4 +365,4 @@ auto FrameLayerInfoThreeLayerHevc = R"([
     {"frameId": 329, "dts": 10966666, "layer": 0, "discardable": true}
 ])"_json;
 
-#endif //LAYER_INFO_THREE_LAYER_HEVC_H
+#endif // LAYER_INFO_THREE_LAYER_HEVC_H

@@ -16,12 +16,12 @@
 #ifndef EVENT_LOOP_IMPL_H
 #define EVENT_LOOP_IMPL_H
 
+#include "ievent.h"
+#include "ievent_loop.h"
+#include "platform_specific.h"
 #include <list>
 #include <set>
 #include <thread>
-#include "platform_specific.h"
-#include "ievent_loop.h"
-#include "ievent.h"
 
 #if defined EVLOOP_TIMER_ONLY
 #define EVENT_LOOP_USE_SELECT
@@ -35,53 +35,53 @@ class EventRequest;
 
 class EventLoopImpl : public IEventLoop {
 public:
-    EventLoopImpl();
-    ~EventLoopImpl() override;
-    DISABLE_COPY_ASSIGN_MOVE(EventLoopImpl);
+  EventLoopImpl();
+  ~EventLoopImpl() override;
+  DISABLE_COPY_ASSIGN_MOVE(EventLoopImpl);
 
-    int Add(IEvent *event) override;
-    int Remove(IEvent *event) override;
-    int Run() override;
-    int Stop() override;
-    int Modify(EventImpl *event, bool isAdd, EventsMask events);
-    int Modify(EventImpl *event, EventTime time);
+  int Add(IEvent *event) override;
+  int Remove(IEvent *event) override;
+  int Run() override;
+  int Stop() override;
+  int Modify(EventImpl *event, bool isAdd, EventsMask events);
+  int Modify(EventImpl *event, EventTime time);
 
-    // Initialize the loop, code removed from the constructor.
-    virtual int Initialize() = 0;
-    bool IsInLoopThread(bool &started) const;
+  // Initialize the loop, code removed from the constructor.
+  virtual int Initialize() = 0;
+  bool IsInLoopThread(bool &started) const;
 
 private:
-    virtual int Prepare(const std::set<EventImpl *> &polling) = 0;
-    virtual int Poll(EventTime sleepTime) = 0;
-    virtual int WakeUp() = 0;
-    virtual int Exit(const std::set<EventImpl *> &polling) = 0;
-    virtual int AddEvent(EventImpl *event) = 0;
-    virtual int RemoveEvent(EventImpl *event) = 0;
-    virtual int ModifyEvent(EventImpl *event, bool isAdd, EventsMask events) = 0;
-    virtual EventTime GetTime() const;
+  virtual int Prepare(const std::set<EventImpl *> &polling) = 0;
+  virtual int Poll(EventTime sleepTime) = 0;
+  virtual int WakeUp() = 0;
+  virtual int Exit(const std::set<EventImpl *> &polling) = 0;
+  virtual int AddEvent(EventImpl *event) = 0;
+  virtual int RemoveEvent(EventImpl *event) = 0;
+  virtual int ModifyEvent(EventImpl *event, bool isAdd, EventsMask events) = 0;
+  virtual EventTime GetTime() const;
 
-    template<typename T>
-    int QueueRequest(int type, EventImpl *event, T argument);
-    int SendRequestToLoop(EventRequest *eventRequest);
-    bool EventObjectExists(EventImpl *event) const;
-    bool EventFdExists(const EventImpl *event) const;
-    int AddEventObject(EventImpl *event, EventTime now);
-    int RemoveEventObject(EventImpl *event);
-    int ModifyEventObject(EventImpl *event, bool isAdd, EventsMask events);
-    int ModifyEventObject(EventImpl *event, EventTime timeout);
-    void ProcessRequest(std::list<EventRequest *> &requests);
-    int ProcessRequest();
-    EventTime CalSleepTime() const;
-    int DispatchAll();
-    void CleanLoop();
-    void OnKillLoop();
+  template <typename T>
+  int QueueRequest(int type, EventImpl *event, T argument);
+  int SendRequestToLoop(EventRequest *eventRequest);
+  bool EventObjectExists(EventImpl *event) const;
+  bool EventFdExists(const EventImpl *event) const;
+  int AddEventObject(EventImpl *event, EventTime now);
+  int RemoveEventObject(EventImpl *event);
+  int ModifyEventObject(EventImpl *event, bool isAdd, EventsMask events);
+  int ModifyEventObject(EventImpl *event, EventTime timeout);
+  void ProcessRequest(std::list<EventRequest *> &requests);
+  int ProcessRequest();
+  EventTime CalSleepTime() const;
+  int DispatchAll();
+  void CleanLoop();
+  void OnKillLoop();
 
-    std::list<EventRequest *> requests_;
-    std::set<EventImpl *> polling_;
-    bool pollingSetChanged_;
-    std::thread::id loopThread_;
-    volatile bool running_;
+  std::list<EventRequest *> requests_;
+  std::set<EventImpl *> polling_;
+  bool pollingSetChanged_;
+  std::thread::id loopThread_;
+  volatile bool running_;
 };
-}
+} // namespace DistributedDB
 
 #endif // EVENT_LOOP_IMPL_H

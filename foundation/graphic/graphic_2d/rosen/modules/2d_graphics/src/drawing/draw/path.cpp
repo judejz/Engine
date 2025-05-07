@@ -27,7 +27,7 @@ Path::Path(const Path& other) noexcept
     impl_.reset(other.impl_->Clone());
 }
 
-Path& Path::operator=(const Path &other) noexcept
+Path& Path::operator=(const Path& other) noexcept
 {
     impl_.reset(other.impl_->Clone());
     return *this;

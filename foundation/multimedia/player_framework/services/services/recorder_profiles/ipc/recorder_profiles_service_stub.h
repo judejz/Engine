@@ -16,43 +16,51 @@
 #ifndef RECORDERPROFILES_SERVICE_STUB_H
 #define RECORDERPROFILES_SERVICE_STUB_H
 
-#include <map>
 #include "i_standard_recorder_profiles_service.h"
 #include "media_death_recipient.h"
-#include "recorder_profiles_server.h"
-#include "nocopyable.h"
 #include "media_parcel.h"
+#include "nocopyable.h"
 #include "recorder_profiles_parcel.h"
+#include "recorder_profiles_server.h"
+#include <map>
 
 namespace OHOS {
 namespace Media {
-class RecorderProfilesServiceStub : public IRemoteStub<IStandardRecorderProfilesService>, public NoCopyable {
+class RecorderProfilesServiceStub
+    : public IRemoteStub<IStandardRecorderProfilesService>,
+      public NoCopyable {
 public:
-    static sptr<RecorderProfilesServiceStub> Create();
-    virtual ~RecorderProfilesServiceStub();
+  static sptr<RecorderProfilesServiceStub> Create();
+  virtual ~RecorderProfilesServiceStub();
 
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    bool IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) override;
-    bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) override;
-    std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() override;
-    std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() override;
-    RecorderProfilesData GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel) override;
-    int32_t DestroyStub() override;
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
+  bool
+  IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) override;
+  bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) override;
+  std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() override;
+  std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() override;
+  RecorderProfilesData
+  GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel) override;
+  int32_t DestroyStub() override;
 
 private:
-    RecorderProfilesServiceStub();
-    int32_t Init();
-    int32_t IsAudioRecorderConfigSupported(MessageParcel &data, MessageParcel &reply);
-    int32_t HasVideoRecorderProfile(MessageParcel &data, MessageParcel &reply);
-    int32_t GetAudioRecorderCapsInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t GetVideoRecorderCapsInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t GetVideoRecorderProfileInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t DestroyStub(MessageParcel &data, MessageParcel &reply);
-    std::shared_ptr<IRecorderProfilesService> mediaProfileServer_ = nullptr;
-    using MediaProfileStubFunc = int32_t(RecorderProfilesServiceStub::*)(MessageParcel &data, MessageParcel &reply);
-    std::map<uint32_t, MediaProfileStubFunc> mediaProfileFuncs_;
-    std::mutex mutex_;
+  RecorderProfilesServiceStub();
+  int32_t Init();
+  int32_t IsAudioRecorderConfigSupported(MessageParcel &data,
+                                         MessageParcel &reply);
+  int32_t HasVideoRecorderProfile(MessageParcel &data, MessageParcel &reply);
+  int32_t GetAudioRecorderCapsInfo(MessageParcel &data, MessageParcel &reply);
+  int32_t GetVideoRecorderCapsInfo(MessageParcel &data, MessageParcel &reply);
+  int32_t GetVideoRecorderProfileInfo(MessageParcel &data,
+                                      MessageParcel &reply);
+  int32_t DestroyStub(MessageParcel &data, MessageParcel &reply);
+  std::shared_ptr<IRecorderProfilesService> mediaProfileServer_ = nullptr;
+  using MediaProfileStubFunc = int32_t (RecorderProfilesServiceStub::*)(
+      MessageParcel &data, MessageParcel &reply);
+  std::map<uint32_t, MediaProfileStubFunc> mediaProfileFuncs_;
+  std::mutex mutex_;
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILES_SERVICE_STUB_H
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILES_SERVICE_STUB_H

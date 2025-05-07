@@ -22,14 +22,14 @@
 
 #include "base/i18n/localization.h"
 #include "base/memory/referenced.h"
+#include "base/perfmonitor/perf_monitor.h"
 #include "base/ressched/ressched_report.h"
 #include "base/utils/utils.h"
-#include "base/perfmonitor/perf_monitor.h"
 #include "bridge/common/utils/source_map.h"
 #include "bridge/common/utils/utils.h"
 #include "bridge/declarative_frontend/ng/entry_page_info.h"
-#include "bridge/js_frontend/frontend_delegate.h"
 #include "bridge/js_frontend/engine/jsi/ark_js_runtime.h"
+#include "bridge/js_frontend/frontend_delegate.h"
 #include "core/common/container.h"
 #include "core/common/recorder/node_data_cache.h"
 #include "core/common/thread_checker.h"
@@ -104,8 +104,7 @@ void PageRouterManager::RunPage(const std::string& url, const std::string& param
             ContainerScope scope(instanceId);
             auto pageRouterManager = weak.Upgrade();
             CHECK_NULL_VOID(pageRouterManager);
-            taskExecutor->PostTask(
-                [pageRouterManager, info]() { pageRouterManager->LoadOhmUrl(info); },
+            taskExecutor->PostTask([pageRouterManager, info]() { pageRouterManager->LoadOhmUrl(info); },
                 TaskExecutor::TaskType::JS, "ArkUIPageRouterLoadOhmUrl");
         };
 
@@ -150,8 +149,7 @@ void PageRouterManager::RunPage(const std::shared_ptr<std::vector<uint8_t>>& con
     ContainerScope scope(instanceId);
     auto pageRouterManager = AceType::Claim(this);
     CHECK_NULL_VOID(pageRouterManager);
-    taskExecutor->PostTask(
-        [pageRouterManager, info]() { pageRouterManager->LoadOhmUrl(info); },
+    taskExecutor->PostTask([pageRouterManager, info]() { pageRouterManager->LoadOhmUrl(info); },
         TaskExecutor::TaskType::JS, "ArkUIPageRouterLoadOhmUrlContent");
 #endif
 }
@@ -776,8 +774,8 @@ RefPtr<Framework::RevSourceMap> PageRouterManager::GetCurrentPageSourceMap(const
             judgePath = DEBUG_PATH + moduleName + ETS_PATH +
                         pagePath.substr(0, pagePath.size() - JS_FILE_EXTENSION_LENGTH) + TS_SUFFIX;
         } else {
-            judgePath = moduleName + ETS_PATH +
-                        pagePath.substr(0, pagePath.size() - JS_FILE_EXTENSION_LENGTH) + ETS_SUFFIX;
+            judgePath =
+                moduleName + ETS_PATH + pagePath.substr(0, pagePath.size() - JS_FILE_EXTENSION_LENGTH) + ETS_SUFFIX;
         }
         if (Framework::GetAssetContentImpl(assetManager, "sourceMaps.map", jsSourceMap)) {
             auto jsonPages = JsonUtil::ParseJsonString(jsSourceMap);
@@ -936,8 +934,7 @@ void PageRouterManager::StartPush(const RouterPageInfo& target)
             ContainerScope scope(instanceId);
             auto pageRouterManager = weak.Upgrade();
             CHECK_NULL_VOID(pageRouterManager);
-            taskExecutor->PostTask(
-                [pageRouterManager, target]() { pageRouterManager->PushOhmUrl(target); },
+            taskExecutor->PostTask([pageRouterManager, target]() { pageRouterManager->PushOhmUrl(target); },
                 TaskExecutor::TaskType::JS, "ArkUIPageRouterPushOhmUrl");
         };
 
@@ -1174,8 +1171,8 @@ void PageRouterManager::BackToIndexCheckAlert(int32_t index, const std::string& 
     StartBackToIndex(index, params);
 }
 
-void PageRouterManager::LoadPage(int32_t pageId, const RouterPageInfo& target, bool needHideLast, bool needTransition,
-    bool  /*isPush*/)
+void PageRouterManager::LoadPage(
+    int32_t pageId, const RouterPageInfo& target, bool needHideLast, bool needTransition, bool /*isPush*/)
 {
     ACE_SCOPED_TRACE_COMMERCIAL("load page: %s(id:%d)", target.url.c_str(), pageId);
     CHECK_RUN_ON(JS);
@@ -1258,32 +1255,32 @@ RefPtr<FrameNode> PageRouterManager::CreatePage(int32_t pageId, const RouterPage
 #if defined(PREVIEW)
     if (!isComponentPreview_()) {
 #endif
-    auto result = loadNamedRouter_(target.url, target.isNamedRouterMode);
-    if (!result) {
-        if (!target.isNamedRouterMode) {
-            result = updateRootComponent_();
-        } else if (target.errorCallback) {
-            target.errorCallback("The named route is not exist.", ERROR_CODE_NAMED_ROUTE_ERROR);
+        auto result = loadNamedRouter_(target.url, target.isNamedRouterMode);
+        if (!result) {
+            if (!target.isNamedRouterMode) {
+                result = updateRootComponent_();
+            } else if (target.errorCallback) {
+                target.errorCallback("The named route is not exist.", ERROR_CODE_NAMED_ROUTE_ERROR);
+            }
         }
-    }
 
-    if (!result) {
+        if (!result) {
 #if !defined(PREVIEW)
-        if (!target.isNamedRouterMode && target.url.substr(0, strlen(BUNDLE_TAG)) != BUNDLE_TAG) {
-            ThrowError("Load Page Failed: " + target.url, ERROR_CODE_LOAD_PAGE_ERROR);
-        }
+            if (!target.isNamedRouterMode && target.url.substr(0, strlen(BUNDLE_TAG)) != BUNDLE_TAG) {
+                ThrowError("Load Page Failed: " + target.url, ERROR_CODE_LOAD_PAGE_ERROR);
+            }
 #endif
-        pageRouterStack_.pop_back();
-        return nullptr;
-    }
+            pageRouterStack_.pop_back();
+            return nullptr;
+        }
 
-    if (target.isNamedRouterMode) {
-        manifestParser_->SetPagePath(target.url);
-    }
+        if (target.isNamedRouterMode) {
+            manifestParser_->SetPagePath(target.url);
+        }
 
-    if (target.errorCallback != nullptr) {
-        target.errorCallback("", ERROR_CODE_NO_ERROR);
-    }
+        if (target.errorCallback != nullptr) {
+            target.errorCallback("", ERROR_CODE_NO_ERROR);
+        }
 #if defined(PREVIEW)
     }
 #endif
@@ -1456,8 +1453,8 @@ void PageRouterManager::PopPageToIndex(int32_t index, const std::string& params,
     pageInfo->ReplacePageParams(tempParam);
 }
 
-bool PageRouterManager::OnPageReady(const RefPtr<FrameNode>& pageNode, bool needHideLast, bool needTransition,
-    bool isCardRouter, int64_t cardId)
+bool PageRouterManager::OnPageReady(
+    const RefPtr<FrameNode>& pageNode, bool needHideLast, bool needTransition, bool isCardRouter, int64_t cardId)
 {
     Recorder::NodeDataCache::Get().OnPageReady();
     auto container = Container::Current();
@@ -1578,15 +1575,15 @@ bool PageRouterManager::CheckOhmUrlValid(const std::string& ohmUrl)
     size_t moduleStartPos = bundleEndPos + 1;
     size_t moduleEndPos = ohmUrl.find('/', moduleStartPos);
     std::string moduleName = ohmUrl.substr(moduleStartPos, moduleEndPos - moduleStartPos);
-    auto runtime = std::static_pointer_cast<Framework::ArkJSRuntime>(
-        Framework::JsiDeclarativeEngineInstance::GetCurrentRuntime());
+    auto runtime =
+        std::static_pointer_cast<Framework::ArkJSRuntime>(Framework::JsiDeclarativeEngineInstance::GetCurrentRuntime());
     return runtime->IsExecuteModuleInAbcFile(bundleName, moduleName, ohmUrl);
 }
 
 void PageRouterManager::ThrowError(const std::string& msg, int32_t code)
 {
-    auto runtime = std::static_pointer_cast<Framework::ArkJSRuntime>(
-        Framework::JsiDeclarativeEngineInstance::GetCurrentRuntime());
+    auto runtime =
+        std::static_pointer_cast<Framework::ArkJSRuntime>(Framework::JsiDeclarativeEngineInstance::GetCurrentRuntime());
     runtime->ThrowError(msg, code);
 }
 

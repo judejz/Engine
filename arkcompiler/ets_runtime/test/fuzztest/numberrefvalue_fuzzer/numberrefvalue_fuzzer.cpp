@@ -24,34 +24,31 @@ using namespace panda::ecmascript;
 #define MAXBYTELEN sizeof(double)
 
 namespace OHOS {
-void NumberRefValueFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    auto vm = JSNApi::CreateJSVM(option);
-    double input = 0;
-    if (data == nullptr || size <= 0) {
-        std::cout << "illegal input!";
-        return;
-    }
-    if (size > MAXBYTELEN) {
-        size = MAXBYTELEN;
-    }
-    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-        std::cout << "memcpy_s failed !" << std::endl;
-        UNREACHABLE();
-    }
-    Local<NumberRef> number = NumberRef::New(vm, input);
-    number->Value();
-    JSNApi::DestroyJSVM(vm);
+void NumberRefValueFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  double input = 0;
+  if (data == nullptr || size <= 0) {
+    std::cout << "illegal input!";
+    return;
+  }
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed !" << std::endl;
+    UNREACHABLE();
+  }
+  Local<NumberRef> number = NumberRef::New(vm, input);
+  number->Value();
+  JSNApi::DestroyJSVM(vm);
 }
-}
-
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::NumberRefValueFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::NumberRefValueFuzzTest(data, size);
+  return 0;
 }

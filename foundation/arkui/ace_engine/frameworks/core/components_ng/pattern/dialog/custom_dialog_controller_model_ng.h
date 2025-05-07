@@ -16,10 +16,10 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIALOG_CUSTOM_DIALOG_CONTROLLER_MODEL_NG_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIALOG_CUSTOM_DIALOG_CONTROLLER_MODEL_NG_H
 
-#include "core/components_ng/pattern/dialog/custom_dialog_controller_model.h"
-#include "core/pipeline_ng/pipeline_context.h"
 #include "base/memory/ace_type.h"
 #include "base/subwindow/subwindow_manager.h"
+#include "core/components_ng/pattern/dialog/custom_dialog_controller_model.h"
+#include "core/pipeline_ng/pipeline_context.h"
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CustomDialogControllerModelNG : public OHOS::Ace::CustomDialogControllerModel {
 public:
@@ -27,8 +27,7 @@ public:
         std::vector<WeakPtr<AceType>>& dialogs, bool& pending, bool& isShown, std::function<void()>&& cancelTask,
         std::function<void()>&& buildFunc, RefPtr<AceType>& dialogComponent, RefPtr<AceType>& customDialog,
         std::list<DialogOperation>& dialogOperation) override;
-    static RefPtr<UINode> SetOpenDialogWithNode(DialogProperties& dialogProperties,
-        const RefPtr<UINode>& customNode);
+    static RefPtr<UINode> SetOpenDialogWithNode(DialogProperties& dialogProperties, const RefPtr<UINode>& customNode);
     void SetCloseDialog(DialogProperties& dialogProperties, const WeakPtr<AceType>& controller,
         std::vector<WeakPtr<AceType>>& dialogs, bool& pending, bool& isShown, std::function<void()>&& cancelTask,
         RefPtr<AceType>& dialogComponent, RefPtr<AceType>& customDialog,

@@ -18,10 +18,11 @@
 #include "acquire_fence_manager.h"
 #include "impl_interface/region_impl.h"
 #include "rs_trace.h"
+
 #include "common/rs_color.h"
 #include "common/rs_common_def.h"
-#include "common/rs_optional_trace.h"
 #include "common/rs_obj_abs_geometry.h"
+#include "common/rs_optional_trace.h"
 #include "draw/brush.h"
 #include "drawable/rs_display_render_node_drawable.h"
 #include "memory/rs_tag_tracker.h"
@@ -36,16 +37,16 @@
 #include "pipeline/pointer_render/rs_pointer_render_manager.h"
 #endif
 
+#include "pipeline/parallel_render/rs_sub_thread_manager.h"
+#include "pipeline/rs_main_thread.h"
+#include "pipeline/rs_uifirst_manager.h"
 #include "platform/common/rs_log.h"
 #include "platform/ohos/rs_node_stats.h"
 #include "utils/rect.h"
 #include "utils/region.h"
-
-#include "pipeline/rs_uifirst_manager.h"
-#include "pipeline/parallel_render/rs_sub_thread_manager.h"
-#include "pipeline/rs_main_thread.h"
 #ifdef RS_ENABLE_VK
 #include "include/gpu/GrBackendSurface.h"
+
 #include "platform/ohos/backend/native_buffer_utils.h"
 #include "platform/ohos/backend/rs_vulkan_context.h"
 #endif
@@ -121,8 +122,7 @@ Drawing::Region RSSurfaceRenderNodeDrawable::CalculateVisibleRegion(RSRenderThre
 
     // FUTURE: return real region
     if (isOffscreen) {
-        resultRegion.SetRect(Drawing::RectI(0, 0,
-        DRAWING_MAX_S32_FITS_IN_FLOAT, DRAWING_MAX_S32_FITS_IN_FLOAT));
+        resultRegion.SetRect(Drawing::RectI(0, 0, DRAWING_MAX_S32_FITS_IN_FLOAT, DRAWING_MAX_S32_FITS_IN_FLOAT));
         return resultRegion;
     }
 
@@ -173,8 +173,8 @@ NodeId RSSurfaceRenderNodeDrawable::FindInstanceChildOfDisplay(std::shared_ptr<R
 }
 
 // To be deleted after captureWindow being deleted
-void RSSurfaceRenderNodeDrawable::CacheImgForCapture(RSPaintFilterCanvas& canvas,
-    RSDisplayRenderNodeDrawable& curDisplayNodeDrawable)
+void RSSurfaceRenderNodeDrawable::CacheImgForCapture(
+    RSPaintFilterCanvas& canvas, RSDisplayRenderNodeDrawable& curDisplayNodeDrawable)
 {
     auto& params = curDisplayNodeDrawable.GetRenderParams();
     if (!params->GetSecurityDisplay() && canvas.GetSurface() != nullptr) {
@@ -210,7 +210,8 @@ bool RSSurfaceRenderNodeDrawable::PrepareOffscreenRender()
     // create offscreen surface and canvas
     if (offscreenSurface_ == nullptr || maxRenderSize_ != maxRenderSize) {
         RS_LOGD("PrepareOffscreenRender create offscreen surface offscreenSurface_,\
-            new [%{public}d, %{public}d %{public}d]", offscreenWidth, offscreenHeight, maxRenderSize);
+            new [%{public}d, %{public}d %{public}d]",
+            offscreenWidth, offscreenHeight, maxRenderSize);
         RS_TRACE_NAME_FMT("PrepareOffscreenRender surface size: [%d, %d]", maxRenderSize, maxRenderSize);
         maxRenderSize_ = maxRenderSize;
         offscreenSurface_ = curCanvas_->GetSurface()->MakeSurface(maxRenderSize_, maxRenderSize_);
@@ -302,8 +303,8 @@ void RSSurfaceRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
         return;
     }
     if (surfaceParams->GetSkipDraw()) {
-        RS_TRACE_NAME_FMT("RSSurfaceRenderNodeDrawable::OnDraw SkipDraw [%s] Id:%llu",
-            name_.c_str(), surfaceParams->GetId());
+        RS_TRACE_NAME_FMT(
+            "RSSurfaceRenderNodeDrawable::OnDraw SkipDraw [%s] Id:%llu", name_.c_str(), surfaceParams->GetId());
         return;
     }
     auto renderEngine_ = RSUniRenderThread::Instance().GetRenderEngine();
@@ -318,8 +319,9 @@ void RSSurfaceRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
     bool isUiFirstNode = rscanvas->GetIsParallelCanvas();
     if (!isUiFirstNode && surfaceParams->GetOccludedByFilterCache()) {
         RS_TRACE_NAME_FMT("RSSurfaceRenderNodeDrawable::OnDraw filterCache occlusion skip [%s] %sAlpha: %f, "
-            "NodeId:%" PRIu64 "", name_.c_str(), surfaceParams->GetAbsDrawRect().ToString().c_str(),
-            surfaceParams->GetGlobalAlpha(), surfaceParams->GetId());
+                          "NodeId:%" PRIu64 "",
+            name_.c_str(), surfaceParams->GetAbsDrawRect().ToString().c_str(), surfaceParams->GetGlobalAlpha(),
+            surfaceParams->GetId());
         return;
     }
     hasSkipCacheLayer_ =
@@ -349,11 +351,12 @@ void RSSurfaceRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
 
     if (!isUiFirstNode && uniParam->IsOpDropped() && surfaceParams->IsVisibleDirtyRegionEmpty(curSurfaceDrawRegion)) {
         RS_TRACE_NAME_FMT("RSSurfaceRenderNodeDrawable::OnDraw occlusion skip SurfaceName:%s %sAlpha: %f, NodeId:"
-            "%" PRIu64 "", name_.c_str(), surfaceParams->GetAbsDrawRect().ToString().c_str(),
-            surfaceParams->GetGlobalAlpha(), surfaceParams->GetId());
+                          "%" PRIu64 "",
+            name_.c_str(), surfaceParams->GetAbsDrawRect().ToString().c_str(), surfaceParams->GetGlobalAlpha(),
+            surfaceParams->GetId());
         return;
     }
-    const auto &absDrawRect = surfaceParams->GetAbsDrawRect();
+    const auto& absDrawRect = surfaceParams->GetAbsDrawRect();
     // warning : don't delete this trace or change trace level to optional !!!
     RS_TRACE_NAME_FMT("RSSurfaceRenderNodeDrawable::OnDraw:[%s] (%d, %d, %d, %d)Alpha: %f", name_.c_str(),
         absDrawRect.left_, absDrawRect.top_, absDrawRect.width_, absDrawRect.height_, surfaceParams->GetGlobalAlpha());
@@ -380,15 +383,15 @@ void RSSurfaceRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
     } else {
         gpuContext = RSSubThreadManager::Instance()->GetGrContextFromSubThread(realTid);
     }
-    RSTagTracker tagTracker(gpuContext.get(), surfaceParams->GetId(),
-        RSTagTracker::TAGTYPE::TAG_DRAW_SURFACENODE, surfaceParams->GetName());
+    RSTagTracker tagTracker(gpuContext.get(), surfaceParams->GetId(), RSTagTracker::TAGTYPE::TAG_DRAW_SURFACENODE,
+        surfaceParams->GetName());
 
     // Draw base pipeline start
     RSAutoCanvasRestore acr(rscanvas, RSPaintFilterCanvas::SaveType::kCanvasAndAlpha);
-    bool needOffscreen = (realTid == RSUniRenderThread::Instance().GetTid()) &&
-        surfaceParams->GetNeedOffscreen() && !rscanvas->GetTotalMatrix().IsIdentity() &&
-        surfaceParams->IsAppWindow() && GetName().substr(0, 3) != "SCB" && !IsHardwareEnabled() &&
-        (surfaceParams->GetVisibleRegion().Area() == surfaceParams->GetOpaqueRegion().Area());
+    bool needOffscreen = (realTid == RSUniRenderThread::Instance().GetTid()) && surfaceParams->GetNeedOffscreen() &&
+                         !rscanvas->GetTotalMatrix().IsIdentity() && surfaceParams->IsAppWindow() &&
+                         GetName().substr(0, 3) != "SCB" && !IsHardwareEnabled() &&
+                         (surfaceParams->GetVisibleRegion().Area() == surfaceParams->GetOpaqueRegion().Area());
     curCanvas_ = rscanvas;
     if (needOffscreen) {
         releaseCount_ = 0;
@@ -410,7 +413,7 @@ void RSSurfaceRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
     surfaceParams->ApplyAlphaAndMatrixToCanvas(*curCanvas_, !needOffscreen);
 
     bool isSelfDrawingSurface = surfaceParams->GetSurfaceNodeType() == RSSurfaceNodeType::SELF_DRAWING_NODE &&
-        !surfaceParams->IsSpherizeValid();
+                                !surfaceParams->IsSpherizeValid();
     if (isSelfDrawingSurface) {
         SetSkip(surfaceParams->GetBuffer() != nullptr ? SkipType::SKIP_BACKGROUND_COLOR : SkipType::NONE);
         // Restore in OnGeneralProcess
@@ -429,8 +432,8 @@ void RSSurfaceRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
     RSRenderParams::SetParentSurfaceMatrix(curCanvas_->GetTotalMatrix());
 
     // add a blending disable rect op behind floating window, to enable overdraw buffer feature on special gpu.
-    if (surfaceParams->IsLeashWindow() && RSSystemProperties::GetGpuOverDrawBufferOptimizeEnabled()
-        && surfaceParams->IsGpuOverDrawBufferOptimizeNode()) {
+    if (surfaceParams->IsLeashWindow() && RSSystemProperties::GetGpuOverDrawBufferOptimizeEnabled() &&
+        surfaceParams->IsGpuOverDrawBufferOptimizeNode()) {
         EnableGpuOverDrawDrawBufferOptimization(*curCanvas_, surfaceParams);
     }
 
@@ -444,8 +447,7 @@ void RSSurfaceRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
         } else {
             canvasBackup_->ConcatMatrix(surfaceParams->GetMatrix());
         }
-        FinishOffscreenRender(
-            Drawing::SamplingOptions(Drawing::FilterMode::NEAREST, Drawing::MipmapMode::NONE));
+        FinishOffscreenRender(Drawing::SamplingOptions(Drawing::FilterMode::NEAREST, Drawing::MipmapMode::NONE));
         RS_LOGD("FinishOffscreenRender %{public}s node type %{public}d", surfaceParams->GetName().c_str(),
             int(surfaceParams->GetSurfaceNodeType()));
     }
@@ -459,8 +461,8 @@ void RSSurfaceRenderNodeDrawable::OnDraw(Drawing::Canvas& canvas)
         AcquireFenceTracker::SetContainerNodeNum(processedNodes);
         RS_TRACE_NAME_FMT("RSUniRenderThread::Render() the number of total ProcessedNodes: %d",
             RSRenderNodeDrawable::GetTotalProcessedNodeCount());
-        const RSNodeStatsType nodeStats = CreateRSNodeStatsItem(
-            RSRenderNodeDrawable::GetTotalProcessedNodeCount(), GetId(), GetName());
+        const RSNodeStatsType nodeStats =
+            CreateRSNodeStatsItem(RSRenderNodeDrawable::GetTotalProcessedNodeCount(), GetId(), GetName());
         RSNodeStats::GetInstance().AddNodeStats(nodeStats);
     }
 
@@ -496,20 +498,18 @@ void RSSurfaceRenderNodeDrawable::MergeDirtyRegionBelowCurSurface(
             if (!dirtyRegion.IsEmpty()) {
                 for (auto& rect : dirtyRegion.GetRegionRects()) {
                     Drawing::Region tempRegion;
-                    tempRegion.SetRect(Drawing::RectI(
-                        rect.left_, rect.top_, rect.right_, rect.bottom_));
+                    tempRegion.SetRect(Drawing::RectI(rect.left_, rect.top_, rect.right_, rect.bottom_));
                     region.Op(tempRegion, Drawing::RegionOp::UNION);
                 }
             }
         }
         // [planing] surfaceDirtyRegion can be optimized by visibleDirtyRegion in some case.
-        auto surfaceDirtyRegion = Occlusion::Region {
-            Occlusion::Rect{ GetSyncDirtyManager()->GetDirtyRegion() } };
+        auto surfaceDirtyRegion = Occlusion::Region { Occlusion::Rect { GetSyncDirtyManager()->GetDirtyRegion() } };
         accumulatedDirtyRegion.OrSelf(surfaceDirtyRegion);
         // add children window dirty here for uifirst leasf window will not traverse cached children
         if (surfaceParams->GetUifirstNodeEnableParam() != MultiThreadCacheType::NONE) {
-            auto childrenDirtyRegion = Occlusion::Region {
-                Occlusion::Rect{ surfaceParams->GetUifirstChildrenDirtyRectParam() } };
+            auto childrenDirtyRegion =
+                Occlusion::Region { Occlusion::Rect { surfaceParams->GetUifirstChildrenDirtyRectParam() } };
             accumulatedDirtyRegion.OrSelf(childrenDirtyRegion);
         }
     }
@@ -556,13 +556,13 @@ void RSSurfaceRenderNodeDrawable::OnCapture(Drawing::Canvas& canvas)
         surfaceParams->GetVisibleRegionInVirtual().IsEmpty() && whiteList.empty() &&
         UNLIKELY(RSUniRenderThread::GetCaptureParam().isMirror_)) {
         RS_TRACE_NAME("RSSurfaceRenderNodeDrawable::OnCapture occlusion skip :[" + name_ + "] " +
-            surfaceParams->GetAbsDrawRect().ToString());
+                      surfaceParams->GetAbsDrawRect().ToString());
         return;
     }
 
     RS_TRACE_NAME("RSSurfaceRenderNodeDrawable::OnCapture:[" + name_ + "] " +
-        surfaceParams->GetAbsDrawRect().ToString() + "Alpha: " +
-        std::to_string(surfaceParams->GetGlobalAlpha()));
+                  surfaceParams->GetAbsDrawRect().ToString() +
+                  "Alpha: " + std::to_string(surfaceParams->GetGlobalAlpha()));
     RSAutoCanvasRestore acr(rscanvas, RSPaintFilterCanvas::SaveType::kCanvasAndAlpha);
 
     // First node don't need to concat matrix for application
@@ -588,14 +588,16 @@ bool RSSurfaceRenderNodeDrawable::CheckIfSurfaceSkipInMirror(
     const auto& blackList = uniParam.GetBlackList();
     if (blackList.find(surfaceParams.GetId()) != blackList.end()) {
         RS_LOGD("RSSurfaceRenderNodeDrawable::CheckIfSurfaceSkipInMirror: \
-            (id:[%{public}" PRIu64 "]) is in black list", surfaceParams.GetId());
+            (id:[%{public}" PRIu64 "]) is in black list",
+            surfaceParams.GetId());
         return true;
     }
     // Check white list.
     const auto& whiteList = uniParam.GetWhiteList();
     if (!whiteList.empty() && RSUniRenderThread::GetCaptureParam().rootIdInWhiteList_ == INVALID_NODEID) {
         RS_LOGD("RSSurfaceRenderNodeDrawable::CheckIfSurfaceSkipInMirror: \
-            (id:[%{public}" PRIu64 "]) isn't in white list", surfaceParams.GetId());
+            (id:[%{public}" PRIu64 "]) isn't in white list",
+            surfaceParams.GetId());
         return true;
     }
     // To be deleted after captureWindow being deleted.
@@ -665,8 +667,8 @@ void RSSurfaceRenderNodeDrawable::CaptureSurface(RSPaintFilterCanvas& canvas, RS
             Drawing::Brush rectBrush;
             rectBrush.SetColor(Drawing::Color::COLOR_WHITE);
             canvas.AttachBrush(rectBrush);
-            canvas.DrawRect(Drawing::Rect(0, 0, surfaceParams.GetBounds().GetWidth(),
-                surfaceParams.GetBounds().GetHeight()));
+            canvas.DrawRect(
+                Drawing::Rect(0, 0, surfaceParams.GetBounds().GetWidth(), surfaceParams.GetBounds().GetHeight()));
             canvas.DetachBrush();
         }
         return;
@@ -679,8 +681,8 @@ void RSSurfaceRenderNodeDrawable::CaptureSurface(RSPaintFilterCanvas& canvas, RS
         Drawing::Brush rectBrush;
         rectBrush.SetColor(Drawing::Color::COLOR_BLACK);
         canvas.AttachBrush(rectBrush);
-        canvas.DrawRect(Drawing::Rect(0, 0, surfaceParams.GetBounds().GetWidth(),
-            surfaceParams.GetBounds().GetHeight()));
+        canvas.DrawRect(
+            Drawing::Rect(0, 0, surfaceParams.GetBounds().GetWidth(), surfaceParams.GetBounds().GetHeight()));
         canvas.DetachBrush();
         return;
     }
@@ -688,14 +690,15 @@ void RSSurfaceRenderNodeDrawable::CaptureSurface(RSPaintFilterCanvas& canvas, RS
     bool hwcEnable = surfaceParams.GetHardwareEnabled();
     surfaceParams.SetHardwareEnabled(false);
     if (!(surfaceParams.HasSecurityLayer() || surfaceParams.HasSkipLayer() || surfaceParams.HasProtectedLayer() ||
-        hasHdrPresent_) && DealWithUIFirstCache(canvas, surfaceParams, *uniParams)) {
+            hasHdrPresent_) &&
+        DealWithUIFirstCache(canvas, surfaceParams, *uniParams)) {
         surfaceParams.SetHardwareEnabled(hwcEnable);
         return;
     }
     surfaceParams.SetHardwareEnabled(hwcEnable);
 
-    bool isSelfDrawingSurface = surfaceParams.GetSurfaceNodeType() == RSSurfaceNodeType::SELF_DRAWING_NODE &&
-        !surfaceParams.IsSpherizeValid();
+    bool isSelfDrawingSurface =
+        surfaceParams.GetSurfaceNodeType() == RSSurfaceNodeType::SELF_DRAWING_NODE && !surfaceParams.IsSpherizeValid();
     if (isSelfDrawingSurface) {
         SetSkip(surfaceParams.GetBuffer() != nullptr ? SkipType::SKIP_BACKGROUND_COLOR : SkipType::NONE);
         // Restore in OnGeneralProcess
@@ -735,7 +738,7 @@ void RSSurfaceRenderNodeDrawable::DealWithHdr(const RSSurfaceRenderParams& surfa
     Media::VideoProcessingEngine::CM_ColorSpaceInfo colorSpaceInfo;
     if (MetadataHelper::GetColorSpaceInfo(buffer, colorSpaceInfo) == GSERROR_OK) {
         isHdrBuffer = colorSpaceInfo.transfunc == HDI::Display::Graphic::Common::V1_0::TRANSFUNC_PQ ||
-            colorSpaceInfo.transfunc == HDI::Display::Graphic::Common::V1_0::TRANSFUNC_HLG;
+                      colorSpaceInfo.transfunc == HDI::Display::Graphic::Common::V1_0::TRANSFUNC_HLG;
     }
 
     SetDisplayNit(RSLuminanceControl::Get().GetHdrDisplayNits(screenId));
@@ -802,18 +805,18 @@ void RSSurfaceRenderNodeDrawable::DealWithSelfDrawingNodeBuffer(
     DrawSelfDrawingNodeBuffer(canvas, surfaceParams, params);
 }
 
-void RSSurfaceRenderNodeDrawable::ClipHoleForSelfDrawingNode(RSPaintFilterCanvas& canvas,
-    RSSurfaceRenderParams& surfaceParams)
+void RSSurfaceRenderNodeDrawable::ClipHoleForSelfDrawingNode(
+    RSPaintFilterCanvas& canvas, RSSurfaceRenderParams& surfaceParams)
 {
     RSAutoCanvasRestore arc(&canvas);
     auto bounds = surfaceParams.GetBounds();
-    canvas.ClipRect({std::round(bounds.GetLeft()), std::round(bounds.GetTop()),
-        std::round(bounds.GetRight()), std::round(bounds.GetBottom())});
+    canvas.ClipRect({ std::round(bounds.GetLeft()), std::round(bounds.GetTop()), std::round(bounds.GetRight()),
+        std::round(bounds.GetBottom()) });
     canvas.Clear(Drawing::Color::COLOR_TRANSPARENT);
 }
 
-void RSSurfaceRenderNodeDrawable::DrawBufferForRotationFixed(RSPaintFilterCanvas& canvas,
-    RSSurfaceRenderParams& surfaceParams)
+void RSSurfaceRenderNodeDrawable::DrawBufferForRotationFixed(
+    RSPaintFilterCanvas& canvas, RSSurfaceRenderParams& surfaceParams)
 {
     ClipHoleForSelfDrawingNode(canvas, surfaceParams);
 
@@ -878,12 +881,11 @@ bool RSSurfaceRenderNodeDrawable::DealWithUIFirstCache(
 {
     auto enableType = surfaceParams.GetUifirstNodeEnableParam();
     if ((!RSUniRenderThread::GetCaptureParam().isSnapshot_ && enableType == MultiThreadCacheType::NONE &&
-        GetCacheSurfaceProcessedStatus() != CacheProcessStatus::DOING) ||
+            GetCacheSurfaceProcessedStatus() != CacheProcessStatus::DOING) ||
         (RSUniRenderThread::GetCaptureParam().isSnapshot_ && !HasCachedTexture())) {
         return false;
     }
-    RS_TRACE_NAME_FMT("DrawUIFirstCache [%s] %lld, type %d",
-        name_.c_str(), surfaceParams.GetId(), enableType);
+    RS_TRACE_NAME_FMT("DrawUIFirstCache [%s] %lld, type %d", name_.c_str(), surfaceParams.GetId(), enableType);
     RSUifirstManager::Instance().AddReuseNode(surfaceParams.GetId());
     Drawing::Rect bounds = GetRenderParams() ? GetRenderParams()->GetBounds() : Drawing::Rect(0, 0, 0, 0);
     RSAutoCanvasRestore acr(&canvas);
@@ -897,10 +899,10 @@ bool RSSurfaceRenderNodeDrawable::DealWithUIFirstCache(
     if (surfaceParams.GetUifirstUseStarting() != INVALID_NODEID) {
         drawCacheSuccess = DrawUIFirstCacheWithStarting(canvas, surfaceParams.GetUifirstUseStarting());
     } else {
-        bool canSkipFirstWait = (enableType == MultiThreadCacheType::ARKTS_CARD) &&
-            uniParams.GetUIFirstCurrentFrameCanSkipFirstWait();
-        drawCacheSuccess = useDmaBuffer ?
-            DrawUIFirstCacheWithDma(canvas, surfaceParams) : DrawUIFirstCache(canvas, canSkipFirstWait);
+        bool canSkipFirstWait =
+            (enableType == MultiThreadCacheType::ARKTS_CARD) && uniParams.GetUIFirstCurrentFrameCanSkipFirstWait();
+        drawCacheSuccess =
+            useDmaBuffer ? DrawUIFirstCacheWithDma(canvas, surfaceParams) : DrawUIFirstCache(canvas, canSkipFirstWait);
     }
     if (!drawCacheSuccess) {
         RS_TRACE_NAME_FMT("[%s] reuse failed!", name_.c_str());
@@ -934,8 +936,8 @@ void RSSurfaceRenderNodeDrawable::DrawUIFirstDfx(RSPaintFilterCanvas& canvas, Mu
     canvas.DetachBrush();
 }
 
-void RSSurfaceRenderNodeDrawable::EnableGpuOverDrawDrawBufferOptimization(Drawing::Canvas& canvas,
-    RSSurfaceRenderParams* surfaceParams)
+void RSSurfaceRenderNodeDrawable::EnableGpuOverDrawDrawBufferOptimization(
+    Drawing::Canvas& canvas, RSSurfaceRenderParams* surfaceParams)
 {
     const Vector4f& radius = surfaceParams->GetOverDrawBufferNodeCornerRadius();
     if (radius.IsZero()) {
@@ -951,7 +953,7 @@ void RSSurfaceRenderNodeDrawable::EnableGpuOverDrawDrawBufferOptimization(Drawin
     canvas.AttachBrush(brush);
     Drawing::AutoCanvasRestore arc(canvas, true);
     canvas.Translate(radius.x_, radius.y_);
-    canvas.DrawRect(Drawing::Rect {0, 0, bounds.GetWidth() - 2 * radius.x_, bounds.GetHeight() - 2 * radius.y_});
+    canvas.DrawRect(Drawing::Rect { 0, 0, bounds.GetWidth() - 2 * radius.x_, bounds.GetHeight() - 2 * radius.y_ });
     canvas.DetachBrush();
 }
 

@@ -17,81 +17,55 @@
 
 namespace panda::ecmascript {
 #ifdef JIT_ESCAPE_ENABLE
-void GetSignalHandler(int signal, siginfo_t *info, void *context)
-{
-    (void)signal;
-    (void)info;
-    (void)context;
+void GetSignalHandler(int signal, siginfo_t *info, void *context) {
+  (void)signal;
+  (void)info;
+  (void)context;
 }
 
-void SignalReg(int signo)
-{
-    (void)signo;
-}
+void SignalReg(int signo) { (void)signo; }
 #endif
 
-void SignalAllReg()
-{
+void SignalAllReg() {}
+
+bool AotCrashInfo::IsAotEscapedOrNotInEnableList(
+    EcmaVM *vm, const std::string &bundleName) const {
+  (void)vm;
+  (void)bundleName;
+  return false;
 }
 
-bool AotCrashInfo::IsAotEscapedOrNotInEnableList(EcmaVM *vm, const std::string &bundleName) const
-{
-    (void)vm;
-    (void)bundleName;
-    return false;
+bool AotCrashInfo::IsAotEscapedOrCompiledOnce(
+    AotCompilerPreprocessor &cPreprocessor, int32_t &ret) const {
+  (void)cPreprocessor;
+  (void)ret;
+  return false;
 }
 
-bool AotCrashInfo::IsAotEscapedOrCompiledOnce(AotCompilerPreprocessor &cPreprocessor, int32_t &ret) const
-{
-    (void)cPreprocessor;
-    (void)ret;
-    return false;
+void AotCrashInfo::SetOptionPGOProfiler(JSRuntimeOptions *options,
+                                        const std::string &bundleName) const {
+  (void)options;
+  (void)bundleName;
 }
 
-void AotCrashInfo::SetOptionPGOProfiler(JSRuntimeOptions *options, const std::string &bundleName) const
-{
-    (void)options;
-    (void)bundleName;
+bool AotCrashInfo::IsAotEscaped(const std::string &pgoRealPath) {
+  (void)pgoRealPath;
+  return false;
 }
 
-bool AotCrashInfo::IsAotEscaped(const std::string &pgoRealPath)
-{
-    (void)pgoRealPath;
-    return false;
+bool AotCrashInfo::IsJitEscape() { return false; }
+
+bool AotCrashInfo::GetAotEscapeDisable() { return false; }
+
+std::string AotCrashInfo::GetSandBoxPath() {
+  return ohos::OhosConstants::SANDBOX_ARK_PROFILE_PATH;
 }
 
-bool AotCrashInfo::IsJitEscape()
-{
-    return false;
-}
+int AotCrashInfo::GetAotCrashCount() { return AOT_CRASH_COUNT; }
 
-bool AotCrashInfo::GetAotEscapeDisable()
-{
-    return false;
-}
+int AotCrashInfo::GetJitCrashCount() { return JIT_CRASH_COUNT; }
 
-std::string AotCrashInfo::GetSandBoxPath()
-{
-    return ohos::OhosConstants::SANDBOX_ARK_PROFILE_PATH;
-}
+int AotCrashInfo::GetJsCrashCount() { return JS_CRASH_COUNT; }
 
-int AotCrashInfo::GetAotCrashCount()
-{
-    return AOT_CRASH_COUNT;
-}
-
-int AotCrashInfo::GetJitCrashCount()
-{
-    return JIT_CRASH_COUNT;
-}
-
-int AotCrashInfo::GetJsCrashCount()
-{
-    return JS_CRASH_COUNT;
-}
-
-int AotCrashInfo::GetOthersCrashCount()
-{
-    return OTHERS_CRASH_COUNT;
-}
-}  // namespace panda::ecmascript
+int AotCrashInfo::GetOthersCrashCount() { return OTHERS_CRASH_COUNT; }
+} // namespace panda::ecmascript

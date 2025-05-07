@@ -23,70 +23,71 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::base::utf_helper;
 
 namespace OHOS {
-    void ExpectionErrorFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        Local<StringRef> message = StringRef::NewFromUtf8(vm, (char*)data, (int)size);
-        [[maybe_unused]]Local<JSValueRef> error = Exception::Error(vm, message);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void ExpectionRangeErrorFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        Local<StringRef> message = StringRef::NewFromUtf8(vm, (char*)data, (int)size);
-        [[maybe_unused]]Local<JSValueRef> error = Exception::RangeError(vm, message);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void ReferenceErrorFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        Local<StringRef> message = StringRef::NewFromUtf8(vm, (char*)data, (int)size);
-        [[maybe_unused]]Local<JSValueRef> error = Exception::ReferenceError(vm, message);
-        JSNApi::DestroyJSVM(vm);
-    }
-
-    void SYNTexErrorFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (data == nullptr || size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        Local<StringRef> message = StringRef::NewFromUtf8(vm, (char*)data, (int)size);
-        [[maybe_unused]]Local<JSValueRef> error = Exception::SyntaxError(vm, message);
-        JSNApi::DestroyJSVM(vm);
-    }
+void ExpectionErrorFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<StringRef> message =
+      StringRef::NewFromUtf8(vm, (char *)data, (int)size);
+  [[maybe_unused]] Local<JSValueRef> error = Exception::Error(vm, message);
+  JSNApi::DestroyJSVM(vm);
 }
 
+void ExpectionRangeErrorFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<StringRef> message =
+      StringRef::NewFromUtf8(vm, (char *)data, (int)size);
+  [[maybe_unused]] Local<JSValueRef> error = Exception::RangeError(vm, message);
+  JSNApi::DestroyJSVM(vm);
+}
+
+void ReferenceErrorFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<StringRef> message =
+      StringRef::NewFromUtf8(vm, (char *)data, (int)size);
+  [[maybe_unused]] Local<JSValueRef> error =
+      Exception::ReferenceError(vm, message);
+  JSNApi::DestroyJSVM(vm);
+}
+
+void SYNTexErrorFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<StringRef> message =
+      StringRef::NewFromUtf8(vm, (char *)data, (int)size);
+  [[maybe_unused]] Local<JSValueRef> error =
+      Exception::SyntaxError(vm, message);
+  JSNApi::DestroyJSVM(vm);
+}
+} // namespace OHOS
+
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::ExpectionErrorFuzzTest(data, size);
-    OHOS::ExpectionRangeErrorFuzzTest(data, size);
-    OHOS::ReferenceErrorFuzzTest(data, size);
-    OHOS::SYNTexErrorFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::ExpectionErrorFuzzTest(data, size);
+  OHOS::ExpectionRangeErrorFuzzTest(data, size);
+  OHOS::ReferenceErrorFuzzTest(data, size);
+  OHOS::SYNTexErrorFuzzTest(data, size);
+  return 0;
 }

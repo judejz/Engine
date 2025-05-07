@@ -14,13 +14,15 @@
  */
 
 #include "recorder_impl.h"
+
 #include <map>
-#include "media_log.h"
+
 #include "media_errors.h"
+#include "media_log.h"
 #include "recorder_jni.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "RecorderImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "RecorderImpl" };
 }
 
 namespace OHOS {
@@ -40,12 +42,12 @@ int32_t RecorderImpl::Init()
     return MSERR_OK;
 }
 
-int32_t RecorderImpl::GetAVRecorderConfig(ConfigMap &configMap)
+int32_t RecorderImpl::GetAVRecorderConfig(ConfigMap& configMap)
 {
     return MSERR_OK;
 }
 
-int32_t RecorderImpl::GetLocation(Location &location)
+int32_t RecorderImpl::GetLocation(Location& location)
 {
     return MSERR_OK;
 }
@@ -62,7 +64,7 @@ RecorderImpl::~RecorderImpl()
     Plugin::RecorderJni::ReleaseMediaRecorder((long)this);
 }
 
-int32_t RecorderImpl::SetVideoSource(VideoSourceType source, int32_t &sourceId)
+int32_t RecorderImpl::SetVideoSource(VideoSourceType source, int32_t& sourceId)
 {
     return Plugin::RecorderJni::SetVideoSource(long(this), source);
 }
@@ -112,7 +114,7 @@ sptr<OHOS::Surface> RecorderImpl::GetMetaSurface(int32_t sourceId)
     return nullptr;
 }
 
-int32_t RecorderImpl::SetAudioSource(AudioSourceType source, int32_t &sourceId)
+int32_t RecorderImpl::SetAudioSource(AudioSourceType source, int32_t& sourceId)
 {
     return Plugin::RecorderJni::SetAudioSource(long(this), source);
 }
@@ -137,12 +139,12 @@ int32_t RecorderImpl::SetAudioEncodingBitRate(int32_t sourceId, int32_t bitRate)
     return Plugin::RecorderJni::SetAudioEncodingBitRate(long(this), bitRate);
 }
 
-int32_t RecorderImpl::SetDataSource(DataSourceType dataType, int32_t &sourceId)
+int32_t RecorderImpl::SetDataSource(DataSourceType dataType, int32_t& sourceId)
 {
     return MSERR_OK;
 }
 
-int32_t RecorderImpl::SetMetaSource(MetaSourceType source, int32_t &sourceId)
+int32_t RecorderImpl::SetMetaSource(MetaSourceType source, int32_t& sourceId)
 {
     return MSERR_OK;
 }
@@ -194,18 +196,18 @@ void RecorderImpl::SetOrientationHint(int32_t rotation)
     return;
 }
 
-int32_t RecorderImpl::SetRecorderCallback(const std::shared_ptr<RecorderCallback> &callback)
+int32_t RecorderImpl::SetRecorderCallback(const std::shared_ptr<RecorderCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, MSERR_INVALID_VAL, "input callback is nullptr.");
     return Plugin::RecorderJni::SetRecorderCallback(long(this), callback);
 }
 
-int32_t RecorderImpl::SetUserCustomInfo(Meta &userCustomInfo)
+int32_t RecorderImpl::SetUserCustomInfo(Meta& userCustomInfo)
 {
     return MSERR_OK;
 }
 
-int32_t RecorderImpl::SetGenre(std::string &genre)
+int32_t RecorderImpl::SetGenre(std::string& genre)
 {
     return MSERR_OK;
 }
@@ -250,17 +252,17 @@ int32_t RecorderImpl::SetFileSplitDuration(FileSplitType type, int64_t timestamp
     return MSERR_OK;
 }
 
-int32_t RecorderImpl::SetParameter(int32_t sourceId, const Format &format)
+int32_t RecorderImpl::SetParameter(int32_t sourceId, const Format& format)
 {
     return MSERR_OK;
 }
 
-int32_t RecorderImpl::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo)
+int32_t RecorderImpl::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo)
 {
     return MSERR_OK;
 }
 
-int32_t RecorderImpl::GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo)
+int32_t RecorderImpl::GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo)
 {
     return MSERR_OK;
 }

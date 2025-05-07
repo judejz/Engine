@@ -14,8 +14,10 @@
  */
 
 #include "core/components_ng/pattern/indexer/indexer_layout_property.h"
+
 #include <memory>
 #include <vector>
+
 #include "base/json/json_util.h"
 #include "core/components/indexer/indexer_theme.h"
 #include "core/components_ng/base/inspector_filter.h"
@@ -38,8 +40,7 @@ void IndexerLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const 
     json->PutExtAttr("selectedColor", propSelectedColor_.value_or(Color::WHITE).ColorToString().c_str(), filter);
     json->PutExtAttr("popupColor", propPopupColor_.value_or(Color::WHITE).ColorToString().c_str(), filter);
     json->PutExtAttr("usingPopup", propUsingPopup_.value_or(false) ? "true" : "false", filter);
-    json->PutExtAttr("itemSize",
-        propItemSize_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+    json->PutExtAttr("itemSize", propItemSize_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
     std::string alignStyle = AlignStyleToString(propAlignStyle_.value_or(AlignStyle::END));
     json->PutExtAttr("alignStyle", alignStyle.c_str(), filter);
     auto PopupPositionJsonObject = JsonUtil::Create(true);
@@ -72,8 +73,11 @@ void IndexerLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const 
     json->PutExtAttr("popupItemFontWeight",
         V2::ConvertWrapFontWeightToStirng(propFontWeight_.value_or(defaultFontWeight)).c_str(), filter);
     json->PutExtAttr("autoCollapse", propAutoCollapse_.value_or(false) ? "true" : "false", filter);
-    json->PutExtAttr("popupHorizontalSpace", propPopupHorizontalSpace_.value_or(
-        Dimension(NG::INDEXER_BUBBLE_INVALID_SPACE, DimensionUnit::VP)).ToString().c_str(), filter);
+    json->PutExtAttr("popupHorizontalSpace",
+        propPopupHorizontalSpace_.value_or(Dimension(NG::INDEXER_BUBBLE_INVALID_SPACE, DimensionUnit::VP))
+            .ToString()
+            .c_str(),
+        filter);
     json->PutExtAttr("adaptiveWidth", propAdaptiveWidth_.value_or(false) ? "true" : "false", filter);
     json->PutExtAttr("enableHapticFeedback", propEnableHapticFeedback_.value_or(true) ? "true" : "false", filter);
 }
@@ -119,6 +123,5 @@ std::string IndexerLayoutProperty::AlignStyleToString(const AlignStyle& alignSty
     }
     return alignStyleStr;
 }
-
 
 } // namespace OHOS::Ace::NG

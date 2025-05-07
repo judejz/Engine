@@ -1163,11 +1163,8 @@ bool ArkWebNWebWrapper::IsAdsBlockEnabledForCurPage()
     return ark_web_nweb_->IsAdsBlockEnabledForCurPage();
 }
 
-bool ArkWebNWebWrapper::WebPageSnapshot(const char* id,
-                                        ArkPixelUnit type,
-                                        int width,
-                                        int height,
-                                        const WebSnapshotCallback callback)
+bool ArkWebNWebWrapper::WebPageSnapshot(
+    const char* id, ArkPixelUnit type, int width, int height, const WebSnapshotCallback callback)
 {
     return ark_web_nweb_->WebPageSnapshot(id, static_cast<int>(type), width, height, callback);
 }
@@ -1182,8 +1179,7 @@ void ArkWebNWebWrapper::OnConfigurationUpdated(std::shared_ptr<OHOS::NWeb::NWebS
     ark_web_nweb_->OnConfigurationUpdated(new ArkWebSystemConfigurationImpl(configuration));
 }
 
-int ArkWebNWebWrapper::SetUrlTrustListWithErrMsg(
-    const std::string& urlTrustList, std::string& detailErrMsg)
+int ArkWebNWebWrapper::SetUrlTrustListWithErrMsg(const std::string& urlTrustList, std::string& detailErrMsg)
 {
     ArkWebString stUrlTrustList = ArkWebStringClassToStruct(urlTrustList);
     ArkWebString stDetailErrMsg = ark_web_string_default;
@@ -1202,8 +1198,7 @@ void ArkWebNWebWrapper::PutSpanstringConvertHtmlCallback(
         return;
     }
 
-    ark_web_nweb_->PutSpanstringConvertHtmlCallback(
-        new ArkWebSpanstringConvertHtmlCallbackImpl(callback));
+    ark_web_nweb_->PutSpanstringConvertHtmlCallback(new ArkWebSpanstringConvertHtmlCallbackImpl(callback));
 }
 
 int ArkWebNWebWrapper::SetUrlTrustList(const std::string& urlTrustList)
@@ -1225,9 +1220,7 @@ bool ArkWebNWebWrapper::WebSendKeyEvent(int32_t key_code, int32_t key_action, co
 }
 
 void ArkWebNWebWrapper::SetPathAllowingUniversalAccess(
-    const std::vector<std::string>& dirs,
-    const std::vector<std::string>& moduleName,
-    std::string& errorPath)
+    const std::vector<std::string>& dirs, const std::vector<std::string>& moduleName, std::string& errorPath)
 {
     ArkWebStringVector stDirs = ArkWebStringVectorClassToStruct(dirs);
     ArkWebStringVector stModuleName = ArkWebStringVectorClassToStruct(moduleName);
@@ -1241,8 +1234,8 @@ void ArkWebNWebWrapper::SetPathAllowingUniversalAccess(
     ArkWebStringStructRelease(stErrorPath);
 }
 
-void ArkWebNWebWrapper::PerformAction(int64_t accessibility_id, uint32_t action,
-    const std::map<std::string, std::string>& actionArguments)
+void ArkWebNWebWrapper::PerformAction(
+    int64_t accessibility_id, uint32_t action, const std::map<std::string, std::string>& actionArguments)
 {
     ArkWebStringMap stArguments = ArkWebStringMapClassToStruct(actionArguments);
     ark_web_nweb_->PerformAction(accessibility_id, action, stArguments);
@@ -1260,11 +1253,8 @@ void ArkWebNWebWrapper::ScrollByWithAnime(float delta_x, float delta_y, int32_t 
     ark_web_nweb_->ScrollByWithAnime(delta_x, delta_y, duration);
 }
 
-void ArkWebNWebWrapper::WebSendMouseWheelEvent(double x,
-                                               double y,
-                                               double delta_x,
-                                               double delta_y,
-                                               const std::vector<int32_t>& pressedCodes)
+void ArkWebNWebWrapper::WebSendMouseWheelEvent(
+    double x, double y, double delta_x, double delta_y, const std::vector<int32_t>& pressedCodes)
 {
     ArkWebInt32Vector pCodes = ArkWebBasicVectorClassToStruct<int32_t, ArkWebInt32Vector>(pressedCodes);
 
@@ -1273,11 +1263,8 @@ void ArkWebNWebWrapper::WebSendMouseWheelEvent(double x,
     ArkWebBasicVectorStructRelease<ArkWebInt32Vector>(pCodes);
 }
 
-void ArkWebNWebWrapper::WebSendTouchpadFlingEvent(double x,
-                                                  double y,
-                                                  double vx,
-                                                  double vy,
-                                                  const std::vector<int32_t>& pressedCodes)
+void ArkWebNWebWrapper::WebSendTouchpadFlingEvent(
+    double x, double y, double vx, double vy, const std::vector<int32_t>& pressedCodes)
 {
     ArkWebInt32Vector pCodes = ArkWebBasicVectorClassToStruct<int32_t, ArkWebInt32Vector>(pressedCodes);
 
@@ -1303,8 +1290,7 @@ void ArkWebNWebWrapper::SetBackForwardCacheOptions(int32_t size, int32_t timeToL
 
 void ArkWebNWebWrapper::RegisterArkJSfunction(const std::string& object_name,
     const std::vector<std::string>& method_list, const std::vector<std::string>& async_method_list,
-    const int32_t object_id,
-    const std::string& permission)
+    const int32_t object_id, const std::string& permission)
 {
     ArkWebString stName = ArkWebStringClassToStruct(object_name);
     ArkWebStringVector stMethods = ArkWebStringVectorClassToStruct(method_list);

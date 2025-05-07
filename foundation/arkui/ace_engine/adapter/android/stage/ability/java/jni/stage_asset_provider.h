@@ -20,12 +20,13 @@
 #include <map>
 #include <mutex>
 #include <string>
+
 #include "jni.h"
 #include "jni_environment.h"
+#include "pack_asset_provider.h"
 
 #include "base/utils/macros.h"
 #include "core/common/asset_manager_impl.h"
-#include "pack_asset_provider.h"
 
 namespace OHOS {
 namespace AbilityRuntime {
@@ -130,7 +131,7 @@ public:
     void CopyHspResourcePath(const std::string& moduleName);
     void CopyNativeLibToAppDataModuleDir(const std::string& bundleName);
     void SetNativeLibPaths(const std::string& bundleName, const std::vector<std::string>& moduleNames);
-    std::vector<uint8_t> GetAotBuffer(const std::string &fileName);
+    std::vector<uint8_t> GetAotBuffer(const std::string& fileName);
 
 private:
     bool MakeMultipleDir(const std::string& path);

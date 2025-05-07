@@ -24,34 +24,42 @@
 namespace panda::proto {
 class AnnotationData {
 public:
-    static void Serialize(const panda::pandasm::AnnotationData &anno, protoPanda::AnnotationData &protoAnno);
-    static void Deserialize(const protoPanda::AnnotationData &protoAnno, panda::pandasm::AnnotationData &anno,
-                            panda::ArenaAllocator *allocator);
+  static void Serialize(const panda::pandasm::AnnotationData &anno,
+                        protoPanda::AnnotationData &protoAnno);
+  static void Deserialize(const protoPanda::AnnotationData &protoAnno,
+                          panda::pandasm::AnnotationData &anno,
+                          panda::ArenaAllocator *allocator);
 };
 
 class AnnotationElement {
 public:
-    static void Serialize(const panda::pandasm::AnnotationElement &element,
-                                        protoPanda::AnnotationElement &protoElement);
-    static panda::pandasm::AnnotationElement &Deserialize(const protoPanda::AnnotationElement &protoElement,
-                                                          panda::ArenaAllocator *allocator);
+  static void Serialize(const panda::pandasm::AnnotationElement &element,
+                        protoPanda::AnnotationElement &protoElement);
+  static panda::pandasm::AnnotationElement &
+  Deserialize(const protoPanda::AnnotationElement &protoElement,
+              panda::ArenaAllocator *allocator);
 };
 
 class ScalarValue {
 public:
-    static void Serialize(const panda::pandasm::ScalarValue &scalar, protoPanda::ScalarValue &protoScalar);
-    static panda::pandasm::ScalarValue Deserialize(const protoPanda::ScalarValue &protoScalar,
-                                                   panda::ArenaAllocator *allocator);
-    static panda::pandasm::ScalarValue CreateScalarValue(const panda::pandasm::Value::Type &type,
-        std::variant<uint64_t, float, double, std::string, panda::pandasm::Type, panda::pandasm::AnnotationData>
-        &value);
+  static void Serialize(const panda::pandasm::ScalarValue &scalar,
+                        protoPanda::ScalarValue &protoScalar);
+  static panda::pandasm::ScalarValue
+  Deserialize(const protoPanda::ScalarValue &protoScalar,
+              panda::ArenaAllocator *allocator);
+  static panda::pandasm::ScalarValue CreateScalarValue(
+      const panda::pandasm::Value::Type &type,
+      std::variant<uint64_t, float, double, std::string, panda::pandasm::Type,
+                   panda::pandasm::AnnotationData> &value);
 };
 
 class ArrayValue {
 public:
-    static void Serialize(const panda::pandasm::ArrayValue &array, protoPanda::ArrayValue &protoArray);
-    static panda::pandasm::ArrayValue &Deserialize(const protoPanda::ArrayValue &protoArray,
-                                                   panda::ArenaAllocator *allocator);
+  static void Serialize(const panda::pandasm::ArrayValue &array,
+                        protoPanda::ArrayValue &protoArray);
+  static panda::pandasm::ArrayValue &
+  Deserialize(const protoPanda::ArrayValue &protoArray,
+              panda::ArenaAllocator *allocator);
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

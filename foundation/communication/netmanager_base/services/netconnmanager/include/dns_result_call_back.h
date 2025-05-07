@@ -19,16 +19,16 @@
 #include <map>
 #include <mutex>
 
-#include "netsys_net_dns_result_data.h"
 #include "netsys_dns_report_callback.h"
+#include "netsys_net_dns_result_data.h"
 #include "safe_map.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
 
 struct NetDnsResult {
-    uint32_t        totalReports_;
-    uint32_t        failReports_;
+    uint32_t totalReports_;
+    uint32_t failReports_;
 };
 
 class NetDnsResultCallback : public NetsysDnsReportCallback {

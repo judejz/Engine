@@ -17,24 +17,25 @@
 #define AVSOURCE_IMPL_H
 
 #include "avsource.h"
-#include "nocopyable.h"
 #include "meta/meta.h"
+#include "nocopyable.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVSourceImpl : public AVSource, public NoCopyable {
 public:
-    AVSourceImpl();
-    ~AVSourceImpl() override;
+  AVSourceImpl();
+  ~AVSourceImpl() override;
 
-    int32_t GetSourceFormat(OHOS::Media::Format &format) override;
-    int32_t GetTrackFormat(OHOS::Media::Format &format, uint32_t trackIndex) override;
-    int32_t GetUserMeta(OHOS::Media::Format &format) override;
-    int32_t InitWithURI(const std::string &uri);
-    int32_t InitWithFD(int32_t fd, int64_t offset, int64_t size);
-    int32_t InitWithDataSource(const std::shared_ptr<Media::IMediaDataSource> &dataSource);
+  int32_t GetSourceFormat(OHOS::Media::Format &format) override;
+  int32_t GetTrackFormat(OHOS::Media::Format &format,
+                         uint32_t trackIndex) override;
+  int32_t GetUserMeta(OHOS::Media::Format &format) override;
+  int32_t InitWithURI(const std::string &uri);
+  int32_t InitWithFD(int32_t fd, int64_t offset, int64_t size);
+  int32_t InitWithDataSource(
+      const std::shared_ptr<Media::IMediaDataSource> &dataSource);
 };
 } // namespace MediaAVCodec
 } // namespace OHOS
 #endif // AVSOURCE_IMPL_H
-

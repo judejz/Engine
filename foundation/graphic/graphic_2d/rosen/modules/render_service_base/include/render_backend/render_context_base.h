@@ -30,13 +30,25 @@ public:
     }
     virtual ~RenderContextBase() = default;
     virtual void Init() = 0;
-    virtual bool IsContextReady() { return false; }
+    virtual bool IsContextReady()
+    {
+        return false;
+    }
     virtual void MakeCurrent(void* curSurface = nullptr, void* curContext = nullptr) {}
-    virtual void* CreateContext(bool share = false) { return nullptr; };
-    virtual bool CreateSurface(const std::shared_ptr<RSRenderSurfaceFrame>& frame) { return false; }
+    virtual void* CreateContext(bool share = false)
+    {
+        return nullptr;
+    };
+    virtual bool CreateSurface(const std::shared_ptr<RSRenderSurfaceFrame>& frame)
+    {
+        return false;
+    }
     virtual void DestroySurface(const std::shared_ptr<RSRenderSurfaceFrame>& frame) {}
     virtual void DamageFrame(const std::shared_ptr<RSRenderSurfaceFrame>& frame) {};
-    virtual int32_t GetBufferAge() { return 0; }
+    virtual int32_t GetBufferAge()
+    {
+        return 0;
+    }
     virtual void SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame>& frame) {}
     virtual void Destroy() {}
     std::shared_ptr<RSRenderSurfaceFrame> GetRSRenderSurfaceFrame()
@@ -59,11 +71,12 @@ public:
     {
         return renderType_;
     }
+
 protected:
     std::shared_ptr<RSRenderSurfaceFrame> frame_ = nullptr;
     PlatformName platformName_ = PlatformName::OHOS;
     RenderType renderType_ = RenderType::GLES;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

@@ -20,17 +20,17 @@
 
 namespace panda::ecmascript::base {
 enum class ErrorType : uint8_t {
-    ERROR = 0,
-    EVAL_ERROR,
-    RANGE_ERROR,
-    REFERENCE_ERROR,
-    TYPE_ERROR,
-    AGGREGATE_ERROR,
-    URI_ERROR,
-    SYNTAX_ERROR,
-    OOM_ERROR,
-    TERMINATION_ERROR,
+  ERROR = 0,
+  EVAL_ERROR,
+  RANGE_ERROR,
+  REFERENCE_ERROR,
+  TYPE_ERROR,
+  AGGREGATE_ERROR,
+  URI_ERROR,
+  SYNTAX_ERROR,
+  OOM_ERROR,
+  TERMINATION_ERROR,
 };
-}  // namespace panda::ecmascript::base
+} // namespace panda::ecmascript::base
 
-#endif  // ECMASCRIPT_BASE_ERROR_TYPE_H
+#endif // ECMASCRIPT_BASE_ERROR_TYPE_H

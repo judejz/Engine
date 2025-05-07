@@ -27,8 +27,8 @@ using namespace testing::ext;
 
 class InjectionToolsHelpFuncTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {};
-    static void TearDownTestCase(void) {};
+  static void SetUpTestCase(void){};
+  static void TearDownTestCase(void){};
 };
 
 /**
@@ -37,11 +37,11 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InjectionToolsHelpFuncTest, Test_InjectionToolsHelpFuncTest, TestSize.Level1)
-{
-    InjectionToolsHelpFunc injectionToolsHelpFunc;
-    auto ret = injectionToolsHelpFunc.GetHelpText();
-    EXPECT_EQ(ret.empty(), false);
+HWTEST_F(InjectionToolsHelpFuncTest, Test_InjectionToolsHelpFuncTest,
+         TestSize.Level1) {
+  InjectionToolsHelpFunc injectionToolsHelpFunc;
+  auto ret = injectionToolsHelpFunc.GetHelpText();
+  EXPECT_EQ(ret.empty(), false);
 }
 } // namespace MMI
 } // namespace OHOS

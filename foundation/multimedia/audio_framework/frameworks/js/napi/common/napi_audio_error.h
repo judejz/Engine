@@ -15,23 +15,26 @@
 #ifndef NAPI_AUDIO_ERROR_H
 #define NAPI_AUDIO_ERROR_H
 
-#include <map>
-#include <string>
+#include "audio_errors.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi/native_node_api.h"
-#include "audio_errors.h"
+#include <map>
+#include <string>
 
 namespace OHOS {
 namespace AudioStandard {
 class NapiAudioError {
 public:
-    static napi_status ThrowError(napi_env env, const char *napiMessage, int32_t napiCode);
-    static void ThrowError(napi_env env, int32_t code);
-    static void ThrowError(napi_env env, int32_t code, const std::string &errMessage);
-    static napi_value ThrowErrorAndReturn(napi_env env, int32_t errCode);
-    static napi_value ThrowErrorAndReturn(napi_env env, int32_t errCode, const std::string &errMessage);
-    static std::string GetMessageByCode(int32_t &code);
+  static napi_status ThrowError(napi_env env, const char *napiMessage,
+                                int32_t napiCode);
+  static void ThrowError(napi_env env, int32_t code);
+  static void ThrowError(napi_env env, int32_t code,
+                         const std::string &errMessage);
+  static napi_value ThrowErrorAndReturn(napi_env env, int32_t errCode);
+  static napi_value ThrowErrorAndReturn(napi_env env, int32_t errCode,
+                                        const std::string &errMessage);
+  static std::string GetMessageByCode(int32_t &code);
 };
 
 const int32_t NAPI_ERROR_INVALID_PARAM = 6800101;
@@ -48,10 +51,12 @@ const int32_t NAPI_ERR_SYSTEM = 6800301;
 
 const std::string NAPI_ERROR_INVALID_PARAM_INFO = "input parameter value error";
 const std::string NAPI_ERROR_PERMISSION_DENIED_INFO = "not system app";
-const std::string NAPI_ERR_INPUT_INVALID_INFO = "input parameter type or number mismatch";
+const std::string NAPI_ERR_INPUT_INVALID_INFO =
+    "input parameter type or number mismatch";
 const std::string NAPI_ERR_INVALID_PARAM_INFO = "invalid parameter";
 const std::string NAPI_ERR_NO_MEMORY_INFO = "allocate memory failed";
-const std::string NAPI_ERR_ILLEGAL_STATE_INFO = "Operation not permit at current state";
+const std::string NAPI_ERR_ILLEGAL_STATE_INFO =
+    "Operation not permit at current state";
 const std::string NAPI_ERR_UNSUPPORTED_INFO = "unsupported option";
 const std::string NAPI_ERR_TIMEOUT_INFO = "time out";
 const std::string NAPI_ERR_STREAM_LIMIT_INFO = "stream number limited";

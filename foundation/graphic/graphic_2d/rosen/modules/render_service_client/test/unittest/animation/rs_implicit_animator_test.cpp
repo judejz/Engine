@@ -17,8 +17,8 @@
 
 #include "animation/rs_implicit_animator.h"
 #include "animation/rs_motion_path_option.h"
-#include "ui/rs_canvas_node.h"
 #include "modifier/rs_property_modifier.h"
+#include "ui/rs_canvas_node.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -32,7 +32,7 @@ public:
     void SetUp() override;
     void TearDown() override;
 
-    const std::string  ANIMATION_PATH = "L350 0 L150 100";
+    const std::string ANIMATION_PATH = "L350 0 L150 100";
     const Vector4f ANIMATION_START_BOUNDS = Vector4f(100.f, 100.f, 200.f, 300.f);
     const Vector4f ANIMATION_END_BOUNDS = Vector4f(100.f, 100.f, 300.f, 300.f);
 };

@@ -16,27 +16,28 @@
 #define PLUGINS_I18N_LOCALE_UTIL_H
 
 #include <string>
+
 #include "locale_info.h"
 
 namespace OHOS {
 namespace Global {
 namespace I18n {
 class LocaleUtil {
-    public:
-    static uint16_t EncodeLanguageByLocaleInfo(const LocaleInfo *locale);
-    static uint32_t EncodeScriptByLocaleInfo(const LocaleInfo *locale);
-    static uint16_t EncodeRegionByLocaleInfo(const LocaleInfo *locale);
-    static uint16_t EncodeLanguage(const char *language);
-    static uint32_t EncodeScript(const char *script);
-    static uint16_t EncodeRegion(const char *region);
-    static uint64_t EncodeLocale(const char *language, const char *script, const char *region);
-    static bool IsStrEmpty(const char *s);
-    static void DecodeScript(uint32_t encodeScript, char *outValue);
-    static bool IsAlphaString(const char *s, int32_t len);
-    static bool IsNumericString(const char *s, int32_t len);
+public:
+    static uint16_t EncodeLanguageByLocaleInfo(const LocaleInfo* locale);
+    static uint32_t EncodeScriptByLocaleInfo(const LocaleInfo* locale);
+    static uint16_t EncodeRegionByLocaleInfo(const LocaleInfo* locale);
+    static uint16_t EncodeLanguage(const char* language);
+    static uint32_t EncodeScript(const char* script);
+    static uint16_t EncodeRegion(const char* region);
+    static uint64_t EncodeLocale(const char* language, const char* script, const char* region);
+    static bool IsStrEmpty(const char* s);
+    static void DecodeScript(uint32_t encodeScript, char* outValue);
+    static bool IsAlphaString(const char* s, int32_t len);
+    static bool IsNumericString(const char* s, int32_t len);
 
-    private:
-    static uint16_t EncodeLanguageOrRegion(const char *str, char base);
+private:
+    static uint16_t EncodeLanguageOrRegion(const char* str, char base);
     static constexpr uint16_t NULL_LANGUAGE = 0x00;
     static constexpr uint16_t NULL_REGION = 0x00;
     static constexpr uint16_t NULL_SCRIPT = 0x0000;

@@ -30,7 +30,7 @@ public:
      *
      * @param longText Indicates the long text to be included. The value contains a maximum of 1024 characters.
      */
-    explicit NotificationLongTextContent(const std::string &longText);
+    explicit NotificationLongTextContent(const std::string& longText);
 
     ~NotificationLongTextContent() = default;
 
@@ -40,7 +40,7 @@ public:
      *
      * @param exTitle Indicates the title to be displayed when this notification is expanded.
      */
-    void SetExpandedTitle(const std::string &exTitle);
+    void SetExpandedTitle(const std::string& exTitle);
 
     /**
      * @brief Obtains the title that will be displayed for this long text notification when it is expanded.
@@ -58,7 +58,7 @@ public:
      *
      * @param briefText Indicates the brief text to be included.
      */
-    void SetBriefText(const std::string &briefText);
+    void SetBriefText(const std::string& briefText);
 
     /**
      * @brief Obtains the brief text of a long text notification specified by calling the setBriefText(string) method.
@@ -72,7 +72,7 @@ public:
      *
      * @param longText Indicates the long text to be included. The value contains a maximum of 1024 characters.
      */
-    void SetLongText(const std::string &longText);
+    void SetLongText(const std::string& longText);
 
     /**
      * @brief Obtains a notification's long text, which is set by calling the setLongText(string) method.
@@ -100,7 +100,7 @@ private:
     std::string expandedTitle_ {};
     std::string briefText_ {};
 };
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_LONG_TEXT_CONTENT_H
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_LONG_TEXT_CONTENT_H

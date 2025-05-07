@@ -64,7 +64,8 @@ public:
         remainChildOnResetStatus_ = true;
     }
 
-    virtual void SetInnerFlag(bool value) override {
+    virtual void SetInnerFlag(bool value) override
+    {
         NGGestureRecognizer::SetInnerFlag(value);
         for (auto& recognizer : recognizers_) {
             if (recognizer) {
@@ -195,6 +196,7 @@ public:
     void AddHittedRecognizerType(std::map<std::string, std::list<TouchTestResultInfo>>& hittedRecognizerInfo);
 
     bool IsReady() override;
+
 protected:
     void OnBeginGestureReferee(int32_t touchId, bool needUpdateChild = false) override;
     void OnFinishGestureReferee(int32_t touchId, bool isBlocked = false) override;

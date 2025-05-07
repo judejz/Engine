@@ -22,27 +22,25 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::tooling;
 
 namespace OHOS {
-    void PtTypesBreakpointToStringFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        BreakpointDetails details;
-        details.line_ = size;
-        details.column_ = size;
-        details.url_ = std::string((const char*)data, size);
-        BreakpointId id = BreakpointDetails::ToString(details);
-        JSNApi::DestroyJSVM(vm);
-    }
+void PtTypesBreakpointToStringFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  BreakpointDetails details;
+  details.line_ = size;
+  details.column_ = size;
+  details.url_ = std::string((const char *)data, size);
+  BreakpointId id = BreakpointDetails::ToString(details);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::PtTypesBreakpointToStringFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::PtTypesBreakpointToStringFuzzTest(data, size);
+  return 0;
 }

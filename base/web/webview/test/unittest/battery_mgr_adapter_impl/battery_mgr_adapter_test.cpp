@@ -37,22 +37,22 @@ BatteryPluggedType g_pluggedType = BatteryPluggedType::PLUGGED_TYPE_NONE;
 } // namespace
 
 namespace EventFwk {
-bool CommonEventManager::SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber> &subscriber)
+bool CommonEventManager::SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber)
 {
     return g_subscribeCommonEventRet;
 }
 
-bool CommonEventManager::UnSubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber> &subscriber)
+bool CommonEventManager::UnSubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber)
 {
     return g_unSubscribeCommonEventRet;
 }
-}
+} // namespace EventFwk
 namespace PowerMgr {
 BatteryPluggedType BatterySrvClient::GetPluggedType()
 {
     return g_pluggedType;
 }
-}
+} // namespace PowerMgr
 namespace NWeb {
 namespace {
 std::shared_ptr<NWeb::NWebBatteryEventSubscriber> g_batter;
@@ -91,14 +91,11 @@ void BatteryMgrAdapterTest::SetUpTestCase(void)
     EXPECT_TRUE(result);
 }
 
-void BatteryMgrAdapterTest::TearDownTestCase(void)
-{}
+void BatteryMgrAdapterTest::TearDownTestCase(void) {}
 
-void BatteryMgrAdapterTest::SetUp(void)
-{}
+void BatteryMgrAdapterTest::SetUp(void) {}
 
-void BatteryMgrAdapterTest::TearDown(void)
-{}
+void BatteryMgrAdapterTest::TearDown(void) {}
 
 /**
  * @tc.name: BatteryAdapter_OnReceiveEvent_001.
@@ -223,5 +220,5 @@ HWTEST_F(BatteryMgrAdapterTest, BatteryAdapter_WebBatteryInfoImpl_006, TestSize.
     g_batterImpl->commonEventSubscriber_ = nullptr;
     g_batterImpl->StopListen();
 }
-}
-}
+} // namespace NWeb
+} // namespace OHOS

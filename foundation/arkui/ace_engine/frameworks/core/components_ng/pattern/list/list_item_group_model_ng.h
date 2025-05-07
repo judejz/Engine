@@ -40,8 +40,7 @@ public:
     static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
     static void SetHeader(FrameNode* frameNode, FrameNode* headerNode);
     static void SetFooter(FrameNode* frameNode, FrameNode* footerNode);
-    static void SetListChildrenMainSize(
-        FrameNode* frameNode, float defaultSize, const std::vector<float>& mainSize);
+    static void SetListChildrenMainSize(FrameNode* frameNode, float defaultSize, const std::vector<float>& mainSize);
     static void ResetListChildrenMainSize(FrameNode* frameNode);
     static V2::ItemDivider GetDivider(FrameNode* frameNode);
     static void SetSpace(FrameNode* frameNode, const Dimension& space);

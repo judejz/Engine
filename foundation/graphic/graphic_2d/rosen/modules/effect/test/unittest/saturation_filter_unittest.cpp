@@ -14,6 +14,7 @@
  */
 
 #include "saturation_filter_unittest.h"
+
 #include "saturation_filter.h"
 
 using namespace testing;

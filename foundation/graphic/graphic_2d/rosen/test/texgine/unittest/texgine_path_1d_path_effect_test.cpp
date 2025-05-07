@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_path_1d_path_effect.h"
 
@@ -28,18 +28,16 @@ struct MockVars {
 namespace {
 struct MockVars g_tp1peMockvars;
 
-void InitTp1peMockVars(struct MockVars &&vars)
+void InitTp1peMockVars(struct MockVars&& vars)
 {
     g_tp1peMockvars = std::move(vars);
 }
 } // namespace
 
-
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexginePath1DPathEffectTest : public testing::Test {
-};
+class TexginePath1DPathEffectTest : public testing::Test {};
 
 /**
  * @tc.name:Make

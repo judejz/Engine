@@ -17,15 +17,16 @@
 #define X509_CRL_OEPNSSL_H
 
 #include "cf_blob.h"
-#include "crl.h"
 #include "cf_result.h"
+#include "crl.h"
 #include "x509_crl_spi.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-CfResult HcfCX509CrlSpiCreate(const CfEncodingBlob *inStream, HcfX509CrlSpi **spi);
+CfResult HcfCX509CrlSpiCreate(const CfEncodingBlob *inStream,
+                              HcfX509CrlSpi **spi);
 
 #ifdef __cplusplus
 }

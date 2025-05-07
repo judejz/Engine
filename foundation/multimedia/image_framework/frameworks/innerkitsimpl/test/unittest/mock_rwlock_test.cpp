@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include <fstream>
-#include <cassert>
 #include "rwlock.h"
+#include <cassert>
+#include <fstream>
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS::Utils;
@@ -24,8 +24,8 @@ namespace OHOS {
 namespace Multimedia {
 class MockRwlockTest : public testing::Test {
 public:
-    MockRwlockTest() {}
-    ~MockRwlockTest() {}
+  MockRwlockTest() {}
+  ~MockRwlockTest() {}
 };
 
 /**
@@ -33,13 +33,12 @@ public:
  * @tc.desc: test LockRead
  * @tc.type: FUNC
  */
-HWTEST_F(MockRwlockTest, LockRead001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockRwlockTest: LockRead001 start";
-    RWLock rw;
-    rw.LockRead();
-    ASSERT_EQ(&rw, nullptr);
-    GTEST_LOG_(INFO) << "MockRwlockTest: LockRead001 end";
+HWTEST_F(MockRwlockTest, LockRead001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockRwlockTest: LockRead001 start";
+  RWLock rw;
+  rw.LockRead();
+  ASSERT_EQ(&rw, nullptr);
+  GTEST_LOG_(INFO) << "MockRwlockTest: LockRead001 end";
 }
 
 /**
@@ -47,13 +46,12 @@ HWTEST_F(MockRwlockTest, LockRead001, TestSize.Level3)
  * @tc.desc: test UnLockRead
  * @tc.type: FUNC
  */
-HWTEST_F(MockRwlockTest, UnLockRead001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockRwlockTest: UnLockRead001 start";
-    RWLock rw;
-    rw.UnLockRead();
-    ASSERT_EQ(&rw, nullptr);
-    GTEST_LOG_(INFO) << "MockRwlockTest: UnLockRead001 end";
+HWTEST_F(MockRwlockTest, UnLockRead001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockRwlockTest: UnLockRead001 start";
+  RWLock rw;
+  rw.UnLockRead();
+  ASSERT_EQ(&rw, nullptr);
+  GTEST_LOG_(INFO) << "MockRwlockTest: UnLockRead001 end";
 }
 
 /**
@@ -61,13 +59,12 @@ HWTEST_F(MockRwlockTest, UnLockRead001, TestSize.Level3)
  * @tc.desc: test LockWrite
  * @tc.type: FUNC
  */
-HWTEST_F(MockRwlockTest, LockWrite001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockRwlockTest: LockWrite001 start";
-    RWLock rw;
-    rw.LockWrite();
-    ASSERT_EQ(&rw, nullptr);
-    GTEST_LOG_(INFO) << "MockRwlockTest: LockWrite001 end";
+HWTEST_F(MockRwlockTest, LockWrite001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockRwlockTest: LockWrite001 start";
+  RWLock rw;
+  rw.LockWrite();
+  ASSERT_EQ(&rw, nullptr);
+  GTEST_LOG_(INFO) << "MockRwlockTest: LockWrite001 end";
 }
 
 /**
@@ -75,13 +72,12 @@ HWTEST_F(MockRwlockTest, LockWrite001, TestSize.Level3)
  * @tc.desc: test UnLockWrite
  * @tc.type: FUNC
  */
-HWTEST_F(MockRwlockTest, UnLockWrite001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "MockRwlockTest: UnLockWrite001 start";
-    RWLock rw;
-    rw.UnLockWrite();
-    ASSERT_EQ(&rw, nullptr);
-    GTEST_LOG_(INFO) << "MockRwlockTest: UnLockWrite001 end";
+HWTEST_F(MockRwlockTest, UnLockWrite001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "MockRwlockTest: UnLockWrite001 start";
+  RWLock rw;
+  rw.UnLockWrite();
+  ASSERT_EQ(&rw, nullptr);
+  GTEST_LOG_(INFO) << "MockRwlockTest: UnLockWrite001 end";
 }
 } // namespace Multimedia
 } // namespace OHOS

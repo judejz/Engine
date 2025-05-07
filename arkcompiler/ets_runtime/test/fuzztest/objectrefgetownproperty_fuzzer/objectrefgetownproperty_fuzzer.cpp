@@ -13,40 +13,38 @@
  * limitations under the License.
  */
 
+#include "objectrefgetownproperty_fuzzer.h"
 #include "ecmascript/ecma_string-inl.h"
 #include "ecmascript/log_wrapper.h"
 #include "ecmascript/napi/include/jsnapi.h"
-#include "objectrefgetownproperty_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 namespace OHOS {
-void JSNApiGetOwnPropertyFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm_ = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    char *value = new char[size]();
-    if (memcpy_s(value, size, data, size) != EOK) {
-        LOG_ECMA(ERROR) << "memcpy_s failed!";
-    }
-    Local<ObjectRef> object = ObjectRef::New(vm_);
-    Local<JSValueRef> key = StringRef::NewFromUtf8(vm_, value, (int)size);
-    Local<JSValueRef> objectvalue = ObjectRef::New(vm_);
-    PropertyAttribute attribute(objectvalue, true, true, true);
-    object->GetOwnProperty(vm_, key, attribute);
-    JSNApi::DestroyJSVM(vm_);
+void JSNApiGetOwnPropertyFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm_ = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  char *value = new char[size]();
+  if (memcpy_s(value, size, data, size) != EOK) {
+    LOG_ECMA(ERROR) << "memcpy_s failed!";
+  }
+  Local<ObjectRef> object = ObjectRef::New(vm_);
+  Local<JSValueRef> key = StringRef::NewFromUtf8(vm_, value, (int)size);
+  Local<JSValueRef> objectvalue = ObjectRef::New(vm_);
+  PropertyAttribute attribute(objectvalue, true, true, true);
+  object->GetOwnProperty(vm_, key, attribute);
+  JSNApi::DestroyJSVM(vm_);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSNApiGetOwnPropertyFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSNApiGetOwnPropertyFuzzTest(data, size);
+  return 0;
 }

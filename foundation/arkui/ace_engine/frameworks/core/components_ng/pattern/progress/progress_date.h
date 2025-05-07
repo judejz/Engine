@@ -19,8 +19,8 @@
 #include "base/geometry/dimension.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/text_style.h"
-#include "core/components_ng/property/property.h"
 #include "core/components_ng/base/common_configuration.h"
+#include "core/components_ng/property/property.h"
 
 namespace OHOS::Ace::NG {
 
@@ -36,10 +36,7 @@ enum class ProgressType {
     CAPSULE = 9,
 };
 
-enum class ProgressStatus {
-    PROGRESSING = 0,
-    LOADING
-};
+enum class ProgressStatus { PROGRESSING = 0, LOADING };
 
 class ProgressTypeUtils {
 public:
@@ -105,11 +102,12 @@ struct ProgressAnimatableProperty {
 };
 
 class ProgressConfiguration : public CommonConfiguration {
-    public:
-        ProgressConfiguration(float value, float total, bool enabled)
-            : CommonConfiguration(enabled), value_(value), total_(total) {}
-        float value_ = 0.0f;
-        float total_ = 0.0f;
+public:
+    ProgressConfiguration(float value, float total, bool enabled)
+        : CommonConfiguration(enabled), value_(value), total_(total)
+    {}
+    float value_ = 0.0f;
+    float total_ = 0.0f;
 };
 
 } // namespace OHOS::Ace::NG

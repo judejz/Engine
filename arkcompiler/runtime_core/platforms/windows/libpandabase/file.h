@@ -86,8 +86,7 @@ public:
 
     Expected<size_t, Error> GetFileSize() const
     {
-        struct _stat64 st {
-        };
+        struct _stat64 st {};
         auto r = _fstat64(fd_, &st);
         if (r == 0) {
             return {static_cast<size_t>(st.st_size)};

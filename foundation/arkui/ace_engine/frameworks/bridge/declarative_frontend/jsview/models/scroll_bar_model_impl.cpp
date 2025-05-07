@@ -24,7 +24,7 @@ namespace OHOS::Ace::Framework {
 namespace {
 const std::vector<DisplayMode> DISPLAY_MODE = { DisplayMode::OFF, DisplayMode::AUTO, DisplayMode::ON };
 const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL, Axis::NONE };
-}
+} // namespace
 
 RefPtr<ScrollProxy> ScrollBarModelImpl::GetScrollBarProxy(const RefPtr<ScrollProxy>& scrollProxy)
 {
@@ -36,8 +36,8 @@ RefPtr<ScrollProxy> ScrollBarModelImpl::GetScrollBarProxy(const RefPtr<ScrollPro
     return proxy;
 }
 
-void ScrollBarModelImpl::Create(const RefPtr<ScrollProxy>& proxy, bool infoflag, bool proxyFlag,
-    int directionValue, int stateValue)
+void ScrollBarModelImpl::Create(
+    const RefPtr<ScrollProxy>& proxy, bool infoflag, bool proxyFlag, int directionValue, int stateValue)
 {
     RefPtr<Component> child;
     auto scrollBarComponent = AceType::MakeRefPtr<OHOS::Ace::ScrollBarComponent>(child);

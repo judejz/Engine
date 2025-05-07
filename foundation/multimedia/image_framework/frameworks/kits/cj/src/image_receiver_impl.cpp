@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 #include "image_receiver_impl.h"
+#include "cj_color_mgr_utils.h"
 #include "image_log.h"
 #include "securec.h"
-#include "cj_color_mgr_utils.h"
 
 namespace OHOS {
 namespace Media {
@@ -24,9 +24,9 @@ const int32_t CAMERA_APP_INNER_ENCODING_FORMAT = 4;
 const int32_t JPEG_ENCODING_FORMAT = 2000;
 
 struct ImageEnum {
-    std::string name;
-    int32_t numVal;
-    std::string strVal;
+  std::string name;
+  int32_t numVal;
+  std::string strVal;
 };
 
 static std::vector<struct ImageEnum> sImageFormatMap = {
@@ -34,120 +34,116 @@ static std::vector<struct ImageEnum> sImageFormatMap = {
     {"JPEG", JPEG_ENCODING_FORMAT, ""},
 };
 
-static bool CheckFormat(int32_t format)
-{
-    for (auto imgEnum : sImageFormatMap) {
-        if (imgEnum.numVal == format) {
-            return true;
-        }
+static bool CheckFormat(int32_t format) {
+  for (auto imgEnum : sImageFormatMap) {
+    if (imgEnum.numVal == format) {
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
-int64_t ImageReceiverImpl::CreateImageReceiver(int32_t width, int32_t height, int32_t format, int32_t capacity)
-{
-    IMAGE_LOGD("[ImageReceiver] Create.");
-    if (!CheckFormat(format)) {
-        IMAGE_LOGE("[ImageReceiverImpl] Invailed param.");
-        return INIT_FAILED;
-    }
-    std::shared_ptr imageReceiver = ImageReceiver::CreateImageReceiver(width, height, format, capacity);
-    if (imageReceiver == nullptr) {
-        IMAGE_LOGE("[ImageReceiverImpl] Failed to create native ImageReceiver.");
-        return INIT_FAILED;
-    }
-    auto receiverImpl = FFIData::Create<ImageReceiverImpl>(imageReceiver);
-    return receiverImpl->GetID();
+int64_t ImageReceiverImpl::CreateImageReceiver(int32_t width, int32_t height,
+                                               int32_t format,
+                                               int32_t capacity) {
+  IMAGE_LOGD("[ImageReceiver] Create.");
+  if (!CheckFormat(format)) {
+    IMAGE_LOGE("[ImageReceiverImpl] Invailed param.");
+    return INIT_FAILED;
+  }
+  std::shared_ptr imageReceiver =
+      ImageReceiver::CreateImageReceiver(width, height, format, capacity);
+  if (imageReceiver == nullptr) {
+    IMAGE_LOGE("[ImageReceiverImpl] Failed to create native ImageReceiver.");
+    return INIT_FAILED;
+  }
+  auto receiverImpl = FFIData::Create<ImageReceiverImpl>(imageReceiver);
+  return receiverImpl->GetID();
 }
 
-ImageReceiverImpl::ImageReceiverImpl(std::shared_ptr<ImageReceiver> imageReceiver)
-{
-    imageReceiver_ = imageReceiver;
+ImageReceiverImpl::ImageReceiverImpl(
+    std::shared_ptr<ImageReceiver> imageReceiver) {
+  imageReceiver_ = imageReceiver;
 }
 
-uint32_t ImageReceiverImpl::GetSize(CSize *ret)
-{
-    if (imageReceiver_ == nullptr || imageReceiver_->iraContext_ == nullptr) {
-        IMAGE_LOGE("[ImageReceiverImpl] GetSize : Image receiver context is nullptr");
-        return ERR_IMAGE_INIT_ABNORMAL;
-    }
+uint32_t ImageReceiverImpl::GetSize(CSize *ret) {
+  if (imageReceiver_ == nullptr || imageReceiver_->iraContext_ == nullptr) {
+    IMAGE_LOGE(
+        "[ImageReceiverImpl] GetSize : Image receiver context is nullptr");
+    return ERR_IMAGE_INIT_ABNORMAL;
+  }
 
-    ret->width = imageReceiver_->iraContext_->GetWidth();
-    ret->height = imageReceiver_->iraContext_->GetHeight();
-    return SUCCESS;
+  ret->width = imageReceiver_->iraContext_->GetWidth();
+  ret->height = imageReceiver_->iraContext_->GetHeight();
+  return SUCCESS;
 }
 
-uint32_t ImageReceiverImpl::GetCapacity(int32_t *ret)
-{
-    if (imageReceiver_ == nullptr || imageReceiver_->iraContext_ == nullptr) {
-        IMAGE_LOGE("[ImageReceiverImpl] GetCapacity : Image receiver context is nullptr");
-        return ERR_IMAGE_INIT_ABNORMAL;
-    }
+uint32_t ImageReceiverImpl::GetCapacity(int32_t *ret) {
+  if (imageReceiver_ == nullptr || imageReceiver_->iraContext_ == nullptr) {
+    IMAGE_LOGE(
+        "[ImageReceiverImpl] GetCapacity : Image receiver context is nullptr");
+    return ERR_IMAGE_INIT_ABNORMAL;
+  }
 
-    *ret = imageReceiver_->iraContext_->GetCapicity();
-    return SUCCESS;
-}
-
-uint32_t ImageReceiverImpl::GetFormat(int32_t *ret)
-{
-    if (imageReceiver_ == nullptr || imageReceiver_->iraContext_ == nullptr) {
-        IMAGE_LOGE("[ImageReceiverImpl] GetFormat : Image receiver context is nullptr");
-        return ERR_IMAGE_INIT_ABNORMAL;
-    }
-
-    *ret = imageReceiver_->iraContext_->GetFormat();
-    return SUCCESS;
+  *ret = imageReceiver_->iraContext_->GetCapicity();
+  return SUCCESS;
 }
 
-char *ImageReceiverImpl::GetReceivingSurfaceId()
-{
-    if (imageReceiver_ == nullptr) {
-        return nullptr;
-    }
-    std::shared_ptr<ImageReceiverContext> iraContext = imageReceiver_->iraContext_;
-    if (iraContext == nullptr) {
-        return nullptr;
-    }
-    
-    auto str = iraContext->GetReceiverKey().c_str();
-    char *newStr = Utils::MallocCString(str);
-    return newStr;
+uint32_t ImageReceiverImpl::GetFormat(int32_t *ret) {
+  if (imageReceiver_ == nullptr || imageReceiver_->iraContext_ == nullptr) {
+    IMAGE_LOGE(
+        "[ImageReceiverImpl] GetFormat : Image receiver context is nullptr");
+    return ERR_IMAGE_INIT_ABNORMAL;
+  }
+
+  *ret = imageReceiver_->iraContext_->GetFormat();
+  return SUCCESS;
 }
 
-sptr<ImageImpl> ImageReceiverImpl::ReadNextImage()
-{
-    if (imageReceiver_ == nullptr) {
-        return nullptr;
-    }
-    auto image = imageReceiver_->NextNativeImage();
-    if (image == nullptr) {
-        IMAGE_LOGE("NextNativeImage is nullptr");
-        return nullptr;
-    }
-    auto imageImpl = FFIData::Create<ImageImpl>(image);
-    if (imageImpl == nullptr) {
-        IMAGE_LOGE("ImageImpl Create is nullptr");
-        return nullptr;
-    }
-    return imageImpl;
+char *ImageReceiverImpl::GetReceivingSurfaceId() {
+  if (imageReceiver_ == nullptr) {
+    return nullptr;
+  }
+  std::shared_ptr<ImageReceiverContext> iraContext =
+      imageReceiver_->iraContext_;
+  if (iraContext == nullptr) {
+    return nullptr;
+  }
+
+  auto str = iraContext->GetReceiverKey().c_str();
+  char *newStr = Utils::MallocCString(str);
+  return newStr;
 }
 
-sptr<ImageImpl> ImageReceiverImpl::ReadLatestImage()
-{
-    if (imageReceiver_ == nullptr) {
-        return nullptr;
-    }
-    auto image = imageReceiver_->LastNativeImage();
-    if (image == nullptr) {
-        IMAGE_LOGE("LastNativeImage is nullptr.");
-        return nullptr;
-    }
-    return FFIData::Create<ImageImpl>(image);
+sptr<ImageImpl> ImageReceiverImpl::ReadNextImage() {
+  if (imageReceiver_ == nullptr) {
+    return nullptr;
+  }
+  auto image = imageReceiver_->NextNativeImage();
+  if (image == nullptr) {
+    IMAGE_LOGE("NextNativeImage is nullptr");
+    return nullptr;
+  }
+  auto imageImpl = FFIData::Create<ImageImpl>(image);
+  if (imageImpl == nullptr) {
+    IMAGE_LOGE("ImageImpl Create is nullptr");
+    return nullptr;
+  }
+  return imageImpl;
 }
 
-void ImageReceiverImpl::Release()
-{
-    imageReceiver_ = nullptr;
+sptr<ImageImpl> ImageReceiverImpl::ReadLatestImage() {
+  if (imageReceiver_ == nullptr) {
+    return nullptr;
+  }
+  auto image = imageReceiver_->LastNativeImage();
+  if (image == nullptr) {
+    IMAGE_LOGE("LastNativeImage is nullptr.");
+    return nullptr;
+  }
+  return FFIData::Create<ImageImpl>(image);
 }
-}
-}
+
+void ImageReceiverImpl::Release() { imageReceiver_ = nullptr; }
+} // namespace Media
+} // namespace OHOS

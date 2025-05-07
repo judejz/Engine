@@ -20,21 +20,20 @@
 #include "obj_emit.h"
 
 namespace maplebe {
-Section::Section(std::string secName, Word type, Word flags, uint32 align, ObjEmitter &objEmitter, MemPool &memPool)
-    : emitter(objEmitter), name(secName, &memPool)
-{
-    secHeader.sh_type = type;
-    secHeader.sh_flags = flags;
-    secHeader.sh_addralign = align;
-    emitter.RegisterSection(this);
+Section::Section(std::string secName, Word type, Word flags, uint32 align,
+                 ObjEmitter &objEmitter, MemPool &memPool)
+    : emitter(objEmitter), name(secName, &memPool) {
+  secHeader.sh_type = type;
+  secHeader.sh_flags = flags;
+  secHeader.sh_addralign = align;
+  emitter.RegisterSection(this);
 }
 
-void Section::Layout()
-{
-    emitter.UpdateSectionOffsetAddr(this);
-    GenerateData();
-    HandleLocalFixup();
-    emitter.UpdateGlobalOffsetAddr(this);
+void Section::Layout() {
+  emitter.UpdateSectionOffsetAddr(this);
+  GenerateData();
+  HandleLocalFixup();
+  emitter.UpdateGlobalOffsetAddr(this);
 }
 
 } /* namespace maplebe */

@@ -17,53 +17,59 @@
 #define ECMASCRIPT_MEM_C_CONTAINERS_H
 
 #include <deque>
+#include <functional>
 #include <list>
-#include <stack>
-#include <queue>
-#include <vector>
-#include <set>
-#include <string>
 #include <map>
+#include <queue>
+#include <set>
+#include <stack>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
-#include <functional>
+#include <vector>
 
 #include "ecmascript/mem/caddress_allocator.h"
 
 namespace panda::ecmascript {
-template<class T>
-using CVector = std::vector<T, CAddressAllocator<T>>;
+template <class T> using CVector = std::vector<T, CAddressAllocator<T>>;
 
-template<class T>
-using CList = std::list<T, CAddressAllocator<T>>;
+template <class T> using CList = std::list<T, CAddressAllocator<T>>;
 
-template<class T, class Compare = std::less<>>
+template <class T, class Compare = std::less<>>
 using CSet = std::set<T, Compare, CAddressAllocator<T>>;
 
-template<class Key, class T, class Compare = std::less<>>
-using CMap = std::map<Key, T, Compare, CAddressAllocator<std::pair<const Key, T>>>;
+template <class Key, class T, class Compare = std::less<>>
+using CMap =
+    std::map<Key, T, Compare, CAddressAllocator<std::pair<const Key, T>>>;
 
-template<class Key, class T, class Compare = std::less<>>
-using CMultiMap = std::multimap<Key, T, Compare, CAddressAllocator<std::pair<const Key, T>>>;
+template <class Key, class T, class Compare = std::less<>>
+using CMultiMap =
+    std::multimap<Key, T, Compare, CAddressAllocator<std::pair<const Key, T>>>;
 
-template<class Key, class Value, class Hash = std::hash<Key>, class KeyEqual = std::equal_to<Key>>
+template <class Key, class Value, class Hash = std::hash<Key>,
+          class KeyEqual = std::equal_to<Key>>
 using CUnorderedMultiMap =
-    std::unordered_multimap<Key, Value, Hash, KeyEqual, CAddressAllocator<std::pair<const Key, Value>>>;
+    std::unordered_multimap<Key, Value, Hash, KeyEqual,
+                            CAddressAllocator<std::pair<const Key, Value>>>;
 
-template<class T>
-using CDeque = std::deque<T, CAddressAllocator<T>>;
+template <class T> using CDeque = std::deque<T, CAddressAllocator<T>>;
 
-template<class T, class Container = CDeque<T>>
+template <class T, class Container = CDeque<T>>
 using CQueue = std::queue<T, Container>;
 
-template<class T, class Container = CDeque<T>>
+template <class T, class Container = CDeque<T>>
 using CStack = std::stack<T, Container>;
 
-template<class Key, class T, class Hash = std::hash<Key>, class KeyEqual = std::equal_to<Key>>
-using CUnorderedMap = std::unordered_map<Key, T, Hash, KeyEqual, CAddressAllocator<std::pair<const Key, T>>>;
+template <class Key, class T, class Hash = std::hash<Key>,
+          class KeyEqual = std::equal_to<Key>>
+using CUnorderedMap =
+    std::unordered_map<Key, T, Hash, KeyEqual,
+                       CAddressAllocator<std::pair<const Key, T>>>;
 
-template<class Key, class Hash = std::hash<Key>, class KeyEqual = std::equal_to<Key>>
-using CUnorderedSet = std::unordered_set<Key, Hash, KeyEqual, CAddressAllocator<Key>>;
-}  // namespace panda::ecmascript
+template <class Key, class Hash = std::hash<Key>,
+          class KeyEqual = std::equal_to<Key>>
+using CUnorderedSet =
+    std::unordered_set<Key, Hash, KeyEqual, CAddressAllocator<Key>>;
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_C_CONTAINERS_H
+#endif // ECMASCRIPT_MEM_C_CONTAINERS_H

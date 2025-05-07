@@ -17,9 +17,8 @@
 
 #include <map>
 
-#include "hilog/log.h"
-
 #include "frame_collector.h"
+#include "hilog/log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -31,11 +30,9 @@ namespace Rosen {
 #define LOGW(fmt, ...) HILOG_WARN(LOG_CORE, fmt, ##__VA_ARGS__)
 #define LOGD(fmt, ...) HILOG_DEBUG(LOG_CORE, fmt, ##__VA_ARGS__)
 
-FramePainter::FramePainter(FrameCollector &collector) : collector_(collector)
-{
-}
+FramePainter::FramePainter(FrameCollector& collector) : collector_(collector) {}
 
-void FramePainter::Draw(Drawing::Canvas &canvas)
+void FramePainter::Draw(Drawing::Canvas& canvas)
 {
     if (collector_.IsEnabled() == false) {
         return;
@@ -49,7 +46,7 @@ void FramePainter::Draw(Drawing::Canvas &canvas)
     constexpr auto slowFPS = normalFPS / 2;
     auto bars = GenerateTimeBars(width, height, normalFPS);
     Drawing::Brush brush;
-    for (const auto &[isHeavy, color, x, y, w, h] : bars) {
+    for (const auto& [isHeavy, color, x, y, w, h] : bars) {
         constexpr uint32_t heavyFrameAlpha = 0x7f;
         constexpr uint32_t lightFrameAlpha = 0x3f;
         auto alpha = isHeavy ? heavyFrameAlpha : lightFrameAlpha;
@@ -67,7 +64,7 @@ void FramePainter::Draw(Drawing::Canvas &canvas)
     DrawFPSLine(canvas, slowFPS, height / frameTotalMs, 0xbfff0000);
 }
 
-void FramePainter::DrawFPSLine(Drawing::Canvas &canvas, uint32_t fps, double thickness, uint32_t color)
+void FramePainter::DrawFPSLine(Drawing::Canvas& canvas, uint32_t fps, double thickness, uint32_t color)
 {
     if (fps == 0) {
         return;
@@ -89,8 +86,7 @@ void FramePainter::DrawFPSLine(Drawing::Canvas &canvas, uint32_t fps, double thi
     canvas.DetachBrush();
 }
 
-std::vector<struct FramePainter::TimeBar> FramePainter::GenerateTimeBars(
-    uint32_t width, uint32_t height, uint32_t fps)
+std::vector<struct FramePainter::TimeBar> FramePainter::GenerateTimeBars(uint32_t width, uint32_t height, uint32_t fps)
 {
     std::vector<struct TimeBar> bars;
 
@@ -145,14 +141,14 @@ std::vector<struct FramePainter::TimeBar> FramePainter::GenerateTimeBars(
     return bars;
 }
 
-double FramePainter::SumTimesInMs(const struct FrameInfo &info)
+double FramePainter::SumTimesInMs(const struct FrameInfo& info)
 {
     auto sumMs = 0.0;
     constexpr auto loopstart = static_cast<size_t>(FrameEventType::LoopStart);
     constexpr auto loopend = static_cast<size_t>(FrameEventType::LoopEnd);
     constexpr size_t frameEventTypeInterval = 2;
     for (size_t i = loopstart; i < loopend; i += frameEventTypeInterval) {
-        const auto &cm = frameEventColorMap;
+        const auto& cm = frameEventColorMap;
         if (cm.find(static_cast<FrameEventType>(i)) == cm.end()) {
             continue;
         }

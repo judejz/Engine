@@ -14,17 +14,17 @@
  */
 
 #include "net_conn_client.h"
-#include <thread>
 #include <dlfcn.h>
+#include <thread>
 
 #include "iservice_registry.h"
 #include "system_ability_definition.h"
 
 #include "fwmark_client.h"
+#include "net_bundle.h"
 #include "net_conn_service_proxy.h"
 #include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
-#include "net_bundle.h"
 #include "net_supplier_callback_stub.h"
 #include "netsys_sock_client.h"
 #include "network_security_config.h"
@@ -40,7 +40,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 NetConnClient::NetConnClient() : NetConnService_(nullptr), deathRecipient_(nullptr)
 {
-    buffer_[RESERVED_BUFFER_SIZE-1] = '\0';
+    buffer_[RESERVED_BUFFER_SIZE - 1] = '\0';
 }
 
 NetConnClient::~NetConnClient() {}
@@ -481,16 +481,17 @@ void NetConnClient::RecoverCallbackAndGlobalProxy()
             sptr<NetSpecifier> specifier = std::get<0>(mem);
             sptr<INetConnCallback> callback = std::get<1>(mem);
             uint32_t timeoutMS = std::get<2>(mem);
-            bool isInternalDefault = specifier != nullptr &&
+            bool isInternalDefault =
+                specifier != nullptr &&
                 specifier->netCapabilities_.netCaps_.count(NetManagerStandard::NET_CAPABILITY_INTERNAL_DEFAULT) > 0;
             int32_t ret = NETMANAGER_SUCCESS;
             if (specifier != nullptr && timeoutMS != 0) {
-                ret = isInternalDefault ? proxy->RequestNetConnection(specifier, callback, timeoutMS) :
-                    proxy->RegisterNetConnCallback(specifier, callback, timeoutMS);
+                ret = isInternalDefault ? proxy->RequestNetConnection(specifier, callback, timeoutMS)
+                                        : proxy->RegisterNetConnCallback(specifier, callback, timeoutMS);
                 NETMGR_LOG_D("Register result hasNetSpecifier_ and timeoutMS_ %{public}d", ret);
             } else if (specifier != nullptr) {
-                ret = isInternalDefault ? proxy->RequestNetConnection(specifier, callback, 0) :
-                    proxy->RegisterNetConnCallback(specifier, callback, 0);
+                ret = isInternalDefault ? proxy->RequestNetConnection(specifier, callback, 0)
+                                        : proxy->RegisterNetConnCallback(specifier, callback, 0);
                 NETMGR_LOG_D("Register result hasNetSpecifier_ %{public}d", ret);
             } else if (callback != nullptr) {
                 int32_t ret = proxy->RegisterNetConnCallback(callback);
@@ -534,9 +535,7 @@ void NetConnClient::OnRemoteDied(const wptr<IRemoteObject> &remote)
 
     if (!registerConnTupleList_.empty() || preAirplaneCallback_ != nullptr || !globalHttpProxy_.GetHost().empty()) {
         NETMGR_LOG_I("on remote died recover callback");
-        std::thread t([this]() {
-            RecoverCallbackAndGlobalProxy();
-        });
+        std::thread t([this]() { RecoverCallbackAndGlobalProxy(); });
         std::string threadName = "netconnRecoverCallback";
         pthread_setname_np(t.native_handle(), threadName.c_str());
         t.detach();
@@ -616,8 +615,7 @@ int32_t NetConnClient::GetDefaultHttpProxy(HttpProxy &httpProxy)
 {
     if (!appHttpProxy_.GetHost().empty()) {
         httpProxy = appHttpProxy_;
-        NETMGR_LOG_D("Return AppHttpProxy:%{public}s:%{public}d",
-                     httpProxy.GetHost().c_str(), httpProxy.GetPort());
+        NETMGR_LOG_D("Return AppHttpProxy:%{public}s:%{public}d", httpProxy.GetHost().c_str(), httpProxy.GetPort());
         return NETMANAGER_SUCCESS;
     }
 
@@ -686,8 +684,8 @@ int32_t NetConnClient::GetNetInterfaceConfiguration(const std::string &iface, Ne
     return proxy->GetNetInterfaceConfiguration(iface, config);
 }
 
-int32_t NetConnClient::AddNetworkRoute(int32_t netId, const std::string &ifName,
-                                       const std::string &destination, const std::string &nextHop)
+int32_t NetConnClient::AddNetworkRoute(int32_t netId, const std::string &ifName, const std::string &destination,
+                                       const std::string &nextHop)
 {
     NETMGR_LOG_I("AddNetworkRoute client in.");
     sptr<INetConnService> proxy = GetProxy();
@@ -699,8 +697,8 @@ int32_t NetConnClient::AddNetworkRoute(int32_t netId, const std::string &ifName,
     return proxy->AddNetworkRoute(netId, ifName, destination, nextHop);
 }
 
-int32_t NetConnClient::RemoveNetworkRoute(int32_t netId, const std::string &ifName,
-                                          const std::string &destination, const std::string &nextHop)
+int32_t NetConnClient::RemoveNetworkRoute(int32_t netId, const std::string &ifName, const std::string &destination,
+                                          const std::string &nextHop)
 {
     NETMGR_LOG_I("RemoveNetworkRoute client in.");
     sptr<INetConnService> proxy = GetProxy();
@@ -712,8 +710,7 @@ int32_t NetConnClient::RemoveNetworkRoute(int32_t netId, const std::string &ifNa
     return proxy->RemoveNetworkRoute(netId, ifName, destination, nextHop);
 }
 
-int32_t NetConnClient::AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                           int32_t prefixLength)
+int32_t NetConnClient::AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength)
 {
     NETMGR_LOG_I("AddInterfaceAddress client in.");
     sptr<INetConnService> proxy = GetProxy();
@@ -725,8 +722,7 @@ int32_t NetConnClient::AddInterfaceAddress(const std::string &ifName, const std:
     return proxy->AddInterfaceAddress(ifName, ipAddr, prefixLength);
 }
 
-int32_t NetConnClient::DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                           int32_t prefixLength)
+int32_t NetConnClient::DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength)
 {
     NETMGR_LOG_I("DelInterfaceAddress client in.");
     sptr<INetConnService> proxy = GetProxy();
@@ -821,7 +817,7 @@ int32_t NetConnClient::RegisterNetFactoryResetCallback(const sptr<INetFactoryRes
     return proxy->RegisterNetFactoryResetCallback(callback);
 }
 
-int32_t NetConnClient::IsPreferCellularUrl(const std::string& url, bool& preferCellular)
+int32_t NetConnClient::IsPreferCellularUrl(const std::string &url, bool &preferCellular)
 {
     sptr<INetConnService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -867,7 +863,7 @@ int32_t NetConnClient::UnregisterPreAirplaneCallback(const sptr<IPreAirplaneCall
     return ret;
 }
 
-int32_t NetConnClient::UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t& supplierId)
+int32_t NetConnClient::UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t &supplierId)
 {
     sptr<INetConnService> proxy = GetProxy();
     if (proxy == nullptr) {

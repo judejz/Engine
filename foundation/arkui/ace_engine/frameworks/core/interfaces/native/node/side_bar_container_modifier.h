@@ -21,6 +21,6 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUISideBarContainerModifier* GetSideBarContainerModifier();
 const CJUISideBarContainerModifier* GetCJUISideBarContainerModifier();
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_SIDE_BAR_CONTAINER_MODIFIER_H

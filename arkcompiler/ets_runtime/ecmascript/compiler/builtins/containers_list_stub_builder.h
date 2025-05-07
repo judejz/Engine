@@ -21,27 +21,26 @@
 namespace panda::ecmascript::kungfu {
 class ContainersListStubBuilder : public StubBuilder {
 public:
-    explicit ContainersListStubBuilder(StubBuilder *parent)
-        : StubBuilder(parent) {}
-    ~ContainersListStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(ContainersListStubBuilder);
-    NO_COPY_SEMANTIC(ContainersListStubBuilder);
-    void GenerateCircuit() override {}
+  explicit ContainersListStubBuilder(StubBuilder *parent)
+      : StubBuilder(parent) {}
+  ~ContainersListStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(ContainersListStubBuilder);
+  NO_COPY_SEMANTIC(ContainersListStubBuilder);
+  void GenerateCircuit() override {}
 
-    GateRef GetTableLength(GateRef obj)
-    {
-        GateRef tableOffset = IntPtr(JSAPIList::SINGLY_LIST_OFFSET);
-        GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
-        GateRef value = GetValueFromTaggedArray(table, Int32(TaggedSingleList::NUMBER_OF_NODE_INDEX));
-        return TaggedGetInt(value);
-    }
+  GateRef GetTableLength(GateRef obj) {
+    GateRef tableOffset = IntPtr(JSAPIList::SINGLY_LIST_OFFSET);
+    GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
+    GateRef value = GetValueFromTaggedArray(
+        table, Int32(TaggedSingleList::NUMBER_OF_NODE_INDEX));
+    return TaggedGetInt(value);
+  }
 
-    GateRef GetNode(GateRef obj, GateRef index)
-    {
-        GateRef tableOffset = IntPtr(JSAPIList::SINGLY_LIST_OFFSET);
-        GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
-        return GetValueFromTaggedArray(table, index);
-    }
+  GateRef GetNode(GateRef obj, GateRef index) {
+    GateRef tableOffset = IntPtr(JSAPIList::SINGLY_LIST_OFFSET);
+    GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
+    return GetValueFromTaggedArray(table, index);
+  }
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_LIST_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_LIST_STUB_BUILDER_H
