@@ -54,12 +54,12 @@ private:
     static void InitBridgeProperties(napi_env env, napi_value exports);
     static Bridge* GetBridge(napi_env env, napi_value thisVal);
     static void CallMethodInner(napi_env env, napi_value thisVal, std::shared_ptr<MethodData> methodData);
-    static void RegisterMethodInner(napi_env env, napi_value thisVal, std::shared_ptr<MethodData> methodData,
-        std::shared_ptr<MethodData> callback);
+    static void RegisterMethodInner(
+        napi_env env, napi_value thisVal, std::shared_ptr<MethodData> methodData, std::shared_ptr<MethodData> callback);
     static void UnRegisterMethodInner(napi_env env, napi_value thisVal, std::shared_ptr<MethodData> callback);
     static void SendMessageInner(napi_env env, napi_value thisVal, std::shared_ptr<MethodData> callback);
-    static void SetMessageListenerInner(napi_env env, napi_value thisVal,
-        std::shared_ptr<MethodData> onMessageCallback);
+    static void SetMessageListenerInner(
+        napi_env env, napi_value thisVal, std::shared_ptr<MethodData> onMessageCallback);
     static napi_value InitCodecType(napi_env env);
     static napi_value CallMethodWithCallBackInner(napi_env env, napi_callback_info info);
 };

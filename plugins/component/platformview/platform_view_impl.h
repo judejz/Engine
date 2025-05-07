@@ -28,9 +28,7 @@ class PlatformViewImpl : public PlatformViewInterface, public ExtSurfaceCallback
     DECLARE_ACE_TYPE(PlatformViewImpl, NG::PlatformViewInterface)
 public:
     PlatformViewImpl() = default;
-    explicit PlatformViewImpl(const std::string& id)
-        : id_(id)
-    {}
+    explicit PlatformViewImpl(const std::string& id) : id_(id) {}
     ~PlatformViewImpl() override;
 
     void InitPlatformView() override;

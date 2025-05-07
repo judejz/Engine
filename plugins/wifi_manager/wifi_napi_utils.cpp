@@ -154,7 +154,7 @@ static napi_value DoCallBackAsyncWork(const napi_env& env, AsyncContext* asyncCo
                 LOGE("Async data parameter is null");
                 return;
             }
-            AsyncContext *context = reinterpret_cast<AsyncContext *>(data);
+            AsyncContext* context = reinterpret_cast<AsyncContext*>(data);
             context->executeFunc(context);
         },
         [](napi_env env, napi_status status, void* data) {
@@ -162,7 +162,7 @@ static napi_value DoCallBackAsyncWork(const napi_env& env, AsyncContext* asyncCo
                 LOGE("Async data parameter is null");
                 return;
             }
-            AsyncContext *context = reinterpret_cast<AsyncContext *>(data);
+            AsyncContext* context = reinterpret_cast<AsyncContext*>(data);
             context->completeFunc(data);
             HandleCallbackErrCode(env, *context);
             if (context->callback[0] != nullptr) {
@@ -188,7 +188,7 @@ static napi_value DoPromiseAsyncWork(const napi_env& env, AsyncContext* asyncCon
                 LOGE("Async data parameter is null");
                 return;
             }
-            AsyncContext *context = reinterpret_cast<AsyncContext *>(data);
+            AsyncContext* context = reinterpret_cast<AsyncContext*>(data);
             context->executeFunc(context);
         },
         [](napi_env env, napi_status status, void* data) {
@@ -196,7 +196,7 @@ static napi_value DoPromiseAsyncWork(const napi_env& env, AsyncContext* asyncCon
                 LOGE("Async data parameter is null");
                 return;
             }
-            AsyncContext *context = reinterpret_cast<AsyncContext *>(data);
+            AsyncContext* context = reinterpret_cast<AsyncContext*>(data);
             context->completeFunc(data);
             HandlePromiseErrCode(env, *context);
             napi_delete_async_work(env, context->work);

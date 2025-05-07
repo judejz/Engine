@@ -76,14 +76,13 @@ public:
     ~TransferFileAsset() = default;
 };
 
-FileAssetNapi::FileAssetNapi()
-    : env_(nullptr) {}
+FileAssetNapi::FileAssetNapi() : env_(nullptr) {}
 
 FileAssetNapi::~FileAssetNapi() = default;
 
-void FileAssetNapi::FileAssetNapiDestructor(napi_env env, void *nativeObject, void *finalize_hint)
+void FileAssetNapi::FileAssetNapiDestructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
-    FileAssetNapi *fileAssetObj = reinterpret_cast<FileAssetNapi*>(nativeObject);
+    FileAssetNapi* fileAssetObj = reinterpret_cast<FileAssetNapi*>(nativeObject);
     if (fileAssetObj != nullptr) {
         delete fileAssetObj;
         fileAssetObj = nullptr;
@@ -92,8 +91,7 @@ void FileAssetNapi::FileAssetNapiDestructor(napi_env env, void *nativeObject, vo
 
 napi_value FileAssetNapi::PhotoAccessHelperInit(napi_env env, napi_value exports)
 {
-    NapiClassInfo info = {
-        .name = PHOTOACCESSHELPER_FILEASSET_NAPI_CLASS_NAME,
+    NapiClassInfo info = { .name = PHOTOACCESSHELPER_FILEASSET_NAPI_CLASS_NAME,
         .ref = &photoAccessHelperConstructor_,
         .constructor = FileAssetNapiConstructor,
         .props = {
@@ -104,13 +102,12 @@ napi_value FileAssetNapi::PhotoAccessHelperInit(napi_env env, napi_value exports
             DECLARE_NAPI_GETTER("uri", JSGetFileUri),
             DECLARE_NAPI_GETTER("photoType", JSGetMediaType),
             DECLARE_NAPI_GETTER_SETTER("displayName", JSGetFileDisplayName, JSSetFileDisplayName),
-        }
-    };
+        } };
     MediaLibraryNapiUtils::NapiDefineClass(env, exports, info);
     return exports;
 }
 
-inline void *DetachFileAssetFunc(napi_env env, void *value, void *)
+inline void* DetachFileAssetFunc(napi_env env, void* value, void*)
 {
     if (value == nullptr) {
         LOGE("detach value is null");
@@ -118,12 +115,12 @@ inline void *DetachFileAssetFunc(napi_env env, void *value, void *)
     }
     auto fileAssetNapi = reinterpret_cast<FileAssetNapi*>(value);
     std::shared_ptr<FileAsset> detachFileAsset = fileAssetNapi->GetFileAssetInstance();
-    TransferFileAsset *transferFileAsset = new TransferFileAsset();
+    TransferFileAsset* transferFileAsset = new TransferFileAsset();
     transferFileAsset->fileAsset = detachFileAsset;
     return transferFileAsset;
 }
 
-napi_value AttachFileAssetFunc(napi_env env, void *value, void *)
+napi_value AttachFileAssetFunc(napi_env env, void* value, void*)
 {
     if (value == nullptr) {
         LOGE("attach value is null");
@@ -156,8 +153,8 @@ napi_value FileAssetNapi::FileAssetNapiConstructor(napi_env env, napi_callback_i
             }
             napi_coerce_to_native_binding_object(
                 env, thisVar, DetachFileAssetFunc, AttachFileAssetFunc, obj.get(), nullptr);
-            status = napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()),
-                               FileAssetNapi::FileAssetNapiDestructor, nullptr, nullptr);
+            status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), FileAssetNapi::FileAssetNapiDestructor,
+                nullptr, nullptr);
             if (status == napi_ok) {
                 obj.release();
                 return thisVar;
@@ -170,7 +167,7 @@ napi_value FileAssetNapi::FileAssetNapiConstructor(napi_env env, napi_callback_i
     return result;
 }
 
-napi_value FileAssetNapi::AttachCreateFileAsset(napi_env env, std::shared_ptr<FileAsset> &iAsset)
+napi_value FileAssetNapi::AttachCreateFileAsset(napi_env env, std::shared_ptr<FileAsset>& iAsset)
 {
     if (iAsset == nullptr) {
         return nullptr;
@@ -199,8 +196,7 @@ napi_value FileAssetNapi::AttachCreateFileAsset(napi_env env, std::shared_ptr<Fi
     return result;
 }
 
-
-napi_value FileAssetNapi::CreateFileAsset(napi_env env, unique_ptr<FileAsset> &iAsset)
+napi_value FileAssetNapi::CreateFileAsset(napi_env env, unique_ptr<FileAsset>& iAsset)
 {
     if (iAsset == nullptr) {
         return nullptr;
@@ -227,7 +223,7 @@ napi_value FileAssetNapi::CreateFileAsset(napi_env env, unique_ptr<FileAsset> &i
     return result;
 }
 
-napi_value FileAssetNapi::CreatePhotoAsset(napi_env env, shared_ptr<FileAsset> &fileAsset)
+napi_value FileAssetNapi::CreatePhotoAsset(napi_env env, shared_ptr<FileAsset>& fileAsset)
 {
     if (fileAsset == nullptr || fileAsset->GetResultNapiType() != ResultNapiType::TYPE_PHOTOACCESS_HELPER) {
         LOGE("Unsupported fileAsset");
@@ -312,23 +308,23 @@ void FileAssetNapi::SetHidden(bool isHidden)
     fileAssetPtr->SetHidden(isHidden);
 }
 
-napi_status GetNapiObject(napi_env env, napi_callback_info info, FileAssetNapi **obj)
+napi_status GetNapiObject(napi_env env, napi_callback_info info, FileAssetNapi** obj)
 {
     napi_value thisVar = nullptr;
     CHECK_STATUS_RET(napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr), "Failed to get cb info");
-    CHECK_STATUS_RET(napi_unwrap(env, thisVar, reinterpret_cast<void **>(obj)), "Failed to unwrap thisVar");
+    CHECK_STATUS_RET(napi_unwrap(env, thisVar, reinterpret_cast<void**>(obj)), "Failed to unwrap thisVar");
     CHECK_COND_RET(*obj != nullptr, napi_invalid_arg, "Failed to get napi object!");
     return napi_ok;
 }
 
 napi_value FileAssetNapi::JSGetFileUri(napi_env env, napi_callback_info info)
 {
-    FileAssetNapi *obj = nullptr;
+    FileAssetNapi* obj = nullptr;
     CHECK_ARGS(env, GetNapiObject(env, info, &obj), JS_INNER_FAIL);
 
     napi_value jsResult = nullptr;
-    CHECK_ARGS(env, napi_create_string_utf8(env, obj->GetFileUri().c_str(), NAPI_AUTO_LENGTH, &jsResult),
-        JS_INNER_FAIL);
+    CHECK_ARGS(
+        env, napi_create_string_utf8(env, obj->GetFileUri().c_str(), NAPI_AUTO_LENGTH, &jsResult), JS_INNER_FAIL);
     return jsResult;
 }
 
@@ -336,7 +332,7 @@ napi_value FileAssetNapi::JSGetFileDisplayName(napi_env env, napi_callback_info 
 {
     napi_status status;
     napi_value jsResult = nullptr;
-    FileAssetNapi *obj = nullptr;
+    FileAssetNapi* obj = nullptr;
     string displayName = "";
     napi_value thisVar = nullptr;
 
@@ -347,7 +343,7 @@ napi_value FileAssetNapi::JSGetFileDisplayName(napi_env env, napi_callback_info 
         return jsResult;
     }
 
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status == napi_ok && obj != nullptr) {
         displayName = obj->GetFileDisplayName();
         napi_create_string_utf8(env, displayName.c_str(), NAPI_AUTO_LENGTH, &jsResult);
@@ -360,11 +356,11 @@ napi_value FileAssetNapi::JSSetFileDisplayName(napi_env env, napi_callback_info 
 {
     napi_status status;
     napi_value undefinedResult = nullptr;
-    FileAssetNapi *obj = nullptr;
+    FileAssetNapi* obj = nullptr;
     napi_valuetype valueType = napi_undefined;
     size_t res = 0;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_get_undefined(env, &undefinedResult);
@@ -372,7 +368,7 @@ napi_value FileAssetNapi::JSSetFileDisplayName(napi_env env, napi_callback_info 
     GET_JS_ARGS(env, info, argc, argv, thisVar);
     NAPI_ASSERT(env, argc == ARGS_ONE, "requires 1 parameter");
 
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status == napi_ok && obj != nullptr) {
         if (napi_typeof(env, argv[PARAM0], &valueType) != napi_ok || valueType != napi_string) {
             LOGE("Invalid arguments type! valueType: %{public}d", valueType);
@@ -393,7 +389,7 @@ napi_value FileAssetNapi::JSGetMediaType(napi_env env, napi_callback_info info)
 {
     napi_status status;
     napi_value jsResult = nullptr;
-    FileAssetNapi *obj = nullptr;
+    FileAssetNapi* obj = nullptr;
     napi_value thisVar = nullptr;
 
     napi_get_undefined(env, &jsResult);
@@ -403,7 +399,7 @@ napi_value FileAssetNapi::JSGetMediaType(napi_env env, napi_callback_info info)
         return jsResult;
     }
 
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status == napi_ok && obj != nullptr) {
         int32_t mediaType = static_cast<int32_t>(obj->GetMediaType());
         napi_create_int32(env, mediaType, &jsResult);
@@ -412,7 +408,7 @@ napi_value FileAssetNapi::JSGetMediaType(napi_env env, napi_callback_info info)
     return jsResult;
 }
 
-void BuildCommitModifyValuesBucket(FileAssetAsyncContext* context, DataShareValuesBucket &valuesBucket)
+void BuildCommitModifyValuesBucket(FileAssetAsyncContext* context, DataShareValuesBucket& valuesBucket)
 {
     const auto fileAsset = context->objectPtr;
     if (context->resultNapiType == ResultNapiType::TYPE_PHOTOACCESS_HELPER) {
@@ -432,7 +428,7 @@ void BuildCommitModifyValuesBucket(FileAssetAsyncContext* context, DataShareValu
     }
 }
 
-static void BuildCommitModifyUriApi10(FileAssetAsyncContext *context, string &uri)
+static void BuildCommitModifyUriApi10(FileAssetAsyncContext* context, string& uri)
 {
     if (context->objectPtr->GetMediaType() == MEDIA_TYPE_IMAGE ||
         context->objectPtr->GetMediaType() == MEDIA_TYPE_VIDEO) {
@@ -440,7 +436,7 @@ static void BuildCommitModifyUriApi10(FileAssetAsyncContext *context, string &ur
     }
 }
 
-static bool CheckDisplayNameInCommitModify(FileAssetAsyncContext *context)
+static bool CheckDisplayNameInCommitModify(FileAssetAsyncContext* context)
 {
     if (context->resultNapiType != ResultNapiType::TYPE_PHOTOACCESS_HELPER) {
         if (context->objectPtr->GetMediaType() != MediaType::MEDIA_TYPE_FILE) {
@@ -458,10 +454,10 @@ static bool CheckDisplayNameInCommitModify(FileAssetAsyncContext *context)
     return true;
 }
 
-static void JSCommitModifyExecute(napi_env env, void *data)
+static void JSCommitModifyExecute(napi_env env, void* data)
 {
-    auto *context = static_cast<FileAssetAsyncContext*>(data);
-   
+    auto* context = static_cast<FileAssetAsyncContext*>(data);
+
     if (!CheckDisplayNameInCommitModify(context)) {
         return;
     }
@@ -478,7 +474,7 @@ static void JSCommitModifyExecute(napi_env env, void *data)
     DataShareValuesBucket valuesBucket;
     BuildCommitModifyValuesBucket(context, valuesBucket);
     predicates.SetWhereClause(MEDIA_DATA_DB_ID + " = ? ");
-    predicates.SetWhereArgs({std::to_string(context->objectPtr->GetId())});
+    predicates.SetWhereArgs({ std::to_string(context->objectPtr->GetId()) });
 
     int32_t changedRows = UserFileClient::Update(updateAssetUri, predicates, valuesBucket);
     if (changedRows < 0) {
@@ -489,17 +485,17 @@ static void JSCommitModifyExecute(napi_env env, void *data)
     }
 }
 
-static void JSCommitModifyCompleteCallback(napi_env env, napi_status status, void *data)
+static void JSCommitModifyCompleteCallback(napi_env env, napi_status status, void* data)
 {
-    FileAssetAsyncContext *context = static_cast<FileAssetAsyncContext*>(data);
+    FileAssetAsyncContext* context = static_cast<FileAssetAsyncContext*>(data);
     CHECK_NULL_PTR_RETURN_VOID(context, "Async context is null");
     unique_ptr<JSAsyncContextOutput> jsContext = make_unique<JSAsyncContextOutput>();
     jsContext->status = false;
 
     if (context->error == ERR_DEFAULT) {
         if (context->changedRows < 0) {
-            MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, context->changedRows,
-                                                         "File asset modification failed");
+            MediaLibraryNapiUtils::CreateNapiErrorObject(
+                env, jsContext->error, context->changedRows, "File asset modification failed");
             napi_get_undefined(env, &jsContext->data);
         } else {
             napi_create_int32(env, context->changedRows, &jsContext->data);
@@ -513,8 +509,8 @@ static void JSCommitModifyCompleteCallback(napi_env env, napi_status status, voi
     }
 
     if (context->work != nullptr) {
-        MediaLibraryNapiUtils::InvokeJSAsyncMethod(env, context->deferred, context->callbackRef,
-                                                   context->work, *jsContext);
+        MediaLibraryNapiUtils::InvokeJSAsyncMethod(
+            env, context->deferred, context->callbackRef, context->work, *jsContext);
     }
     delete context;
 }
@@ -529,11 +525,9 @@ shared_ptr<FileAsset> FileAssetNapi::GetFileAssetInstance() const
     return fileAssetPtr;
 }
 
-static bool IsSpecialKey(const string &key)
+static bool IsSpecialKey(const string& key)
 {
-    static const set<string> SPECIAL_KEY = {
-        PENDING_STATUS
-    };
+    static const set<string> SPECIAL_KEY = { PENDING_STATUS };
 
     if (SPECIAL_KEY.find(key) != SPECIAL_KEY.end()) {
         return true;
@@ -541,7 +535,7 @@ static bool IsSpecialKey(const string &key)
     return false;
 }
 
-static napi_value HandleGettingSpecialKey(napi_env env, const string &key, const shared_ptr<FileAsset> &fileAssetPtr)
+static napi_value HandleGettingSpecialKey(napi_env env, const string& key, const shared_ptr<FileAsset>& fileAssetPtr)
 {
     napi_value jsResult = nullptr;
     if (key == PENDING_STATUS) {
@@ -592,7 +586,7 @@ napi_value FileAssetNapi::UserFileMgrGet(napi_env env, napi_callback_info info)
     return jsResult;
 }
 
-bool FileAssetNapi::HandleParamSet(const string &inputKey, const string &value, ResultNapiType resultNapiType)
+bool FileAssetNapi::HandleParamSet(const string& inputKey, const string& value, ResultNapiType resultNapiType)
 {
     if (resultNapiType == ResultNapiType::TYPE_PHOTOACCESS_HELPER) {
         if (inputKey == MediaColumn::MEDIA_TITLE) {
@@ -655,13 +649,13 @@ napi_value FileAssetNapi::PhotoAccessHelperCommitModify(napi_env env, napi_callb
     asyncContext->objectPtr = asyncContext->objectInfo->fileAssetPtr;
     CHECK_NULL_PTR_RETURN_UNDEFINED(env, asyncContext->objectPtr, ret, "FileAsset is nullptr");
 
-    return MediaLibraryNapiUtils::NapiCreateAsyncWork(env, asyncContext, "PhotoAccessHelperCommitModify",
-        JSCommitModifyExecute, JSCommitModifyCompleteCallback);
+    return MediaLibraryNapiUtils::NapiCreateAsyncWork(
+        env, asyncContext, "PhotoAccessHelperCommitModify", JSCommitModifyExecute, JSCommitModifyCompleteCallback);
 }
 
-static void PhotoAccessHelperFavoriteComplete(napi_env env, napi_status status, void *data)
+static void PhotoAccessHelperFavoriteComplete(napi_env env, napi_status status, void* data)
 {
-    FileAssetAsyncContext *context = static_cast<FileAssetAsyncContext*>(data);
+    FileAssetAsyncContext* context = static_cast<FileAssetAsyncContext*>(data);
     CHECK_NULL_PTR_RETURN_VOID(context, "Async context is null");
     unique_ptr<JSAsyncContextOutput> jsContext = make_unique<JSAsyncContextOutput>();
     jsContext->status = false;
@@ -671,21 +665,21 @@ static void PhotoAccessHelperFavoriteComplete(napi_env env, napi_status status, 
         jsContext->status = true;
         napi_get_undefined(env, &jsContext->error);
     } else {
-        MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, context->changedRows,
-            "Failed to modify favorite state");
+        MediaLibraryNapiUtils::CreateNapiErrorObject(
+            env, jsContext->error, context->changedRows, "Failed to modify favorite state");
         napi_get_undefined(env, &jsContext->data);
     }
 
     if (context->work != nullptr) {
-        MediaLibraryNapiUtils::InvokeJSAsyncMethod(env, context->deferred, context->callbackRef,
-            context->work, *jsContext);
+        MediaLibraryNapiUtils::InvokeJSAsyncMethod(
+            env, context->deferred, context->callbackRef, context->work, *jsContext);
     }
     delete context;
 }
 
-static void PhotoAccessHelperFavoriteExecute(napi_env env, void *data)
+static void PhotoAccessHelperFavoriteExecute(napi_env env, void* data)
 {
-    auto *context = static_cast<FileAssetAsyncContext *>(data);
+    auto* context = static_cast<FileAssetAsyncContext*>(data);
     string uri;
     if (context->objectPtr->GetMediaType() == MEDIA_TYPE_IMAGE ||
         context->objectPtr->GetMediaType() == MEDIA_TYPE_VIDEO) {
@@ -725,8 +719,8 @@ napi_value FileAssetNapi::PhotoAccessHelperFavorite(napi_env env, napi_callback_
     unique_ptr<FileAssetAsyncContext> asyncContext = make_unique<FileAssetAsyncContext>();
     CHECK_NULL_PTR_RETURN_UNDEFINED(env, asyncContext, ret, "asyncContext context is null");
     asyncContext->resultNapiType = ResultNapiType::TYPE_PHOTOACCESS_HELPER;
-    NAPI_ASSERT(
-        env, MediaLibraryNapiUtils::ParseArgsBoolCallBack(env, info, asyncContext, asyncContext->isFavorite) == napi_ok,
+    NAPI_ASSERT(env,
+        MediaLibraryNapiUtils::ParseArgsBoolCallBack(env, info, asyncContext, asyncContext->isFavorite) == napi_ok,
         "Failed to parse js args");
     asyncContext->objectPtr = asyncContext->objectInfo->fileAssetPtr;
     CHECK_NULL_PTR_RETURN_UNDEFINED(env, asyncContext->objectPtr, ret, "FileAsset is nullptr");

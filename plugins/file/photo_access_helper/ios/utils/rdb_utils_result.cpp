@@ -30,7 +30,7 @@ static const std::map<std::string, std::string> PHOTO_COLUMN_MAP = {
     { PhotoColumn::PHOTO_HEIGHT, "pixelHeight" },
     { PhotoColumn::PHOTO_WIDTH, "pixelWidth" },
     { PhotoColumn::MEDIA_IS_FAV, "favorite" },
-    { PhotoColumn::MEDIA_HIDDEN, "hidden"},
+    { PhotoColumn::MEDIA_HIDDEN, "hidden" },
 };
 
 static const std::map<std::string, std::string> PHOTO_SORT_COLUMN_MAP = {
@@ -42,25 +42,25 @@ static const std::map<std::string, std::string> PHOTO_SORT_COLUMN_MAP = {
     { PhotoColumn::PHOTO_WIDTH, "pixelWidth" },
     { PhotoColumn::MEDIA_DATE_TAKEN, "creationDate" },
     { PhotoColumn::MEDIA_IS_FAV, "favorite" },
-    { PhotoColumn::MEDIA_HIDDEN, "hidden"},
+    { PhotoColumn::MEDIA_HIDDEN, "hidden" },
 };
 
 static const std::map<std::string, int> ALBUM_TYPE_MAP = {
     { "0", 1 },
-    { "1024", 2},
+    { "1024", 2 },
 };
 
 static const std::map<std::string, int> ALBUM_SUBTYPE_MAP = {
-    { "1",  2},
-    { "1025", 203},
-    { "1026", 202},
+    { "1", 2 },
+    { "1025", 203 },
+    { "1026", 202 },
 };
 
 static const std::map<std::string, std::string> ALBUM_SORT_COLUMN_MAP = {
     { PhotoAlbumColumns::ALBUM_NAME, "localizedTitle" },
 };
 
-static int ChangeAlbumFieldToIosField(const std::string &value, const std::map<std::string, int> &columnMap)
+static int ChangeAlbumFieldToIosField(const std::string& value, const std::map<std::string, int>& columnMap)
 {
     auto it = columnMap.find(value);
     if (it != columnMap.end()) {
@@ -69,7 +69,7 @@ static int ChangeAlbumFieldToIosField(const std::string &value, const std::map<s
     return 0;
 }
 
-static std::string ChangePhotoFieldToIosField(const std::string &field, const bool isAlbum)
+static std::string ChangePhotoFieldToIosField(const std::string& field, const bool isAlbum)
 {
     if (isAlbum) {
         return "";
@@ -81,8 +81,8 @@ static std::string ChangePhotoFieldToIosField(const std::string &field, const bo
     return "";
 }
 
-static std::string GetPhotoSortFieldToIosField(const std::string &field,
-    const std::map<std::string, std::string> &columnMap)
+static std::string GetPhotoSortFieldToIosField(
+    const std::string& field, const std::map<std::string, std::string>& columnMap)
 {
     auto it = columnMap.find(field);
     if (it != columnMap.end()) {
@@ -91,7 +91,7 @@ static std::string GetPhotoSortFieldToIosField(const std::string &field,
     return "";
 }
 
-static std::string ChangePhotoSortFieldToIosField(const std::string &field, const bool isAlbum)
+static std::string ChangePhotoSortFieldToIosField(const std::string& field, const bool isAlbum)
 {
     if (isAlbum) {
         return GetPhotoSortFieldToIosField(field, ALBUM_SORT_COLUMN_MAP);
@@ -99,20 +99,20 @@ static std::string ChangePhotoSortFieldToIosField(const std::string &field, cons
     return GetPhotoSortFieldToIosField(field, PHOTO_SORT_COLUMN_MAP);
 }
 
-static std::string ChangeDuring(const std::string &duringMs)
+static std::string ChangeDuring(const std::string& duringMs)
 {
     double value = 0;
     value = std::stod(duringMs) / 1000.0;
     return std::to_string(value);
 }
 
-static std::string SurroundWithFunction(const std::string &function, const std::string &separator,
-    const std::vector<std::string> &array, bool isDuration)
+static std::string SurroundWithFunction(
+    const std::string& function, const std::string& separator, const std::vector<std::string>& array, bool isDuration)
 {
     std::string builder(function);
     builder += "{";
     bool isFirst = true;
-    for (const auto &text : array) {
+    for (const auto& text : array) {
         if (!isFirst) {
             builder = builder + " " + separator + " ";
         } else {
@@ -125,7 +125,7 @@ static std::string SurroundWithFunction(const std::string &function, const std::
     return builder;
 }
 
-static bool checkStrEmpty(const std::string &str)
+static bool checkStrEmpty(const std::string& str)
 {
     return str.empty() || std::all_of(str.begin(), str.end(), ::isspace);
 }
@@ -136,14 +136,12 @@ RdbUtilsResult::RdbUtilsResult(const bool isAlbum)
     Initial();
 }
 
-RdbUtilsResult::~RdbUtilsResult()
-{
-}
+RdbUtilsResult::~RdbUtilsResult() {}
 
 /**
  * Restricts the value of the field to be greater than the specified value.
  */
-bool RdbUtilsResult::EqualTo(const std::string &field, const ValueObject &value)
+bool RdbUtilsResult::EqualTo(const std::string& field, const ValueObject& value)
 {
     if (!CheckParameter("equalTo", field)) {
         return false;
@@ -187,7 +185,7 @@ bool RdbUtilsResult::EqualTo(const std::string &field, const ValueObject &value)
     } else {
         whereClause += newField + " == " + str;
     }
-    
+
     return false;
 }
 
@@ -200,7 +198,7 @@ bool RdbUtilsResult::And()
  * Restricts the ascending order of the return list. When there are several orders,
  * the one close to the head has the highest priority.
  */
-bool RdbUtilsResult::OrderByAsc(const std::string &field)
+bool RdbUtilsResult::OrderByAsc(const std::string& field)
 {
     if (!CheckParameter("orderByAsc", field)) {
         return false;
@@ -220,7 +218,7 @@ bool RdbUtilsResult::OrderByAsc(const std::string &field)
  * Restricts the descending order of the return list. When there are several orders,
  * the one close to the head has the highest priority.
  */
-bool RdbUtilsResult::OrderByDesc(const std::string &field)
+bool RdbUtilsResult::OrderByDesc(const std::string& field)
 {
     if (!CheckParameter("orderByDesc", field)) {
         return false;
@@ -257,7 +255,7 @@ bool RdbUtilsResult::Offset(const int offset)
 /**
  * Configures to match the specified field whose data type is String array and values are within a given range.
  */
-bool RdbUtilsResult::In(const std::string &field, const std::vector<std::string> &values)
+bool RdbUtilsResult::In(const std::string& field, const std::vector<std::string>& values)
 {
     bool chekParaFlag = CheckParameter("in", field);
     if (!chekParaFlag) {
@@ -265,7 +263,7 @@ bool RdbUtilsResult::In(const std::string &field, const std::vector<std::string>
     }
 
     std::vector<std::string> valuesStr;
-    for (const auto &text : values) {
+    for (const auto& text : values) {
         if (checkStrEmpty(text)) {
             continue;
         }
@@ -302,8 +300,7 @@ void RdbUtilsResult::Initial()
 /**
  * Check the parameter validity.
  */
-bool RdbUtilsResult::CheckParameter(
-    const std::string &methodName, const std::string &field) const
+bool RdbUtilsResult::CheckParameter(const std::string& methodName, const std::string& field) const
 {
     if (field.empty()) {
         LOGW("%{public}s: string 'field' is empty.", methodName.c_str());
@@ -322,7 +319,7 @@ void RdbUtilsResult::CheckIsNeedAnd()
 }
 
 void RdbUtilsResult::AppendWhereClauseWithInOrNotIn(
-    const std::string &methodName, const std::string &field, const std::vector<std::string> &replaceValues)
+    const std::string& methodName, const std::string& field, const std::vector<std::string>& replaceValues)
 {
     if (field == "duration") {
         whereClause += field + SurroundWithFunction(methodName, ",", replaceValues, true);

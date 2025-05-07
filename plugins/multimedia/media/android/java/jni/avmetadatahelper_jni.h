@@ -114,21 +114,22 @@ class AVMetadataHelperJni final {
 public:
     AVMetadataHelperJni() = delete;
     ~AVMetadataHelperJni() = delete;
-    static bool Register(void *env);
+    static bool Register(void* env);
     // Called by Java
-    static void NativeInit(JNIEnv *env, jobject jobj);
+    static void NativeInit(JNIEnv* env, jobject jobj);
     static jint NativeReadAt(
-        JNIEnv *env, jobject jthiz, jlong key, jlong position, jbyteArray buffer, jint offset, jint size);
+        JNIEnv* env, jobject jthiz, jlong key, jlong position, jbyteArray buffer, jint offset, jint size);
     static void CreateMetadataRetriever(long key);
     static void ReleaseMetadataRetriever(long key);
-    static int32_t SetSource(long key, const std::string &uri, int32_t usage);
+    static int32_t SetSource(long key, const std::string& uri, int32_t usage);
     static int32_t SetSource(long key, int32_t fd, int64_t offset, int64_t size, int32_t usage);
-    static int32_t SetSource(long key, const std::shared_ptr<Media::IMediaDataSource> &dataSrc);
+    static int32_t SetSource(long key, const std::shared_ptr<Media::IMediaDataSource>& dataSrc);
     static std::unordered_map<int32_t, std::string> ResolveMetadata(long key);
     static std::shared_ptr<Media::AVSharedMemory> FetchArtPicture(long key);
     static void Release(long key);
-    static int32_t SetHelperCallback(long key, const std::shared_ptr<Media::HelperCallback> &callback);
-    static void NativeOnStateChanged(JNIEnv *env, jobject jthiz, jlong key, jint state);
+    static int32_t SetHelperCallback(long key, const std::shared_ptr<Media::HelperCallback>& callback);
+    static void NativeOnStateChanged(JNIEnv* env, jobject jthiz, jlong key, jint state);
+
 private:
     static int32_t ConvertAVKeytoMetadataKey(int32_t key);
     static std::map<long, std::shared_ptr<Media::IMediaDataSource>> mediaDataSources_;

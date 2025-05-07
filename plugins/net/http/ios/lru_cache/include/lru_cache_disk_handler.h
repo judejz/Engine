@@ -39,9 +39,9 @@ public:
 
     void SetCapacity(size_t capacity);
 
-    std::unordered_map<std::string, std::string> Get(const std::string &key);
+    std::unordered_map<std::string, std::string> Get(const std::string& key);
 
-    void Put(const std::string &key, const std::unordered_map<std::string, std::string> &value);
+    void Put(const std::string& key, const std::unordered_map<std::string, std::string>& value);
 
 private:
     LRUCache cache_;

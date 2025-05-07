@@ -21,7 +21,7 @@
 using Json = nlohmann::json;
 
 namespace OHOS::Plugin::Request {
-void to_json(Json &json, const Config &config);
-void from_json(const Json &json, Config &config);
+void to_json(Json& json, const Config& config);
+void from_json(const Json& json, Config& config);
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_ANDROID_CONFIG_JSON_H

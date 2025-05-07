@@ -20,12 +20,7 @@
 #include "web_errors.h"
 
 namespace OHOS::Plugin {
-enum class TaskType {
-    NONE,
-    CONFIG_COOKIE,
-    FETCH_COOKIE,
-    CLEAR_ALL_COOKIES
-};
+enum class TaskType { NONE, CONFIG_COOKIE, FETCH_COOKIE, CLEAR_ALL_COOKIES };
 
 struct AsyncWorkCookieData {
     explicit AsyncWorkCookieData(napi_env napiEnv);
@@ -49,6 +44,6 @@ public:
 private:
     int32_t uniqueId_;
 };
-}
+} // namespace OHOS::Plugin
 
 #endif // PLUGIN_WEB_WEBVIEW_WEBVIEW_COOKIE_MANAGER_CALLBACK_H

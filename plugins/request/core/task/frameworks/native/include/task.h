@@ -27,15 +27,15 @@
 namespace OHOS::Plugin::Request {
 class Task : public ITask, public std::enable_shared_from_this<Task> {
 public:
-    explicit Task(const Config &config, std::shared_ptr<ITaskAdp> taskAdp);
+    explicit Task(const Config& config, std::shared_ptr<ITaskAdp> taskAdp);
     ~Task() override;
     int32_t Start() override;
     bool IsStarted() override;
     int32_t Pause() override;
     int32_t Resume() override;
     int32_t Stop() override;
-    int32_t AddListener(const std::string &type, std::shared_ptr<TaskNotifyInterface> listener) override;
-    int32_t RemoveListener(const std::string &type, std::shared_ptr<TaskNotifyInterface> listener) override;
+    int32_t AddListener(const std::string& type, std::shared_ptr<TaskNotifyInterface> listener) override;
+    int32_t RemoveListener(const std::string& type, std::shared_ptr<TaskNotifyInterface> listener) override;
 
 protected:
     std::shared_ptr<ITaskAdp> adapter_ = nullptr;

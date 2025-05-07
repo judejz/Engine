@@ -23,8 +23,7 @@ namespace OHOS::NetStack::Http {
 LRUCacheDiskHandler::LRUCacheDiskHandler(std::string fileName, size_t capacity)
     : diskHandler_(std::move(fileName)),
       capacity_(std::max<size_t>(std::min<size_t>(MAX_DISK_CACHE_SIZE, capacity), MIN_DISK_CACHE_SIZE))
-{
-}
+{}
 
 void LRUCacheDiskHandler::SetCapacity(size_t capacity)
 {
@@ -67,7 +66,7 @@ void LRUCacheDiskHandler::ReadCacheFromJsonFile()
     cache_.ReadCacheFromJsonValue(root);
 }
 
-std::unordered_map<std::string, std::string> LRUCacheDiskHandler::Get(const std::string &key)
+std::unordered_map<std::string, std::string> LRUCacheDiskHandler::Get(const std::string& key)
 {
     auto valueFromMemory = cache_.Get(key);
     if (!valueFromMemory.empty()) {
@@ -82,7 +81,7 @@ std::unordered_map<std::string, std::string> LRUCacheDiskHandler::Get(const std:
     return valueFromDisk;
 }
 
-void LRUCacheDiskHandler::Put(const std::string &key, const std::unordered_map<std::string, std::string> &value)
+void LRUCacheDiskHandler::Put(const std::string& key, const std::unordered_map<std::string, std::string>& value)
 {
     cache_.Put(key, value);
 }

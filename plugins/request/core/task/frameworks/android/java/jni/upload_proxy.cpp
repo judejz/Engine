@@ -29,13 +29,13 @@ namespace OHOS::Plugin::Request {
 static std::string GetCodeMessage(uint32_t code)
 {
     std::vector<std::pair<ExceptionErrorCode, std::string>> codeMap = {
-        {E_OK, "file uploaded successfully"},
-        {E_FILE_PATH, "file path error"},
-        {E_FILE_IO, "failed to get file"},
-        {E_SERVICE_ERROR,  "upload failed"},
+        { E_OK, "file uploaded successfully" },
+        { E_FILE_PATH, "file path error" },
+        { E_FILE_IO, "failed to get file" },
+        { E_SERVICE_ERROR, "upload failed" },
     };
 
-    for (const auto &it : codeMap) {
+    for (const auto& it : codeMap) {
         if (static_cast<uint32_t>(it.first) == code) {
             return it.second;
         }
@@ -43,7 +43,7 @@ static std::string GetCodeMessage(uint32_t code)
     return "unknown";
 }
 
-UploadProxy::UploadProxy(int64_t taskId, const Config &config) : taskId_(taskId), config_(config)
+UploadProxy::UploadProxy(int64_t taskId, const Config& config) : taskId_(taskId), config_(config)
 {
     BuildHeaderData(config_);
     InitTaskInfo(config_, info_);
@@ -90,7 +90,7 @@ void UploadProxy::Exec()
 {
     uint32_t ret = ExecInner();
     REQUEST_HILOGI("ExecInner: %{public}d", ret);
-    auto newState = ret == E_OK ? State::COMPLETED :  State::FAILED;
+    auto newState = ret == E_OK ? State::COMPLETED : State::FAILED;
     if (info_.progress.state != State::STOPPED) {
         ChangeState(newState);
     }
@@ -114,19 +114,19 @@ uint32_t UploadProxy::ExecInner()
     return E_OK;
 }
 
-void UploadProxy::BuildHeaderData(const Config &config)
+void UploadProxy::BuildHeaderData(const Config& config)
 {
     if (config.headers.empty()) {
         REQUEST_HILOGI("no header data for upload");
         return;
     }
     std::vector<std::string> headVec;
-    std::for_each(config.headers.begin(), config.headers.end(),
-        [&headVec](const std::pair<std::string, std::string> &header) {
+    std::for_each(
+        config.headers.begin(), config.headers.end(), [&headVec](const std::pair<std::string, std::string>& header) {
             headVec.emplace_back(header.first + ":" + header.second);
         });
     bool hasContentType = false;
-    for (auto &headerData : headVec) {
+    for (auto& headerData : headVec) {
         if (headerData.find("Content-Type:") != std::string::npos) {
             hasContentType = true;
         }
@@ -134,13 +134,13 @@ void UploadProxy::BuildHeaderData(const Config &config)
     }
 
     if (!hasContentType) {
-        std::string str = config.method == METHOD_PUT ? "Content-Type:application/octet-stream"
-                                                      : "Content-Type:multipart/form-data";
+        std::string str =
+            config.method == METHOD_PUT ? "Content-Type:application/octet-stream" : "Content-Type:multipart/form-data";
         list_ = curl_slist_append(list_, str.c_str());
     }
 }
 
-void UploadProxy::InitTaskInfo(const Config &config, TaskInfo &info)
+void UploadProxy::InitTaskInfo(const Config& config, TaskInfo& info)
 {
     info.version = config.version;
     info.url = config.url;
@@ -182,8 +182,8 @@ void UploadProxy::InitTaskInfo(const Config &config, TaskInfo &info)
         if (file.fd > 0) {
             int64_t fileSize = lseek(file.fd, 0, SEEK_END);
             if (i == config.index && config.begins >= 0 && config.ends >= 0) {
-                REQUEST_HILOGI("partial upload: %{public}u, begins %{public}lld, ends %{public}lld",
-                    config.index, config.begins, config.ends);
+                REQUEST_HILOGI("partial upload: %{public}u, begins %{public}lld, ends %{public}lld", config.index,
+                    config.begins, config.ends);
                 fileSize = config.ends - config.begins + 1;
             }
             info.progress.sizes.emplace_back(fileSize);
@@ -214,7 +214,7 @@ void UploadProxy::ChangeState(State state)
     }
 }
 
-void UploadProxy::Notify(const std::string &type)
+void UploadProxy::Notify(const std::string& type)
 {
     if (callback_ != nullptr) {
         Json infoJson = info_;
@@ -222,14 +222,14 @@ void UploadProxy::Notify(const std::string &type)
     }
 }
 
-void UploadProxy::SetBehaviorOpt(CURL *curl)
+void UploadProxy::SetBehaviorOpt(CURL* curl)
 {
     curl_easy_setopt(curl, CURLOPT_VERBOSE, 1L);
     curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 0L);
     curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
 }
 
-void UploadProxy::SetCallbackOpt(CURL *curl)
+void UploadProxy::SetCallbackOpt(CURL* curl)
 {
     curl_easy_setopt(curl, CURLOPT_HEADERDATA, this);
     curl_easy_setopt(curl, CURLOPT_HEADERFUNCTION, HeaderCallback);
@@ -237,17 +237,17 @@ void UploadProxy::SetCallbackOpt(CURL *curl)
     curl_easy_setopt(curl, CURLOPT_XFERINFODATA, this);
 }
 
-void UploadProxy::SetNetworkOpt(CURL *curl, const std::string &url)
+void UploadProxy::SetNetworkOpt(CURL* curl, const std::string& url)
 {
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
 }
 
-void UploadProxy::SetConnectionOpt(CURL *curl)
+void UploadProxy::SetConnectionOpt(CURL* curl)
 {
     curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 30L);
 }
 
-void UploadProxy::SetSslOpt(CURL *curl, const std::string &url)
+void UploadProxy::SetSslOpt(CURL* curl, const std::string& url)
 {
     if (url.compare("https") != 0) {
         REQUEST_HILOGI("it is http upload");
@@ -262,7 +262,7 @@ void UploadProxy::SetSslOpt(CURL *curl, const std::string &url)
     curl_easy_setopt(curl, CURLOPT_CAINFO, HTTP_DEFAULT_CA_PATH);
 }
 
-void UploadProxy::SetCurlOpt(CURL *curl, const Config &config)
+void UploadProxy::SetCurlOpt(CURL* curl, const Config& config)
 {
     if (list_ != nullptr) {
         curl_easy_setopt(curl, CURLOPT_HTTPHEADER, list_);
@@ -274,9 +274,9 @@ void UploadProxy::SetCurlOpt(CURL *curl, const Config &config)
     SetCallbackOpt(curl);
 }
 
-void UploadProxy::SetMimePost(CURL *curl, curl_mime *mime, const FileSpec &file, int64_t fileSize)
+void UploadProxy::SetMimePost(CURL* curl, curl_mime* mime, const FileSpec& file, int64_t fileSize)
 {
-    curl_mimepart *part = curl_mime_addpart(mime);
+    curl_mimepart* part = curl_mime_addpart(mime);
     if (!config_.forms.empty()) {
         REQUEST_HILOGI("the size of config_.forms: %{public}zu", config_.forms.size());
         curl_mime_name(part, config_.forms[0].name.c_str());
@@ -291,7 +291,7 @@ void UploadProxy::SetMimePost(CURL *curl, curl_mime *mime, const FileSpec &file,
     curl_easy_setopt(curl, CURLOPT_MIMEPOST, mime);
 }
 
-void UploadProxy::SetHttpPut(CURL *curl, const FileSpec &file, int64_t fileSize)
+void UploadProxy::SetHttpPut(CURL* curl, const FileSpec& file, int64_t fileSize)
 {
     curl_easy_setopt(curl, CURLOPT_UPLOAD, 1);
     curl_easy_setopt(curl, CURLOPT_READFUNCTION, ReadCallback);
@@ -299,14 +299,14 @@ void UploadProxy::SetHttpPut(CURL *curl, const FileSpec &file, int64_t fileSize)
     curl_easy_setopt(curl, CURLOPT_INFILESIZE, fileSize);
 }
 
-int32_t UploadProxy::UploadOneFile(uint32_t index, const FileSpec &file)
+int32_t UploadProxy::UploadOneFile(uint32_t index, const FileSpec& file)
 {
     int32_t errorCode = ExceptionErrorCode::E_OK;
     std::lock_guard<std::mutex> guard(curlMutex_);
 
-    CURLM *curlMulti = curl_multi_init();
-    CURL *curl = curl_easy_init();
-    curl_mime *mime = nullptr;
+    CURLM* curlMulti = curl_multi_init();
+    CURL* curl = curl_easy_init();
+    curl_mime* mime = nullptr;
     do {
         if (curlMulti == nullptr || curl == nullptr) {
             errorCode = ExceptionErrorCode::E_SERVICE_ERROR;
@@ -341,10 +341,10 @@ int32_t UploadProxy::UploadOneFile(uint32_t index, const FileSpec &file)
     return errorCode;
 }
 
-int32_t UploadProxy::CheckUploadStatus(CURLM *curlMulti)
+int32_t UploadProxy::CheckUploadStatus(CURLM* curlMulti)
 {
     int msgsLeft = 0;
-    CURLMsg *msg = curl_multi_info_read(curlMulti, &msgsLeft);
+    CURLMsg* msg = curl_multi_info_read(curlMulti, &msgsLeft);
     while (msg != nullptr) {
         std::lock_guard<std::mutex> guard(responseMutex_);
         if (msg->msg != CURLMSG_DONE) {
@@ -371,7 +371,7 @@ int32_t UploadProxy::CheckUploadStatus(CURLM *curlMulti)
     return E_OK;
 }
 
-void UploadProxy::ClearCurlResource(CURLM *curlMulti, CURL *curl, curl_mime *mime)
+void UploadProxy::ClearCurlResource(CURLM* curlMulti, CURL* curl, curl_mime* mime)
 {
     if (mime != nullptr) {
         curl_mime_free(mime);
@@ -390,8 +390,8 @@ void UploadProxy::ClearCurlResource(CURLM *curlMulti, CURL *curl, curl_mime *mim
     }
 }
 
-int32_t UploadProxy::ProgressCallback(void *client, curl_off_t dltotal, curl_off_t dlnow,
-    curl_off_t ultotal, curl_off_t ulnow)
+int32_t UploadProxy::ProgressCallback(
+    void* client, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal, curl_off_t ulnow)
 {
     auto thiz = static_cast<UploadProxy*>(client);
     if (thiz == nullptr) {
@@ -410,7 +410,7 @@ int32_t UploadProxy::ProgressCallback(void *client, curl_off_t dltotal, curl_off
     return 0;
 }
 
-void UploadProxy::SplitHttpMessage(const std::string &header)
+void UploadProxy::SplitHttpMessage(const std::string& header)
 {
     std::string lineEndFlag = HTTP_LINE_SEPARATOR;
     auto temp = header.substr(header.find(lineEndFlag) + lineEndFlag.size());
@@ -426,9 +426,9 @@ void UploadProxy::SplitHttpMessage(const std::string &header)
     }
 }
 
-size_t UploadProxy::HeaderCallback(char *buffer, size_t size, size_t nitems, void *userdata)
+size_t UploadProxy::HeaderCallback(char* buffer, size_t size, size_t nitems, void* userdata)
 {
-    auto *thiz = static_cast<UploadProxy *>(userdata);
+    auto* thiz = static_cast<UploadProxy*>(userdata);
     if (thiz == nullptr || thiz->isAbort_) {
         return CURLE_WRITE_ERROR;
     }
@@ -444,7 +444,7 @@ size_t UploadProxy::HeaderCallback(char *buffer, size_t size, size_t nitems, voi
     return size * nitems;
 }
 
-size_t UploadProxy::ReadCallback(char *buffer, size_t size, size_t nitems, void *arg)
+size_t UploadProxy::ReadCallback(char* buffer, size_t size, size_t nitems, void* arg)
 {
     auto thiz = static_cast<UploadProxy*>(arg);
     if (thiz == nullptr || thiz->isAbort_) {

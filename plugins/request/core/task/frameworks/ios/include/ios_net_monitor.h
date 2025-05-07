@@ -34,8 +34,8 @@ class IosNetMonitor final {
 public:
     static IosNetMonitor* SharedInstance();
     ~IosNetMonitor();
-    void AddObserver(IosNetMonitorObserver *observer);
-    void RemoveObserver(IosNetMonitorObserver *observer);
+    void AddObserver(IosNetMonitorObserver* observer);
+    void RemoveObserver(IosNetMonitorObserver* observer);
     void StartMonitoring();
 
 private:

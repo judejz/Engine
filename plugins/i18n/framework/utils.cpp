@@ -25,7 +25,7 @@ namespace OHOS {
 namespace Global {
 namespace I18n {
 using namespace std;
-void Split(const string &src, const string &sep, vector<string> &dest)
+void Split(const string& src, const string& sep, vector<string>& dest)
 {
     if (src == "") {
         return;
@@ -42,7 +42,7 @@ void Split(const string &src, const string &sep, vector<string> &dest)
     }
 }
 
-int32_t ConvertString2Int(const string &numberStr, int32_t& status)
+int32_t ConvertString2Int(const string& numberStr, int32_t& status)
 {
     if (numberStr.empty()) {
         status = -1;
@@ -50,7 +50,7 @@ int32_t ConvertString2Int(const string &numberStr, int32_t& status)
     }
     try {
         return std::stoi(numberStr);
-    } catch(const std::invalid_argument& except) {
+    } catch (const std::invalid_argument& except) {
         status = -1;
         return -1;
     } catch (const std::out_of_range& except) {
@@ -66,14 +66,14 @@ void GetAllValidLocalesTag(std::unordered_set<std::string>& allValidLocalesLangu
         return;
     }
     int32_t validCount = 1;
-    const icu::Locale *validLocales = icu::Locale::getAvailableLocales(validCount);
+    const icu::Locale* validLocales = icu::Locale::getAvailableLocales(validCount);
     for (int i = 0; i < validCount; i++) {
         allValidLocalesLanguageTag.insert(validLocales[i].getLanguage());
     }
     init = true;
 }
 
-bool IsValidLocaleTag(icu::Locale &locale)
+bool IsValidLocaleTag(icu::Locale& locale)
 {
     static std::unordered_set<std::string> allValidLocalesLanguageTag;
     GetAllValidLocalesTag(allValidLocalesLanguageTag);

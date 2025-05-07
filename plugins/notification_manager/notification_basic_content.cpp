@@ -18,10 +18,9 @@
 
 namespace OHOS {
 namespace Notification {
-NotificationBasicContent::~NotificationBasicContent()
-{}
+NotificationBasicContent::~NotificationBasicContent() {}
 
-void NotificationBasicContent::SetText(const std::string &text)
+void NotificationBasicContent::SetText(const std::string& text)
 {
     text_ = text;
 }
@@ -31,7 +30,7 @@ std::string NotificationBasicContent::GetText() const
     return text_;
 }
 
-void NotificationBasicContent::SetTitle(const std::string &title)
+void NotificationBasicContent::SetTitle(const std::string& title)
 {
     title_ = title;
 }
@@ -40,11 +39,11 @@ std::string NotificationBasicContent::GetTitle() const
 {
     return title_;
 }
-bool NotificationBasicContent::ToJson(nlohmann::json &jsonObject) const
+bool NotificationBasicContent::ToJson(nlohmann::json& jsonObject) const
 {
     jsonObject["text"] = GetText();
     jsonObject["title"] = GetTitle();
     return true;
 }
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS

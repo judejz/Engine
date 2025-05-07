@@ -32,7 +32,7 @@ public:
      *
      * @param text Indicates the text to be included.
      */
-    virtual void SetText(const std::string &text);
+    virtual void SetText(const std::string& text);
 
     /**
      * @brief Obtains the text of a notification specified by calling setText(std::string).
@@ -46,7 +46,7 @@ public:
      *
      * @param title Indicates the title of the notification.
      */
-    virtual void SetTitle(const std::string &title);
+    virtual void SetTitle(const std::string& title);
 
     /**
      * @brief Obtains the title of a notification specified by calling the setTitle(std::string) method.
@@ -70,7 +70,7 @@ protected:
     std::string text_ {};
     std::string title_ {};
 };
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_BASIC_CONTENT_H
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_BASIC_CONTENT_H

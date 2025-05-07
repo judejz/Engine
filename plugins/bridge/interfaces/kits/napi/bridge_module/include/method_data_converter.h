@@ -27,7 +27,7 @@ public:
 
     static CodecableValue ConvertToCodecableValue(napi_env env, napi_value value);
     static CodecableValue ConvertToCodecableValue(napi_env env, const size_t& argc, const napi_value* argv);
-    
+
     static napi_value ConvertToNapiValue(napi_env env, const CodecableValue& value);
     static void ConvertToNapiValues(napi_env env, const CodecableValue& value, size_t& argc, napi_value* argv);
 

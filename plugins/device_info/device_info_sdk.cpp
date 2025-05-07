@@ -32,19 +32,19 @@ std::unique_ptr<DeviceInfo> SdkVersionInfo::Create()
 
 void SdkVersionInfo::Init(void)
 {
-    fullName_ = const_cast<char *>(GetParameter("const.ohos.fullname", "default-0.0.0.0"));
+    fullName_ = const_cast<char*>(GetParameter("const.ohos.fullname", "default-0.0.0.0"));
     if (fullName_ == NULL) {
         LOGE("Invalid full name.");
         return;
     }
-    const char *tmp = strstr(fullName_, "-");
+    const char* tmp = strstr(fullName_, "-");
     if (tmp == NULL) {
         LOGE("Invalid full name %s.", fullName_);
         return;
     }
-    tmp++;  // skip "-"
+    tmp++; // skip "-"
     int ret = sscanf_s(tmp, "%d.%d.%d.%d", &majorVersion, &seniorVersion, &featureVersion, &buildVersion);
-    if (ret != 4) {  // must 4 parameter
+    if (ret != 4) { // must 4 parameter
         LOGE("Failed to get sdk version from full name %s.", fullName_);
         fullName_ = nullptr;
     }
@@ -66,7 +66,7 @@ void SdkVersionInfo::Init(void)
     return;
 }
 
-const char *SdkVersionInfo::GetParameter(const char *key, const char *def)
+const char* SdkVersionInfo::GetParameter(const char* key, const char* def)
 {
     size_t len = sizeof(g_paramDefCfgNodes) / sizeof(g_paramDefCfgNodes[0]);
     for (size_t i = 0; i < len; i++) {
@@ -105,7 +105,7 @@ int SdkVersionInfo::GetBuildVersion(void)
 int SdkVersionInfo::GetSdkApiVersion(void)
 {
     if (sdkApiVersion == -1) {
-        const char *version = GetParameter("const.ohos.apiversion", "-1");
+        const char* version = GetParameter("const.ohos.apiversion", "-1");
         sdkApiVersion = atoi(version);
     }
     return sdkApiVersion;
@@ -165,13 +165,13 @@ const std::string SdkVersionInfo::GetBuildTime(void)
 int SdkVersionInfo::GetFirstApiVersion(void)
 {
     if (firstApiVersion == -1) {
-        const char *version = GetParameter("const.product.firstapiversion", "-1");
+        const char* version = GetParameter("const.product.firstapiversion", "-1");
         firstApiVersion = atoi(version);
     }
     return firstApiVersion;
 }
 
-const std::string SdkVersionInfo::GetDeviceInfo(int id, const std::string &defValue)
+const std::string SdkVersionInfo::GetDeviceInfo(int id, const std::string& defValue)
 {
     auto itFunc = memberStringFuncMap_.find(id);
     if (itFunc != memberStringFuncMap_.end()) {

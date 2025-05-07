@@ -20,13 +20,12 @@ namespace OHOS::Plugin::Request {
 const std::string JSON_NAME = "name";
 const std::string JSON_VALUE = "value";
 
-void to_json(Json &json, const FormItem &formItem)
+void to_json(Json& json, const FormItem& formItem)
 {
-    json = Json({{JSON_NAME, formItem.name},
-                {JSON_VALUE, formItem.value}});
+    json = Json({ { JSON_NAME, formItem.name }, { JSON_VALUE, formItem.value } });
 }
 
-void from_json(const Json &json, FormItem &formItem)
+void from_json(const Json& json, FormItem& formItem)
 {
     if (json.find(JSON_NAME) != json.end() && json[JSON_NAME].is_string()) {
         json.at(JSON_NAME).get_to(formItem.name);

@@ -28,36 +28,31 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-static std::set<UCharDirection> RTLDirectionSet = {
-    U_RIGHT_TO_LEFT,
-    U_RIGHT_TO_LEFT_ARABIC,
-    U_RIGHT_TO_LEFT_EMBEDDING,
-    U_RIGHT_TO_LEFT_OVERRIDE,
-    U_RIGHT_TO_LEFT_ISOLATE
-};
+static std::set<UCharDirection> RTLDirectionSet = { U_RIGHT_TO_LEFT, U_RIGHT_TO_LEFT_ARABIC, U_RIGHT_TO_LEFT_EMBEDDING,
+    U_RIGHT_TO_LEFT_OVERRIDE, U_RIGHT_TO_LEFT_ISOLATE };
 
-bool IsDigit(const std::string &character)
+bool IsDigit(const std::string& character)
 {
     icu::UnicodeString unicodeString(character.c_str());
     UChar32 char32 = unicodeString.char32At(0);
     return u_isdigit(char32);
 }
 
-bool IsSpaceChar(const std::string &character)
+bool IsSpaceChar(const std::string& character)
 {
     icu::UnicodeString unicodeString(character.c_str());
     UChar32 char32 = unicodeString.char32At(0);
     return u_isJavaSpaceChar(char32);
 }
 
-bool IsWhiteSpace(const std::string &character)
+bool IsWhiteSpace(const std::string& character)
 {
     icu::UnicodeString unicodeString(character.c_str());
     UChar32 char32 = unicodeString.char32At(0);
     return u_isWhitespace(char32);
 }
 
-bool IsRTLCharacter(const std::string &character)
+bool IsRTLCharacter(const std::string& character)
 {
     icu::UnicodeString unicodeString(character.c_str());
     UChar32 char32 = unicodeString.char32At(0);
@@ -68,28 +63,28 @@ bool IsRTLCharacter(const std::string &character)
     return false;
 }
 
-bool IsIdeoGraphic(const std::string &character)
+bool IsIdeoGraphic(const std::string& character)
 {
     icu::UnicodeString unicodeString(character.c_str());
     UChar32 char32 = unicodeString.char32At(0);
     return u_hasBinaryProperty(char32, UCHAR_IDEOGRAPHIC);
 }
 
-bool IsLetter(const std::string &character)
+bool IsLetter(const std::string& character)
 {
     icu::UnicodeString unicodeString(character.c_str());
     UChar32 char32 = unicodeString.char32At(0);
     return isalpha(char32);
 }
 
-bool IsLowerCase(const std::string &character)
+bool IsLowerCase(const std::string& character)
 {
     icu::UnicodeString unicodeString(character.c_str());
     UChar32 char32 = unicodeString.char32At(0);
     return u_islower(char32);
 }
 
-bool IsUpperCase(const std::string &character)
+bool IsUpperCase(const std::string& character)
 {
     icu::UnicodeString unicodeString(character.c_str());
     UChar32 char32 = unicodeString.char32At(0);
@@ -131,7 +126,7 @@ std::map<UCharCategory, std::string> categoryMap = {
     { U_CHAR_CATEGORY_COUNT, "U_CHAR_CATEGORY_COUNT" },
 };
 
-std::string GetType(const std::string &character)
+std::string GetType(const std::string& character)
 {
     icu::UnicodeString unicodeString(character.c_str());
     UChar32 char32 = unicodeString.char32At(0);

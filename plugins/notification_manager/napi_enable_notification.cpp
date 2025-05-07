@@ -22,12 +22,12 @@ namespace NotificationNapi {
 const int IS_NOTIFICATION_ENABLE_MAX_PARA = 1;
 const int REQUEST_ENABLE_NOTIFICATION_MAX_PARA = 2;
 
-napi_value ParseParameters(const napi_env &env, const napi_callback_info &info, IsEnableParams &params)
+napi_value ParseParameters(const napi_env& env, const napi_callback_info& info, IsEnableParams& params)
 {
     LOGD("enter");
 
     size_t argc = IS_NOTIFICATION_ENABLE_MAX_PARA;
-    napi_value argv[IS_NOTIFICATION_ENABLE_MAX_PARA] = {nullptr};
+    napi_value argv[IS_NOTIFICATION_ENABLE_MAX_PARA] = { nullptr };
     napi_value thisVar = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, NULL));
 
@@ -47,14 +47,14 @@ napi_value ParseParameters(const napi_env &env, const napi_callback_info &info, 
     return Common::NapiGetNull(env);
 }
 
-void AsyncCompleteCallbackNapiIsNotificationEnabled(napi_env env, void *data)
+void AsyncCompleteCallbackNapiIsNotificationEnabled(napi_env env, void* data)
 {
     LOGD("enter");
     if (!data) {
         LOGE("Invalid async callback data");
         return;
     }
-    AsyncCallbackInfoIsEnable *asynccallbackinfo = static_cast<AsyncCallbackInfoIsEnable *>(data);
+    AsyncCallbackInfoIsEnable* asynccallbackinfo = static_cast<AsyncCallbackInfoIsEnable*>(data);
     if (asynccallbackinfo) {
         napi_value result = nullptr;
         napi_get_boolean(env, asynccallbackinfo->allowed, &result);
@@ -78,21 +78,20 @@ __attribute__((no_sanitize("cfi"))) napi_value NapiIsNotificationEnabled(napi_en
         return Common::NapiGetUndefined(env);
     }
 
-    AsyncCallbackInfoIsEnable *asynccallbackinfo =
-        new (std::nothrow) AsyncCallbackInfoIsEnable {.env = env, .asyncWork = nullptr, .params = params};
+    AsyncCallbackInfoIsEnable* asynccallbackinfo =
+        new (std::nothrow) AsyncCallbackInfoIsEnable { .env = env, .asyncWork = nullptr, .params = params };
     if (!asynccallbackinfo) {
         LOGD("Asynccallbackinfo is nullptr.");
         return Common::JSParaError(env, params.callback);
     }
     napi_value promise = nullptr;
     Common::PaddingCallbackPromiseInfo(env, params.callback, asynccallbackinfo->info, promise);
-    NotificationHelper::IsAllowedNotifySelf(static_cast<void*>(asynccallbackinfo),
-        [](void* data, int32_t code, bool isEnable) {
+    NotificationHelper::IsAllowedNotifySelf(static_cast<void*>(asynccallbackinfo), [](void* data, int32_t code,
+                                                                                       bool isEnable) {
         auto* asynccallbackinfo = static_cast<AsyncCallbackInfoIsEnable*>(data);
         asynccallbackinfo->info.errorCode = code;
         asynccallbackinfo->allowed = isEnable;
-        AsyncCompleteCallbackNapiIsNotificationEnabled(
-            asynccallbackinfo->env, static_cast<void*>(asynccallbackinfo));
+        AsyncCompleteCallbackNapiIsNotificationEnabled(asynccallbackinfo->env, static_cast<void*>(asynccallbackinfo));
     });
 
     bool isCallback = asynccallbackinfo->info.isCallback;
@@ -103,7 +102,7 @@ __attribute__((no_sanitize("cfi"))) napi_value NapiIsNotificationEnabled(napi_en
     }
 }
 
-void NapiAsyncCompleteCallbackRequestEnableNotification(napi_env env, void *data)
+void NapiAsyncCompleteCallbackRequestEnableNotification(napi_env env, void* data)
 {
     LOGD("enter");
     if (data == nullptr) {
@@ -128,8 +127,8 @@ napi_value NapiRequestEnableNotification(napi_env env, napi_callback_info info)
         return Common::NapiGetUndefined(env);
     }
 
-    AsyncCallbackInfoIsEnable *asynccallbackinfo = new (std::nothrow) AsyncCallbackInfoIsEnable {
-            .env = env, .params = params, .newInterface = true};
+    AsyncCallbackInfoIsEnable* asynccallbackinfo =
+        new (std::nothrow) AsyncCallbackInfoIsEnable { .env = env, .params = params, .newInterface = true };
     if (!asynccallbackinfo) {
         return Common::JSParaError(env, params.callback);
     }
@@ -151,12 +150,12 @@ napi_value NapiRequestEnableNotification(napi_env env, napi_callback_info info)
     }
 }
 
-napi_value ParseRequestEnableParameters(const napi_env &env, const napi_callback_info &info, IsEnableParams &params)
+napi_value ParseRequestEnableParameters(const napi_env& env, const napi_callback_info& info, IsEnableParams& params)
 {
     LOGD("enter");
 
     size_t argc = REQUEST_ENABLE_NOTIFICATION_MAX_PARA;
-    napi_value argv[REQUEST_ENABLE_NOTIFICATION_MAX_PARA] = {nullptr};
+    napi_value argv[REQUEST_ENABLE_NOTIFICATION_MAX_PARA] = { nullptr };
     napi_value thisVar = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, NULL));
 
@@ -195,5 +194,5 @@ napi_value ParseRequestEnableParameters(const napi_env &env, const napi_callback
 
     return Common::NapiGetNull(env);
 }
-}  // namespace NotificationNapi
-}  // namespace OHOS
+} // namespace NotificationNapi
+} // namespace OHOS

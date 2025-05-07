@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef OHOS_IPC_MESSAGE_PARCEL_H
 #define OHOS_IPC_MESSAGE_PARCEL_H
 #include <string>
@@ -25,10 +24,22 @@ class MessageParcel : public Parcel {
 public:
     MessageParcel();
     ~MessageParcel();
-    bool WriteFileDescriptor(int fd) { return false; }
-    int  ReadFileDescriptor() { return 0; }
-    size_t GetRawDataCapacity() const { return 0; }
-    bool Append(MessageParcel &data) { return false; }
+    bool WriteFileDescriptor(int fd)
+    {
+        return false;
+    }
+    int ReadFileDescriptor()
+    {
+        return 0;
+    }
+    size_t GetRawDataCapacity() const
+    {
+        return 0;
+    }
+    bool Append(MessageParcel& data)
+    {
+        return false;
+    }
 };
 } // namespace OHOS
 #endif // OHOS_IPC_MESSAGE_PARCEL_H

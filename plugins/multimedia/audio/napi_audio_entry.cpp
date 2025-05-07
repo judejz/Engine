@@ -50,15 +50,13 @@ static napi_value Init(napi_env env, napi_value exports)
     return exports;
 }
 
-static napi_module g_module = {
-    .nm_version = 1,
+static napi_module g_module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "multimedia.audio",
-    .nm_priv = ((void *)0),
-    .reserved = {0}
-};
+    .nm_priv = ((void*)0),
+    .reserved = { 0 } };
 
 #ifdef ANDROID_PLATFORM
 static void AudioJniRegister()

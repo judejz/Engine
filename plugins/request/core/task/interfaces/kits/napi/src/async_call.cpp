@@ -19,8 +19,9 @@
 #include "napi_utils.h"
 
 namespace OHOS::Plugin::Request {
-AsyncCall::AsyncCall(napi_env env, napi_callback_info info, std::shared_ptr<Context> context,
-    const std::string &type, size_t pos) : env_(env)
+AsyncCall::AsyncCall(
+    napi_env env, napi_callback_info info, std::shared_ptr<Context> context, const std::string& type, size_t pos)
+    : env_(env)
 {
     context_ = new AsyncContext();
     size_t argc = NapiUtils::MAX_ARGC;
@@ -101,17 +102,17 @@ napi_value AsyncCall::SyncCall(napi_env env, AsyncCall::Context::ExecAction exec
     return promise;
 }
 
-void AsyncCall::OnExecute(napi_env env, void *data)
+void AsyncCall::OnExecute(napi_env env, void* data)
 {
     REQUEST_HILOGI("run the async runnable");
-    AsyncContext *context = reinterpret_cast<AsyncContext *>(data);
+    AsyncContext* context = reinterpret_cast<AsyncContext*>(data);
     context->ctx->Exec();
 }
 
-void AsyncCall::OnComplete(napi_env env, napi_status status, void *data)
+void AsyncCall::OnComplete(napi_env env, napi_status status, void* data)
 {
     REQUEST_HILOGI("run the js callback function");
-    AsyncContext *context = reinterpret_cast<AsyncContext *>(data);
+    AsyncContext* context = reinterpret_cast<AsyncContext*>(data);
     napi_value output = nullptr;
     napi_status runStatus = (*context->ctx)(env, &output);
     napi_value result[ARG_BUTT] = { 0 };
@@ -123,8 +124,8 @@ void AsyncCall::OnComplete(napi_env env, napi_status status, void *data)
             napi_get_undefined(env, &result[ARG_DATA]);
         }
     } else {
-        result[ARG_ERROR] = NapiUtils::CreateBusinessError(env,
-            static_cast<ExceptionErrorCode>(context->ctx->retCode), "service failed");
+        result[ARG_ERROR] = NapiUtils::CreateBusinessError(
+            env, static_cast<ExceptionErrorCode>(context->ctx->retCode), "service failed");
         napi_get_undefined(env, &result[ARG_DATA]);
     }
     if (context->defer != nullptr) {
@@ -143,7 +144,7 @@ void AsyncCall::OnComplete(napi_env env, napi_status status, void *data)
     DeleteContext(env, context);
 }
 
-void AsyncCall::DeleteContext(napi_env env, AsyncContext *context)
+void AsyncCall::DeleteContext(napi_env env, AsyncContext* context)
 {
     if (env != nullptr) {
         napi_delete_reference(env, context->callback);
@@ -153,7 +154,7 @@ void AsyncCall::DeleteContext(napi_env env, AsyncContext *context)
     delete context;
 }
 
-void AsyncCall::GetOffCallbackParameter(napi_env env, const std::string &type, napi_value (&result)[ARG_BUTT])
+void AsyncCall::GetOffCallbackParameter(napi_env env, const std::string& type, napi_value (&result)[ARG_BUTT])
 {
     REQUEST_HILOGI("type:%{public}s", type.c_str());
     if (type == EVENT_PROGRESS || type == EVENT_FAIL) {

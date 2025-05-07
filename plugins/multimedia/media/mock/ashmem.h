@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
- /**
+/**
  * @file ashmem.h
  *
  * @brief Provides the <b>Ashmem</b> class implemented in c_utils to operate the
@@ -40,7 +40,7 @@ class Ashmem;
 using c_void = void;
 const c_void* AsVoidPtr(const char* inPtr);
 const char* AsCharPtr(const c_void* inPtr);
-std::shared_ptr<Ashmem> CreateAshmemStd(const char *name, int32_t size);
+std::shared_ptr<Ashmem> CreateAshmemStd(const char* name, int32_t size);
 #endif
 
 /**
@@ -52,9 +52,12 @@ std::shared_ptr<Ashmem> CreateAshmemStd(const char *name, int32_t size);
  * @return Returns the file descriptor of the <b>Ashmem</b> region.
  */
 #ifndef PLATFORM_IOS
-int AshmemCreate(const char *name, size_t size);
+int AshmemCreate(const char* name, size_t size);
 #else
-int AshmemCreate(const char *name, size_t size) { return 0; }
+int AshmemCreate(const char* name, size_t size)
+{
+    return 0;
+}
 #endif
 
 /**
@@ -68,7 +71,10 @@ int AshmemCreate(const char *name, size_t size) { return 0; }
 #ifndef PLATFORM_IOS
 int AshmemSetProt(int fd, int prot);
 #else
-int AshmemSetProt(int fd, int prot) { return 0; }
+int AshmemSetProt(int fd, int prot)
+{
+    return 0;
+}
 #endif
 
 /**
@@ -80,7 +86,10 @@ int AshmemSetProt(int fd, int prot) { return 0; }
 #ifndef PLATFORM_IOS
 int AshmemGetSize(int fd);
 #else
-int AshmemGetSize(int fd) { return 0; }
+int AshmemGetSize(int fd)
+{
+    return 0;
+}
 #endif
 
 /**
@@ -102,14 +111,14 @@ public:
      * descriptor will be held by the created <b>Ashmem</b> region.
      *
      * @param name Indicates the pointer to the name that will be
-	 * copied and assigned to the <b>Ashmem</b> region in the kernel.
+     * copied and assigned to the <b>Ashmem</b> region in the kernel.
      * @param size Indicates the size of the <b>Ashmem</b> region.
      * @return Returns the created <b>Ashmem</b> region referenced by a
      * smart pointer.
      * @note Before writing/reading data in the region, use `MapAshmem()`.
      *
      */
-    static sptr<Ashmem> CreateAshmem(const char *name, int32_t size);
+    static sptr<Ashmem> CreateAshmem(const char* name, int32_t size);
 
     /**
      * @brief Construct a new Ashmem object.
@@ -153,22 +162,22 @@ public:
      */
     int32_t GetAshmemSize() const;
 
-    #ifdef UTILS_CXX_RUST
+#ifdef UTILS_CXX_RUST
     void CloseAshmem() const;
     bool MapAshmem(int mapType) const;
     bool MapReadAndWriteAshmem() const;
     bool MapReadOnlyAshmem() const;
     void UnmapAshmem() const;
-    bool WriteToAshmem(const void *data, int32_t size, int32_t offset) const;
-    const void *ReadFromAshmem(int32_t size, int32_t offset) const;
-    #else
+    bool WriteToAshmem(const void* data, int32_t size, int32_t offset) const;
+    const void* ReadFromAshmem(int32_t size, int32_t offset) const;
+#else
     /**
      * @brief Closes this <b>Ashmem</b> region (through the file descriptor).
      *
      * All inner parameters will be cleared.
      *
      * @note An <b>Ashmem</b> region will be unmapped by `UnmapAshmem()`
-	 * before being closed.
+     * before being closed.
      */
     void CloseAshmem();
 
@@ -215,13 +224,13 @@ public:
      * @param data Indicates the pointer to the data to write.
      * @param size Indicates the size of the data to write, in bytes.
      * @param offset Indicates the offset from the start position of the
-	 * <b>Ashmem</b> region.
+     * <b>Ashmem</b> region.
      * @return Returns <b>True</b> if the operation is successful; returns
      * <b>False</b> if overflow occurs or the protection flag is illegal.
      * @note This operation requires the write permission on both the
      * <b>Ashmem</b> region in the kernel and the mapped region in user space.
      */
-    bool WriteToAshmem(const void *data, int32_t size, int32_t offset);
+    bool WriteToAshmem(const void* data, int32_t size, int32_t offset);
 
     /**
      * @brief Reads data from the `offset` position of this <b>Ashmem</b> region.
@@ -230,26 +239,26 @@ public:
      *
      * @param size Indicates the size of the data to read, in bytes.
      * @param offset Indicates the offset from the start position of
-	 * the <b>Ashmem</b> region.
+     * the <b>Ashmem</b> region.
      * @return Returns the void-type pointer to the data. `nullptr` is returned
      * if overflow occurs or the protection flag is illegal.
      * @note This operation requires the read permission on both the
      * <b>Ashmem</b> region in the kernel and the mapped region in user space.
      */
-    const void *ReadFromAshmem(int32_t size, int32_t offset);
-    #endif
+    const void* ReadFromAshmem(int32_t size, int32_t offset);
+#endif
 private:
-    #ifdef UTILS_CXX_RUST
-    mutable int memoryFd_; // File descriptor of the Ashmem region.
+#ifdef UTILS_CXX_RUST
+    mutable int memoryFd_;       // File descriptor of the Ashmem region.
     mutable int32_t memorySize_; // Size of the Ashmem region.
-    mutable int flag_; // Protection flag of the Ashmem region in user space.
-    mutable void *startAddr_; // Start address of the Ashmem region.
-    #else
-    int memoryFd_; // File descriptor of the Ashmem region.
+    mutable int flag_;           // Protection flag of the Ashmem region in user space.
+    mutable void* startAddr_;    // Start address of the Ashmem region.
+#else
+    int memoryFd_;       // File descriptor of the Ashmem region.
     int32_t memorySize_; // Size of the Ashmem region.
-    int flag_; // Protection flag of the Ashmem region in user space.
-    void *startAddr_; // Start address of the Ashmem region.
-    #endif
+    int flag_;           // Protection flag of the Ashmem region in user space.
+    void* startAddr_;    // Start address of the Ashmem region.
+#endif
 
     bool CheckValid(int32_t size, int32_t offset, int cmd) const;
 };

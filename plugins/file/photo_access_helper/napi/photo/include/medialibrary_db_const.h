@@ -31,7 +31,6 @@ enum {
     MEDIA_API_VERSION_V10,
 };
 
-
 const std::string MEDIA_LIBRARY_VERSION = "1.0";
 
 const int32_t DEVICE_SYNCSTATUSING = 0;
@@ -52,10 +51,9 @@ const std::string BUNDLE_NAME = "com.ohos.medialibrary.medialibrarydata";
 const std::string ML_FILE_URI_PREFIX = "file://media";
 const std::string MEDIALIBRARY_DATA_ABILITY_PREFIX = "datashare://";
 const std::string MEDIALIBRARY_DATA_URI_IDENTIFIER = "/media";
-const std::string MEDIALIBRARY_MEDIA_PREFIX = MEDIALIBRARY_DATA_ABILITY_PREFIX +
-                                                     MEDIALIBRARY_DATA_URI_IDENTIFIER;
-const std::string MEDIALIBRARY_TYPE_FILE_URI  =  "/file";
-const std::string MEDIALIBRARY_TYPE_ALBUM_URI  =  "/album";
+const std::string MEDIALIBRARY_MEDIA_PREFIX = MEDIALIBRARY_DATA_ABILITY_PREFIX + MEDIALIBRARY_DATA_URI_IDENTIFIER;
+const std::string MEDIALIBRARY_TYPE_FILE_URI = "/file";
+const std::string MEDIALIBRARY_TYPE_ALBUM_URI = "/album";
 
 const std::string FILE_URI_PREFIX = ML_FILE_URI_PREFIX + MEDIALIBRARY_TYPE_FILE_URI;
 const std::string ALBUM_URI_PREFIX = ML_FILE_URI_PREFIX + MEDIALIBRARY_TYPE_ALBUM_URI;
@@ -74,10 +72,10 @@ const std::string MEDIALIBRARY_BUNDLEPERM_URI = "bundle_permission_insert_operat
 const std::string MEDIALIBRARY_AUDIO_URI = "audio";
 const std::string MEDIALIBRARY_VIDEO_URI = "video";
 const std::string MEDIALIBRARY_IMAGE_URI = "image";
-const std::string MEDIALIBRARY_FILE_URI  =  "file";
-const std::string MEDIALIBRARY_ALBUM_URI  = "album";
-const std::string MEDIALIBRARY_SMARTALBUM_CHANGE_URI  = "smartalbum";
-const std::string MEDIALIBRARY_DEVICE_URI  = "device";
+const std::string MEDIALIBRARY_FILE_URI = "file";
+const std::string MEDIALIBRARY_ALBUM_URI = "album";
+const std::string MEDIALIBRARY_SMARTALBUM_CHANGE_URI = "smartalbum";
+const std::string MEDIALIBRARY_DEVICE_URI = "device";
 const std::string MEDIALIBRARY_SMART_URI = "smart";
 const std::string MEDIALIBRARY_REMOTEFILE_URI = "remotfile";
 
@@ -205,9 +203,9 @@ const std::string SCREEN_SHOT_ALBUM_NAME = "Screenshots";
 const std::string SCREEN_RECORD_ALBUM_NAME = "ScreenRecordings";
 
 // edit param
-const std::string EDIT_DATA_REQUEST = "edit_data_request";  // MEDIA_OPERN_KEYWORD=EDIT_DATA_REQUEST
-const std::string SOURCE_REQUEST = "source_request";        // MEDIA_OPERN_KEYWORD=SOURCE_REQUEST
-const std::string COMMIT_REQUEST = "commit_request";        // MEDIA_OPERN_KEYWORD=COMMIT_REQUEST
+const std::string EDIT_DATA_REQUEST = "edit_data_request"; // MEDIA_OPERN_KEYWORD=EDIT_DATA_REQUEST
+const std::string SOURCE_REQUEST = "source_request";       // MEDIA_OPERN_KEYWORD=SOURCE_REQUEST
+const std::string COMMIT_REQUEST = "commit_request";       // MEDIA_OPERN_KEYWORD=COMMIT_REQUEST
 const std::string EDIT_DATA = "edit_data";
 const std::string COMPATIBLE_FORMAT = "compatible_format";
 const std::string FORMAT_VERSION = "format_version";
@@ -218,4 +216,4 @@ const std::string CACHE_FILE_NAME = "cache_file_name";
 } // namespace Media
 } // namespace OHOS
 
-#endif  // INTERFACES_INNERKITS_NATIVE_INCLUDE_MEDIA_DATA_ABILITY_CONST_H_
+#endif // INTERFACES_INNERKITS_NATIVE_INCLUDE_MEDIA_DATA_ABILITY_CONST_H_

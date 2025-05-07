@@ -21,8 +21,7 @@
 namespace OHOS::Plugin::Request {
 PauseNotify::PauseNotify(napi_env env, napi_value cb, Version version, Action action)
     : JsNotify(env, cb, version, action)
-{
-}
+{}
 
 void PauseNotify::HandleCallback(napi_env env, napi_value cb, const std::string& param)
 {
@@ -48,4 +47,4 @@ void PauseNotify::HandleCallback(napi_env env, napi_value cb, const std::string&
     }
     REQUEST_HILOGI("PauseNotify::HandleCallback end");
 }
-}
+} // namespace OHOS::Plugin::Request

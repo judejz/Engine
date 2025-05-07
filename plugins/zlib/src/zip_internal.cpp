@@ -274,23 +274,23 @@ bool ZipOpenNewFileInZip(
     zip_fileinfo fileInfo = {};
     TimeToZipFileInfo(lastModifiedTime, fileInfo);
     if (ZIP_OK != zipOpenNewFileInZip4(zipFile,  // file
-        strPath.c_str(),           // filename
-        &fileInfo,                 // zip_fileinfo
-        NULL,                      // extrafield_local,
-        0u,                        // size_extrafield_local
-        NULL,                      // extrafield_global
-        0u,                        // size_extrafield_global
-        NULL,                      // comment
-        Z_DEFLATED,                // method
-        (int)options.level,        // level:default Z_DEFAULT_COMPRESSION
-        0,                         // raw
-        -MAX_WBITS,                // windowBits
-        (int)options.memLevel,     // memLevel: default DEF_MEM_LEVEL
-        (int)options.strategy,     // strategy:default Z_DEFAULT_STRATEGY
-        NULL,                      // password
-        0,                         // crcForCrypting
-        0,                         // versionMadeBy
-        LANGUAGE_ENCODING_FLAG)) { // flagBase
+                      strPath.c_str(),           // filename
+                      &fileInfo,                 // zip_fileinfo
+                      NULL,                      // extrafield_local,
+                      0u,                        // size_extrafield_local
+                      NULL,                      // extrafield_global
+                      0u,                        // size_extrafield_global
+                      NULL,                      // comment
+                      Z_DEFLATED,                // method
+                      (int)options.level,        // level:default Z_DEFAULT_COMPRESSION
+                      0,                         // raw
+                      -MAX_WBITS,                // windowBits
+                      (int)options.memLevel,     // memLevel: default DEF_MEM_LEVEL
+                      (int)options.strategy,     // strategy:default Z_DEFAULT_STRATEGY
+                      NULL,                      // password
+                      0,                         // crcForCrypting
+                      0,                         // versionMadeBy
+                      LANGUAGE_ENCODING_FLAG)) { // flagBase
         return false;
     }
     return true;

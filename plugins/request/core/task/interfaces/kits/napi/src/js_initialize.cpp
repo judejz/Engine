@@ -28,10 +28,10 @@
 #include "napi_utils.h"
 #include "task_manager.h"
 
-static constexpr const char *PARAM_KEY_DESCRIPTION = "description";
-static constexpr const char *PARAM_KEY_NETWORKTYPE = "networkType";
-static constexpr const char *PARAM_KEY_FILE_PATH = "filePath";
-static constexpr const char *PARAM_KEY_BACKGROUND = "background";
+static constexpr const char* PARAM_KEY_DESCRIPTION = "description";
+static constexpr const char* PARAM_KEY_NETWORKTYPE = "networkType";
+static constexpr const char* PARAM_KEY_FILE_PATH = "filePath";
+static constexpr const char* PARAM_KEY_BACKGROUND = "background";
 constexpr const std::uint32_t CONFIG_PARAM_POS = 1;
 static constexpr uint32_t FILE_PERMISSION = 0646;
 static constexpr uint32_t TITLE_MAXIMUM = 256;
@@ -59,14 +59,14 @@ napi_value JsInitialize::Initialize(napi_env env, napi_callback_info info, Versi
         NapiUtils::ThrowError(env, err.code, err.errInfo);
         return nullptr;
     }
-    auto *task = TaskManager::Get().Create(config);
+    auto* task = TaskManager::Get().Create(config);
     if (task == nullptr) {
         REQUEST_HILOGE("Create task object failed");
         return nullptr;
     }
-    auto finalize = [](napi_env env, void *data, void *hint) {
+    auto finalize = [](napi_env env, void* data, void* hint) {
         REQUEST_HILOGI("destructed task");
-        auto task = reinterpret_cast<ITask *>(data);
+        auto task = reinterpret_cast<ITask*>(data);
         delete task;
     };
     if (napi_wrap(env, self, task, finalize, nullptr, nullptr) != napi_ok) {
@@ -76,7 +76,7 @@ napi_value JsInitialize::Initialize(napi_env env, napi_callback_info info, Versi
     return self;
 }
 
-ExceptionError JsInitialize::InitParam(napi_env env, napi_value* argv, Config &config)
+ExceptionError JsInitialize::InitParam(napi_env env, napi_value* argv, Config& config)
 {
     REQUEST_HILOGI("InitParam in");
     ExceptionError err = { .code = E_OK };
@@ -107,7 +107,7 @@ ExceptionError JsInitialize::InitParam(napi_env env, napi_value* argv, Config &c
     return CheckFilePath(config);
 }
 
-void JsInitialize::CheckPartialDownload(Config &config)
+void JsInitialize::CheckPartialDownload(Config& config)
 {
     if (config.action == Action::DOWNLOAD) {
         if (config.begins > 0 || config.ends > 0) {
@@ -120,7 +120,7 @@ void JsInitialize::CheckPartialDownload(Config &config)
     }
 }
 
-void JsInitialize::CheckFileUri(const Config &config, FileSpec &file)
+void JsInitialize::CheckFileUri(const Config& config, FileSpec& file)
 {
     if (config.action == Action::UPLOAD) {
         REQUEST_HILOGI("CheckFileUri upload file.uri:%{public}s", file.uri.c_str());
@@ -137,14 +137,14 @@ void JsInitialize::CheckFileUri(const Config &config, FileSpec &file)
     }
 }
 
-ExceptionError JsInitialize::CheckFilePath(Config &config)
+ExceptionError JsInitialize::CheckFilePath(Config& config)
 {
     ExceptionError err = { .code = E_OK };
     if (config.action == Action::DOWNLOAD) {
         FileSpec file = { .uri = config.saveas };
         config.files.emplace_back(file);
     }
-    for (auto &file : config.files) {
+    for (auto& file : config.files) {
         CheckFileUri(config, file);
         if (file.filename.empty()) {
             InterceptData("/", file.uri, file.filename);
@@ -163,7 +163,7 @@ ExceptionError JsInitialize::CheckFilePath(Config &config)
     return err;
 }
 
-ExceptionError JsInitialize::CheckUploadBodyFiles(Config &config, const std::string &filePath)
+ExceptionError JsInitialize::CheckUploadBodyFiles(Config& config, const std::string& filePath)
 {
     ExceptionError error = { .code = E_OK };
     size_t len = config.files.size();
@@ -192,7 +192,7 @@ ExceptionError JsInitialize::CheckUploadBodyFiles(Config &config, const std::str
     return error;
 }
 
-ExceptionError JsInitialize::GetFD(const std::string &path, const Config &config, int32_t &fd)
+ExceptionError JsInitialize::GetFD(const std::string& path, const Config& config, int32_t& fd)
 {
     REQUEST_HILOGI("GetFD path: %{public}s", path.c_str());
     ExceptionError error = { .code = E_OK };
@@ -227,7 +227,7 @@ ExceptionError JsInitialize::GetFD(const std::string &path, const Config &config
     return error;
 }
 
-bool JsInitialize::ParseConfig(napi_env env, napi_value jsConfig, Config &config, std::string &errInfo)
+bool JsInitialize::ParseConfig(napi_env env, napi_value jsConfig, Config& config, std::string& errInfo)
 {
     if (NapiUtils::GetValueType(env, jsConfig) != napi_object) {
         errInfo = "Wrong conf type, expected object";
@@ -283,7 +283,7 @@ bool JsInitialize::ParseConfig(napi_env env, napi_value jsConfig, Config &config
     return true;
 }
 
-void JsInitialize::ParseRoaming(napi_env env, napi_value jsConfig, Config &config)
+void JsInitialize::ParseRoaming(napi_env env, napi_value jsConfig, Config& config)
 {
     if (!NapiUtils::HasNamedProperty(env, jsConfig, "roaming")) {
         config.roaming = config.version == Version::API10;
@@ -292,7 +292,7 @@ void JsInitialize::ParseRoaming(napi_env env, napi_value jsConfig, Config &confi
     }
 }
 
-void JsInitialize::ParseNetwork(napi_env env, napi_value jsConfig, Network &network)
+void JsInitialize::ParseNetwork(napi_env env, napi_value jsConfig, Network& network)
 {
     network = static_cast<Network>(NapiUtils::Convert2Uint32(env, jsConfig, "network"));
     if (network != Network::ANY && network != Network::WIFI && network != Network::CELLULAR) {
@@ -300,7 +300,7 @@ void JsInitialize::ParseNetwork(napi_env env, napi_value jsConfig, Network &netw
     }
 }
 
-bool JsInitialize::ParseToken(napi_env env, napi_value jsConfig, Config &config)
+bool JsInitialize::ParseToken(napi_env env, napi_value jsConfig, Config& config)
 {
     if (!NapiUtils::HasNamedProperty(env, jsConfig, "token")) {
         return true;
@@ -320,7 +320,7 @@ bool JsInitialize::ParseToken(napi_env env, napi_value jsConfig, Config &config)
     return true;
 }
 
-bool JsInitialize::ParseIndex(napi_env env, napi_value jsConfig, Config &config)
+bool JsInitialize::ParseIndex(napi_env env, napi_value jsConfig, Config& config)
 {
     config.index = NapiUtils::Convert2Uint32(env, jsConfig, "index");
     if (config.action == Action::DOWNLOAD) {
@@ -334,7 +334,7 @@ bool JsInitialize::ParseIndex(napi_env env, napi_value jsConfig, Config &config)
     return true;
 }
 
-bool JsInitialize::ParseAction(napi_env env, napi_value jsConfig, Action &action)
+bool JsInitialize::ParseAction(napi_env env, napi_value jsConfig, Action& action)
 {
     if (!NapiUtils::HasNamedProperty(env, jsConfig, "action")) {
         REQUEST_HILOGE("ParseAction err");
@@ -353,7 +353,7 @@ bool JsInitialize::ParseAction(napi_env env, napi_value jsConfig, Action &action
     return true;
 }
 
-void JsInitialize::ParseSaveas(napi_env env, napi_value jsConfig, Config &config)
+void JsInitialize::ParseSaveas(napi_env env, napi_value jsConfig, Config& config)
 {
     if (config.action == Action::UPLOAD) {
         REQUEST_HILOGI("action is upload");
@@ -370,7 +370,7 @@ void JsInitialize::ParseSaveas(napi_env env, napi_value jsConfig, Config &config
         if ((config.saveas.length() > 2) && (config.saveas[0] == '.') && (config.saveas[1] == '/')) {
             config.saveas = defaultStoragePath + std::string(config.saveas, 1);
         } else if (config.saveas[0] != '/') {
-        config.saveas = defaultStoragePath + "/" + config.saveas;
+            config.saveas = defaultStoragePath + "/" + config.saveas;
         }
     }
 
@@ -407,7 +407,7 @@ Mode JsInitialize::ParseMode(napi_env env, napi_value jsConfig)
     return static_cast<Mode>(NapiUtils::Convert2Uint32(env, jsConfig, "mode"));
 }
 
-bool JsInitialize::ParseDescription(napi_env env, napi_value jsConfig, std::string &description)
+bool JsInitialize::ParseDescription(napi_env env, napi_value jsConfig, std::string& description)
 {
     description = NapiUtils::Convert2String(env, jsConfig, "description");
     if (description.size() > DESCRIPTION_MAXIMUM) {
@@ -416,8 +416,8 @@ bool JsInitialize::ParseDescription(napi_env env, napi_value jsConfig, std::stri
     return true;
 }
 
-std::map<std::string, std::string> JsInitialize::ParseMap(napi_env env, napi_value jsConfig,
-    const std::string &propertyName)
+std::map<std::string, std::string> JsInitialize::ParseMap(
+    napi_env env, napi_value jsConfig, const std::string& propertyName)
 {
     std::map<std::string, std::string> result;
     napi_value jsValue = NapiUtils::GetNamedProperty(env, jsConfig, propertyName);
@@ -431,7 +431,7 @@ std::map<std::string, std::string> JsInitialize::ParseMap(napi_env env, napi_val
     return result;
 }
 
-bool JsInitialize::ParseUrl(napi_env env, napi_value jsConfig, std::string &url)
+bool JsInitialize::ParseUrl(napi_env env, napi_value jsConfig, std::string& url)
 {
     url = NapiUtils::Convert2String(env, jsConfig, "url");
     if (url.size() > URL_MAXIMUM) {
@@ -446,7 +446,7 @@ bool JsInitialize::ParseUrl(napi_env env, napi_value jsConfig, std::string &url)
     return true;
 }
 
-bool JsInitialize::ParseTitle(napi_env env, napi_value jsConfig, Config &config)
+bool JsInitialize::ParseTitle(napi_env env, napi_value jsConfig, Config& config)
 {
     config.title = NapiUtils::Convert2String(env, jsConfig, "title");
     if (config.version == Version::API10 && config.title.size() > TITLE_MAXIMUM) {
@@ -458,7 +458,7 @@ bool JsInitialize::ParseTitle(napi_env env, napi_value jsConfig, Config &config)
     return true;
 }
 
-void JsInitialize::ParseMethod(napi_env env, napi_value jsConfig, Config &config)
+void JsInitialize::ParseMethod(napi_env env, napi_value jsConfig, Config& config)
 {
     if (config.version == Version::API10) {
         config.method = config.action == Action::UPLOAD ? "PUT" : "GET";
@@ -477,7 +477,7 @@ void JsInitialize::ParseMethod(napi_env env, napi_value jsConfig, Config &config
     }
 }
 
-bool JsInitialize::ParseData(napi_env env, napi_value jsConfig, Config &config)
+bool JsInitialize::ParseData(napi_env env, napi_value jsConfig, Config& config)
 {
     napi_value value = NapiUtils::GetNamedProperty(env, jsConfig, "data");
     if (value == nullptr) {
@@ -496,7 +496,7 @@ bool JsInitialize::ParseData(napi_env env, napi_value jsConfig, Config &config)
     return true;
 }
 
-bool JsInitialize::ParseName(napi_env env, napi_value jsVal, std::string &name)
+bool JsInitialize::ParseName(napi_env env, napi_value jsVal, std::string& name)
 {
     napi_value value = NapiUtils::GetNamedProperty(env, jsVal, "name");
     if (NapiUtils::GetValueType(env, value) != napi_string) {
@@ -506,8 +506,8 @@ bool JsInitialize::ParseName(napi_env env, napi_value jsVal, std::string &name)
     return true;
 }
 
-bool JsInitialize::GetFormItems(napi_env env, napi_value jsVal, std::vector<FormItem> &forms,
-    std::vector<FileSpec> &files)
+bool JsInitialize::GetFormItems(
+    napi_env env, napi_value jsVal, std::vector<FormItem>& forms, std::vector<FileSpec>& files)
 {
     if (!NapiUtils::HasNamedProperty(env, jsVal, "name") || !NapiUtils::HasNamedProperty(env, jsVal, "value")) {
         return false;
@@ -548,8 +548,8 @@ bool JsInitialize::GetFormItems(napi_env env, napi_value jsVal, std::vector<Form
     return true;
 }
 
-bool JsInitialize::Convert2FormItems(napi_env env, napi_value jsValue, std::vector<FormItem> &forms,
-    std::vector<FileSpec> &files)
+bool JsInitialize::Convert2FormItems(
+    napi_env env, napi_value jsValue, std::vector<FormItem>& forms, std::vector<FileSpec>& files)
 {
     bool isArray = false;
     napi_is_array(env, jsValue, &isArray);
@@ -577,8 +577,8 @@ bool JsInitialize::Convert2FormItems(napi_env env, napi_value jsValue, std::vect
     return true;
 }
 
-bool JsInitialize::Convert2FileSpecs(napi_env env, napi_value jsValue, const std::string &name,
-    std::vector<FileSpec> &files)
+bool JsInitialize::Convert2FileSpecs(
+    napi_env env, napi_value jsValue, const std::string& name, std::vector<FileSpec>& files)
 {
     REQUEST_HILOGI("Convert2FileSpecs in");
     uint32_t length = 0;
@@ -602,7 +602,7 @@ bool JsInitialize::Convert2FileSpecs(napi_env env, napi_value jsValue, const std
     return true;
 }
 
-void JsInitialize::InterceptData(const std::string &str, const std::string &in, std::string &out)
+void JsInitialize::InterceptData(const std::string& str, const std::string& in, std::string& out)
 {
     std::size_t position = in.find_last_of(str);
     if (position == std::string::npos) {
@@ -612,7 +612,7 @@ void JsInitialize::InterceptData(const std::string &str, const std::string &in, 
     out.erase(out.find_last_not_of(' ') + 1);
 }
 
-bool JsInitialize::Convert2FileSpec(napi_env env, napi_value jsValue, const std::string &name, FileSpec &file)
+bool JsInitialize::Convert2FileSpec(napi_env env, napi_value jsValue, const std::string& name, FileSpec& file)
 {
     REQUEST_HILOGI("Convert2FileSpec in");
 
@@ -633,12 +633,12 @@ bool JsInitialize::Convert2FileSpec(napi_env env, napi_value jsValue, const std:
         }
     }
 
-    REQUEST_HILOGI("Convert2FileSpec file name: %{public}s fileName: %{public}s uri: %{public}s",
-        file.name.c_str(), file.filename.c_str(), file.uri.c_str());
+    REQUEST_HILOGI("Convert2FileSpec file name: %{public}s fileName: %{public}s uri: %{public}s", file.name.c_str(),
+        file.filename.c_str(), file.uri.c_str());
     return true;
 }
 
-void JsInitialize::ParseRedirect(napi_env env, napi_value jsConfig, bool &redirect)
+void JsInitialize::ParseRedirect(napi_env env, napi_value jsConfig, bool& redirect)
 {
     if (!NapiUtils::HasNamedProperty(env, jsConfig, "redirect")) {
         redirect = true;
@@ -647,7 +647,7 @@ void JsInitialize::ParseRedirect(napi_env env, napi_value jsConfig, bool &redire
     }
 }
 
-void JsInitialize::ParseRetry(napi_env env, napi_value jsConfig, bool &retry)
+void JsInitialize::ParseRetry(napi_env env, napi_value jsConfig, bool& retry)
 {
     if (!NapiUtils::HasNamedProperty(env, jsConfig, "retry")) {
         retry = true;
@@ -656,7 +656,7 @@ void JsInitialize::ParseRetry(napi_env env, napi_value jsConfig, bool &retry)
     }
 }
 
-bool JsInitialize::ParseConfigV9(napi_env env, napi_value jsConfig, Config &config, std::string &errInfo)
+bool JsInitialize::ParseConfigV9(napi_env env, napi_value jsConfig, Config& config, std::string& errInfo)
 {
     REQUEST_HILOGI("ParseConfigV9 in");
     config.action = NapiUtils::GetRequestAction(env, jsConfig);
@@ -673,7 +673,7 @@ bool JsInitialize::ParseConfigV9(napi_env env, napi_value jsConfig, Config &conf
     return true;
 }
 
-bool JsInitialize::ParseUploadConfig(napi_env env, napi_value jsConfig, Config &config, std::string &errInfo)
+bool JsInitialize::ParseUploadConfig(napi_env env, napi_value jsConfig, Config& config, std::string& errInfo)
 {
     REQUEST_HILOGI("ParseUploadConfig in");
     ParseMethod(env, jsConfig, config);
@@ -706,7 +706,7 @@ bool JsInitialize::ParseUploadConfig(napi_env env, napi_value jsConfig, Config &
     return true;
 }
 
-bool JsInitialize::ParseDownloadConfig(napi_env env, napi_value jsConfig, Config &config, std::string &errInfo)
+bool JsInitialize::ParseDownloadConfig(napi_env env, napi_value jsConfig, Config& config, std::string& errInfo)
 {
     REQUEST_HILOGI("ParseDownloadConfig in");
     config.metered = NapiUtils::Convert2Boolean(env, jsConfig, "enableMetered");
@@ -729,7 +729,7 @@ bool JsInitialize::ParseDownloadConfig(napi_env env, napi_value jsConfig, Config
     return true;
 }
 
-void JsInitialize::CreatProperties(napi_env env, napi_value &self, napi_value config, ITask *task)
+void JsInitialize::CreatProperties(napi_env env, napi_value& self, napi_value config, ITask* task)
 {
     if (task->GetVersion() == Version::API10) {
         NapiUtils::SetStringPropertyUtf8(env, self, "tid", task->GetTid());

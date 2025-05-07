@@ -33,9 +33,9 @@ namespace OHOS::Plugin::Request {
 const char TASKMANAGER_PLUGIN_CLASS_NAME[] = "ohos/ace/plugin/taskmanagerplugin/JavaTaskImpl";
 static constexpr uint32_t GET_RESULT_TIMEOUT = 3000;
 static const JNINativeMethod METHODS[] = {
-    {"nativeInit", "()V", reinterpret_cast<void *>(TaskManagerJni::NativeInit)},
-    {"onRequestCallback", "(JLjava/lang/String;Ljava/lang/String;)V",
-     reinterpret_cast<void *>(TaskManagerJni::OnRequestCallback)},
+    { "nativeInit", "()V", reinterpret_cast<void*>(TaskManagerJni::NativeInit) },
+    { "onRequestCallback", "(JLjava/lang/String;Ljava/lang/String;)V",
+        reinterpret_cast<void*>(TaskManagerJni::OnRequestCallback) },
 };
 
 const char METHOD_CREATE_TASK[] = "create";
@@ -95,19 +95,17 @@ TaskManagerJni& TaskManagerJni::Get()
     return instance;
 }
 
-TaskManagerJni::TaskManagerJni()
-{
-}
+TaskManagerJni::TaskManagerJni() {}
 
 TaskManagerJni::~TaskManagerJni()
 {
     uploadProxyList_.clear();
 }
 
-bool TaskManagerJni::Register(void *env)
+bool TaskManagerJni::Register(void* env)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Register");
-    auto *jniEnv = static_cast<JNIEnv *>(env);
+    auto* jniEnv = static_cast<JNIEnv*>(env);
     if (!jniEnv) {
         REQUEST_HILOGE("JNIEnv is null when registering TaskManagerJni jni!");
         return false;
@@ -136,28 +134,28 @@ static std::string UTF16StringToUTF8String(const char16_t* chars, size_t len)
     return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.to_bytes(u16_string);
 }
 
-static std::string JavaStringToString(JNIEnv* env, const jstring &str)
+static std::string JavaStringToString(JNIEnv* env, const jstring& str)
 {
     if (env == nullptr || str == nullptr) {
         return "";
     }
-    const jchar *chars = env->GetStringChars(str, NULL);
+    const jchar* chars = env->GetStringChars(str, NULL);
     if (chars == nullptr) {
         return "";
     }
 
-    auto u8_string = UTF16StringToUTF8String(reinterpret_cast<const char16_t *>(chars), env->GetStringLength(str));
+    auto u8_string = UTF16StringToUTF8String(reinterpret_cast<const char16_t*>(chars), env->GetStringLength(str));
     env->ReleaseStringChars(str, chars);
     return u8_string;
 }
 
-static jstring StringToJavaString(JNIEnv *env, const std::string &string)
+static jstring StringToJavaString(JNIEnv* env, const std::string& string)
 {
     std::u16string str = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(string);
-    return env->NewString(reinterpret_cast<const jchar *>(str.data()), str.length());
+    return env->NewString(reinterpret_cast<const jchar*>(str.data()), str.length());
 }
 
-void TaskManagerJni::NativeInit(JNIEnv *env, jobject jobj)
+void TaskManagerJni::NativeInit(JNIEnv* env, jobject jobj)
 {
     CHECK_NULL_VOID(env);
     g_pluginClass.globalRef = env->NewGlobalRef(jobj);
@@ -199,13 +197,13 @@ void TaskManagerJni::NativeInit(JNIEnv *env, jobject jobj)
     g_pluginClass.reportTaskInfo = env->GetMethodID(cls, METHOD_REPORT_INFO, SIGNATURE_REPORT_INFO);
     CHECK_NULL_VOID(g_pluginClass.reportTaskInfo);
 
-    g_pluginClass.getDefaultStoragePath = env->GetMethodID(cls,
-        METHOD_REPORT_STORAGE_PATH, SIGNATURE_REPORT_STORAGE_PATH);
+    g_pluginClass.getDefaultStoragePath =
+        env->GetMethodID(cls, METHOD_REPORT_STORAGE_PATH, SIGNATURE_REPORT_STORAGE_PATH);
     CHECK_NULL_VOID(g_pluginClass.getDefaultStoragePath);
     env->DeleteLocalRef(cls);
 }
 
-void TaskManagerJni::OnRequestCallback(JNIEnv *env, jobject obj, jlong taskId, jstring type, jstring info)
+void TaskManagerJni::OnRequestCallback(JNIEnv* env, jobject obj, jlong taskId, jstring type, jstring info)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: OnRequestDataCallback");
     auto eventType = JavaStringToString(env, type);
@@ -219,7 +217,7 @@ void TaskManagerJni::OnRequestCallback(JNIEnv *env, jobject obj, jlong taskId, j
     REQUEST_HILOGI("TaskManagerJni JNI: OnRequestDataCallback end");
 }
 
-int64_t TaskManagerJni::Create(const Config &config)
+int64_t TaskManagerJni::Create(const Config& config)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Create Task");
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -336,7 +334,7 @@ int32_t TaskManagerJni::Stop(int64_t taskId)
     if (it != uploadProxyList_.end() && it->second != nullptr) {
         it->second->Stop();
     }
-    
+
     REQUEST_HILOGI("TaskManagerJni JNI: execute stop success.");
     return E_OK;
 }
@@ -370,7 +368,7 @@ int32_t TaskManagerJni::Remove(int64_t taskId)
     return E_OK;
 }
 
-int32_t TaskManagerJni::GetMimeType(int64_t taskId, std::string &mimeType)
+int32_t TaskManagerJni::GetMimeType(int64_t taskId, std::string& mimeType)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Get Mime");
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -390,7 +388,7 @@ int32_t TaskManagerJni::GetMimeType(int64_t taskId, std::string &mimeType)
     return E_OK;
 }
 
-int32_t TaskManagerJni::Show(int64_t taskId, TaskInfo &info)
+int32_t TaskManagerJni::Show(int64_t taskId, TaskInfo& info)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Show Task");
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -416,7 +414,7 @@ int32_t TaskManagerJni::Show(int64_t taskId, TaskInfo &info)
     return E_OK;
 }
 
-int32_t TaskManagerJni::Touch(int64_t taskId, const std::string &token, TaskInfo &info)
+int32_t TaskManagerJni::Touch(int64_t taskId, const std::string& token, TaskInfo& info)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Touch Task");
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -443,7 +441,7 @@ int32_t TaskManagerJni::Touch(int64_t taskId, const std::string &token, TaskInfo
     return E_OK;
 }
 
-int32_t TaskManagerJni::Search(const Filter &filter, std::vector<std::string> &taskList)
+int32_t TaskManagerJni::Search(const Filter& filter, std::vector<std::string>& taskList)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Search Task");
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -462,7 +460,7 @@ int32_t TaskManagerJni::Search(const Filter &filter, std::vector<std::string> &t
         return E_SERVICE_ERROR;
     }
     jsize size = env->GetArrayLength(resultList);
-    jlong *dataElements = env->GetLongArrayElements(resultList, nullptr);
+    jlong* dataElements = env->GetLongArrayElements(resultList, nullptr);
     taskList.clear();
     for (jsize index = 0; index < size; index++) {
         taskList.emplace_back(std::to_string(dataElements[index]));
@@ -471,7 +469,7 @@ int32_t TaskManagerJni::Search(const Filter &filter, std::vector<std::string> &t
     return E_OK;
 }
 
-int32_t TaskManagerJni::ReportTaskInfo(const TaskInfo &info)
+int32_t TaskManagerJni::ReportTaskInfo(const TaskInfo& info)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: Report Task Info");
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -501,7 +499,7 @@ int32_t TaskManagerJni::GetDefaultStoragePath(std::string& path)
     CHECK_NULL_RETURN(g_pluginClass.getDefaultStoragePath, E_SERVICE_ERROR);
 
     jstring jpath =
-    static_cast<jstring>(env->CallObjectMethod(g_pluginClass.globalRef, g_pluginClass.getDefaultStoragePath));
+        static_cast<jstring>(env->CallObjectMethod(g_pluginClass.globalRef, g_pluginClass.getDefaultStoragePath));
     if (env->ExceptionCheck()) {
         REQUEST_HILOGE("report default storage has exception");
         env->ExceptionDescribe();
@@ -514,13 +512,13 @@ int32_t TaskManagerJni::GetDefaultStoragePath(std::string& path)
     return E_OK;
 }
 
-void TaskManagerJni::UploadCb(int64_t taskId, const std::string &type, const std::string &params)
+void TaskManagerJni::UploadCb(int64_t taskId, const std::string& type, const std::string& params)
 {
     REQUEST_HILOGI("TaskManagerJni JNI: UploadCb params: %{public}s", params.c_str());
     TaskNotifyManager::Get().SendNotify(RequestUtils::GetEventType(taskId, type), params);
 }
 
-std::string TaskManagerJni::GetRealPath(const Config &config)
+std::string TaskManagerJni::GetRealPath(const Config& config)
 {
     auto filePath = config.saveas;
     const std::string prefix = "/data/user/";
@@ -538,7 +536,7 @@ std::string TaskManagerJni::GetRealPath(const Config &config)
     return filePath;
 }
 
-std::string TaskManagerJni::GetUserId(const std::string &sandBoxPath, const std::string &prefix)
+std::string TaskManagerJni::GetUserId(const std::string& sandBoxPath, const std::string& prefix)
 {
     std::string userId("");
     if (sandBoxPath.find(prefix) != std::string::npos) {
@@ -551,7 +549,7 @@ std::string TaskManagerJni::GetUserId(const std::string &sandBoxPath, const std:
     return userId;
 }
 
-std::string TaskManagerJni::GetPackageName(const std::string &sandBoxPath, const std::string &prefix)
+std::string TaskManagerJni::GetPackageName(const std::string& sandBoxPath, const std::string& prefix)
 {
     std::string packageName("");
     std::string userId = GetUserId(sandBoxPath, prefix);
@@ -570,7 +568,7 @@ std::string TaskManagerJni::GetPackageName(const std::string &sandBoxPath, const
 const std::string JSON_SAVEAS = "saveas";
 const std::string JSON_FILES = "files";
 
-bool TaskManagerJni::HandleComplete(const std::string &params)
+bool TaskManagerJni::HandleComplete(const std::string& params)
 {
     auto infoJson = nlohmann::json::parse(params.c_str(), nullptr, false);
     if (infoJson.is_null() || infoJson.is_discarded()) {

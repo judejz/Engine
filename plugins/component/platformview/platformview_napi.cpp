@@ -87,7 +87,7 @@ extern "C" __attribute__((visibility("default"))) void NAPI_platformview_GetABCC
     }
 }
 
-static napi_module_with_js platfromViewModule  = {
+static napi_module_with_js platfromViewModule = {
     .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,

@@ -20,7 +20,7 @@
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 class PhotoAlbum {
 public:
     EXPORT PhotoAlbum();
@@ -35,13 +35,13 @@ public:
     EXPORT void SetPhotoAlbumSubType(const PhotoAlbumSubType subType);
     EXPORT PhotoAlbumSubType GetPhotoAlbumSubType() const;
 
-    EXPORT void SetAlbumUri(const std::string &uri);
+    EXPORT void SetAlbumUri(const std::string& uri);
     EXPORT const std::string& GetAlbumUri() const;
 
-    EXPORT void SetAlbumName(const std::string &photoAlbumName);
+    EXPORT void SetAlbumName(const std::string& photoAlbumName);
     EXPORT const std::string& GetAlbumName() const;
 
-    EXPORT void SetCoverUri(const std::string &coverUri);
+    EXPORT void SetCoverUri(const std::string& coverUri);
     EXPORT const std::string& GetCoverUri() const;
 
     EXPORT void SetDateModified(const int64_t dateModified);
@@ -62,7 +62,7 @@ public:
     EXPORT void SetLongitude(const double longitude);
     EXPORT double GetLongitude() const;
 
-    EXPORT void SetRelativePath(const std::string &logicalRelativePath);
+    EXPORT void SetRelativePath(const std::string& logicalRelativePath);
     EXPORT const std::string& GetRelativePath() const;
 
     EXPORT void SetResultNapiType(const ResultNapiType resultNapiType);
@@ -77,7 +77,7 @@ public:
     EXPORT void SetDisplayLevel(const int32_t displayLevel);
     EXPORT int32_t GetDisplayLevel() const;
 
-    EXPORT void SetAlbumLocalIdentifier(const std::string &localIdentifier);
+    EXPORT void SetAlbumLocalIdentifier(const std::string& localIdentifier);
     EXPORT const std::string& GetAlbumLocalIdentifier() const;
 
     EXPORT static bool IsUserPhotoAlbum(const PhotoAlbumType albumType, const PhotoAlbumSubType albumSubType);
@@ -109,4 +109,4 @@ private:
 } // namespace Media
 } // namespace OHOS
 
-#endif  // INTERFACES_INNERKITS_NATIVE_INCLUDE_PHOTO_ALBUM_ASSET_H_
+#endif // INTERFACES_INNERKITS_NATIVE_INCLUDE_PHOTO_ALBUM_ASSET_H_

@@ -86,7 +86,7 @@ int QosLeaveForOther(int tid)
     return ret;
 }
 
-int QosGetForOther(int tid, int &level)
+int QosGetForOther(int tid, int& level)
 {
     int fd;
     int ret = 0;

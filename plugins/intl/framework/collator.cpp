@@ -33,7 +33,7 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-std::string Collator::ParseOption(std::map<std::string, std::string> &options, const std::string &key)
+std::string Collator::ParseOption(std::map<std::string, std::string>& options, const std::string& key)
 {
     std::map<std::string, std::string>::iterator it = options.find(key);
     if (it != options.end()) {
@@ -43,7 +43,7 @@ std::string Collator::ParseOption(std::map<std::string, std::string> &options, c
     }
 }
 
-void Collator::ParseAllOptions(std::map<std::string, std::string> &options)
+void Collator::ParseAllOptions(std::map<std::string, std::string>& options)
 {
     localeMatcher = ParseOption(options, "localeMatcher");
     if (localeMatcher == "") {
@@ -70,7 +70,7 @@ void Collator::ParseAllOptions(std::map<std::string, std::string> &options)
     collation = ParseOption(options, "collation");
 }
 
-Collator::Collator(std::vector<std::string> &localeTags, std::map<std::string, std::string> &options)
+Collator::Collator(std::vector<std::string>& localeTags, std::map<std::string, std::string>& options)
 {
     ParseAllOptions(options);
     UErrorCode status = U_ZERO_ERROR;
@@ -98,10 +98,10 @@ Collator::Collator(std::vector<std::string> &localeTags, std::map<std::string, s
     }
 }
 
-bool Collator::IsValidCollation(std::string &collation)
+bool Collator::IsValidCollation(std::string& collation)
 {
     UErrorCode status = U_ZERO_ERROR;
-    const char *currentCollation = uloc_toLegacyType("collation", collation.c_str());
+    const char* currentCollation = uloc_toLegacyType("collation", collation.c_str());
     if (currentCollation != nullptr) {
         std::unique_ptr<icu::StringEnumeration> enumeration(
             icu::Collator::getKeywordValuesForLocale("collation", icu::Locale(locale.getBaseName()), false, status));
@@ -109,7 +109,7 @@ bool Collator::IsValidCollation(std::string &collation)
             return false;
         }
         int length;
-        const char *validCollations = nullptr;
+        const char* validCollations = nullptr;
         if (enumeration != nullptr) {
             validCollations = enumeration->next(&length, status);
         }
@@ -173,11 +173,9 @@ void Collator::SetNumeric()
     }
     UErrorCode status = U_ZERO_ERROR;
     if (numeric == "true") {
-        collatorPtr->setAttribute(UColAttribute::UCOL_NUMERIC_COLLATION,
-            UColAttributeValue::UCOL_ON, status);
+        collatorPtr->setAttribute(UColAttribute::UCOL_NUMERIC_COLLATION, UColAttributeValue::UCOL_ON, status);
     } else {
-        collatorPtr->setAttribute(UColAttribute::UCOL_NUMERIC_COLLATION,
-            UColAttributeValue::UCOL_OFF, status);
+        collatorPtr->setAttribute(UColAttribute::UCOL_NUMERIC_COLLATION, UColAttributeValue::UCOL_OFF, status);
     }
 }
 
@@ -194,14 +192,11 @@ void Collator::SetCaseFirst()
     }
     UErrorCode status = U_ZERO_ERROR;
     if (caseFirst == "upper") {
-        collatorPtr->setAttribute(UColAttribute::UCOL_CASE_FIRST,
-            UColAttributeValue::UCOL_UPPER_FIRST, status);
+        collatorPtr->setAttribute(UColAttribute::UCOL_CASE_FIRST, UColAttributeValue::UCOL_UPPER_FIRST, status);
     } else if (caseFirst == "lower") {
-        collatorPtr->setAttribute(UColAttribute::UCOL_CASE_FIRST,
-            UColAttributeValue::UCOL_LOWER_FIRST, status);
+        collatorPtr->setAttribute(UColAttribute::UCOL_CASE_FIRST, UColAttributeValue::UCOL_LOWER_FIRST, status);
     } else {
-        collatorPtr->setAttribute(UColAttribute::UCOL_CASE_FIRST,
-            UColAttributeValue::UCOL_OFF, status);
+        collatorPtr->setAttribute(UColAttribute::UCOL_CASE_FIRST, UColAttributeValue::UCOL_OFF, status);
     }
 }
 
@@ -217,8 +212,7 @@ void Collator::SetSensitivity()
     } else if (sensitivity == "case") {
         collatorPtr->setStrength(icu::Collator::PRIMARY);
         UErrorCode status = U_ZERO_ERROR;
-        collatorPtr->setAttribute(UColAttribute::UCOL_CASE_LEVEL,
-            UColAttributeValue::UCOL_ON, status);
+        collatorPtr->setAttribute(UColAttribute::UCOL_CASE_LEVEL, UColAttributeValue::UCOL_ON, status);
     } else {
         collatorPtr->setStrength(icu::Collator::TERTIARY);
     }
@@ -231,8 +225,7 @@ void Collator::SetIgnorePunctuation()
     }
     if (ignorePunctuation == "true") {
         UErrorCode status = U_ZERO_ERROR;
-        collatorPtr->setAttribute(UColAttribute::UCOL_ALTERNATE_HANDLING,
-            UColAttributeValue::UCOL_SHIFTED, status);
+        collatorPtr->setAttribute(UColAttribute::UCOL_ALTERNATE_HANDLING, UColAttributeValue::UCOL_SHIFTED, status);
     }
 }
 
@@ -264,13 +257,13 @@ Collator::~Collator()
     }
 }
 
-CompareResult Collator::Compare(const std::string &first, const std::string &second)
+CompareResult Collator::Compare(const std::string& first, const std::string& second)
 {
     if (!collatorPtr) {
         return CompareResult::INVALID;
     }
-    icu::Collator::EComparisonResult result = collatorPtr->compare(icu::UnicodeString(first.data(), first.length()),
-        icu::UnicodeString(second.data(), second.length()));
+    icu::Collator::EComparisonResult result = collatorPtr->compare(
+        icu::UnicodeString(first.data(), first.length()), icu::UnicodeString(second.data(), second.length()));
     if (result == icu::Collator::EComparisonResult::LESS) {
         return CompareResult::SMALLER;
     } else if (result == icu::Collator::EComparisonResult::EQUAL) {
@@ -280,7 +273,7 @@ CompareResult Collator::Compare(const std::string &first, const std::string &sec
     }
 }
 
-void Collator::ResolvedOptions(std::map<std::string, std::string> &options)
+void Collator::ResolvedOptions(std::map<std::string, std::string>& options)
 {
     options.insert(std::pair<std::string, std::string>("localeMatcher", localeMatcher));
     options.insert(std::pair<std::string, std::string>("locale", localeStr));
