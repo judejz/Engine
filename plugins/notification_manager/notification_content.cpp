@@ -18,7 +18,7 @@
 
 namespace OHOS {
 namespace Notification {
-NotificationContent::NotificationContent(const std::shared_ptr<NotificationNormalContent> &normalContent)
+NotificationContent::NotificationContent(const std::shared_ptr<NotificationNormalContent>& normalContent)
 {
     if (!normalContent) {
         LOGE("NotificationNormalContent can not be null");
@@ -29,7 +29,7 @@ NotificationContent::NotificationContent(const std::shared_ptr<NotificationNorma
     content_ = normalContent;
 }
 
-NotificationContent::NotificationContent(const std::shared_ptr<NotificationLongTextContent> &longTextContent)
+NotificationContent::NotificationContent(const std::shared_ptr<NotificationLongTextContent>& longTextContent)
 {
     if (!longTextContent) {
         LOGE("NotificationLongTextContent can not be null");
@@ -40,7 +40,7 @@ NotificationContent::NotificationContent(const std::shared_ptr<NotificationLongT
     content_ = longTextContent;
 }
 
-NotificationContent::NotificationContent(const std::shared_ptr<NotificationMultiLineContent> &multiLineContent)
+NotificationContent::NotificationContent(const std::shared_ptr<NotificationMultiLineContent>& multiLineContent)
 {
     if (!multiLineContent) {
         LOGE("NotificationMultiLineContent can not be null");
@@ -51,8 +51,7 @@ NotificationContent::NotificationContent(const std::shared_ptr<NotificationMulti
     content_ = multiLineContent;
 }
 
-NotificationContent::~NotificationContent()
-{}
+NotificationContent::~NotificationContent() {}
 
 NotificationContent::Type NotificationContent::GetContentType() const
 {
@@ -64,7 +63,7 @@ std::shared_ptr<NotificationBasicContent> NotificationContent::GetNotificationCo
     return content_;
 }
 
-bool NotificationContent::ToJson(nlohmann::json &jsonObject) const
+bool NotificationContent::ToJson(nlohmann::json& jsonObject) const
 {
     jsonObject["contentType"] = static_cast<int32_t>(GetContentType());
     jsonObject["notificationContentType"] = static_cast<int32_t>(GetContentType());
@@ -83,5 +82,5 @@ bool NotificationContent::ToJson(nlohmann::json &jsonObject) const
 
     return true;
 }
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS

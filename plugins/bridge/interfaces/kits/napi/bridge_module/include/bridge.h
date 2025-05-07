@@ -54,8 +54,11 @@ public:
     void SetTerminate(bool terminate);
 
     ErrorCode SendMessageBinary(const std::vector<uint8_t>& data, std::shared_ptr<MethodData>& methodData);
-    CodecType GetCodecType() { return codecType_; };
-  
+    CodecType GetCodecType()
+    {
+        return codecType_;
+    };
+
 private:
     std::string bridgeName_;
     int32_t instanceId_;
@@ -81,8 +84,8 @@ private:
     void OnPlatformSendMessageResponse(const std::string& data);
     void OnPlatformSendWillTerminate(bool data);
 
-    void OnPlatformMethodResultBinary(const std::string& methodName, int errorCode,
-        const std::string& errorMessage, std::unique_ptr<Ace::Platform::BufferMapping> result);
+    void OnPlatformMethodResultBinary(const std::string& methodName, int errorCode, const std::string& errorMessage,
+        std::unique_ptr<Ace::Platform::BufferMapping> result);
     void OnPlatformCallMethodBinary(const std::string& methodName, std::unique_ptr<Ace::Platform::BufferMapping> data);
     void OnPlatformSendMessageBinary(std::unique_ptr<Ace::Platform::BufferMapping> data);
 };

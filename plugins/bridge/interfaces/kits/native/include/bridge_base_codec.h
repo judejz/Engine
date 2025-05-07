@@ -20,7 +20,7 @@
 #include <string>
 
 namespace OHOS::Plugin::Bridge {
-template <typename T, typename R>
+template<typename T, typename R>
 class BridgeBaseCodec {
 public:
     BridgeBaseCodec() = default;
@@ -43,5 +43,5 @@ protected:
     virtual std::unique_ptr<R> EncodeInner(const T& data) const = 0;
     virtual std::unique_ptr<T> DecodeInner(const R& data) const = 0;
 };
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge
 #endif

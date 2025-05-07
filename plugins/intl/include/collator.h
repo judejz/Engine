@@ -38,10 +38,10 @@ typedef enum CompareResult {
 
 class Collator {
 public:
-    Collator(std::vector<std::string> &localeTags, std::map<std::string, std::string> &options);
+    Collator(std::vector<std::string>& localeTags, std::map<std::string, std::string>& options);
     ~Collator();
-    CompareResult Compare(const std::string &first, const std::string &second);
-    void ResolvedOptions(std::map<std::string, std::string> &options);
+    CompareResult Compare(const std::string& first, const std::string& second);
+    void ResolvedOptions(std::map<std::string, std::string>& options);
 
 private:
     std::string localeStr;
@@ -55,13 +55,13 @@ private:
 
     std::unique_ptr<LocaleInfo> localeInfo = nullptr;
     icu::Locale locale;
-    icu::Collator *collatorPtr = nullptr;
+    icu::Collator* collatorPtr = nullptr;
     bool createSuccess = false;
 
     std::set<std::string> GetValidLocales();
-    std::string ParseOption(std::map<std::string, std::string> &options, const std::string &key);
-    void ParseAllOptions(std::map<std::string, std::string> &options);
-    bool IsValidCollation(std::string &collation);
+    std::string ParseOption(std::map<std::string, std::string>& options, const std::string& key);
+    void ParseAllOptions(std::map<std::string, std::string>& options);
+    bool IsValidCollation(std::string& collation);
     void SetCollation();
     void SetUsage();
     void SetNumeric();

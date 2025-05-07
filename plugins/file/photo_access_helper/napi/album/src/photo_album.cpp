@@ -62,7 +62,7 @@ PhotoAlbumSubType PhotoAlbum::GetPhotoAlbumSubType() const
     return subType_;
 }
 
-void PhotoAlbum::SetAlbumUri(const string &uri)
+void PhotoAlbum::SetAlbumUri(const string& uri)
 {
     uri_ = uri;
 }
@@ -72,7 +72,7 @@ const string& PhotoAlbum::GetAlbumUri() const
     return uri_;
 }
 
-void PhotoAlbum::SetAlbumName(const string &albumName)
+void PhotoAlbum::SetAlbumName(const string& albumName)
 {
     albumName_ = albumName;
 }
@@ -82,7 +82,7 @@ const string& PhotoAlbum::GetAlbumName() const
     return albumName_;
 }
 
-void PhotoAlbum::SetCoverUri(const string &coverUri)
+void PhotoAlbum::SetCoverUri(const string& coverUri)
 {
     coverUri_ = coverUri;
 }
@@ -152,7 +152,7 @@ double PhotoAlbum::GetLongitude() const
     return longitude_;
 }
 
-void PhotoAlbum::SetRelativePath(const string &relativePath)
+void PhotoAlbum::SetRelativePath(const string& relativePath)
 {
     relativePath_ = relativePath;
 }
@@ -202,7 +202,7 @@ int32_t PhotoAlbum::GetDisplayLevel() const
     return displayLevel_;
 }
 
-void PhotoAlbum::SetAlbumLocalIdentifier(const string &localIdentifier)
+void PhotoAlbum::SetAlbumLocalIdentifier(const string& localIdentifier)
 {
     localIdentifier_ = localIdentifier;
 }
@@ -220,15 +220,15 @@ bool PhotoAlbum::IsUserPhotoAlbum(const PhotoAlbumType albumType, const PhotoAlb
 bool PhotoAlbum::CheckPhotoAlbumType(const PhotoAlbumType albumType)
 {
     return (albumType == PhotoAlbumType::USER) || (albumType == PhotoAlbumType::SYSTEM) ||
-        (albumType == PhotoAlbumType::SMART) || (albumType == PhotoAlbumType::SOURCE);
+           (albumType == PhotoAlbumType::SMART) || (albumType == PhotoAlbumType::SOURCE);
 }
 
 bool PhotoAlbum::CheckPhotoAlbumSubType(const PhotoAlbumSubType albumSubType)
 {
     return (albumSubType == PhotoAlbumSubType::USER_GENERIC) || (albumSubType == PhotoAlbumSubType::ANY) ||
-        ((albumSubType >= PhotoAlbumSubType::SYSTEM_START) && (albumSubType <= PhotoAlbumSubType::SYSTEM_END)) ||
-        ((albumSubType >= PhotoAlbumSubType::ANALYSIS_START) && (albumSubType <= PhotoAlbumSubType::ANALYSIS_END)) ||
-        (albumSubType == PhotoAlbumSubType::SOURCE_GENERIC);
+           ((albumSubType >= PhotoAlbumSubType::SYSTEM_START) && (albumSubType <= PhotoAlbumSubType::SYSTEM_END)) ||
+           ((albumSubType >= PhotoAlbumSubType::ANALYSIS_START) && (albumSubType <= PhotoAlbumSubType::ANALYSIS_END)) ||
+           (albumSubType == PhotoAlbumSubType::SOURCE_GENERIC);
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

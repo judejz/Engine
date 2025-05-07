@@ -172,7 +172,7 @@ struct {
     jmethodID onWebMessagePortEvent;
     jobject globalRef;
 } g_webWebviewClass;
-}
+} // namespace
 
 bool WebviewControllerJni::Register(void* env)
 {
@@ -212,24 +212,24 @@ void WebviewControllerJni::NativeInit(JNIEnv* env, jobject jobj)
     g_webWebviewClass.zoom = env->GetMethodID(cls, METHOD_ZOOM, SIGNATURE_ZOOM);
     g_webWebviewClass.stop = env->GetMethodID(cls, METHOD_STOP, SIGNATURE_STOP);
     g_webWebviewClass.clearHistory = env->GetMethodID(cls, METHOD_CLEAR_HISTORY, SIGNATURE_CLEAR_HISTORY);
-    g_webWebviewClass.setCustomUserAgent = env->GetMethodID(cls,
-        METHOD_SET_CUSTOM_USER_AGENT, SIGNATURE_SET_CUSTOM_USER_AGENT);
-    g_webWebviewClass.getCustomUserAgent = env->GetMethodID(cls,
-        METHOD_GET_CUSTOM_USER_AGENT, SIGNATURE_GET_CUSTOM_USER_AGENT);
-    g_webWebviewClass.getBackForwardEntries = env->GetMethodID(cls,
-        METHOD_GETBACKFORWARDENTRIES, SIGNATURE_GETBACKFORWARDENTRIES);
+    g_webWebviewClass.setCustomUserAgent =
+        env->GetMethodID(cls, METHOD_SET_CUSTOM_USER_AGENT, SIGNATURE_SET_CUSTOM_USER_AGENT);
+    g_webWebviewClass.getCustomUserAgent =
+        env->GetMethodID(cls, METHOD_GET_CUSTOM_USER_AGENT, SIGNATURE_GET_CUSTOM_USER_AGENT);
+    g_webWebviewClass.getBackForwardEntries =
+        env->GetMethodID(cls, METHOD_GETBACKFORWARDENTRIES, SIGNATURE_GETBACKFORWARDENTRIES);
     g_webWebviewClass.removeCache = env->GetMethodID(cls, METHOD_REMOVECACHE, SIGNATURE_REMOVECACHE);
     g_webWebviewClass.backOrForward = env->GetMethodID(cls, METHOD_BACKORFORWARD, SIGNATURE_BACKORFORWARD);
     g_webWebviewClass.getTitle = env->GetMethodID(cls, METHOD_GETTITLE, SIGNATURE_GETTITLE);
     g_webWebviewClass.getPageHeight = env->GetMethodID(cls, METHOD_GETPAGEHEIGHT, SIGNATURE_GETPAGEHEIGHT);
-    g_webWebviewClass.createWebMessagePorts = env->GetMethodID(cls,
-        METHOD_CREATEWEBMESSAGEPORTS, SIGNATURE_CREATEWEBMESSAGEPORTS);
+    g_webWebviewClass.createWebMessagePorts =
+        env->GetMethodID(cls, METHOD_CREATEWEBMESSAGEPORTS, SIGNATURE_CREATEWEBMESSAGEPORTS);
     g_webWebviewClass.postWebMessage = env->GetMethodID(cls, METHOD_POSTWEBMESSAGE, SIGNATURE_POSTWEBMESSAGE);
-    g_webWebviewClass.closeWebMessagePort = env->GetMethodID(cls,
-        METHOD_CLOSEWEBMESSAGEPORT, SIGNATURE_CLOSEWEBMESSAGEPORT);
+    g_webWebviewClass.closeWebMessagePort =
+        env->GetMethodID(cls, METHOD_CLOSEWEBMESSAGEPORT, SIGNATURE_CLOSEWEBMESSAGEPORT);
     g_webWebviewClass.postMessageEvent = env->GetMethodID(cls, METHOD_POSTMESSAGEEVENT, SIGNATURE_POSTMESSAGEEVENT);
-    g_webWebviewClass.onWebMessagePortEvent = env->GetMethodID(cls,
-        METHOD_ONWEBMESSAGEPORTEVENT, SIGNATURE_ONWEBMESSAGEPORTEVENT);
+    g_webWebviewClass.onWebMessagePortEvent =
+        env->GetMethodID(cls, METHOD_ONWEBMESSAGEPORTEVENT, SIGNATURE_ONWEBMESSAGEPORTEVENT);
     env->DeleteLocalRef(cls);
 }
 
@@ -252,8 +252,8 @@ void WebviewControllerJni::OnReceiveValue(JNIEnv* env, jclass jcls, jstring jRes
     WebviewController::OnReceiveValue(result, nativeId);
 }
 
-ErrCode WebviewControllerJni::LoadUrl(int id, const std::string& url,
-    const std::map<std::string, std::string>& httpHeaders)
+ErrCode WebviewControllerJni::LoadUrl(
+    int id, const std::string& url, const std::map<std::string, std::string>& httpHeaders)
 {
     auto env = ARKUI_X_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.loadUrl)) {
@@ -268,8 +268,7 @@ ErrCode WebviewControllerJni::LoadUrl(int id, const std::string& url,
         CHECK_NULL_RETURN(mapClass, INIT_ERROR);
         jmethodID init = env->GetMethodID(mapClass, "<init>", "()V");
         CHECK_NULL_RETURN(init, INIT_ERROR);
-        jmethodID put = env->GetMethodID(mapClass, "put",
-            "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;");
+        jmethodID put = env->GetMethodID(mapClass, "put", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;");
         CHECK_NULL_RETURN(put, INIT_ERROR);
         jobject httpHeaderMap = env->NewObject(mapClass, init);
         CHECK_NULL_RETURN(httpHeaderMap, INIT_ERROR);
@@ -308,8 +307,7 @@ ErrCode WebviewControllerJni::LoadData(int id, const std::string& data, const st
     CHECK_NULL_RETURN(mapClass, INIT_ERROR);
     jmethodID init = env->GetMethodID(mapClass, "<init>", "()V");
     CHECK_NULL_RETURN(init, INIT_ERROR);
-    jmethodID put = env->GetMethodID(mapClass, "put",
-        "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;");
+    jmethodID put = env->GetMethodID(mapClass, "put", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;");
     CHECK_NULL_RETURN(put, INIT_ERROR);
     jobject paramContainer = env->NewObject(mapClass, init);
     CHECK_NULL_RETURN(paramContainer, INIT_ERROR);
@@ -376,8 +374,8 @@ std::string WebviewControllerJni::GetUrl(int id)
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.getUrl)) {
         return "";
     }
-    jstring jResult = static_cast<jstring>(
-        env->CallObjectMethod(g_webWebviewClass.globalRef, g_webWebviewClass.getUrl, id));
+    jstring jResult =
+        static_cast<jstring>(env->CallObjectMethod(g_webWebviewClass.globalRef, g_webWebviewClass.getUrl, id));
     if (env->ExceptionCheck()) {
         env->ExceptionDescribe();
         env->ExceptionClear();
@@ -401,8 +399,8 @@ bool WebviewControllerJni::AccessForward(int id)
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.accessForward)) {
         return false;
     }
-    jstring jResult = static_cast<jstring>(
-        env->CallObjectMethod(g_webWebviewClass.globalRef, g_webWebviewClass.accessForward, id));
+    jstring jResult =
+        static_cast<jstring>(env->CallObjectMethod(g_webWebviewClass.globalRef, g_webWebviewClass.accessForward, id));
     if (env->ExceptionCheck()) {
         env->ExceptionDescribe();
         env->ExceptionClear();
@@ -426,8 +424,8 @@ bool WebviewControllerJni::AccessBackward(int id)
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.accessBackward)) {
         return false;
     }
-    jstring jResult = static_cast<jstring>(
-        env->CallObjectMethod(g_webWebviewClass.globalRef, g_webWebviewClass.accessBackward, id));
+    jstring jResult =
+        static_cast<jstring>(env->CallObjectMethod(g_webWebviewClass.globalRef, g_webWebviewClass.accessBackward, id));
     if (env->ExceptionCheck()) {
         env->ExceptionDescribe();
         env->ExceptionClear();
@@ -481,8 +479,8 @@ void WebviewControllerJni::EvaluateJavaScript(int id, const std::string& script,
 
     jstring JsName = env->NewStringUTF(script.c_str());
     CHECK_NULL_VOID(JsName);
-    env->CallVoidMethod(g_webWebviewClass.globalRef,
-        g_webWebviewClass.evaluateJavascript, id, JsName, asyncCallbackInfoId);
+    env->CallVoidMethod(
+        g_webWebviewClass.globalRef, g_webWebviewClass.evaluateJavascript, id, JsName, asyncCallbackInfoId);
     env->DeleteLocalRef(JsName);
 }
 
@@ -731,8 +729,8 @@ std::string WebviewControllerJni::GetTitle(int id)
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.getTitle)) {
         return "";
     }
-    jstring jResult = static_cast<jstring>(
-        env->CallObjectMethod(g_webWebviewClass.globalRef, g_webWebviewClass.getTitle, id));
+    jstring jResult =
+        static_cast<jstring>(env->CallObjectMethod(g_webWebviewClass.globalRef, g_webWebviewClass.getTitle, id));
     if (env->ExceptionCheck()) {
         env->ExceptionDescribe();
         env->ExceptionClear();
@@ -757,8 +755,8 @@ int32_t WebviewControllerJni::GetPageHeight(int id)
         return -1;
     }
 
-    auto height = static_cast<int32_t>(env->CallIntMethod(
-        g_webWebviewClass.globalRef, g_webWebviewClass.getPageHeight, id));
+    auto height =
+        static_cast<int32_t>(env->CallIntMethod(g_webWebviewClass.globalRef, g_webWebviewClass.getPageHeight, id));
     return height;
 }
 
@@ -770,9 +768,9 @@ void WebviewControllerJni::CreateWebMessagePorts(int id, std::vector<std::string
     }
 
     jstring jstr = nullptr;
-    const char *str = nullptr;
-    jobjectArray jReturnObjectArray = (jobjectArray)env->CallObjectMethod(g_webWebviewClass.globalRef,
-        g_webWebviewClass.createWebMessagePorts, id);
+    const char* str = nullptr;
+    jobjectArray jReturnObjectArray =
+        (jobjectArray)env->CallObjectMethod(g_webWebviewClass.globalRef, g_webWebviewClass.createWebMessagePorts, id);
     jsize arrayLength = env->GetArrayLength(jReturnObjectArray);
     for (int index = 0; index < arrayLength; index++) {
         jstr = static_cast<jstring>(env->GetObjectArrayElement(jReturnObjectArray, index));
@@ -793,8 +791,8 @@ void WebviewControllerJni::CreateWebMessagePorts(int id, std::vector<std::string
     }
 }
 
-void WebviewControllerJni::PostWebMessage(int id, std::string& message, std::vector<std::string>& ports,
-    std::string& targetUrl)
+void WebviewControllerJni::PostWebMessage(
+    int id, std::string& message, std::vector<std::string>& ports, std::string& targetUrl)
 {
     auto env = ARKUI_X_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.postWebMessage)) {
@@ -826,8 +824,8 @@ void WebviewControllerJni::PostWebMessage(int id, std::string& message, std::vec
         env->DeleteLocalRef(jMessage);
         return;
     }
-    env->CallVoidMethod(g_webWebviewClass.globalRef, g_webWebviewClass.postWebMessage, id, jMessage, objectArray,
-        jTargetUrl);
+    env->CallVoidMethod(
+        g_webWebviewClass.globalRef, g_webWebviewClass.postWebMessage, id, jMessage, objectArray, jTargetUrl);
     env->DeleteLocalRef(jMessage);
     env->DeleteLocalRef(jTargetUrl);
     if (env->ExceptionCheck()) {
@@ -849,8 +847,7 @@ void WebviewControllerJni::CloseWebMessagePort(int id, const std::string& portHa
     env->DeleteLocalRef(JPortHandle);
 }
 
-ErrCode WebviewControllerJni::PostMessageEvent(int id, const std::string& portHandle,
-    const std::string& webMessage)
+ErrCode WebviewControllerJni::PostMessageEvent(int id, const std::string& portHandle, const std::string& webMessage)
 {
     auto env = ARKUI_X_Plugin_GetJniEnv();
     if (!(env) || !(g_webWebviewClass.globalRef) || !(g_webWebviewClass.postMessageEvent)) {
@@ -884,8 +881,8 @@ ErrCode WebviewControllerJni::OnWebMessagePortEvent(int id, const std::string& p
 
     jstring JPortHandle = env->NewStringUTF(portHandle.c_str());
     CHECK_NULL_RETURN(JPortHandle, CAN_NOT_REGISTER_MESSAGE_EVENT);
-    auto result = static_cast<ErrCode>(env->CallIntMethod(
-        g_webWebviewClass.globalRef, g_webWebviewClass.onWebMessagePortEvent, id, JPortHandle));
+    auto result = static_cast<ErrCode>(
+        env->CallIntMethod(g_webWebviewClass.globalRef, g_webWebviewClass.onWebMessagePortEvent, id, JPortHandle));
     env->DeleteLocalRef(JPortHandle);
 
     if (env->ExceptionCheck()) {
@@ -925,4 +922,4 @@ void WebviewControllerJni::OnMessage(JNIEnv* env, jclass jcls, jint jWebId, jstr
     int32_t webId = static_cast<int32_t>(jWebId);
     WebMessagePort::OnMessage(webId, portHandle, result);
 }
-}
+} // namespace OHOS::Plugin

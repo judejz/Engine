@@ -32,8 +32,8 @@ ErrCode WebDataBaseIOS::DeleteHttpAuthCredentials()
     return NO_ERROR;
 }
 
-ErrCode WebDataBaseIOS::SaveHttpAuthCredentials(const std::string& host, const std::string& realm,
-    const std::string& username, const char* password)
+ErrCode WebDataBaseIOS::SaveHttpAuthCredentials(
+    const std::string& host, const std::string& realm, const std::string& username, const char* password)
 {
     bool result = saveHttpAuthCredentialsOC(host, realm, username, password);
     if (!result) {
@@ -42,8 +42,8 @@ ErrCode WebDataBaseIOS::SaveHttpAuthCredentials(const std::string& host, const s
     return NO_ERROR;
 }
 
-ErrCode WebDataBaseIOS::GetHttpAuthCredentials(const std::string& host, const std::string& realm,
-    std::string& username, char* password, uint32_t passwordSize)
+ErrCode WebDataBaseIOS::GetHttpAuthCredentials(
+    const std::string& host, const std::string& realm, std::string& username, char* password, uint32_t passwordSize)
 {
     bool result = getHttpAuthCredentialsOC(host, realm, username, password, passwordSize);
     if (!result) {

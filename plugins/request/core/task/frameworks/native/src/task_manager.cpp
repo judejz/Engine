@@ -29,7 +29,7 @@ TaskManager& TaskManager::Get()
     return instance;
 }
 
-ITask *TaskManager::Create(const Config &config)
+ITask* TaskManager::Create(const Config& config)
 {
     if (adapter_ == nullptr) {
         REQUEST_HILOGE("TaskManager invalid adapter");
@@ -53,7 +53,7 @@ int32_t TaskManager::Remove(int64_t taskId)
     return adapter_->Remove(taskId);
 }
 
-int32_t TaskManager::GetTaskInfo(int64_t taskId, const std::string &token, TaskInfo &info)
+int32_t TaskManager::GetTaskInfo(int64_t taskId, const std::string& token, TaskInfo& info)
 {
     REQUEST_HILOGI("Get Task Info: [%{public}ld], token: %{public}s", taskId, token.c_str());
     if (adapter_ == nullptr) {
@@ -63,7 +63,7 @@ int32_t TaskManager::GetTaskInfo(int64_t taskId, const std::string &token, TaskI
     return adapter_->GetTaskInfo(taskId, token, info);
 }
 
-int32_t TaskManager::Search(const Filter &filter, std::vector<std::string> &taskIdList)
+int32_t TaskManager::Search(const Filter& filter, std::vector<std::string>& taskIdList)
 {
     REQUEST_HILOGI("Search Task");
     REQUEST_HILOGI("filter before: %{public}lld", filter.before);

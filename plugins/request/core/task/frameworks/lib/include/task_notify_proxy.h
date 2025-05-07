@@ -31,7 +31,7 @@ public:
     int32_t AddSubListener(std::shared_ptr<TaskNotifyInterface> listener);
     int32_t RemoveSubListener(std::shared_ptr<TaskNotifyInterface> listener);
     size_t Size();
-    void OnCallback(const std::string &params) override;
+    void OnCallback(const std::string& params) override;
 
 private:
     std::recursive_mutex mutex_;

@@ -42,12 +42,12 @@ static constexpr const int EVENT_PARAM_ZERO = 0;
 static constexpr const int EVENT_PARAM_ONE = 1;
 static constexpr const int EVENT_PARAM_TWO = 2;
 static constexpr size_t MAX_LIMIT = 5 * 1024 * 1024;
-static constexpr const char *TLS12_SECURITY_CIPHER_SUITE = R"(DEFAULT:!CBC:!eNULL:!EXPORT)";
+static constexpr const char* TLS12_SECURITY_CIPHER_SUITE = R"(DEFAULT:!CBC:!eNULL:!EXPORT)";
 
 HttpExec::StaticVariable HttpExec::staticVariable_;
 HttpExec::StaticContextVec HttpExec::staticContextSet_;
 
-napi_value HttpExec::RequestCallback(RequestContext *context)
+napi_value HttpExec::RequestCallback(RequestContext* context)
 {
     napi_value result = HttpExec::BuildRequestCallback(context);
     context->StopAndCacheNapiPerformanceTiming(HttpConstant::RESPONSE_TOTAL_TIMING);
@@ -64,21 +64,21 @@ napi_value HttpExec::RequestInStreamCallback(RequestContext* context)
     return number;
 }
 
-static void RequestContextDeleter(RequestContext *context)
+static void RequestContextDeleter(RequestContext* context)
 {
     context->DeleteReference();
     delete context;
     context = nullptr;
 }
 
-static void AsyncWorkRequestInStreamCallback(napi_env env, napi_status status, void *data)
+static void AsyncWorkRequestInStreamCallback(napi_env env, napi_status status, void* data)
 {
     if (status != napi_ok) {
         return;
     }
-    std::unique_ptr<RequestContext, decltype(&RequestContextDeleter)> context(static_cast<RequestContext *>(data),
-                                                                              RequestContextDeleter);
-    napi_value argv[EVENT_PARAM_TWO] = {nullptr};
+    std::unique_ptr<RequestContext, decltype(&RequestContextDeleter)> context(
+        static_cast<RequestContext*>(data), RequestContextDeleter);
+    napi_value argv[EVENT_PARAM_TWO] = { nullptr };
     if (context->IsParseOK() && context->IsExecOK()) {
         argv[EVENT_PARAM_ZERO] = NapiUtils::GetUndefined(env);
         argv[EVENT_PARAM_ONE] = HttpExec::RequestInStreamCallback(context.get());
@@ -114,14 +114,14 @@ static void AsyncWorkRequestInStreamCallback(napi_env env, napi_status status, v
     }
 }
 
-static void AsyncWorkRequestCallback(napi_env env, napi_status status, void *data)
+static void AsyncWorkRequestCallback(napi_env env, napi_status status, void* data)
 {
     if (status != napi_ok) {
         return;
     }
-    std::unique_ptr<RequestContext, decltype(&RequestContextDeleter)> context(static_cast<RequestContext *>(data),
-                                                                              RequestContextDeleter);
-    napi_value argv[EVENT_PARAM_TWO] = {nullptr};
+    std::unique_ptr<RequestContext, decltype(&RequestContextDeleter)> context(
+        static_cast<RequestContext*>(data), RequestContextDeleter);
+    napi_value argv[EVENT_PARAM_TWO] = { nullptr };
     if (context->IsParseOK() && context->IsExecOK()) {
         argv[EVENT_PARAM_ZERO] = NapiUtils::GetUndefined(env);
         argv[EVENT_PARAM_ONE] = HttpExec::RequestCallback(context.get());
@@ -156,13 +156,13 @@ bool HttpExec::RequestWithoutCache(RequestContext* context)
 {
     std::vector<std::string> vec;
     std::for_each(context->options.GetHeader().begin(), context->options.GetHeader().end(),
-                  [&vec](const std::pair<std::string, std::string> &p) {
-                      if (!p.second.empty()) {
-                          vec.emplace_back(p.first + HttpConstant::HTTP_HEADER_SEPARATOR + p.second);
-                      } else {
-                          vec.emplace_back(p.first + HttpConstant::HTTP_HEADER_BLANK_SEPARATOR);
-                      }
-                  });
+        [&vec](const std::pair<std::string, std::string>& p) {
+            if (!p.second.empty()) {
+                vec.emplace_back(p.first + HttpConstant::HTTP_HEADER_SEPARATOR + p.second);
+            } else {
+                vec.emplace_back(p.first + HttpConstant::HTTP_HEADER_BLANK_SEPARATOR);
+            }
+        });
     context->SetCurlHeaderList(MakeHeaders(vec));
 
     context->response.SetRequestTime(HttpTime::GetNowTimeGMT());
@@ -199,13 +199,12 @@ bool HttpExec::ExecRequest(RequestContext* context)
         context->SetErrorCode(NapiUtils::NETSTACK_NAPI_INTERNAL_ERROR);
         if (context->GetManager() && EventManager::IsManagerValid(context->GetManager())) {
             if (context->IsRequestInStream()) {
-                NapiUtils::CreateUvQueueWorkByModuleId(
-                    context->GetEnv(), std::bind(AsyncWorkRequestInStreamCallback, context->GetEnv(), napi_ok, context),
+                NapiUtils::CreateUvQueueWorkByModuleId(context->GetEnv(),
+                    std::bind(AsyncWorkRequestInStreamCallback, context->GetEnv(), napi_ok, context),
                     context->GetModuleId());
             } else {
-                NapiUtils::CreateUvQueueWorkByModuleId(
-                    context->GetEnv(), std::bind(AsyncWorkRequestCallback, context->GetEnv(), napi_ok, context),
-                    context->GetModuleId());
+                NapiUtils::CreateUvQueueWorkByModuleId(context->GetEnv(),
+                    std::bind(AsyncWorkRequestCallback, context->GetEnv(), napi_ok, context), context->GetModuleId());
             }
         }
         return false;
@@ -213,17 +212,17 @@ bool HttpExec::ExecRequest(RequestContext* context)
     return true;
 }
 
-napi_value HttpExec::BuildRequestCallback(RequestContext *context)
+napi_value HttpExec::BuildRequestCallback(RequestContext* context)
 {
     napi_value object = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), object) != napi_object) {
         return nullptr;
     }
 
-    NapiUtils::SetUint32Property(context->GetEnv(), object, HttpConstant::RESPONSE_KEY_RESPONSE_CODE,
-                                 context->response.GetResponseCode());
-    NapiUtils::SetStringPropertyUtf8(context->GetEnv(), object, HttpConstant::RESPONSE_KEY_COOKIES,
-                                     context->response.GetCookies());
+    NapiUtils::SetUint32Property(
+        context->GetEnv(), object, HttpConstant::RESPONSE_KEY_RESPONSE_CODE, context->response.GetResponseCode());
+    NapiUtils::SetStringPropertyUtf8(
+        context->GetEnv(), object, HttpConstant::RESPONSE_KEY_COOKIES, context->response.GetCookies());
 
     napi_value header = MakeResponseHeader(context->GetEnv(), context);
     if (NapiUtils::GetValueType(context->GetEnv(), header) == napi_object) {
@@ -234,11 +233,11 @@ napi_value HttpExec::BuildRequestCallback(RequestContext *context)
         return object;
     }
 
-    auto contentType = CommonUtils::ToLower(const_cast<std::map<std::string, std::string> &>(
+    auto contentType = CommonUtils::ToLower(const_cast<std::map<std::string, std::string>&>(
         context->response.GetHeader())[HttpConstant::HTTP_CONTENT_TYPE]);
     if (contentType.find(HttpConstant::HTTP_CONTENT_TYPE_OCTET_STREAM) != std::string::npos ||
         contentType.find(HttpConstant::HTTP_CONTENT_TYPE_IMAGE) != std::string::npos) {
-        void *data = nullptr;
+        void* data = nullptr;
         auto body = context->response.GetResult();
         napi_value arrayBuffer = NapiUtils::CreateArrayBuffer(context->GetEnv(), body.size(), &data);
         if (data != nullptr && arrayBuffer != nullptr) {
@@ -249,15 +248,15 @@ napi_value HttpExec::BuildRequestCallback(RequestContext *context)
             NapiUtils::SetNamedProperty(context->GetEnv(), object, HttpConstant::RESPONSE_KEY_RESULT, arrayBuffer);
         }
         NapiUtils::SetUint32Property(context->GetEnv(), object, HttpConstant::RESPONSE_KEY_RESULT_TYPE,
-                                     static_cast<uint32_t>(HttpDataType::ARRAY_BUFFER));
+            static_cast<uint32_t>(HttpDataType::ARRAY_BUFFER));
         return object;
     }
 
     /* now just support utf8 */
-    NapiUtils::SetStringPropertyUtf8(context->GetEnv(), object, HttpConstant::RESPONSE_KEY_RESULT,
-                                     context->response.GetResult());
-    NapiUtils::SetUint32Property(context->GetEnv(), object, HttpConstant::RESPONSE_KEY_RESULT_TYPE,
-                                 static_cast<uint32_t>(HttpDataType::STRING));
+    NapiUtils::SetStringPropertyUtf8(
+        context->GetEnv(), object, HttpConstant::RESPONSE_KEY_RESULT, context->response.GetResult());
+    NapiUtils::SetUint32Property(
+        context->GetEnv(), object, HttpConstant::RESPONSE_KEY_RESULT_TYPE, static_cast<uint32_t>(HttpDataType::STRING));
     return object;
 }
 
@@ -323,9 +322,9 @@ void HttpExec::RunThread()
         std::this_thread::sleep_for(std::chrono::milliseconds(CURL_TIMEOUT_MS));
 
         std::unique_lock l(staticVariable_.mutex);
-        auto &contextMap = staticVariable_.contextMap;
-        staticVariable_.conditionVariable.wait_for(l, std::chrono::seconds(CONDITION_TIMEOUT_S),
-            [contextMap] { return !contextMap.empty(); });
+        auto& contextMap = staticVariable_.contextMap;
+        staticVariable_.conditionVariable.wait_for(
+            l, std::chrono::seconds(CONDITION_TIMEOUT_S), [contextMap] { return !contextMap.empty(); });
     }
 }
 
@@ -364,14 +363,14 @@ size_t HttpExec::OnWritingMemoryBody(const void* data, size_t size, void* userDa
 }
 
 static void MakeSetCookieArray(napi_env env, napi_value header,
-                               const std::pair<const std::basic_string<char>, std::basic_string<char>> &headerElement)
+    const std::pair<const std::basic_string<char>, std::basic_string<char>>& headerElement)
 {
     std::vector<std::string> cookieVec =
         CommonUtils::Split(headerElement.second, HttpConstant::RESPONSE_KEY_SET_COOKIE_SEPARATOR);
     uint32_t index = 0;
     auto len = cookieVec.size();
     auto array = NapiUtils::CreateArray(env, len);
-    for (const auto &setCookie : cookieVec) {
+    for (const auto& setCookie : cookieVec) {
         auto str = NapiUtils::CreateStringUtf8(env, setCookie);
         NapiUtils::SetArrayElement(env, array, index, str);
         ++index;
@@ -379,9 +378,9 @@ static void MakeSetCookieArray(napi_env env, napi_value header,
     NapiUtils::SetArrayProperty(env, header, HttpConstant::RESPONSE_KEY_SET_COOKIE, array);
 }
 
-static void MakeHeaderWithSetCookieArray(napi_env env, napi_value header, std::map<std::string, std::string> *headerMap)
+static void MakeHeaderWithSetCookieArray(napi_env env, napi_value header, std::map<std::string, std::string>* headerMap)
 {
-    for (const auto &it : *headerMap) {
+    for (const auto& it : *headerMap) {
         if (!it.first.empty() && !it.second.empty()) {
             if (it.first == HttpConstant::RESPONSE_KEY_SET_COOKIE) {
                 MakeSetCookieArray(env, header, it);
@@ -392,20 +391,20 @@ static void MakeHeaderWithSetCookieArray(napi_env env, napi_value header, std::m
     }
 }
 
-static void ResponseHeaderCallback(uv_work_t *work, int status)
+static void ResponseHeaderCallback(uv_work_t* work, int status)
 {
     (void)status;
 
-    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+    auto workWrapper = static_cast<UvWorkWrapper*>(work->data);
     napi_env env = workWrapper->env;
-    auto headerMap = static_cast<std::map<std::string, std::string> *>(workWrapper->data);
+    auto headerMap = static_cast<std::map<std::string, std::string>*>(workWrapper->data);
     auto closeScope = [env](napi_handle_scope scope) { NapiUtils::CloseScope(env, scope); };
     std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(NapiUtils::OpenScope(env), closeScope);
     napi_value header = NapiUtils::CreateObject(env);
     if (NapiUtils::GetValueType(env, header) == napi_object) {
         MakeHeaderWithSetCookieArray(env, header, headerMap);
     }
-    std::pair<napi_value, napi_value> arg = {NapiUtils::GetUndefined(env), header};
+    std::pair<napi_value, napi_value> arg = { NapiUtils::GetUndefined(env), header };
     workWrapper->manager->Emit(workWrapper->type, arg);
     delete headerMap;
     headerMap = nullptr;
@@ -415,12 +414,12 @@ static void ResponseHeaderCallback(uv_work_t *work, int status)
     work = nullptr;
 }
 
-static std::map<std::string, std::string> MakeHeaderWithSetCookie(RequestContext * context)
+static std::map<std::string, std::string> MakeHeaderWithSetCookie(RequestContext* context)
 {
     std::map<std::string, std::string> tempMap = context->response.GetHeader();
     std::string setCookies;
     int loop = 0;
-    for (const auto &setCookie : context->response.GetsetCookie()) {
+    for (const auto& setCookie : context->response.GetsetCookie()) {
         setCookies += setCookie;
         if (loop < context->response.GetsetCookie().size() - 1) {
             setCookies += HttpConstant::RESPONSE_KEY_SET_COOKIE_SEPARATOR;
@@ -522,7 +521,7 @@ void HttpExec::OnDataReceive(napi_env env, napi_status status, void* data)
         return;
     }
 
-    void *buffer = nullptr;
+    void* buffer = nullptr;
     auto tempData = context->GetTempData();
     context->PopTempData();
     if (tempData.empty()) {
@@ -575,9 +574,9 @@ void HttpExec::OnDataProgress(napi_env env, napi_status status, void* data)
     }
 }
 
-void HttpExec::OnDataUploadProgress(napi_env env, napi_status status, void *data)
+void HttpExec::OnDataUploadProgress(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<RequestContext *>(data);
+    auto context = static_cast<RequestContext*>(data);
     if (context == nullptr) {
         NETSTACK_LOGD("OnDataUploadProgress context is null");
         return;
@@ -587,15 +586,15 @@ void HttpExec::OnDataUploadProgress(napi_env env, napi_status status, void *data
         NETSTACK_LOGD("OnDataUploadProgress napi_undefined");
         return;
     }
-    NapiUtils::SetUint32Property(context->GetEnv(), progress, "sendSize",
-                                 static_cast<uint32_t>(context->GetUlLen().nLen));
-    NapiUtils::SetUint32Property(context->GetEnv(), progress, "totalSize",
-                                 static_cast<uint32_t>(context->GetUlLen().tLen));
+    NapiUtils::SetUint32Property(
+        context->GetEnv(), progress, "sendSize", static_cast<uint32_t>(context->GetUlLen().nLen));
+    NapiUtils::SetUint32Property(
+        context->GetEnv(), progress, "totalSize", static_cast<uint32_t>(context->GetUlLen().tLen));
     context->Emit(ON_DATA_SEND_PROGRESS, std::make_pair(NapiUtils::GetUndefined(context->GetEnv()), progress));
 }
 
-int HttpExec::ProgressCallback(void *userData, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal,
-                               curl_off_t ulnow)
+int HttpExec::ProgressCallback(
+    void* userData, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal, curl_off_t ulnow)
 {
     (void)ultotal;
     (void)ulnow;
@@ -653,9 +652,9 @@ struct curl_slist* HttpExec::MakeHeaders(const std::vector<std::string>& vec)
     return header;
 }
 
-napi_value HttpExec::MakeResponseHeader(napi_env env, void *ctx)
+napi_value HttpExec::MakeResponseHeader(napi_env env, void* ctx)
 {
-    auto context = reinterpret_cast<RequestContext *>(ctx);
+    auto context = reinterpret_cast<RequestContext*>(ctx);
     (void)env;
     napi_value header = NapiUtils::CreateObject(context->GetEnv());
     if (!context) {
@@ -663,7 +662,7 @@ napi_value HttpExec::MakeResponseHeader(napi_env env, void *ctx)
         return header;
     }
     if (NapiUtils::GetValueType(context->GetEnv(), header) == napi_object) {
-        for (const auto &it : context->response.GetHeader()) {
+        for (const auto& it : context->response.GetHeader()) {
             if (!it.first.empty() && !it.second.empty()) {
                 NapiUtils::SetStringPropertyUtf8(context->GetEnv(), header, it.first, it.second);
             }
@@ -672,7 +671,7 @@ napi_value HttpExec::MakeResponseHeader(napi_env env, void *ctx)
             uint32_t index = 0;
             auto len = context->response.GetsetCookie().size();
             auto array = NapiUtils::CreateArray(context->GetEnv(), len);
-            for (const auto &setCookie : context->response.GetsetCookie()) {
+            for (const auto& setCookie : context->response.GetsetCookie()) {
                 auto str = NapiUtils::CreateStringUtf8(context->GetEnv(), setCookie);
                 NapiUtils::SetArrayElement(context->GetEnv(), array, index, str);
                 ++index;
@@ -711,8 +710,8 @@ bool HttpExec::ProcByExpectDataType(napi_value object, RequestContext* context)
 {
     switch (context->options.GetHttpDataType()) {
         case HttpDataType::STRING: {
-            NapiUtils::SetStringPropertyUtf8(context->GetEnv(), object, HttpConstant::RESPONSE_KEY_RESULT,
-                context->response.GetResult());
+            NapiUtils::SetStringPropertyUtf8(
+                context->GetEnv(), object, HttpConstant::RESPONSE_KEY_RESULT, context->response.GetResult());
             NapiUtils::SetUint32Property(context->GetEnv(), object, HttpConstant::RESPONSE_KEY_RESULT_TYPE,
                 static_cast<uint32_t>(HttpDataType::STRING));
             return true;
@@ -734,7 +733,7 @@ bool HttpExec::ProcByExpectDataType(napi_value object, RequestContext* context)
             return false;
         }
         case HttpDataType::ARRAY_BUFFER: {
-            void *data = nullptr;
+            void* data = nullptr;
             auto body = context->response.GetResult();
             napi_value arrayBuffer = NapiUtils::CreateArrayBuffer(context->GetEnv(), body.size(), &data);
             if (data != nullptr && arrayBuffer != nullptr) {

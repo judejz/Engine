@@ -47,43 +47,43 @@ std::unordered_set<std::string> JsTask::supportEventsV10_ = {
 };
 
 std::map<std::string, JsTask::Event> JsTask::functionMap_ = {
-    {FUNCTION_PAUSE, JsTask::PauseExec},
-    {FUNCTION_QUERY, JsTask::QueryExec},
-    {FUNCTION_GET_TASK_MIME_TYPE, JsTask::QueryMimeTypeExec},
-    {FUNCTION_DELETE, JsTask::RemoveExec},
-    {FUNCTION_RESUME, JsTask::ResumeExec},
-    {FUNCTION_START, JsTask::StartExec},
-    {FUNCTION_STOP, JsTask::StopExec},
+    { FUNCTION_PAUSE, JsTask::PauseExec },
+    { FUNCTION_QUERY, JsTask::QueryExec },
+    { FUNCTION_GET_TASK_MIME_TYPE, JsTask::QueryMimeTypeExec },
+    { FUNCTION_DELETE, JsTask::RemoveExec },
+    { FUNCTION_RESUME, JsTask::ResumeExec },
+    { FUNCTION_START, JsTask::StartExec },
+    { FUNCTION_STOP, JsTask::StopExec },
 };
 
 std::map<std::string, uint32_t> JsTask::resMap_ = {
-    {FUNCTION_PAUSE, BOOL_RES},
-    {FUNCTION_QUERY, INFO_RES},
-    {FUNCTION_GET_TASK_MIME_TYPE, STR_RES},
-    {FUNCTION_DELETE, BOOL_RES},
-    {FUNCTION_RESUME, BOOL_RES},
-    {FUNCTION_START, BOOL_RES},
+    { FUNCTION_PAUSE, BOOL_RES },
+    { FUNCTION_QUERY, INFO_RES },
+    { FUNCTION_GET_TASK_MIME_TYPE, STR_RES },
+    { FUNCTION_DELETE, BOOL_RES },
+    { FUNCTION_RESUME, BOOL_RES },
+    { FUNCTION_START, BOOL_RES },
 };
 
 std::map<State, DownloadStatus> JsTask::stateMap_ = {
-    {State::INITIALIZED, SESSION_PENDING},
-    {State::WAITING, SESSION_PAUSED},
-    {State::RUNNING, SESSION_RUNNING},
-    {State::RETRYING, SESSION_RUNNING},
-    {State::PAUSED, SESSION_PAUSED},
-    {State::COMPLETED, SESSION_SUCCESS},
-    {State::STOPPED, SESSION_FAILED},
-    {State::FAILED, SESSION_FAILED},
+    { State::INITIALIZED, SESSION_PENDING },
+    { State::WAITING, SESSION_PAUSED },
+    { State::RUNNING, SESSION_RUNNING },
+    { State::RETRYING, SESSION_RUNNING },
+    { State::PAUSED, SESSION_PAUSED },
+    { State::COMPLETED, SESSION_SUCCESS },
+    { State::STOPPED, SESSION_FAILED },
+    { State::FAILED, SESSION_FAILED },
 };
 
 std::map<Reason, DownloadErrorCode> JsTask::failMap_ = {
-    {REASON_OK, ERROR_FILE_ALREADY_EXISTS},
-    {IO_ERROR, ERROR_FILE_ERROR},
-    {REDIRECT_ERROR, ERROR_TOO_MANY_REDIRECTS},
-    {OTHERS_ERROR, ERROR_UNKNOWN},
-    {NETWORK_OFFLINE, ERROR_OFFLINE},
-    {UNSUPPORTED_NETWORK_TYPE, ERROR_UNSUPPORTED_NETWORK_TYPE},
-    {UNSUPPORT_RANGE_REQUEST, ERROR_UNKNOWN},
+    { REASON_OK, ERROR_FILE_ALREADY_EXISTS },
+    { IO_ERROR, ERROR_FILE_ERROR },
+    { REDIRECT_ERROR, ERROR_TOO_MANY_REDIRECTS },
+    { OTHERS_ERROR, ERROR_UNKNOWN },
+    { NETWORK_OFFLINE, ERROR_OFFLINE },
+    { UNSUPPORTED_NETWORK_TYPE, ERROR_UNSUPPORTED_NETWORK_TYPE },
+    { UNSUPPORT_RANGE_REQUEST, ERROR_UNKNOWN },
 };
 
 napi_value JsTask::Pause(napi_env env, napi_callback_info info)
@@ -150,8 +150,8 @@ napi_value JsTask::On(napi_env env, napi_callback_info info)
         }
     }
 
-    auto listener = CreateNotify(env,
-        jsParam.type, jsParam.callback, jsParam.task->GetVersion(), jsParam.task->GetAction());
+    auto listener =
+        CreateNotify(env, jsParam.type, jsParam.callback, jsParam.task->GetVersion(), jsParam.task->GetAction());
     if (listener == nullptr) {
         REQUEST_HILOGE("Create callback object fail");
         return nullptr;
@@ -185,7 +185,7 @@ napi_value JsTask::Off(napi_env env, napi_callback_info info)
         REQUEST_HILOGE("no callback object");
         return nullptr;
     }
-    
+
     if (jsParam.callback == nullptr) {
         jsParam.task->RemoveListener(jsParam.type, nullptr);
     } else {
@@ -200,7 +200,7 @@ napi_value JsTask::Off(napi_env env, napi_callback_info info)
     return nullptr;
 }
 
-bool JsTask::IsSupportType(const std::string &type, Version version)
+bool JsTask::IsSupportType(const std::string& type, Version version)
 {
     if (version == Version::API10) {
         return supportEventsV10_.find(type) != supportEventsV10_.end();
@@ -208,8 +208,8 @@ bool JsTask::IsSupportType(const std::string &type, Version version)
     return supportEventsV9_.find(type) != supportEventsV9_.end();
 }
 
-ExceptionError JsTask::ParseOnOffParameters(napi_env env, napi_callback_info info, bool isRequiredParam,
-    JsParam &jsParam)
+ExceptionError JsTask::ParseOnOffParameters(
+    napi_env env, napi_callback_info info, bool isRequiredParam, JsParam& jsParam)
 {
     ExceptionError err = { .code = E_OK };
     size_t argc = NapiUtils::MAX_ARGC;
@@ -219,7 +219,7 @@ ExceptionError JsTask::ParseOnOffParameters(napi_env env, napi_callback_info inf
     if (status != napi_ok) {
         return { .code = E_PARAMETER_CHECK, .errInfo = "Failed to obtain parameters" };
     }
-    napi_unwrap(env, self, reinterpret_cast<void **>(&jsParam.task));
+    napi_unwrap(env, self, reinterpret_cast<void**>(&jsParam.task));
     if (jsParam.task == nullptr) {
         return { .code = E_PARAMETER_CHECK, .errInfo = "Failed to obtain the current object" };
     }
@@ -253,7 +253,7 @@ ExceptionError JsTask::ParseOnOffParameters(napi_env env, napi_callback_info inf
     return err;
 }
 
-void JsTask::UnifiedType(std::string &type)
+void JsTask::UnifiedType(std::string& type)
 {
     if (type == EVENT_COMPLETE) {
         type = EVENT_COMPLETED;
@@ -263,19 +263,19 @@ void JsTask::UnifiedType(std::string &type)
     }
 }
 
-napi_value JsTask::Exec(napi_env env, napi_callback_info info, const std::string &execType)
+napi_value JsTask::Exec(napi_env env, napi_callback_info info, const std::string& execType)
 {
     auto context = std::make_shared<ExecContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) -> napi_status {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) -> napi_status {
         return ParseInputParameters(env, argc, self, context);
     };
-    auto output = [context, execType](napi_env env, napi_value *result) -> napi_status {
+    auto output = [context, execType](napi_env env, napi_value* result) -> napi_status {
         if (context->retCode != E_OK) {
             return napi_generic_failure;
         }
         return GetResult(env, context, execType, *result);
     };
-    auto exec = [context, execType](AsyncCall::Context *ctx) {
+    auto exec = [context, execType](AsyncCall::Context* ctx) {
         auto handle = functionMap_.find(execType);
         if (handle != functionMap_.end()) {
             context->retCode = handle->second(context);
@@ -287,17 +287,17 @@ napi_value JsTask::Exec(napi_env env, napi_callback_info info, const std::string
     return asyncCall.Call(env, std::move(exec));
 }
 
-napi_status JsTask::ParseInputParameters(napi_env env, size_t argc, napi_value self,
-    const std::shared_ptr<ExecContext> &context)
+napi_status JsTask::ParseInputParameters(
+    napi_env env, size_t argc, napi_value self, const std::shared_ptr<ExecContext>& context)
 {
     NAPI_ASSERT_BASE(env, self != nullptr, "self is nullptr", napi_invalid_arg);
-    NAPI_CALL_BASE(env, napi_unwrap(env, self, reinterpret_cast<void **>(&context->task)), napi_invalid_arg);
+    NAPI_CALL_BASE(env, napi_unwrap(env, self, reinterpret_cast<void**>(&context->task)), napi_invalid_arg);
     NAPI_ASSERT_BASE(env, context->task != nullptr, "there is no native task", napi_invalid_arg);
     return napi_ok;
 }
 
-napi_status JsTask::GetResult(napi_env env, const std::shared_ptr<ExecContext> &context,
-    const std::string &execType, napi_value &result)
+napi_status JsTask::GetResult(
+    napi_env env, const std::shared_ptr<ExecContext>& context, const std::string& execType, napi_value& result)
 {
     if (resMap_[execType] == BOOL_RES) {
         return NapiUtils::Convert2JSValue(env, context->boolRes, result);
@@ -311,7 +311,7 @@ napi_status JsTask::GetResult(napi_env env, const std::shared_ptr<ExecContext> &
     return napi_generic_failure;
 }
 
-int32_t JsTask::StartExec(const std::shared_ptr<ExecContext> &context)
+int32_t JsTask::StartExec(const std::shared_ptr<ExecContext>& context)
 {
     if (context == nullptr || context->task == nullptr) {
         return E_PARAMETER_CHECK;
@@ -331,7 +331,7 @@ int32_t JsTask::StartExec(const std::shared_ptr<ExecContext> &context)
     return ret;
 }
 
-int32_t JsTask::StopExec(const std::shared_ptr<ExecContext> &context)
+int32_t JsTask::StopExec(const std::shared_ptr<ExecContext>& context)
 {
     if (context == nullptr || context->task == nullptr) {
         return E_PARAMETER_CHECK;
@@ -343,10 +343,8 @@ int32_t JsTask::StopExec(const std::shared_ptr<ExecContext> &context)
     if (isStarted && info.progress.state == State::INITIALIZED) {
         info.progress.state = State::RUNNING;
     }
-    if (ret != E_OK ||
-        !(info.progress.state == State::WAITING ||
-        info.progress.state == State::RUNNING ||
-        info.progress.state == State::RETRYING)) {
+    if (ret != E_OK || !(info.progress.state == State::WAITING || info.progress.state == State::RUNNING ||
+                           info.progress.state == State::RETRYING)) {
         REQUEST_HILOGE("StopExec ret: %{public}d  state: %{public}d", ret, info.progress.state);
         return E_TASK_STATE;
     }
@@ -358,7 +356,7 @@ int32_t JsTask::StopExec(const std::shared_ptr<ExecContext> &context)
     return ret;
 }
 
-int32_t JsTask::PauseExec(const std::shared_ptr<ExecContext> &context)
+int32_t JsTask::PauseExec(const std::shared_ptr<ExecContext>& context)
 {
     if (context == nullptr || context->task == nullptr) {
         return E_PARAMETER_CHECK;
@@ -366,10 +364,8 @@ int32_t JsTask::PauseExec(const std::shared_ptr<ExecContext> &context)
 
     TaskInfo info;
     auto ret = TaskManager::Get().GetTaskInfo(context->task->GetId(), "", info);
-    if (ret != E_OK ||
-     !(info.progress.state == State::INITIALIZED ||
-     info.progress.state == State::WAITING ||
-     info.progress.state == State::RUNNING)) {
+    if (ret != E_OK || !(info.progress.state == State::INITIALIZED || info.progress.state == State::WAITING ||
+                           info.progress.state == State::RUNNING)) {
         REQUEST_HILOGE("PauseExec ret: %{public}d  state: %{public}d", ret, info.progress.state);
         return E_TASK_STATE;
     }
@@ -381,7 +377,7 @@ int32_t JsTask::PauseExec(const std::shared_ptr<ExecContext> &context)
     return ret;
 }
 
-int32_t JsTask::QueryExec(const std::shared_ptr<ExecContext> &context)
+int32_t JsTask::QueryExec(const std::shared_ptr<ExecContext>& context)
 {
     if (context == nullptr || context->task == nullptr) {
         return E_PARAMETER_CHECK;
@@ -395,7 +391,7 @@ int32_t JsTask::QueryExec(const std::shared_ptr<ExecContext> &context)
     return ret;
 }
 
-int32_t JsTask::QueryMimeTypeExec(const std::shared_ptr<ExecContext> &context)
+int32_t JsTask::QueryMimeTypeExec(const std::shared_ptr<ExecContext>& context)
 {
     if (context == nullptr || context->task == nullptr) {
         return E_PARAMETER_CHECK;
@@ -409,7 +405,7 @@ int32_t JsTask::QueryMimeTypeExec(const std::shared_ptr<ExecContext> &context)
     return E_OK;
 }
 
-void JsTask::GetDownloadInfo(const TaskInfo &infoRes, DownloadInfo &info)
+void JsTask::GetDownloadInfo(const TaskInfo& infoRes, DownloadInfo& info)
 {
     info.downloadId = strtoul(infoRes.tid.c_str(), NULL, DECIMALISM);
     if (infoRes.progress.state == State::FAILED) {
@@ -446,7 +442,7 @@ void JsTask::GetDownloadInfo(const TaskInfo &infoRes, DownloadInfo &info)
     info.downloadedBytes = infoRes.progress.processed;
 }
 
-int32_t JsTask::RemoveExec(const std::shared_ptr<ExecContext> &context)
+int32_t JsTask::RemoveExec(const std::shared_ptr<ExecContext>& context)
 {
     if (context == nullptr || context->task == nullptr) {
         return E_PARAMETER_CHECK;
@@ -459,7 +455,7 @@ int32_t JsTask::RemoveExec(const std::shared_ptr<ExecContext> &context)
     return ret;
 }
 
-int32_t JsTask::ResumeExec(const std::shared_ptr<ExecContext> &context)
+int32_t JsTask::ResumeExec(const std::shared_ptr<ExecContext>& context)
 {
     if (context == nullptr || context->task == nullptr) {
         return E_PARAMETER_CHECK;
@@ -477,8 +473,8 @@ int32_t JsTask::ResumeExec(const std::shared_ptr<ExecContext> &context)
     return E_OK;
 }
 
-std::shared_ptr<JsNotify> JsTask::CreateNotify(napi_env env,
-    const std::string &type, napi_value callback, Version version, Action action)
+std::shared_ptr<JsNotify> JsTask::CreateNotify(
+    napi_env env, const std::string& type, napi_value callback, Version version, Action action)
 {
     REQUEST_HILOGI("CreateNotify type: %{public}s", type.c_str());
     if (type == EVENT_PROGRESS) {

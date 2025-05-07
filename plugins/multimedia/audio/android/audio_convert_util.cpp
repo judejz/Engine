@@ -23,12 +23,10 @@ namespace OHOS::Plugin {
 AudioFormatEncoding ConvertAudioSampleFormatToAn(AudioSampleFormat formatOh)
 {
     static const std::map<AudioSampleFormat, AudioFormatEncoding> table = {
-        { AudioSampleFormat::INVALID_WIDTH, ENCODING_INVALID },
-        { AudioSampleFormat::SAMPLE_U8, ENCODING_PCM_8BIT },
+        { AudioSampleFormat::INVALID_WIDTH, ENCODING_INVALID }, { AudioSampleFormat::SAMPLE_U8, ENCODING_PCM_8BIT },
         { AudioSampleFormat::SAMPLE_S16LE, ENCODING_PCM_16BIT },
         { AudioSampleFormat::SAMPLE_S24LE, ENCODING_PCM_24BIT_PACKED },
-        { AudioSampleFormat::SAMPLE_S32LE, ENCODING_PCM_32BIT },
-        { AudioSampleFormat::SAMPLE_F32LE, ENCODING_PCM_FLOAT }
+        { AudioSampleFormat::SAMPLE_S32LE, ENCODING_PCM_32BIT }, { AudioSampleFormat::SAMPLE_F32LE, ENCODING_PCM_FLOAT }
     };
 
     auto it = table.find(formatOh);
@@ -41,12 +39,10 @@ AudioFormatEncoding ConvertAudioSampleFormatToAn(AudioSampleFormat formatOh)
 AudioSampleFormat ConvertAudioSampleFormatToOh(AudioFormatEncoding formatAn)
 {
     static const std::map<AudioFormatEncoding, AudioSampleFormat> table = {
-        { ENCODING_INVALID, AudioSampleFormat::INVALID_WIDTH },
-        { ENCODING_PCM_8BIT, AudioSampleFormat::SAMPLE_U8 },
+        { ENCODING_INVALID, AudioSampleFormat::INVALID_WIDTH }, { ENCODING_PCM_8BIT, AudioSampleFormat::SAMPLE_U8 },
         { ENCODING_PCM_16BIT, AudioSampleFormat::SAMPLE_S16LE },
         { ENCODING_PCM_24BIT_PACKED, AudioSampleFormat::SAMPLE_S24LE },
-        { ENCODING_PCM_32BIT, AudioSampleFormat::SAMPLE_S32LE },
-        { ENCODING_PCM_FLOAT, AudioSampleFormat::SAMPLE_F32LE }
+        { ENCODING_PCM_32BIT, AudioSampleFormat::SAMPLE_S32LE }, { ENCODING_PCM_FLOAT, AudioSampleFormat::SAMPLE_F32LE }
     };
 
     auto it = table.find(formatAn);
@@ -193,9 +189,9 @@ int32_t ConvertChannelCountToLayout(AudioChannel channelCount)
 AudioDeviceType ConvertActiveDeviceTypeToAn(ActiveDeviceType deviceType)
 {
     static const std::map<ActiveDeviceType, AudioDeviceType> table = {
-        { BLUETOOTH_SCO, TYPE_BLUETOOTH_SCO},
-        { EARPIECE, TYPE_BUILTIN_EARPIECE},
-        { SPEAKER, TYPE_BUILTIN_SPEAKER},
+        { BLUETOOTH_SCO, TYPE_BLUETOOTH_SCO },
+        { EARPIECE, TYPE_BUILTIN_EARPIECE },
+        { SPEAKER, TYPE_BUILTIN_SPEAKER },
     };
 
     auto it = table.find(deviceType);

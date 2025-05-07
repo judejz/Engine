@@ -15,22 +15,22 @@
 
 #include "notification_long_text_content.h"
 
-#include <string>                            // for basic_string, operator+
-#include <algorithm>                         // for min
+#include <string>    // for basic_string, operator+
+#include <algorithm> // for min
 
 #include "log.h"
-#include "notification_basic_content.h"      // for NotificationBasicContent
+#include "notification_basic_content.h" // for NotificationBasicContent
 
 namespace OHOS {
 namespace Notification {
-const std::size_t NotificationLongTextContent::MAX_LONGTEXT_LENGTH {1024};
+const std::size_t NotificationLongTextContent::MAX_LONGTEXT_LENGTH { 1024 };
 
-NotificationLongTextContent::NotificationLongTextContent(const std::string &longText)
+NotificationLongTextContent::NotificationLongTextContent(const std::string& longText)
 {
     SetLongText(longText);
 }
 
-void NotificationLongTextContent::SetExpandedTitle(const std::string &exTitle)
+void NotificationLongTextContent::SetExpandedTitle(const std::string& exTitle)
 {
     expandedTitle_ = exTitle;
 }
@@ -40,7 +40,7 @@ std::string NotificationLongTextContent::GetExpandedTitle() const
     return expandedTitle_;
 }
 
-void NotificationLongTextContent::SetBriefText(const std::string &briefText)
+void NotificationLongTextContent::SetBriefText(const std::string& briefText)
 {
     briefText_ = briefText;
 }
@@ -50,7 +50,7 @@ std::string NotificationLongTextContent::GetBriefText() const
     return briefText_;
 }
 
-void NotificationLongTextContent::SetLongText(const std::string &longText)
+void NotificationLongTextContent::SetLongText(const std::string& longText)
 {
     if (longText.empty()) {
         longText_.clear();
@@ -65,18 +65,18 @@ std::string NotificationLongTextContent::GetLongText() const
 {
     return longText_;
 }
-bool NotificationLongTextContent::ToJson(nlohmann::json &jsonObject) const
+bool NotificationLongTextContent::ToJson(nlohmann::json& jsonObject) const
 {
     if (!NotificationBasicContent::ToJson(jsonObject)) {
         LOGE("Cannot convert basicContent to JSON");
         return false;
     }
 
-    jsonObject["longText"]      = GetLongText();
+    jsonObject["longText"] = GetLongText();
     jsonObject["expandedTitle"] = GetExpandedTitle();
-    jsonObject["briefText"]     = GetBriefText();
+    jsonObject["briefText"] = GetBriefText();
 
     return true;
 }
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS

@@ -21,7 +21,7 @@
 #include "plugins/running_lock/runninglock.h"
 
 namespace OHOS::Plugin {
-napi_value CreateInstanceForRunningLock(napi_env env, RunningLockAsyncCallbackInfo *asyncCallbackInfo);
-}  // namespace OHOS::Plugin
+napi_value CreateInstanceForRunningLock(napi_env env, RunningLockAsyncCallbackInfo* asyncCallbackInfo);
+} // namespace OHOS::Plugin
 
-#endif  // PLUGINS_RUNNINGLOCK_JS_RUNNINGLOCK_H
+#endif // PLUGINS_RUNNINGLOCK_JS_RUNNINGLOCK_H

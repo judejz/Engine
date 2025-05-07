@@ -35,7 +35,7 @@ using namespace std;
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 static const std::string USERFILE_MGR_NAPI_CLASS_NAME = "UserFileManager";
 static const std::string PHOTOACCESSHELPER_NAPI_CLASS_NAME = "PhotoAccessHelper";
 
@@ -47,7 +47,7 @@ public:
     EXPORT ~MediaLibraryNapi();
 
 private:
-    EXPORT static void MediaLibraryNapiDestructor(napi_env env, void *nativeObject, void *finalize_hint);
+    EXPORT static void MediaLibraryNapiDestructor(napi_env env, void* nativeObject, void* finalize_hint);
     EXPORT static napi_value MediaLibraryNapiConstructor(napi_env env, napi_callback_info info);
 
     EXPORT static napi_value JSGetAlbums(napi_env env, napi_callback_info info);
@@ -108,7 +108,7 @@ struct MediaLibraryAsyncContext : public NapiError {
     bool isCreateByComponent;
     NapiAssetType assetType;
     AlbumType albumType;
-    MediaLibraryNapi *objectInfo;
+    MediaLibraryNapi* objectInfo;
     std::string selection;
     std::vector<std::string> selectionArgs;
     std::string order;
@@ -143,7 +143,7 @@ struct MediaLibraryAsyncContext : public NapiError {
     std::string formId;
 };
 
-struct MediaLibraryInitContext : public NapiError  {
+struct MediaLibraryInitContext : public NapiError {
     napi_async_work work;
     napi_deferred deferred;
     napi_ref callbackRef;
@@ -154,4 +154,4 @@ struct MediaLibraryInitContext : public NapiError  {
 } // namespace Media
 } // namespace OHOS
 
-#endif  // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_MEDIA_LIBRARY_NAPI_H_
+#endif // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_MEDIA_LIBRARY_NAPI_H_

@@ -24,7 +24,7 @@ namespace Media {
 class RecorderProfilesImpl : public RecorderProfiles, public NoCopyable {
 public:
     ~RecorderProfilesImpl();
-    bool IsAudioRecorderConfigSupported(const AudioRecorderProfile &profile) override
+    bool IsAudioRecorderConfigSupported(const AudioRecorderProfile& profile) override
     {
         return false;
     }
@@ -52,6 +52,6 @@ private:
     RecorderProfilesImpl();
     int32_t Init();
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILES_IMPL_H
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILES_IMPL_H

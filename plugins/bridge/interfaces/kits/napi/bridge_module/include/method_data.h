@@ -26,10 +26,7 @@
 #include "napi_async_event.h"
 
 namespace OHOS::Plugin::Bridge {
-enum class CodecType {
-    JSON_CODEC,
-    BINARY_CODEC
-};
+enum class CodecType { JSON_CODEC, BINARY_CODEC };
 
 class MethodData {
 public:
@@ -48,7 +45,7 @@ public:
     const std::string& GetMethodParamName(void) const;
     void SetMethodParamNameBinary(std::unique_ptr<std::vector<uint8_t>> paramName);
     const std::vector<uint8_t>& GetMethodParamNameBinary(void) const;
-    
+
     void SetIsMessageEvent(bool isMessageEvent);
     bool IsMessageEvent(void) const;
     void SetStartTime(int64_t startTime);
@@ -71,12 +68,12 @@ public:
     bool SendMessageResponse(const std::string& data, bool removeMethod);
     void PlatformCallMethod(const std::string& parameter);
     void PlatformSendMessage(const std::string& data);
-    
-    bool SendMethodResultBinary(int errorCode,
-        const std::string& errorMessage, std::unique_ptr<Ace::Platform::BufferMapping> data, bool removeMethod);
+
+    bool SendMethodResultBinary(int errorCode, const std::string& errorMessage,
+        std::unique_ptr<Ace::Platform::BufferMapping> data, bool removeMethod);
     void PlatformSendMessageBinary(std::unique_ptr<Ace::Platform::BufferMapping> data);
     void PlatformCallMethodBinary(std::unique_ptr<Ace::Platform::BufferMapping> data);
-        
+
     void SendAsyncCallback(int errorCode, napi_value okArg);
     void UpdateMethodName(void);
 

@@ -25,12 +25,12 @@
 
 namespace OHOS::Plugin::Bridge {
 const BridgePackager::UnMarshallFuncMap BridgePackager::unMarshallFuncMap = {
-    BridgePackager::UnMarshallFuncValueType(CodecableIndex::I_NULL,
-        [](BridgeBinaryUnmarshaller*) { return CodecableValue(); }),
-    BridgePackager::UnMarshallFuncValueType(CodecableIndex::I_TRUE,
-        [](BridgeBinaryUnmarshaller*) { return CodecableValue(true); }),
-    BridgePackager::UnMarshallFuncValueType(CodecableIndex::I_FALSE,
-        [](BridgeBinaryUnmarshaller*) { return CodecableValue(false); }),
+    BridgePackager::UnMarshallFuncValueType(
+        CodecableIndex::I_NULL, [](BridgeBinaryUnmarshaller*) { return CodecableValue(); }),
+    BridgePackager::UnMarshallFuncValueType(
+        CodecableIndex::I_TRUE, [](BridgeBinaryUnmarshaller*) { return CodecableValue(true); }),
+    BridgePackager::UnMarshallFuncValueType(
+        CodecableIndex::I_FALSE, [](BridgeBinaryUnmarshaller*) { return CodecableValue(false); }),
     BridgePackager::UnMarshallFuncValueType(CodecableIndex::I_INT32,
         [](BridgeBinaryUnmarshaller* buffer) { return CodecableValue(buffer->UnmarshallingInt32()); }),
     BridgePackager::UnMarshallFuncValueType(CodecableIndex::I_INT64,
@@ -58,51 +58,61 @@ const BridgePackager::UnMarshallFuncMap BridgePackager::unMarshallFuncMap = {
         [](BridgeBinaryUnmarshaller* buffer) { return BridgePackager::UnMarshallingMap(buffer); }),
     BridgePackager::UnMarshallFuncValueType(CodecableIndex::I_COMPOSITE_LIST,
         [](BridgeBinaryUnmarshaller* buffer) { return BridgePackager::UnMarshallingCompositeList(buffer); })
-    };
+};
 
 const BridgePackager::MarshallFuncMap BridgePackager::marshallFuncMap = {
-    BridgePackager::MarshallFuncValueType(CodecableType::T_NULL,
-        [](const CodecableValue&, BridgeBinaryMarshaller*) { }),
-    BridgePackager::MarshallFuncValueType(CodecableType::T_BOOL,
-        [](const CodecableValue&, BridgeBinaryMarshaller*) { }),
+    BridgePackager::MarshallFuncValueType(CodecableType::T_NULL, [](const CodecableValue&, BridgeBinaryMarshaller*) {}),
+    BridgePackager::MarshallFuncValueType(CodecableType::T_BOOL, [](const CodecableValue&, BridgeBinaryMarshaller*) {}),
     BridgePackager::MarshallFuncValueType(CodecableType::T_INT32,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
-            buffer->MarshallingInt32(std::get<int32_t>(value)); }),
+            buffer->MarshallingInt32(std::get<int32_t>(value));
+        }),
     BridgePackager::MarshallFuncValueType(CodecableType::T_INT64,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
-            buffer->MarshallingInt64(std::get<int64_t>(value)); }),
+            buffer->MarshallingInt64(std::get<int64_t>(value));
+        }),
     BridgePackager::MarshallFuncValueType(CodecableType::T_DOUBLE,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
             buffer->MarshallingAlign(8);
-            buffer->MarshallingDouble(std::get<double>(value));}),
+            buffer->MarshallingDouble(std::get<double>(value));
+        }),
     BridgePackager::MarshallFuncValueType(CodecableType::T_STRING,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
-            BridgePackager::MarshallingString(std::get<std::string>(value), buffer); }),
+            BridgePackager::MarshallingString(std::get<std::string>(value), buffer);
+        }),
     BridgePackager::MarshallFuncValueType(CodecableType::T_LIST_UINT8,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
-            BridgePackager::MarshallingVector(std::get<std::vector<uint8_t>>(value), buffer); }),
+            BridgePackager::MarshallingVector(std::get<std::vector<uint8_t>>(value), buffer);
+        }),
     BridgePackager::MarshallFuncValueType(CodecableType::T_LIST_BOOL,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
-            BridgePackager::MarshallingListBool(std::get<std::vector<bool>>(value), buffer); }),
+            BridgePackager::MarshallingListBool(std::get<std::vector<bool>>(value), buffer);
+        }),
     BridgePackager::MarshallFuncValueType(CodecableType::T_LIST_INT32,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
-            BridgePackager::MarshallingVector(std::get<std::vector<int32_t>>(value), buffer); }),
+            BridgePackager::MarshallingVector(std::get<std::vector<int32_t>>(value), buffer);
+        }),
     BridgePackager::MarshallFuncValueType(CodecableType::T_LIST_INT64,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
-            BridgePackager::MarshallingVector(std::get<std::vector<int64_t>>(value), buffer); }),
+            BridgePackager::MarshallingVector(std::get<std::vector<int64_t>>(value), buffer);
+        }),
     BridgePackager::MarshallFuncValueType(CodecableType::T_LIST_DOUBLE,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
-            BridgePackager::MarshallingVector(std::get<std::vector<double>>(value), buffer); }),
+            BridgePackager::MarshallingVector(std::get<std::vector<double>>(value), buffer);
+        }),
     BridgePackager::MarshallFuncValueType(CodecableType::T_LIST_STRING,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
-            BridgePackager::MarshallingListString(std::get<std::vector<std::string>>(value), buffer); }),
+            BridgePackager::MarshallingListString(std::get<std::vector<std::string>>(value), buffer);
+        }),
     BridgePackager::MarshallFuncValueType(CodecableType::T_MAP,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
-            BridgePackager::MarshallingMap(std::get<CodecableMap>(value), buffer); }),
+            BridgePackager::MarshallingMap(std::get<CodecableMap>(value), buffer);
+        }),
     BridgePackager::MarshallFuncValueType(CodecableType::T_COMPOSITE_LIST,
         [](const CodecableValue& value, BridgeBinaryMarshaller* buffer) {
-            BridgePackager::MarshallingCompositeList(std::get<CodecableList>(value), buffer); }),
-    };
+            BridgePackager::MarshallingCompositeList(std::get<CodecableList>(value), buffer);
+        }),
+};
 
 CodecableIndex BridgePackager::GetCodecableIndex(const CodecableValue& value)
 {
@@ -227,14 +237,12 @@ void BridgePackager::MarshallingSize(size_t size, BridgeBinaryMarshaller* pendin
     if (size <= 0xFFFF) {
         pendingBuffer->MarshallingByte(0xFE);
         uint16_t value = static_cast<uint16_t>(size);
-        pendingBuffer->MarshallingBytes(
-            reinterpret_cast<uint8_t*>(&value), BridgeBinaryMarshaller::MARSHALL_SIZE_2);
+        pendingBuffer->MarshallingBytes(reinterpret_cast<uint8_t*>(&value), BridgeBinaryMarshaller::MARSHALL_SIZE_2);
         return;
     }
     pendingBuffer->MarshallingByte(0xFF);
     uint32_t value = static_cast<uint32_t>(size);
-    pendingBuffer->MarshallingBytes(
-        reinterpret_cast<uint8_t*>(&value), BridgeBinaryMarshaller::MARSHALL_SIZE_4);
+    pendingBuffer->MarshallingBytes(reinterpret_cast<uint8_t*>(&value), BridgeBinaryMarshaller::MARSHALL_SIZE_4);
 
     return;
 }
@@ -258,8 +266,7 @@ size_t BridgePackager::UnMarshallingSize(BridgeBinaryUnmarshaller* pendingBuffer
     }
 
     uint32_t value = 0;
-    pendingBuffer->UnmarshallingBytes(
-        reinterpret_cast<uint8_t*>(&value), BridgeBinaryUnmarshaller::UNMARSHALL_SIZE_4);
+    pendingBuffer->UnmarshallingBytes(reinterpret_cast<uint8_t*>(&value), BridgeBinaryUnmarshaller::UNMARSHALL_SIZE_4);
 
     return value;
 }
@@ -337,4 +344,4 @@ void BridgePackager::MarshallingCompositeList(const CodecableList& list, BridgeB
         Marshalling(item, pendingBuffer);
     }
 }
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge

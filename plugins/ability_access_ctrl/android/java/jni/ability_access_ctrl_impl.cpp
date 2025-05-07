@@ -128,7 +128,7 @@ std::unique_ptr<AbilityAccessCtrl> AbilityAccessCtrl::Create()
         InitPermissionMap();
         isInited = true;
     }
-    
+
     return std::make_unique<AbilityAccessCtrlImpl>();
 }
 
@@ -152,8 +152,8 @@ void AbilityAccessCtrlImpl::RequestPermissions(
         std::string javaPerm;
         vJavaPerm.clear();
         if (OhPermissionToJava(permissions[i], javaPerm)) {
-            LOGE("AbilityAccessCtrlImpl transfer permisson %{public}s -> %{public}s",
-                permissions[i].c_str(), javaPerm.c_str());
+            LOGE("AbilityAccessCtrlImpl transfer permisson %{public}s -> %{public}s", permissions[i].c_str(),
+                javaPerm.c_str());
         } else if (OhPermissionToJava(permissions[i], vJavaPerm)) {
             for (auto it = vJavaPerm.begin(); it != vJavaPerm.end(); ++it) {
                 javaStrings.emplace_back(*it);
@@ -174,8 +174,6 @@ void AbilityAccessCtrlImpl::RequestPermissions(
         PluginUtilsInner::JSRegisterGrantResult(task);
         LOGI("AbilityAccessCtrlImpl JSRegisterGrantResult end");
     });
-    PluginUtilsInner::RunTaskOnPlatform([javaStrings]() {
-        AbilityAccessCtrlJni::RequestPermissions(javaStrings);
-    });
+    PluginUtilsInner::RunTaskOnPlatform([javaStrings]() { AbilityAccessCtrlJni::RequestPermissions(javaStrings); });
 }
 } // namespace OHOS::Plugin

@@ -31,14 +31,13 @@ public:
     static std::string GetSystemRegion();
     static std::string GetSystemTimezone();
     static bool Is24HourClock();
-    static bool IsRTL(const std::string &locale);
-    static std::string GetDisplayLanguage(const std::string &language, const std::string &displayLocale,
-        bool sentenceCase);
-    static std::string GetDisplayRegion(const std::string &region, const std::string &displayLocale,
-        bool sentenceCase);
-    static bool IsValidRegion(const std::string &region);
-    static bool IsValidLanguage(const std::string &language);
-    static bool IsValidTag(const std::string &tag);
+    static bool IsRTL(const std::string& locale);
+    static std::string GetDisplayLanguage(
+        const std::string& language, const std::string& displayLocale, bool sentenceCase);
+    static std::string GetDisplayRegion(const std::string& region, const std::string& displayLocale, bool sentenceCase);
+    static bool IsValidRegion(const std::string& region);
+    static bool IsValidLanguage(const std::string& language);
+    static bool IsValidTag(const std::string& tag);
 
 private:
     static constexpr uint32_t LANGUAGE_LEN = 2;

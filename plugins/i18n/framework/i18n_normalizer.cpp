@@ -17,7 +17,7 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-I18nNormalizer::I18nNormalizer(I18nNormalizerMode mode, I18nErrorCode &errorCode)
+I18nNormalizer::I18nNormalizer(I18nNormalizerMode mode, I18nErrorCode& errorCode)
 {
     UErrorCode status = U_ZERO_ERROR;
     if (mode == I18nNormalizerMode::NFC) {
@@ -35,11 +35,9 @@ I18nNormalizer::I18nNormalizer(I18nNormalizerMode mode, I18nErrorCode &errorCode
     }
 }
 
-I18nNormalizer::~I18nNormalizer()
-{
-}
+I18nNormalizer::~I18nNormalizer() {}
 
-std::string I18nNormalizer::Normalize(const char *text, int32_t length, I18nErrorCode &errorCode)
+std::string I18nNormalizer::Normalize(const char* text, int32_t length, I18nErrorCode& errorCode)
 {
     UErrorCode status = U_ZERO_ERROR;
     icu::UnicodeString input(text, length);

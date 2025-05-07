@@ -78,7 +78,7 @@ I18nCalendar::I18nCalendar(std::string localeTag, CalendarType type)
     InitCalendar(tempLocale, type);
 }
 
-void I18nCalendar::InitCalendar(const icu::Locale &locale, CalendarType type)
+void I18nCalendar::InitCalendar(const icu::Locale& locale, CalendarType type)
 {
     UErrorCode status = U_ZERO_ERROR;
     switch (type) {
@@ -122,7 +122,7 @@ void I18nCalendar::InitCalendar(const icu::Locale &locale, CalendarType type)
     }
 }
 
-void I18nCalendar::InitCalendar2(const icu::Locale &locale, CalendarType type, UErrorCode &status)
+void I18nCalendar::InitCalendar2(const icu::Locale& locale, CalendarType type, UErrorCode& status)
 {
     switch (type) {
         case ISLAMIC_TBLA: {
@@ -170,14 +170,14 @@ void I18nCalendar::SetTime(double value)
 void I18nCalendar::SetTimeZone(std::string id)
 {
     icu::UnicodeString zone = icu::UnicodeString::fromUTF8(id);
-    icu::TimeZone *timezone = icu::TimeZone::createTimeZone(zone);
+    icu::TimeZone* timezone = icu::TimeZone::createTimeZone(zone);
     if (!timezone) {
         return;
     }
     if (calendar_ != nullptr) {
         calendar_->setTimeZone(*timezone);
     }
-    delete(timezone);
+    delete (timezone);
 }
 
 std::string I18nCalendar::GetTimeZone(void)
@@ -268,7 +268,7 @@ int32_t I18nCalendar::GetFirstDayOfWeek(void)
     return UCAL_SUNDAY;
 }
 
-bool I18nCalendar::IsWeekend(int64_t date, UErrorCode &status)
+bool I18nCalendar::IsWeekend(int64_t date, UErrorCode& status)
 {
     if (calendar_ != nullptr) {
         return calendar_->isWeekend(date, status);
@@ -284,12 +284,12 @@ bool I18nCalendar::IsWeekend(void)
     return false;
 }
 
-std::string I18nCalendar::GetDisplayName(std::string &displayLocaleTag)
+std::string I18nCalendar::GetDisplayName(std::string& displayLocaleTag)
 {
     if (calendar_ == nullptr) {
         return "";
     }
-    const char *type = calendar_->getType();
+    const char* type = calendar_->getType();
     if (type == nullptr) {
         return "";
     }
@@ -298,7 +298,7 @@ std::string I18nCalendar::GetDisplayName(std::string &displayLocaleTag)
     if (status != U_ZERO_ERROR) {
         return "";
     }
-    icu::LocaleDisplayNames *dspName = icu::LocaleDisplayNames::createInstance(displayLocale);
+    icu::LocaleDisplayNames* dspName = icu::LocaleDisplayNames::createInstance(displayLocale);
     icu::UnicodeString unistr;
     dspName->keyValueDisplayName("calendar", type, unistr);
     delete dspName;

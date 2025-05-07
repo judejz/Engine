@@ -26,7 +26,7 @@ std::unique_ptr<DeviceInfo> DeviceInfo::Create()
     return std::make_unique<DeviceInfoImpl>();
 }
 
-const std::string DeviceInfoImpl::GetDeviceInfo(int id, const std::string &defValue)
+const std::string DeviceInfoImpl::GetDeviceInfo(int id, const std::string& defValue)
 {
     return DeviceInfoJni::CallMethod(id, defValue);
 }
@@ -35,4 +35,4 @@ int DeviceInfoImpl::GetDeviceInfo(int id, int defValue)
 {
     return DeviceInfoJni::CallIntMethod(id, defValue);
 }
-}  // namespace OHOS::Plugin
+} // namespace OHOS::Plugin

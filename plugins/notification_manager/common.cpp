@@ -24,13 +24,11 @@ namespace OHOS {
 namespace NotificationNapi {
 std::mutex Common::mutex_;
 
-Common::Common()
-{}
+Common::Common() {}
 
-Common::~Common()
-{}
+Common::~Common() {}
 
-napi_value Common::GetNotificationContentType(const napi_env &env, const napi_value &result, int32_t &type)
+napi_value Common::GetNotificationContentType(const napi_env& env, const napi_value& result, int32_t& type)
 {
     LOGD("enter");
 
@@ -70,5 +68,5 @@ napi_value Common::GetNotificationContentType(const napi_env &env, const napi_va
         return nullptr;
     }
 }
-}  // namespace NotificationNapi
-}  // namespace OHOS
+} // namespace NotificationNapi
+} // namespace OHOS

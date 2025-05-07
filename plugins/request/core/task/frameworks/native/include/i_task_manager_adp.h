@@ -25,10 +25,10 @@ class ITaskManagerAdp {
 public:
     virtual ~ITaskManagerAdp() = default;
     static std::shared_ptr<ITaskManagerAdp> Get();
-    virtual ITask *Create(const Config &config) = 0;
+    virtual ITask* Create(const Config& config) = 0;
     virtual int32_t Remove(int64_t taskId) = 0;
-    virtual int32_t GetTaskInfo(int64_t taskId, const std::string &token, TaskInfo &info) = 0;
-    virtual int32_t Search(const Filter &filter, std::vector<std::string> &taskIdList) = 0;
+    virtual int32_t GetTaskInfo(int64_t taskId, const std::string& token, TaskInfo& info) = 0;
+    virtual int32_t Search(const Filter& filter, std::vector<std::string>& taskIdList) = 0;
     virtual int32_t GetDefaultStoragePath(std::string& path) = 0;
 };
 } // namespace OHOS::Plugin::Request

@@ -41,14 +41,14 @@ public:
      *
      * @param other Indicates the existing object.
      */
-    NotificationRequest(const NotificationRequest &other);
+    NotificationRequest(const NotificationRequest& other);
 
     /**
      * @brief A constructor used to create a NotificationRequest instance by copying parameters from an existing one.
      *
      * @param other Indicates the existing object.
      */
-    NotificationRequest &operator=(const NotificationRequest &other);
+    NotificationRequest& operator=(const NotificationRequest& other);
 
     virtual ~NotificationRequest();
 
@@ -167,7 +167,7 @@ public:
      *
      * @param content Indicates the notification content type.
      */
-    void SetContent(const std::shared_ptr<NotificationContent> &content);
+    void SetContent(const std::shared_ptr<NotificationContent>& content);
 
     /**
      * @brief Obtains the notification content set by calling the setContent(NotificationContent) method.
@@ -218,7 +218,7 @@ public:
      *
      * @param groupName Specifies whether to set this notification as the group overview.
      */
-    void SetGroupName(const std::string &groupName);
+    void SetGroupName(const std::string& groupName);
 
     /**
      * @brief Obtains the group information about this notification.
@@ -272,7 +272,6 @@ public:
     bool ToJson(nlohmann::json& jsonObject) const;
 
 private:
-
     /**
      * @brief Obtains the current system time in milliseconds.
      *
@@ -286,13 +285,13 @@ private:
     bool ConvertObjectsToJson(nlohmann::json& jsonObject) const;
 
 private:
-    int32_t notificationId_ {0};
-    uint32_t badgeNumber_ {-1};
-    int64_t deliveryTime_ {0};
+    int32_t notificationId_ { 0 };
+    uint32_t badgeNumber_ { -1 };
+    int64_t deliveryTime_ { 0 };
 
-    int64_t autoDeletedTime_ {-1};
+    int64_t autoDeletedTime_ { -1 };
     std::string groupName_ {};
-    NotificationContent::Type notificationContentType_ {NotificationContent::Type::NONE};
+    NotificationContent::Type notificationContentType_ { NotificationContent::Type::NONE };
 
     bool showDeliveryTime_ { false };
     bool tapDismissed_ { true };
@@ -302,7 +301,7 @@ private:
     bool inProgress_ { false };
     std::shared_ptr<NotificationContent> notificationContent_ {};
 };
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_REQUEST_H
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_REQUEST_H

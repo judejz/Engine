@@ -23,16 +23,14 @@
 namespace OHOS::NetManagerStandard {
 napi_value NetHandleInterface::GetAddressesByName(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<GetAddressByNameContext>(
-        env, info, FUNCTION_GET_ADDRESSES_BY_NAME, nullptr,
+    return ModuleTemplate::Interface<GetAddressByNameContext>(env, info, FUNCTION_GET_ADDRESSES_BY_NAME, nullptr,
         ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressesByName,
         ConnectionAsyncWork::NetHandleAsyncWork::GetAddressesByNameCallback);
 }
 
 napi_value NetHandleInterface::GetAddressByName(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<GetAddressByNameContext>(
-        env, info, FUNCTION_GET_ADDRESSES_BY_NAME, nullptr,
+    return ModuleTemplate::Interface<GetAddressByNameContext>(env, info, FUNCTION_GET_ADDRESSES_BY_NAME, nullptr,
         ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressByName,
         ConnectionAsyncWork::NetHandleAsyncWork::GetAddressByNameCallback);
 }
@@ -41,7 +39,7 @@ napi_value NetHandleInterface::BindSocket(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<BindSocketContext>(
         env, info, FUNCTION_BIND_SOCKET,
-        [](napi_env theEnv, napi_value thisVal, BindSocketContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, BindSocketContext* context) -> bool {
             context->netId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_NET_ID);
             return true;
         },

@@ -50,7 +50,6 @@ using ObjectType = DataSharePredicatesObjectType;
  */
 class SingleValue {
 public:
-
     /**
      * @brief Use Type replace variant namespace.
      */
@@ -70,22 +69,18 @@ public:
     /**
      * @brief Constructor.
      */
-    SingleValue(Type val) noexcept : value(std::move(val))
-    {
-    }
+    SingleValue(Type val) noexcept : value(std::move(val)) {}
 
     /**
      * @brief Move constructor.
      */
-    SingleValue(SingleValue &&val) noexcept :value(std::move(val.value))
-    {
-    }
+    SingleValue(SingleValue&& val) noexcept : value(std::move(val.value)) {}
 
     /**
      * @brief Copy constructor.
      */
-    SingleValue(const SingleValue &val) : value(val.value) {}
-    SingleValue &operator=(SingleValue &&object) noexcept
+    SingleValue(const SingleValue& val) : value(val.value) {}
+    SingleValue& operator=(SingleValue&& object) noexcept
     {
         if (this == &object) {
             return *this;
@@ -94,7 +89,7 @@ public:
         return *this;
     }
 
-    SingleValue &operator=(const SingleValue &object)
+    SingleValue& operator=(const SingleValue& object)
     {
         if (this == &object) {
             return *this;
@@ -136,7 +131,7 @@ public:
      *
      * @param char Specifies the parameter of the type.
      */
-    SingleValue(const char *val) : value(std::string(val)) {}
+    SingleValue(const char* val) : value(std::string(val)) {}
 
     /**
      * @brief Move constructor.
@@ -144,7 +139,7 @@ public:
      * @param string Specifies the parameter of the type.
      */
     SingleValue(std::string val) : value(std::move(val)) {}
-    operator int () const
+    operator int() const
     {
         if (std::get_if<int>(&value) != nullptr) {
             return std::get<int>(value);
@@ -152,7 +147,7 @@ public:
             return {};
         }
     }
-    operator int64_t () const
+    operator int64_t() const
     {
         if (std::get_if<int64_t>(&value) != nullptr) {
             return std::get<int64_t>(value);
@@ -160,7 +155,7 @@ public:
             return {};
         }
     }
-    operator double () const
+    operator double() const
     {
         if (std::get_if<double>(&value) != nullptr) {
             return std::get<double>(value);
@@ -168,7 +163,7 @@ public:
             return {};
         }
     }
-    operator bool () const
+    operator bool() const
     {
         if (std::get_if<bool>(&value) != nullptr) {
             return std::get<bool>(value);
@@ -176,7 +171,7 @@ public:
             return {};
         }
     }
-    operator std::string () const
+    operator std::string() const
     {
         if (std::get_if<std::string>(&value) != nullptr) {
             return std::get<std::string>(value);

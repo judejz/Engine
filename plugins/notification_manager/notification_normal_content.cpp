@@ -15,16 +15,16 @@
 
 #include "notification_normal_content.h"
 
-#include <string>                         // for operator+, basic_string
+#include <string> // for operator+, basic_string
 
 #include "log.h"
-#include "notification_basic_content.h"   // for NotificationBasicContent
+#include "notification_basic_content.h" // for NotificationBasicContent
 
 namespace OHOS {
 namespace Notification {
-bool NotificationNormalContent::ToJson(nlohmann::json &jsonObject) const
+bool NotificationNormalContent::ToJson(nlohmann::json& jsonObject) const
 {
     return NotificationBasicContent::ToJson(jsonObject);
 }
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS

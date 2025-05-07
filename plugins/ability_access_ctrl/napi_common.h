@@ -24,10 +24,10 @@ struct AtManagerAsyncWorkData {
     explicit AtManagerAsyncWorkData(napi_env envValue);
     virtual ~AtManagerAsyncWorkData();
 
-    napi_env        env = nullptr;
+    napi_env env = nullptr;
     napi_async_work work = nullptr;
-    napi_deferred   deferred = nullptr;
-    napi_ref        callbackRef = nullptr;
+    napi_deferred deferred = nullptr;
+    napi_ref callbackRef = nullptr;
 };
 
 struct AtManagerAsyncContext : public AtManagerAsyncWorkData {

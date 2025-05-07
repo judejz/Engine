@@ -55,6 +55,7 @@ public:
     static void InsertPort(const WebMessagePort* webMessagePort);
     static void ErasePort(const WebMessagePort* webMessagePort);
     static void OnMessage(int32_t webId, const std::string& portHandle, const std::string& result);
+
 private:
     static void UvJsCallbackThreadWorker(uv_work_t* work, int status);
     int32_t webId_;

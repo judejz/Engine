@@ -32,14 +32,13 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-void GetOptionMap(napi_env env, napi_value argv, std::map<std::string, std::string> &map);
-void GetOptionValue(napi_env env, napi_value options, const std::string &optionName,
-    std::string &value);
+void GetOptionMap(napi_env env, napi_value argv, std::map<std::string, std::string>& map);
+void GetOptionValue(napi_env env, napi_value options, const std::string& optionName, std::string& value);
 
 class I18nAddon {
 public:
     static napi_value Init(napi_env env, napi_value exports);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
     I18nAddon();
     virtual ~I18nAddon();
     static napi_value GetDisplayLanguage(napi_env env, napi_callback_info info);
@@ -81,20 +80,20 @@ private:
     static napi_value PhoneNumberFormatConstructor(napi_env env, napi_callback_info info);
     static napi_value IsValidPhoneNumber(napi_env env, napi_callback_info info);
     static napi_value FormatPhoneNumber(napi_env env, napi_callback_info info);
-    bool InitPhoneNumberFormatContext(napi_env env, napi_callback_info info, const std::string &country,
-                                      const std::map<std::string, std::string> &options);
+    bool InitPhoneNumberFormatContext(napi_env env, napi_callback_info info, const std::string& country,
+        const std::map<std::string, std::string>& options);
     static napi_value CalendarConstructor(napi_env env, napi_callback_info info);
     static napi_value BreakIteratorConstructor(napi_env env, napi_callback_info info);
-    bool InitCalendarContext(napi_env env, napi_callback_info info, const std::string &localeTag, CalendarType type);
+    bool InitCalendarContext(napi_env env, napi_callback_info info, const std::string& localeTag, CalendarType type);
     static napi_value GetCalendar(napi_env env, napi_callback_info info);
     static napi_value Set(napi_env env, napi_callback_info info);
     static napi_value GetDate(napi_env env, napi_value value);
     void SetMilliseconds(napi_env env, napi_value value);
     void SetField(napi_env env, napi_value value, UCalendarDateFields field);
     static napi_value SetTime(napi_env env, napi_callback_info info);
-    static std::string GetString(napi_env &env, napi_value &value, int32_t &code);
+    static std::string GetString(napi_env& env, napi_value& value, int32_t& code);
     static bool GetStringArrayFromJsParam(
-        napi_env env, napi_value &jsArray, const std::string& valueName, std::vector<std::string> &strArray);
+        napi_env env, napi_value& jsArray, const std::string& valueName, std::vector<std::string>& strArray);
     static napi_value SetTimeZone(napi_env env, napi_callback_info info);
     static napi_value GetTimeZone(napi_env env, napi_callback_info info);
     static napi_value SetFirstDayOfWeek(napi_env env, napi_callback_info info);
@@ -106,7 +105,7 @@ private:
     static napi_value GetDisplayName(napi_env env, napi_callback_info info);
     static napi_value GetTimeInMillis(napi_env env, napi_callback_info info);
     static napi_value IsWeekend(napi_env env, napi_callback_info info);
-    static std::string GetAddField(napi_env &env, napi_value &value, int32_t &code);
+    static std::string GetAddField(napi_env& env, napi_value& value, int32_t& code);
     static napi_value CompareDays(napi_env env, napi_callback_info info);
     static CalendarType GetCalendarType(napi_env env, napi_value value);
     static napi_value GetLineInstance(napi_env env, napi_callback_info info);
@@ -125,56 +124,56 @@ private:
     static napi_value GetIndexList(napi_env env, napi_callback_info info);
     static napi_value AddLocale(napi_env env, napi_callback_info info);
     static napi_value GetIndex(napi_env env, napi_callback_info info);
-    bool InitIndexUtilContext(napi_env env, napi_callback_info info, const std::string &localeTag);
-    static napi_value CreateUnicodeObject(napi_env env, napi_status &initStatus);
+    bool InitIndexUtilContext(napi_env env, napi_callback_info info, const std::string& localeTag);
+    static napi_value CreateUnicodeObject(napi_env env, napi_status& initStatus);
 
     static napi_value I18nTimeZoneConstructor(napi_env env, napi_callback_info info);
     static napi_value GetID(napi_env env, napi_callback_info info);
-    static int32_t GetParameter(napi_env env, napi_value *argv, std::string &localeStr, bool &isDST);
+    static int32_t GetParameter(napi_env env, napi_value* argv, std::string& localeStr, bool& isDST);
     static napi_value GetTimeZoneDisplayName(napi_env env, napi_callback_info info);
     static napi_value GetOffset(napi_env env, napi_callback_info info);
     static napi_value GetRawOffset(napi_env env, napi_callback_info info);
 
     static napi_value Transform(napi_env env, napi_callback_info info);
-    static napi_value CreateTransliteratorObject(napi_env env, napi_status &initStatus);
-    bool InitTransliteratorContext(napi_env env, napi_callback_info info, const std::string &idTag);
+    static napi_value CreateTransliteratorObject(napi_env env, napi_status& initStatus);
+    bool InitTransliteratorContext(napi_env env, napi_callback_info info, const std::string& idTag);
     static napi_value TransliteratorConstructor(napi_env env, napi_callback_info info);
-    static std::string ModifyOrder(std::string &pattern);
-    static void ProcessNormal(char ch, int *order, size_t orderSize, int *lengths, size_t lengsSize);
-    static bool GetStringFromJS(napi_env env, napi_value argv, std::string &jsString);
+    static std::string ModifyOrder(std::string& pattern);
+    static void ProcessNormal(char ch, int* order, size_t orderSize, int* lengths, size_t lengsSize);
+    static bool GetStringFromJS(napi_env env, napi_value argv, std::string& jsString);
 
-    static napi_value StaticGetTimeZone(napi_env, napi_value *argv, bool isZoneID);
-    static napi_value CreateTimeZoneObject(napi_env env, napi_status &initStatus);
+    static napi_value StaticGetTimeZone(napi_env, napi_value* argv, bool isZoneID);
+    static napi_value CreateTimeZoneObject(napi_env env, napi_status& initStatus);
 
-    static napi_value CreateSystemObject(napi_env env, napi_status &initStatus);
+    static napi_value CreateSystemObject(napi_env env, napi_status& initStatus);
     static napi_value GetSystemCountriesImpl(napi_env env, napi_callback_info info, bool throwError);
     static napi_value GetDisplayLanguageImpl(napi_env env, napi_callback_info info, bool throwError);
     static napi_value GetDisplayCountryImpl(napi_env env, napi_callback_info info, bool throwError);
 
     static napi_value ObjectConstructor(napi_env env, napi_callback_info info);
 
-    static bool ParseStringParam(napi_env env, napi_value argv, bool throwError, std::string &strParam);
+    static bool ParseStringParam(napi_env env, napi_value argv, bool throwError, std::string& strParam);
 
     static napi_status SetEnumValue(napi_env env, napi_value enumObj, const char* enumName, int32_t enumVal);
-    static napi_value CreateI18NNormalizerModeEnum(napi_env env, napi_status &initStatus);
-    static napi_value CreateI18nUtilObject(napi_env env, napi_status &initStatus);
-    static napi_value CreateI18nNormalizerObject(napi_env env, napi_status &initStatus);
+    static napi_value CreateI18NNormalizerModeEnum(napi_env env, napi_status& initStatus);
+    static napi_value CreateI18nUtilObject(napi_env env, napi_status& initStatus);
+    static napi_value CreateI18nNormalizerObject(napi_env env, napi_status& initStatus);
     static napi_value GetI18nNormalizerInstance(napi_env env, napi_callback_info info);
     static napi_value I18nNormalizerConstructor(napi_env env, napi_callback_info info);
     static napi_value Normalize(napi_env env, napi_callback_info info);
-    
-    static bool GetCountryNapiValueWithError(napi_env env, napi_value napiValue, size_t len, char* valueBuf,
-        std::string index);
-    static bool GetNapiStringValueWithError(napi_env env, napi_value napiValue, size_t len, char* valueBuf,
-        std::string index);
+
+    static bool GetCountryNapiValueWithError(
+        napi_env env, napi_value napiValue, size_t len, char* valueBuf, std::string index);
+    static bool GetNapiStringValueWithError(
+        napi_env env, napi_value napiValue, size_t len, char* valueBuf, std::string index);
     static const int32_t NORMALIZER_MODE_NFC = 1;
     static const int32_t NORMALIZER_MODE_NFD = 2;
     static const int32_t NORMALIZER_MODE_NFKC = 3;
     static const int32_t NORMALIZER_MODE_NFKD = 4;
-    static const char *NORMALIZER_MODE_NFC_NAME;
-    static const char *NORMALIZER_MODE_NFD_NAME;
-    static const char *NORMALIZER_MODE_NFKC_NAME;
-    static const char *NORMALIZER_MODE_NFKD_NAME;
+    static const char* NORMALIZER_MODE_NFC_NAME;
+    static const char* NORMALIZER_MODE_NFD_NAME;
+    static const char* NORMALIZER_MODE_NFKC_NAME;
+    static const char* NORMALIZER_MODE_NFKD_NAME;
 
     napi_env env_;
     std::unique_ptr<PhoneNumberFormat> phonenumberfmt_ = nullptr;

@@ -26,13 +26,13 @@ class PlayerJni final {
 public:
     PlayerJni() = delete;
     ~PlayerJni() = delete;
-    static bool Register(void *env);
+    static bool Register(void* env);
     // Called by Java
-    static void NativeInit(JNIEnv *env, jobject jobj);
+    static void NativeInit(JNIEnv* env, jobject jobj);
 
     static int32_t CallVoidFunc(long key, std::string funcName);
-    static int32_t GetCurrentPosition(long key, int32_t &value);
-    static int32_t GetDuration(long key, int32_t &value);
+    static int32_t GetCurrentPosition(long key, int32_t& value);
+    static int32_t GetDuration(long key, int32_t& value);
     static int32_t GetVideoWidth(long key);
     static int32_t GetVideoHeight(long key);
     static int32_t Seek(long key, int32_t mSeconds, Media::PlayerSeekMode mode);
@@ -40,27 +40,28 @@ public:
     static int32_t SetLooping(long key, bool loop);
     static bool IsLooping(long key);
     static int32_t SetSpeed(long key, Media::PlaybackRateMode mode);
-    static int32_t GetSpeed(long key, Media::PlaybackRateMode &mode);
+    static int32_t GetSpeed(long key, Media::PlaybackRateMode& mode);
     static int32_t SelectBitRate(long key, uint32_t bitRate);
     static int32_t setDataSource(long key, std::string path);
     static int32_t setDataSource(long key, int32_t fd, int64_t offset, int64_t size);
-    static int32_t setDataSource(long key, const std::shared_ptr<Media::IMediaDataSource> &dataSrc);
+    static int32_t setDataSource(long key, const std::shared_ptr<Media::IMediaDataSource>& dataSrc);
     static int32_t SetSurface(long key, int32_t instanceId, long id);
-    static int32_t GetVideoTrackInfo(long key, std::vector<Media::Format> &videoTrack);
-    static int32_t GetAudioTrackInfo(long key, std::vector<Media::Format> &audioTrack);
-    static int32_t GetSubtitleTrackInfo(long key, std::vector<Media::Format> &subtitleTrack);
+    static int32_t GetVideoTrackInfo(long key, std::vector<Media::Format>& videoTrack);
+    static int32_t GetAudioTrackInfo(long key, std::vector<Media::Format>& audioTrack);
+    static int32_t GetSubtitleTrackInfo(long key, std::vector<Media::Format>& subtitleTrack);
     static int32_t SetVideoScalingMode(long key, int32_t mode);
-    static int32_t SetCallback(long key, const std::shared_ptr<Media::PlayerCallback> &callback);
-    static void NativeOnInfo(JNIEnv *env, jobject jobj, jlong key, jint what, jint extra);
-    static void NativeOnError(JNIEnv *env, jobject jobj, jlong key, jint code);
-    static void NativeOnBufferingUpdate(JNIEnv *env, jobject jobj, jlong key, jint percent);
-    static void NativeOnSeekComplete(JNIEnv *env, jobject jobj, jlong key, jint position);
-    static void NativeOnVideoSizeChanged(JNIEnv *env, jobject jobj, jlong key, jint width, jint height);
-    static void NativeOnVolumnChanged(JNIEnv *env, jobject jobj, jlong key, jfloat vol);
+    static int32_t SetCallback(long key, const std::shared_ptr<Media::PlayerCallback>& callback);
+    static void NativeOnInfo(JNIEnv* env, jobject jobj, jlong key, jint what, jint extra);
+    static void NativeOnError(JNIEnv* env, jobject jobj, jlong key, jint code);
+    static void NativeOnBufferingUpdate(JNIEnv* env, jobject jobj, jlong key, jint percent);
+    static void NativeOnSeekComplete(JNIEnv* env, jobject jobj, jlong key, jint position);
+    static void NativeOnVideoSizeChanged(JNIEnv* env, jobject jobj, jlong key, jint width, jint height);
+    static void NativeOnVolumnChanged(JNIEnv* env, jobject jobj, jlong key, jfloat vol);
     static jint NativeReadAt(
-        JNIEnv *env, jobject jthiz, jlong key, jlong position, jbyteArray buffer, jint offset, jint size);
+        JNIEnv* env, jobject jthiz, jlong key, jlong position, jbyteArray buffer, jint offset, jint size);
+
 private:
-    static int32_t GetTrackInfo(long key, std::vector<Media::Format> &Track, int type);
+    static int32_t GetTrackInfo(long key, std::vector<Media::Format>& Track, int type);
 
     static std::map<long, std::shared_ptr<Media::PlayerCallback>> callbacks_;
     static std::map<long, std::shared_ptr<Media::IMediaDataSource>> mediaDataSources_;

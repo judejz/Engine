@@ -44,10 +44,10 @@ namespace Global {
 namespace I18n {
 class NumberFormat {
 public:
-    NumberFormat(const std::vector<std::string> &localeTag, std::map<std::string, std::string> &configs);
+    NumberFormat(const std::vector<std::string>& localeTag, std::map<std::string, std::string>& configs);
     virtual ~NumberFormat();
     std::string Format(double number);
-    void GetResolvedOptions(std::map<std::string, std::string> &map);
+    void GetResolvedOptions(std::map<std::string, std::string>& map);
     std::string GetCurrency() const;
     std::string GetCurrencySign() const;
     std::string GetStyle() const;
@@ -105,12 +105,12 @@ private:
     static std::unordered_map<std::string, UNumberUnitWidth> defaultCurrencyStyle;
     static std::map<std::string, std::string> RelativeTimeFormatConfigs;
     void CreateRelativeTimeFormat(const std::string& locale);
-    void ParseConfigs(std::map<std::string, std::string> &configs);
-    void ParseDigitsConfigs(std::map<std::string, std::string> &configs);
-    void GetDigitsResolvedOptions(std::map<std::string, std::string> &map);
+    void ParseConfigs(std::map<std::string, std::string>& configs);
+    void ParseDigitsConfigs(std::map<std::string, std::string>& configs);
+    void GetDigitsResolvedOptions(std::map<std::string, std::string>& map);
     void InitProperties();
     void InitDigitsProperties();
-    void SetUnit(std::string &preferredUnit);
+    void SetUnit(std::string& preferredUnit);
     void SetPrecisionWithByte(double number, const std::string& finalUnit);
     void SetDefaultStyle();
 };

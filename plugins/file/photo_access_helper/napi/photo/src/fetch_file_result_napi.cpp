@@ -31,24 +31,23 @@ thread_local napi_ref FetchFileResultNapi::sConstructor_ = nullptr;
 thread_local napi_ref FetchFileResultNapi::userFileMgrConstructor_ = nullptr;
 thread_local napi_ref FetchFileResultNapi::photoAccessHelperConstructor_ = nullptr;
 
-FetchFileResultNapi::FetchFileResultNapi()
-    : env_(nullptr) {}
+FetchFileResultNapi::FetchFileResultNapi() : env_(nullptr) {}
 
 FetchFileResultNapi::~FetchFileResultNapi()
 {
     propertyPtr = nullptr;
 }
 
-void FetchFileResultNapi::FetchFileResultNapiDestructor(napi_env env, void *nativeObject, void *finalize_hint)
+void FetchFileResultNapi::FetchFileResultNapiDestructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
-    FetchFileResultNapi *fetchFileResultObj = reinterpret_cast<FetchFileResultNapi*>(nativeObject);
+    FetchFileResultNapi* fetchFileResultObj = reinterpret_cast<FetchFileResultNapi*>(nativeObject);
     if (fetchFileResultObj != nullptr) {
         delete fetchFileResultObj;
         fetchFileResultObj = nullptr;
     }
 }
 
-void FetchFileResultNapi::GetFetchResult(unique_ptr<FetchFileResultNapi> &obj)
+void FetchFileResultNapi::GetFetchResult(unique_ptr<FetchFileResultNapi>& obj)
 {
     switch (sFetchResType_) {
         case FetchResType::TYPE_FILE: {
@@ -80,8 +79,7 @@ napi_value FetchFileResultNapi::FetchFileResultNapiConstructor(napi_env env, nap
     napi_get_undefined(env, &result);
     GET_JS_OBJ_WITH_ZERO_ARGS(env, info, status, thisVar);
     if (status != napi_ok || thisVar == nullptr) {
-        LOGE("Get Js obj failed, status: %{public}d, (thisVar == nullptr) = %{public}d",
-            status, (thisVar == nullptr));
+        LOGE("Get Js obj failed, status: %{public}d, (thisVar == nullptr) = %{public}d", status, (thisVar == nullptr));
         return result;
     }
 
@@ -94,8 +92,8 @@ napi_value FetchFileResultNapi::FetchFileResultNapiConstructor(napi_env env, nap
     obj->propertyPtr = make_shared<FetchResultProperty>();
     GetFetchResult(obj);
     obj->propertyPtr->fetchResType_ = sFetchResType_;
-    status = napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()),
-                       FetchFileResultNapi::FetchFileResultNapiDestructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()),
+        FetchFileResultNapi::FetchFileResultNapiDestructor, nullptr, nullptr);
     if (status == napi_ok) {
         obj.release();
         return thisVar;
@@ -110,8 +108,7 @@ FetchResType FetchFileResultNapi::GetFetchResType()
     return propertyPtr->fetchResType_;
 }
 
-void FetchFileResultNapi::SolveConstructorRef(unique_ptr<FetchResult<FileAsset>> &fileResult,
-    napi_ref &constructorRef)
+void FetchFileResultNapi::SolveConstructorRef(unique_ptr<FetchResult<FileAsset>>& fileResult, napi_ref& constructorRef)
 {
     switch (fileResult->GetResultNapiType()) {
         case ResultNapiType::TYPE_USERFILE_MGR: {
@@ -128,8 +125,7 @@ void FetchFileResultNapi::SolveConstructorRef(unique_ptr<FetchResult<FileAsset>>
     }
 }
 
-void FetchFileResultNapi::SolveConstructorRef(unique_ptr<FetchResult<PhotoAlbum>> &fileResult,
-    napi_ref &constructorRef)
+void FetchFileResultNapi::SolveConstructorRef(unique_ptr<FetchResult<PhotoAlbum>>& fileResult, napi_ref& constructorRef)
 {
     switch (fileResult->GetResultNapiType()) {
         case ResultNapiType::TYPE_USERFILE_MGR: {
@@ -182,21 +178,15 @@ std::shared_ptr<FetchResult<FileAsset>> FetchFileResultNapi::GetFetchFileResult(
 
 napi_value FetchFileResultNapi::PhotoAccessHelperInit(napi_env env, napi_value exports)
 {
-    NapiClassInfo info = {
-        .name = PAH_FETCH_FILE_RESULT_CLASS_NAME,
+    NapiClassInfo info = { .name = PAH_FETCH_FILE_RESULT_CLASS_NAME,
         .ref = &photoAccessHelperConstructor_,
         .constructor = FetchFileResultNapiConstructor,
-        .props = {
-            DECLARE_NAPI_FUNCTION("getCount", JSGetCount),
-            DECLARE_NAPI_FUNCTION("isAfterLast", JSIsAfterLast),
+        .props = { DECLARE_NAPI_FUNCTION("getCount", JSGetCount), DECLARE_NAPI_FUNCTION("isAfterLast", JSIsAfterLast),
             DECLARE_NAPI_FUNCTION("getFirstObject", JSGetFirstObject),
             DECLARE_NAPI_FUNCTION("getNextObject", JSGetNextObject),
             DECLARE_NAPI_FUNCTION("getLastObject", JSGetLastObject),
             DECLARE_NAPI_FUNCTION("getObjectByPosition", JSGetPositionObject),
-            DECLARE_NAPI_FUNCTION("getAllObjects", JSGetAllObject),
-            DECLARE_NAPI_FUNCTION("close", JSClose)
-        }
-    };
+            DECLARE_NAPI_FUNCTION("getAllObjects", JSGetAllObject), DECLARE_NAPI_FUNCTION("close", JSClose) } };
     MediaLibraryNapiUtils::NapiDefineClass(env, exports, info);
     return exports;
 }
@@ -228,7 +218,7 @@ napi_value FetchFileResultNapi::JSGetCount(napi_env env, napi_callback_info info
         NAPI_ASSERT(env, false, "JSGetCount thisVar == nullptr");
     }
 
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if ((status == napi_ok) && CheckIfFFRNapiNotEmpty(obj)) {
         int32_t count = 0;
         switch (obj->GetFetchResType()) {
@@ -269,7 +259,7 @@ napi_value FetchFileResultNapi::JSIsAfterLast(napi_env env, napi_callback_info i
         NAPI_ASSERT(env, false, "JSIsAfterLast thisVar == nullptr");
     }
 
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if ((status == napi_ok) && CheckIfFFRNapiNotEmpty(obj)) {
         bool isAfterLast = false;
         switch (obj->GetFetchResType()) {
@@ -293,8 +283,8 @@ napi_value FetchFileResultNapi::JSIsAfterLast(napi_env env, napi_callback_info i
     return jsResult;
 }
 
-static void GetNapiResFromAsset(napi_env env, FetchFileResultAsyncContext *context,
-    unique_ptr<JSAsyncContextOutput> &jsContext)
+static void GetNapiResFromAsset(
+    napi_env env, FetchFileResultAsyncContext* context, unique_ptr<JSAsyncContextOutput>& jsContext)
 {
     napi_value jsAsset;
     switch (context->objectPtr->fetchResType_) {
@@ -312,8 +302,7 @@ static void GetNapiResFromAsset(napi_env env, FetchFileResultAsyncContext *conte
     if (jsAsset == nullptr) {
         LOGE("Failed to get file asset napi object");
         napi_get_undefined(env, &jsContext->data);
-        MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, JS_INNER_FAIL,
-            "System inner fail");
+        MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, JS_INNER_FAIL, "System inner fail");
     } else {
         jsContext->data = jsAsset;
         napi_get_undefined(env, &jsContext->error);
@@ -331,8 +320,8 @@ static void GetPositionObjectCompleteCallback(napi_env env, napi_status status, 
     GetNapiResFromAsset(env, context, jsContext);
 
     if (context->work != nullptr) {
-        MediaLibraryNapiUtils::InvokeJSAsyncMethod(env, context->deferred, context->callbackRef,
-                                                   context->work, *jsContext);
+        MediaLibraryNapiUtils::InvokeJSAsyncMethod(
+            env, context->deferred, context->callbackRef, context->work, *jsContext);
     }
 
     delete context;
@@ -345,7 +334,7 @@ napi_value FetchFileResultNapi::JSGetFirstObject(napi_env env, napi_callback_inf
     const int32_t refCount = 1;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -353,7 +342,7 @@ napi_value FetchFileResultNapi::JSGetFirstObject(napi_env env, napi_callback_inf
     napi_get_undefined(env, &result);
 
     unique_ptr<FetchFileResultAsyncContext> asyncContext = make_unique<FetchFileResultAsyncContext>();
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&asyncContext->objectInfo));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && CheckIfFFRNapiNotEmpty(asyncContext->objectInfo)) {
         if (argc == ARGS_ONE) {
             GET_JS_ASYNC_CB_REF(env, argv[PARAM0], refCount, asyncContext->callbackRef);
@@ -366,12 +355,13 @@ napi_value FetchFileResultNapi::JSGetFirstObject(napi_env env, napi_callback_inf
         CHECK_NULL_PTR_RETURN_UNDEFINED(env, asyncContext->objectPtr, result, "propertyPtr is nullptr");
 
         status = napi_create_async_work(
-            env, nullptr, resource, [](napi_env env, void *data) {
+            env, nullptr, resource,
+            [](napi_env env, void* data) {
                 auto context = static_cast<FetchFileResultAsyncContext*>(data);
                 context->GetFirstAsset();
             },
             reinterpret_cast<napi_async_complete_callback>(GetPositionObjectCompleteCallback),
-            static_cast<void *>(asyncContext.get()), &asyncContext->work);
+            static_cast<void*>(asyncContext.get()), &asyncContext->work);
         if (status != napi_ok) {
             napi_get_undefined(env, &result);
         } else {
@@ -393,7 +383,7 @@ napi_value FetchFileResultNapi::JSGetNextObject(napi_env env, napi_callback_info
     const int32_t refCount = 1;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -401,7 +391,7 @@ napi_value FetchFileResultNapi::JSGetNextObject(napi_env env, napi_callback_info
 
     napi_get_undefined(env, &result);
     unique_ptr<FetchFileResultAsyncContext> asyncContext = make_unique<FetchFileResultAsyncContext>();
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&asyncContext->objectInfo));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && CheckIfFFRNapiNotEmpty(asyncContext->objectInfo)) {
         if (argc == ARGS_ONE) {
             GET_JS_ASYNC_CB_REF(env, argv[PARAM0], refCount, asyncContext->callbackRef);
@@ -414,13 +404,14 @@ napi_value FetchFileResultNapi::JSGetNextObject(napi_env env, napi_callback_info
         CHECK_NULL_PTR_RETURN_UNDEFINED(env, asyncContext->objectPtr, result, "propertyPtr is nullptr");
 
         status = napi_create_async_work(
-            env, nullptr, resource, [](napi_env env, void *data) {
+            env, nullptr, resource,
+            [](napi_env env, void* data) {
                 auto context = static_cast<FetchFileResultAsyncContext*>(data);
 
                 context->GetNextObject();
             },
             reinterpret_cast<napi_async_complete_callback>(GetPositionObjectCompleteCallback),
-            static_cast<void *>(asyncContext.get()), &asyncContext->work);
+            static_cast<void*>(asyncContext.get()), &asyncContext->work);
         if (status != napi_ok) {
             napi_get_undefined(env, &result);
         } else {
@@ -442,7 +433,7 @@ napi_value FetchFileResultNapi::JSGetLastObject(napi_env env, napi_callback_info
     const int32_t refCount = 1;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -450,7 +441,7 @@ napi_value FetchFileResultNapi::JSGetLastObject(napi_env env, napi_callback_info
 
     napi_get_undefined(env, &result);
     unique_ptr<FetchFileResultAsyncContext> asyncContext = make_unique<FetchFileResultAsyncContext>();
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&asyncContext->objectInfo));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && CheckIfFFRNapiNotEmpty(asyncContext->objectInfo)) {
         if (argc == ARGS_ONE) {
             GET_JS_ASYNC_CB_REF(env, argv[PARAM0], refCount, asyncContext->callbackRef);
@@ -463,12 +454,13 @@ napi_value FetchFileResultNapi::JSGetLastObject(napi_env env, napi_callback_info
         CHECK_NULL_PTR_RETURN_UNDEFINED(env, asyncContext->objectPtr, result, "propertyPtr is nullptr");
 
         status = napi_create_async_work(
-            env, nullptr, resource, [](napi_env env, void *data) {
+            env, nullptr, resource,
+            [](napi_env env, void* data) {
                 auto context = static_cast<FetchFileResultAsyncContext*>(data);
                 context->GetLastObject();
             },
             reinterpret_cast<napi_async_complete_callback>(GetPositionObjectCompleteCallback),
-            static_cast<void *>(asyncContext.get()), &asyncContext->work);
+            static_cast<void*>(asyncContext.get()), &asyncContext->work);
         if (status != napi_ok) {
             napi_get_undefined(env, &result);
         } else {
@@ -491,7 +483,7 @@ napi_value FetchFileResultNapi::JSGetPositionObject(napi_env env, napi_callback_
     napi_valuetype type = napi_undefined;
     napi_value resource = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
 
     GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -499,7 +491,7 @@ napi_value FetchFileResultNapi::JSGetPositionObject(napi_env env, napi_callback_
 
     napi_get_undefined(env, &result);
     unique_ptr<FetchFileResultAsyncContext> asyncContext = make_unique<FetchFileResultAsyncContext>();
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&asyncContext->objectInfo));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && CheckIfFFRNapiNotEmpty(asyncContext->objectInfo)) {
         // Check the arguments and their types
         napi_typeof(env, argv[PARAM0], &type);
@@ -521,12 +513,13 @@ napi_value FetchFileResultNapi::JSGetPositionObject(napi_env env, napi_callback_
         CHECK_NULL_PTR_RETURN_UNDEFINED(env, asyncContext->objectPtr, result, "propertyPtr is nullptr");
 
         status = napi_create_async_work(
-            env, nullptr, resource, [](napi_env env, void *data) {
+            env, nullptr, resource,
+            [](napi_env env, void* data) {
                 auto context = static_cast<FetchFileResultAsyncContext*>(data);
                 context->GetObjectAtPosition();
             },
             reinterpret_cast<napi_async_complete_callback>(GetPositionObjectCompleteCallback),
-            static_cast<void *>(asyncContext.get()), &asyncContext->work);
+            static_cast<void*>(asyncContext.get()), &asyncContext->work);
         if (status != napi_ok) {
             napi_get_undefined(env, &result);
         } else {
@@ -541,19 +534,19 @@ napi_value FetchFileResultNapi::JSGetPositionObject(napi_env env, napi_callback_
     return result;
 }
 
-static napi_value GetAsset(napi_env env, vector<std::unique_ptr<FileAsset>> &array, int index)
+static napi_value GetAsset(napi_env env, vector<std::unique_ptr<FileAsset>>& array, int index)
 {
     return FileAssetNapi::CreateFileAsset(env, array[index]);
 }
 
-static napi_value GetAsset(napi_env env, vector<std::unique_ptr<PhotoAlbum>> &array, int index)
+static napi_value GetAsset(napi_env env, vector<std::unique_ptr<PhotoAlbum>>& array, int index)
 {
     return PhotoAlbumNapi::CreatePhotoAlbumNapi(env, array[index]);
 }
 
 template<class T>
-static void GetAssetFromArray(napi_env env, FetchFileResultAsyncContext* context, T& array,
-    unique_ptr<JSAsyncContextOutput> &jsContext)
+static void GetAssetFromArray(
+    napi_env env, FetchFileResultAsyncContext* context, T& array, unique_ptr<JSAsyncContextOutput>& jsContext)
 {
     napi_value jsFileArray = nullptr;
     napi_create_array_with_length(env, array.size(), &jsFileArray);
@@ -564,8 +557,8 @@ static void GetAssetFromArray(napi_env env, FetchFileResultAsyncContext* context
         if ((jsFileAsset == nullptr) || (napi_set_element(env, jsFileArray, i, jsFileAsset) != napi_ok)) {
             LOGE("Failed to get file asset napi object");
             napi_get_undefined(env, &jsContext->data);
-            MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, ERR_MEM_ALLOCATION,
-                "Failed to create js object");
+            MediaLibraryNapiUtils::CreateNapiErrorObject(
+                env, jsContext->error, ERR_MEM_ALLOCATION, "Failed to create js object");
             break;
         }
     }
@@ -592,13 +585,13 @@ static void GetAllObjectCompleteCallback(napi_env env, napi_status status, Fetch
         default:
             LOGE("unsupported FetchResType");
             napi_get_undefined(env, &jsContext->data);
-            MediaLibraryNapiUtils::CreateNapiErrorObject(env, jsContext->error, ERR_INVALID_OUTPUT,
-                "Failed to obtain fileAsset array from DB");
+            MediaLibraryNapiUtils::CreateNapiErrorObject(
+                env, jsContext->error, ERR_INVALID_OUTPUT, "Failed to obtain fileAsset array from DB");
     }
 
     if (context->work != nullptr) {
-        MediaLibraryNapiUtils::InvokeJSAsyncMethod(env, context->deferred, context->callbackRef,
-                                                   context->work, *jsContext);
+        MediaLibraryNapiUtils::InvokeJSAsyncMethod(
+            env, context->deferred, context->callbackRef, context->work, *jsContext);
     }
 
     delete context;
@@ -614,9 +607,9 @@ std::shared_ptr<FetchResult<PhotoAlbum>> FetchFileResultNapi::GetFetchPhotoAlbum
     return propertyPtr->fetchPhotoAlbumResult_;
 }
 
-void GetAllObjectFromFetchResult(const FetchFileResultAsyncContext &asyncContext)
+void GetAllObjectFromFetchResult(const FetchFileResultAsyncContext& asyncContext)
 {
-    FetchFileResultAsyncContext *context = const_cast<FetchFileResultAsyncContext *>(&asyncContext);
+    FetchFileResultAsyncContext* context = const_cast<FetchFileResultAsyncContext*>(&asyncContext);
     context->GetAllObjectFromFetchResult();
 }
 
@@ -627,7 +620,7 @@ napi_value FetchFileResultNapi::JSGetAllObject(napi_env env, napi_callback_info 
     const int32_t refCount = 1;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -635,7 +628,7 @@ napi_value FetchFileResultNapi::JSGetAllObject(napi_env env, napi_callback_info 
 
     napi_get_undefined(env, &result);
     unique_ptr<FetchFileResultAsyncContext> asyncContext = make_unique<FetchFileResultAsyncContext>();
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&asyncContext->objectInfo));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && CheckIfFFRNapiNotEmpty(asyncContext->objectInfo)) {
         if (argc == ARGS_ONE) {
             GET_JS_ASYNC_CB_REF(env, argv[PARAM0], refCount, asyncContext->callbackRef);
@@ -648,12 +641,13 @@ napi_value FetchFileResultNapi::JSGetAllObject(napi_env env, napi_callback_info 
         CHECK_NULL_PTR_RETURN_UNDEFINED(env, asyncContext->objectPtr, result, "propertyPtr is nullptr");
 
         status = napi_create_async_work(
-            env, nullptr, resource, [](napi_env env, void *data) {
+            env, nullptr, resource,
+            [](napi_env env, void* data) {
                 auto context = static_cast<FetchFileResultAsyncContext*>(data);
                 GetAllObjectFromFetchResult(*context);
             },
             reinterpret_cast<napi_async_complete_callback>(GetAllObjectCompleteCallback),
-            static_cast<void *>(asyncContext.get()), &asyncContext->work);
+            static_cast<void*>(asyncContext.get()), &asyncContext->work);
         if (status != napi_ok) {
             napi_get_undefined(env, &result);
         } else {
@@ -681,11 +675,11 @@ napi_value FetchFileResultNapi::JSClose(napi_env env, napi_callback_info info)
         LOGE("Invalid arguments!, status: %{public}d", status);
         return jsResult;
     }
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if ((status == napi_ok) && (obj != nullptr)) {
         obj->propertyPtr = nullptr;
     }
-    status = napi_remove_wrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    status = napi_remove_wrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if ((status == napi_ok) && (obj != nullptr)) {
         napi_create_int32(env, SUCCESS, &jsResult);
     } else {

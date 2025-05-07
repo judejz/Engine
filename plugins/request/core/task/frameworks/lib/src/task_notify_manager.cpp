@@ -31,7 +31,7 @@ TaskNotifyManager::~TaskNotifyManager()
     queuedNotifyMap_.clear();
 }
 
-int32_t TaskNotifyManager::RegisterNotify(const std::string &eventType, std::shared_ptr<TaskNotifyInterface> listener)
+int32_t TaskNotifyManager::RegisterNotify(const std::string& eventType, std::shared_ptr<TaskNotifyInterface> listener)
 {
     if (eventType == "") {
         REQUEST_HILOGE("invalid event type");
@@ -59,7 +59,7 @@ int32_t TaskNotifyManager::RegisterNotify(const std::string &eventType, std::sha
     return E_OK;
 }
 
-int32_t TaskNotifyManager::RemoveNotify(const std::string &eventType)
+int32_t TaskNotifyManager::RemoveNotify(const std::string& eventType)
 {
     if (eventType == "") {
         REQUEST_HILOGE("invalid event type");
@@ -77,7 +77,7 @@ int32_t TaskNotifyManager::RemoveNotify(const std::string &eventType)
     return E_OK;
 }
 
-void TaskNotifyManager::SendNotify(const std::string &eventType, const std::string &params)
+void TaskNotifyManager::SendNotify(const std::string& eventType, const std::string& params)
 {
     REQUEST_HILOGI("Get Notify [%{public}s]", eventType.c_str());
     std::lock_guard<std::recursive_mutex> autoLock(mutex_);

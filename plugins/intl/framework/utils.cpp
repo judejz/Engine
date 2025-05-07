@@ -22,7 +22,7 @@ namespace OHOS {
 namespace Global {
 namespace I18n {
 using namespace std;
-void Split(const string &src, const string &sep, vector<string> &dest)
+void Split(const string& src, const string& sep, vector<string>& dest)
 {
     if (src == "") {
         return;
@@ -39,7 +39,7 @@ void Split(const string &src, const string &sep, vector<string> &dest)
     }
 }
 
-int32_t ConvertString2Int(const string &numberStr, int32_t& status)
+int32_t ConvertString2Int(const string& numberStr, int32_t& status)
 {
     if (numberStr.empty()) {
         status = -1;
@@ -47,7 +47,7 @@ int32_t ConvertString2Int(const string &numberStr, int32_t& status)
     }
     try {
         return std::stoi(numberStr);
-    } catch(const std::invalid_argument& except) {
+    } catch (const std::invalid_argument& except) {
         status = -1;
         return -1;
     } catch (const std::out_of_range& except) {

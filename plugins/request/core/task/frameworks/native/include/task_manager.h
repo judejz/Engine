@@ -27,10 +27,10 @@ namespace OHOS::Plugin::Request {
 class TaskManager {
 public:
     static TaskManager& Get();
-    ITask *Create(const Config &config);
+    ITask* Create(const Config& config);
     int32_t Remove(int64_t taskId);
-    int32_t GetTaskInfo(int64_t taskId, const std::string &token, TaskInfo &info);
-    int32_t Search(const Filter &filter, std::vector<std::string> &taskIdList);
+    int32_t GetTaskInfo(int64_t taskId, const std::string& token, TaskInfo& info);
+    int32_t Search(const Filter& filter, std::vector<std::string>& taskIdList);
     int32_t GetDefaultStoragePath(std::string& path);
 
 private:

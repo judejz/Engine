@@ -28,7 +28,7 @@
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 static const std::string PHOTO_PICKER_NAPI_CLASS_NAME = "PhotoViewPicker";
 static const std::string PHOTO_SELECT_OPTION_CLASS_NAME = "PhotoSelectOptions";
 static const std::string PHOTO_SELECT_RESULT_CLASS_NAME = "PhotoSelectResult";
@@ -37,11 +37,9 @@ const std::string DEFAULT_VIDEO_MIME_TYPE = "video/*";
 const std::string DEFAULT_IMAGE_MIME_TYPE = "image/*";
 const std::string ALL_MIME_TYPE = "*/*";
 
-const std::vector<std::pair<std::string, std::string>> MIME_ENUM_PROPERTIES = {
-    std::make_pair("IMAGE_TYPE",                DEFAULT_IMAGE_MIME_TYPE),
-    std::make_pair("VIDEO_TYPE",                DEFAULT_VIDEO_MIME_TYPE),
-    std::make_pair("IMAGE_VIDEO_TYPE",          ALL_MIME_TYPE)
-};
+const std::vector<std::pair<std::string, std::string>> MIME_ENUM_PROPERTIES = { std::make_pair("IMAGE_TYPE",
+                                                                                    DEFAULT_IMAGE_MIME_TYPE),
+    std::make_pair("VIDEO_TYPE", DEFAULT_VIDEO_MIME_TYPE), std::make_pair("IMAGE_VIDEO_TYPE", ALL_MIME_TYPE) };
 
 class PhotoPickerNapi {
 public:
@@ -53,7 +51,7 @@ public:
     static std::mutex sUserFileClientMutex_;
 
 private:
-    EXPORT static void PhotoPickerNapiDestructor(napi_env env, void *nativeObject, void *finalize_hint);
+    EXPORT static void PhotoPickerNapiDestructor(napi_env env, void* nativeObject, void* finalize_hint);
     EXPORT static napi_value PhotoPickerNapiConstructor(napi_env env, napi_callback_info info);
     EXPORT static napi_value SelectOptionsInit(napi_env env, napi_value exports);
     EXPORT static napi_value CreatePhotoSelectResult(napi_env env, napi_value exports);
@@ -79,7 +77,7 @@ public:
     EXPORT ~SelectResultNapi() = default;
 
 private:
-    EXPORT static void SelectResultNapiDestructor(napi_env env, void *nativeObject, void *finalize_hint);
+    EXPORT static void SelectResultNapiDestructor(napi_env env, void* nativeObject, void* finalize_hint);
     EXPORT static napi_value SelectResultNapiConstructor(napi_env env, napi_callback_info info);
     EXPORT static napi_value JSGetUris(napi_env env, napi_callback_info info);
     EXPORT static napi_value JSGetIsOrigin(napi_env env, napi_callback_info info);

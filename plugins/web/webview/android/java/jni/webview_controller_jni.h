@@ -27,8 +27,7 @@ public:
     ~WebviewControllerJni() = delete;
     static bool Register(void* env);
     static void NativeInit(JNIEnv* env, jobject jobj);
-    static ErrCode LoadUrl(int id, const std::string& url,
-        const std::map<std::string, std::string>& httpHeaders);
+    static ErrCode LoadUrl(int id, const std::string& url, const std::map<std::string, std::string>& httpHeaders);
     static ErrCode LoadData(int id, const std::string& data, const std::string& mimeType, const std::string& encoding,
         const std::string& baseUrl, const std::string& historyUrl);
     static std::string GetUrl(int id);
@@ -59,6 +58,6 @@ public:
     static ErrCode OnWebMessagePortEvent(int id, const std::string& portHandle);
     static void OnMessage(JNIEnv* env, jclass jcls, jint jWebId, jstring jPortHandle, jstring jResult);
 };
-}
+} // namespace OHOS::Plugin
 
 #endif

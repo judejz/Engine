@@ -72,8 +72,8 @@ union HiSysEventParamValue {
     uint64_t ui64;
     float f;
     double d;
-    char *s;
-    void *array;
+    char* s;
+    void* array;
 };
 typedef union HiSysEventParamValue HiSysEventParamValue;
 
@@ -111,8 +111,8 @@ typedef enum HiSysEventEventType HiSysEventEventType;
 #define OH_HiSysEvent_Write(domain, name, type, params, size) \
     HiSysEvent_Write(__FUNCTION__, __LINE__, domain, name, type, params, size)
 
-int HiSysEvent_Write(const char* func, int64_t line, const char* domain, const char* name,
-    HiSysEventEventType type, const HiSysEventParam params[], size_t size);
+int HiSysEvent_Write(const char* func, int64_t line, const char* domain, const char* name, HiSysEventEventType type,
+    const HiSysEventParam params[], size_t size);
 
 #ifdef __cplusplus
 }

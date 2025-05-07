@@ -21,12 +21,11 @@
 namespace OHOS {
 namespace Media {
 namespace {
-    // The default position of the cursor
-    static const int INITIAL_POS = -1;
+// The default position of the cursor
+static const int INITIAL_POS = -1;
 } // namespace
 
-PhotoResultSet::PhotoResultSet(JNIEnv* env, jobject object)
-    : cursorObject_(Plugin::PhotoCursorJni::GetInstance())
+PhotoResultSet::PhotoResultSet(JNIEnv* env, jobject object) : cursorObject_(Plugin::PhotoCursorJni::GetInstance())
 {
     cursorObject_->Register(env, object);
 }
@@ -36,7 +35,7 @@ PhotoResultSet::~PhotoResultSet()
     Close();
 }
 
-int PhotoResultSet::GetAllColumnNames(std::vector<std::string> &columnNames)
+int PhotoResultSet::GetAllColumnNames(std::vector<std::string>& columnNames)
 {
     if (cursorObject_) {
         return cursorObject_->GetAllColumnNames(columnNames);
@@ -44,7 +43,7 @@ int PhotoResultSet::GetAllColumnNames(std::vector<std::string> &columnNames)
     return 0;
 }
 
-int PhotoResultSet::GetRowCount(int &count)
+int PhotoResultSet::GetRowCount(int& count)
 {
     if (cursorObject_) {
         return cursorObject_->GetRowCount(count);
@@ -60,7 +59,7 @@ int PhotoResultSet::GoToRow(int position)
     return 0;
 }
 
-int PhotoResultSet::GetBlob(int columnIndex, std::vector<uint8_t> &value)
+int PhotoResultSet::GetBlob(int columnIndex, std::vector<uint8_t>& value)
 {
     if (cursorObject_) {
         return cursorObject_->GetBlob(columnIndex, value);
@@ -68,7 +67,7 @@ int PhotoResultSet::GetBlob(int columnIndex, std::vector<uint8_t> &value)
     return 0;
 }
 
-int PhotoResultSet::GetString(int columnIndex, std::string &value)
+int PhotoResultSet::GetString(int columnIndex, std::string& value)
 {
     if (cursorObject_) {
         return cursorObject_->GetString(columnIndex, value);
@@ -76,7 +75,7 @@ int PhotoResultSet::GetString(int columnIndex, std::string &value)
     return 0;
 }
 
-int PhotoResultSet::GetInt(int columnIndex, int &value)
+int PhotoResultSet::GetInt(int columnIndex, int& value)
 {
     if (cursorObject_) {
         return cursorObject_->GetInt(columnIndex, value);
@@ -84,7 +83,7 @@ int PhotoResultSet::GetInt(int columnIndex, int &value)
     return 0;
 }
 
-int PhotoResultSet::GetLong(int columnIndex, int64_t &value)
+int PhotoResultSet::GetLong(int columnIndex, int64_t& value)
 {
     if (cursorObject_) {
         return cursorObject_->GetLong(columnIndex, value);
@@ -92,7 +91,7 @@ int PhotoResultSet::GetLong(int columnIndex, int64_t &value)
     return 0;
 }
 
-int PhotoResultSet::GetDouble(int columnIndex, double &value)
+int PhotoResultSet::GetDouble(int columnIndex, double& value)
 {
     if (cursorObject_) {
         return cursorObject_->GetDouble(columnIndex, value);
@@ -137,7 +136,7 @@ int PhotoResultSet::GoToNextRow()
     return 0;
 }
 
-int PhotoResultSet::IsAtLastRow(bool &result)
+int PhotoResultSet::IsAtLastRow(bool& result)
 {
     if (cursorObject_) {
         return cursorObject_->IsAtLastRow(result);
@@ -145,7 +144,7 @@ int PhotoResultSet::IsAtLastRow(bool &result)
     return 0;
 }
 
-int PhotoResultSet::GetColumnCount(int &count)
+int PhotoResultSet::GetColumnCount(int& count)
 {
     if (cursorObject_) {
         return cursorObject_->GetColumnCount(count);
@@ -153,7 +152,7 @@ int PhotoResultSet::GetColumnCount(int &count)
     return 0;
 }
 
-int PhotoResultSet::GetColumnIndex(const std::string &columnName, int &columnIndex)
+int PhotoResultSet::GetColumnIndex(const std::string& columnName, int& columnIndex)
 {
     if (cursorObject_) {
         return cursorObject_->GetColumnIndex(columnName, columnIndex);
@@ -161,7 +160,7 @@ int PhotoResultSet::GetColumnIndex(const std::string &columnName, int &columnInd
     return 0;
 }
 
-int PhotoResultSet::GetColumnName(int columnIndex, std::string &columnName)
+int PhotoResultSet::GetColumnName(int columnIndex, std::string& columnName)
 {
     if (cursorObject_) {
         return cursorObject_->GetColumnName(columnIndex, columnName);
@@ -169,5 +168,5 @@ int PhotoResultSet::GetColumnName(int columnIndex, std::string &columnName)
     return 0;
 }
 
-} // namespace DataShare
+} // namespace Media
 } // namespace OHOS

@@ -36,7 +36,7 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-const char *I18nTimeZone::DEFAULT_TIMEZONE = "GMT";
+const char* I18nTimeZone::DEFAULT_TIMEZONE = "GMT";
 
 std::set<std::string> I18nTimeZone::availableIDs {};
 std::set<std::string> I18nTimeZone::supportedLocales {};
@@ -44,7 +44,7 @@ std::set<std::string> I18nTimeZone::availableZoneCityIDs {};
 std::map<std::string, std::string> I18nTimeZone::city2TimeZoneID {};
 bool I18nTimeZone::useDeviceCityDispName = false;
 
-I18nTimeZone::I18nTimeZone(std::string &id, bool isZoneID)
+I18nTimeZone::I18nTimeZone(std::string& id, bool isZoneID)
 {
     if (id.empty()) {
         std::string systemTimezone = LocaleConfig::GetSystemTimezone();
@@ -72,7 +72,7 @@ icu::TimeZone* I18nTimeZone::GetTimeZone()
     return timezone;
 }
 
-std::unique_ptr<I18nTimeZone> I18nTimeZone::CreateInstance(std::string &id, bool isZoneID)
+std::unique_ptr<I18nTimeZone> I18nTimeZone::CreateInstance(std::string& id, bool isZoneID)
 {
     std::unique_ptr<I18nTimeZone> i18nTimeZone = std::make_unique<I18nTimeZone>(id, isZoneID);
     if (i18nTimeZone->GetTimeZone() == nullptr) {
@@ -148,11 +148,11 @@ std::string I18nTimeZone::GetDisplayName(std::string localeStr, bool isDST)
     return result;
 }
 
-std::set<std::string> I18nTimeZone::GetAvailableIDs(I18nErrorCode &errorCode)
+std::set<std::string> I18nTimeZone::GetAvailableIDs(I18nErrorCode& errorCode)
 {
     // cross modify
     return availableIDs;
 }
-}  // namespace I18n
-}  // namespace Global
-}  // namespace OHOS
+} // namespace I18n
+} // namespace Global
+} // namespace OHOS

@@ -96,7 +96,7 @@ int32_t I18nBreakIterator::Following(int32_t offset)
     return OFF_BOUND;
 }
 
-void I18nBreakIterator::SetText(const char *text)
+void I18nBreakIterator::SetText(const char* text)
 {
     if (iter != nullptr) {
         ftext = text;
@@ -104,7 +104,7 @@ void I18nBreakIterator::SetText(const char *text)
     }
 }
 
-void I18nBreakIterator::GetText(std::string &str)
+void I18nBreakIterator::GetText(std::string& str)
 {
     if (iter != nullptr) {
         ftext.toUTF8String(str);

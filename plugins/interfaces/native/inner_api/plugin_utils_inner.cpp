@@ -29,9 +29,7 @@ std::shared_ptr<OHOS::AppExecFwk::EventHandler> PluginUtilsInner::eventHandler =
 void PluginUtilsInner::RegisterPlugin(RegisterCallback callback, const std::string& className)
 {
 #ifdef ANDROID_PLATFORM
-    auto task = [callback, className]() {
-        OHOS::Ace::Platform::PluginManagerJni::RegisterPlugin(callback, className);
-    };
+    auto task = [callback, className]() { OHOS::Ace::Platform::PluginManagerJni::RegisterPlugin(callback, className); };
     auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
     if (!taskExecutor) {
         RegisterPluginOnEvent(task);
@@ -39,8 +37,8 @@ void PluginUtilsInner::RegisterPlugin(RegisterCallback callback, const std::stri
         if (taskExecutor->WillRunOnCurrentThread(OHOS::Ace::TaskExecutor::TaskType::PLATFORM)) {
             task();
         } else {
-            taskExecutor->PostTask(task,
-                OHOS::Ace::TaskExecutor::TaskType::PLATFORM, "ArkUI-XPluginUtilsInnerRegisterPlugin");
+            taskExecutor->PostTask(
+                task, OHOS::Ace::TaskExecutor::TaskType::PLATFORM, "ArkUI-XPluginUtilsInnerRegisterPlugin");
         }
     }
 #endif
@@ -76,8 +74,8 @@ void PluginUtilsInner::RunTaskOnPlatform(const Task& task)
 {
     auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
     if (taskExecutor) {
-        taskExecutor->PostTask(task,
-            OHOS::Ace::TaskExecutor::TaskType::PLATFORM, "ArkUI-XPluginUtilsInnerRunTaskOnPlatform");
+        taskExecutor->PostTask(
+            task, OHOS::Ace::TaskExecutor::TaskType::PLATFORM, "ArkUI-XPluginUtilsInnerRunTaskOnPlatform");
     } else {
         auto eventRunner = AppExecFwk::EventRunner::Current();
         if (!eventRunner) {
@@ -113,8 +111,8 @@ void PluginUtilsInner::RunSyncTaskOnJS(const Task& task)
 {
     auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
     if (taskExecutor) {
-        taskExecutor->PostSyncTask(task,
-            OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUI-XPluginUtilsInnerRunSyncTaskOnJS");
+        taskExecutor->PostSyncTask(
+            task, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUI-XPluginUtilsInnerRunSyncTaskOnJS");
     }
 }
 

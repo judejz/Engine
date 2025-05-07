@@ -26,8 +26,9 @@ public:
     DeviceInfoImpl() = default;
     ~DeviceInfoImpl() override = default;
 
-    const std::string GetDeviceInfo(int id, const std::string &defValue) override;
+    const std::string GetDeviceInfo(int id, const std::string& defValue) override;
     int GetDeviceInfo(int id, int defValue) override;
+
 private:
     const std::string GetOSFullName(void);
     const std::string GetDeviceType(void);
@@ -38,11 +39,11 @@ private:
     const std::string GetProductModel(void);
     const std::string GetSoftwareModel(void);
     const std::string GetHardwareModel(void);
-    const std::string GetBootLoaderVersion(const std::string &def);
-    const std::string GetAbiList(const std::string &def);
+    const std::string GetBootLoaderVersion(const std::string& def);
+    const std::string GetAbiList(const std::string& def);
     const std::string GetDisplayVersion(void);
-    const std::string GetIncrementalVersion(const std::string &def);
-    const std::string GetHardwareProfile(const std::string &def);
+    const std::string GetIncrementalVersion(const std::string& def);
+    const std::string GetHardwareProfile(const std::string& def);
     int GetFirstApiVersion(int def);
 };
 } // namespace OHOS::Plugin

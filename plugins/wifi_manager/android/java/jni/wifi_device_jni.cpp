@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include <codecvt>
 #include <jni.h>
 #include <locale>

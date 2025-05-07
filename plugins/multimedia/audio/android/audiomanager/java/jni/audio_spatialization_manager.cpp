@@ -38,7 +38,7 @@ bool AudioSpatializationManager::IsSpatializationEnabled()
     return false;
 }
 
-bool AudioSpatializationManager::IsSpatializationEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice)
+bool AudioSpatializationManager::IsSpatializationEnabled(const sptr<AudioDeviceDescriptor>& selectedAudioDevice)
 {
     AUDIO_WARNING_LOG("%{public}s is not supported.", __func__);
     return false;
@@ -50,8 +50,8 @@ int32_t AudioSpatializationManager::SetSpatializationEnabled(const bool enable)
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t AudioSpatializationManager::SetSpatializationEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-    const bool enable)
+int32_t AudioSpatializationManager::SetSpatializationEnabled(
+    const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable)
 {
     AUDIO_WARNING_LOG("%{public}s is not supported.", __func__);
     return ERR_NOT_SUPPORTED;
@@ -63,7 +63,7 @@ bool AudioSpatializationManager::IsHeadTrackingEnabled()
     return false;
 }
 
-bool AudioSpatializationManager::IsHeadTrackingEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice)
+bool AudioSpatializationManager::IsHeadTrackingEnabled(const sptr<AudioDeviceDescriptor>& selectedAudioDevice)
 {
     AUDIO_WARNING_LOG("%{public}s is not supported.", __func__);
     return false;
@@ -75,8 +75,8 @@ int32_t AudioSpatializationManager::SetHeadTrackingEnabled(const bool enable)
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t AudioSpatializationManager::SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-    const bool enable)
+int32_t AudioSpatializationManager::SetHeadTrackingEnabled(
+    const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable)
 {
     AUDIO_WARNING_LOG("%{public}s is not supported.", __func__);
     return ERR_NOT_SUPPORTED;

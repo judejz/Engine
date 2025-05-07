@@ -60,8 +60,7 @@ public:
     void DeleteRefData(void);
     void DeleteRefErrorData(void);
     bool IsCallback(void);
-    bool CreateAsyncWork(const std::string& asyncWorkName,
-        AsyncWorkExecutor executor, AsyncWorkComplete callback);
+    bool CreateAsyncWork(const std::string& asyncWorkName, AsyncWorkExecutor executor, AsyncWorkComplete callback);
     void DeleteAsyncWork(void);
     napi_value CreatePromise(void);
     void AsyncWorkCallback(void);

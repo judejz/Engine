@@ -129,8 +129,8 @@ void MethodResult::ParsePlatformMethodResult(napi_env env, const std::string& re
     }
 }
 
-void MethodResult::ParsePlatformMethodResultBinary(napi_env env, int errorCode,
-    const std::string& errorMessage, std::unique_ptr<Ace::Platform::BufferMapping> resultData)
+void MethodResult::ParsePlatformMethodResultBinary(napi_env env, int errorCode, const std::string& errorMessage,
+    std::unique_ptr<Ace::Platform::BufferMapping> resultData)
 {
     errorCode_ = errorCode;
     errcodeMessage_ = errorMessage;
@@ -162,16 +162,14 @@ std::string MethodResult::GetErrorMessage() const
 
 void MethodResult::ParseJSMethodResult(napi_env env, napi_value result)
 {
-    NapiRawValue rawValue { .env = env, .value = result,
-        .errorCode = errorCode_, .errorMessage = errcodeMessage_ };
+    NapiRawValue rawValue { .env = env, .value = result, .errorCode = errorCode_, .errorMessage = errcodeMessage_ };
     auto encoded = BridgeJsonCodec::GetInstance().Encode(rawValue);
     result_ = encoded->value;
 }
 
 void MethodResult::CreateMethodResultForError(void)
 {
-    NapiRawValue rawValue { .errorCode = errorCode_,
-        .errorMessage = errcodeMessage_, .isForError = true };
+    NapiRawValue rawValue { .errorCode = errorCode_, .errorMessage = errcodeMessage_, .isForError = true };
     auto encoded = BridgeJsonCodec::GetInstance().Encode(rawValue);
     result_ = encoded->value;
 }

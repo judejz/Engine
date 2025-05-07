@@ -29,7 +29,7 @@
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 class UserFileClient {
 public:
     EXPORT UserFileClient() {}
@@ -37,18 +37,18 @@ public:
     EXPORT static bool IsValid();
 
     EXPORT static void Init(napi_env env, napi_callback_info info);
-    EXPORT static std::shared_ptr<ResultSet> QueryAlbum(DataShare::DataSharePredicates &predicates,
-        std::vector<std::string> &columns, int &errCode);
-    EXPORT static std::shared_ptr<ResultSet> Query(DataShare::DataSharePredicates &predicates,
-        std::vector<std::string> &columns, int &errCode);
-    EXPORT static int Update(std::string &uri, const DataShare::DataSharePredicates &predicates,
-        const DataShare::DataShareValuesBucket &value);
-    EXPORT static void startPhotoPicker(std::string &type);
+    EXPORT static std::shared_ptr<ResultSet> QueryAlbum(
+        DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode);
+    EXPORT static std::shared_ptr<ResultSet> Query(
+        DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode);
+    EXPORT static int Update(std::string& uri, const DataShare::DataSharePredicates& predicates,
+        const DataShare::DataShareValuesBucket& value);
+    EXPORT static void startPhotoPicker(std::string& type);
 
 private:
     static std::shared_ptr<PhotoClient> plugin;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_USER_FILE_CLIENT_H

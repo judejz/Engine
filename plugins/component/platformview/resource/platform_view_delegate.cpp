@@ -91,15 +91,14 @@ void PlatformViewDelegate::CreatePlatformView(const std::string& viewTag)
     }
     hash_ = MakeResourceHash();
 
-    resRegister->RegisterEvent(
-        MakeEventHash(PLATFORM_VIEW_READY), [weak = WeakClaim(this)](const std::string& param) {
-            auto platformView = weak.Upgrade();
-            if (platformView) {
-                if (platformView->onPlatformViewReady_) {
-                    platformView->onPlatformViewReady_();
-                }
+    resRegister->RegisterEvent(MakeEventHash(PLATFORM_VIEW_READY), [weak = WeakClaim(this)](const std::string& param) {
+        auto platformView = weak.Upgrade();
+        if (platformView) {
+            if (platformView->onPlatformViewReady_) {
+                platformView->onPlatformViewReady_();
             }
-        });
+        }
+    });
 }
 
 void PlatformViewDelegate::RegisterPlatformViewTexture(int64_t textureId, std::string& viewTag)
@@ -114,14 +113,10 @@ void PlatformViewDelegate::RegisterPlatformViewTexture(int64_t textureId, std::s
 void PlatformViewDelegate::UpdatePlatformViewLayout(const NG::SizeF& drawSize, const NG::OffsetF& offset)
 {
     std::stringstream paramStream;
-    paramStream << PLATFORM_VIEW_WIDTH << PLATFORM_VIEW_PARAM_EQUALS
-                << drawSize.Width() << PLATFORM_VIEW_PARAM_AND
-                << PLATFORM_VIEW_HEIGHT << PLATFORM_VIEW_PARAM_EQUALS
-                << drawSize.Height() << PLATFORM_VIEW_PARAM_AND
-                << PLATFORM_VIEW_LEFT << PLATFORM_VIEW_PARAM_EQUALS
-                << offset.GetX() << PLATFORM_VIEW_PARAM_AND
-                << PLATFORM_VIEW_TOP << PLATFORM_VIEW_PARAM_EQUALS
-                << offset.GetY();
+    paramStream << PLATFORM_VIEW_WIDTH << PLATFORM_VIEW_PARAM_EQUALS << drawSize.Width() << PLATFORM_VIEW_PARAM_AND
+                << PLATFORM_VIEW_HEIGHT << PLATFORM_VIEW_PARAM_EQUALS << drawSize.Height() << PLATFORM_VIEW_PARAM_AND
+                << PLATFORM_VIEW_LEFT << PLATFORM_VIEW_PARAM_EQUALS << offset.GetX() << PLATFORM_VIEW_PARAM_AND
+                << PLATFORM_VIEW_TOP << PLATFORM_VIEW_PARAM_EQUALS << offset.GetY();
     std::string param = paramStream.str();
     CallResRegisterMethod(MakeMethodHash(UPDATE_PLATFORM_VIEW_LAYOUT), param);
 }
@@ -129,9 +124,8 @@ void PlatformViewDelegate::UpdatePlatformViewLayout(const NG::SizeF& drawSize, c
 void PlatformViewDelegate::HandleTouchDown(const NG::OffsetF& offset)
 {
     std::stringstream paramStream;
-    paramStream << PLATFORM_VIEW_TOUCH_POINT_OFFSET_X << PLATFORM_VIEW_PARAM_EQUALS
-                << offset.GetX() << PLATFORM_VIEW_PARAM_AND
-                << PLATFORM_VIEW_TOUCH_POINT_OFFSET_Y << PLATFORM_VIEW_PARAM_EQUALS
+    paramStream << PLATFORM_VIEW_TOUCH_POINT_OFFSET_X << PLATFORM_VIEW_PARAM_EQUALS << offset.GetX()
+                << PLATFORM_VIEW_PARAM_AND << PLATFORM_VIEW_TOUCH_POINT_OFFSET_Y << PLATFORM_VIEW_PARAM_EQUALS
                 << offset.GetY();
     std::string param = paramStream.str();
     CallResRegisterMethod(MakeMethodHash(PLATFORM_VIEW_TOUCH_DOWN), param);
@@ -140,9 +134,8 @@ void PlatformViewDelegate::HandleTouchDown(const NG::OffsetF& offset)
 void PlatformViewDelegate::HandleTouchUp(const NG::OffsetF& offset)
 {
     std::stringstream paramStream;
-    paramStream << PLATFORM_VIEW_TOUCH_POINT_OFFSET_X << PLATFORM_VIEW_PARAM_EQUALS
-                << offset.GetX() << PLATFORM_VIEW_PARAM_AND
-                << PLATFORM_VIEW_TOUCH_POINT_OFFSET_Y << PLATFORM_VIEW_PARAM_EQUALS
+    paramStream << PLATFORM_VIEW_TOUCH_POINT_OFFSET_X << PLATFORM_VIEW_PARAM_EQUALS << offset.GetX()
+                << PLATFORM_VIEW_PARAM_AND << PLATFORM_VIEW_TOUCH_POINT_OFFSET_Y << PLATFORM_VIEW_PARAM_EQUALS
                 << offset.GetY();
     std::string param = paramStream.str();
     CallResRegisterMethod(MakeMethodHash(PLATFORM_VIEW_TOUCH_UP), param);
@@ -151,9 +144,8 @@ void PlatformViewDelegate::HandleTouchUp(const NG::OffsetF& offset)
 void PlatformViewDelegate::HandleTouchMove(const NG::OffsetF& offset)
 {
     std::stringstream paramStream;
-    paramStream << PLATFORM_VIEW_TOUCH_POINT_OFFSET_X << PLATFORM_VIEW_PARAM_EQUALS
-                << offset.GetX() << PLATFORM_VIEW_PARAM_AND
-                << PLATFORM_VIEW_TOUCH_POINT_OFFSET_Y << PLATFORM_VIEW_PARAM_EQUALS
+    paramStream << PLATFORM_VIEW_TOUCH_POINT_OFFSET_X << PLATFORM_VIEW_PARAM_EQUALS << offset.GetX()
+                << PLATFORM_VIEW_PARAM_AND << PLATFORM_VIEW_TOUCH_POINT_OFFSET_Y << PLATFORM_VIEW_PARAM_EQUALS
                 << offset.GetY();
     std::string param = paramStream.str();
     CallResRegisterMethod(MakeMethodHash(PLATFORM_VIEW_TOUCH_MOVE), param);
@@ -162,9 +154,8 @@ void PlatformViewDelegate::HandleTouchMove(const NG::OffsetF& offset)
 void PlatformViewDelegate::HandleTouchCancel(const NG::OffsetF& offset)
 {
     std::stringstream paramStream;
-    paramStream << PLATFORM_VIEW_TOUCH_POINT_OFFSET_X << PLATFORM_VIEW_PARAM_EQUALS
-                << offset.GetX() << PLATFORM_VIEW_PARAM_AND
-                << PLATFORM_VIEW_TOUCH_POINT_OFFSET_Y << PLATFORM_VIEW_PARAM_EQUALS
+    paramStream << PLATFORM_VIEW_TOUCH_POINT_OFFSET_X << PLATFORM_VIEW_PARAM_EQUALS << offset.GetX()
+                << PLATFORM_VIEW_PARAM_AND << PLATFORM_VIEW_TOUCH_POINT_OFFSET_Y << PLATFORM_VIEW_PARAM_EQUALS
                 << offset.GetY();
     std::string param = paramStream.str();
     CallResRegisterMethod(MakeMethodHash(PLATFORM_VIEW_TOUCH_CANCEL), param);

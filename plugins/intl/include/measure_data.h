@@ -22,17 +22,17 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-uint32_t GetMask(const std::string &region);
-void GetDefaultPreferredUnit(const std::string &region, const std::string &type, std::vector<std::string> &units);
-void GetFallbackPreferredUnit(const std::string &region, const std::string &usage, std::vector<std::string> &units);
-void GetRestPreferredUnit(const std::string &region, const std::string &usage, std::vector<std::string> &units);
-void GetPreferredUnit(const std::string &region, const std::string &usage, std::vector<std::string> &units);
-void ComputeFactorValue(const std::string &unit, const std::string &measSys, std::vector<double> &factors);
-double ComputeSIPrefixValue(const std::string &unit);
-void ComputePowerValue(const std::string &unit, const std::string &measSys, std::vector<double> &factors);
-int ComputeValue(const std::string &unit, const std::string &measSys, std::vector<double> &factors);
-int Convert(double &value, const std::string &fromUnit, const std::string &fromMeasSys, const std::string &toUnit,
-    const std::string &toMeasSys);
+uint32_t GetMask(const std::string& region);
+void GetDefaultPreferredUnit(const std::string& region, const std::string& type, std::vector<std::string>& units);
+void GetFallbackPreferredUnit(const std::string& region, const std::string& usage, std::vector<std::string>& units);
+void GetRestPreferredUnit(const std::string& region, const std::string& usage, std::vector<std::string>& units);
+void GetPreferredUnit(const std::string& region, const std::string& usage, std::vector<std::string>& units);
+void ComputeFactorValue(const std::string& unit, const std::string& measSys, std::vector<double>& factors);
+double ComputeSIPrefixValue(const std::string& unit);
+void ComputePowerValue(const std::string& unit, const std::string& measSys, std::vector<double>& factors);
+int ComputeValue(const std::string& unit, const std::string& measSys, std::vector<double>& factors);
+int Convert(double& value, const std::string& fromUnit, const std::string& fromMeasSys, const std::string& toUnit,
+    const std::string& toMeasSys);
 bool ConvertByte(double& number, std::string& unit);
 bool ConvertDate(double& number, std::string& unit);
 } // namespace I18n

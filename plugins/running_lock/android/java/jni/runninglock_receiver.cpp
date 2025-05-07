@@ -23,12 +23,11 @@
 
 namespace OHOS {
 namespace Plugin {
-void RunningLockReceiver::ReceiveCallBack(RunningLockAsyncCallbackInfo *ptr)
+void RunningLockReceiver::ReceiveCallBack(RunningLockAsyncCallbackInfo* ptr)
 {
     LOGI("RunningLockReceiver::ReceiveCallBack ptr->env[%p] ptr->callbackRef[%p] ", ptr->env, ptr->callbackRef);
     PluginUtilsInner::RunTaskOnJS([ptr]() {
-        AsyncCallbackInfo *pptr =
-            new (std::nothrow) AsyncCallbackInfo {.env = ptr->env, .asyncWork = nullptr};
+        AsyncCallbackInfo* pptr = new (std::nothrow) AsyncCallbackInfo { .env = ptr->env, .asyncWork = nullptr };
         pptr->callback[0] = ptr->callbackRef;
         pptr->deferred = ptr->deferred;
         pptr->jsdata = CreateInstanceForRunningLock(ptr->env, ptr);
@@ -46,5 +45,5 @@ void RunningLockReceiver::ReceiveCallBack(RunningLockAsyncCallbackInfo *ptr)
         }
     });
 }
-}  // namespace Plugin
-}  // namespace OHOS
+} // namespace Plugin
+} // namespace OHOS
