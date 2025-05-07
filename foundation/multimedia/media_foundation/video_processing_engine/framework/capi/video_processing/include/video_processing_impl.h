@@ -22,16 +22,19 @@
 
 struct OH_VideoProcessing {
 public:
-    static VideoProcessing_ErrorCode Create(OH_VideoProcessing** instance, int type);
-    static VideoProcessing_ErrorCode Destroy(OH_VideoProcessing* instance);
+  static VideoProcessing_ErrorCode Create(OH_VideoProcessing **instance,
+                                          int type);
+  static VideoProcessing_ErrorCode Destroy(OH_VideoProcessing *instance);
 
-    std::shared_ptr<OHOS::Media::VideoProcessingEngine::VideoProcessingNative> GetObj();
+  std::shared_ptr<OHOS::Media::VideoProcessingEngine::VideoProcessingNative>
+  GetObj();
 
 private:
-    OH_VideoProcessing(int type);
-    ~OH_VideoProcessing();
+  OH_VideoProcessing(int type);
+  ~OH_VideoProcessing();
 
-    std::shared_ptr<OHOS::Media::VideoProcessingEngine::VideoProcessingNative> videoProcessing_{};
+  std::shared_ptr<OHOS::Media::VideoProcessingEngine::VideoProcessingNative>
+      videoProcessing_{};
 };
 
 #endif // VIDEO_PROCESSING_IMPL_H

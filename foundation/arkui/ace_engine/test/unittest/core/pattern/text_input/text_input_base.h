@@ -30,10 +30,11 @@
 #include <unistd.h>
 #endif
 
-#include "gtest/gtest.h"
-#include <unicode/uversion.h>
 #include <unicode/putil.h>
 #include <unicode/uclean.h>
+#include <unicode/uversion.h>
+
+#include "gtest/gtest.h"
 
 #define private public
 #define protected public
@@ -65,21 +66,21 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/text_style.h"
+#include "core/components/common/properties/text_style_parser.h"
 #include "core/components/scroll/scroll_bar_theme.h"
 #include "core/components/text_field/textfield_theme.h"
 #include "core/components/theme/theme_manager.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
+#include "core/components_ng/pattern/text_field/text_field_event_hub.h"
 #include "core/components_ng/pattern/text_field/text_field_manager.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "core/components_ng/pattern/text_field/text_field_model_ng.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
-#include "core/components_ng/pattern/text_field/text_field_event_hub.h"
 #include "core/components_ng/pattern/text_field/text_input_response_area.h"
 #include "core/event/key_event.h"
 #include "core/event/touch_event.h"
 #include "core/gestures/gesture_info.h"
-#include "core/components/common/properties/text_style_parser.h"
 
 #undef private
 #undef protected
@@ -122,11 +123,11 @@ const OHOS::Ace::DisplayMode DEFAULT_DISPLAY_MODE = OHOS::Ace::DisplayMode::AUTO
 const TextInputAction DEFAULT_ENTER_KEY_TYPE = TextInputAction::BEGIN;
 const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_1 = ParseFontFeatureSettings("\"ss01\" 1");
 const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_0 = ParseFontFeatureSettings("\"ss01\" 0");
-const PreviewTextInfo PREVIEW_ONE = {"ni", {-1, -1}};
-const PreviewTextInfo PREVIEW_TWO = {"你", {-1, -1}};
-const PreviewTextInfo PREVIEW_THR = {"hello", {0, 5}};
-const PreviewTextInfo PREVIEW_FOR = {"ab", {0, 2}};
-const PreviewTextInfo PREVIEW_BAD_DATA = {"bad", {0, -1}};
+const PreviewTextInfo PREVIEW_ONE = { "ni", { -1, -1 } };
+const PreviewTextInfo PREVIEW_TWO = { "你", { -1, -1 } };
+const PreviewTextInfo PREVIEW_THR = { "hello", { 0, 5 } };
+const PreviewTextInfo PREVIEW_FOR = { "ab", { 0, 2 } };
+const PreviewTextInfo PREVIEW_BAD_DATA = { "bad", { 0, -1 } };
 const TextOverflow OVERFLOW_ELLIPSIS = TextOverflow::ELLIPSIS;
 const TextOverflow OVERFLOW_MARQUEE = TextOverflow::MARQUEE;
 const TextOverflow OVERFLOW_DEFAULT = TextOverflow::DEFAULT;

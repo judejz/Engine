@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_grid_bridge.h"
+
 #include "base/utils/string_utils.h"
 #include "base/utils/utils.h"
 #include "bridge/declarative_frontend/jsview/js_grid.h"
@@ -236,8 +237,7 @@ ArkUINativeModuleValue GridBridge::SetScrollBarColor(ArkUIRuntimeCallInfo* runti
     }
     Color color;
     if (ArkTSUtils::ParseJsColorAlpha(vm, arg_color, color)) {
-        GetArkUINodeModifiers()->getGridModifier()->setGridScrollBarColor(
-            nativeNode, color.GetValue());
+        GetArkUINodeModifiers()->getGridModifier()->setGridScrollBarColor(nativeNode, color.GetValue());
     } else {
         GetArkUINodeModifiers()->getGridModifier()->resetGridScrollBarColor(nativeNode);
     }
@@ -626,7 +626,7 @@ ArkUINativeModuleValue GridBridge::SetAlignItems(ArkUIRuntimeCallInfo* runtimeCa
         itemAlignment != static_cast<int32_t>(GridItemAlignment::STRETCH)) {
         itemAlignment = static_cast<int32_t>(GridItemAlignment::DEFAULT);
     }
-        
+
     GetArkUINodeModifiers()->getGridModifier()->setGridAlignItems(nativeNode, itemAlignment);
     return panda::JSValueRef::Undefined(vm);
 }

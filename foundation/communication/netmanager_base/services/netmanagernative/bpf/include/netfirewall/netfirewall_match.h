@@ -17,11 +17,11 @@
 
 #include <bpf/bpf_helpers.h>
 
-#include "netfirewall_utils.h"
 #include "netfirewall_bitmap.h"
-#include "netfirewall_map.h"
-#include "netfirewall_event.h"
 #include "netfirewall_def.h"
+#include "netfirewall_event.h"
+#include "netfirewall_map.h"
+#include "netfirewall_utils.h"
 
 /**
  * @brief Get the user id from sock_uid

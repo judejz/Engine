@@ -36,10 +36,9 @@ public:
 
 private:
     RefPtr<LayoutWrapper> GetChildWrapper(LayoutWrapper* layoutWrapper, const std::string& tag);
-    void UpdateChildPosition(LayoutWrapper* layoutWrapper, const std::string& tag,
-        OffsetF& offset);
-    void MeasureButton(LayoutWrapper* layoutWrapper,
-        RefPtr<SecurityComponentLayoutProperty>& securityComponentProperty);
+    void UpdateChildPosition(LayoutWrapper* layoutWrapper, const std::string& tag, OffsetF& offset);
+    void MeasureButton(
+        LayoutWrapper* layoutWrapper, RefPtr<SecurityComponentLayoutProperty>& securityComponentProperty);
     void UpdateHorizontalOffset(LayoutWrapper* layoutWrapper, OffsetF& offsetIcon, OffsetF& offsetText);
     void UpdateVerticalOffset(OffsetF& offsetIcon, OffsetF& offsetText);
     void InitPadding(RefPtr<SecurityComponentLayoutProperty>& property);
@@ -95,7 +94,7 @@ private:
     double idealHeight_ = 0.0;
     double minWidth_ = 0.0;
     double minHeight_ = 0.0;
-    double maxWidth_ = 1000000.0; // Infinity
+    double maxWidth_ = 1000000.0;  // Infinity
     double maxHeight_ = 1000000.0; // Infinity
 
     std::optional<LayoutConstraintF> constraint_;

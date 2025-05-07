@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "frame_rate_report.h"
+
 #include <string>
 #ifdef QOS_MANAGER
 #include "concurrent_task_client.h"
@@ -30,14 +31,14 @@ bool FrameRateReport::SendFrameRates(const std::unordered_map<int, uint32_t>& ra
     if (rates.empty()) {
         return true;
     }
-    #ifdef QOS_MANAGER
+#ifdef QOS_MANAGER
     OHOS::ConcurrentTask::DeadlineReply ddlReply;
     OHOS::ConcurrentTask::ConcurrentTaskClient::GetInstance().QueryDeadline(
         OHOS::ConcurrentTask::DDL_RATE, ddlReply, rates);
     return ddlReply.setStatus;
-    #else
+#else
     return true;
-    #endif
+#endif
 }
 
 void FrameRateReport::SendFrameRatesToRss(const std::unordered_map<int, uint32_t> rates)
@@ -45,14 +46,14 @@ void FrameRateReport::SendFrameRatesToRss(const std::unordered_map<int, uint32_t
     if (rates.empty()) {
         return;
     }
-    #ifdef RES_SCHED_ENABLE
+#ifdef RES_SCHED_ENABLE
     std::unordered_map<std::string, std::string> mapPayload;
     for (auto it = rates.begin(); it != rates.end(); ++it) {
         mapPayload[std::to_string(it->first)] = std::to_string(it->second);
     }
     OHOS::ResourceSchedule::ResSchedClient::GetInstance().ReportData(
         OHOS::ResourceSchedule::ResType::RES_TYPE_FRAME_RATE_REPORT, 0, mapPayload);
-    #endif
+#endif
 }
 
 } // namespace FRAME_TRACE

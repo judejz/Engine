@@ -22,27 +22,33 @@
 
 namespace OHOS {
 namespace AudioStandard {
-class AudioPolicyManagerListenerProxy : public IRemoteProxy<IStandardAudioPolicyManagerListener> {
+class AudioPolicyManagerListenerProxy
+    : public IRemoteProxy<IStandardAudioPolicyManagerListener> {
 public:
-    explicit AudioPolicyManagerListenerProxy(const sptr<IRemoteObject> &impl);
-    virtual ~AudioPolicyManagerListenerProxy();
-    DISALLOW_COPY_AND_MOVE(AudioPolicyManagerListenerProxy);
-    void OnInterrupt(const InterruptEventInternal &interruptEvent) override;
-    void OnAvailableDeviceChange(const AudioDeviceUsage usage, const DeviceChangeAction &deviceChangeAction) override;
+  explicit AudioPolicyManagerListenerProxy(const sptr<IRemoteObject> &impl);
+  virtual ~AudioPolicyManagerListenerProxy();
+  DISALLOW_COPY_AND_MOVE(AudioPolicyManagerListenerProxy);
+  void OnInterrupt(const InterruptEventInternal &interruptEvent) override;
+  void OnAvailableDeviceChange(
+      const AudioDeviceUsage usage,
+      const DeviceChangeAction &deviceChangeAction) override;
 
 private:
-    static inline BrokerDelegator<AudioPolicyManagerListenerProxy> delegator_;
-    void WriteInterruptEventParams(MessageParcel &data, const InterruptEventInternal &interruptEvent);
+  static inline BrokerDelegator<AudioPolicyManagerListenerProxy> delegator_;
+  void WriteInterruptEventParams(MessageParcel &data,
+                                 const InterruptEventInternal &interruptEvent);
 };
 
 class AudioPolicyManagerListenerCallback : public AudioInterruptCallback {
 public:
-    AudioPolicyManagerListenerCallback(const sptr<IStandardAudioPolicyManagerListener> &listener);
-    virtual ~AudioPolicyManagerListenerCallback();
-    DISALLOW_COPY_AND_MOVE(AudioPolicyManagerListenerCallback);
-    void OnInterrupt(const InterruptEventInternal &interruptEvent) override;
+  AudioPolicyManagerListenerCallback(
+      const sptr<IStandardAudioPolicyManagerListener> &listener);
+  virtual ~AudioPolicyManagerListenerCallback();
+  DISALLOW_COPY_AND_MOVE(AudioPolicyManagerListenerCallback);
+  void OnInterrupt(const InterruptEventInternal &interruptEvent) override;
+
 private:
-    sptr<IStandardAudioPolicyManagerListener> listener_ = nullptr;
+  sptr<IStandardAudioPolicyManagerListener> listener_ = nullptr;
 };
 } // namespace AudioStandard
 } // namespace OHOS

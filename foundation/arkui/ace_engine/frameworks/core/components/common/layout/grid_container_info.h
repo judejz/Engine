@@ -94,8 +94,7 @@ public:
     };
 
     DEFINE_COPY_CONSTRUCTOR_AND_COPY_OPERATOR_AND_COMPARE_OPERATOR_WITH_PROPERTIES(GridContainerInfo,
-        (templateType_)(currentSizeType_)(sizeType_)(columns_)(gutterWidth_)(marginLeft_)(marginRight_)\
-        (paddingLeft_)(paddingRight_)(containerWidth_)(columnWidth_)(columnType_));
+        (templateType_)(currentSizeType_)(sizeType_)(columns_)(gutterWidth_)(marginLeft_)(marginRight_)(paddingLeft_)(paddingRight_)(containerWidth_)(columnWidth_)(columnType_));
 
     ~GridContainerInfo() override = default;
 

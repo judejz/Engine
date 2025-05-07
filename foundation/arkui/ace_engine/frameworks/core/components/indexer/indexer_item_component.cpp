@@ -260,8 +260,8 @@ bool IndexerItemComponent::RemoveIndexKeyForSharp(const std::string& indexKey)
 void IndexerItemComponent::PrintIndexerItem() const
 {
     int count = 1;
-    LOGI("[indexer] label:%{public}s section:%{public}s %{public}d",
-        StringUtils::Str16ToStr8(strLabel_).c_str(), StringUtils::Str16ToStr8(strSection_).c_str(), sectionIndex_);
+    LOGI("[indexer] label:%{public}s section:%{public}s %{public}d", StringUtils::Str16ToStr8(strLabel_).c_str(),
+        StringUtils::Str16ToStr8(strSection_).c_str(), sectionIndex_);
     for (auto it = indexKey_.begin(); it != indexKey_.end(); ++it) {
         if (circleMode_) {
             LOGI("[indexer] key:%{public}s %{public}d", it->c_str(), sectionIndex_ + count - 1);

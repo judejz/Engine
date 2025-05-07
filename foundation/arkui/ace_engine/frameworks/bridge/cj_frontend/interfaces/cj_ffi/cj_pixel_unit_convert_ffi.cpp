@@ -14,8 +14,9 @@
  */
 
 #include "cj_pixel_unit_convert_ffi.h"
-#include "core/pipeline/pipeline_base.h"
+
 #include "core/common/container.h"
+#include "core/pipeline/pipeline_base.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
@@ -44,7 +45,6 @@ double FfiOHOSAceFrameworkPx2Vp(double value)
     }
     return value / density;
 }
-
 
 double GetFp2PxParam()
 {
@@ -105,4 +105,4 @@ double FfiOHOSAceFrameworkPx2Lpx(double value)
     return value / designWidthScale;
 }
 }
-}
+} // namespace OHOS::Ace::Framework

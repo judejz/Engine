@@ -14,9 +14,11 @@
  */
 
 #include <gtest/gtest.h>
+
 #include "ipc_security/rs_ipc_interface_code_access_verifier_base.h"
-#include "platform/ohos/rs_irender_service_connection_ipc_interface_code_access_verifier.h"
+
 #include "ipc_callbacks/buffer_available_callback_ipc_interface_code_access_verifier.h"
+#include "platform/ohos/rs_irender_service_connection_ipc_interface_code_access_verifier.h"
 
 namespace OHOS::Rosen {
 class RSInterfaceCodeAccessVerifierBaseTest : public testing::Test {
@@ -157,7 +159,6 @@ HWTEST_F(RSInterfaceCodeAccessVerifierBaseTest, PermissionEnumToStringTest001, t
     auto verifier = std::make_unique<RSIBufferAvailableCallbackInterfaceCodeAccessVerifier>();
     ASSERT_TRUE(verifier->PermissionEnumToString(permission) != "unknown");
 }
-
 
 /**
  * @tc.name: AddPermissionTest

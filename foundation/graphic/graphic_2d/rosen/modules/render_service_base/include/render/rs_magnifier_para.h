@@ -15,8 +15,9 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_RENDER_RS_MAGNIFIER_PARA_H
 #define RENDER_SERVICE_CLIENT_CORE_RENDER_RS_MAGNIFIER_PARA_H
 
-#include "common/rs_macros.h"
 #include <cstdint>
+
+#include "common/rs_macros.h"
 namespace OHOS {
 namespace Rosen {
 

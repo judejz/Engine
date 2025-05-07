@@ -15,12 +15,12 @@
 #ifndef CLOUD_DATA_JS_CLOUD_UTILS_H
 #define CLOUD_DATA_JS_CLOUD_UTILS_H
 
-#include "js_utils.h"
 #include "cloud_types.h"
 #include "common_types.h"
+#include "js_config.h"
+#include "js_utils.h"
 #include "rdb_predicates.h"
 #include "result_set.h"
-#include "js_config.h"
 
 namespace OHOS::AppDataMgrJsKit {
 namespace JSUtils {
@@ -33,37 +33,38 @@ using StatisticInfo = OHOS::CloudData::StatisticInfo;
 using Asset = OHOS::CommonType::AssetValue;
 using CloudSyncInfo = OHOS::CloudData::CloudSyncInfo;
 
-template<>
+template <>
 int32_t Convert2Value(napi_env env, napi_value input, ExtraData &output);
 
-template<>
+template <>
 int32_t Convert2Value(napi_env env, napi_value input, Participant &output);
 
-template<>
+template <>
 int32_t Convert2Value(napi_env env, napi_value input, Privilege &output);
 
-template<>
-int32_t Convert2Value(napi_env env, napi_value input, std::shared_ptr<RdbPredicates> &output);
+template <>
+int32_t Convert2Value(napi_env env, napi_value input,
+                      std::shared_ptr<RdbPredicates> &output);
 
-template<>
+template <>
 int32_t Convert2Value(napi_env env, napi_value input, Asset &output);
 
-template<>
-napi_value Convert2JSValue(napi_env env, const Participant &value);
+template <> napi_value Convert2JSValue(napi_env env, const Participant &value);
 
-template<>
-napi_value Convert2JSValue(napi_env env, const Privilege &value);
+template <> napi_value Convert2JSValue(napi_env env, const Privilege &value);
 
-template<>
-napi_value Convert2JSValue(napi_env env, const std::shared_ptr<ResultSet> &value);
+template <>
+napi_value Convert2JSValue(napi_env env,
+                           const std::shared_ptr<ResultSet> &value);
 
-template<>
-napi_value Convert2JSValue(napi_env env, const std::pair<int32_t, std::string> &value);
+template <>
+napi_value Convert2JSValue(napi_env env,
+                           const std::pair<int32_t, std::string> &value);
 
-template<>
+template <>
 napi_value Convert2JSValue(napi_env env, const StatisticInfo &value);
 
-template<>
+template <>
 napi_value Convert2JSValue(napi_env env, const CloudSyncInfo &value);
 }; // namespace JSUtils
 } // namespace OHOS::AppDataMgrJsKit

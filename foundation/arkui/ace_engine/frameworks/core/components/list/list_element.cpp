@@ -83,22 +83,20 @@ RefPtr<RenderNode> ListElement::CreateRenderNode()
             return false;
         });
 
-    renderList_->RegisterBuildItemCallback(
-        [weakListElement = AceType::WeakClaim(this)](int32_t index) -> bool {
-            auto listElement = weakListElement.Upgrade();
-            if (listElement) {
-                return listElement->BuildListData(index);
-            }
-            return false;
-        });
+    renderList_->RegisterBuildItemCallback([weakListElement = AceType::WeakClaim(this)](int32_t index) -> bool {
+        auto listElement = weakListElement.Upgrade();
+        if (listElement) {
+            return listElement->BuildListData(index);
+        }
+        return false;
+    });
 
-    renderList_->RegisterOnRefreshedCallback(
-        [weakListElement = AceType::WeakClaim(this)]() {
-            auto listElement = weakListElement.Upgrade();
-            if (listElement) {
-                listElement->OnRefreshed();
-            }
-        });
+    renderList_->RegisterOnRefreshedCallback([weakListElement = AceType::WeakClaim(this)]() {
+        auto listElement = weakListElement.Upgrade();
+        if (listElement) {
+            listElement->OnRefreshed();
+        }
+    });
 
     InitStickyFunc();
 

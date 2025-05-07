@@ -18,10 +18,11 @@
 
 #include <map>
 
-#include "base/utils/macros.h"
 #include "form_renderer_dispatcher_interface.h"
 #include "iremote_object.h"
 #include "iremote_stub.h"
+
+#include "base/utils/macros.h"
 
 namespace OHOS {
 namespace Ace {
@@ -40,20 +41,19 @@ public:
      * @param option message option.
      * @return Returns ERR_OK on success, others on failure.
      */
-    virtual int32_t OnRemoteRequest(
-        uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
+    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
 private:
-    int32_t HandleDispatchPointerEvent(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleSetAllowUpdate(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleDispatchSurfaceChangeEvent(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleSetObscured(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleOnAccessibilityChildTreeRegister(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleOnAccessibilityChildTreeDeregister(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleOnAccessibilityDumpChildInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleOnAccessibilityTransferHoverEvent(MessageParcel &data, MessageParcel &reply);
-    using FormRendererDispatcherFunc =
-        int32_t (FormRendererDispatcherStub::*)(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleDispatchPointerEvent(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleSetAllowUpdate(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleDispatchSurfaceChangeEvent(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleSetObscured(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleOnAccessibilityChildTreeRegister(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleOnAccessibilityChildTreeDeregister(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleOnAccessibilityDumpChildInfo(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleOnAccessibilityTransferHoverEvent(MessageParcel& data, MessageParcel& reply);
+    using FormRendererDispatcherFunc = int32_t (FormRendererDispatcherStub::*)(
+        MessageParcel& data, MessageParcel& reply);
     std::map<uint32_t, FormRendererDispatcherFunc> memberFuncMap_;
 
     DISALLOW_COPY_AND_MOVE(FormRendererDispatcherStub);

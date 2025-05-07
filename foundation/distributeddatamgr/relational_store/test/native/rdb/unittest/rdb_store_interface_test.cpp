@@ -27,60 +27,50 @@ using namespace OHOS::NativeRdb;
 
 class RdbStoreInterfaceTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
 class MyOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
-    static const std::string CREATE_TABLE_TEST;
+  int OnCreate(RdbStore &store) override;
+  int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+  static const std::string CREATE_TABLE_TEST;
 };
 
 const std::string MyOpenCallback::CREATE_TABLE_TEST =
-    std::string("CREATE TABLE IF NOT EXISTS test ") + std::string("(id INTEGER PRIMARY KEY AUTOINCREMENT, name "
-                                                                  "TEXT, "
-                                                                  "age INTEGER, salary REAL, blobType BLOB)");
+    std::string("CREATE TABLE IF NOT EXISTS test ") +
+    std::string("(id INTEGER PRIMARY KEY AUTOINCREMENT, name "
+                "TEXT, "
+                "age INTEGER, salary REAL, blobType BLOB)");
 
-int MyOpenCallback::OnCreate(RdbStore &store)
-{
-    return store.ExecuteSql(CREATE_TABLE_TEST);
+int MyOpenCallback::OnCreate(RdbStore &store) {
+  return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int MyOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
-{
-    return E_OK;
+int MyOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion) {
+  return E_OK;
 }
 
-void RdbStoreInterfaceTest::SetUpTestCase(void)
-{
-}
+void RdbStoreInterfaceTest::SetUpTestCase(void) {}
 
-void RdbStoreInterfaceTest::TearDownTestCase(void)
-{
-}
+void RdbStoreInterfaceTest::TearDownTestCase(void) {}
 
-void RdbStoreInterfaceTest::SetUp(void)
-{
-}
+void RdbStoreInterfaceTest::SetUp(void) {}
 
-void RdbStoreInterfaceTest::TearDown(void)
-{
-}
+void RdbStoreInterfaceTest::TearDown(void) {}
 
 /**
  * @tc.name: ValueObject_TEST_001
  * @tc.desc: test ValueObject
  * @tc.type: FUNC
  */
-HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_001, TestSize.Level1)
-{
-    ValueObject obj = ValueObject();
-    ValueObjectType type = obj.GetType();
-    EXPECT_EQ(type, ValueObjectType::TYPE_NULL);
+HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_001, TestSize.Level1) {
+  ValueObject obj = ValueObject();
+  ValueObjectType type = obj.GetType();
+  EXPECT_EQ(type, ValueObjectType::TYPE_NULL);
 }
 
 /**
@@ -88,16 +78,15 @@ HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_001, TestSize.Level1)
  * @tc.desc: test ValueObject
  * @tc.type: FUNC
  */
-HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_002, TestSize.Level1)
-{
-    int inputVal = 5;
-    int outputVal = 0;
-    ValueObject obj = ValueObject(inputVal);
-    ValueObjectType type = obj.GetType();
-    EXPECT_EQ(type, ValueObjectType::TYPE_INT);
-    int ret = obj.GetInt(outputVal);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(outputVal, 5);
+HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_002, TestSize.Level1) {
+  int inputVal = 5;
+  int outputVal = 0;
+  ValueObject obj = ValueObject(inputVal);
+  ValueObjectType type = obj.GetType();
+  EXPECT_EQ(type, ValueObjectType::TYPE_INT);
+  int ret = obj.GetInt(outputVal);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(outputVal, 5);
 }
 
 /**
@@ -105,16 +94,15 @@ HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_002, TestSize.Level1)
  * @tc.desc: test ValueObject
  * @tc.type: FUNC
  */
-HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_003, TestSize.Level1)
-{
-    bool inputVal = true;
-    bool outputVal = false;
-    ValueObject obj = ValueObject(inputVal);
-    ValueObjectType type = obj.GetType();
-    EXPECT_EQ(type, ValueObjectType::TYPE_BOOL);
-    int ret = obj.GetBool(outputVal);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(outputVal, true);
+HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_003, TestSize.Level1) {
+  bool inputVal = true;
+  bool outputVal = false;
+  ValueObject obj = ValueObject(inputVal);
+  ValueObjectType type = obj.GetType();
+  EXPECT_EQ(type, ValueObjectType::TYPE_BOOL);
+  int ret = obj.GetBool(outputVal);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(outputVal, true);
 }
 
 /**
@@ -122,16 +110,15 @@ HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_003, TestSize.Level1)
  * @tc.desc: test ValueObject
  * @tc.type: FUNC
  */
-HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_004, TestSize.Level1)
-{
-    std::string inputVal = "hello";
-    std::string outputVal = "";
-    ValueObject obj = ValueObject(inputVal);
-    ValueObjectType type = obj.GetType();
-    EXPECT_EQ(type, ValueObjectType::TYPE_STRING);
-    int ret = obj.GetString(outputVal);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(outputVal, "hello");
+HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_004, TestSize.Level1) {
+  std::string inputVal = "hello";
+  std::string outputVal = "";
+  ValueObject obj = ValueObject(inputVal);
+  ValueObjectType type = obj.GetType();
+  EXPECT_EQ(type, ValueObjectType::TYPE_STRING);
+  int ret = obj.GetString(outputVal);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(outputVal, "hello");
 }
 
 /**
@@ -139,21 +126,20 @@ HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_004, TestSize.Level1)
  * @tc.desc: test ValueObject
  * @tc.type: FUNC
  */
-HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_005, TestSize.Level1)
-{
-    std::vector<uint8_t> inputVal = { 'h', 'e', 'l', 'l', 'o' };
-    std::vector<uint8_t> outputVal;
-    ValueObject obj = ValueObject(inputVal);
-    ValueObjectType type = obj.GetType();
-    EXPECT_EQ(type, ValueObjectType::TYPE_BLOB);
-    int ret = obj.GetBlob(outputVal);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(static_cast<int>(outputVal.size()), 5);
-    EXPECT_EQ(outputVal[0], 'h');
-    EXPECT_EQ(outputVal[1], 'e');
-    EXPECT_EQ(outputVal[2], 'l');
-    EXPECT_EQ(outputVal[3], 'l');
-    EXPECT_EQ(outputVal[4], 'o');
+HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_005, TestSize.Level1) {
+  std::vector<uint8_t> inputVal = {'h', 'e', 'l', 'l', 'o'};
+  std::vector<uint8_t> outputVal;
+  ValueObject obj = ValueObject(inputVal);
+  ValueObjectType type = obj.GetType();
+  EXPECT_EQ(type, ValueObjectType::TYPE_BLOB);
+  int ret = obj.GetBlob(outputVal);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(static_cast<int>(outputVal.size()), 5);
+  EXPECT_EQ(outputVal[0], 'h');
+  EXPECT_EQ(outputVal[1], 'e');
+  EXPECT_EQ(outputVal[2], 'l');
+  EXPECT_EQ(outputVal[3], 'l');
+  EXPECT_EQ(outputVal[4], 'o');
 }
 
 /**
@@ -161,14 +147,13 @@ HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_005, TestSize.Level1)
  * @tc.desc: test ValueObject
  * @tc.type: FUNC
  */
-HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_006, TestSize.Level1)
-{
-    int inputVal = 5;
-    ValueObject obj = ValueObject(inputVal);
-    ValueObject obj1 = ValueObject();
-    obj1 = obj;
-    ValueObjectType type = obj1.GetType();
-    EXPECT_EQ(type, ValueObjectType::TYPE_INT);
+HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_006, TestSize.Level1) {
+  int inputVal = 5;
+  ValueObject obj = ValueObject(inputVal);
+  ValueObject obj1 = ValueObject();
+  obj1 = obj;
+  ValueObjectType type = obj1.GetType();
+  EXPECT_EQ(type, ValueObjectType::TYPE_INT);
 }
 
 /**
@@ -176,39 +161,38 @@ HWTEST_F(RdbStoreInterfaceTest, ValueObject_TEST_006, TestSize.Level1)
  * @tc.desc: test ValuesBucket
  * @tc.type: FUNC
  */
-HWTEST_F(RdbStoreInterfaceTest, ValuesBucket_001, TestSize.Level1)
-{
-    ValuesBucket values;
-    values.PutInt("id", 1);
-    values.PutNull("name");
-    values.PutInt("age", 18);
-    values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+HWTEST_F(RdbStoreInterfaceTest, ValuesBucket_001, TestSize.Level1) {
+  ValuesBucket values;
+  values.PutInt("id", 1);
+  values.PutNull("name");
+  values.PutInt("age", 18);
+  values.PutDouble("salary", 100.5);
+  values.PutBlob("blobType", std::vector<uint8_t>{1, 2, 3});
 
-    int size = values.Size();
-    EXPECT_EQ(size, 5);
-    bool contains = values.HasColumn("name");
-    EXPECT_EQ(contains, true);
-    ValueObject obj;
-    contains = values.GetObject("salary", obj);
-    double val = 0.0;
-    ValueObjectType type = obj.GetType();
-    EXPECT_EQ(type, ValueObjectType::TYPE_DOUBLE);
-    int ret = obj.GetDouble(val);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(val, 100.5);
+  int size = values.Size();
+  EXPECT_EQ(size, 5);
+  bool contains = values.HasColumn("name");
+  EXPECT_EQ(contains, true);
+  ValueObject obj;
+  contains = values.GetObject("salary", obj);
+  double val = 0.0;
+  ValueObjectType type = obj.GetType();
+  EXPECT_EQ(type, ValueObjectType::TYPE_DOUBLE);
+  int ret = obj.GetDouble(val);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(val, 100.5);
 
-    values.Delete("name");
-    size = values.Size();
-    EXPECT_EQ(size, 4);
-    contains = values.HasColumn("name");
-    EXPECT_EQ(contains, false);
+  values.Delete("name");
+  size = values.Size();
+  EXPECT_EQ(size, 4);
+  contains = values.HasColumn("name");
+  EXPECT_EQ(contains, false);
 
-    values.Clear();
-    size = values.Size();
-    EXPECT_EQ(size, 0);
-    contains = values.HasColumn("salary");
-    EXPECT_EQ(contains, false);
+  values.Clear();
+  size = values.Size();
+  EXPECT_EQ(size, 0);
+  contains = values.HasColumn("salary");
+  EXPECT_EQ(contains, false);
 }
 
 /**
@@ -216,46 +200,46 @@ HWTEST_F(RdbStoreInterfaceTest, ValuesBucket_001, TestSize.Level1)
  * @tc.desc: test ValuesBucket
  * @tc.type: FUNC
  */
-HWTEST_F(RdbStoreInterfaceTest, ValuesBucket_002, TestSize.Level1)
-{
-    int errCode = E_OK;
-    const std::string dbPath = RDB_TEST_PATH + "InterfaceTest.db";
-    RdbStoreConfig config(dbPath);
-    MyOpenCallback helper;
-    std::shared_ptr<RdbStore> store = RdbHelper::GetRdbStore(config, 1, helper, errCode);
-    EXPECT_NE(store, nullptr);
-    EXPECT_EQ(errCode, E_OK);
+HWTEST_F(RdbStoreInterfaceTest, ValuesBucket_002, TestSize.Level1) {
+  int errCode = E_OK;
+  const std::string dbPath = RDB_TEST_PATH + "InterfaceTest.db";
+  RdbStoreConfig config(dbPath);
+  MyOpenCallback helper;
+  std::shared_ptr<RdbStore> store =
+      RdbHelper::GetRdbStore(config, 1, helper, errCode);
+  EXPECT_NE(store, nullptr);
+  EXPECT_EQ(errCode, E_OK);
 
-    int64_t id;
-    ValuesBucket values;
-    values.PutInt("id", 1);
-    values.PutNull("name");
-    values.PutInt("age", 18);
-    values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
-    int ret = store->Insert(id, "test", values);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(1, id);
+  int64_t id;
+  ValuesBucket values;
+  values.PutInt("id", 1);
+  values.PutNull("name");
+  values.PutInt("age", 18);
+  values.PutDouble("salary", 100.5);
+  values.PutBlob("blobType", std::vector<uint8_t>{1, 2, 3});
+  int ret = store->Insert(id, "test", values);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(1, id);
 
-    std::shared_ptr<ResultSet> resultSet = store->QuerySql("SELECT * FROM test");
-    EXPECT_NE(resultSet, nullptr);
+  std::shared_ptr<ResultSet> resultSet = store->QuerySql("SELECT * FROM test");
+  EXPECT_NE(resultSet, nullptr);
 
-    int columnIndex;
-    std::string strVal;
+  int columnIndex;
+  std::string strVal;
 
-    ret = resultSet->GoToFirstRow();
-    EXPECT_EQ(ret, E_OK);
+  ret = resultSet->GoToFirstRow();
+  EXPECT_EQ(ret, E_OK);
 
-    ret = resultSet->GetColumnIndex("name", columnIndex);
-    EXPECT_EQ(ret, E_OK);
-    ret = resultSet->GetString(columnIndex, strVal);
-    EXPECT_EQ(ret, E_OK);
+  ret = resultSet->GetColumnIndex("name", columnIndex);
+  EXPECT_EQ(ret, E_OK);
+  ret = resultSet->GetString(columnIndex, strVal);
+  EXPECT_EQ(ret, E_OK);
 
-    resultSet->Close();
-    resultSet = nullptr;
-    store = nullptr;
-    ret = RdbHelper::DeleteRdbStore(dbPath);
-    EXPECT_EQ(ret, E_OK);
+  resultSet->Close();
+  resultSet = nullptr;
+  store = nullptr;
+  ret = RdbHelper::DeleteRdbStore(dbPath);
+  EXPECT_EQ(ret, E_OK);
 }
 
 /**
@@ -263,32 +247,31 @@ HWTEST_F(RdbStoreInterfaceTest, ValuesBucket_002, TestSize.Level1)
  * @tc.desc: test ValuesBucket
  * @tc.type: FUNC
  */
-HWTEST_F(RdbStoreInterfaceTest, ValuesBucket_003, TestSize.Level1)
-{
-    ValuesBucket values;
-    values.PutBool("boolType", true);
-    values.PutLong("longType", 1);
+HWTEST_F(RdbStoreInterfaceTest, ValuesBucket_003, TestSize.Level1) {
+  ValuesBucket values;
+  values.PutBool("boolType", true);
+  values.PutLong("longType", 1);
 
-    int size = values.Size();
-    EXPECT_EQ(size, 2);
-    bool contains = values.HasColumn("boolType");
-    EXPECT_EQ(contains, true);
-    ValueObject obj;
-    contains = values.GetObject("boolType", obj);
-    ValueObjectType type = obj.GetType();
-    EXPECT_EQ(type, ValueObjectType::TYPE_BOOL);
-    bool val1 = false;
-    int ret = obj.GetBool(val1);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(val1, true);
+  int size = values.Size();
+  EXPECT_EQ(size, 2);
+  bool contains = values.HasColumn("boolType");
+  EXPECT_EQ(contains, true);
+  ValueObject obj;
+  contains = values.GetObject("boolType", obj);
+  ValueObjectType type = obj.GetType();
+  EXPECT_EQ(type, ValueObjectType::TYPE_BOOL);
+  bool val1 = false;
+  int ret = obj.GetBool(val1);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(val1, true);
 
-    contains = values.HasColumn("longType");
-    EXPECT_EQ(contains, true);
-    contains = values.GetObject("longType", obj);
-    type = obj.GetType();
-    EXPECT_EQ(type, ValueObjectType::TYPE_INT);
-    int64_t val2 = 0;
-    ret = obj.GetLong(val2);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(val2, 1);
+  contains = values.HasColumn("longType");
+  EXPECT_EQ(contains, true);
+  contains = values.GetObject("longType", obj);
+  type = obj.GetType();
+  EXPECT_EQ(type, ValueObjectType::TYPE_INT);
+  int64_t val2 = 0;
+  ret = obj.GetLong(val2);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(val2, 1);
 }

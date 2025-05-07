@@ -23,74 +23,99 @@
 namespace OHOS::NetStack::Websocket {
 class WebSocketExec final {
 public:
-    static bool CreatConnectInfo(ConnectContext *context, lws_context *lwsContext,
-                                 const std::shared_ptr<EventManager> &manager);
-    /* async work execute */
-    static bool ExecConnect(ConnectContext *context);
+  static bool CreatConnectInfo(ConnectContext *context, lws_context *lwsContext,
+                               const std::shared_ptr<EventManager> &manager);
+  /* async work execute */
+  static bool ExecConnect(ConnectContext *context);
 
-    static bool ExecSend(SendContext *context);
+  static bool ExecSend(SendContext *context);
 
-    static bool ExecClose(CloseContext *context);
+  static bool ExecClose(CloseContext *context);
 
-    /* async work callback */
-    static napi_value ConnectCallback(ConnectContext *context);
+  /* async work callback */
+  static napi_value ConnectCallback(ConnectContext *context);
 
-    static napi_value SendCallback(SendContext *context);
+  static napi_value SendCallback(SendContext *context);
 
-    static napi_value CloseCallback(CloseContext *context);
+  static napi_value CloseCallback(CloseContext *context);
 
-    static int LwsCallback(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len);
+  static int LwsCallback(lws *wsi, lws_callback_reasons reason, void *user,
+                         void *in, size_t len);
 
 private:
-    static bool ParseUrl(ConnectContext *context, char *prefix, size_t prefixLen, char *address, size_t addressLen,
-                         char *path, size_t pathLen, int *port);
+  static bool ParseUrl(ConnectContext *context, char *prefix, size_t prefixLen,
+                       char *address, size_t addressLen, char *path,
+                       size_t pathLen, int *port);
 
-    static int RaiseError(EventManager *manager, uint32_t httpResponse);
+  static int RaiseError(EventManager *manager, uint32_t httpResponse);
 
-    static int HttpDummy(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len);
+  static int HttpDummy(lws *wsi, lws_callback_reasons reason, void *user,
+                       void *in, size_t len);
 
-    static int LwsCallbackClientAppendHandshakeHeader(lws *wsi, lws_callback_reasons reason, void *user, void *in,
-                                                      size_t len);
+  static int LwsCallbackClientAppendHandshakeHeader(lws *wsi,
+                                                    lws_callback_reasons reason,
+                                                    void *user, void *in,
+                                                    size_t len);
 
-    static int LwsCallbackWsPeerInitiatedClose(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len);
+  static int LwsCallbackWsPeerInitiatedClose(lws *wsi,
+                                             lws_callback_reasons reason,
+                                             void *user, void *in, size_t len);
 
-    static int LwsCallbackClientWritable(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len);
+  static int LwsCallbackClientWritable(lws *wsi, lws_callback_reasons reason,
+                                       void *user, void *in, size_t len);
 
-    static int LwsCallbackClientConnectionError(lws *wsi, lws_callback_reasons reason, void *user, void *in,
-                                                size_t len);
+  static int LwsCallbackClientConnectionError(lws *wsi,
+                                              lws_callback_reasons reason,
+                                              void *user, void *in, size_t len);
 
-    static int LwsCallbackClientReceive(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len);
+  static int LwsCallbackClientReceive(lws *wsi, lws_callback_reasons reason,
+                                      void *user, void *in, size_t len);
 
-    static int LwsCallbackClientFilterPreEstablish(lws *wsi, lws_callback_reasons reason, void *user, void *in,
-                                                   size_t len);
+  static int LwsCallbackClientFilterPreEstablish(lws *wsi,
+                                                 lws_callback_reasons reason,
+                                                 void *user, void *in,
+                                                 size_t len);
 
-    static int LwsCallbackClientEstablished(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len);
+  static int LwsCallbackClientEstablished(lws *wsi, lws_callback_reasons reason,
+                                          void *user, void *in, size_t len);
 
-    static int LwsCallbackClientClosed(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len);
+  static int LwsCallbackClientClosed(lws *wsi, lws_callback_reasons reason,
+                                     void *user, void *in, size_t len);
 
-    static int LwsCallbackWsiDestroy(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len);
+  static int LwsCallbackWsiDestroy(lws *wsi, lws_callback_reasons reason,
+                                   void *user, void *in, size_t len);
 
-    static int LwsCallbackProtocolDestroy(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len);
+  static int LwsCallbackProtocolDestroy(lws *wsi, lws_callback_reasons reason,
+                                        void *user, void *in, size_t len);
 
-    static void OnOpen(EventManager *manager, uint32_t status, const std::string &message);
+  static void OnOpen(EventManager *manager, uint32_t status,
+                     const std::string &message);
 
-    static void OnError(EventManager *manager, int32_t code, uint32_t httpResponse);
+  static void OnError(EventManager *manager, int32_t code,
+                      uint32_t httpResponse);
 
-    static uint32_t GetHttpResponseFromWsi(lws *wsi);
+  static uint32_t GetHttpResponseFromWsi(lws *wsi);
 
-    static void OnMessage(EventManager *manager, void *data, size_t length, bool isBinary, bool isFinal);
+  static void OnMessage(EventManager *manager, void *data, size_t length,
+                        bool isBinary, bool isFinal);
 
-    static void OnClose(EventManager *manager, lws_close_status closeStatus, const std::string &closeReason);
+  static void OnClose(EventManager *manager, lws_close_status closeStatus,
+                      const std::string &closeReason);
 
-    static void OnHeaderReceive(EventManager *manager, const std::map<std::string, std::string> &headers);
+  static void
+  OnHeaderReceive(EventManager *manager,
+                  const std::map<std::string, std::string> &headers);
 
-    static void FillContextInfo(ConnectContext *context, lws_context_creation_info &info, char *proxyAds);
+  static void FillContextInfo(ConnectContext *context,
+                              lws_context_creation_info &info, char *proxyAds);
 
-    static bool FillCaPath(ConnectContext *context, lws_context_creation_info &info);
+  static bool FillCaPath(ConnectContext *context,
+                         lws_context_creation_info &info);
 
-    static void GetWebsocketProxyInfo(ConnectContext *context, std::string &host, uint32_t &port,
-                                      std::string &exclusions);
-    static void HandleRcvMessage(EventManager *manager, void *data, size_t length, bool isBinary, bool isFinal);
+  static void GetWebsocketProxyInfo(ConnectContext *context, std::string &host,
+                                    uint32_t &port, std::string &exclusions);
+  static void HandleRcvMessage(EventManager *manager, void *data, size_t length,
+                               bool isBinary, bool isFinal);
 };
 } // namespace OHOS::NetStack::Websocket
 #endif /* COMMUNICATIONNETSTACK_WEBSOCKET_EXEC_H */

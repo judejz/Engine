@@ -29,7 +29,7 @@ void SvgCanvasImage::DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSR
 
 void SvgCanvasImage::SetRedrawCallback(std::function<void()>&& callback) {}
 
-void SvgCanvasImage::SetOnFinishCallback(std::function<void ()> &&callback) {}
+void SvgCanvasImage::SetOnFinishCallback(std::function<void()>&& callback) {}
 
 void SvgCanvasImage::ControlAnimation(bool play) {}
 

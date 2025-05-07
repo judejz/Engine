@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualJoystick : public VirtualDevice {
 public:
-    VirtualJoystick();
-    DISALLOW_COPY_AND_MOVE(VirtualJoystick);
-    ~VirtualJoystick() = default;
+  VirtualJoystick();
+  DISALLOW_COPY_AND_MOVE(VirtualJoystick);
+  ~VirtualJoystick() = default;
 };
 } // namespace MMI
 } // namespace OHOS

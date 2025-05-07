@@ -17,13 +17,13 @@
 #include <random>
 #include <string>
 
-
 #include "refbase.h"
+#include "window.h"
+
 #include "render_context/render_context.h"
 #include "transaction/rs_transaction.h"
 #include "ui/rs_surface_extractor.h"
 #include "ui/rs_surface_node.h"
-#include "window.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -59,7 +59,7 @@ public:
 
         sptr<WindowOption> option(new WindowOption());
         option->SetDisplayId(DEFAULT_DISPLAY_ID);
-        option->SetWindowRect( {WINDOW_LEFT, WINDOW_TOP, WINDOW_WIDTH, WINDOW_HEIGHT} );
+        option->SetWindowRect({ WINDOW_LEFT, WINDOW_TOP, WINDOW_WIDTH, WINDOW_HEIGHT });
         option->SetWindowType(WindowType::APP_MAIN_WINDOW_BASE);
         option->SetWindowMode(WindowMode::WINDOW_MODE_FLOATING);
         option->SetWindowName("scale_demo");

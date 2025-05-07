@@ -17,9 +17,6 @@
 
 #include <gtest/gtest.h>
 
-#include "animation/rs_animation_common.h"
-#include "animation/rs_animation_timing_protocol.h"
-#include "render/rs_path.h"
 #include "rs_animation_callback.h"
 #include "rs_animation_group.h"
 #include "rs_animation_timing_curve.h"
@@ -31,6 +28,10 @@
 #include "rs_node.h"
 #include "rs_path_animation.h"
 #include "rs_transition.h"
+
+#include "animation/rs_animation_common.h"
+#include "animation/rs_animation_timing_protocol.h"
+#include "render/rs_path.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -55,10 +56,9 @@ HWTEST_F(RSAnimationTest, AnimationParameterTest001, TestSize.Level1)
     /**
      * @tc.steps: step1. init animation and test data
      */
-    int testDurationData[] = {500, 1000, 1500, 2000, 2500};
+    int testDurationData[] = { 500, 1000, 1500, 2000, 2500 };
     RSAnimatableProperty<float> property(0.0f);
-    std::unique_ptr<RSCurveAnimation<float>> animation =
-        std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
+    std::unique_ptr<RSCurveAnimation<float>> animation = std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
     animation->SetTimingCurve(RSAnimationTimingCurve::DEFAULT);
     /**
      * @tc.steps: step2. set animation duration and test
@@ -82,10 +82,9 @@ HWTEST_F(RSAnimationTest, AnimationParameterTest002, TestSize.Level1)
     /**
      * @tc.steps: step1. init animation and test data
      */
-    int testStartDelayData[] = {500, 1000, 1500, 2000, 2500};
+    int testStartDelayData[] = { 500, 1000, 1500, 2000, 2500 };
     RSAnimatableProperty<float> property(0.0f);
-    std::unique_ptr<RSCurveAnimation<float>> animation =
-        std::make_unique<RSCurveAnimation<float>>(property, 200);
+    std::unique_ptr<RSCurveAnimation<float>> animation = std::make_unique<RSCurveAnimation<float>>(property, 200);
     animation->SetTimingCurve(RSAnimationTimingCurve::LINEAR);
     /**
      * @tc.steps: step2. set animation startdelay and test
@@ -109,10 +108,9 @@ HWTEST_F(RSAnimationTest, AnimationParameterTest003, TestSize.Level1)
     /**
      * @tc.steps: step1. init animation and test data
      */
-    int testSpeedData[] = {1, 2, 3, 4, 5};
+    int testSpeedData[] = { 1, 2, 3, 4, 5 };
     RSAnimatableProperty<float> property(0.0f);
-    std::unique_ptr<RSCurveAnimation<float>> animation =
-        std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
+    std::unique_ptr<RSCurveAnimation<float>> animation = std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
     animation->SetTimingCurve(RSAnimationTimingCurve::EASE);
     /**
      * @tc.steps: step2. set animation speed and test
@@ -136,10 +134,9 @@ HWTEST_F(RSAnimationTest, AnimationParameterTest004, TestSize.Level1)
     /**
      * @tc.steps: step1. init animation and test data
      */
-    int testRepeatCountData[] = {1, 2, 3, 4, 5};
+    int testRepeatCountData[] = { 1, 2, 3, 4, 5 };
     RSAnimatableProperty<float> property(0.0f);
-    std::unique_ptr<RSCurveAnimation<float>> animation =
-        std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
+    std::unique_ptr<RSCurveAnimation<float>> animation = std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
     animation->SetTimingCurve(RSAnimationTimingCurve::EASE_IN);
     /**
      * @tc.steps: step2. set animation repeatCount and test
@@ -164,8 +161,7 @@ HWTEST_F(RSAnimationTest, AnimationParameterTest005, TestSize.Level1)
      * @tc.steps: step1. init animation and test data
      */
     RSAnimatableProperty<float> property(0.0f);
-    std::unique_ptr<RSCurveAnimation<float>> animation =
-        std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
+    std::unique_ptr<RSCurveAnimation<float>> animation = std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
     animation->SetTimingCurve(RSAnimationTimingCurve::EASE_OUT);
     /**
      * @tc.steps: step2. set animation autoReverse and test
@@ -189,10 +185,9 @@ HWTEST_F(RSAnimationTest, AnimationParameterTest006, TestSize.Level1)
     /**
      * @tc.steps: step1. init animation and test data
      */
-    FillMode testFillModeData[] = {FillMode::FORWARDS, FillMode::BACKWARDS, FillMode::BOTH, FillMode::NONE};
+    FillMode testFillModeData[] = { FillMode::FORWARDS, FillMode::BACKWARDS, FillMode::BOTH, FillMode::NONE };
     RSAnimatableProperty<float> property(0.0f);
-    std::unique_ptr<RSCurveAnimation<float>> animation =
-        std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
+    std::unique_ptr<RSCurveAnimation<float>> animation = std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
     animation->SetTimingCurve(RSAnimationTimingCurve::EASE_IN_OUT);
     /**
      * @tc.steps: step2. set animation fillMode and test
@@ -217,8 +212,7 @@ HWTEST_F(RSAnimationTest, AnimationParameterTest007, TestSize.Level1)
      * @tc.steps: step1. init animation and test data
      */
     RSAnimatableProperty<float> property(0.0f);
-    std::unique_ptr<RSCurveAnimation<float>> animation =
-        std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
+    std::unique_ptr<RSCurveAnimation<float>> animation = std::make_unique<RSCurveAnimation<float>>(property, 100, 200);
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::CreateCustomCurve([](float input) { return input; });
     animation->SetTimingCurve(curve);
     /**
@@ -246,8 +240,7 @@ HWTEST_F(RSAnimationTest, AnimationStatusTest001, TestSize.Level1)
     RSCanvasNode::SharedPtr node = RSCanvasNode::Create();
     node->SetBoundsWidth(200);
     RSAnimatableProperty<float> property(200.0f);
-    std::unique_ptr<RSCurveAnimation<float>> animation =
-        std::make_unique<RSCurveAnimation<float>>(property, 200, 500);
+    std::unique_ptr<RSCurveAnimation<float>> animation = std::make_unique<RSCurveAnimation<float>>(property, 200, 500);
     animation->SetDuration(1000);
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::CreateCubicCurve(0.42f, 0.0f, 0.58f, 1.0f);
     animation->SetTimingCurve(curve);
@@ -333,18 +326,18 @@ HWTEST_F(RSAnimationTest, MotionPathOptionTest001, TestSize.Level1)
      * @tc.steps: step2. start MotionPathOption test
      */
     EXPECT_EQ(path, option->GetPath());
-    float testBeginFractionData[] = {0.1f, 0.2f, 0.3f, 0.4f, 0.5f};
+    float testBeginFractionData[] = { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f };
     for (const auto& data : testBeginFractionData) {
         option->SetBeginFraction(data);
         EXPECT_EQ(data, option->GetBeginFraction());
     }
-    float testEndFractionData[] = {0.6f, 0.7f, 0.8f, 0.9f, 1.0f};
+    float testEndFractionData[] = { 0.6f, 0.7f, 0.8f, 0.9f, 1.0f };
     for (const auto& data : testEndFractionData) {
         option->SetEndFraction(data);
         EXPECT_EQ(data, option->GetEndFraction());
     }
-    RotationMode testRotationModeData[] = {RotationMode::ROTATE_NONE, RotationMode::ROTATE_AUTO,
-        RotationMode::ROTATE_AUTO_REVERSE};
+    RotationMode testRotationModeData[] = { RotationMode::ROTATE_NONE, RotationMode::ROTATE_AUTO,
+        RotationMode::ROTATE_AUTO_REVERSE };
     for (const auto& data : testRotationModeData) {
         option->SetRotationMode(data);
         EXPECT_EQ(data, option->GetRotationMode());
@@ -365,7 +358,7 @@ HWTEST_F(RSAnimationTest, PathAnimationTest001, TestSize.Level1)
      * @tc.steps: step1. init PathAnimation
      */
     string path = "L150 0 L50 50";
-    std::shared_ptr<RSPath> rsPath= RSPath::CreateRSPath(path);
+    std::shared_ptr<RSPath> rsPath = RSPath::CreateRSPath(path);
     Vector2f value(0.f, 0.f);
     RSAnimatableProperty<Vector2f> property(value);
     std::unique_ptr<RSPathAnimation<Vector2f>> animation =
@@ -375,18 +368,18 @@ HWTEST_F(RSAnimationTest, PathAnimationTest001, TestSize.Level1)
     /**
      * @tc.steps: step2. start PathAnimation test
      */
-    RotationMode testRotationModeData[] = {RotationMode::ROTATE_NONE, RotationMode::ROTATE_AUTO,
-        RotationMode::ROTATE_AUTO_REVERSE};
+    RotationMode testRotationModeData[] = { RotationMode::ROTATE_NONE, RotationMode::ROTATE_AUTO,
+        RotationMode::ROTATE_AUTO_REVERSE };
     for (const auto& data : testRotationModeData) {
         animation->SetRotationMode(data);
         EXPECT_EQ(data, animation->GetRotationMode());
     }
-    float testBeginFractionData[] = {0.1f, 0.2f, 0.3f, 0.4f, 0.5f};
+    float testBeginFractionData[] = { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f };
     for (const auto& data : testBeginFractionData) {
         animation->SetBeginFraction(data);
         EXPECT_EQ(data, animation->GetBeginFraction());
     }
-    float testEndFractionData[] = {0.6f, 0.7f, 0.8f, 0.9f, 1.0f};
+    float testEndFractionData[] = { 0.6f, 0.7f, 0.8f, 0.9f, 1.0f };
     for (const auto& data : testEndFractionData) {
         animation->SetEndFraction(data);
         EXPECT_EQ(data, animation->GetEndFraction());
@@ -419,18 +412,18 @@ HWTEST_F(RSAnimationTest, PathAnimationTest002, TestSize.Level1)
     /**
      * @tc.steps: step2. start PathAnimation test
      */
-    RotationMode testRotationModeData[] = {RotationMode::ROTATE_NONE, RotationMode::ROTATE_AUTO,
-        RotationMode::ROTATE_AUTO_REVERSE};
+    RotationMode testRotationModeData[] = { RotationMode::ROTATE_NONE, RotationMode::ROTATE_AUTO,
+        RotationMode::ROTATE_AUTO_REVERSE };
     for (const auto& data : testRotationModeData) {
         animation->SetRotationMode(data);
         EXPECT_EQ(data, animation->GetRotationMode());
     }
-    float testBeginFractionData[] = {0.1f, 0.2f, 0.3f, 0.4f, 0.5f};
+    float testBeginFractionData[] = { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f };
     for (const auto& data : testBeginFractionData) {
         animation->SetBeginFraction(data);
         EXPECT_EQ(data, animation->GetBeginFraction());
     }
-    float testEndFractionData[] = {0.6f, 0.7f, 0.8f, 0.9f, 1.0f};
+    float testEndFractionData[] = { 0.6f, 0.7f, 0.8f, 0.9f, 1.0f };
     for (const auto& data : testEndFractionData) {
         animation->SetEndFraction(data);
         EXPECT_EQ(data, animation->GetEndFraction());
@@ -527,8 +520,7 @@ HWTEST_F(RSAnimationTest, ImplicitCurveAnimationParamTest001, TestSize.Level1)
     std::unique_ptr<RSImplicitCurveAnimationParam> animationParam =
         std::make_unique<RSImplicitCurveAnimationParam>(protocol, curve);
     RSAnimatableProperty<float> property(0.0f);
-    std::shared_ptr<RSAnimation> animation =
-        animationParam->CreateAnimation(property, 0, 100);
+    std::shared_ptr<RSAnimation> animation = animationParam->CreateAnimation(property, 0, 100);
     /**
      * @tc.steps: step2. start implicit animation test
      */
@@ -556,8 +548,7 @@ HWTEST_F(RSAnimationTest, ImplicitKeyframeAnimationParamTest001, TestSize.Level1
     std::unique_ptr<RSImplicitKeyframeAnimationParam> animationParam =
         std::make_unique<RSImplicitKeyframeAnimationParam>(protocol, curve, fraction);
     RSAnimatableProperty<float> property(0.0f);
-    std::shared_ptr<RSAnimation> animation =
-        animationParam->CreateAnimation(property, 0, 100);
+    std::shared_ptr<RSAnimation> animation = animationParam->CreateAnimation(property, 0, 100);
     animationParam->AddKeyframe(animation, 100, 200);
     /**
      * @tc.steps: step2. start implicit animation test
@@ -590,8 +581,7 @@ HWTEST_F(RSAnimationTest, ImplicitPathAnimationParamTest001, TestSize.Level1)
     Vector2f endValue = Vector2f(100, 100);
     Vector2f value(0.f, 0.f);
     RSAnimatableProperty<Vector2f> property(value);
-    std::shared_ptr<RSAnimation> animation =
-        animationParam->CreateAnimation(property, startValue, endValue);
+    std::shared_ptr<RSAnimation> animation = animationParam->CreateAnimation(property, startValue, endValue);
     /**
      * @tc.steps: step2. start implicit animation test
      */
@@ -616,8 +606,7 @@ HWTEST_F(RSAnimationTest, ImplicitTransitionAnimationParamTest001, TestSize.Leve
     RSAnimationTimingProtocol protocol;
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::EASE_IN_OUT;
     std::unique_ptr<RSImplicitTransitionParam> animationParam =
-        std::make_unique<RSImplicitTransitionParam>(protocol, curve,
-                                                    RSTransitionEffect(RSTransitionEffectType::FADE));
+        std::make_unique<RSImplicitTransitionParam>(protocol, curve, RSTransitionEffect(RSTransitionEffectType::FADE));
     std::shared_ptr<RSAnimation> animation = animationParam->CreateAnimation();
     /**
      * @tc.steps: step2. start implicit animation test
@@ -656,8 +645,7 @@ HWTEST_F(RSAnimationTest, ImplicitAnimatorTest001, TestSize.Level1)
     std::shared_ptr<RSAnimation> animation =
         RSImplicitAnimator::Instance().CreateImplicitAnimation(*node, property, 100, 200);
     EXPECT_FALSE(animation != nullptr);
-    std::shared_ptr<RSAnimation> transition =
-        RSImplicitAnimator::Instance().CreateImplicitTransition(*node);
+    std::shared_ptr<RSAnimation> transition = RSImplicitAnimator::Instance().CreateImplicitTransition(*node);
     EXPECT_TRUE(transition != nullptr);
     RSImplicitAnimator::Instance().EndImplicitTransition();
     RSImplicitAnimator::Instance().EndImplicitKeyFrameAnimation();
@@ -678,8 +666,7 @@ HWTEST_F(RSAnimationTest, KeyframeAnimationTest001, TestSize.Level1)
      * @tc.steps: step1. init keyframe animation
      */
     RSAnimatableProperty<float> property(0.0f);
-    std::unique_ptr<RSKeyframeAnimation<float>> animation =
-        std::make_unique<RSKeyframeAnimation<float>>(property);
+    std::unique_ptr<RSKeyframeAnimation<float>> animation = std::make_unique<RSKeyframeAnimation<float>>(property);
     animation->AddKeyFrame(0.1f, 100, RSAnimationTimingCurve::EASE_IN_OUT);
     animation->AddKeyFrame(0.5f, 200, RSAnimationTimingCurve::EASE_IN_OUT);
     animation->AddKeyFrame(1.0f, 300, RSAnimationTimingCurve::EASE_IN_OUT);
@@ -703,8 +690,7 @@ HWTEST_F(RSAnimationTest, KeyframeAnimationTest002, TestSize.Level1)
      * @tc.steps: step1. init keyframe animation
      */
     RSAnimatableProperty<float> property(0.0f);
-    std::unique_ptr<RSKeyframeAnimation<float>> animation =
-        std::make_unique<RSKeyframeAnimation<float>>(property);
+    std::unique_ptr<RSKeyframeAnimation<float>> animation = std::make_unique<RSKeyframeAnimation<float>>(property);
     std::vector<std::tuple<float, float, RSAnimationTimingCurve>> keyframes;
     keyframes.push_back(std::make_tuple(0.1f, 100, RSAnimationTimingCurve::LINEAR));
     keyframes.push_back(std::make_tuple(0.5f, 500, RSAnimationTimingCurve::LINEAR));
@@ -730,8 +716,7 @@ HWTEST_F(RSAnimationTest, PropertyAnimationTest001, TestSize.Level1)
      * @tc.steps: step1. init property animation
      */
     RSAnimatableProperty<float> property(0.0f);
-    std::unique_ptr<RSPropertyAnimation<float>> animation =
-        std::make_unique<RSCurveAnimation<float>>(property, 100);
+    std::unique_ptr<RSPropertyAnimation<float>> animation = std::make_unique<RSCurveAnimation<float>>(property, 100);
     /**
      * @tc.steps: step2. start animation test
      */

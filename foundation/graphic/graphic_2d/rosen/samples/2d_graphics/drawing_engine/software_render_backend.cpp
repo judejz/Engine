@@ -42,5 +42,5 @@ SkCanvas* SoftwareRenderBackend::AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& 
     LOGD("SoftwareRenderBackend::AcquireCanvas canvas");
     return skCanvas_.get();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

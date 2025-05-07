@@ -18,18 +18,19 @@
 #define protected public
 #define private public
 
+#include "test/mock/core/common/mock_container.h"
+
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/observer_handler.h"
 #include "core/components_ng/base/ui_node.h"
-#include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 #include "core/components_ng/pattern/navrouter/navdestination_layout_property.h"
 #include "core/components_ng/pattern/navrouter/navdestination_model_ng.h"
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
+#include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/mock/core/common/mock_container.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -64,13 +65,13 @@ HWTEST_F(ObserverTestNg, ObserverTestNg001, TestSize.Level1)
     auto contentNode = NavDestinationGroupNode::GetOrCreateGroupNode(
         V2::NAVDESTINATION_VIEW_ETS_TAG, 22, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     auto pattern = contentNode->GetPattern<NavDestinationPattern>();
-    UIObserverHandler::GetInstance().NotifyNavigationStateChange(AceType::WeakClaim(Referenced::RawPtr(pattern)),
-                                                                 NavDestinationState::ON_SHOWN);
+    UIObserverHandler::GetInstance().NotifyNavigationStateChange(
+        AceType::WeakClaim(Referenced::RawPtr(pattern)), NavDestinationState::ON_SHOWN);
     ASSERT_EQ(UIObserverHandler::GetInstance().navigationHandleFunc_, nullptr);
     auto pattern1 = navigation->GetPattern<NavigationPattern>();
     pattern1->navigationStack_ = AceType::MakeRefPtr<NavigationStack>();
-    UIObserverHandler::GetInstance().NotifyNavigationStateChange(AceType::WeakClaim(Referenced::RawPtr(pattern1)),
-                                                                 NavDestinationState::ON_SHOWN);
+    UIObserverHandler::GetInstance().NotifyNavigationStateChange(
+        AceType::WeakClaim(Referenced::RawPtr(pattern1)), NavDestinationState::ON_SHOWN);
     ASSERT_EQ(UIObserverHandler::GetInstance().navigationHandleFunc_, nullptr);
 }
 
@@ -120,11 +121,11 @@ HWTEST_F(ObserverTestNg, ObserverTestNg002, TestSize.Level1)
  */
 HWTEST_F(ObserverTestNg, ObserverTestNg003, TestSize.Level1)
 {
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::SCROLL_ETS_TAG, 12, []() { return AceType::MakeRefPtr<ScrollPattern>(); });
+    auto frameNode =
+        FrameNode::GetOrCreateFrameNode(V2::SCROLL_ETS_TAG, 12, []() { return AceType::MakeRefPtr<ScrollPattern>(); });
     auto pattern = frameNode->GetPattern<ScrollablePattern>();
-    UIObserverHandler::GetInstance().NotifyScrollEventStateChange(AceType::WeakClaim(Referenced::RawPtr(pattern)),
-                                                                 ScrollEventType::SCROLL_START);
+    UIObserverHandler::GetInstance().NotifyScrollEventStateChange(
+        AceType::WeakClaim(Referenced::RawPtr(pattern)), ScrollEventType::SCROLL_START);
     ASSERT_EQ(UIObserverHandler::GetInstance().scrollEventHandleFunc_, nullptr);
 }
 
@@ -135,8 +136,8 @@ HWTEST_F(ObserverTestNg, ObserverTestNg003, TestSize.Level1)
  */
 HWTEST_F(ObserverTestNg, ObserverTestNg004, TestSize.Level1)
 {
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::SCROLL_ETS_TAG, 12, []() { return AceType::MakeRefPtr<ScrollPattern>(); });
+    auto frameNode =
+        FrameNode::GetOrCreateFrameNode(V2::SCROLL_ETS_TAG, 12, []() { return AceType::MakeRefPtr<ScrollPattern>(); });
     auto pattern = frameNode->GetPattern<ScrollablePattern>();
     double offset = 0.0f;
     pattern->UpdateCurrentOffset(offset, SCROLL_FROM_AXIS);
@@ -229,4 +230,4 @@ HWTEST_F(ObserverTestNg, ObserverTestNg009, TestSize.Level1)
     ASSERT_NE(handleFunc, nullptr);
     ASSERT_NE(func, nullptr);
 }
-}
+} // namespace OHOS::Ace::NG

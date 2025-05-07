@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_WATER_FLOW_COMPOSED_ELEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_WATER_FLOW_COMPOSED_ELEMENT_H
 
-#include "core/components_v2/water_flow/water_flow_component.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/components_v2/water_flow/render_water_flow.h"
+#include "core/components_v2/water_flow/water_flow_component.h"
 #include "core/components_v2/water_flow/water_flow_element.h"
 #include "core/pipeline/base/composed_element.h"
 

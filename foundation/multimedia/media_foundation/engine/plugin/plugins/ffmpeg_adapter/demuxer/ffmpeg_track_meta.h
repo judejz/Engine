@@ -16,16 +16,16 @@
 #ifndef HISTREAMER_FFMPEG_TRACK_META_H
 #define HISTREAMER_FFMPEG_TRACK_META_H
 
+#include "plugin/common/plugin_meta.h"
+#include "plugin/common/plugin_tags.h"
 #include <memory>
 #include <vector>
-#include "plugin/common/plugin_tags.h"
-#include "plugin/common/plugin_meta.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-#include "libavformat/avformat.h"
 #include "libavcodec/avcodec.h"
+#include "libavformat/avformat.h"
 #ifdef __cplusplus
 };
 #endif
@@ -34,53 +34,83 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace Ffmpeg {
-void ConvertRawAudioStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                     const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertRawAudioStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 
-void ConvertMP1StreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertMP1StreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 
-void ConvertMP2StreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertMP2StreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 
-void ConvertMP3StreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertMP3StreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 
-void ConvertAACStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertAACStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 
-void ConvertAACLatmStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertAACLatmStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 
-void ConvertVorbisStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                   const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertVorbisStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 
-void ConvertFLACStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                 const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertFLACStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 
-void ConvertAPEStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertAPEStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 
 #ifdef AVS3DA_SUPPORT
-void ConvertAVS3DAStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                   const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertAVS3DAStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 #endif
 
 #ifdef VIDEO_SUPPORT
-void ConvertAVCStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertAVCStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 #endif
 
-void ConvertAVStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                               const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertAVStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 
-void ConvertAMRnbStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                  const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertAMRnbStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 
-void ConvertAMRwbStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                  const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
-void ConvertOPUSStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                  const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+void ConvertAMRwbStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
+void ConvertOPUSStreamToMetaInfo(
+    const AVStream &avStream,
+    const std::shared_ptr<AVFormatContext> &avFormatContext,
+    const std::shared_ptr<AVCodecContext> &avCodecContext, Meta &meta);
 } // namespace Ffmpeg
 } // namespace Plugin
 } // namespace Media

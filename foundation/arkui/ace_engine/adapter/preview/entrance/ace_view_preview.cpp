@@ -32,7 +32,7 @@ AceViewPreview* AceViewPreview::CreateView(int32_t instanceId, bool useCurrentEv
 {
     auto* aceView =
         new AceViewPreview(instanceId, ThreadModelImpl::CreateThreadModel(useCurrentEventRunner, !usePlatformThread,
-            !SystemProperties::GetRosenBackendEnabled()));
+                                           !SystemProperties::GetRosenBackendEnabled()));
     if (aceView != nullptr) {
         aceView->IncRefCount();
     }
@@ -43,8 +43,8 @@ AceViewPreview::AceViewPreview(int32_t instanceId, std::unique_ptr<ThreadModelIm
     : instanceId_(instanceId), threadModelImpl_(std::move(threadModelImpl))
 {}
 
-void AceViewPreview::NotifySurfaceChanged(int32_t width, int32_t height,
-    WindowSizeChangeReason type, const std::shared_ptr<Rosen::RSTransaction>& rsTransaction)
+void AceViewPreview::NotifySurfaceChanged(int32_t width, int32_t height, WindowSizeChangeReason type,
+    const std::shared_ptr<Rosen::RSTransaction>& rsTransaction)
 {
     width_ = width;
     height_ = height;

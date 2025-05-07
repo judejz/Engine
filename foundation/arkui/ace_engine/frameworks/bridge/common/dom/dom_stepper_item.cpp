@@ -38,48 +38,54 @@ DOMStepperItem::DOMStepperItem(NodeId nodeId, const std::string& nodeName, int32
 bool DOMStepperItem::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
 {
     static const LinearMapNode<void (*)(const std::string&, DOMStepperItem&)> stepperItemStyleOperators[] = {
-        { DOM_ALIGN_ITEMS, [](const std::string& val,
-            DOMStepperItem& stepperItem) { stepperItem.flexCrossAlign_ = ConvertStrToFlexAlign(val); } },
+        { DOM_ALIGN_ITEMS,
+            [](const std::string& val, DOMStepperItem& stepperItem) {
+                stepperItem.flexCrossAlign_ = ConvertStrToFlexAlign(val);
+            } },
         { DOM_TEXT_ALLOW_SCALE,
             [](const std::string& value, DOMStepperItem& stepperItem) {
-              stepperItem.textStyle_.SetAllowScale(StringToBool(value));
+                stepperItem.textStyle_.SetAllowScale(StringToBool(value));
             } },
         { DOM_STEPPER_TEXT_COLOR,
             [](const std::string& value, DOMStepperItem& stepperItem) {
-              stepperItem.textStyle_.SetTextColor(stepperItem.ParseColor(value));
+                stepperItem.textStyle_.SetTextColor(stepperItem.ParseColor(value));
             } },
-        { DOM_FLEX_DIRECTION, [](const std::string& val,
-            DOMStepperItem& stepperItem) { stepperItem.flexDirection_ = ConvertStrToFlexDirection(val); } },
+        { DOM_FLEX_DIRECTION,
+            [](const std::string& val, DOMStepperItem& stepperItem) {
+                stepperItem.flexDirection_ = ConvertStrToFlexDirection(val);
+            } },
         { DOM_STEPPER_FONT_FAMILY,
             [](const std::string& value, DOMStepperItem& stepperItem) {
-              stepperItem.textStyle_.SetFontFamilies(ConvertStrToFontFamilies(value));
+                stepperItem.textStyle_.SetFontFamilies(ConvertStrToFontFamilies(value));
             } },
         { DOM_STEPPER_FONT_SIZE,
             [](const std::string& value, DOMStepperItem& stepperItem) {
-              stepperItem.textStyle_.SetFontSize(stepperItem.ParseDimension(value));
+                stepperItem.textStyle_.SetFontSize(stepperItem.ParseDimension(value));
             } },
         { DOM_STEPPER_FONT_STYLE,
             [](const std::string& value, DOMStepperItem& stepperItem) {
-              stepperItem.textStyle_.SetFontStyle(ConvertStrToFontStyle(value));
+                stepperItem.textStyle_.SetFontStyle(ConvertStrToFontStyle(value));
             } },
         { DOM_STEPPER_FONT_WEIGHT,
             [](const std::string& value, DOMStepperItem& stepperItem) {
-              stepperItem.textStyle_.SetFontWeight(ConvertStrToFontWeight(value));
+                stepperItem.textStyle_.SetFontWeight(ConvertStrToFontWeight(value));
             } },
-        { DOM_JUSTIFY_CONTENT, [](const std::string& val,
-            DOMStepperItem& stepperItem) { stepperItem.flexMainAlign_ = ConvertStrToFlexAlign(val); } },
+        { DOM_JUSTIFY_CONTENT,
+            [](const std::string& val, DOMStepperItem& stepperItem) {
+                stepperItem.flexMainAlign_ = ConvertStrToFlexAlign(val);
+            } },
         { DOM_STEPPER_TEXT_DECORATION,
             [](const std::string& value, DOMStepperItem& stepperItem) {
-              stepperItem.textStyle_.SetTextDecoration(ConvertStrToTextDecoration(value));
+                stepperItem.textStyle_.SetTextDecoration(ConvertStrToTextDecoration(value));
             } },
     };
-    auto operatorIter = BinarySearchFindIndex(stepperItemStyleOperators,
-        ArraySize(stepperItemStyleOperators), style.first.c_str());
+    auto operatorIter =
+        BinarySearchFindIndex(stepperItemStyleOperators, ArraySize(stepperItemStyleOperators), style.first.c_str());
     if (operatorIter != -1) {
         stepperItemStyleOperators[operatorIter].value(style.second, *this);
         return true;
     }
-    return  false;
+    return false;
 }
 
 void DOMStepperItem::InitializeStyle()

@@ -22,21 +22,20 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioPolicyParserFactory {
 public:
-    static AudioPolicyParserFactory& GetInstance()
-    {
-        static AudioPolicyParserFactory instance;
-        return instance;
-    }
+  static AudioPolicyParserFactory &GetInstance() {
+    static AudioPolicyParserFactory instance;
+    return instance;
+  }
 
-    Parser& CreateParser(IPortObserver& observer)
-    {
-        static AudioPolicyParser policyParser(observer);
-        return policyParser;
-    }
+  Parser &CreateParser(IPortObserver &observer) {
+    static AudioPolicyParser policyParser(observer);
+    return policyParser;
+  }
+
 private:
-    AudioPolicyParserFactory(AudioPolicyParserFactory&) = delete;
-    AudioPolicyParserFactory() {}
-    ~AudioPolicyParserFactory() {}
+  AudioPolicyParserFactory(AudioPolicyParserFactory &) = delete;
+  AudioPolicyParserFactory() {}
+  ~AudioPolicyParserFactory() {}
 };
 } // namespace AudioStandard
 } // namespace OHOS

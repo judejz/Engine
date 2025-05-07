@@ -36,7 +36,7 @@ constexpr int RES_TIMEOUT = 5000;    // min. milliseconds between retries
 constexpr int RES_DEFAULT_RETRY = 2; // Default
 
 #ifdef FEATURE_NET_FIREWALL_ENABLE
-constexpr int32_t USER_ID_DIVIDOR  = 200000;
+constexpr int32_t USER_ID_DIVIDOR = 200000;
 #endif
 } // namespace
 
@@ -202,7 +202,7 @@ int32_t DnsParamCache::GetResolverConfig(uint16_t netId, uint32_t uid, std::vect
         netId = defaultNetId_;
         NETNATIVE_LOG_D("defaultNetId_ = [%{public}u]", netId);
     }
-    
+
     {
         std::lock_guard<ffrt::mutex> guard(cacheMutex_);
         for (auto mem : vpnUidRanges_) {
@@ -269,12 +269,12 @@ std::vector<AddrInfo> DnsParamCache::GetDnsCache(uint16_t netId, const std::stri
     int32_t appUid = GetCallingUid();
     if (IsInterceptDomain(appUid, hostName)) {
         NotifyDomianIntercept(appUid, hostName);
-        AddrInfo fakeAddr = { 0 };
+        AddrInfo fakeAddr = {0};
         fakeAddr.aiFamily = AF_UNSPEC;
         fakeAddr.aiAddr.sin.sin_family = AF_UNSPEC;
         fakeAddr.aiAddr.sin.sin_addr.s_addr = INADDR_NONE;
         fakeAddr.aiAddrLen = sizeof(struct sockaddr_in);
-        return { fakeAddr };
+        return {fakeAddr};
     }
 #endif
 
@@ -318,8 +318,8 @@ int32_t DnsParamCache::DelUidRange(uint32_t netId, const std::vector<NetManagerS
     std::lock_guard<ffrt::mutex> guard(uidRangeMutex_);
     NETNATIVE_LOG_D("DnsParamCache::DelUidRange size = [%{public}zu]", uidRanges.size());
     vpnNetId_ = 0;
-    auto end = std::set_difference(vpnUidRanges_.begin(), vpnUidRanges_.end(), uidRanges.begin(),
-                                   uidRanges.end(), vpnUidRanges_.begin());
+    auto end = std::set_difference(vpnUidRanges_.begin(), vpnUidRanges_.end(), uidRanges.begin(), uidRanges.end(),
+                                   vpnUidRanges_.begin());
     vpnUidRanges_.erase(end, vpnUidRanges_.end());
     return 0;
 }

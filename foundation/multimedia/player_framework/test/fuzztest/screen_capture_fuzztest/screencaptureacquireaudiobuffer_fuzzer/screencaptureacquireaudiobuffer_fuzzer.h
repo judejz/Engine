@@ -16,14 +16,14 @@
 #ifndef SCREENCAPTUREACQUIREAUDIOBUFFER_FUZZER
 #define SCREENCAPTUREACQUIREAUDIOBUFFER_FUZZER
 
+#include "test_screen_capture.h"
+#include <climits>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <fcntl.h>
 #include <securec.h>
 #include <unistd.h>
-#include <cstdint>
-#include <climits>
-#include <cstdio>
-#include <cstdlib>
-#include "test_screen_capture.h"
 
 #define FUZZ_PROJECT_NAME "screencaptureacquireaudiobuffer_fuzzer"
 
@@ -31,9 +31,9 @@ namespace OHOS {
 namespace Media {
 class ScreenCaptureAcquireAudioBufferFuzzer : public TestScreenCapture {
 public:
-    ScreenCaptureAcquireAudioBufferFuzzer();
-    ~ScreenCaptureAcquireAudioBufferFuzzer();
-    bool FuzzScreenCaptureAcquireAudioBuffer(uint8_t *data, size_t size);
+  ScreenCaptureAcquireAudioBufferFuzzer();
+  ~ScreenCaptureAcquireAudioBufferFuzzer();
+  bool FuzzScreenCaptureAcquireAudioBuffer(uint8_t *data, size_t size);
 };
 } // namespace Media
 bool FuzzTestScreenCaptureAcquireAudioBuffer(uint8_t *data, size_t size);

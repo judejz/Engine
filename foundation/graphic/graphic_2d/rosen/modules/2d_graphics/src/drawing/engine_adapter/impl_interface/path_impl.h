@@ -42,7 +42,7 @@ public:
     PathImpl() noexcept {}
     ~PathImpl() override {}
     PathImpl(const PathImpl& p) = delete;
-    PathImpl &operator=(const PathImpl& p) = delete;
+    PathImpl& operator=(const PathImpl& p) = delete;
     virtual PathImpl* Clone() = 0;
 
     virtual bool InitWithSVGString(const std::string& str) = 0;

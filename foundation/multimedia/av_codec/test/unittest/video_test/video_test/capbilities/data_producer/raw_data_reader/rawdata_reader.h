@@ -23,11 +23,11 @@ namespace MediaAVCodec {
 namespace Sample {
 class RawdataReader : public DataProducerBase {
 private:
-    int32_t FillBuffer(CodecBufferInfo &info) override;
-    int32_t GetBufferSize();
-    bool IsEOS() override;
+  int32_t FillBuffer(CodecBufferInfo &info) override;
+  int32_t GetBufferSize();
+  bool IsEOS() override;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_DATA_PRODUCER_RAWDATA_READER_H

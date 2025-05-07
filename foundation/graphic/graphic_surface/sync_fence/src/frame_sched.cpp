@@ -15,16 +15,17 @@
 
 #include "frame_sched.h"
 
-#include <dlfcn.h>
 #include <cstdio>
+#include <dlfcn.h>
+#include <hilog/log.h>
 #include <securec.h>
 #include <unistd.h>
-#include <hilog/log.h>
 
 namespace OHOS {
 namespace Rosen {
 
-static constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001404, "FrameSched" };
+static constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = {LOG_CORE, 0xD001404,
+                                                          "FrameSched"};
 #define LOGF(...) (void)OHOS::HiviewDFX::HiLog::Fatal(LOG_LABEL, __VA_ARGS__)
 #define LOGE(...) (void)OHOS::HiviewDFX::HiLog::Error(LOG_LABEL, __VA_ARGS__)
 #define LOGW(...) (void)OHOS::HiviewDFX::HiLog::Warn(LOG_LABEL, __VA_ARGS__)
@@ -33,110 +34,97 @@ static constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001404, 
 
 const std::string FRAME_AWARE_SO_PATH = "libframe_ui_intf.z.so";
 
-FrameSched& FrameSched::GetInstance()
-{
-    static FrameSched instance;
-    return instance;
+FrameSched &FrameSched::GetInstance() {
+  static FrameSched instance;
+  return instance;
 }
 
-FrameSched::FrameSched()
-{
-    LoadLibrary();
+FrameSched::FrameSched() { LoadLibrary(); }
+
+FrameSched::~FrameSched() { CloseLibrary(); }
+
+bool FrameSched::LoadLibrary() {
+  if (!schedSoLoaded_) {
+    schedHandle_ = dlopen(FRAME_AWARE_SO_PATH.c_str(), RTLD_LAZY);
+    if (schedHandle_ == nullptr) {
+      LOGE("dlopen libframe_ui_intf.so failed! error = %{public}s", dlerror());
+      return false;
+    }
+    schedSoLoaded_ = true;
+  }
+  LOGI("load library success!");
+  return true;
 }
 
-FrameSched::~FrameSched()
-{
-    CloseLibrary();
+void FrameSched::CloseLibrary() {
+  if (schedHandle_ != nullptr) {
+    if (dlclose(schedHandle_) != 0) {
+      LOGE("libframe_ui_intf.so close failed!\n");
+      return;
+    }
+  }
+  schedHandle_ = nullptr;
+  schedSoLoaded_ = false;
+  LOGI("libframe_ui_intf.so close success!\n");
 }
 
-bool FrameSched::LoadLibrary()
-{
-    if (!schedSoLoaded_) {
-        schedHandle_ = dlopen(FRAME_AWARE_SO_PATH.c_str(), RTLD_LAZY);
-        if (schedHandle_ == nullptr) {
-            LOGE("dlopen libframe_ui_intf.so failed! error = %{public}s", dlerror());
-            return false;
-        }
-        schedSoLoaded_ = true;
-    }
-    LOGI("load library success!");
-    return true;
+void *FrameSched::LoadSymbol(const char *symName) {
+  if (!schedSoLoaded_) {
+    LOGE("libframe_ui_intf.so not loaded.\n");
+    return nullptr;
+  }
+
+  void *funcSym = dlsym(schedHandle_, symName);
+  if (funcSym == nullptr) {
+    LOGE("Get %{public}s symbol failed: %{public}s\n", symName, dlerror());
+    return nullptr;
+  }
+  return funcSym;
 }
 
-void FrameSched::CloseLibrary()
-{
-    if (schedHandle_ != nullptr) {
-        if (dlclose(schedHandle_) != 0) {
-            LOGE("libframe_ui_intf.so close failed!\n");
-            return;
-        }
-    }
-    schedHandle_ = nullptr;
-    schedSoLoaded_ = false;
-    LOGI("libframe_ui_intf.so close success!\n");
+void FrameSched::Init() {
+  if (initFunc_ == nullptr) {
+    initFunc_ = (InitFunc)LoadSymbol("Init");
+  }
+  if (initFunc_ != nullptr) {
+    initFunc_();
+  } else {
+    LOGE("FrameSched:[Init]load Init function failed.");
+  }
 }
 
-void* FrameSched::LoadSymbol(const char* symName)
-{
-    if (!schedSoLoaded_) {
-        LOGE("libframe_ui_intf.so not loaded.\n");
-        return nullptr;
-    }
-
-    void *funcSym = dlsym(schedHandle_, symName);
-    if (funcSym == nullptr) {
-        LOGE("Get %{public}s symbol failed: %{public}s\n", symName, dlerror());
-        return nullptr;
-    }
-    return funcSym;
+void FrameSched::MonitorGpuStart() {
+  if (monitorGpuStartFunc_ == nullptr) {
+    monitorGpuStartFunc_ = (MonitorGpuStartFunc)LoadSymbol("MonitorGpuStart");
+  }
+  if (monitorGpuStartFunc_ != nullptr) {
+    monitorGpuStartFunc_();
+  } else {
+    LOGE("FrameSched:[MonitorStart]load MonitorStart function failed.");
+  }
 }
 
-void FrameSched::Init()
-{
-    if (initFunc_ == nullptr) {
-        initFunc_ = (InitFunc)LoadSymbol("Init");
-    }
-    if (initFunc_ != nullptr) {
-        initFunc_();
-    } else {
-        LOGE("FrameSched:[Init]load Init function failed.");
-    }
+void FrameSched::MonitorGpuEnd() {
+  if (monitorGpuEndFunc_ == nullptr) {
+    monitorGpuEndFunc_ = (MonitorGpuEndFunc)LoadSymbol("MonitorGpuEnd");
+  }
+  if (monitorGpuEndFunc_ != nullptr) {
+    monitorGpuEndFunc_();
+  } else {
+    LOGE("FrameSched:[MonitorEnd]load MonitorEnd function failed.");
+  }
 }
 
-void FrameSched::MonitorGpuStart()
-{
-    if (monitorGpuStartFunc_ == nullptr) {
-        monitorGpuStartFunc_ = (MonitorGpuStartFunc)LoadSymbol("MonitorGpuStart");
-    }
-    if (monitorGpuStartFunc_ != nullptr) {
-        monitorGpuStartFunc_();
-    } else {
-        LOGE("FrameSched:[MonitorStart]load MonitorStart function failed.");
-    }
-}
-
-void FrameSched::MonitorGpuEnd()
-{
-    if (monitorGpuEndFunc_ == nullptr) {
-        monitorGpuEndFunc_ = (MonitorGpuEndFunc)LoadSymbol("MonitorGpuEnd");
-    }
-    if (monitorGpuEndFunc_ != nullptr) {
-        monitorGpuEndFunc_();
-    } else {
-        LOGE("FrameSched:[MonitorEnd]load MonitorEnd function failed.");
-    }
-}
-
-void FrameSched::SetFrameParam(int requestId, int load, int schedFrameNum, int value)
-{
-    if (setFrameParamFunc_ == nullptr) {
-        setFrameParamFunc_ = (SetFrameParamFunc)LoadSymbol("SetFrameParam");
-    }
-    if (setFrameParamFunc_ != nullptr) {
-        setFrameParamFunc_(requestId, load, schedFrameNum, value);
-    } else {
-        LOGE("FrameSched:[SetFrameParam]load MonitorEnd function failed.");
-    }
+void FrameSched::SetFrameParam(int requestId, int load, int schedFrameNum,
+                               int value) {
+  if (setFrameParamFunc_ == nullptr) {
+    setFrameParamFunc_ = (SetFrameParamFunc)LoadSymbol("SetFrameParam");
+  }
+  if (setFrameParamFunc_ != nullptr) {
+    setFrameParamFunc_(requestId, load, schedFrameNum, value);
+  } else {
+    LOGE("FrameSched:[SetFrameParam]load MonitorEnd function failed.");
+  }
 }
 } // namespace Rosen
 } // namespace OHOS

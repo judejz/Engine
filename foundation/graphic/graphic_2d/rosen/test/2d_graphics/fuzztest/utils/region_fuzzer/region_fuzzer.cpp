@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "utils/data.h"
 #include "utils/region.h"
 
@@ -58,7 +59,7 @@ bool RegionFuzzTest001(const uint8_t* data, size_t size)
     uint32_t count = GetObject<uint32_t>() % MAX_SIZE + 1;
     char* str = new char[count];
     for (size_t i = 0; i < count; i++) {
-        str[i] =  GetObject<char>();
+        str[i] = GetObject<char>();
     }
     str[count - 1] = '\0';
     path.BuildFromSVGString(str);
@@ -101,7 +102,7 @@ bool RegionFuzzTest002(const uint8_t* data, size_t size)
     region.Serialize();
     region.Deserialize(dataVal);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;

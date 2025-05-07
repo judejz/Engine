@@ -61,8 +61,8 @@ public:
             theme->textTouchedColor_ = pattern->GetAttr<Color>("text_touched_color", Color(0x19182431));
             theme->textLinkedColor_ = pattern->GetAttr<Color>("text_linked_color", Color(0x66182431));
             theme->opacity_ = pattern->GetAttr<double>("text_disabled_opacity", 0.0);
-            theme->textDisabledColor_ = pattern->GetAttr<Color>("text_color", Color(0xff007dff))
-                .BlendOpacity(theme->opacity_);
+            theme->textDisabledColor_ =
+                pattern->GetAttr<Color>("text_color", Color(0xff007dff)).BlendOpacity(theme->opacity_);
             theme->textFocusedColor_ = pattern->GetAttr<Color>("text_focused_color", Color(0xff007dff));
             auto draggable = pattern->GetAttr<std::string>("draggable", "0");
             theme->draggable_ = StringUtils::StringToInt(draggable);
@@ -115,6 +115,7 @@ public:
     {
         return textUnSelectedDecoration_;
     }
+
 protected:
     HyperlinkTheme() = default;
 

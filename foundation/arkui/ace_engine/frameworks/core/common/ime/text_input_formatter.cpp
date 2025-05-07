@@ -14,6 +14,7 @@
  */
 
 #include "core/common/ime/text_input_formatter.h"
+
 #include <cstdint>
 
 #include "base/utils/macros.h"

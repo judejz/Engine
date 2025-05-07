@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESPONSEDATA_H
 #define FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESPONSEDATA_H
 
-#include <unordered_map>
 #include <string>
+#include <unordered_map>
 
 #include "base/json/json_util.h"
 
@@ -60,6 +60,7 @@ public:
 
     void SetHeaders(std::string headersStr);
     std::unique_ptr<JsonValue> GetResultString() const;
+
 private:
     int32_t code_ = COMMON_ERROR_CODE;
     std::string data_;

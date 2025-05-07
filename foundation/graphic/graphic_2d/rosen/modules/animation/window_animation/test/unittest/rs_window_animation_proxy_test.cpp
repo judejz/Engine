@@ -14,10 +14,10 @@
  */
 
 #include "gtest/gtest.h"
-
-#include "rs_window_animation_proxy.h"
 #include "rs_window_animation_finished_callback.h"
+#include "rs_window_animation_proxy.h"
 #include "rs_window_animation_target.h"
+
 #include "ui/rs_surface_node.h"
 
 using namespace testing;
@@ -27,20 +27,16 @@ namespace OHOS {
 namespace Rosen {
 class MockIRemoteObject : public IRemoteObject {
 public:
-    MockIRemoteObject() : IRemoteObject {u"MockIRemoteObject"}
-    {
-    }
+    MockIRemoteObject() : IRemoteObject { u"MockIRemoteObject" } {}
 
-    ~MockIRemoteObject()
-    {
-    }
+    ~MockIRemoteObject() {}
 
     int32_t GetObjectRefCount()
     {
         return 0;
     }
 
-    int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    int SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
     {
         return sendRequestResult_;
     }
@@ -55,12 +51,12 @@ public:
         return true;
     }
 
-    bool AddDeathRecipient(const sptr<DeathRecipient> &recipient)
+    bool AddDeathRecipient(const sptr<DeathRecipient>& recipient)
     {
         return true;
     }
 
-    bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient)
+    bool RemoveDeathRecipient(const sptr<DeathRecipient>& recipient)
     {
         return true;
     }
@@ -70,7 +66,7 @@ public:
         return nullptr;
     }
 
-    int Dump(int fd, const std::vector<std::u16string> &args)
+    int Dump(int fd, const std::vector<std::u16string>& args)
     {
         return 0;
     }
@@ -258,7 +254,6 @@ HWTEST_F(RSWindowAnimationProxyTest, OnScreenUnlock001, TestSize.Level1)
     proxy_->OnScreenUnlock(finishedCallback);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest OnScreenUnlock001 end";
 }
-
 
 /**
  * @tc.name: OnWindowAnimationTargetsUpdate001

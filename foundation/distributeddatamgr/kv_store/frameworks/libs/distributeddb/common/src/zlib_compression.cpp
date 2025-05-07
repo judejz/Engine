@@ -25,58 +25,61 @@
 namespace DistributedDB {
 static ZlibCompression g_zlibInstance;
 
-ZlibCompression::ZlibCompression()
-{
-    DataCompression::Register(CompressAlgorithm::ZLIB, this);
+ZlibCompression::ZlibCompression() {
+  DataCompression::Register(CompressAlgorithm::ZLIB, this);
 }
 
-int ZlibCompression::Compress(const std::vector<uint8_t> &srcData, std::vector<uint8_t> &destData) const
-{
-    auto srcLen = srcData.size();
-    auto destLen = compressBound(srcLen);
-    if (srcLen > DBConstant::MAX_SYNC_BLOCK_SIZE || destLen > DBConstant::MAX_SYNC_BLOCK_SIZE) {
-        LOGE("Too long to compress, srcLen:%zu, destLen:%lu.", srcLen, destLen);
-        return -E_INVALID_ARGS;
-    }
+int ZlibCompression::Compress(const std::vector<uint8_t> &srcData,
+                              std::vector<uint8_t> &destData) const {
+  auto srcLen = srcData.size();
+  auto destLen = compressBound(srcLen);
+  if (srcLen > DBConstant::MAX_SYNC_BLOCK_SIZE ||
+      destLen > DBConstant::MAX_SYNC_BLOCK_SIZE) {
+    LOGE("Too long to compress, srcLen:%zu, destLen:%lu.", srcLen, destLen);
+    return -E_INVALID_ARGS;
+  }
 
-    // Alloc memory.
-    destData.resize(destLen);
+  // Alloc memory.
+  destData.resize(destLen);
 
-    // Compress.
-    int errCode = compress(destData.data(), &destLen, srcData.data(), srcLen);
-    if (errCode != Z_OK) {
-        LOGE("Compress parcel failed, errCode = %d", errCode);
-        return -E_SYSTEM_API_FAIL;
-    }
+  // Compress.
+  int errCode = compress(destData.data(), &destLen, srcData.data(), srcLen);
+  if (errCode != Z_OK) {
+    LOGE("Compress parcel failed, errCode = %d", errCode);
+    return -E_SYSTEM_API_FAIL;
+  }
 
-    destData.resize(destLen);
-    destData.shrink_to_fit();
-    return E_OK;
+  destData.resize(destLen);
+  destData.shrink_to_fit();
+  return E_OK;
 }
 
-int ZlibCompression::Uncompress(const std::vector<uint8_t> &srcData, std::vector<uint8_t> &destData,
-    uint32_t destLen) const
-{
-    auto srcLen = srcData.size();
-    if (srcLen > DBConstant::MAX_SYNC_BLOCK_SIZE || destLen > DBConstant::MAX_SYNC_BLOCK_SIZE) {
-        LOGE("Too long to uncompress, srcLen:%zu, destLen:%" PRIu32 ".", srcLen, destLen);
-        return -E_INVALID_ARGS;
-    }
+int ZlibCompression::Uncompress(const std::vector<uint8_t> &srcData,
+                                std::vector<uint8_t> &destData,
+                                uint32_t destLen) const {
+  auto srcLen = srcData.size();
+  if (srcLen > DBConstant::MAX_SYNC_BLOCK_SIZE ||
+      destLen > DBConstant::MAX_SYNC_BLOCK_SIZE) {
+    LOGE("Too long to uncompress, srcLen:%zu, destLen:%" PRIu32 ".", srcLen,
+         destLen);
+    return -E_INVALID_ARGS;
+  }
 
-    // Alloc dest memory.
-    destData.resize(destLen);
+  // Alloc dest memory.
+  destData.resize(destLen);
 
-    // Uncompress.
-    uLongf destDataLen = destLen;
-    int errCode = uncompress(destData.data(), &destDataLen, srcData.data(), srcData.size());
-    if (errCode != Z_OK) {
-        LOGE("Uncompress failed, errCode = %d", errCode);
-        return -E_SYSTEM_API_FAIL;
-    }
+  // Uncompress.
+  uLongf destDataLen = destLen;
+  int errCode =
+      uncompress(destData.data(), &destDataLen, srcData.data(), srcData.size());
+  if (errCode != Z_OK) {
+    LOGE("Uncompress failed, errCode = %d", errCode);
+    return -E_SYSTEM_API_FAIL;
+  }
 
-    destData.resize(destDataLen);
-    destData.shrink_to_fit();
-    return E_OK;
+  destData.resize(destDataLen);
+  destData.shrink_to_fit();
+  return E_OK;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif // OMIT_ZLIB

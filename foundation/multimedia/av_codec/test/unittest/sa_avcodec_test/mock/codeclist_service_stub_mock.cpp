@@ -12,56 +12,54 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <mutex>
 #include "avcodec_log.h"
 #include "codeclist_service_stub.h"
+#include <mutex>
 #define PRINT_HILOG
 #include "unittest_log.h"
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "CodecListServiceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST,
+                                               "CodecListServiceStub"};
 std::mutex g_mutex;
 std::weak_ptr<OHOS::MediaAVCodec::CodecListServiceStubMock> g_mockObject;
 } // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
-void CodecListServiceStub::RegisterMock(std::shared_ptr<CodecListServiceStubMock> &mock)
-{
-    std::lock_guard<std::mutex> lock(g_mutex);
-    UNITTEST_INFO_LOG("CodecListServiceStub:0x%" PRIXPTR, FAKE_POINTER(mock.get()));
-    g_mockObject = mock;
+void CodecListServiceStub::RegisterMock(
+    std::shared_ptr<CodecListServiceStubMock> &mock) {
+  std::lock_guard<std::mutex> lock(g_mutex);
+  UNITTEST_INFO_LOG("CodecListServiceStub:0x%" PRIXPTR,
+                    FAKE_POINTER(mock.get()));
+  g_mockObject = mock;
 }
 
-sptr<CodecListServiceStub> CodecListServiceStub::Create()
-{
-    std::lock_guard<std::mutex> lock(g_mutex);
-    UNITTEST_INFO_LOG("");
-    auto mock = g_mockObject.lock();
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(mock != nullptr, nullptr, "mock object is nullptr");
-    return mock->Create();
+sptr<CodecListServiceStub> CodecListServiceStub::Create() {
+  std::lock_guard<std::mutex> lock(g_mutex);
+  UNITTEST_INFO_LOG("");
+  auto mock = g_mockObject.lock();
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(mock != nullptr, nullptr,
+                                    "mock object is nullptr");
+  return mock->Create();
 }
 
-CodecListServiceStub::CodecListServiceStub()
-{
-    UNITTEST_INFO_LOG("");
+CodecListServiceStub::CodecListServiceStub() { UNITTEST_INFO_LOG(""); }
+
+CodecListServiceStub::~CodecListServiceStub() {
+  std::lock_guard<std::mutex> lock(g_mutex);
+  UNITTEST_INFO_LOG("");
+  auto mock = g_mockObject.lock();
+  UNITTEST_CHECK_AND_RETURN_LOG(mock != nullptr, "mock object is nullptr");
+  mock->CodecListServiceStubDtor();
 }
 
-CodecListServiceStub::~CodecListServiceStub()
-{
-    std::lock_guard<std::mutex> lock(g_mutex);
-    UNITTEST_INFO_LOG("");
-    auto mock = g_mockObject.lock();
-    UNITTEST_CHECK_AND_RETURN_LOG(mock != nullptr, "mock object is nullptr");
-    mock->CodecListServiceStubDtor();
-}
-
-int32_t CodecListServiceStub::DestroyStub()
-{
-    std::lock_guard<std::mutex> lock(g_mutex);
-    UNITTEST_INFO_LOG("");
-    auto mock = g_mockObject.lock();
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(mock != nullptr, AVCS_ERR_UNKNOWN, "mock object is nullptr");
-    return mock->DestroyStub();
+int32_t CodecListServiceStub::DestroyStub() {
+  std::lock_guard<std::mutex> lock(g_mutex);
+  UNITTEST_INFO_LOG("");
+  auto mock = g_mockObject.lock();
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(mock != nullptr, AVCS_ERR_UNKNOWN,
+                                    "mock object is nullptr");
+  return mock->DestroyStub();
 }
 } // namespace MediaAVCodec
 } // namespace OHOS

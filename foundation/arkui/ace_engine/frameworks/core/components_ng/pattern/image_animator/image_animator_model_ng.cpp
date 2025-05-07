@@ -22,7 +22,7 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-    constexpr int32_t DEFAULT_DURATION = 1000;
+constexpr int32_t DEFAULT_DURATION = 1000;
 }
 
 void ImageAnimatorModelNG::Create()
@@ -149,8 +149,8 @@ RefPtr<ImageAnimatorPattern> ImageAnimatorModelNG::GetImageAnimatorPattern(Frame
 
 RefPtr<FrameNode> ImageAnimatorModelNG::CreateFrameNode(int32_t nodeId)
 {
-    auto frameNode = FrameNode::CreateFrameNode(
-        V2::IMAGE_ANIMATOR_ETS_TAG, nodeId, AceType::MakeRefPtr<ImageAnimatorPattern>());
+    auto frameNode =
+        FrameNode::CreateFrameNode(V2::IMAGE_ANIMATOR_ETS_TAG, nodeId, AceType::MakeRefPtr<ImageAnimatorPattern>());
     CHECK_NULL_RETURN(frameNode, nullptr);
     if (frameNode->GetChildren().empty()) {
         auto imageNode = FrameNode::CreateFrameNode(V2::IMAGE_ETS_TAG, -1, AceType::MakeRefPtr<ImagePattern>());

@@ -20,10 +20,11 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-class AVCodecListenerStub : public IRemoteStub<IStandardAVCodecListener>, public NoCopyable {
+class AVCodecListenerStub : public IRemoteStub<IStandardAVCodecListener>,
+                            public NoCopyable {
 public:
-    AVCodecListenerStub();
-    virtual ~AVCodecListenerStub();
+  AVCodecListenerStub();
+  virtual ~AVCodecListenerStub();
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

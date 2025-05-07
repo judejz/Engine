@@ -15,32 +15,34 @@
 #ifndef AVCODEC_SERVICE_STUB_H
 #define AVCODEC_SERVICE_STUB_H
 
-#include <map>
-#include "i_standard_avcodec_service.h"
-#include "i_standard_avcodec_listener.h"
 #include "avcodec_death_recipient.h"
+#include "i_standard_avcodec_listener.h"
+#include "i_standard_avcodec_service.h"
 #include "nocopyable.h"
+#include <map>
 
 namespace OHOS {
 namespace MediaAVCodec {
-class AVCodecServiceStub : public IRemoteStub<IStandardAVCodecService>, public NoCopyable {
+class AVCodecServiceStub : public IRemoteStub<IStandardAVCodecService>,
+                           public NoCopyable {
 public:
-    AVCodecServiceStub();
-    virtual ~AVCodecServiceStub();
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+  AVCodecServiceStub();
+  virtual ~AVCodecServiceStub();
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
 
 protected:
-    int32_t SetDeathListener(const sptr<IRemoteObject> &object);
+  int32_t SetDeathListener(const sptr<IRemoteObject> &object);
 
 private:
-    void InitStub();
-    int32_t GetSystemAbility(MessageParcel &data, MessageParcel &reply);
-    void ClientDied(pid_t pid);
-    int32_t DestroyStubForPid(pid_t pid);
+  void InitStub();
+  int32_t GetSystemAbility(MessageParcel &data, MessageParcel &reply);
+  void ClientDied(pid_t pid);
+  int32_t DestroyStubForPid(pid_t pid);
 
-    std::map<pid_t, sptr<AVCodecDeathRecipient>> deathRecipientMap_;
-    std::map<pid_t, sptr<IStandardAVCodecListener>> avCodecListenerMap_;
-    std::mutex mutex_;
+  std::map<pid_t, sptr<AVCodecDeathRecipient>> deathRecipientMap_;
+  std::map<pid_t, sptr<IStandardAVCodecListener>> avCodecListenerMap_;
+  std::mutex mutex_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

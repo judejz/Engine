@@ -16,32 +16,33 @@
 #ifndef ST_AUDIO_EFFECT_SERVER_H
 #define ST_AUDIO_EFFECT_SERVER_H
 
+#include "audio_effect.h"
 #include <cassert>
 #include <cstdint>
-#include <stddef.h>
 #include <map>
 #include <memory>
+#include <stddef.h>
 #include <string>
 #include <vector>
-#include "audio_effect.h"
 
 namespace OHOS {
 namespace AudioStandard {
 
 class AudioEffectServer {
 public:
-    explicit AudioEffectServer();
-    ~AudioEffectServer();
+  explicit AudioEffectServer();
+  ~AudioEffectServer();
 
-    bool LoadAudioEffects(const std::vector<Library> &libraries, const std::vector<Effect> &effects,
-                          std::vector<Effect> &successEffectList);
+  bool LoadAudioEffects(const std::vector<Library> &libraries,
+                        const std::vector<Effect> &effects,
+                        std::vector<Effect> &successEffectList);
 
-    std::vector<std::shared_ptr<AudioEffectLibEntry>> &GetEffectEntries();
+  std::vector<std::shared_ptr<AudioEffectLibEntry>> &GetEffectEntries();
 
 private:
-    std::vector<std::shared_ptr<AudioEffectLibEntry>> effectLibEntries_;
+  std::vector<std::shared_ptr<AudioEffectLibEntry>> effectLibEntries_;
 };
 
-} // namespce AudioStandard
+} // namespace AudioStandard
 } // namespace OHOS
 #endif

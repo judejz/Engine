@@ -16,96 +16,70 @@
 #include "result_set_utils.h"
 
 namespace OHOS::RdbDataAbilityAdapter {
-ResultSetUtils::ResultSetUtils(std::shared_ptr<DSResultSet> dbResultSet) : resultSet_(std::move(dbResultSet))
-{
+ResultSetUtils::ResultSetUtils(std::shared_ptr<DSResultSet> dbResultSet)
+    : resultSet_(std::move(dbResultSet)) {}
+
+int ResultSetUtils::GetColumnCount(int &count) {
+  return resultSet_->GetColumnCount(count);
 }
 
-int ResultSetUtils::GetColumnCount(int &count)
-{
-    return resultSet_->GetColumnCount(count);
+int ResultSetUtils::GetColumnType(int columnIndex,
+                                  NativeRdb::ColumnType &columnType) {
+  DataShare::DataType dataType;
+  auto ret = resultSet_->GetDataType(columnIndex, dataType);
+  columnType = NativeRdb::ColumnType(int32_t(dataType));
+  return ret;
 }
 
-int ResultSetUtils::GetColumnType(int columnIndex, NativeRdb::ColumnType &columnType)
-{
-    DataShare::DataType dataType;
-    auto ret = resultSet_->GetDataType(columnIndex, dataType);
-    columnType = NativeRdb::ColumnType(int32_t(dataType));
-    return ret;
+int ResultSetUtils::GetRowCount(int &count) {
+  return resultSet_->GetRowCount(count);
 }
 
-int ResultSetUtils::GetRowCount(int &count)
-{
-    return resultSet_->GetRowCount(count);
+int ResultSetUtils::GetRowIndex(int &position) const {
+  return resultSet_->GetRowIndex(position);
 }
 
-int ResultSetUtils::GetRowIndex(int &position) const
-{
-    return resultSet_->GetRowIndex(position);
+int ResultSetUtils::GoTo(int offset) { return resultSet_->GoTo(offset); }
+
+int ResultSetUtils::GoToRow(int position) {
+  return resultSet_->GoToRow(position);
 }
 
-int ResultSetUtils::GoTo(int offset)
-{
-    return resultSet_->GoTo(offset);
+int ResultSetUtils::GoToFirstRow() { return resultSet_->GoToFirstRow(); }
+
+int ResultSetUtils::GoToLastRow() { return resultSet_->GoToLastRow(); }
+
+int ResultSetUtils::GoToNextRow() { return resultSet_->GoToNextRow(); }
+
+int ResultSetUtils::GoToPreviousRow() { return resultSet_->GoToPreviousRow(); }
+
+int ResultSetUtils::IsEnded(bool &result) {
+  return resultSet_->IsEnded(result);
 }
 
-int ResultSetUtils::GoToRow(int position)
-{
-    return resultSet_->GoToRow(position);
+int ResultSetUtils::IsStarted(bool &result) const {
+  return resultSet_->IsStarted(result);
 }
 
-int ResultSetUtils::GoToFirstRow()
-{
-    return resultSet_->GoToFirstRow();
+int ResultSetUtils::IsAtFirstRow(bool &result) const {
+  return resultSet_->IsAtFirstRow(result);
 }
 
-int ResultSetUtils::GoToLastRow()
-{
-    return resultSet_->GoToLastRow();
+int ResultSetUtils::IsAtLastRow(bool &result) {
+  return resultSet_->IsAtLastRow(result);
 }
 
-int ResultSetUtils::GoToNextRow()
-{
-    return resultSet_->GoToNextRow();
+int ResultSetUtils::Close() {
+  auto status = resultSet_->Close();
+  if (resultSet_->IsClosed()) {
+    AbsResultSet::Close();
+  }
+  return status;
 }
 
-int ResultSetUtils::GoToPreviousRow()
-{
-    return resultSet_->GoToPreviousRow();
+std::pair<int, std::vector<std::string>> ResultSetUtils::GetColumnNames() {
+  std::vector<std::string> names;
+  auto errCode = resultSet_->GetAllColumnNames(names);
+  return {errCode, std::move(names)};
 }
-
-int ResultSetUtils::IsEnded(bool &result)
-{
-    return resultSet_->IsEnded(result);
-}
-
-int ResultSetUtils::IsStarted(bool &result) const
-{
-    return resultSet_->IsStarted(result);
-}
-
-int ResultSetUtils::IsAtFirstRow(bool &result) const
-{
-    return resultSet_->IsAtFirstRow(result);
-}
-
-int ResultSetUtils::IsAtLastRow(bool &result)
-{
-    return resultSet_->IsAtLastRow(result);
-}
-
-int ResultSetUtils::Close()
-{
-    auto status = resultSet_->Close();
-    if (resultSet_->IsClosed()) {
-        AbsResultSet::Close();
-    }
-    return status;
-}
-
-std::pair<int, std::vector<std::string>> ResultSetUtils::GetColumnNames()
-{
-    std::vector<std::string> names;
-    auto errCode = resultSet_->GetAllColumnNames(names);
-    return {errCode, std::move(names)};
-}
-}
+} // namespace OHOS::RdbDataAbilityAdapter

@@ -17,20 +17,20 @@
 #define FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_H
 
 #include "ability_context.h"
+#include "event_handler.h"
+#include "form_constants.h"
 #include "form_js_info.h"
 #include "form_renderer_delegate_interface.h"
 #include "form_renderer_dispatcher_impl.h"
 #include "js_runtime.h"
 #include "runtime.h"
 #include "ui_content.h"
-#include "event_handler.h"
-#include "form_constants.h"
 
 namespace OHOS {
 namespace AppExecFwk {
 class Configuration;
 class EventHandler;
-}
+} // namespace AppExecFwk
 namespace Ace {
 /**
  * @class FormRenderer
@@ -63,7 +63,7 @@ public:
     void AttachForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo);
     void RecycleForm(std::string& statusData);
     void RecoverForm(const std::string& statusData);
-    void GetRectRelativeToWindow(int32_t &top, int32_t &left) const;
+    void GetRectRelativeToWindow(int32_t& top, int32_t& left) const;
 
 private:
     void InitUIContent(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo);

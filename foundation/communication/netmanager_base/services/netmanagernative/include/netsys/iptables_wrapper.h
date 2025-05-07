@@ -23,10 +23,10 @@
 #include <queue>
 #include <thread>
 
-#include "event_runner.h"
 #include "event_handler.h"
-#include "singleton.h"
+#include "event_runner.h"
 #include "ffrt.h"
+#include "singleton.h"
 
 namespace OHOS {
 namespace nmd {

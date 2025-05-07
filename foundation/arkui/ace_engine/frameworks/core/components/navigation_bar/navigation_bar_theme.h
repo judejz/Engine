@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NAVIGATION_BAR_NAVIGATION_BAR_THEME_H
 
 #include <cstdint>
+
 #include "base/utils/string_utils.h"
 #include "core/components/theme/theme.h"
 #include "core/components/theme/theme_constants.h"
@@ -60,16 +61,16 @@ public:
                 theme->mostMenuItemCountInBar_ =
                     menuCount < 0 ? theme->mostMenuItemCountInBar_ : static_cast<uint32_t>(menuCount);
                 theme->titleColor_ = pattern->GetAttr<Color>("title_color", Color::WHITE);
-                theme->titleFontSize_  = pattern->GetAttr<Dimension>("title_text_font_size", 0.0_vp);
+                theme->titleFontSize_ = pattern->GetAttr<Dimension>("title_text_font_size", 0.0_vp);
                 theme->titleFontSizeMin_ = pattern->GetAttr<Dimension>("title_text_font_size_min", 0.0_vp);
-                theme->titleFontSizeBig_  = pattern->GetAttr<Dimension>("title_text_font_size_big", 0.0_vp);
+                theme->titleFontSizeBig_ = pattern->GetAttr<Dimension>("title_text_font_size_big", 0.0_vp);
                 theme->subTitleColor_ = pattern->GetAttr<Color>("sub_title_text_color", Color::WHITE);
-                theme->subTitleFontSize_  = pattern->GetAttr<Dimension>("sub_title_text_font_size", 0.0_vp);
+                theme->subTitleFontSize_ = pattern->GetAttr<Dimension>("sub_title_text_font_size", 0.0_vp);
                 theme->menuIconColor_ = pattern->GetAttr<Color>("menu_icon_color", Color::WHITE);
                 theme->buttonPressedColor_ = pattern->GetAttr<Color>("button_bg_color_pressed", Color::WHITE);
                 theme->buttonFocusColor_ = pattern->GetAttr<Color>("button_bg_color_focused", Color::WHITE);
                 theme->buttonHoverColor_ = pattern->GetAttr<Color>("button_bg_color_hovered", Color::WHITE);
-                theme->buttonCornerRadius_  = pattern->GetAttr<Dimension>("button_corner_radius", 0.0_vp);
+                theme->buttonCornerRadius_ = pattern->GetAttr<Dimension>("button_corner_radius", 0.0_vp);
                 theme->maxPaddingStart_ = pattern->GetAttr<Dimension>("title_left_spacing", 0.0_vp);
                 theme->maxPaddingEnd_ = pattern->GetAttr<Dimension>("title_right_spacing", 0.0_vp);
                 theme->defaultPaddingStart_ = pattern->GetAttr<Dimension>("back_button_left_spacing", 0.0_vp);
@@ -79,8 +80,8 @@ public:
                 theme->dividerShadowEnable_ = static_cast<uint32_t>(StringUtils::StringToInt(dividerShadowEnable));
                 theme->navigationGroupColor_ = pattern->GetAttr<Color>("navigation_group_color", Color::TRANSPARENT);
                 auto navBarUnfocusEffectEnable = pattern->GetAttr<std::string>("section_unfocus_effect_enable", "0");
-                theme->navBarUnfocusEffectEnable_ = static_cast<uint32_t>(
-                    StringUtils::StringToInt(navBarUnfocusEffectEnable));
+                theme->navBarUnfocusEffectEnable_ =
+                    static_cast<uint32_t>(StringUtils::StringToInt(navBarUnfocusEffectEnable));
                 theme->navBarUnfocusColor_ = pattern->GetAttr<Color>("color_panel_bg", Color::TRANSPARENT);
                 theme->titlebarBackgroundBlurStyle_ = pattern->GetAttr<int>("titlebar_background_blur_style", 0);
                 theme->toolbarBackgroundBlurStyle_ = pattern->GetAttr<int>("toolbar_background_blur_style", 0);
@@ -122,8 +123,8 @@ public:
             theme->navigationDividerColor_ = pattern->GetAttr<Color>("navigation_divider_color", Color(0x33000000));
             theme->navigationGroupColor_ = pattern->GetAttr<Color>("navigation_group_color", Color::TRANSPARENT);
             auto navBarUnfocusEffectEnable = pattern->GetAttr<std::string>("section_unfocus_effect_enable", "0");
-            theme->navBarUnfocusEffectEnable_ = static_cast<uint32_t>(
-                StringUtils::StringToInt(navBarUnfocusEffectEnable));
+            theme->navBarUnfocusEffectEnable_ =
+                static_cast<uint32_t>(StringUtils::StringToInt(navBarUnfocusEffectEnable));
             theme->navBarUnfocusColor_ = pattern->GetAttr<Color>("color_panel_bg", Color::TRANSPARENT);
             theme->backgroundBlurColor_ = pattern->GetAttr<Color>("background_blur_color", Color(0x19E6E6E6));
             theme->mainTitleFontColor_ = pattern->GetAttr<Color>("title_primary_color", Color(0xe5000000));
@@ -131,15 +132,14 @@ public:
             ParsePatternContinue(themeConstants, theme);
         }
 
-        void ParsePatternContinue(const RefPtr<ThemeConstants>& themeConstants,
-            const RefPtr<NavigationBarTheme>& theme) const
+        void ParsePatternContinue(
+            const RefPtr<ThemeConstants>& themeConstants, const RefPtr<NavigationBarTheme>& theme) const
         {
             RefPtr<ThemeStyle> pattern = themeConstants->GetPatternByName(THEME_PATTERN_NAVIGATION_BAR);
             if (!pattern) {
                 return;
             }
-            theme->compBackgroundColor_ =
-                pattern->GetAttr<Color>("icon_background_color", Color(0x0c000000));
+            theme->compBackgroundColor_ = pattern->GetAttr<Color>("icon_background_color", Color(0x0c000000));
             theme->iconColor_ = pattern->GetAttr<Color>("icon_color", Color(0xe5000000));
             theme->marginLeft_ = pattern->GetAttr<Dimension>("title_margin_left", 16.0_vp);
             theme->marginRight_ = pattern->GetAttr<Dimension>("title_margin_right", 16.0_vp);
@@ -150,11 +150,11 @@ public:
             theme->cornerRadius_ = pattern->GetAttr<Dimension>("icon_background_shape", 20.0_vp);
             theme->compPadding_ = pattern->GetAttr<Dimension>("icon_background_space_horizontal", 8.0_vp);
             constexpr double mainTitleDefaultFontWeit = 6.0; // 6.0 is main title default fontweight:FontWeight::W700
-            theme->mainTitleFontWeight_ = FontWeight(static_cast<int32_t>(
-                pattern->GetAttr<double>("title_primary_weight", mainTitleDefaultFontWeit)));
+            theme->mainTitleFontWeight_ = FontWeight(
+                static_cast<int32_t>(pattern->GetAttr<double>("title_primary_weight", mainTitleDefaultFontWeit)));
             constexpr double subTitleDefaultFontWeit = 3.0; // 3.0 is sub title default fontweight:FontWeight::W400
-            theme->subTitleFontWeight_ = FontWeight(static_cast<int32_t>(
-                pattern->GetAttr<double>("title_subheader_weight", subTitleDefaultFontWeit)));
+            theme->subTitleFontWeight_ = FontWeight(
+                static_cast<int32_t>(pattern->GetAttr<double>("title_subheader_weight", subTitleDefaultFontWeit)));
             theme->iconWidth_ = pattern->GetAttr<Dimension>("icon_width", 24.0_vp);
             theme->iconHeight_ = pattern->GetAttr<Dimension>("icon_height", 24.0_vp);
             theme->backButtonWidth_ = pattern->GetAttr<Dimension>("icon_background_width", 40.0_vp);
@@ -164,15 +164,14 @@ public:
             theme->paddingTopTwolines_ = pattern->GetAttr<Dimension>("padding_top_twolines", 8.0_vp);
             theme->titleSpaceVertical_ = pattern->GetAttr<Dimension>("title_sapce_vertical", 2.0_vp);
             theme->iconDisableAlpha_ = pattern->GetAttr<double>("icon_disable_alpha", 0.0);
-            theme->backgroundFocusOutlineColor_ = pattern->GetAttr<Color>(
-                "icon_background_focus_outline_color", Color(0x0A59F7));
-            theme->backgroundFocusOutlineWeight_ = pattern->GetAttr<Dimension>(
-                "icon_background_focus_outline_weight", 2.0_vp);
+            theme->backgroundFocusOutlineColor_ =
+                pattern->GetAttr<Color>("icon_background_focus_outline_color", Color(0x0A59F7));
+            theme->backgroundFocusOutlineWeight_ =
+                pattern->GetAttr<Dimension>("icon_background_focus_outline_weight", 2.0_vp);
             theme->backgroundDisableAlpha_ = pattern->GetAttr<double>("icon_background_disable_alpha", 0.0);
-            theme->backgroundHoverColor_ = pattern->GetAttr<Color>("icon_background_hover_color",
-                Color(0x0c000000));
-            theme->backgroundPressedColor_ = pattern->GetAttr<Color>("icon_background_pressed_color",
-                Color(0x19000000));
+            theme->backgroundHoverColor_ = pattern->GetAttr<Color>("icon_background_hover_color", Color(0x0c000000));
+            theme->backgroundPressedColor_ =
+                pattern->GetAttr<Color>("icon_background_pressed_color", Color(0x19000000));
             theme->titlebarBackgroundBlurStyle_ = pattern->GetAttr<int>("titlebar_background_blur_style", 0);
             theme->toolbarBackgroundBlurStyle_ = pattern->GetAttr<int>("toolbar_background_blur_style", 0);
         }
@@ -555,6 +554,7 @@ public:
     {
         return toolbarBackgroundBlurStyle_;
     }
+
 protected:
     NavigationBarTheme() = default;
 

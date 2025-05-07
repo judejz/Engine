@@ -17,7 +17,6 @@
 #define ROSEN_TEXT_ADAPTER_TXT_TYPOGRAPHY_CREATE_H
 
 #include "rosen_text/typography_create.h"
-
 #include "txt/paragraph_builder.h"
 
 namespace OHOS {

@@ -19,13 +19,13 @@
 #include <iostream>
 #include <map>
 
-#include "dns_resolv_config.h"
-#include "netnative_log_wrapper.h"
+#include "dns_config_client.h"
 #include "dns_quality_event_handler.h"
+#include "dns_resolv_config.h"
 #include "i_net_dns_health_callback.h"
 #include "i_net_dns_result_callback.h"
+#include "netnative_log_wrapper.h"
 #include "netsys_net_dns_result_data.h"
-#include "dns_config_client.h"
 
 #if DNS_CONFIG_DEBUG
 #ifdef DNS_CONFIG_PRINT
@@ -44,8 +44,8 @@ public:
     static DnsQualityDiag &GetInstance();
 
     // for net_conn_service
-    int32_t ReportDnsResult(uint16_t netId, uint16_t uid, uint32_t pid, int32_t usedtime, char* name,
-                            uint32_t size, int32_t failreason, QueryParam param, AddrInfo* addrinfo);
+    int32_t ReportDnsResult(uint16_t netId, uint16_t uid, uint32_t pid, int32_t usedtime, char *name, uint32_t size,
+                            int32_t failreason, QueryParam param, AddrInfo *addrinfo);
 
     int32_t RegisterResultListener(const sptr<NetsysNative::INetDnsResultCallback> &callback, uint32_t timeStep);
 
@@ -91,8 +91,8 @@ private:
     int32_t handle_dns_fail();
     int32_t send_dns_report();
     int32_t add_dns_report(std::shared_ptr<NetsysNative::NetDnsResultReport> report);
-    int32_t load_query_addr(const char* defaultAddr);
-    int32_t ParseReportAddr(uint32_t size, AddrInfo* addrinfo, NetsysNative::NetDnsResultReport &report);
+    int32_t load_query_addr(const char *defaultAddr);
+    int32_t ParseReportAddr(uint32_t size, AddrInfo *addrinfo, NetsysNative::NetDnsResultReport &report);
 };
 } // namespace OHOS::nmd
 #endif // NETSYS_DNS_QUALITY_DIAG_H

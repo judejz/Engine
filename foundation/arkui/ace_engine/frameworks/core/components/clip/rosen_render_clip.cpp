@@ -15,8 +15,8 @@
 
 #include "core/components/clip/rosen_render_clip.h"
 
-#include "render_service_client/core/ui/rs_node.h"
 #include "include/core/SkScalar.h"
+#include "render_service_client/core/ui/rs_node.h"
 
 #include "core/pipeline/base/rosen_render_context.h"
 
@@ -57,12 +57,9 @@ void RosenRenderClip::SyncGeometryProperties()
         return;
     }
     double dipScale = context->GetDipScale();
-    Rosen::Vector4f cornerRadius(
-        topLeftRadius_.GetX().ConvertToPx(dipScale),
-        topRightRadius_.GetX().ConvertToPx(dipScale),
-        bottomRightRadius_.GetX().ConvertToPx(dipScale),
-        bottomLeftRadius_.GetX().ConvertToPx(dipScale)
-    );
+    Rosen::Vector4f cornerRadius(topLeftRadius_.GetX().ConvertToPx(dipScale),
+        topRightRadius_.GetX().ConvertToPx(dipScale), bottomRightRadius_.GetX().ConvertToPx(dipScale),
+        bottomLeftRadius_.GetX().ConvertToPx(dipScale));
     rsNode->SetCornerRadius(cornerRadius);
     rsNode->SetClipToBounds(true);
 

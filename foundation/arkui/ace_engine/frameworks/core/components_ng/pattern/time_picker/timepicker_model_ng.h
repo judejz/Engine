@@ -30,8 +30,7 @@ public:
     void SetOnChange(TimeChangeEvent&& onChange) override;
     void SetHour24(bool isUseMilitaryTime) override;
     void SetIsEnableHapticFeedback(bool isEnableHapticFeedback) override;
-    void SetDateTimeOptions(ZeroPrefixType& hourType,
-        ZeroPrefixType& minuteType, ZeroPrefixType& secondType) override;
+    void SetDateTimeOptions(ZeroPrefixType& hourType, ZeroPrefixType& minuteType, ZeroPrefixType& secondType) override;
     void SetWheelModeEnabled(bool wheelModeEnabled) override;
     void SetDisappearTextStyle(const RefPtr<PickerTheme>& theme, const PickerTextStyle& value) override;
     void SetNormalTextStyle(const RefPtr<PickerTheme>& theme, const PickerTextStyle& value) override;
@@ -53,8 +52,8 @@ public:
         FrameNode* frameNode, const RefPtr<PickerTheme>& theme, const PickerTextStyle& value);
     static void SetBackgroundColor(FrameNode* frameNode, const Color& color);
     static void SetHour24(FrameNode* frameNode, bool isUseMilitaryTime);
-    static void SetDateTimeOptions(FrameNode* frameNode, ZeroPrefixType& hourType,
-        ZeroPrefixType& minuteType, ZeroPrefixType& secondType);
+    static void SetDateTimeOptions(
+        FrameNode* frameNode, ZeroPrefixType& hourType, ZeroPrefixType& minuteType, ZeroPrefixType& secondType);
     static void SetIsEnableHapticFeedback(FrameNode* frameNode, bool isEnableHapticFeedback);
     static PickerTextStyle getSelectedTextStyle(FrameNode* frameNode);
     static PickerTextStyle getNormalTextStyle(FrameNode* frameNode);
@@ -66,6 +65,7 @@ public:
     static void SetDefaultAttributes(RefPtr<FrameNode>& frameNode, const RefPtr<PickerTheme>& pickerTheme);
     static void SetWheelModeEnabled(FrameNode* frameNode, bool wheelModeEnabled);
     static const Dimension ConvertFontScaleValue(const Dimension& fontSizeValue);
+
 private:
     static RefPtr<FrameNode> CreateStackNode();
     static RefPtr<FrameNode> CreateColumnNode();

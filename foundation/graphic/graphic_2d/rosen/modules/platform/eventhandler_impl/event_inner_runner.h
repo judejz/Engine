@@ -26,7 +26,7 @@ namespace OHOS {
 namespace AppExecFwk {
 class EventInnerRunner {
 public:
-    explicit EventInnerRunner(const std::shared_ptr<EventRunner> &runner);
+    explicit EventInnerRunner(const std::shared_ptr<EventRunner>& runner);
     virtual ~EventInnerRunner() = default;
     DISALLOW_COPY_AND_MOVE(EventInnerRunner);
 
@@ -35,22 +35,22 @@ public:
     virtual void Run() = 0;
     virtual void Stop() = 0;
 
-    const std::shared_ptr<EventQueue> &GetEventQueue() const
+    const std::shared_ptr<EventQueue>& GetEventQueue() const
     {
         return queue_;
     }
 
-    void SetLogger(const std::shared_ptr<Logger> &logger)
+    void SetLogger(const std::shared_ptr<Logger>& logger)
     {
         logger_ = logger;
     }
 
-    const std::string &GetThreadName()
+    const std::string& GetThreadName()
     {
         return threadName_;
     }
 
-    const std::thread::id &GetThreadId()
+    const std::thread::id& GetThreadId()
     {
         return threadId_;
     }
@@ -63,7 +63,7 @@ protected:
     std::string threadName_;
     std::thread::id threadId_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EVENT_INNER_RUNNER_H
+#endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EVENT_INNER_RUNNER_H

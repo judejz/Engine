@@ -16,7 +16,6 @@
 #include <optional>
 
 #include "gtest/gtest.h"
-
 #include "test/mock/base/mock_drag_window.h"
 #include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/common/mock_interaction_interface.h"

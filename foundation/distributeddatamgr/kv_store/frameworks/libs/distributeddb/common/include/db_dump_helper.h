@@ -19,7 +19,7 @@
 namespace DistributedDB {
 class DBDumpHelper {
 public:
-    static void Dump(int fd, const char *format, ...);
+  static void Dump(int fd, const char *format, ...);
 };
 } // namespace DistributedDB
 #endif // DB_DUMP_HELPER_H

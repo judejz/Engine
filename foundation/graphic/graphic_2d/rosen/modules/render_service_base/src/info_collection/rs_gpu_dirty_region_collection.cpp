@@ -23,16 +23,12 @@ GpuDirtyRegionCollection& GpuDirtyRegionCollection::GetInstance()
     return instance;
 }
 
-GpuDirtyRegionCollection::GpuDirtyRegionCollection()
-{
-}
+GpuDirtyRegionCollection::GpuDirtyRegionCollection() {}
 
-GpuDirtyRegionCollection::~GpuDirtyRegionCollection() noexcept
-{
-}
+GpuDirtyRegionCollection::~GpuDirtyRegionCollection() noexcept {}
 
-void GpuDirtyRegionCollection::UpdateActiveDirtyInfoForDFX(NodeId id, const std::string& windowName,
-    std::vector<RectI> rectIs)
+void GpuDirtyRegionCollection::UpdateActiveDirtyInfoForDFX(
+    NodeId id, const std::string& windowName, std::vector<RectI> rectIs)
 {
     std::lock_guard<std::mutex> lock(activeMtx_);
     for (const auto& rectI : rectIs) {
@@ -83,8 +79,8 @@ GlobalDirtyRegionInfo GpuDirtyRegionCollection::GetGlobalDirtyRegionInfo() const
     std::lock_guard<std::mutex> lock(globalMtx_);
     GlobalDirtyRegionInfo globalDirtyRegionInfo;
     if (globalDirtyRegionInfo_.globalFramesNumber > 0) {
-        globalDirtyRegionInfo.globalDirtyRegionAreas = globalDirtyRegionInfo_.globalDirtyRegionAreas /
-            globalDirtyRegionInfo_.globalFramesNumber;
+        globalDirtyRegionInfo.globalDirtyRegionAreas =
+            globalDirtyRegionInfo_.globalDirtyRegionAreas / globalDirtyRegionInfo_.globalFramesNumber;
         globalDirtyRegionInfo.globalFramesNumber = globalDirtyRegionInfo_.globalFramesNumber;
         globalDirtyRegionInfo.skipProcessFramesNumber = globalDirtyRegionInfo_.skipProcessFramesNumber;
     }

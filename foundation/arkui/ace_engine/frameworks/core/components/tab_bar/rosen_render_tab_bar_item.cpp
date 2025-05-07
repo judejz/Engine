@@ -52,8 +52,8 @@ void RosenRenderTabBarItem::Paint(RenderContext& context, const Offset& offset)
     RenderTabBarItemBoundary(context, offset, GetLayoutSize().Width(), GetLayoutSize().Height());
 }
 
-void RosenRenderTabBarItem::RenderTabBarItemBoundary(RenderContext& context, const Offset& offset,
-    double width, double height)
+void RosenRenderTabBarItem::RenderTabBarItemBoundary(
+    RenderContext& context, const Offset& offset, double width, double height)
 {
     if (SystemProperties::GetDebugBoundaryEnabled()) {
         auto rsNode = static_cast<RosenRenderContext*>(&context)->GetRSNode();

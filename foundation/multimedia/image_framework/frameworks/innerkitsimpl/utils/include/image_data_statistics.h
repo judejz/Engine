@@ -22,17 +22,18 @@ namespace OHOS {
 namespace Media {
 class ImageDataStatistics {
 public:
-    ImageDataStatistics() = delete;
-    explicit ImageDataStatistics(const std::string &title);
-    explicit ImageDataStatistics(const char *fmt, ...);
-    ~ImageDataStatistics();
-    void SetRequestMemory(uint32_t size);
-    void AddTitle(const std::string title);
-    void AddTitle(const char *fmt, ...);
+  ImageDataStatistics() = delete;
+  explicit ImageDataStatistics(const std::string &title);
+  explicit ImageDataStatistics(const char *fmt, ...);
+  ~ImageDataStatistics();
+  void SetRequestMemory(uint32_t size);
+  void AddTitle(const std::string title);
+  void AddTitle(const char *fmt, ...);
+
 private:
-    std::string title_;
-    uint64_t startTime_;
-    uint32_t memorySize_;
+  std::string title_;
+  uint64_t startTime_;
+  uint32_t memorySize_;
 };
 } // namespace Media
 } // namespace OHOS

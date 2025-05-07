@@ -36,10 +36,10 @@ enum UIContentErrorCode : uint16_t {
 
 enum class UIContentType {
     UNDEFINED,
-    NORMA,                     // app
-    FORM,                      // form
-    UI_EXTENSION,              // ui extension
-    SECURITY_UI_EXTENSION,     // security ui extension
+    NORMA,                 // app
+    FORM,                  // form
+    UI_EXTENSION,          // ui extension
+    SECURITY_UI_EXTENSION, // security ui extension
 };
 } // namespace OHOS::Ace
 

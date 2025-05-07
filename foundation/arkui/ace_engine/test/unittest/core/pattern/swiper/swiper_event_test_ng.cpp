@@ -188,9 +188,7 @@ HWTEST_F(SwiperEventTestNg, HandleDrag004, TestSize.Level1)
     /**
      * @tc.steps: step1. Set HotRegion and drag in it
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetIndex(3);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetIndex(3); });
     MockPaintRect(frameNode_);
 
     /**
@@ -230,9 +228,7 @@ HWTEST_F(SwiperEventTestNg, HandleDrag005, TestSize.Level1)
     /**
      * @tc.steps: step1. Set loop false, set HotRegion and drag in it
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetLoop(false);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetLoop(false); });
     MockPaintRect(frameNode_);
 
     /**
@@ -476,9 +472,7 @@ HWTEST_F(SwiperEventTestNg, HandleDrag011, TestSize.Level1)
      * @tc.steps: step1. HandleDragUpdate abs(delta) > SWIPER_WIDTH / 2 and velocity < threshold
      * @tc.expected: Item index is equal to 4
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetIndex(3);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetIndex(3); });
     MockPaintRect(frameNode_);
     GestureEvent info = CreateDragInfo(true);
     HandleDragStart(info);
@@ -493,9 +487,7 @@ HWTEST_F(SwiperEventTestNg, HandleDrag011, TestSize.Level1)
      * @tc.steps: step2. HandleDragUpdate abs(delta) < SWIPER_WIDTH / 2 and velocity > threshold
      * @tc.expected: Item index is equal to 4
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetIndex(3);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetIndex(3); });
     MockPaintRect(frameNode_);
     info = CreateDragInfo(true);
     info.SetMainDelta(-DRAG_DELTA / 2);
@@ -510,9 +502,7 @@ HWTEST_F(SwiperEventTestNg, HandleDrag011, TestSize.Level1)
      * @tc.steps: step3. HandleDragUpdate abs(delta) < SWIPER_WIDTH / 2 and velocity < threshold
      * @tc.expected: Item index is equal to 3
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetIndex(3);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetIndex(3); });
     MockPaintRect(frameNode_);
     info = CreateDragInfo(true);
     info.SetMainDelta(-DRAG_DELTA / 2);
@@ -713,9 +703,7 @@ HWTEST_F(SwiperEventTestNg, SwiperPatternHandleScroll008, TestSize.Level1)
     CreateWithItem([](SwiperModelNG model) {});
     pattern_->itemPosition_.insert({ 0, SwiperItemInfo { .startPos = 0.0f } });
     int32_t callCount = 0;
-    eventHub_->SetGestureSwipeEvent([&](int32_t index, const AnimationCallbackInfo& info) {
-        ++callCount;
-    });
+    eventHub_->SetGestureSwipeEvent([&](int32_t index, const AnimationCallbackInfo& info) { ++callCount; });
     pattern_->OnScrollStartRecursive(0.0f, 0.0f);
     pattern_->HandleScroll(5.0f, SCROLL_FROM_UPDATE, NestedState::CHILD_SCROLL);
     pattern_->HandleScroll(-5.0f, SCROLL_FROM_UPDATE, NestedState::CHILD_SCROLL);
@@ -748,7 +736,6 @@ HWTEST_F(SwiperEventTestNg, SwiperPatternHandleScroll009, TestSize.Level1)
     auto res = swiperPattern->HandleScroll(5.0f, SCROLL_FROM_UPDATE, NestedState::CHILD_SCROLL);
     EXPECT_EQ(res.remain, -4.5f);
 }
-
 
 /**
  * @tc.name: SwiperPatternHandleScrollMultiChildren001
@@ -1033,9 +1020,7 @@ HWTEST_F(SwiperEventTestNg, OnIndexChange001, TestSize.Level1)
 {
     bool isTrigger = false;
     auto onChangeEvent = [&isTrigger](const BaseEventInfo* info) { isTrigger = true; };
-    CreateWithItem([=](SwiperModelNG model) {
-        model.SetOnChangeEvent(std::move(onChangeEvent));
-    });
+    CreateWithItem([=](SwiperModelNG model) { model.SetOnChangeEvent(std::move(onChangeEvent)); });
 
     /**
      * @tc.steps: step1. Call ShowNext
@@ -1164,9 +1149,7 @@ HWTEST_F(SwiperEventTestNg, OnChange001, TestSize.Level1)
         const auto* swiperInfo = TypeInfoHelper::DynamicCast<SwiperChangeEvent>(info);
         currentIndex = swiperInfo->GetIndex();
     };
-    CreateWithItem([=](SwiperModelNG model) {
-        model.SetOnChange(std::move(onChange));
-    });
+    CreateWithItem([=](SwiperModelNG model) { model.SetOnChange(std::move(onChange)); });
 
     /**
      * @tc.steps: step1. Show next page
@@ -1191,14 +1174,12 @@ HWTEST_F(SwiperEventTestNg, OnChange001, TestSize.Level1)
 HWTEST_F(SwiperEventTestNg, OnAnimation001, TestSize.Level1)
 {
     bool isAnimationStart = false;
-    auto onAnimationStart =
-        [&isAnimationStart](int32_t index, int32_t targetIndex, const AnimationCallbackInfo& info) {
-            isAnimationStart = true;
-        };
-    bool isAnimationEnd = false;
-    auto onAnimationEnd = [&isAnimationEnd](int32_t index, const AnimationCallbackInfo& info) {
-        isAnimationEnd = true;
+    auto onAnimationStart = [&isAnimationStart](int32_t index, int32_t targetIndex, const AnimationCallbackInfo& info) {
+        isAnimationStart = true;
     };
+    bool isAnimationEnd = false;
+    auto onAnimationEnd = [&isAnimationEnd](
+                              int32_t index, const AnimationCallbackInfo& info) { isAnimationEnd = true; };
     CreateWithItem([=](SwiperModelNG model) {
         model.SetOnAnimationStart(std::move(onAnimationStart));
         model.SetOnAnimationEnd(std::move(onAnimationEnd));

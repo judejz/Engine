@@ -36,7 +36,7 @@ void MenuLayoutProperty::BindToJsonValue(std::unique_ptr<JsonValue>& json, const
     //         ...
     //     ]
     // }
-    for (auto&&option : options) {
+    for (auto&& option : options) {
         auto pattern = DynamicCast<FrameNode>(option)->GetPattern<OptionPattern>();
         CHECK_NULL_VOID(pattern);
         auto jsonValue = JsonUtil::Create(true);
@@ -81,10 +81,10 @@ void MenuLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const Ins
     json->PutExtAttr("fontColor", GetFontColor().value_or(defaultFontColor).ColorToString().c_str(), filter);
     auto fontJsonObject = JsonUtil::Create(true);
     fontJsonObject->Put("size", GetFontSize().value_or(defaultFontSize).ToString().c_str());
-    fontJsonObject->Put("weight",
-        V2::ConvertWrapFontWeightToStirng(GetFontWeight().value_or(FontWeight::REGULAR)).c_str());
-    fontJsonObject->Put("style",
-        V2::ConvertWrapFontStyleToStirng(GetItalicFontStyle().value_or(Ace::FontStyle::NORMAL)).c_str());
+    fontJsonObject->Put(
+        "weight", V2::ConvertWrapFontWeightToStirng(GetFontWeight().value_or(FontWeight::REGULAR)).c_str());
+    fontJsonObject->Put(
+        "style", V2::ConvertWrapFontStyleToStirng(GetItalicFontStyle().value_or(Ace::FontStyle::NORMAL)).c_str());
     fontJsonObject->Put("family", V2::ConvertFontFamily(GetFontFamilyValue({})).c_str());
     json->PutExtAttr("font", fontJsonObject, filter);
     BindToJsonValue(json, filter);

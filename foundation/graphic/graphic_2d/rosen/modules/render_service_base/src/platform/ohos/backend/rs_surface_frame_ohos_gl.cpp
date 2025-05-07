@@ -14,26 +14,24 @@
  */
 
 #include "rs_surface_frame_ohos_gl.h"
-#include "platform/common/rs_log.h"
-#include "render_context/render_context.h"
 
 #include <hilog/log.h>
+
 #include "pipeline/rs_render_thread.h"
+#include "platform/common/rs_log.h"
+#include "render_context/render_context.h"
 
 namespace OHOS {
 namespace Rosen {
 
-RSSurfaceFrameOhosGl::RSSurfaceFrameOhosGl(int32_t width, int32_t height)
-    : width_(width), height_(height)
-{
-}
+RSSurfaceFrameOhosGl::RSSurfaceFrameOhosGl(int32_t width, int32_t height) : width_(width), height_(height) {}
 
 void RSSurfaceFrameOhosGl::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
 {
     renderContext_->DamageFrame(left, top, width, height);
 }
 
-void RSSurfaceFrameOhosGl::SetDamageRegion(const std::vector<RectI> &rects)
+void RSSurfaceFrameOhosGl::SetDamageRegion(const std::vector<RectI>& rects)
 {
     renderContext_->DamageFrame(rects);
 }

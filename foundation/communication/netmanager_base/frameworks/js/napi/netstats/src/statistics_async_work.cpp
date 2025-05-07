@@ -112,14 +112,14 @@ void StatisticsAsyncWork::ExecGetTrafficStatsByUidNetwork(napi_env env, void *da
 
 void StatisticsAsyncWork::GetCellularRxBytesCallback(napi_env env, napi_status status, void *data)
 {
-    BaseAsyncWork::AsyncWorkCallback<GetCellularRxBytesContext, StatisticsExec::GetCellularRxBytesCallback>(
-        env, status, data);
+    BaseAsyncWork::AsyncWorkCallback<GetCellularRxBytesContext, StatisticsExec::GetCellularRxBytesCallback>(env, status,
+                                                                                                            data);
 }
 
 void StatisticsAsyncWork::GetCellularTxBytesCallback(napi_env env, napi_status status, void *data)
 {
-    BaseAsyncWork::AsyncWorkCallback<GetCellularTxBytesContext, StatisticsExec::GetCellularTxBytesCallback>(
-        env, status, data);
+    BaseAsyncWork::AsyncWorkCallback<GetCellularTxBytesContext, StatisticsExec::GetCellularTxBytesCallback>(env, status,
+                                                                                                            data);
 }
 
 void StatisticsAsyncWork::GetAllRxBytesCallback(napi_env env, napi_status status, void *data)

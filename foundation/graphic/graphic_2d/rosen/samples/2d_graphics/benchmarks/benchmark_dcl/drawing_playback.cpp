@@ -13,24 +13,24 @@
  * limitations under the License.
  */
 #include "drawing_playback.h"
-#include <sstream>
+
 #include <fcntl.h>
+#include <filesystem>
+#include <fstream>
+#include <sstream>
 #include <thread>
 #include <unique_fd.h>
+#include <unistd.h>
 
+#include "directory_ex.h"
 #include "include/core/SkStream.h"
+#include "recording/draw_cmd_list.h"
 #include "skia_adapter/skia_canvas.h"
 #include "src/utils/SkMultiPictureDocumentPriv.h"
 #include "src/utils/SkOSPath.h"
-#include "transaction/rs_marshalling_helper.h"
-#include "recording/draw_cmd_list.h"
-#include "platform/common/rs_system_properties.h"
 
-#include <fstream>
-#include <filesystem>
-#include <fcntl.h>
-#include <unistd.h>
-#include "directory_ex.h"
+#include "platform/common/rs_system_properties.h"
+#include "transaction/rs_marshalling_helper.h"
 
 namespace {
 bool IsValidFile(const std::string& realPathStr, const std::string& validFile = "/data/")
@@ -94,7 +94,7 @@ bool WriteStringToFile(const std::string& str, const std::string& filePath)
         return false;
     }
 
-    char realPath[PATH_MAX] = {0};
+    char realPath[PATH_MAX] = { 0 };
     if (realpath(filePath.c_str(), realPath) == nullptr) {
         return false;
     }
@@ -108,7 +108,7 @@ bool WriteStringToFile(const std::string& str, const std::string& filePath)
     close(fd);
     return result;
 }
-};
+}; // namespace
 
 namespace OHOS {
 namespace Rosen {
@@ -147,7 +147,6 @@ bool MSKPSrc::Draw(SkCanvas* c) const
     return true;
 }
 
-
 DrawingDCL::DrawingDCL(int32_t argc, char* argv[])
 {
     DCLCommand dclCommand = DCLCommand(argc, argv);
@@ -167,16 +166,16 @@ DrawingDCL::~DrawingDCL()
     std::cout << "~DrawingDCL" << std::endl;
 }
 
-void DrawingDCL::PrintDurationTime(const std::string & description,
-    std::chrono::time_point<std::chrono::system_clock> start)
+void DrawingDCL::PrintDurationTime(
+    const std::string& description, std::chrono::time_point<std::chrono::system_clock> start)
 {
     auto end = std::chrono::system_clock::now();
-    auto duration = std::chrono::duration_cast<std::chrono::nanoseconds> (end - start);
+    auto duration = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start);
     const double convertToMs = 1000000.0;
     std::cout << description << duration.count() / convertToMs << "ms" << std::endl;
 }
 
-bool DrawingDCL::IterateFrame(int &curLoop, int &frame)
+bool DrawingDCL::IterateFrame(int& curLoop, int& frame)
 {
     ++frame;
     if (frame > endFrame_) {
@@ -194,27 +193,27 @@ bool DrawingDCL::ReplayMSKP(SkCanvas* skiaCanvas)
     std::cout << "press any key to draw one skp in OH.(begin)" << std::endl;
     std::string timePrint = "lkx: draw time of frame " + std::to_string(mskpPtr->GetCurFrameNum()) + " is ";
     if (loop_ == 0) {
-        std::cin>>tmp;
+        std::cin >> tmp;
     }
     if (beginFrame_ == 1) {
-        std::cout<<"Frame: " << std::to_string(mskpPtr->GetCurFrameNum()) <<" .sleep 4s..."<< std::endl;
+        std::cout << "Frame: " << std::to_string(mskpPtr->GetCurFrameNum()) << " .sleep 4s..." << std::endl;
         sleep(opItemStep_);
     }
     auto start = std::chrono::system_clock::now();
     mskpPtr->Draw(skiaCanvas);
     PrintDurationTime(timePrint, start);
     if (beginFrame_ == 1) {
-        std::cout<<"Frame: " << std::to_string(mskpPtr->GetCurFrameNum()) <<" .sleep 4s again..."<< std::endl;
+        std::cout << "Frame: " << std::to_string(mskpPtr->GetCurFrameNum()) << " .sleep 4s again..." << std::endl;
         sleep(opItemStep_);
     }
     std::cout << "press any key to draw one skp in OH.(end)" << std::endl;
     if (loop_ == 0) {
-        std::cin>>tmp;
+        std::cin >> tmp;
     }
     return mskpPtr->NextFrame();
 }
 
-void DrawingDCL::ReplaySKP(SkCanvas *skiaCanvas)
+void DrawingDCL::ReplaySKP(SkCanvas* skiaCanvas)
 {
     if (skiaCanvas == nullptr) {
         return;
@@ -233,7 +232,7 @@ void DrawingDCL::ReplaySKP(SkCanvas *skiaCanvas)
 
 bool DrawingDCL::PlayBackByFrame(Drawing::Canvas* canvas, bool isDumpPictures)
 {
-    //read DrawCmdList from file
+    // read DrawCmdList from file
     if (canvas == nullptr) {
         return false;
     }
@@ -276,7 +275,7 @@ bool DrawingDCL::PlayBackByOpItem(SkCanvas* skiaCanvas, bool isMoreOps)
         if (opitemId < 0) {
             opitemId = 0;
         }
-        std::cout<< "This is already the first OpItem." << std::endl;
+        std::cout << "This is already the first OpItem." << std::endl;
     } else {
         opitemId += opItemStep_;
     }
@@ -284,7 +283,7 @@ bool DrawingDCL::PlayBackByOpItem(SkCanvas* skiaCanvas, bool isMoreOps)
     return true;
 }
 
-bool DrawingDCL::GetDirectionAndStep(std::string command, bool &isMoreOps)
+bool DrawingDCL::GetDirectionAndStep(std::string command, bool& isMoreOps)
 {
     if (command.empty()) {
         return true;
@@ -324,7 +323,7 @@ bool DrawingDCL::GetDirectionAndStep(std::string command, bool &isMoreOps)
     return true;
 }
 
-void DrawingDCL::UpdateParametersFromDCLCommand(const DCLCommand &dclCommand)
+void DrawingDCL::UpdateParametersFromDCLCommand(const DCLCommand& dclCommand)
 {
     iterateType_ = dclCommand.iterateType_;
     beginFrame_ = dclCommand.beginFrame_;
@@ -354,13 +353,13 @@ void DrawingDCL::Test(Drawing::Canvas* canvas, int width, int height)
 {
     std::cout << "DrawingDCL::Test+" << std::endl;
 #if (defined RS_ENABLE_GL) || (defined RS_ENABLE_VK)
-        std::cout << "DrawingDCL::Test skia" << std::endl;
-        orgSkiaCanvas_ = canvas->GetImpl<Drawing::SkiaCanvas>()->ExportSkCanvas();
-        if (skiaRecording.GetCaptureEnabled()) {
-            std::cout << "DrawingDCL::Test skia begin capture+" << std::endl;
-            skiaCanvas_ = skiaRecording.BeginCapture(orgSkiaCanvas_, width, height);
-            canvas->GetImpl<Drawing::SkiaCanvas>()->ImportSkCanvas(skiaCanvas_);
-        }
+    std::cout << "DrawingDCL::Test skia" << std::endl;
+    orgSkiaCanvas_ = canvas->GetImpl<Drawing::SkiaCanvas>()->ExportSkCanvas();
+    if (skiaRecording.GetCaptureEnabled()) {
+        std::cout << "DrawingDCL::Test skia begin capture+" << std::endl;
+        skiaCanvas_ = skiaRecording.BeginCapture(orgSkiaCanvas_, width, height);
+        canvas->GetImpl<Drawing::SkiaCanvas>()->ImportSkCanvas(skiaCanvas_);
+    }
 #endif
     auto start = std::chrono::system_clock::now();
     switch (iterateType_) {
@@ -372,9 +371,11 @@ void DrawingDCL::Test(Drawing::Canvas* canvas, int width, int height)
         case IterateType::ITERATE_OPITEM_MANUALLY: {
             static bool isMoreOps = true;
             std::string opActionsStr = isMoreOps ? "more" : "less";
-            std::cout << "Do you want to execute " << opItemStep_ << " OpItems " << opActionsStr << " ?\n"
-                "To Modify, enter the action (More or less) and step size, for example, \"M 2\". \n"
-                " Press Enter to continue." << std::endl;
+            std::cout << "Do you want to execute " << opItemStep_ << " OpItems " << opActionsStr
+                      << " ?\n"
+                         "To Modify, enter the action (More or less) and step size, for example, \"M 2\". \n"
+                         " Press Enter to continue."
+                      << std::endl;
             std::string line;
             do {
                 getline(std::cin, line);
@@ -410,9 +411,7 @@ void DrawingDCL::Test(Drawing::Canvas* canvas, int width, int height)
     std::cout << "DrawingDCL::Test-" << std::endl;
 }
 
-void DrawingDCL::Output()
-{
-}
+void DrawingDCL::Output() {}
 
 class MyAllocator : public DefaultAllocator {
 public:
@@ -423,14 +422,14 @@ public:
         Dealloc(mapFile_);
     }
 
-    void Dealloc(void *mapFile)
+    void Dealloc(void* mapFile)
     {
         if (mapFile != mapFile_) {
             std::cout << "MyAllocator::Dealloc data addr not match!" << std::endl;
         }
         if (mapFile_ != nullptr) {
             if (::munmap(mapFile_, size_) == -1) {
-                std::cout << "munmap failed!" <<std::endl;
+                std::cout << "munmap failed!" << std::endl;
             }
             mapFile_ = nullptr;
         }
@@ -439,16 +438,17 @@ public:
             fd_ = -1;
         }
     }
+
 private:
     int fd_;
     size_t size_;
-    uint8_t *mapFile_;
+    uint8_t* mapFile_;
 };
 
 std::string DrawingDCL::GetRealPathStr(const std::string& filePath)
 {
     std::string realPathStr = "";
-    char actualPath[PATH_MAX + 1] = {0};
+    char actualPath[PATH_MAX + 1] = { 0 };
     if (realpath(filePath.c_str(), actualPath) == nullptr) {
         std::cout << "The path of DrawCmdList file is empty!" << std::endl;
         return realPathStr;
@@ -483,7 +483,7 @@ int DrawingDCL::LoadDrawCmdList(const std::string& dclFile)
     }
     std::cout << "statbuf.st_size = " << statbuf.st_size << std::endl;
 
-    auto mapFile = static_cast<uint8_t *>(mmap(nullptr, statbuf.st_size, PROT_READ, MAP_PRIVATE, fd, 0));
+    auto mapFile = static_cast<uint8_t*>(mmap(nullptr, statbuf.st_size, PROT_READ, MAP_PRIVATE, fd, 0));
     if (mapFile == MAP_FAILED) {
         return -1;
     }
@@ -508,8 +508,8 @@ int DrawingDCL::LoadDrawCmdList(const std::string& dclFile)
     std::cout << "The size of Ops is " << dcl_->GetOpItemSize() << std::endl;
     std::string opsFile = inputFilePath_ + "ops_frame" + std::to_string(curFrameNo_) + ".txt";
     WriteStringToFile(dcl_->GetOpsWithDesc(), opsFile);
-        munmap(mapFile, statbuf.st_size);
+    munmap(mapFile, statbuf.st_size);
     return 0;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

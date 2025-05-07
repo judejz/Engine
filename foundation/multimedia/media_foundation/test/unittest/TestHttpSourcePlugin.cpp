@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <string>
-#include "gtest/gtest.h"
 #include "plugin/plugins/source/http_source/download/downloader.h"
+#include "gtest/gtest.h"
+#include <string>
 
 namespace OHOS {
 namespace Media {
@@ -23,41 +23,41 @@ namespace Test {
 using namespace OHOS::Media::Plugin::HttpPlugin;
 using namespace testing::ext;
 
-HWTEST(HttpSourcePluginTest, test_download_request_save_header, TestSize.Level1)
-{
-    std::shared_ptr<HeaderInfo> headerInfo = std::make_shared<HeaderInfo>();
+HWTEST(HttpSourcePluginTest, test_download_request_save_header,
+       TestSize.Level1) {
+  std::shared_ptr<HeaderInfo> headerInfo = std::make_shared<HeaderInfo>();
 
-    const size_t fileContentLen = 20;
-    headerInfo->fileContentLen = fileContentLen;
+  const size_t fileContentLen = 20;
+  headerInfo->fileContentLen = fileContentLen;
 
-    const char contentType[] = "audio";
-    strcpy_s(headerInfo->contentType, sizeof(headerInfo->contentType), contentType);
+  const char contentType[] = "audio";
+  strcpy_s(headerInfo->contentType, sizeof(headerInfo->contentType),
+           contentType);
 
-    headerInfo->isChunked = true;
-    headerInfo->isClosed = true;
+  headerInfo->isChunked = true;
+  headerInfo->isClosed = true;
 
-    DataSaveFunc dataSaveFunc = [](uint8_t*, uint32_t) {
-        return false;
-    };
+  DataSaveFunc dataSaveFunc = [](uint8_t *, uint32_t) { return false; };
 
-    StatusCallbackFunc statusCallbackFunc = [](DownloadStatus, std::shared_ptr<Downloader>&,
-        std::shared_ptr<DownloadRequest>&) {};
+  StatusCallbackFunc statusCallbackFunc =
+      [](DownloadStatus, std::shared_ptr<Downloader> &,
+         std::shared_ptr<DownloadRequest> &) {};
 
-    const std::string url = "http://test";
-    DownloadRequest downloadRequest{url, dataSaveFunc, statusCallbackFunc};
-    downloadRequest.SaveHeader(headerInfo.get());
+  const std::string url = "http://test";
+  DownloadRequest downloadRequest{url, dataSaveFunc, statusCallbackFunc};
+  downloadRequest.SaveHeader(headerInfo.get());
 
-    EXPECT_EQ(fileContentLen, downloadRequest.GetFileContentLength());
+  EXPECT_EQ(fileContentLen, downloadRequest.GetFileContentLength());
 
-    EXPECT_EQ(url, downloadRequest.GetUrl());
+  EXPECT_EQ(url, downloadRequest.GetUrl());
 
-    EXPECT_EQ(true, downloadRequest.IsChunked());
+  EXPECT_EQ(true, downloadRequest.IsChunked());
 
-    EXPECT_EQ(false, downloadRequest.IsClosed());
+  EXPECT_EQ(false, downloadRequest.IsClosed());
 
-    downloadRequest.Close();
+  downloadRequest.Close();
 
-    EXPECT_EQ(true, downloadRequest.IsClosed());
+  EXPECT_EQ(true, downloadRequest.IsClosed());
 }
 } // namespace Test
 } // namespace Media

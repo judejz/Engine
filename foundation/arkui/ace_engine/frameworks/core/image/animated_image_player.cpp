@@ -25,8 +25,9 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/render/canvas_image.h"
 #ifdef USE_ROSEN_DRAWING
-#include "core/components_ng/render/drawing.h"
 #include "drawing/engine_adapter/skia_adapter/skia_image_info.h"
+
+#include "core/components_ng/render/drawing.h"
 #endif
 #include "core/image/image_provider.h"
 
@@ -189,8 +190,7 @@ std::shared_ptr<RSImage> AnimatedImagePlayer::DecodeFrameImage(const int32_t& in
         } else if (requiredFrame != lastRequiredFrameIndex_) {
             // find requiredFrame in cached frame.
             auto iter = cachedFrame_.find(requiredFrame);
-            if (iter != cachedFrame_.end() && iter->second != nullptr &&
-                CopyTo(&bitmap, *iter->second)) {
+            if (iter != cachedFrame_.end() && iter->second != nullptr && CopyTo(&bitmap, *iter->second)) {
                 options.fPriorFrame = requiredFrame;
             }
         }

@@ -17,59 +17,62 @@
 #define PLAYER_CALLBACK_NAPI_H
 
 #include "audio_player_napi.h"
-#include "player.h"
+#include "common_napi.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
-#include "common_napi.h"
+#include "player.h"
 
 namespace OHOS {
 namespace Media {
 struct AudioPlayerAsyncContext : public MediaAsyncContext {
-    explicit AudioPlayerAsyncContext(napi_env env) : MediaAsyncContext(env) {}
-    ~AudioPlayerAsyncContext() = default;
-    AudioPlayerNapi *jsPlayer = nullptr;
+  explicit AudioPlayerAsyncContext(napi_env env) : MediaAsyncContext(env) {}
+  ~AudioPlayerAsyncContext() = default;
+  AudioPlayerNapi *jsPlayer = nullptr;
 };
 
 class PlayerCallbackNapi : public PlayerCallback {
 public:
-    explicit PlayerCallbackNapi(napi_env env);
-    virtual ~PlayerCallbackNapi();
-    void SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref);
-    void ClearCallbackReference();
-    void SendErrorCallback(MediaServiceExtErrCode errCode, const std::string &info = "error");
-    virtual PlayerStates GetCurrentState() const;
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody) override;
+  explicit PlayerCallbackNapi(napi_env env);
+  virtual ~PlayerCallbackNapi();
+  void SaveCallbackReference(const std::string &name,
+                             std::weak_ptr<AutoRef> ref);
+  void ClearCallbackReference();
+  void SendErrorCallback(MediaServiceExtErrCode errCode,
+                         const std::string &info = "error");
+  virtual PlayerStates GetCurrentState() const;
+  void OnError(int32_t errorCode, const std::string &errorMsg) override;
+  void OnInfo(PlayerOnInfoType type, int32_t extra,
+              const Format &infoBody) override;
 
 protected:
-    struct PlayerJsCallback {
-        std::weak_ptr<AutoRef> callback;
-        std::string callbackName = "unknown";
-        std::string errorMsg = "unknown";
-        MediaServiceExtErrCode errorCode = MSERR_EXT_UNKNOWN;
-        std::vector<int32_t> valueVec;
-        OHOS::AudioStandard::InterruptEvent interruptEvent;
-    };
-    virtual void OnStateChangeCb(PlayerStates state);
-    void OnJsCallBack(PlayerJsCallback *jsCb) const;
-    void OnJsCallBackError(PlayerJsCallback *jsCb) const;
-    void OnJsCallBackInt(PlayerJsCallback *jsCb) const;
-    void OnJsCallBackIntVec(PlayerJsCallback *jsCb) const;
-    void OnJsCallBackIntArray(PlayerJsCallback *jsCb) const;
-    void OnJsCallBackInterrupt(PlayerJsCallback *jsCb) const;
-    std::map<std::string, std::weak_ptr<AutoRef>> refMap_;
+  struct PlayerJsCallback {
+    std::weak_ptr<AutoRef> callback;
+    std::string callbackName = "unknown";
+    std::string errorMsg = "unknown";
+    MediaServiceExtErrCode errorCode = MSERR_EXT_UNKNOWN;
+    std::vector<int32_t> valueVec;
+    OHOS::AudioStandard::InterruptEvent interruptEvent;
+  };
+  virtual void OnStateChangeCb(PlayerStates state);
+  void OnJsCallBack(PlayerJsCallback *jsCb) const;
+  void OnJsCallBackError(PlayerJsCallback *jsCb) const;
+  void OnJsCallBackInt(PlayerJsCallback *jsCb) const;
+  void OnJsCallBackIntVec(PlayerJsCallback *jsCb) const;
+  void OnJsCallBackIntArray(PlayerJsCallback *jsCb) const;
+  void OnJsCallBackInterrupt(PlayerJsCallback *jsCb) const;
+  std::map<std::string, std::weak_ptr<AutoRef>> refMap_;
 
 private:
-    void OnSeekDoneCb(int32_t currentPositon) const;
-    void OnEosCb(int32_t isLooping) const;
-    void OnPositionUpdateCb(int32_t position) const;
-    void OnMessageCb(int32_t type) const;
-    void OnVolumeChangeCb();
-    void OnBufferingUpdateCb(const Format &infoBody) const;
-    void OnAudioInterruptCb(const Format &infoBody) const;
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    PlayerStates currentState_ = PLAYER_IDLE;
+  void OnSeekDoneCb(int32_t currentPositon) const;
+  void OnEosCb(int32_t isLooping) const;
+  void OnPositionUpdateCb(int32_t position) const;
+  void OnMessageCb(int32_t type) const;
+  void OnVolumeChangeCb();
+  void OnBufferingUpdateCb(const Format &infoBody) const;
+  void OnAudioInterruptCb(const Format &infoBody) const;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  PlayerStates currentState_ = PLAYER_IDLE;
 };
 } // namespace Media
 } // namespace OHOS

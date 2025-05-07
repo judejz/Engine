@@ -24,7 +24,7 @@ namespace {
 constexpr double PICKER_ROTATION_SENSITIVITY_NORMAL = 0.6;
 const std::string& VIBRATOR_TYPE_WATCH_CROWN_STRENGTH2 = "watchhaptic.crown.strength2";
 
-}
+} // namespace
 
 void RenderPickerColumn::Update(const RefPtr<Component>& component)
 {

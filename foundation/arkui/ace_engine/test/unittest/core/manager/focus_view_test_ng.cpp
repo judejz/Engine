@@ -21,6 +21,7 @@
 
 #include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/unittest/core/event/frame_node_on_tree.h"
 
 #include "core/components_ng/animation/geometry_transition.h"
 #include "core/components_ng/base/ui_node.h"
@@ -38,7 +39,6 @@
 #include "core/components_ng/pattern/root/root_pattern.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/unittest/core/event/frame_node_on_tree.h"
 
 using namespace testing;
 using namespace testing::ext;

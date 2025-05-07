@@ -303,7 +303,7 @@ void GridLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
             childLayoutWrapper->Measure(CreateChildConstraint(idealSize, gridLayoutProperty, itemRowStart, itemColStart,
                 itemRowSpan, itemColSpan, childLayoutProperty));
             itemsPosition_.try_emplace(index, ComputeItemPosition(layoutWrapper, itemRowStart, itemColStart,
-                itemRowSpan, itemColSpan, childLayoutWrapper));
+                                                  itemRowSpan, itemColSpan, childLayoutWrapper));
         } else {
             while (!CheckGridPlaced(itemIndex, rowIndex, colIndex, itemRowSpan, itemColSpan)) {
                 GetNextGrid(rowIndex, colIndex);
@@ -331,7 +331,7 @@ void GridLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     }
     gridLayoutInfo_.endIndex_ = itemIndex - 1;
     gridLayoutInfo_.startMainLineIndex_ = 0;
-    gridLayoutInfo_.endMainLineIndex_ = static_cast<int32_t>(gridLayoutInfo_.gridMatrix_.size()) - 1 ;
+    gridLayoutInfo_.endMainLineIndex_ = static_cast<int32_t>(gridLayoutInfo_.gridMatrix_.size()) - 1;
 }
 
 void GridLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)

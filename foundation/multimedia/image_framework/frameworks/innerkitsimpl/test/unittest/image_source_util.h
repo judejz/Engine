@@ -13,20 +13,23 @@
  * limitations under the License.
  */
 
-
 #ifndef FRAMEWORKS_INNERKITSIMPL_TEST_UNITTEST_IMAGE_SOURCE_UTIL_H
 #define FRAMEWORKS_INNERKITSIMPL_TEST_UNITTEST_IMAGE_SOURCE_UTIL_H
-#include <fstream>
 #include "image_source.h"
 #include "pixel_map.h"
+#include <fstream>
 
 namespace OHOS {
 namespace ImageSourceUtil {
-int64_t PackImage(const std::string &filePath, std::unique_ptr<OHOS::Media::PixelMap> pixelMap);
-int64_t PackImage(std::unique_ptr<OHOS::Media::ImageSource> imageSource);
 int64_t PackImage(const std::string &filePath,
-                  std::unique_ptr<std::vector<std::unique_ptr<OHOS::Media::PixelMap>>> pixelMaps);
-bool ReadFileToBuffer(const std::string &filePath, uint8_t *buffer, size_t bufferSize);
-}
-}
+                  std::unique_ptr<OHOS::Media::PixelMap> pixelMap);
+int64_t PackImage(std::unique_ptr<OHOS::Media::ImageSource> imageSource);
+int64_t
+PackImage(const std::string &filePath,
+          std::unique_ptr<std::vector<std::unique_ptr<OHOS::Media::PixelMap>>>
+              pixelMaps);
+bool ReadFileToBuffer(const std::string &filePath, uint8_t *buffer,
+                      size_t bufferSize);
+} // namespace ImageSourceUtil
+} // namespace OHOS
 #endif // FRAMEWORKS_INNERKITSIMPL_TEST_UNITTEST_IMAGE_SOURCE_UTIL_H

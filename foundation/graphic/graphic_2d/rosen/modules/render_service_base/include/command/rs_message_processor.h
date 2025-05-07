@@ -18,9 +18,9 @@
 #include <memory>
 #include <mutex>
 #include <unordered_map>
-#include "transaction/rs_transaction_data.h"
 
 #include "common/rs_macros.h"
+#include "transaction/rs_transaction_data.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -37,6 +37,7 @@ public:
 
     std::shared_ptr<RSTransactionData> GetTransaction(uint32_t pid);
     std::unordered_map<uint32_t, std::shared_ptr<RSTransactionData>>&& GetAllTransactions();
+
 private:
     RSMessageProcessor() = default;
     ~RSMessageProcessor();

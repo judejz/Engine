@@ -22,71 +22,71 @@
 #include <string>
 #include <thread>
 
+#include "common/native_mfmagic.h"
 #include "native_avcodec_audiocodec.h"
 #include "nocopyable.h"
-#include "common/native_mfmagic.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace AudioBufferDemo {
 enum class AudioBufferFormatType : int32_t {
-    TYPE_AAC = 0,
-    TYPE_FLAC = 1,
-    TYPE_MP3 = 2,
-    TYPE_VORBIS = 3,
-    TYPE_AMRNB = 4,
-    TYPE_AMRWB = 5,
-    TYPE_G711MU = 6,
-    TYPE_APE = 7,
-    TYPE_MAX = 8,
+  TYPE_AAC = 0,
+  TYPE_FLAC = 1,
+  TYPE_MP3 = 2,
+  TYPE_VORBIS = 3,
+  TYPE_AMRNB = 4,
+  TYPE_AMRWB = 5,
+  TYPE_G711MU = 6,
+  TYPE_APE = 7,
+  TYPE_MAX = 8,
 };
 
 class ADecBufferSignal {
 public:
-    std::mutex inMutex_;
-    std::mutex outMutex_;
-    std::mutex startMutex_;
-    std::condition_variable inCond_;
-    std::condition_variable outCond_;
-    std::condition_variable startCond_;
-    std::queue<uint32_t> inQueue_;
-    std::queue<uint32_t> outQueue_;
-    std::queue<OH_AVBuffer *> inBufferQueue_;
-    std::queue<OH_AVBuffer *> outBufferQueue_;
+  std::mutex inMutex_;
+  std::mutex outMutex_;
+  std::mutex startMutex_;
+  std::condition_variable inCond_;
+  std::condition_variable outCond_;
+  std::condition_variable startCond_;
+  std::queue<uint32_t> inQueue_;
+  std::queue<uint32_t> outQueue_;
+  std::queue<OH_AVBuffer *> inBufferQueue_;
+  std::queue<OH_AVBuffer *> outBufferQueue_;
 };
 
 class ADecBufferDemo : public NoCopyable {
 public:
-    ADecBufferDemo();
-    virtual ~ADecBufferDemo();
-    void RunCase(AudioBufferFormatType audioType);
-    void RunDrmCase(AudioBufferFormatType audioType);
+  ADecBufferDemo();
+  virtual ~ADecBufferDemo();
+  void RunCase(AudioBufferFormatType audioType);
+  void RunDrmCase(AudioBufferFormatType audioType);
 
 private:
-    int32_t CreateDec();
-    int32_t Configure(OH_AVFormat *format);
-    int32_t Start();
-    int32_t Stop();
-    int32_t Flush();
-    int32_t Reset();
-    int32_t Release();
-    void InputFunc();
-    void OutputFunc();
-    void HandleInputEOS(const uint32_t index);
-    bool InitFile(AudioBufferFormatType audioType);
+  int32_t CreateDec();
+  int32_t Configure(OH_AVFormat *format);
+  int32_t Start();
+  int32_t Stop();
+  int32_t Flush();
+  int32_t Reset();
+  int32_t Release();
+  void InputFunc();
+  void OutputFunc();
+  void HandleInputEOS(const uint32_t index);
+  bool InitFile(AudioBufferFormatType audioType);
 
-    std::atomic<bool> isRunning_ = false;
-    std::unique_ptr<std::ifstream> testFile_;
-    std::unique_ptr<std::thread> inputLoop_;
-    std::unique_ptr<std::thread> outputLoop_;
-    OH_AVCodec *audioDec_;
-    ADecBufferSignal *signal_;
-    struct OH_AVCodecCallback cb_;
-    bool isFirstFrame_ = true;
-    uint32_t frameCount_ = 0;
-    std::ifstream inputFile_;
-    std::ofstream pcmOutputFile_;
-    AudioBufferFormatType audioType_;
+  std::atomic<bool> isRunning_ = false;
+  std::unique_ptr<std::ifstream> testFile_;
+  std::unique_ptr<std::thread> inputLoop_;
+  std::unique_ptr<std::thread> outputLoop_;
+  OH_AVCodec *audioDec_;
+  ADecBufferSignal *signal_;
+  struct OH_AVCodecCallback cb_;
+  bool isFirstFrame_ = true;
+  uint32_t frameCount_ = 0;
+  std::ifstream inputFile_;
+  std::ofstream pcmOutputFile_;
+  AudioBufferFormatType audioType_;
 };
 } // namespace AudioBufferDemo
 } // namespace MediaAVCodec

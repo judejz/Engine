@@ -18,34 +18,39 @@
 
 #include "i_standard_player_listener.h"
 #include "media_death_recipient.h"
-#include "player_server.h"
 #include "nocopyable.h"
+#include "player_server.h"
 
 namespace OHOS {
 namespace Media {
 class PlayerListenerCallback : public PlayerCallback, public NoCopyable {
 public:
-    explicit PlayerListenerCallback(const sptr<IStandardPlayerListener> &listener);
-    virtual ~PlayerListenerCallback();
+  explicit PlayerListenerCallback(
+      const sptr<IStandardPlayerListener> &listener);
+  virtual ~PlayerListenerCallback();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
+  void OnError(int32_t errorCode, const std::string &errorMsg) override;
+  void OnInfo(PlayerOnInfoType type, int32_t extra,
+              const Format &infoBody = {}) override;
 
 private:
-    sptr<IStandardPlayerListener> listener_ = nullptr;
+  sptr<IStandardPlayerListener> listener_ = nullptr;
 };
 
-class PlayerListenerProxy : public IRemoteProxy<IStandardPlayerListener>, public NoCopyable {
+class PlayerListenerProxy : public IRemoteProxy<IStandardPlayerListener>,
+                            public NoCopyable {
 public:
-    explicit PlayerListenerProxy(const sptr<IRemoteObject> &impl);
-    virtual ~PlayerListenerProxy();
+  explicit PlayerListenerProxy(const sptr<IRemoteObject> &impl);
+  virtual ~PlayerListenerProxy();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
+  void OnError(int32_t errorCode, const std::string &errorMsg) override;
+  void OnInfo(PlayerOnInfoType type, int32_t extra,
+              const Format &infoBody = {}) override;
 
 private:
-    int32_t SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
-    static inline BrokerDelegator<PlayerListenerProxy> delegator_;
+  int32_t SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option);
+  static inline BrokerDelegator<PlayerListenerProxy> delegator_;
 };
 } // namespace Media
 } // namespace OHOS

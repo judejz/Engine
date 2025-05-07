@@ -16,36 +16,38 @@
 #ifndef NAPI_AUDIO_CAPTURER_STATE_CALLBACK_H
 #define NAPI_AUDIO_CAPTURER_STATE_CALLBACK_H
 
-#include <uv.h>
+#include "audio_stream_manager.h"
+#include "audio_system_manager.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "napi_async_work.h"
-#include "audio_system_manager.h"
-#include "audio_stream_manager.h"
+#include <uv.h>
 
 namespace OHOS {
 namespace AudioStandard {
 class NapiAudioCapturerStateCallback : public AudioCapturerStateChangeCallback {
 public:
-    explicit NapiAudioCapturerStateCallback(napi_env env);
-    virtual ~NapiAudioCapturerStateCallback();
-    void SaveCallbackReference(napi_value args);
-    void OnCapturerStateChange(
-        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) override;
+  explicit NapiAudioCapturerStateCallback(napi_env env);
+  virtual ~NapiAudioCapturerStateCallback();
+  void SaveCallbackReference(napi_value args);
+  void OnCapturerStateChange(
+      const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>
+          &audioCapturerChangeInfos) override;
 
 private:
-    struct AudioCapturerStateJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::vector<std::unique_ptr<AudioCapturerChangeInfo>> changeInfos;
-    };
+  struct AudioCapturerStateJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::vector<std::unique_ptr<AudioCapturerChangeInfo>> changeInfos;
+  };
 
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
-    void OnJsCallbackCapturerState(std::unique_ptr<AudioCapturerStateJsCallback> &jsCb);
+  static void WorkCallbackInterruptDone(uv_work_t *work, int status);
+  void OnJsCallbackCapturerState(
+      std::unique_ptr<AudioCapturerStateJsCallback> &jsCb);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::shared_ptr<AutoRef> capturerStateCallback_ = nullptr;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::shared_ptr<AutoRef> capturerStateCallback_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_CAPTURER_STATE_CALLBACK_H */

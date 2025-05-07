@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include <memory>
 #include <gtest/gtest.h>
+#include <memory>
 
 #include "event_filter_handler.h"
-#include "event_normalize_handler.h"
 #include "event_filter_service.h"
+#include "event_normalize_handler.h"
 #include "i_input_event_handler.h"
 #include "util.h"
 
@@ -30,23 +30,21 @@ using namespace testing::ext;
 
 class EventFilterHandlerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 
-    void SetUp() {}
-    void TearDown() {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 class MyEventFilter : public IRemoteStub<IEventFilter> {
 public:
-    bool HandleKeyEvent(const std::shared_ptr<KeyEvent> event) override
-    {
-        return true;
-    }
-    bool HandlePointerEvent(const std::shared_ptr<PointerEvent> event) override
-    {
-        return true;
-    }
+  bool HandleKeyEvent(const std::shared_ptr<KeyEvent> event) override {
+    return true;
+  }
+  bool HandlePointerEvent(const std::shared_ptr<PointerEvent> event) override {
+    return true;
+  }
 };
 
 /**
@@ -55,17 +53,17 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_KeyEvent_001, TestSize.Level1)
-{
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    EXPECT_NE(keyEvent, nullptr);
-    EventFilterHandler event;
-    bool flag = event.HandleKeyEventFilter(keyEvent);
-    EXPECT_FALSE(flag);
-    EventNormalizeHandler eventNormal;
-    auto nextHandler = std::make_shared<EventNormalizeHandler>();
-    eventNormal.SetNext(nextHandler);
-    eventNormal.HandleKeyEvent(keyEvent);
+HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_KeyEvent_001,
+         TestSize.Level1) {
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  EXPECT_NE(keyEvent, nullptr);
+  EventFilterHandler event;
+  bool flag = event.HandleKeyEventFilter(keyEvent);
+  EXPECT_FALSE(flag);
+  EventNormalizeHandler eventNormal;
+  auto nextHandler = std::make_shared<EventNormalizeHandler>();
+  eventNormal.SetNext(nextHandler);
+  eventNormal.HandleKeyEvent(keyEvent);
 }
 
 /**
@@ -74,14 +72,14 @@ HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_KeyEvent_001, TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_Dump_001, TestSize.Level1)
-{
-    EventFilterHandler event;
-    int32_t fd = 0;
-    std::vector<std::string> args = {};
-    std::vector<std::string> idNames = {};
-    event.Dump(fd, args);
-    ASSERT_EQ(args, idNames);
+HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_Dump_001,
+         TestSize.Level1) {
+  EventFilterHandler event;
+  int32_t fd = 0;
+  std::vector<std::string> args = {};
+  std::vector<std::string> idNames = {};
+  event.Dump(fd, args);
+  ASSERT_EQ(args, idNames);
 }
 
 /**
@@ -91,23 +89,25 @@ HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_Dump_001, TestSize.Level
  * @tc.require:
  */
 
-HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_AddInputEventFilter_001, TestSize.Level1)
-{
-    auto event = std::make_shared<EventFilterHandler>();
-    EXPECT_NE(event, nullptr);
-    sptr<IEventFilter> filter = new (std::nothrow) MyEventFilter();
-    EXPECT_NE(filter, nullptr);
-    int32_t filterId = 200;
-    int32_t priority = 201;
-    uint32_t deviceTags = 3;
-    int32_t clientPid = 3;
-    int32_t ret = event->AddInputEventFilter(filter, filterId, priority, deviceTags, clientPid);
-    EXPECT_EQ(ret, RET_OK);
+HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_AddInputEventFilter_001,
+         TestSize.Level1) {
+  auto event = std::make_shared<EventFilterHandler>();
+  EXPECT_NE(event, nullptr);
+  sptr<IEventFilter> filter = new (std::nothrow) MyEventFilter();
+  EXPECT_NE(filter, nullptr);
+  int32_t filterId = 200;
+  int32_t priority = 201;
+  uint32_t deviceTags = 3;
+  int32_t clientPid = 3;
+  int32_t ret = event->AddInputEventFilter(filter, filterId, priority,
+                                           deviceTags, clientPid);
+  EXPECT_EQ(ret, RET_OK);
 
-    filterId = 2;
-    priority = 5;
-    ret = event->AddInputEventFilter(filter, filterId, priority, deviceTags, clientPid);
-    EXPECT_EQ(ret, RET_OK);
+  filterId = 2;
+  priority = 5;
+  ret = event->AddInputEventFilter(filter, filterId, priority, deviceTags,
+                                   clientPid);
+  EXPECT_EQ(ret, RET_OK);
 }
 
 /**
@@ -116,28 +116,29 @@ HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_AddInputEventFilter_001,
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_RemoveInputEventFilter_001, TestSize.Level1)
-{
-    auto event = std::make_shared<EventFilterHandler>();
-    EXPECT_NE(event, nullptr);
-    sptr<IEventFilter> filter = new (std::nothrow) MyEventFilter();
-    EXPECT_NE(filter, nullptr);
-    int32_t filterId = -1;
-    int32_t clientPid = 12345;
-    int32_t result = event->RemoveInputEventFilter(filterId, clientPid);
-    EXPECT_EQ(result, RET_OK);
+HWTEST_F(EventFilterHandlerTest,
+         EventFilterHandlerTest_RemoveInputEventFilter_001, TestSize.Level1) {
+  auto event = std::make_shared<EventFilterHandler>();
+  EXPECT_NE(event, nullptr);
+  sptr<IEventFilter> filter = new (std::nothrow) MyEventFilter();
+  EXPECT_NE(filter, nullptr);
+  int32_t filterId = -1;
+  int32_t clientPid = 12345;
+  int32_t result = event->RemoveInputEventFilter(filterId, clientPid);
+  EXPECT_EQ(result, RET_OK);
 
-    uint32_t deviceTags = 0;
-    int32_t ret = event->AddInputEventFilter(filter, 10, 6, deviceTags, clientPid);
-    EXPECT_EQ(ret, RET_OK);
-    ret = event->AddInputEventFilter(filter, 1, 5, deviceTags, clientPid);
-    EXPECT_EQ(ret, RET_OK);
-    result = event->RemoveInputEventFilter(-1, clientPid);
-    EXPECT_EQ(result, RET_OK);
-    result = event->RemoveInputEventFilter(1, clientPid);
-    EXPECT_EQ(result, RET_OK);
-    result = event->RemoveInputEventFilter(2, clientPid);
-    EXPECT_EQ(result, RET_OK);
+  uint32_t deviceTags = 0;
+  int32_t ret =
+      event->AddInputEventFilter(filter, 10, 6, deviceTags, clientPid);
+  EXPECT_EQ(ret, RET_OK);
+  ret = event->AddInputEventFilter(filter, 1, 5, deviceTags, clientPid);
+  EXPECT_EQ(ret, RET_OK);
+  result = event->RemoveInputEventFilter(-1, clientPid);
+  EXPECT_EQ(result, RET_OK);
+  result = event->RemoveInputEventFilter(1, clientPid);
+  EXPECT_EQ(result, RET_OK);
+  result = event->RemoveInputEventFilter(2, clientPid);
+  EXPECT_EQ(result, RET_OK);
 }
 
 /**
@@ -146,32 +147,33 @@ HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_RemoveInputEventFilter_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_HandleKeyEventFilter_001, TestSize.Level1)
-{
-    auto event = std::make_shared<EventFilterHandler>();
-    EXPECT_NE(event, nullptr);
-    sptr<IEventFilter> filter = new (std::nothrow) MyEventFilter();
-    EXPECT_NE(filter, nullptr);
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    EXPECT_NE(keyEvent, nullptr);
-    bool flag = event->HandleKeyEventFilter(keyEvent);
-    EXPECT_FALSE(flag);
+HWTEST_F(EventFilterHandlerTest,
+         EventFilterHandlerTest_HandleKeyEventFilter_001, TestSize.Level1) {
+  auto event = std::make_shared<EventFilterHandler>();
+  EXPECT_NE(event, nullptr);
+  sptr<IEventFilter> filter = new (std::nothrow) MyEventFilter();
+  EXPECT_NE(filter, nullptr);
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  EXPECT_NE(keyEvent, nullptr);
+  bool flag = event->HandleKeyEventFilter(keyEvent);
+  EXPECT_FALSE(flag);
 
-    int32_t filterId = 1;
-    int32_t priority = 10;
-    uint32_t deviceTags = 0;
-    int32_t clientPid = 0;
-    int32_t ret = event->AddInputEventFilter(filter, filterId, priority, deviceTags, clientPid);
-    EXPECT_EQ(ret, RET_OK);
-    flag = event->HandleKeyEventFilter(keyEvent);
-    EXPECT_FALSE(flag);
+  int32_t filterId = 1;
+  int32_t priority = 10;
+  uint32_t deviceTags = 0;
+  int32_t clientPid = 0;
+  int32_t ret = event->AddInputEventFilter(filter, filterId, priority,
+                                           deviceTags, clientPid);
+  EXPECT_EQ(ret, RET_OK);
+  flag = event->HandleKeyEventFilter(keyEvent);
+  EXPECT_FALSE(flag);
 
-    KeyEvent::KeyItem item;
-    item.SetKeyCode(KeyEvent::KEYCODE_UNKNOWN);
-    keyEvent->AddKeyItem(item);
-    
-    flag = event->HandleKeyEventFilter(keyEvent);
-    EXPECT_FALSE(flag);
+  KeyEvent::KeyItem item;
+  item.SetKeyCode(KeyEvent::KEYCODE_UNKNOWN);
+  keyEvent->AddKeyItem(item);
+
+  flag = event->HandleKeyEventFilter(keyEvent);
+  EXPECT_FALSE(flag);
 }
 
 /**
@@ -180,35 +182,36 @@ HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_HandleKeyEventFilter_001
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_HandlePointerEventFilter_001, TestSize.Level1)
-{
-    auto event = std::make_shared<EventFilterHandler>();
-    EXPECT_NE(event, nullptr);
-    sptr<IEventFilter> filter = new (std::nothrow) MyEventFilter();
-    EXPECT_NE(filter, nullptr);
-    std::shared_ptr<PointerEvent> pointerEvent = PointerEvent::Create();
-    EXPECT_NE(pointerEvent, nullptr);
-    bool flag = event->HandlePointerEventFilter(pointerEvent);
-    EXPECT_FALSE(flag);
+HWTEST_F(EventFilterHandlerTest,
+         EventFilterHandlerTest_HandlePointerEventFilter_001, TestSize.Level1) {
+  auto event = std::make_shared<EventFilterHandler>();
+  EXPECT_NE(event, nullptr);
+  sptr<IEventFilter> filter = new (std::nothrow) MyEventFilter();
+  EXPECT_NE(filter, nullptr);
+  std::shared_ptr<PointerEvent> pointerEvent = PointerEvent::Create();
+  EXPECT_NE(pointerEvent, nullptr);
+  bool flag = event->HandlePointerEventFilter(pointerEvent);
+  EXPECT_FALSE(flag);
 
-    int32_t filterId = 1;
-    int32_t priority = 10;
-    uint32_t deviceTags = 0;
-    int32_t clientPid = 0;
-    int32_t ret = event->AddInputEventFilter(filter, filterId, priority, deviceTags, clientPid);
-    EXPECT_EQ(ret, RET_OK);
+  int32_t filterId = 1;
+  int32_t priority = 10;
+  uint32_t deviceTags = 0;
+  int32_t clientPid = 0;
+  int32_t ret = event->AddInputEventFilter(filter, filterId, priority,
+                                           deviceTags, clientPid);
+  EXPECT_EQ(ret, RET_OK);
 
-    flag = event->HandlePointerEventFilter(pointerEvent);
-    EXPECT_FALSE(flag);
+  flag = event->HandlePointerEventFilter(pointerEvent);
+  EXPECT_FALSE(flag);
 
-    PointerEvent::PointerItem item;
-    item.SetPointerId(1);
-    item.SetDisplayX(1);
-    item.SetDisplayY(1);
-    pointerEvent->AddPointerItem(item);
-    
-    flag = event->HandlePointerEventFilter(pointerEvent);
-    EXPECT_FALSE(flag);
+  PointerEvent::PointerItem item;
+  item.SetPointerId(1);
+  item.SetDisplayX(1);
+  item.SetDisplayY(1);
+  pointerEvent->AddPointerItem(item);
+
+  flag = event->HandlePointerEventFilter(pointerEvent);
+  EXPECT_FALSE(flag);
 }
 } // namespace MMI
 } // namespace OHOS

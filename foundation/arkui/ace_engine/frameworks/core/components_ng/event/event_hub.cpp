@@ -26,7 +26,7 @@ void EventHub::AttachHost(const WeakPtr<FrameNode>& host)
     host_ = host;
 }
 
-void EventHub::OnAttachContext(PipelineContext *context)
+void EventHub::OnAttachContext(PipelineContext* context)
 {
     auto host = host_.Upgrade();
     CHECK_NULL_VOID(host);
@@ -39,7 +39,7 @@ void EventHub::OnAttachContext(PipelineContext *context)
     }
 }
 
-void EventHub::OnDetachContext(PipelineContext *context)
+void EventHub::OnDetachContext(PipelineContext* context)
 {
     auto host = host_.Upgrade();
     CHECK_NULL_VOID(host);
@@ -121,7 +121,8 @@ void EventHub::PostEnabledTask()
             auto eventHub = weak.Upgrade();
             CHECK_NULL_VOID(eventHub);
             eventHub->UpdateCurrentUIState(UI_STATE_DISABLED);
-        }, TaskExecutor::TaskType::UI, "ArkUIUpdateCurrentUIState");
+        },
+        TaskExecutor::TaskType::UI, "ArkUIUpdateCurrentUIState");
 }
 
 void EventHub::MarkModifyDone()
@@ -175,8 +176,8 @@ void EventHub::SetCustomerOnDragFunc(DragFuncType dragFuncType, OnNewDragFunc&& 
     customerOnDragEnd_ = std::move(onDragEnd);
 }
 
-void EventHub::FireCustomerOnDragFunc(DragFuncType dragFuncType, const RefPtr<OHOS::Ace::DragEvent>& info,
-    const std::string& extraParams)
+void EventHub::FireCustomerOnDragFunc(
+    DragFuncType dragFuncType, const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)
 {
     switch (dragFuncType) {
         case DragFuncType::DRAG_ENTER: {
@@ -270,10 +271,8 @@ void EventHub::FireOnDrop(const RefPtr<OHOS::Ace::DragEvent>& info, const std::s
 
 bool EventHub::IsFireOnDrop(const RefPtr<OHOS::Ace::DragEvent>& info)
 {
-    return !HasCustomerOnDrop()
-        || info->GetResult() == DragRet::DRAG_DEFAULT
-        || info->GetResult() == DragRet::ENABLE_DROP
-        || info->GetResult() == DragRet::DISABLE_DROP;
+    return !HasCustomerOnDrop() || info->GetResult() == DragRet::DRAG_DEFAULT ||
+           info->GetResult() == DragRet::ENABLE_DROP || info->GetResult() == DragRet::DISABLE_DROP;
 }
 
 void EventHub::HandleInternalOnDrop(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)

@@ -16,9 +16,9 @@
 #ifndef ABS_IMAGE_ENCODER_H
 #define ABS_IMAGE_ENCODER_H
 
-#include "pixel_map.h"
 #include "image_plugin_type.h"
 #include "output_data_stream.h"
+#include "pixel_map.h"
 #include "plugin_service.h"
 
 namespace OHOS {
@@ -26,26 +26,27 @@ namespace ImagePlugin {
 using namespace Media;
 
 struct PlEncodeOptions {
-    std::string format;
-    uint8_t quality = 100;
-    uint32_t numberHint = 1;
-    EncodeDynamicRange desiredDynamicRange = EncodeDynamicRange::AUTO;
-    uint16_t loop = 0;
-    std::vector<uint16_t> delayTimes;
-    std::vector<uint8_t> disposalTypes;
-    bool needsPackProperties = false;
+  std::string format;
+  uint8_t quality = 100;
+  uint32_t numberHint = 1;
+  EncodeDynamicRange desiredDynamicRange = EncodeDynamicRange::AUTO;
+  uint16_t loop = 0;
+  std::vector<uint16_t> delayTimes;
+  std::vector<uint8_t> disposalTypes;
+  bool needsPackProperties = false;
 };
 
 class AbsImageEncoder {
 public:
-    AbsImageEncoder() = default;
-    virtual ~AbsImageEncoder() = default;
-    virtual uint32_t StartEncode(OutputDataStream &outputStream, PlEncodeOptions &option) = 0;
-    virtual uint32_t AddImage(Media::PixelMap &pixelMap) = 0;
-    virtual uint32_t FinalizeEncode() = 0;
+  AbsImageEncoder() = default;
+  virtual ~AbsImageEncoder() = default;
+  virtual uint32_t StartEncode(OutputDataStream &outputStream,
+                               PlEncodeOptions &option) = 0;
+  virtual uint32_t AddImage(Media::PixelMap &pixelMap) = 0;
+  virtual uint32_t FinalizeEncode() = 0;
 
-    // define multiple subservices for this interface
-    static constexpr uint16_t SERVICE_DEFAULT = 0;
+  // define multiple subservices for this interface
+  static constexpr uint16_t SERVICE_DEFAULT = 0;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

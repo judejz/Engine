@@ -14,19 +14,20 @@
  */
 
 #include "gtest/gtest.h"
+#include "mock/mock_hdi_device.h"
+#include "rs_test_util.h"
+
 #include "pipeline/rs_hardware_thread.h"
 #include "pipeline/rs_uni_render_composer_adapter.h"
-#include "rs_test_util.h"
 #include "pipeline/rs_uni_render_engine.h"
-#include "mock/mock_hdi_device.h"
 
 using namespace testing;
 using namespace testing::ext;
 
 namespace {
-    const int DEFAULT_WIDTH = 2160;
-    const int DEFAULT_HEIGHT = 1080;
-};
+const int DEFAULT_WIDTH = 2160;
+const int DEFAULT_HEIGHT = 1080;
+}; // namespace
 
 namespace OHOS::Rosen {
 class RSHardwareThreadTest : public testing::Test {
@@ -36,9 +37,9 @@ public:
     void SetUp() override;
     void TearDown() override;
     void CreateComposerAdapterWithScreenInfo(uint32_t width = 2560, uint32_t height = 1080,
-        ScreenColorGamut colorGamut = ScreenColorGamut::COLOR_GAMUT_SRGB,
-        ScreenState state = ScreenState::UNKNOWN,
+        ScreenColorGamut colorGamut = ScreenColorGamut::COLOR_GAMUT_SRGB, ScreenState state = ScreenState::UNKNOWN,
         ScreenRotation rotation = ScreenRotation::ROTATION_0);
+
 public:
     std::unique_ptr<RSComposerAdapter> composerAdapter_;
     sptr<OHOS::Rosen::RSScreenManager> screenManager_;
@@ -89,8 +90,8 @@ void RSHardwareThreadTest::SetUp()
         std::make_unique<impl::RSScreen>(screenId_, true, HdiOutput::CreateHdiOutput(screenId_), nullptr);
     screenId_ = rsScreen->Id();
     screenManager_->MockHdiScreenConnected(rsScreen);
-    CreateComposerAdapterWithScreenInfo(DEFAULT_WIDTH, DEFAULT_HEIGHT,
-        ScreenColorGamut::COLOR_GAMUT_SRGB, ScreenState::UNKNOWN, ScreenRotation::ROTATION_0);
+    CreateComposerAdapterWithScreenInfo(DEFAULT_WIDTH, DEFAULT_HEIGHT, ScreenColorGamut::COLOR_GAMUT_SRGB,
+        ScreenState::UNKNOWN, ScreenRotation::ROTATION_0);
     auto mainThread = RSMainThread::Instance();
     if (mainThread->rsVSyncDistributor_ == nullptr) {
         auto vsyncGenerator = CreateVSyncGenerator();
@@ -100,8 +101,8 @@ void RSHardwareThreadTest::SetUp()
     }
 }
 
-void RSHardwareThreadTest::CreateComposerAdapterWithScreenInfo(uint32_t width, uint32_t height,
-    ScreenColorGamut colorGamut, ScreenState state, ScreenRotation rotation)
+void RSHardwareThreadTest::CreateComposerAdapterWithScreenInfo(
+    uint32_t width, uint32_t height, ScreenColorGamut colorGamut, ScreenState state, ScreenRotation rotation)
 {
     auto info = screenManager_->QueryScreenInfo(screenId_);
     info.width = width;
@@ -173,7 +174,7 @@ HWTEST_F(RSHardwareThreadTest, Start003, TestSize.Level1)
     auto surfaceNode1 = RSTestUtil::CreateSurfaceNodeWithBuffer();
     auto surfaceNode2 = RSTestUtil::CreateSurfaceNodeWithBuffer();
     auto surfaceNode3 = RSTestUtil::CreateSurfaceNodeWithBuffer();
-    RectI dstRect{0, 0, 400, 600};
+    RectI dstRect { 0, 0, 400, 600 };
     surfaceNode1->SetSrcRect(dstRect);
     surfaceNode1->SetDstRect(dstRect);
     surfaceNode2->SetSrcRect(dstRect);

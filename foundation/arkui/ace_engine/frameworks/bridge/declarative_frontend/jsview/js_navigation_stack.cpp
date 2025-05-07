@@ -35,7 +35,7 @@ constexpr uint32_t MAX_PARSE_LENGTH = 1024;
 constexpr uint32_t MAX_PARSE_PROPERTY_SIZE = 15;
 constexpr char JS_NAV_PATH_STACK_GETNATIVESTACK_FUNC[] = "getNativeStack";
 constexpr char JS_NAV_PATH_STACK_SETPARENT_FUNC[] = "setParent";
-}
+} // namespace
 
 std::string JSRouteInfo::GetName()
 {
@@ -80,8 +80,8 @@ void JSNavigationStack::SetDataSourceObj(const JSRef<JSObject>& dataSourceObj)
     UpdateCheckNavDestinationExistsFunc(dataSourceObj_, checkNavDestinationExistsFunc);
 }
 
-void JSNavigationStack::UpdateCheckNavDestinationExistsFunc(JSRef<JSObject> obj,
-    std::function<int32_t(JSRef<JSObject>)> checkFunc)
+void JSNavigationStack::UpdateCheckNavDestinationExistsFunc(
+    JSRef<JSObject> obj, std::function<int32_t(JSRef<JSObject>)> checkFunc)
 {
     if (obj->IsEmpty()) {
         return;
@@ -182,11 +182,11 @@ void JSNavigationStack::Push(const std::string& name, int32_t index)
     JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(executionContext_);
     auto getParamByIndexFunc = dataSourceObj_->GetProperty("getParamByIndex");
     if (!getParamByIndexFunc->IsFunction()) {
-        return ;
+        return;
     }
     auto pushNameFunc = dataSourceObj_->GetProperty("pushName");
     if (!pushNameFunc->IsFunction()) {
-        return ;
+        return;
     }
     auto getFunc = JSRef<JSFunc>::Cast(getParamByIndexFunc);
     auto param = JSRef<JSVal>::Cast(getFunc->Call(dataSourceObj_));
@@ -378,8 +378,8 @@ RefPtr<NG::UINode> JSNavigationStack::CreateNodeByIndex(int32_t index, const Wea
     return node;
 }
 
-RefPtr<NG::UINode> JSNavigationStack::CreateNodeByRouteInfo(const RefPtr<NG::RouteInfo>& routeInfo,
-    const WeakPtr<NG::UINode>& customNode)
+RefPtr<NG::UINode> JSNavigationStack::CreateNodeByRouteInfo(
+    const RefPtr<NG::RouteInfo>& routeInfo, const WeakPtr<NG::UINode>& customNode)
 {
     JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(executionContext_, nullptr);
     auto jsRouteInfo = AceType::DynamicCast<JSRouteInfo>(routeInfo);
@@ -511,8 +511,8 @@ bool JSNavigationStack::GetNavDestinationNodeInUINode(
         }
         auto children = node->GetChildren();
         if (children.size() != 1) {
-            TAG_LOGI(AceLogTag::ACE_NAVIGATION,
-                "router map is invalid, child size is not one: %{public}zu", children.size());
+            TAG_LOGI(AceLogTag::ACE_NAVIGATION, "router map is invalid, child size is not one: %{public}zu",
+                children.size());
         }
         node = children.front();
     }
@@ -582,7 +582,7 @@ std::string JSNavigationStack::ConvertParamToString(const JSRef<JSVal>& param, b
     } else if (param->IsNumber()) {
         double ret = param->ToNumber<double>();
         std::ostringstream oss;
-        oss<< ret;
+        oss << ret;
         return oss.str();
     } else if (param->IsString()) {
         std::string ret = param->ToString();
@@ -672,7 +672,6 @@ void JSNavigationStack::UpdateAnimatedValue(bool animated)
     animatedFunc->Call(dataSourceObj_, 1, params);
 }
 
-
 bool JSNavigationStack::GetDisableAnimation() const
 {
     if (dataSourceObj_->IsEmpty()) {
@@ -758,18 +757,18 @@ void JSNavigationStack::RemoveInvalidPage(const JSRef<JSObject>& info)
     }
 }
 
-void JSNavigationStack::SaveNodeToPreBuildList(const std::string& name, const JSRef<JSVal>& param,
-    RefPtr<NG::UINode>& node)
+void JSNavigationStack::SaveNodeToPreBuildList(
+    const std::string& name, const JSRef<JSVal>& param, RefPtr<NG::UINode>& node)
 {
     preBuildNodeList_.emplace_back(name, param, node, GetSize() - 1);
 }
 
-bool JSNavigationStack::GetNodeFromPreBuildList(int32_t index, const std::string& name,
-    const JSRef<JSVal>& param, RefPtr<NG::UINode>& node)
+bool JSNavigationStack::GetNodeFromPreBuildList(
+    int32_t index, const std::string& name, const JSRef<JSVal>& param, RefPtr<NG::UINode>& node)
 {
     auto isJsObjEqual = [](const JSRef<JSVal>& objLeft, const JSRef<JSVal>& objRight) {
         return (objLeft->IsEmpty() && objRight->IsEmpty()) ||
-            (objLeft->GetLocalHandle()->IsStrictEquals(objLeft->GetEcmaVM(), objRight->GetLocalHandle()));
+               (objLeft->GetLocalHandle()->IsStrictEquals(objLeft->GetEcmaVM(), objRight->GetLocalHandle()));
     };
     for (auto it = preBuildNodeList_.begin(); it != preBuildNodeList_.end(); ++it) {
         if (it->name == name && isJsObjEqual(it->param, param) && it->index == index) {
@@ -799,8 +798,7 @@ int32_t JSNavigationStack::CheckNavDestinationExists(const JSRef<JSObject>& navP
     auto navigationPattern = AceType::DynamicCast<NG::NavigationPattern>(navigationNode->GetPattern());
     CHECK_NULL_RETURN(navigationPattern, ERROR_CODE_INTERNAL_ERROR);
     RefPtr<NG::NavDestinationGroupNode> desNode;
-    int32_t errorCode = LoadDestination(name, param, navigationPattern->GetParentCustomNode(),
-        node, desNode);
+    int32_t errorCode = LoadDestination(name, param, navigationPattern->GetParentCustomNode(), node, desNode);
     if (errorCode != ERROR_CODE_NO_ERROR) {
         return errorCode;
     }
@@ -929,8 +927,7 @@ bool JSNavigationStack::LoadDestinationByBuilder(const std::string& name, const 
 }
 
 int32_t JSNavigationStack::LoadDestination(const std::string& name, const JSRef<JSVal>& param,
-    const WeakPtr<NG::UINode>& customNode, RefPtr<NG::UINode>& node,
-    RefPtr<NG::NavDestinationGroupNode>& desNode)
+    const WeakPtr<NG::UINode>& customNode, RefPtr<NG::UINode>& node, RefPtr<NG::NavDestinationGroupNode>& desNode)
 {
     NG::ScopedViewStackProcessor scopedViewStackProcessor;
     // execute navdestination attribute builder
@@ -946,7 +943,7 @@ int32_t JSNavigationStack::LoadDestination(const std::string& name, const JSRef<
         if (res != 0) {
             TAG_LOGE(AceLogTag::ACE_NAVIGATION, "load page failed: %{public}s", name.c_str());
             return navDestBuilderFunc_->IsEmpty() ? ERROR_CODE_BUILDER_FUNCTION_NOT_REGISTERED
-                : ERROR_CODE_DESTINATION_NOT_FOUND;
+                                                  : ERROR_CODE_DESTINATION_NOT_FOUND;
         }
     }
     auto parentCustomNode = AceType::DynamicCast<NG::CustomNode>(customNode.Upgrade());
@@ -1076,8 +1073,8 @@ void JSNavigationStack::RecoveryNavigationStack()
     JSRef<JSArray> pathArray = JSRef<JSArray>::New();
     for (int32_t index = 0; index < static_cast<int32_t>(navPathList_.size()); index++) {
         auto node = navPathList_[index].second;
-        auto navDestinationGroupNode = AceType::DynamicCast<NG::NavDestinationGroupNode>(
-            NG::NavigationGroupNode::GetNavDestinationNode(node));
+        auto navDestinationGroupNode =
+            AceType::DynamicCast<NG::NavDestinationGroupNode>(NG::NavigationGroupNode::GetNavDestinationNode(node));
         if (!navDestinationGroupNode) {
             continue;
         }
@@ -1146,8 +1143,7 @@ JSRef<JSObject> JSNavigationStack::GetJsPathInfo(int32_t index)
     return JSRef<JSObject>::Cast(pathInfo);
 }
 
-JSRef<JSObject> JSNavigationStack::CreatePathInfoWithNecessaryProperty(
-    const RefPtr<NG::NavDestinationContext>& context)
+JSRef<JSObject> JSNavigationStack::CreatePathInfoWithNecessaryProperty(const RefPtr<NG::NavDestinationContext>& context)
 {
     auto pathInfo = JSRef<JSObject>::New();
     CHECK_NULL_RETURN(context, pathInfo);

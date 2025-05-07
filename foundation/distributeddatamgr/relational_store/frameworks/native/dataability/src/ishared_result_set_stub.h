@@ -15,38 +15,44 @@
 
 #ifndef DATAABILITY_I_SHARED_RESULT_SET_STUB_H
 #define DATAABILITY_I_SHARED_RESULT_SET_STUB_H
+#include "iremote_stub.h"
+#include "ishared_result_set.h"
+#include "safe_block_queue.h"
 #include <functional>
 #include <future>
-#include "safe_block_queue.h"
-#include "ishared_result_set.h"
-#include "iremote_stub.h"
 namespace OHOS::NativeRdb {
-using ResultSetCode = OHOS::DistributedRdb::RelationalStore::IResultSetInterfaceCode;
+using ResultSetCode =
+    OHOS::DistributedRdb::RelationalStore::IResultSetInterfaceCode;
 
 class ISharedResultSetStub : public IRemoteStub<ISharedResultSet> {
 public:
-    explicit ISharedResultSetStub(std::shared_ptr<AbsSharedResultSet> resultSet);
-    ~ISharedResultSetStub();
-    static sptr<ISharedResultSet> CreateStub(std::shared_ptr<AbsSharedResultSet> resultSet, MessageParcel &parcel);
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+  explicit ISharedResultSetStub(std::shared_ptr<AbsSharedResultSet> resultSet);
+  ~ISharedResultSetStub();
+  static sptr<ISharedResultSet>
+  CreateStub(std::shared_ptr<AbsSharedResultSet> resultSet,
+             MessageParcel &parcel);
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
 
 protected:
-    std::pair<int, std::vector<std::string>> GetColumnNames() override;
+  std::pair<int, std::vector<std::string>> GetColumnNames() override;
 
-    int HandleGetRowCountRequest(MessageParcel &data, MessageParcel &reply);
-    int HandleGetColumnNamesRequest(MessageParcel &data, MessageParcel &reply);
-    int HandleOnGoRequest(MessageParcel &data, MessageParcel &reply);
-    int HandleCloseRequest(MessageParcel &data, MessageParcel &reply);
+  int HandleGetRowCountRequest(MessageParcel &data, MessageParcel &reply);
+  int HandleGetColumnNamesRequest(MessageParcel &data, MessageParcel &reply);
+  int HandleOnGoRequest(MessageParcel &data, MessageParcel &reply);
+  int HandleCloseRequest(MessageParcel &data, MessageParcel &reply);
 
 private:
-    using Handler = int(ISharedResultSetStub::*)(MessageParcel &request, MessageParcel &reply);
-    std::shared_ptr<AbsSharedResultSet> resultSet_;
-    static constexpr Handler handlers[static_cast<uint32_t>(ResultSetCode::FUNC_BUTT)] {
-        &ISharedResultSetStub::HandleGetRowCountRequest,
-        &ISharedResultSetStub::HandleGetColumnNamesRequest,
-        &ISharedResultSetStub::HandleOnGoRequest,
-        &ISharedResultSetStub::HandleCloseRequest,
-    };
+  using Handler = int (ISharedResultSetStub::*)(MessageParcel &request,
+                                                MessageParcel &reply);
+  std::shared_ptr<AbsSharedResultSet> resultSet_;
+  static constexpr Handler
+      handlers[static_cast<uint32_t>(ResultSetCode::FUNC_BUTT)]{
+          &ISharedResultSetStub::HandleGetRowCountRequest,
+          &ISharedResultSetStub::HandleGetColumnNamesRequest,
+          &ISharedResultSetStub::HandleOnGoRequest,
+          &ISharedResultSetStub::HandleCloseRequest,
+      };
 };
 } // namespace OHOS::NativeRdb
 

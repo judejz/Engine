@@ -13,12 +13,13 @@
  * limitations under the License.
  */
 
+#include "napi_perf_monitor.h"
+
 #include <cstdio>
 #include <functional>
 #include <string>
 
 #include "base/perfmonitor/perf_monitor.h"
-#include "napi_perf_monitor.h"
 
 namespace OHOS::Ace::Napi {
 static constexpr uint32_t LAST_DOWN = 0;
@@ -59,10 +60,10 @@ bool PerfValueType(const napi_env& env, const napi_value& value, const napi_valu
 void GetStringParam(const napi_env& env, const napi_value& value, std::string& dest)
 {
     constexpr int nameMaxSize = 1024;
-    char buf[nameMaxSize] = {0};
+    char buf[nameMaxSize] = { 0 };
     size_t len = 0;
     napi_get_value_string_utf8(env, value, buf, nameMaxSize, &len);
-    dest = std::string {buf};
+    dest = std::string { buf };
 }
 
 bool ParseStringParam(const napi_env& env, const napi_value& value, std::string& dest)
@@ -204,7 +205,6 @@ static napi_value JSRecordInputEventTime(napi_env env, napi_callback_info info)
     return nullptr;
 }
 
-
 /*
  * function for module exports
  */
@@ -248,15 +248,13 @@ static napi_value PerfMonitorInit(napi_env env, napi_value exports)
 /*
  * performanceMonitor module definition
  */
-static napi_module perfmonitor_module = {
-    .nm_version = 1,
+static napi_module perfmonitor_module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = PerfMonitorInit,
     .nm_modname = "arkui.performanceMonitor",
-    .nm_priv = ((void *)0),
-    .reserved = {0}
-};
+    .nm_priv = ((void*)0),
+    .reserved = { 0 } };
 
 /*
  * Module registration
@@ -265,4 +263,4 @@ extern "C" __attribute__((constructor)) void RegisterModule(void)
 {
     napi_module_register(&perfmonitor_module);
 }
-}
+} // namespace OHOS::Ace::Napi

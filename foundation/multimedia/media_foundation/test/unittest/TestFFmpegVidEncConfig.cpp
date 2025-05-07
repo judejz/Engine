@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <string>
-#include "gtest/gtest.h"
 #include "plugin/plugins/ffmpeg_adapter/video_encoder/ffmpeg_vid_enc_config.h"
+#include "gtest/gtest.h"
+#include <string>
 
 namespace OHOS {
 namespace Media {
@@ -23,17 +23,17 @@ namespace Test {
 using namespace OHOS::Media::Plugin;
 using namespace testing::ext;
 
-HWTEST(TestFFmpegVidEncConfig, test_video_encoder_parameter, TestSize.Level1)
-{
-    std::map<Tag, ValueType> meta {};
-    AVCodecContext avCodecContext {};
-    ValueType  value;
-    meta.insert(std::make_pair(Tag::SECTION_VIDEO_UNIVERSAL_START, value));
-    avCodecContext.codec_type = AVMEDIA_TYPE_VIDEO;
-    Ffmpeg::ConfigVideoEncoder((AVCodecContext &) avCodecContext, meta);
-    ValueType val = 3;
-    auto status = Ffmpeg::GetVideoEncoderParameters(avCodecContext, Tag::SECTION_VIDEO_UNIVERSAL_START, val);
-    EXPECT_EQ(Status::ERROR_INVALID_PARAMETER, status);
+HWTEST(TestFFmpegVidEncConfig, test_video_encoder_parameter, TestSize.Level1) {
+  std::map<Tag, ValueType> meta{};
+  AVCodecContext avCodecContext{};
+  ValueType value;
+  meta.insert(std::make_pair(Tag::SECTION_VIDEO_UNIVERSAL_START, value));
+  avCodecContext.codec_type = AVMEDIA_TYPE_VIDEO;
+  Ffmpeg::ConfigVideoEncoder((AVCodecContext &)avCodecContext, meta);
+  ValueType val = 3;
+  auto status = Ffmpeg::GetVideoEncoderParameters(
+      avCodecContext, Tag::SECTION_VIDEO_UNIVERSAL_START, val);
+  EXPECT_EQ(Status::ERROR_INVALID_PARAMETER, status);
 }
 } // namespace Test
 } // namespace Media

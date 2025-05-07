@@ -43,7 +43,8 @@ public:
 
     void Clear() override;
     void HasData(const std::function<void(bool hasData)>& callback) override;
-    void HasDataType(const std::function<void(bool hasData)>& callback, const std::vector<std::string>& mimeTypes) override;
+    void HasDataType(
+        const std::function<void(bool hasData)>& callback, const std::vector<std::string>& mimeTypes) override;
     void RegisterCallbackSetClipboardPixmapData(CallbackSetClipboardPixmapData callback);
     void RegisterCallbackGetClipboardPixmapData(CallbackGetClipboardPixmapData callback);
     void AddPixelMapRecord(const RefPtr<PasteDataMix>& pasteData, const RefPtr<PixelMap>& pixmap) override;

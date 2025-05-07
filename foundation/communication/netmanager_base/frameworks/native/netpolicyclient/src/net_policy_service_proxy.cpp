@@ -15,10 +15,10 @@
 
 #include "net_policy_service_proxy.h"
 
+#include "bundle_mgr_interface.h"
+#include "ipc_skeleton.h"
 #include "net_mgr_log_wrapper.h"
 #include "net_policy_constants.h"
-#include "ipc_skeleton.h"
-#include "bundle_mgr_interface.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -680,8 +680,8 @@ int32_t NetPolicyServiceProxy::CheckPermission()
 
     MessageParcel reply;
     MessageOption option;
-    int ret = remote->SendRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_CHECK_PERMISSION),
-        data, reply, option);
+    int ret =
+        remote->SendRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_CHECK_PERMISSION), data, reply, option);
     if (ret != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, ret code: [%{public}d]", ret);
         return NETMANAGER_ERR_OPERATION_FAILED;
@@ -826,7 +826,7 @@ int32_t NetPolicyServiceProxy::SetNicTrafficAllowed(const std::vector<std::strin
         NETMGR_LOG_E("SetNicTrafficAllowed ifaceNames size return error");
         return ERR_FLATTEN_OBJECT;
     }
-    for (const std::string& iter : ifaceNames) {
+    for (const std::string &iter : ifaceNames) {
         if (!data.WriteString(iter)) {
             NETMGR_LOG_E("SetNicTrafficAllowed write name return error");
             return ERR_FLATTEN_OBJECT;
@@ -841,8 +841,8 @@ int32_t NetPolicyServiceProxy::SetNicTrafficAllowed(const std::vector<std::strin
 
     MessageParcel reply;
     MessageOption option;
-    return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NIC_TRAFFIC_ALLOWED),
-        data, reply, option);
+    return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NIC_TRAFFIC_ALLOWED), data, reply,
+                       option);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -16,25 +16,27 @@
 #ifndef AVSOURCE_INNER_MOCK_H
 #define AVSOURCE_INNER_MOCK_H
 
-#include "avsource_mock.h"
-#include "avformat_inner_mock.h"
 #include "avcodec_common.h"
+#include "avformat_inner_mock.h"
 #include "avsource.h"
+#include "avsource_mock.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVSourceInnerMock : public AVSourceMock {
 public:
-    explicit AVSourceInnerMock(std::shared_ptr<AVSource> source) : source_(source) {}
-    ~AVSourceInnerMock() = default;
+  explicit AVSourceInnerMock(std::shared_ptr<AVSource> source)
+      : source_(source) {}
+  ~AVSourceInnerMock() = default;
 
-    int32_t Destroy() override;
-    std::shared_ptr<FormatMock> GetSourceFormat() override;
-    std::shared_ptr<FormatMock> GetTrackFormat(uint32_t trackIndex) override;
-    std::shared_ptr<FormatMock> GetUserData() override;
-    std::shared_ptr<AVSource> GetAVSource();
+  int32_t Destroy() override;
+  std::shared_ptr<FormatMock> GetSourceFormat() override;
+  std::shared_ptr<FormatMock> GetTrackFormat(uint32_t trackIndex) override;
+  std::shared_ptr<FormatMock> GetUserData() override;
+  std::shared_ptr<AVSource> GetAVSource();
+
 private:
-    std::shared_ptr<AVSource> source_ = nullptr;
+  std::shared_ptr<AVSource> source_ = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

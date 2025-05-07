@@ -21,12 +21,13 @@
 #include "include/core/SkRRect.h"
 #endif
 
+#include "render_service_client/core/ui/rs_node.h"
+
 #include "base/utils/system_properties.h"
 #include "core/components/common/painter/rosen_decoration_painter.h"
 #include "core/components/common/properties/shadow.h"
 #include "core/components/common/properties/shadow_config.h"
 #include "core/pipeline/base/rosen_render_context.h"
-#include "render_service_client/core/ui/rs_node.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -65,8 +66,8 @@ void RosenRenderCircleBlock::SyncGeometryProperties()
     float transRatio = elevationOfDefaultShadowXS / (LIGHT_HEIGHT - elevationOfDefaultShadowXS);
     float spotRatio = LIGHT_HEIGHT / (LIGHT_HEIGHT - elevationOfDefaultShadowXS);
 
-    SkRect spotRect = SkRect::MakeLTRB(rect.left() * spotRatio, rect.top() * spotRatio,
-        rect.right() * spotRatio, rect.bottom() * spotRatio);
+    SkRect spotRect = SkRect::MakeLTRB(
+        rect.left() * spotRatio, rect.top() * spotRatio, rect.right() * spotRatio, rect.bottom() * spotRatio);
     spotRect.offset(-transRatio * LIGHT_POSITION_X, -transRatio * LIGHT_POSITION_Y);
     spotRect.outset(transRatio * LIGHT_RADIUS, transRatio * LIGHT_RADIUS);
 
@@ -92,15 +93,14 @@ void RosenRenderCircleBlock::SyncGeometryProperties()
     }
 #else
     RSRect rect =
-        RSRect(frame.x_ - radius, frame.y_ - radius,
-            diameter + frame.x_ - radius, diameter + frame.y_ - radius);
+        RSRect(frame.x_ - radius, frame.y_ - radius, diameter + frame.x_ - radius, diameter + frame.y_ - radius);
 
     float elevationOfDefaultShadowXS = 4.0f;
     float transRatio = elevationOfDefaultShadowXS / (LIGHT_HEIGHT - elevationOfDefaultShadowXS);
     float spotRatio = LIGHT_HEIGHT / (LIGHT_HEIGHT - elevationOfDefaultShadowXS);
 
-    auto spotRect = RSRect(rect.GetLeft() * spotRatio, rect.GetTop() * spotRatio,
-        rect.GetRight() * spotRatio, rect.GetBottom() * spotRatio);
+    auto spotRect = RSRect(rect.GetLeft() * spotRatio, rect.GetTop() * spotRatio, rect.GetRight() * spotRatio,
+        rect.GetBottom() * spotRatio);
     spotRect.Offset(-transRatio * LIGHT_POSITION_X, -transRatio * LIGHT_POSITION_Y);
     spotRect.SetLeft(spotRect.GetLeft() - transRatio * LIGHT_RADIUS);
     spotRect.SetTop(spotRect.GetTop() - transRatio * LIGHT_RADIUS);
@@ -223,16 +223,16 @@ void RosenRenderCircleBlock::Paint(RenderContext& context, const Offset& offset)
         canvas->DrawCircle(RSPoint(offset.GetX(), offset.GetY()), radius + RADIUS_PADDING);
         canvas->DetachPen();
         RSBrush brush;
-        brush.SetColor(RSColor::ColorQuadSetARGB(GetBlockColor().GetAlpha(),
-            GetBlockColor().GetRed(), GetBlockColor().GetGreen(), GetBlockColor().GetBlue()));
+        brush.SetColor(RSColor::ColorQuadSetARGB(GetBlockColor().GetAlpha(), GetBlockColor().GetRed(),
+            GetBlockColor().GetGreen(), GetBlockColor().GetBlue()));
         brush.SetAntiAlias(true);
         canvas->AttachBrush(brush);
         canvas->DrawCircle(RSPoint(offset.GetX(), offset.GetY()), radius);
         canvas->DetachBrush();
     } else {
         RSBrush brush;
-        brush.SetColor(RSColor::ColorQuadSetARGB(GetBlockColor().GetAlpha(),
-            GetBlockColor().GetRed(), GetBlockColor().GetGreen(), GetBlockColor().GetBlue()));
+        brush.SetColor(RSColor::ColorQuadSetARGB(GetBlockColor().GetAlpha(), GetBlockColor().GetRed(),
+            GetBlockColor().GetGreen(), GetBlockColor().GetBlue()));
         brush.SetAntiAlias(true);
         canvas->AttachBrush(brush);
         canvas->DrawCircle(RSPoint(offset.GetX(), offset.GetY()), radius);
@@ -260,9 +260,8 @@ void RosenRenderCircleBlock::PaintShadow(RenderContext& context, const Offset& o
     RosenDecorationPainter::PaintShadow(SkPath().addRRect(SkRRect::MakeRectXY(rect, radius, radius)),
         ShadowConfig::DefaultShadowXS, static_cast<RosenRenderContext*>(&context)->GetCanvas());
 #else
-    RSRect rect =
-        RSRect(offset.GetX() - radius, offset.GetY() - radius,
-            diameter + offset.GetX() - radius, diameter + offset.GetY() - radius);
+    RSRect rect = RSRect(offset.GetX() - radius, offset.GetY() - radius, diameter + offset.GetX() - radius,
+        diameter + offset.GetY() - radius);
     RSRecordingPath path;
     path.AddRoundRect(rect, radius, radius);
     RosenDecorationPainter::PaintShadow(

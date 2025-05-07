@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace AppExecFwk {
-void AbilityLifecycleExecutor::DispatchLifecycleState(const AbilityLifecycleExecutor::LifecycleState &state)
+void AbilityLifecycleExecutor::DispatchLifecycleState(const AbilityLifecycleExecutor::LifecycleState& state)
 {
     state_ = state;
 }
@@ -26,5 +26,5 @@ int AbilityLifecycleExecutor::GetState() const
 {
     return state_;
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

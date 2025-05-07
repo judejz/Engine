@@ -24,11 +24,10 @@ class CalendarControllerModel {
 public:
     static CalendarControllerModel* GetInstance();
     virtual ~CalendarControllerModel() = default;
-    
+
     virtual RefPtr<AceType> GetController() = 0;
     virtual void BackToToday(RefPtr<AceType>& controller) = 0;
-    virtual void GoTo(const int32_t& year, const int32_t& month,
-        const int32_t& day, RefPtr<AceType>& controller) = 0;
+    virtual void GoTo(const int32_t& year, const int32_t& month, const int32_t& day, RefPtr<AceType>& controller) = 0;
 
 private:
     static std::unique_ptr<CalendarControllerModel> instance_;

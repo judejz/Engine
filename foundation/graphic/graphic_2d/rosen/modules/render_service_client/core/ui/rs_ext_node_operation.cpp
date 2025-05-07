@@ -28,8 +28,8 @@ bool RSExtNodeOperation::CheckNeedToProcess(std::string xcomponentId)
     return false;
 }
 
-void RSExtNodeOperation::ProcessRSExtNode(std::string xcomponentId,
-    uint64_t nodeId, float x, float y, std::shared_ptr<RSSurfaceNode> surfaceNode)
+void RSExtNodeOperation::ProcessRSExtNode(
+    std::string xcomponentId, uint64_t nodeId, float x, float y, std::shared_ptr<RSSurfaceNode> surfaceNode)
 {
     (void)xcomponentId;
     (void)nodeId;
@@ -37,5 +37,5 @@ void RSExtNodeOperation::ProcessRSExtNode(std::string xcomponentId,
     (void)y;
     (void)surfaceNode;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

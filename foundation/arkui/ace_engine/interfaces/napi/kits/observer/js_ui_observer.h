@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_INTERFACES_JS_OBSERVER_H
 #define FOUNDATION_ACE_INTERFACES_JS_OBSERVER_H
 
-#include <string>
 #include <map>
+#include <string>
 
 #include "napi/native_api.h"
 #include "napi/native_common.h"
@@ -31,6 +31,7 @@ public:
     static ObserverProcess& GetInstance();
     napi_value ProcessRegister(napi_env env, napi_callback_info info);
     napi_value ProcessUnRegister(napi_env env, napi_callback_info info);
+
 private:
     napi_value ProcessNavigationRegister(napi_env env, napi_callback_info info);
     napi_value ProcessNavigationUnRegister(napi_env env, napi_callback_info info);

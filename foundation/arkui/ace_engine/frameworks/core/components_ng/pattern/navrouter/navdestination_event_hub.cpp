@@ -60,9 +60,9 @@ void NavDestinationEventHub::FireAutoSave()
 void NavDestinationEventHub::FireOnShownEvent(const std::string& name, const std::string& param)
 {
     TAG_LOGI(AceLogTag::ACE_NAVIGATION, "%{public}s lifecycle change to onShown state.", name_.c_str());
-    state_= NavDestinationState::ON_SHOWN;
-    UIObserverHandler::GetInstance().NotifyNavigationStateChange(GetNavDestinationPattern(),
-        NavDestinationState::ON_SHOWN);
+    state_ = NavDestinationState::ON_SHOWN;
+    UIObserverHandler::GetInstance().NotifyNavigationStateChange(
+        GetNavDestinationPattern(), NavDestinationState::ON_SHOWN);
     if (onShownEvent_) {
         auto onShownEvent = onShownEvent_;
         onShownEvent();
@@ -87,8 +87,8 @@ void NavDestinationEventHub::FireOnHiddenEvent(const std::string& name)
 {
     TAG_LOGI(AceLogTag::ACE_NAVIGATION, "%{public}s lifecycle chang to onHidden state.", name_.c_str());
     state_ = NavDestinationState::ON_HIDDEN;
-    UIObserverHandler::GetInstance().NotifyNavigationStateChange(GetNavDestinationPattern(),
-        NavDestinationState::ON_HIDDEN);
+    UIObserverHandler::GetInstance().NotifyNavigationStateChange(
+        GetNavDestinationPattern(), NavDestinationState::ON_HIDDEN);
     if (onHiddenEvent_) {
         onHiddenEvent_();
     }
@@ -120,8 +120,8 @@ void NavDestinationEventHub::FireOnAppear()
             auto eventHub = weakEventHub.Upgrade();
             CHECK_NULL_VOID(eventHub);
             eventHub->state_ = NavDestinationState::ON_APPEAR;
-            UIObserverHandler::GetInstance().NotifyNavigationStateChange(eventHub->GetNavDestinationPattern(),
-                NavDestinationState::ON_APPEAR);
+            UIObserverHandler::GetInstance().NotifyNavigationStateChange(
+                eventHub->GetNavDestinationPattern(), NavDestinationState::ON_APPEAR);
             if (eventHub->onAppear_) {
                 auto onAppear = eventHub->onAppear_;
                 onAppear();
@@ -140,8 +140,8 @@ void NavDestinationEventHub::FireOnWillAppear()
 {
     TAG_LOGI(AceLogTag::ACE_NAVIGATION, "%{public}s lifecycle change to onWillAppear state.", name_.c_str());
     state_ = NavDestinationState::ON_WILL_APPEAR;
-    UIObserverHandler::GetInstance().NotifyNavigationStateChange(GetNavDestinationPattern(),
-        NavDestinationState::ON_WILL_APPEAR);
+    UIObserverHandler::GetInstance().NotifyNavigationStateChange(
+        GetNavDestinationPattern(), NavDestinationState::ON_WILL_APPEAR);
     if (onWillAppear_) {
         onWillAppear_();
     }
@@ -151,8 +151,8 @@ void NavDestinationEventHub::FireOnWillShow()
 {
     TAG_LOGI(AceLogTag::ACE_NAVIGATION, "%{public}s lifecycle change to onWillShow state.", name_.c_str());
     state_ = NavDestinationState::ON_WILL_SHOW;
-    UIObserverHandler::GetInstance().NotifyNavigationStateChange(GetNavDestinationPattern(),
-        NavDestinationState::ON_WILL_SHOW);
+    UIObserverHandler::GetInstance().NotifyNavigationStateChange(
+        GetNavDestinationPattern(), NavDestinationState::ON_WILL_SHOW);
     if (onWillShow_) {
         onWillShow_();
     }
@@ -162,8 +162,8 @@ void NavDestinationEventHub::FireOnWillHide()
 {
     TAG_LOGI(AceLogTag::ACE_NAVIGATION, "%{public}s lifecycle change to onWillHide state.", name_.c_str());
     state_ = NavDestinationState::ON_WILL_HIDE;
-    UIObserverHandler::GetInstance().NotifyNavigationStateChange(GetNavDestinationPattern(),
-        NavDestinationState::ON_WILL_HIDE);
+    UIObserverHandler::GetInstance().NotifyNavigationStateChange(
+        GetNavDestinationPattern(), NavDestinationState::ON_WILL_HIDE);
     if (onWillHide_) {
         onWillHide_();
     }
@@ -175,8 +175,8 @@ void NavDestinationEventHub::FireOnWillDisAppear()
 {
     TAG_LOGI(AceLogTag::ACE_NAVIGATION, "%{public}s lifecycle change to onWillDisappear state.", name_.c_str());
     state_ = NavDestinationState::ON_WILL_DISAPPEAR;
-    UIObserverHandler::GetInstance().NotifyNavigationStateChange(GetNavDestinationPattern(),
-        NavDestinationState::ON_WILL_DISAPPEAR);
+    UIObserverHandler::GetInstance().NotifyNavigationStateChange(
+        GetNavDestinationPattern(), NavDestinationState::ON_WILL_DISAPPEAR);
     if (onWillDisAppear_) {
         onWillDisAppear_();
     }
@@ -190,4 +190,4 @@ bool NavDestinationEventHub::FireOnBackPressedEvent()
     }
     return false;
 }
-}
+} // namespace OHOS::Ace::NG

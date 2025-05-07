@@ -16,31 +16,31 @@
 #ifndef PIXEL_MAP_NAPI_TEST_H
 #define PIXEL_MAP_NAPI_TEST_H
 
-#include "pixel_map.h"
-#include "image_type.h"
 #include "image_source.h"
+#include "image_type.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
+#include "pixel_map.h"
 
 namespace OHOS {
 namespace Media {
 class MyPixelMap {
 public:
-    MyPixelMap();
-    ~MyPixelMap();
+  MyPixelMap();
+  ~MyPixelMap();
 
-    static napi_value Init(napi_env env, napi_value exports);
+  static napi_value Init(napi_env env, napi_value exports);
 
-    static napi_value TestGetImageInfo(napi_env env, napi_callback_info info);
-    static napi_value TestAccessPixels(napi_env env, napi_callback_info info);
-    static napi_value TestUnAccessPixels(napi_env env, napi_callback_info info);
+  static napi_value TestGetImageInfo(napi_env env, napi_callback_info info);
+  static napi_value TestAccessPixels(napi_env env, napi_callback_info info);
+  static napi_value TestUnAccessPixels(napi_env env, napi_callback_info info);
 
 private:
-    static napi_value Constructor(napi_env env, napi_callback_info info);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
 
-    static napi_ref sConstructor_;
+  static napi_ref sConstructor_;
 
-    napi_env env_ = nullptr;
+  napi_env env_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

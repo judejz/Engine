@@ -18,13 +18,13 @@
 
 #include <gtest/gtest.h>
 
-#include "key_option.h"
-#include "key_subscriber_handler.h"
 #include "common_event_data.h"
 #include "common_event_manager.h"
 #include "common_event_support.h"
 #include "device_event_monitor.h"
 #include "key_event.h"
+#include "key_option.h"
+#include "key_subscriber_handler.h"
 #include "mmi_log.h"
 #include "switch_subscriber_handler.h"
 #include "uds_server.h"
@@ -41,8 +41,8 @@ using namespace testing::ext;
 
 class KeySubscriberHandlerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 /**
@@ -51,25 +51,25 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, InputWindowsManagerTest_UnsubscribeKeyEvent_001, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
-    auto keyEvent = KeyEvent::Create();
-    keySubscriberHandler.HandleKeyEvent(keyEvent);
-    auto pointerEvent = PointerEvent::Create();
-    keySubscriberHandler.HandlePointerEvent(pointerEvent);
-    keySubscriberHandler.HandleTouchEvent(pointerEvent);
-    keySubscriberHandler.RemoveSubscriberKeyUpTimer(1);
-    std::vector<std::string> args = {};
-    keySubscriberHandler.Dump(1, args);
+HWTEST_F(KeySubscriberHandlerTest,
+         InputWindowsManagerTest_UnsubscribeKeyEvent_001, TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
+  auto keyEvent = KeyEvent::Create();
+  keySubscriberHandler.HandleKeyEvent(keyEvent);
+  auto pointerEvent = PointerEvent::Create();
+  keySubscriberHandler.HandlePointerEvent(pointerEvent);
+  keySubscriberHandler.HandleTouchEvent(pointerEvent);
+  keySubscriberHandler.RemoveSubscriberKeyUpTimer(1);
+  std::vector<std::string> args = {};
+  keySubscriberHandler.Dump(1, args);
 
-    UDSServer udsServer;
-    SessionPtr sess = udsServer.GetSessionByPid(1);
-    std::shared_ptr<KeyOption> keyOption = nullptr;
-    ASSERT_EQ(keySubscriberHandler.SubscribeKeyEvent(sess, -1, keyOption), -1);
-    SessionPtr sessPtr = nullptr;
-    ASSERT_NE(keySubscriberHandler.UnsubscribeKeyEvent(sessPtr, -1), 0);
-    ASSERT_NE(keySubscriberHandler.UnsubscribeKeyEvent(sess, 1), 0);
+  UDSServer udsServer;
+  SessionPtr sess = udsServer.GetSessionByPid(1);
+  std::shared_ptr<KeyOption> keyOption = nullptr;
+  ASSERT_EQ(keySubscriberHandler.SubscribeKeyEvent(sess, -1, keyOption), -1);
+  SessionPtr sessPtr = nullptr;
+  ASSERT_NE(keySubscriberHandler.UnsubscribeKeyEvent(sessPtr, -1), 0);
+  ASSERT_NE(keySubscriberHandler.UnsubscribeKeyEvent(sess, 1), 0);
 }
 
 /**
@@ -78,18 +78,18 @@ HWTEST_F(KeySubscriberHandlerTest, InputWindowsManagerTest_UnsubscribeKeyEvent_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEnableCombineKey_001, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
-    keySubscriberHandler.EnableCombineKey(false);
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    CHKPV(keyEvent);
-    KeyEvent::KeyItem item;
-    item.SetKeyCode(KeyEvent::KEYCODE_POWER);
-    keyEvent->AddKeyItem(item);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
-    keySubscriberHandler.HandleKeyEvent(keyEvent);
-    ASSERT_EQ(keySubscriberHandler.EnableCombineKey(true), RET_OK);
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_IsEnableCombineKey_001, TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
+  keySubscriberHandler.EnableCombineKey(false);
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  CHKPV(keyEvent);
+  KeyEvent::KeyItem item;
+  item.SetKeyCode(KeyEvent::KEYCODE_POWER);
+  keyEvent->AddKeyItem(item);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
+  keySubscriberHandler.HandleKeyEvent(keyEvent);
+  ASSERT_EQ(keySubscriberHandler.EnableCombineKey(true), RET_OK);
 }
 
 /**
@@ -98,20 +98,20 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEnableCombineKey_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEnableCombineKey_002, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
-    keySubscriberHandler.EnableCombineKey(false);
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    CHKPV(keyEvent);
-    KeyEvent::KeyItem item1;
-    item1.SetKeyCode(KeyEvent::KEYCODE_META_LEFT);
-    keyEvent->AddKeyItem(item1);
-    KeyEvent::KeyItem item2;
-    item2.SetKeyCode(KeyEvent::KEYCODE_L);
-    keyEvent->AddKeyItem(item2);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_L);
-    ASSERT_EQ(keySubscriberHandler.EnableCombineKey(true), RET_OK);
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_IsEnableCombineKey_002, TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
+  keySubscriberHandler.EnableCombineKey(false);
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  CHKPV(keyEvent);
+  KeyEvent::KeyItem item1;
+  item1.SetKeyCode(KeyEvent::KEYCODE_META_LEFT);
+  keyEvent->AddKeyItem(item1);
+  KeyEvent::KeyItem item2;
+  item2.SetKeyCode(KeyEvent::KEYCODE_L);
+  keyEvent->AddKeyItem(item2);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_L);
+  ASSERT_EQ(keySubscriberHandler.EnableCombineKey(true), RET_OK);
 }
 
 /**
@@ -120,10 +120,10 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEnableCombineKey_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_EnableCombineKey_001, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
-    ASSERT_EQ(keySubscriberHandler.EnableCombineKey(true), RET_OK);
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_EnableCombineKey_001, TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
+  ASSERT_EQ(keySubscriberHandler.EnableCombineKey(true), RET_OK);
 }
 
 /**
@@ -132,18 +132,18 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_EnableCombineKey_001
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_SubscribeKeyEvent_001, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    KeySubscriberHandler handler;
-    SessionPtr sess;
-    auto keyOption = std::make_shared<KeyOption>();
-    int32_t ret = handler.SubscribeKeyEvent(sess, -1, keyOption);
-    ASSERT_EQ(ret, RET_ERR);
-    ret = handler.SubscribeKeyEvent(nullptr, 1, keyOption);
-    ASSERT_NE(ret, RET_OK);
-    ret = handler.SubscribeKeyEvent(sess, 1, keyOption);
-    ASSERT_NE(ret, RET_OK);
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_SubscribeKeyEvent_001, TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  KeySubscriberHandler handler;
+  SessionPtr sess;
+  auto keyOption = std::make_shared<KeyOption>();
+  int32_t ret = handler.SubscribeKeyEvent(sess, -1, keyOption);
+  ASSERT_EQ(ret, RET_ERR);
+  ret = handler.SubscribeKeyEvent(nullptr, 1, keyOption);
+  ASSERT_NE(ret, RET_OK);
+  ret = handler.SubscribeKeyEvent(sess, 1, keyOption);
+  ASSERT_NE(ret, RET_OK);
 }
 
 /**
@@ -152,15 +152,15 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_SubscribeKeyEvent_00
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_RemoveSubscriber_001, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    KeySubscriberHandler handler;
-    SessionPtr sess;
-    int32_t ret = handler.RemoveSubscriber(sess, 1);
-    ASSERT_EQ(ret, RET_ERR);
-    ret = handler.RemoveSubscriber(nullptr, 1);
-    ASSERT_EQ(ret, RET_ERR);
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_RemoveSubscriber_001, TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  KeySubscriberHandler handler;
+  SessionPtr sess;
+  int32_t ret = handler.RemoveSubscriber(sess, 1);
+  ASSERT_EQ(ret, RET_ERR);
+  ret = handler.RemoveSubscriber(nullptr, 1);
+  ASSERT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -169,38 +169,38 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_RemoveSubscriber_001
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEqualKeyOption_001, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    KeySubscriberHandler handler;
-    auto newOption = std::make_shared<KeyOption>();
-    auto oldOption = std::make_shared<KeyOption>();
-    newOption->SetPreKeys({1, 2, 3});
-    oldOption->SetPreKeys({4, 5, 6});
-    ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
-    newOption->SetFinalKey(1);
-    oldOption->SetFinalKey(2);
-    ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
-    newOption->SetFinalKeyDown(true);
-    oldOption->SetFinalKeyDown(false);
-    ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
-    newOption->SetFinalKeyDownDuration(100);
-    oldOption->SetFinalKeyDownDuration(200);
-    ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
-    newOption->SetFinalKeyUpDelay(100);
-    oldOption->SetFinalKeyUpDelay(200);
-    ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
-    newOption->SetPreKeys({1, 2, 3});
-    oldOption->SetPreKeys({1, 2, 3});
-    newOption->SetFinalKey(1);
-    oldOption->SetFinalKey(1);
-    newOption->SetFinalKeyDown(true);
-    oldOption->SetFinalKeyDown(true);
-    newOption->SetFinalKeyDownDuration(100);
-    oldOption->SetFinalKeyDownDuration(100);
-    newOption->SetFinalKeyUpDelay(100);
-    oldOption->SetFinalKeyUpDelay(100);
-    ASSERT_TRUE(handler.IsEqualKeyOption(newOption, oldOption));
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_IsEqualKeyOption_001, TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  KeySubscriberHandler handler;
+  auto newOption = std::make_shared<KeyOption>();
+  auto oldOption = std::make_shared<KeyOption>();
+  newOption->SetPreKeys({1, 2, 3});
+  oldOption->SetPreKeys({4, 5, 6});
+  ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
+  newOption->SetFinalKey(1);
+  oldOption->SetFinalKey(2);
+  ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
+  newOption->SetFinalKeyDown(true);
+  oldOption->SetFinalKeyDown(false);
+  ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
+  newOption->SetFinalKeyDownDuration(100);
+  oldOption->SetFinalKeyDownDuration(200);
+  ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
+  newOption->SetFinalKeyUpDelay(100);
+  oldOption->SetFinalKeyUpDelay(200);
+  ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
+  newOption->SetPreKeys({1, 2, 3});
+  oldOption->SetPreKeys({1, 2, 3});
+  newOption->SetFinalKey(1);
+  oldOption->SetFinalKey(1);
+  newOption->SetFinalKeyDown(true);
+  oldOption->SetFinalKeyDown(true);
+  newOption->SetFinalKeyDownDuration(100);
+  oldOption->SetFinalKeyDownDuration(100);
+  newOption->SetFinalKeyUpDelay(100);
+  oldOption->SetFinalKeyUpDelay(100);
+  ASSERT_TRUE(handler.IsEqualKeyOption(newOption, oldOption));
 }
 
 /**
@@ -209,20 +209,20 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEqualKeyOption_001
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsPreKeysMatch_001, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    KeySubscriberHandler handler;
-    std::set<int32_t> preKeys;
-    std::vector<int32_t> pressedKeys = {1, 2, 3};
-    ASSERT_TRUE(handler.IsPreKeysMatch(preKeys, pressedKeys));
-    preKeys = {1, 2, 3};
-    ASSERT_TRUE(handler.IsPreKeysMatch(preKeys, pressedKeys));
-    pressedKeys = {1, 2, 3, 4};
-    ASSERT_FALSE(handler.IsPreKeysMatch(preKeys, pressedKeys));
-    pressedKeys = {1, 2, 3};
-    preKeys = {1, 2, 3, 4};
-    ASSERT_FALSE(handler.IsPreKeysMatch(preKeys, pressedKeys));
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsPreKeysMatch_001,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  KeySubscriberHandler handler;
+  std::set<int32_t> preKeys;
+  std::vector<int32_t> pressedKeys = {1, 2, 3};
+  ASSERT_TRUE(handler.IsPreKeysMatch(preKeys, pressedKeys));
+  preKeys = {1, 2, 3};
+  ASSERT_TRUE(handler.IsPreKeysMatch(preKeys, pressedKeys));
+  pressedKeys = {1, 2, 3, 4};
+  ASSERT_FALSE(handler.IsPreKeysMatch(preKeys, pressedKeys));
+  pressedKeys = {1, 2, 3};
+  preKeys = {1, 2, 3, 4};
+  ASSERT_FALSE(handler.IsPreKeysMatch(preKeys, pressedKeys));
 }
 
 /**
@@ -231,16 +231,16 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsPreKeysMatch_001, 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEqualPreKeys_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::set<int32_t> preKeys = {1, 2, 3};
-    std::set<int32_t> pressedKeys = {4, 5, 6};
-    ASSERT_FALSE(handler.IsEqualPreKeys(preKeys, pressedKeys));
-    pressedKeys = {1, 2, 3};
-    ASSERT_TRUE(handler.IsEqualPreKeys(preKeys, pressedKeys));
-    pressedKeys = {1, 2};
-    ASSERT_FALSE(handler.IsEqualPreKeys(preKeys, pressedKeys));
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEqualPreKeys_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::set<int32_t> preKeys = {1, 2, 3};
+  std::set<int32_t> pressedKeys = {4, 5, 6};
+  ASSERT_FALSE(handler.IsEqualPreKeys(preKeys, pressedKeys));
+  pressedKeys = {1, 2, 3};
+  ASSERT_TRUE(handler.IsEqualPreKeys(preKeys, pressedKeys));
+  pressedKeys = {1, 2};
+  ASSERT_FALSE(handler.IsEqualPreKeys(preKeys, pressedKeys));
 }
 
 /**
@@ -249,12 +249,12 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEqualPreKeys_001, 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsMatchForegroundPid_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>> subs;
-    std::set<int32_t> foregroundPids = {1, 2, 3};
-    ASSERT_FALSE(handler.IsMatchForegroundPid(subs, foregroundPids));
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_IsMatchForegroundPid_001, TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>> subs;
+  std::set<int32_t> foregroundPids = {1, 2, 3};
+  ASSERT_FALSE(handler.IsMatchForegroundPid(subs, foregroundPids));
 }
 
 /**
@@ -263,16 +263,20 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsMatchForegroundPid
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_NotifyKeyDownSubscriber_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    auto keyOption = std::make_shared<KeyOption>();
-    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>> subscribers;
-    bool handled = false;
-    ASSERT_NO_FATAL_FAILURE(handler.NotifyKeyDownSubscriber(keyEvent, keyOption, subscribers, handled));
-    keyEvent = nullptr;
-    ASSERT_NO_FATAL_FAILURE(handler.NotifyKeyDownSubscriber(keyEvent, keyOption, subscribers, handled));
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_NotifyKeyDownSubscriber_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  auto keyOption = std::make_shared<KeyOption>();
+  std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>>
+      subscribers;
+  bool handled = false;
+  ASSERT_NO_FATAL_FAILURE(handler.NotifyKeyDownSubscriber(
+      keyEvent, keyOption, subscribers, handled));
+  keyEvent = nullptr;
+  ASSERT_NO_FATAL_FAILURE(handler.NotifyKeyDownSubscriber(
+      keyEvent, keyOption, subscribers, handled));
 }
 
 /**
@@ -281,14 +285,15 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_NotifyKeyDownSubscri
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_NotifyKeyDownRightNow_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>> subscribers;
-    bool handled = false;
-    handler.NotifyKeyDownRightNow(keyEvent, subscribers, handled);
-    ASSERT_FALSE(handled);
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_NotifyKeyDownRightNow_001, TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>>
+      subscribers;
+  bool handled = false;
+  handler.NotifyKeyDownRightNow(keyEvent, subscribers, handled);
+  ASSERT_FALSE(handled);
 }
 
 /**
@@ -297,20 +302,21 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_NotifyKeyDownRightNo
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_NotifyKeyDownDelay_001, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    KeySubscriberHandler handler;
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    CHKPV(keyEvent);
-    KeyEvent::KeyItem item;
-    item.SetKeyCode(KeyEvent::KEYCODE_POWER);
-    keyEvent->AddKeyItem(item);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
-    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>> subscribers;
-    bool handled = false;
-    handler.NotifyKeyDownDelay(keyEvent, subscribers, handled);
-    ASSERT_FALSE(handled);
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_NotifyKeyDownDelay_001, TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  KeySubscriberHandler handler;
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  CHKPV(keyEvent);
+  KeyEvent::KeyItem item;
+  item.SetKeyCode(KeyEvent::KEYCODE_POWER);
+  keyEvent->AddKeyItem(item);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
+  std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>>
+      subscribers;
+  bool handled = false;
+  handler.NotifyKeyDownDelay(keyEvent, subscribers, handled);
+  ASSERT_FALSE(handled);
 }
 
 /**
@@ -319,19 +325,21 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_NotifyKeyDownDelay_0
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_ClearTimer_001, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    KeySubscriberHandler handler;
-    SessionPtr sess;
-    std::shared_ptr<KeyOption> keyOption;
-    auto subscriber = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
-    subscriber->timerId_ = -1;
-    handler.ClearTimer(subscriber);
-    ASSERT_EQ(subscriber->timerId_, -1);
-    subscriber->timerId_ = 1;
-    handler.ClearTimer(subscriber);
-    ASSERT_EQ(subscriber->timerId_, -1);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_ClearTimer_001,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  KeySubscriberHandler handler;
+  SessionPtr sess;
+  std::shared_ptr<KeyOption> keyOption;
+  auto subscriber =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess,
+                                                                    keyOption);
+  subscriber->timerId_ = -1;
+  handler.ClearTimer(subscriber);
+  ASSERT_EQ(subscriber->timerId_, -1);
+  subscriber->timerId_ = 1;
+  handler.ClearTimer(subscriber);
+  ASSERT_EQ(subscriber->timerId_, -1);
 }
 
 /**
@@ -340,14 +348,15 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_ClearTimer_001, Test
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_InitSessionDeleteCallback_001, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    KeySubscriberHandler handler;
-    handler.callbackInitialized_ = true;
-    ASSERT_TRUE(handler.InitSessionDeleteCallback());
-    handler.callbackInitialized_ = false;
-    ASSERT_FALSE(handler.InitSessionDeleteCallback());
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_InitSessionDeleteCallback_001,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  KeySubscriberHandler handler;
+  handler.callbackInitialized_ = true;
+  ASSERT_TRUE(handler.InitSessionDeleteCallback());
+  handler.callbackInitialized_ = false;
+  ASSERT_FALSE(handler.InitSessionDeleteCallback());
 }
 
 /**
@@ -356,16 +365,16 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_InitSessionDeleteCal
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyDown_001, TestSize.Level1)
-{
-    CALL_DEBUG_ENTER;
-    KeySubscriberHandler handler;
-    auto result = handler.HandleKeyDown(nullptr);
-    ASSERT_FALSE(result);
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    CHKPV(keyEvent);
-    result = handler.HandleKeyDown(keyEvent);
-    ASSERT_FALSE(result);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyDown_001,
+         TestSize.Level1) {
+  CALL_DEBUG_ENTER;
+  KeySubscriberHandler handler;
+  auto result = handler.HandleKeyDown(nullptr);
+  ASSERT_FALSE(result);
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  CHKPV(keyEvent);
+  result = handler.HandleKeyDown(keyEvent);
+  ASSERT_FALSE(result);
 }
 
 /**
@@ -374,17 +383,17 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyDown_001, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_RemoveKeyCode_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::vector<int32_t> keyCodes;
-    handler.RemoveKeyCode(1, keyCodes);
-    ASSERT_TRUE(keyCodes.empty());
-    keyCodes = {2, 3, 4};
-    handler.RemoveKeyCode(1, keyCodes);
-    ASSERT_EQ(keyCodes, (std::vector<int32_t>{2, 3, 4}));
-    keyCodes = {1, 2, 3};
-    ASSERT_EQ(keyCodes, (std::vector<int32_t>{1, 2, 3}));
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_RemoveKeyCode_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::vector<int32_t> keyCodes;
+  handler.RemoveKeyCode(1, keyCodes);
+  ASSERT_TRUE(keyCodes.empty());
+  keyCodes = {2, 3, 4};
+  handler.RemoveKeyCode(1, keyCodes);
+  ASSERT_EQ(keyCodes, (std::vector<int32_t>{2, 3, 4}));
+  keyCodes = {1, 2, 3};
+  ASSERT_EQ(keyCodes, (std::vector<int32_t>{1, 2, 3}));
 }
 
 /**
@@ -393,22 +402,26 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_RemoveKeyCode_001, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_AddSubscriber_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    SessionPtr sess;
-    std::shared_ptr<KeyOption> keyOption;
-    auto subscriber = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
-    std::shared_ptr<KeyOption> option = std::make_shared<KeyOption>();
-    handler.AddSubscriber(subscriber, option);
-    auto it = handler.subscriberMap_.find(option);
-    ASSERT_NE(it, handler.subscriberMap_.end());
-    ASSERT_EQ(it->second.size(), 1);
-    ASSERT_EQ(it->second.front(), subscriber);
-    auto newSubscriber = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
-    handler.AddSubscriber(newSubscriber, option);
-    ASSERT_EQ(it->second.size(), 2);
-    ASSERT_EQ(it->second.back(), newSubscriber);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_AddSubscriber_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  SessionPtr sess;
+  std::shared_ptr<KeyOption> keyOption;
+  auto subscriber =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess,
+                                                                    keyOption);
+  std::shared_ptr<KeyOption> option = std::make_shared<KeyOption>();
+  handler.AddSubscriber(subscriber, option);
+  auto it = handler.subscriberMap_.find(option);
+  ASSERT_NE(it, handler.subscriberMap_.end());
+  ASSERT_EQ(it->second.size(), 1);
+  ASSERT_EQ(it->second.front(), subscriber);
+  auto newSubscriber =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess,
+                                                                    keyOption);
+  handler.AddSubscriber(newSubscriber, option);
+  ASSERT_EQ(it->second.size(), 2);
+  ASSERT_EQ(it->second.back(), newSubscriber);
 }
 
 /**
@@ -417,23 +430,23 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_AddSubscriber_001, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsFunctionKey_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    auto keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_BRIGHTNESS_DOWN);
-    ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
-    keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_BRIGHTNESS_UP);
-    ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
-    keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_MUTE);
-    ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
-    keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_SWITCHVIDEOMODE);
-    ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
-    keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_WLAN);
-    ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
-    keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_CONFIG);
-    ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
-    keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_A);
-    ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsFunctionKey_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  auto keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_BRIGHTNESS_DOWN);
+  ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
+  keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_BRIGHTNESS_UP);
+  ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
+  keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_MUTE);
+  ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
+  keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_SWITCHVIDEOMODE);
+  ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
+  keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_WLAN);
+  ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
+  keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_CONFIG);
+  ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
+  keyEvent = std::make_shared<KeyEvent>(KeyEvent::KEYCODE_A);
+  ASSERT_FALSE(handler.IsFunctionKey(keyEvent));
 }
 
 /**
@@ -442,13 +455,13 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsFunctionKey_001, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_CloneKeyEvent_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_TRUE(handler.CloneKeyEvent(keyEvent));
-    handler.keyEvent_ = nullptr;
-    ASSERT_TRUE(handler.CloneKeyEvent(keyEvent));
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_CloneKeyEvent_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_TRUE(handler.CloneKeyEvent(keyEvent));
+  handler.keyEvent_ = nullptr;
+  ASSERT_TRUE(handler.CloneKeyEvent(keyEvent));
 }
 
 /**
@@ -457,21 +470,22 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_CloneKeyEvent_001, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_NotifyKeyUpSubscriber_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>> subscribers;
-    bool handled = false;
-    handler.NotifyKeyUpSubscriber(keyEvent, subscribers, handled);
-    ASSERT_FALSE(handled);
-    handler.isForegroundExits_ = false;
-    handler.NotifyKeyUpSubscriber(keyEvent, subscribers, handled);
-    ASSERT_FALSE(handled);
-    handler.isForegroundExits_ = true;
-    handler.foregroundPids_.clear();
-    handler.NotifyKeyUpSubscriber(keyEvent, subscribers, handled);
-    ASSERT_FALSE(handled);
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_NotifyKeyUpSubscriber_001, TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>>
+      subscribers;
+  bool handled = false;
+  handler.NotifyKeyUpSubscriber(keyEvent, subscribers, handled);
+  ASSERT_FALSE(handled);
+  handler.isForegroundExits_ = false;
+  handler.NotifyKeyUpSubscriber(keyEvent, subscribers, handled);
+  ASSERT_FALSE(handled);
+  handler.isForegroundExits_ = true;
+  handler.foregroundPids_.clear();
+  handler.NotifyKeyUpSubscriber(keyEvent, subscribers, handled);
+  ASSERT_FALSE(handled);
 }
 
 /**
@@ -480,32 +494,33 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_NotifyKeyUpSubscribe
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEnableCombineKeySwipe_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    KeyEvent::KeyItem item;
-    item.SetKeyCode(KeyEvent::KEYCODE_CTRL_LEFT);
-    keyEvent->AddKeyItem(item);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_CTRL_LEFT);
-    ASSERT_TRUE(handler.IsEnableCombineKeySwipe(keyEvent));
-    item.SetKeyCode(KeyEvent::KEYCODE_META_LEFT);
-    keyEvent->AddKeyItem(item);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_META_LEFT);
-    ASSERT_TRUE(handler.IsEnableCombineKeySwipe(keyEvent));
-    item.SetKeyCode(KeyEvent::KEYCODE_DPAD_RIGHT);
-    keyEvent->AddKeyItem(item);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_DPAD_RIGHT);
-    ASSERT_TRUE(handler.IsEnableCombineKeySwipe(keyEvent));
-    item.SetKeyCode(KeyEvent::KEYCODE_CTRL_RIGHT);
-    keyEvent->AddKeyItem(item);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_CTRL_RIGHT);
-    ASSERT_TRUE(handler.IsEnableCombineKeySwipe(keyEvent));
-    item.SetKeyCode(KeyEvent::KEYCODE_A);
-    keyEvent->AddKeyItem(item);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_A);
-    ASSERT_TRUE(handler.IsEnableCombineKeySwipe(keyEvent));
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_IsEnableCombineKeySwipe_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  KeyEvent::KeyItem item;
+  item.SetKeyCode(KeyEvent::KEYCODE_CTRL_LEFT);
+  keyEvent->AddKeyItem(item);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_CTRL_LEFT);
+  ASSERT_TRUE(handler.IsEnableCombineKeySwipe(keyEvent));
+  item.SetKeyCode(KeyEvent::KEYCODE_META_LEFT);
+  keyEvent->AddKeyItem(item);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_META_LEFT);
+  ASSERT_TRUE(handler.IsEnableCombineKeySwipe(keyEvent));
+  item.SetKeyCode(KeyEvent::KEYCODE_DPAD_RIGHT);
+  keyEvent->AddKeyItem(item);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_DPAD_RIGHT);
+  ASSERT_TRUE(handler.IsEnableCombineKeySwipe(keyEvent));
+  item.SetKeyCode(KeyEvent::KEYCODE_CTRL_RIGHT);
+  keyEvent->AddKeyItem(item);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_CTRL_RIGHT);
+  ASSERT_TRUE(handler.IsEnableCombineKeySwipe(keyEvent));
+  item.SetKeyCode(KeyEvent::KEYCODE_A);
+  keyEvent->AddKeyItem(item);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_A);
+  ASSERT_TRUE(handler.IsEnableCombineKeySwipe(keyEvent));
 }
 
 /**
@@ -514,22 +529,22 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEnableCombineKeySw
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_OnSubscribeKeyEvent_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
-    ASSERT_FALSE(handler.OnSubscribeKeyEvent(keyEvent));
-    keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_UP);
-    ASSERT_FALSE(handler.OnSubscribeKeyEvent(keyEvent));
-    keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
-    ASSERT_FALSE(handler.OnSubscribeKeyEvent(keyEvent));
-    keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
-    ASSERT_FALSE(handler.OnSubscribeKeyEvent(keyEvent));
-    keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
-    handler.OnSubscribeKeyEvent(keyEvent);
-    ASSERT_FALSE(handler.OnSubscribeKeyEvent(keyEvent));
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_OnSubscribeKeyEvent_001, TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
+  ASSERT_FALSE(handler.OnSubscribeKeyEvent(keyEvent));
+  keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_UP);
+  ASSERT_FALSE(handler.OnSubscribeKeyEvent(keyEvent));
+  keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
+  ASSERT_FALSE(handler.OnSubscribeKeyEvent(keyEvent));
+  keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_CANCEL);
+  ASSERT_FALSE(handler.OnSubscribeKeyEvent(keyEvent));
+  keyEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
+  handler.OnSubscribeKeyEvent(keyEvent);
+  ASSERT_FALSE(handler.OnSubscribeKeyEvent(keyEvent));
 }
 
 /**
@@ -538,23 +553,30 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_OnSubscribeKeyEvent_
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_OnSessionDelete_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    UDSServer udsServer;
-    auto keyOption = std::make_shared<KeyOption>();
-    SessionPtr sess = udsServer.GetSessionByPid(1);
-    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>>subscriberMap_;
-    auto newSubscriber1 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
-    auto newSubscriber2 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(2, sess, keyOption);
-    auto newSubscriber3 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(3, sess, keyOption);
-    subscriberMap_.push_back(newSubscriber1);
-    subscriberMap_.push_back(newSubscriber2);
-    subscriberMap_.push_back(newSubscriber3);
-    handler.OnSessionDelete(sess);
-    for (auto& sub : subscriberMap_) {
-        ASSERT_EQ(sub->sess_, nullptr);
-    }
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_OnSessionDelete_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  UDSServer udsServer;
+  auto keyOption = std::make_shared<KeyOption>();
+  SessionPtr sess = udsServer.GetSessionByPid(1);
+  std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>>
+      subscriberMap_;
+  auto newSubscriber1 =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess,
+                                                                    keyOption);
+  auto newSubscriber2 =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(2, sess,
+                                                                    keyOption);
+  auto newSubscriber3 =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(3, sess,
+                                                                    keyOption);
+  subscriberMap_.push_back(newSubscriber1);
+  subscriberMap_.push_back(newSubscriber2);
+  subscriberMap_.push_back(newSubscriber3);
+  handler.OnSessionDelete(sess);
+  for (auto &sub : subscriberMap_) {
+    ASSERT_EQ(sub->sess_, nullptr);
+  }
 }
 
 /**
@@ -563,17 +585,22 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_OnSessionDelete_001,
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_ClearSubscriberTimer_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    SessionPtr sess;
-    std::shared_ptr<KeyOption> keyOption;
-    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>> subscribers;
-    auto subscriber1 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
-    auto subscriber2 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(2, sess, keyOption);
-    subscribers.push_back(subscriber1);
-    subscribers.push_back(subscriber2);
-    ASSERT_NO_FATAL_FAILURE(handler.ClearSubscriberTimer(subscribers));
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_ClearSubscriberTimer_001, TestSize.Level1) {
+  KeySubscriberHandler handler;
+  SessionPtr sess;
+  std::shared_ptr<KeyOption> keyOption;
+  std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>>
+      subscribers;
+  auto subscriber1 =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess,
+                                                                    keyOption);
+  auto subscriber2 =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(2, sess,
+                                                                    keyOption);
+  subscribers.push_back(subscriber1);
+  subscribers.push_back(subscriber2);
+  ASSERT_NO_FATAL_FAILURE(handler.ClearSubscriberTimer(subscribers));
 }
 
 /**
@@ -582,15 +609,17 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_ClearSubscriberTimer
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_OnTimer_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    SessionPtr sess;
-    std::shared_ptr<KeyOption> keyOption;
-    auto subscriber = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
-    subscriber->keyEvent_.reset();
-    handler.OnTimer(subscriber);
-    ASSERT_EQ(subscriber->keyEvent_, nullptr);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_OnTimer_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  SessionPtr sess;
+  std::shared_ptr<KeyOption> keyOption;
+  auto subscriber =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess,
+                                                                    keyOption);
+  subscriber->keyEvent_.reset();
+  handler.OnTimer(subscriber);
+  ASSERT_EQ(subscriber->keyEvent_, nullptr);
 }
 
 /**
@@ -599,13 +628,15 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_OnTimer_001, TestSiz
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_SubscriberNotifyNap_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    SessionPtr sess;
-    std::shared_ptr<KeyOption> keyOption;
-    auto subscriber = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
-    ASSERT_NO_FATAL_FAILURE(handler.SubscriberNotifyNap(subscriber));
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_SubscriberNotifyNap_001, TestSize.Level1) {
+  KeySubscriberHandler handler;
+  SessionPtr sess;
+  std::shared_ptr<KeyOption> keyOption;
+  auto subscriber =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess,
+                                                                    keyOption);
+  ASSERT_NO_FATAL_FAILURE(handler.SubscriberNotifyNap(subscriber));
 }
 
 /**
@@ -614,17 +645,17 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_SubscriberNotifyNap_
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyUp_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    KeyEvent::KeyItem item;
-    item.SetKeyCode(KeyEvent::KEYCODE_POWER);
-    keyEvent->AddKeyItem(item);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
-    bool handled = handler.HandleKeyUp(keyEvent);
-    EXPECT_FALSE(handled);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyUp_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  KeyEvent::KeyItem item;
+  item.SetKeyCode(KeyEvent::KEYCODE_POWER);
+  keyEvent->AddKeyItem(item);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
+  bool handled = handler.HandleKeyUp(keyEvent);
+  EXPECT_FALSE(handled);
 }
 
 /**
@@ -633,19 +664,21 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyUp_001, Tes
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_NotifySubscriber_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    SessionPtr sess;
-    std::shared_ptr<KeyOption> keyOption;
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    auto subscriber = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
-    KeyEvent::KeyItem item;
-    item.SetKeyCode(KeyEvent::KEYCODE_POWER);
-    keyEvent->AddKeyItem(item);
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
-    ASSERT_NO_FATAL_FAILURE(handler.NotifySubscriber(keyEvent, subscriber));
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_NotifySubscriber_001, TestSize.Level1) {
+  KeySubscriberHandler handler;
+  SessionPtr sess;
+  std::shared_ptr<KeyOption> keyOption;
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  auto subscriber =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess,
+                                                                    keyOption);
+  KeyEvent::KeyItem item;
+  item.SetKeyCode(KeyEvent::KEYCODE_POWER);
+  keyEvent->AddKeyItem(item);
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
+  ASSERT_NO_FATAL_FAILURE(handler.NotifySubscriber(keyEvent, subscriber));
 }
 
 /**
@@ -654,20 +687,25 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_NotifySubscriber_001
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyCancel_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    UDSServer udsServer;
-    SessionPtr sess = udsServer.GetSessionByPid(1);
-    auto keyOption = std::make_shared<KeyOption>();
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>>subscriberMap_;
-    auto newSubscriber1 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
-    auto newSubscriber2 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(2, sess, keyOption);
-    subscriberMap_.push_back(newSubscriber1);
-    subscriberMap_.push_back(newSubscriber2);
-    EXPECT_FALSE(handler.HandleKeyCancel(keyEvent));
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyCancel_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  UDSServer udsServer;
+  SessionPtr sess = udsServer.GetSessionByPid(1);
+  auto keyOption = std::make_shared<KeyOption>();
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>>
+      subscriberMap_;
+  auto newSubscriber1 =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess,
+                                                                    keyOption);
+  auto newSubscriber2 =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(2, sess,
+                                                                    keyOption);
+  subscriberMap_.push_back(newSubscriber1);
+  subscriberMap_.push_back(newSubscriber2);
+  EXPECT_FALSE(handler.HandleKeyCancel(keyEvent));
 }
 
 /**
@@ -676,15 +714,19 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyCancel_001,
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsNotifyPowerKeySubsciber_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::vector<int32_t> keyCodes = {KeyEvent::KEYCODE_VOLUME_DOWN};
-    EXPECT_TRUE(handler.IsNotifyPowerKeySubsciber(KeyEvent::KEYCODE_VOLUME_DOWN, keyCodes));
-    keyCodes = {KeyEvent::KEYCODE_POWER, KeyEvent::KEYCODE_VOLUME_DOWN};
-    EXPECT_FALSE(handler.IsNotifyPowerKeySubsciber(KeyEvent::KEYCODE_POWER, keyCodes));
-    keyCodes = {KeyEvent::KEYCODE_POWER};
-    EXPECT_TRUE(handler.IsNotifyPowerKeySubsciber(KeyEvent::KEYCODE_POWER, keyCodes));
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_IsNotifyPowerKeySubsciber_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::vector<int32_t> keyCodes = {KeyEvent::KEYCODE_VOLUME_DOWN};
+  EXPECT_TRUE(handler.IsNotifyPowerKeySubsciber(KeyEvent::KEYCODE_VOLUME_DOWN,
+                                                keyCodes));
+  keyCodes = {KeyEvent::KEYCODE_POWER, KeyEvent::KEYCODE_VOLUME_DOWN};
+  EXPECT_FALSE(
+      handler.IsNotifyPowerKeySubsciber(KeyEvent::KEYCODE_POWER, keyCodes));
+  keyCodes = {KeyEvent::KEYCODE_POWER};
+  EXPECT_TRUE(
+      handler.IsNotifyPowerKeySubsciber(KeyEvent::KEYCODE_POWER, keyCodes));
 }
 
 /**
@@ -693,15 +735,15 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsNotifyPowerKeySubs
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_PrintKeyOption_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    auto keyOption = std::make_shared<KeyOption>();
-    keyOption->SetFinalKey(1);
-    keyOption->SetFinalKeyDown(true);
-    keyOption->SetFinalKeyDownDuration(1000);
-    keyOption->SetPreKeys({1, 2, 3});
-    ASSERT_NO_FATAL_FAILURE(handler.PrintKeyOption(keyOption));
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_PrintKeyOption_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  auto keyOption = std::make_shared<KeyOption>();
+  keyOption->SetFinalKey(1);
+  keyOption->SetFinalKeyDown(true);
+  keyOption->SetFinalKeyDownDuration(1000);
+  keyOption->SetPreKeys({1, 2, 3});
+  ASSERT_NO_FATAL_FAILURE(handler.PrintKeyOption(keyOption));
 }
 
 /**
@@ -710,17 +752,17 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_PrintKeyOption_001, 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_PrintKeyUpLog_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber> subscriber;
-    subscriber->id_ = 1;
-    subscriber->keyOption_->SetFinalKey(1);
-    subscriber->keyOption_->SetFinalKeyDown(true);
-    subscriber->keyOption_->SetFinalKeyDownDuration(1000);
-    subscriber->keyOption_->SetFinalKeyUpDelay(2000);
-    subscriber->keyOption_->SetPreKeys({1, 2, 3});
-    ASSERT_NO_FATAL_FAILURE(handler.PrintKeyUpLog(subscriber));
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_PrintKeyUpLog_001,
+         TestSize.Level1) {
+  KeySubscriberHandler handler;
+  std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber> subscriber;
+  subscriber->id_ = 1;
+  subscriber->keyOption_->SetFinalKey(1);
+  subscriber->keyOption_->SetFinalKeyDown(true);
+  subscriber->keyOption_->SetFinalKeyDownDuration(1000);
+  subscriber->keyOption_->SetFinalKeyUpDelay(2000);
+  subscriber->keyOption_->SetPreKeys({1, 2, 3});
+  ASSERT_NO_FATAL_FAILURE(handler.PrintKeyUpLog(subscriber));
 }
 
 /**
@@ -729,20 +771,22 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_PrintKeyUpLog_001, T
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyUpWithDelay_001, TestSize.Level1)
-{
-    KeySubscriberHandler handler;
-    SessionPtr sess;
-    auto keyOption = std::make_shared<KeyOption>();
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    ASSERT_NE(keyEvent, nullptr);
-    auto subscriber = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
-    keyOption->SetFinalKeyUpDelay(0);
-    ASSERT_NO_FATAL_FAILURE(handler.HandleKeyUpWithDelay(keyEvent, subscriber));
-    keyOption->SetFinalKeyUpDelay(-1);
-    ASSERT_NO_FATAL_FAILURE(handler.HandleKeyUpWithDelay(keyEvent, subscriber));
-    keyOption->SetFinalKeyUpDelay(1);
-    ASSERT_NO_FATAL_FAILURE(handler.HandleKeyUpWithDelay(keyEvent, subscriber));
+HWTEST_F(KeySubscriberHandlerTest,
+         KeySubscriberHandlerTest_HandleKeyUpWithDelay_001, TestSize.Level1) {
+  KeySubscriberHandler handler;
+  SessionPtr sess;
+  auto keyOption = std::make_shared<KeyOption>();
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  ASSERT_NE(keyEvent, nullptr);
+  auto subscriber =
+      std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess,
+                                                                    keyOption);
+  keyOption->SetFinalKeyUpDelay(0);
+  ASSERT_NO_FATAL_FAILURE(handler.HandleKeyUpWithDelay(keyEvent, subscriber));
+  keyOption->SetFinalKeyUpDelay(-1);
+  ASSERT_NO_FATAL_FAILURE(handler.HandleKeyUpWithDelay(keyEvent, subscriber));
+  keyOption->SetFinalKeyUpDelay(1);
+  ASSERT_NO_FATAL_FAILURE(handler.HandleKeyUpWithDelay(keyEvent, subscriber));
 }
 
 /**
@@ -751,19 +795,19 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyUpWithDelay
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_001, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
-    OHOS::EventFwk::Want want;
-    want.SetParam("state", StateType::CALL_STATUS_INCOMING);
-    OHOS::EventFwk::CommonEventData data;
-    data.SetWant(want);
-    int callState = 0;
-    DEVICE_MONITOR->SetCallState(data, callState);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_001,
+         TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
+  OHOS::EventFwk::Want want;
+  want.SetParam("state", StateType::CALL_STATUS_INCOMING);
+  OHOS::EventFwk::CommonEventData data;
+  data.SetWant(want);
+  int callState = 0;
+  DEVICE_MONITOR->SetCallState(data, callState);
 
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
-    ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
+  ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
 }
 
 /**
@@ -772,23 +816,23 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_001, 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_002, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
-    OHOS::EventFwk::Want want;
-    want.SetParam("state", StateType::CALL_STATUS_DISCONNECTED);
-    OHOS::EventFwk::CommonEventData data;
-    data.SetWant(want);
-    int callState = 0;
-    DEVICE_MONITOR->SetCallState(data, callState);
-    want.SetParam("state", StateType::CALL_STATUS_INCOMING);
-    data.SetWant(want);
-    callState = 0;
-    DEVICE_MONITOR->SetCallState(data, callState);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_002,
+         TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
+  OHOS::EventFwk::Want want;
+  want.SetParam("state", StateType::CALL_STATUS_DISCONNECTED);
+  OHOS::EventFwk::CommonEventData data;
+  data.SetWant(want);
+  int callState = 0;
+  DEVICE_MONITOR->SetCallState(data, callState);
+  want.SetParam("state", StateType::CALL_STATUS_INCOMING);
+  data.SetWant(want);
+  callState = 0;
+  DEVICE_MONITOR->SetCallState(data, callState);
 
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_DOWN);
-    ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_DOWN);
+  ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
 }
 
 /**
@@ -797,23 +841,23 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_002, 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_003, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
-    OHOS::EventFwk::Want want;
-    want.SetParam("state", StateType::CALL_STATUS_DISCONNECTED);
-    OHOS::EventFwk::CommonEventData data;
-    data.SetWant(want);
-    int callState = 0;
-    DEVICE_MONITOR->SetCallState(data, callState);
-    want.SetParam("state", StateType::CALL_STATUS_INCOMING);
-    data.SetWant(want);
-    callState = 0;
-    DEVICE_MONITOR->SetCallState(data, callState);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_003,
+         TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
+  OHOS::EventFwk::Want want;
+  want.SetParam("state", StateType::CALL_STATUS_DISCONNECTED);
+  OHOS::EventFwk::CommonEventData data;
+  data.SetWant(want);
+  int callState = 0;
+  DEVICE_MONITOR->SetCallState(data, callState);
+  want.SetParam("state", StateType::CALL_STATUS_INCOMING);
+  data.SetWant(want);
+  callState = 0;
+  DEVICE_MONITOR->SetCallState(data, callState);
 
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_UP);
-    ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_UP);
+  ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
 }
 
 /**
@@ -822,23 +866,23 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_003, 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_004, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
-    OHOS::EventFwk::Want want;
-    want.SetParam("state", StateType::CALL_STATUS_DISCONNECTED);
-    OHOS::EventFwk::CommonEventData data;
-    data.SetWant(want);
-    int callState = 0;
-    DEVICE_MONITOR->SetCallState(data, callState);
-    want.SetParam("state", StateType::CALL_STATUS_INCOMING);
-    data.SetWant(want);
-    callState = 0;
-    DEVICE_MONITOR->SetCallState(data, callState);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_004,
+         TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
+  OHOS::EventFwk::Want want;
+  want.SetParam("state", StateType::CALL_STATUS_DISCONNECTED);
+  OHOS::EventFwk::CommonEventData data;
+  data.SetWant(want);
+  int callState = 0;
+  DEVICE_MONITOR->SetCallState(data, callState);
+  want.SetParam("state", StateType::CALL_STATUS_INCOMING);
+  data.SetWant(want);
+  callState = 0;
+  DEVICE_MONITOR->SetCallState(data, callState);
 
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_F1);
-    ASSERT_FALSE(keySubscriberHandler.HandleRingMute(keyEvent));
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_F1);
+  ASSERT_FALSE(keySubscriberHandler.HandleRingMute(keyEvent));
 }
 
 /**
@@ -847,20 +891,20 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_004, 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_005, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
-    OHOS::EventFwk::Want want;
-    want.SetParam("state", StateType::CALL_STATUS_INCOMING);
-    OHOS::EventFwk::CommonEventData data;
-    data.SetWant(want);
-    int callState = 0;
-    DEVICE_MONITOR->SetCallState(data, callState);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_005,
+         TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
+  OHOS::EventFwk::Want want;
+  want.SetParam("state", StateType::CALL_STATUS_INCOMING);
+  OHOS::EventFwk::CommonEventData data;
+  data.SetWant(want);
+  int callState = 0;
+  DEVICE_MONITOR->SetCallState(data, callState);
 
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
-    ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
-    ASSERT_FALSE(keySubscriberHandler.HandleRingMute(keyEvent));
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
+  ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
+  ASSERT_FALSE(keySubscriberHandler.HandleRingMute(keyEvent));
 }
 
 /**
@@ -869,24 +913,24 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_005, 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_006, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
-    OHOS::EventFwk::Want want;
-    want.SetParam("state", StateType::CALL_STATUS_DISCONNECTED);
-    OHOS::EventFwk::CommonEventData data;
-    data.SetWant(want);
-    int callState = 0;
-    DEVICE_MONITOR->SetCallState(data, callState);
-    want.SetParam("state", StateType::CALL_STATUS_INCOMING);
-    data.SetWant(want);
-    callState = 0;
-    DEVICE_MONITOR->SetCallState(data, callState);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_006,
+         TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
+  OHOS::EventFwk::Want want;
+  want.SetParam("state", StateType::CALL_STATUS_DISCONNECTED);
+  OHOS::EventFwk::CommonEventData data;
+  data.SetWant(want);
+  int callState = 0;
+  DEVICE_MONITOR->SetCallState(data, callState);
+  want.SetParam("state", StateType::CALL_STATUS_INCOMING);
+  data.SetWant(want);
+  callState = 0;
+  DEVICE_MONITOR->SetCallState(data, callState);
 
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_DOWN);
-    ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
-    ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_DOWN);
+  ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
+  ASSERT_TRUE(keySubscriberHandler.HandleRingMute(keyEvent));
 }
 
 /**
@@ -895,19 +939,19 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_006, 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_007, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
-    OHOS::EventFwk::Want want;
-    want.SetParam("state", StateType::CALL_STATUS_DISCONNECTED);
-    OHOS::EventFwk::CommonEventData data;
-    data.SetWant(want);
-    int callState = 0;
-    DEVICE_MONITOR->SetCallState(data, callState);
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_007,
+         TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
+  OHOS::EventFwk::Want want;
+  want.SetParam("state", StateType::CALL_STATUS_DISCONNECTED);
+  OHOS::EventFwk::CommonEventData data;
+  data.SetWant(want);
+  int callState = 0;
+  DEVICE_MONITOR->SetCallState(data, callState);
 
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
-    ASSERT_FALSE(keySubscriberHandler.HandleRingMute(keyEvent));
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_POWER);
+  ASSERT_FALSE(keySubscriberHandler.HandleRingMute(keyEvent));
 }
 
 /**
@@ -916,13 +960,13 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_007, 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_008, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_008,
+         TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
 
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_DOWN);
-    ASSERT_FALSE(keySubscriberHandler.HandleRingMute(keyEvent));
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_DOWN);
+  ASSERT_FALSE(keySubscriberHandler.HandleRingMute(keyEvent));
 }
 
 /**
@@ -931,13 +975,13 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_008, 
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_009, TestSize.Level1)
-{
-    KeySubscriberHandler keySubscriberHandler;
+HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleRingMute_009,
+         TestSize.Level1) {
+  KeySubscriberHandler keySubscriberHandler;
 
-    std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
-    keyEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_UP);
-    ASSERT_FALSE(keySubscriberHandler.HandleRingMute(keyEvent));
+  std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
+  keyEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_UP);
+  ASSERT_FALSE(keySubscriberHandler.HandleRingMute(keyEvent));
 }
 } // namespace MMI
 } // namespace OHOS

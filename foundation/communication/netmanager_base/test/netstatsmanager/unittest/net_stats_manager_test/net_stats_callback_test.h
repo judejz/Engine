@@ -16,8 +16,8 @@
 #ifndef NET_STATS_CALLBACK_TEST_H
 #define NET_STATS_CALLBACK_TEST_H
 
-#include <mutex>
 #include <condition_variable>
+#include <mutex>
 
 #include "net_stats_callback_stub.h"
 #include "net_stats_constants.h"

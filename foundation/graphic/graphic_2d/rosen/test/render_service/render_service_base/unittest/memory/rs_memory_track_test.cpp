@@ -14,6 +14,7 @@
  */
 
 #include <gtest/gtest.h>
+
 #include "memory/rs_memory_track.h"
 
 namespace OHOS::Rosen {
@@ -39,7 +40,7 @@ void RSMemoryTrackTest::TearDown() {}
 HWTEST_F(RSMemoryTrackTest, RemoveNodeRecordTest, testing::ext::TestSize.Level1)
 {
     NodeId id = 1;
-    MemoryInfo info = {sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE};
+    MemoryInfo info = { sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE };
     MemoryTrack::Instance().AddNodeRecord(id, info);
     MemoryNodeOfPid memoryNodeOfPid;
     auto mem = memoryNodeOfPid.GetMemSize();
@@ -86,7 +87,7 @@ HWTEST_F(RSMemoryTrackTest, CountRSMemoryTest002, testing::ext::TestSize.Level1)
 HWTEST_F(RSMemoryTrackTest, DumpMemoryStatisticsTest, testing::ext::TestSize.Level1)
 {
     DfxString log;
-    std::function<std::tuple<uint64_t, std::string, RectI> (uint64_t)> func;
+    std::function<std::tuple<uint64_t, std::string, RectI>(uint64_t)> func;
     MemoryTrack::Instance().DumpMemoryStatistics(log, func);
     int ret = 0;
     ASSERT_EQ(ret, 0);
@@ -217,7 +218,7 @@ HWTEST_F(RSMemoryTrackTest, DumpMemoryNodeStatisticsTest, testing::ext::TestSize
 {
     // for test
     DfxString log;
-    std::function<std::tuple<uint64_t, std::string, RectI> (uint64_t)> func;
+    std::function<std::tuple<uint64_t, std::string, RectI>(uint64_t)> func;
     MemoryTrack::Instance().DumpMemoryNodeStatistics(log);
     MemoryTrack::Instance().DumpMemoryPicStatistics(log, func);
     int ret = 1;

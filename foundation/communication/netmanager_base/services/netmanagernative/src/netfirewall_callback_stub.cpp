@@ -26,7 +26,7 @@ NetFirewallCallbackStub::NetFirewallCallbackStub()
 }
 
 int32_t NetFirewallCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+                                                 MessageOption &option)
 {
     NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
     std::u16string myDescriptor = NetFirewallCallbackStub::GetDescriptor();

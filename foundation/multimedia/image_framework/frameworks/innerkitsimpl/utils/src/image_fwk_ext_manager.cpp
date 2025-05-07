@@ -15,10 +15,10 @@
 
 #include "image_fwk_ext_manager.h"
 
+#include "image_func_timer.h"
+#include "image_log.h"
 #include <dlfcn.h>
 #include <string>
-#include "image_log.h"
-#include "image_func_timer.h"
 
 #undef LOG_DOMAIN
 #define LOG_DOMAIN LOG_TAG_DOMAIN_ID_IMAGE
@@ -26,59 +26,61 @@
 #undef LOG_TAG
 #define LOG_TAG "ImageFwkExtManager"
 
-static const std::string IMAGE_FWK_EXT_NATIVE_SO = "libimage_codec_ext_native.so";
+static const std::string IMAGE_FWK_EXT_NATIVE_SO =
+    "libimage_codec_ext_native.so";
 
 namespace OHOS {
 namespace Media {
-ImageFwkExtManager::ImageFwkExtManager()
-{
+ImageFwkExtManager::ImageFwkExtManager() {
 #if !defined(_WIN32) && !defined(_APPLE)
-    doHardWareEncodeFunc_ = nullptr;
-    hevcSoftwareDecodeFunc_ = nullptr;
-    isImageFwkExtNativeSoOpened_ = false;
-    extNativeSoHandle_ = nullptr;
+  doHardWareEncodeFunc_ = nullptr;
+  hevcSoftwareDecodeFunc_ = nullptr;
+  isImageFwkExtNativeSoOpened_ = false;
+  extNativeSoHandle_ = nullptr;
 #endif
 }
 
-ImageFwkExtManager::~ImageFwkExtManager()
-{
+ImageFwkExtManager::~ImageFwkExtManager() {
 #if !defined(_WIN32) && !defined(_APPLE)
-    if (!isImageFwkExtNativeSoOpened_ || extNativeSoHandle_ == nullptr) {
-        IMAGE_LOGD("image fwk ext native so is not open when dlclose");
-        return;
-    }
-    if (dlclose(extNativeSoHandle_)) {
-        IMAGE_LOGD("extNativeSoHandle dlclose failed: %{public}s", IMAGE_FWK_EXT_NATIVE_SO.c_str());
-    } else {
-        IMAGE_LOGD("extNativeSoHandle dlclose success: %{public}s", IMAGE_FWK_EXT_NATIVE_SO.c_str());
-    }
+  if (!isImageFwkExtNativeSoOpened_ || extNativeSoHandle_ == nullptr) {
+    IMAGE_LOGD("image fwk ext native so is not open when dlclose");
+    return;
+  }
+  if (dlclose(extNativeSoHandle_)) {
+    IMAGE_LOGD("extNativeSoHandle dlclose failed: %{public}s",
+               IMAGE_FWK_EXT_NATIVE_SO.c_str());
+  } else {
+    IMAGE_LOGD("extNativeSoHandle dlclose success: %{public}s",
+               IMAGE_FWK_EXT_NATIVE_SO.c_str());
+  }
 #endif
 }
 
-bool ImageFwkExtManager::LoadImageFwkExtNativeSo()
-{
+bool ImageFwkExtManager::LoadImageFwkExtNativeSo() {
 #if !defined(_WIN32) && !defined(_APPLE)
-    ImageFuncTimer imageFuncTimer(__func__);
-    if (!isImageFwkExtNativeSoOpened_) {
-        extNativeSoHandle_ = dlopen(IMAGE_FWK_EXT_NATIVE_SO.c_str(), RTLD_LAZY);
-        if (extNativeSoHandle_ == nullptr) {
-            IMAGE_LOGE("%{public}s dlopen falied", IMAGE_FWK_EXT_NATIVE_SO.c_str());
-            return false;
-        }
-        doHardWareEncodeFunc_ = reinterpret_cast<DoHardWareEncodeFunc>(dlsym(extNativeSoHandle_, "DoHardwareEncode"));
-        hevcSoftwareDecodeFunc_ =
-            reinterpret_cast<HevcSoftwareDecodeFunc>(dlsym(extNativeSoHandle_, "HevcSoftwareDecode"));
-        if (doHardWareEncodeFunc_ == nullptr || hevcSoftwareDecodeFunc_ == nullptr) {
-            IMAGE_LOGE("DoHardwareEncode dlsym falied");
-            dlclose(extNativeSoHandle_);
-            extNativeSoHandle_ = nullptr;
-            return false;
-        }
-        isImageFwkExtNativeSoOpened_ = true;
+  ImageFuncTimer imageFuncTimer(__func__);
+  if (!isImageFwkExtNativeSoOpened_) {
+    extNativeSoHandle_ = dlopen(IMAGE_FWK_EXT_NATIVE_SO.c_str(), RTLD_LAZY);
+    if (extNativeSoHandle_ == nullptr) {
+      IMAGE_LOGE("%{public}s dlopen falied", IMAGE_FWK_EXT_NATIVE_SO.c_str());
+      return false;
     }
-    return true;
+    doHardWareEncodeFunc_ = reinterpret_cast<DoHardWareEncodeFunc>(
+        dlsym(extNativeSoHandle_, "DoHardwareEncode"));
+    hevcSoftwareDecodeFunc_ = reinterpret_cast<HevcSoftwareDecodeFunc>(
+        dlsym(extNativeSoHandle_, "HevcSoftwareDecode"));
+    if (doHardWareEncodeFunc_ == nullptr ||
+        hevcSoftwareDecodeFunc_ == nullptr) {
+      IMAGE_LOGE("DoHardwareEncode dlsym falied");
+      dlclose(extNativeSoHandle_);
+      extNativeSoHandle_ = nullptr;
+      return false;
+    }
+    isImageFwkExtNativeSoOpened_ = true;
+  }
+  return true;
 #else
-    return false;
+  return false;
 #endif
 }
 } // namespace Media

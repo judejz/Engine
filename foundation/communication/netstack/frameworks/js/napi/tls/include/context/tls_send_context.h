@@ -31,18 +31,18 @@ namespace NetStack {
 namespace TlsSocket {
 class TLSSendContext final : public BaseContext {
 public:
-    TLSSendContext() = delete;
-    explicit TLSSendContext(napi_env env, EventManager *manager);
+  TLSSendContext() = delete;
+  explicit TLSSendContext(napi_env env, EventManager *manager);
 
 public:
-    std::string data_;
-    int32_t errorNumber_ = 0;
+  std::string data_;
+  int32_t errorNumber_ = 0;
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace TlsSocket
 } // namespace NetStack

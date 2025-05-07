@@ -22,20 +22,20 @@
 
 namespace DistributedDB {
 #if (defined(OS_TYPE_WINDOWS)) || (defined(OS_TYPE_MAC))
-constexpr int EKEYREVOKED = 128;  // FOR_WIN32
+constexpr int EKEYREVOKED = 128; // FOR_WIN32
 #endif
 
 namespace OS {
 enum FileType {
-    FILE = 0,
-    PATH = 1,
-    OTHER = 2,
+  FILE = 0,
+  PATH = 1,
+  OTHER = 2,
 };
 
 struct FileAttr {
-    std::string fileName;
-    FileType fileType = FileType::FILE;
-    uint64_t fileLen = 0;
+  std::string fileName;
+  FileType fileType = FileType::FILE;
+  uint64_t fileLen = 0;
 };
 
 // Shield the representation method of file handles on different platforms
@@ -59,20 +59,24 @@ int GetMonotonicRelativeTimeInMicrosecond(uint64_t &outTime);
 
 int CreateFileByFileName(const std::string &fileName);
 
-void SplitFilePath(const std::string &filePath, std::string &fileDir, std::string &fileName);
+void SplitFilePath(const std::string &filePath, std::string &fileDir,
+                   std::string &fileName);
 
-int GetFileAttrFromPath(const std::string &filePath, std::list<FileAttr> &files, bool isNeedAllPath = false);
+int GetFileAttrFromPath(const std::string &filePath, std::list<FileAttr> &files,
+                        bool isNeedAllPath = false);
 
 int GetFilePermissions(const std::string &fileName, uint32_t &permissions);
 
 int SetFilePermissions(const std::string &fileName, uint32_t permissions);
 
-int RenameFilePath(const std::string &oldFilePath, const std::string &newFilePath);
+int RenameFilePath(const std::string &oldFilePath,
+                   const std::string &newFilePath);
 
 int OpenFile(const std::string &fileName, FileHandle *&fileHandle);
 int CloseFile(FileHandle *fileHandle);
 
-int FileLock(const FileHandle *fileHandle, bool isBlock); // be careful use block=true, may block process
+int FileLock(const FileHandle *fileHandle,
+             bool isBlock); // be careful use block=true, may block process
 int FileUnlock(FileHandle *fileHandle);
 } // namespace OS
 } // namespace DistributedDB

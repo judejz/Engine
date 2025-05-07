@@ -30,161 +30,192 @@
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocketServer {
-void TLSSocketServerAsyncWork::ExecGetCertificate(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<TlsSocket::GetCertificateContext, TLSSocketServerExec::ExecGetCertificate>(env, data);
+void TLSSocketServerAsyncWork::ExecGetCertificate(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<TlsSocket::GetCertificateContext,
+                               TLSSocketServerExec::ExecGetCertificate>(env,
+                                                                        data);
 }
 
-void TLSSocketServerAsyncWork::ExecListen(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<TlsSocket::TLSListenContext, TLSSocketServerExec::ExecListen>(env, data);
+void TLSSocketServerAsyncWork::ExecListen(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<TlsSocket::TLSListenContext,
+                               TLSSocketServerExec::ExecListen>(env, data);
 }
 
-void TLSSocketServerAsyncWork::ExecGetCipherSuites(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<ServerGetCipherSuitesContext, TLSSocketServerExec::ExecGetCipherSuites>(env, data);
+void TLSSocketServerAsyncWork::ExecGetCipherSuites(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<ServerGetCipherSuitesContext,
+                               TLSSocketServerExec::ExecGetCipherSuites>(env,
+                                                                         data);
 }
 
-void TLSSocketServerAsyncWork::ExecGetRemoteCertificate(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<ServerGetRemoteCertificateContext, TLSSocketServerExec::ExecGetRemoteCertificate>(
-        env, data);
+void TLSSocketServerAsyncWork::ExecGetRemoteCertificate(napi_env env,
+                                                        void *data) {
+  BaseAsyncWork::ExecAsyncWork<ServerGetRemoteCertificateContext,
+                               TLSSocketServerExec::ExecGetRemoteCertificate>(
+      env, data);
 }
 
-void TLSSocketServerAsyncWork::ExecGetProtocol(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<TlsSocket::GetProtocolContext, TLSSocketServerExec::ExecGetProtocol>(env, data);
+void TLSSocketServerAsyncWork::ExecGetProtocol(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<TlsSocket::GetProtocolContext,
+                               TLSSocketServerExec::ExecGetProtocol>(env, data);
 }
 
-void TLSSocketServerAsyncWork::ExecGetSignatureAlgorithms(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<ServerGetSignatureAlgorithmsContext, TLSSocketServerExec::ExecGetSignatureAlgorithms>(
-        env, data);
+void TLSSocketServerAsyncWork::ExecGetSignatureAlgorithms(napi_env env,
+                                                          void *data) {
+  BaseAsyncWork::ExecAsyncWork<ServerGetSignatureAlgorithmsContext,
+                               TLSSocketServerExec::ExecGetSignatureAlgorithms>(
+      env, data);
 }
 
-void TLSSocketServerAsyncWork::ExecSend(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<TLSServerSendContext, TLSSocketServerExec::ExecSend>(env, data);
+void TLSSocketServerAsyncWork::ExecSend(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<TLSServerSendContext,
+                               TLSSocketServerExec::ExecSend>(env, data);
 }
 
-void TLSSocketServerAsyncWork::ExecClose(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<TLSServerCloseContext, TLSSocketServerExec::ExecClose>(env, data);
+void TLSSocketServerAsyncWork::ExecClose(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<TLSServerCloseContext,
+                               TLSSocketServerExec::ExecClose>(env, data);
 }
 
-void TLSSocketServerAsyncWork::ExecStop(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<TlsSocket::TLSNapiContext, TLSSocketServerExec::ExecStop>(env, data);
+void TLSSocketServerAsyncWork::ExecStop(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<TlsSocket::TLSNapiContext,
+                               TLSSocketServerExec::ExecStop>(env, data);
 }
 
-void TLSSocketServerAsyncWork::ExecGetState(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<TlsSocket::TLSGetStateContext, TLSSocketServerExec::ExecGetState>(env, data);
+void TLSSocketServerAsyncWork::ExecGetState(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<TlsSocket::TLSGetStateContext,
+                               TLSSocketServerExec::ExecGetState>(env, data);
 }
 
-void TLSSocketServerAsyncWork::ExecGetRemoteAddress(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<ServerTLSGetRemoteAddressContext, TLSSocketServerExec::ExecGetRemoteAddress>(env,
-                                                                                                              data);
+void TLSSocketServerAsyncWork::ExecGetRemoteAddress(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<ServerTLSGetRemoteAddressContext,
+                               TLSSocketServerExec::ExecGetRemoteAddress>(env,
+                                                                          data);
 }
 
-void TLSSocketServerAsyncWork::ExecConnectionGetLocalAddress(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<TLSConnectionGetLocalAddressContext,
-        TLSSocketServerExec::ExecConnectionGetLocalAddress>(env, data);
+void TLSSocketServerAsyncWork::ExecConnectionGetLocalAddress(napi_env env,
+                                                             void *data) {
+  BaseAsyncWork::ExecAsyncWork<
+      TLSConnectionGetLocalAddressContext,
+      TLSSocketServerExec::ExecConnectionGetLocalAddress>(env, data);
 }
 
-void TLSSocketServerAsyncWork::ExecGetLocalAddress(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<TLSServerGetLocalAddressContext,
-                                 TLSSocketServerExec::ExecGetLocalAddress>(env, data);
+void TLSSocketServerAsyncWork::ExecGetLocalAddress(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<TLSServerGetLocalAddressContext,
+                               TLSSocketServerExec::ExecGetLocalAddress>(env,
+                                                                         data);
 }
 
-void TLSSocketServerAsyncWork::ExecSetExtraOptions(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<TlsSocket::TLSSetExtraOptionsContext, TLSSocketServerExec::ExecSetExtraOptions>(env,
-                                                                                                                 data);
+void TLSSocketServerAsyncWork::ExecSetExtraOptions(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<TlsSocket::TLSSetExtraOptionsContext,
+                               TLSSocketServerExec::ExecSetExtraOptions>(env,
+                                                                         data);
 }
 
-void TLSSocketServerAsyncWork::GetCertificateCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<TlsSocket::GetCertificateContext, TLSSocketServerExec::GetCertificateCallback>(
-        env, status, data);
+void TLSSocketServerAsyncWork::GetCertificateCallback(napi_env env,
+                                                      napi_status status,
+                                                      void *data) {
+  BaseAsyncWork::AsyncWorkCallback<TlsSocket::GetCertificateContext,
+                                   TLSSocketServerExec::GetCertificateCallback>(
+      env, status, data);
 }
 
-void TLSSocketServerAsyncWork::ListenCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<TlsSocket::TLSListenContext, TLSSocketServerExec::ListenCallback>(env, status,
-                                                                                                       data);
+void TLSSocketServerAsyncWork::ListenCallback(napi_env env, napi_status status,
+                                              void *data) {
+  BaseAsyncWork::AsyncWorkCallback<TlsSocket::TLSListenContext,
+                                   TLSSocketServerExec::ListenCallback>(
+      env, status, data);
 }
 
-void TLSSocketServerAsyncWork::GetCipherSuitesCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<ServerGetCipherSuitesContext, TLSSocketServerExec::GetCipherSuitesCallback>(
-        env, status, data);
+void TLSSocketServerAsyncWork::GetCipherSuitesCallback(napi_env env,
+                                                       napi_status status,
+                                                       void *data) {
+  BaseAsyncWork::AsyncWorkCallback<
+      ServerGetCipherSuitesContext,
+      TLSSocketServerExec::GetCipherSuitesCallback>(env, status, data);
 }
 
-void TLSSocketServerAsyncWork::GetRemoteCertificateCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<ServerGetRemoteCertificateContext,
-                                     TLSSocketServerExec::GetRemoteCertificateCallback>(env, status, data);
+void TLSSocketServerAsyncWork::GetRemoteCertificateCallback(napi_env env,
+                                                            napi_status status,
+                                                            void *data) {
+  BaseAsyncWork::AsyncWorkCallback<
+      ServerGetRemoteCertificateContext,
+      TLSSocketServerExec::GetRemoteCertificateCallback>(env, status, data);
 }
 
-void TLSSocketServerAsyncWork::GetProtocolCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<TlsSocket::GetProtocolContext, TLSSocketServerExec::GetProtocolCallback>(
-        env, status, data);
+void TLSSocketServerAsyncWork::GetProtocolCallback(napi_env env,
+                                                   napi_status status,
+                                                   void *data) {
+  BaseAsyncWork::AsyncWorkCallback<TlsSocket::GetProtocolContext,
+                                   TLSSocketServerExec::GetProtocolCallback>(
+      env, status, data);
 }
 
-void TLSSocketServerAsyncWork::GetSignatureAlgorithmsCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<ServerGetSignatureAlgorithmsContext,
-                                     TLSSocketServerExec::GetSignatureAlgorithmsCallback>(env, status, data);
+void TLSSocketServerAsyncWork::GetSignatureAlgorithmsCallback(
+    napi_env env, napi_status status, void *data) {
+  BaseAsyncWork::AsyncWorkCallback<
+      ServerGetSignatureAlgorithmsContext,
+      TLSSocketServerExec::GetSignatureAlgorithmsCallback>(env, status, data);
 }
 
-void TLSSocketServerAsyncWork::SendCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<TLSServerSendContext, TLSSocketServerExec::SendCallback>(env, status, data);
+void TLSSocketServerAsyncWork::SendCallback(napi_env env, napi_status status,
+                                            void *data) {
+  BaseAsyncWork::AsyncWorkCallback<TLSServerSendContext,
+                                   TLSSocketServerExec::SendCallback>(
+      env, status, data);
 }
 
-void TLSSocketServerAsyncWork::CloseCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<TLSServerCloseContext, TLSSocketServerExec::CloseCallback>(env, status, data);
+void TLSSocketServerAsyncWork::CloseCallback(napi_env env, napi_status status,
+                                             void *data) {
+  BaseAsyncWork::AsyncWorkCallback<TLSServerCloseContext,
+                                   TLSSocketServerExec::CloseCallback>(
+      env, status, data);
 }
 
-void TLSSocketServerAsyncWork::StopCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<TlsSocket::TLSNapiContext, TLSSocketServerExec::StopCallback>(env, status, data);
+void TLSSocketServerAsyncWork::StopCallback(napi_env env, napi_status status,
+                                            void *data) {
+  BaseAsyncWork::AsyncWorkCallback<TlsSocket::TLSNapiContext,
+                                   TLSSocketServerExec::StopCallback>(
+      env, status, data);
 }
 
-void TLSSocketServerAsyncWork::GetStateCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<TlsSocket::TLSGetStateContext, TLSSocketServerExec::GetStateCallback>(env, status,
-                                                                                                           data);
+void TLSSocketServerAsyncWork::GetStateCallback(napi_env env,
+                                                napi_status status,
+                                                void *data) {
+  BaseAsyncWork::AsyncWorkCallback<TlsSocket::TLSGetStateContext,
+                                   TLSSocketServerExec::GetStateCallback>(
+      env, status, data);
 }
 
-void TLSSocketServerAsyncWork::GetRemoteAddressCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<ServerTLSGetRemoteAddressContext, TLSSocketServerExec::GetRemoteAddressCallback>(
-        env, status, data);
+void TLSSocketServerAsyncWork::GetRemoteAddressCallback(napi_env env,
+                                                        napi_status status,
+                                                        void *data) {
+  BaseAsyncWork::AsyncWorkCallback<
+      ServerTLSGetRemoteAddressContext,
+      TLSSocketServerExec::GetRemoteAddressCallback>(env, status, data);
 }
 
-void TLSSocketServerAsyncWork::GetConnectionLocalAddressCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<TLSConnectionGetLocalAddressContext,
-        TLSSocketServerExec::GetConnectionLocalAddressCallback>(env, status, data);
+void TLSSocketServerAsyncWork::GetConnectionLocalAddressCallback(
+    napi_env env, napi_status status, void *data) {
+  BaseAsyncWork::AsyncWorkCallback<
+      TLSConnectionGetLocalAddressContext,
+      TLSSocketServerExec::GetConnectionLocalAddressCallback>(env, status,
+                                                              data);
 }
 
-void TLSSocketServerAsyncWork::GetLocalAddressCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<TLSServerGetLocalAddressContext, TLSSocketServerExec::GetLocalAddressCallback>(
-        env, status, data);
+void TLSSocketServerAsyncWork::GetLocalAddressCallback(napi_env env,
+                                                       napi_status status,
+                                                       void *data) {
+  BaseAsyncWork::AsyncWorkCallback<
+      TLSServerGetLocalAddressContext,
+      TLSSocketServerExec::GetLocalAddressCallback>(env, status, data);
 }
 
-void TLSSocketServerAsyncWork::SetExtraOptionsCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<TlsSocket::TLSSetExtraOptionsContext,
-                                     TLSSocketServerExec::SetExtraOptionsCallback>(env, status, data);
+void TLSSocketServerAsyncWork::SetExtraOptionsCallback(napi_env env,
+                                                       napi_status status,
+                                                       void *data) {
+  BaseAsyncWork::AsyncWorkCallback<
+      TlsSocket::TLSSetExtraOptionsContext,
+      TLSSocketServerExec::SetExtraOptionsCallback>(env, status, data);
 }
 } // namespace TlsSocketServer
 } // namespace NetStack

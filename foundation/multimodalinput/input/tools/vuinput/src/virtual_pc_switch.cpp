@@ -17,11 +17,11 @@
 
 namespace OHOS {
 namespace MMI {
-VirtualPcSwitch::VirtualPcSwitch() : VirtualDevice("Virtual PcSwitch", BUS_USB, 0x27c6, 0x100)
-{
-    eventTypes_ = { EV_KEY, EV_SW };
-    keys_ = { KEY_POWER };
-    switches_ = { SW_LID };
+VirtualPcSwitch::VirtualPcSwitch()
+    : VirtualDevice("Virtual PcSwitch", BUS_USB, 0x27c6, 0x100) {
+  eventTypes_ = {EV_KEY, EV_SW};
+  keys_ = {KEY_POWER};
+  switches_ = {SW_LID};
 }
 } // namespace MMI
 } // namespace OHOS

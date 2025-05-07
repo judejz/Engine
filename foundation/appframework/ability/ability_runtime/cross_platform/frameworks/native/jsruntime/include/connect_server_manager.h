@@ -31,7 +31,7 @@ public:
     void RemoveInstance(int32_t instanceId);
     void SendInspector(const std::string& jsonTreeStr, const std::string& jsonSnapshotStr);
     void SetLayoutInspectorCallback(
-        const std::function<void(int32_t)> &createLayoutInfo, const std::function<void(bool)> &setStatus);
+        const std::function<void(int32_t)>& createLayoutInfo, const std::function<void(bool)>& setStatus);
     std::function<void(int32_t)> GetLayoutInspectorCallback();
 
 private:

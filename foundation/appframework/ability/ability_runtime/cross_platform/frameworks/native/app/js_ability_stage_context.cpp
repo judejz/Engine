@@ -40,8 +40,7 @@ napi_value CreateJsAbilityStageContext(
     }
     auto configuration = context->GetConfiguration();
     if (configuration != nullptr && objValue != nullptr) {
-        napi_set_named_property(env, objValue, "config",
-            CreateJsConfiguration(env, *configuration));
+        napi_set_named_property(env, objValue, "config", CreateJsConfiguration(env, *configuration));
     }
     return objValue;
 }

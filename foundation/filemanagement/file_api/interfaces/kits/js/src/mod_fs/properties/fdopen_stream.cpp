@@ -30,91 +30,95 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static tuple<bool, int, string> GetFdopenStreamArgs(napi_env env, const NFuncArg &funcArg)
-{
-    auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
-    if (!resGetFirstArg) {
-        return { false, -1, "" };
-    }
+static tuple<bool, int, string> GetFdopenStreamArgs(napi_env env,
+                                                    const NFuncArg &funcArg) {
+  auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
+  if (!resGetFirstArg) {
+    return {false, -1, ""};
+  }
 
-    auto [resGetSecondArg, mode, unused] = NVal(env, funcArg[NARG_POS::SECOND]).ToUTF8String();
-    if (!resGetSecondArg) {
-        return { false, -1, "" };
-    }
+  auto [resGetSecondArg, mode, unused] =
+      NVal(env, funcArg[NARG_POS::SECOND]).ToUTF8String();
+  if (!resGetSecondArg) {
+    return {false, -1, ""};
+  }
 
-    return { true, fd, mode.get() };
+  return {true, fd, mode.get()};
 }
 
-napi_value FdopenStream::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::TWO)) {
-        HILOGE("Number of arguments unmatched");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
+napi_value FdopenStream::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::TWO)) {
+    HILOGE("Number of arguments unmatched");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
 
-    auto [resGetFdopenStreamArgs, fd, mode] = GetFdopenStreamArgs(env, funcArg);
-    if (!resGetFdopenStreamArgs || fd < 0) {
-        HILOGE("Invalid fd or mode from JS arugments");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
+  auto [resGetFdopenStreamArgs, fd, mode] = GetFdopenStreamArgs(env, funcArg);
+  if (!resGetFdopenStreamArgs || fd < 0) {
+    HILOGE("Invalid fd or mode from JS arugments");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
+  FILE *file = fdopen(fd, mode.c_str());
+  if (!file) {
+    HILOGE("Failed to fdopen file by path");
+    NError(errno).ThrowErr(env);
+    return nullptr;
+  }
+  std::shared_ptr<FILE> fp(file, fclose);
+  return CommonFunc::InstantiateStream(env, move(fp)).val_;
+}
+
+napi_value FdopenStream::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::TWO, NARG_CNT::THREE)) {
+    HILOGE("Number of arguments unmatched");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
+
+  auto [resGetFdopenStreamArgs, fd, mode] = GetFdopenStreamArgs(env, funcArg);
+  if (!resGetFdopenStreamArgs || fd < 0) {
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
+
+  shared_ptr<AsyncFdopenStreamArg> arg =
+      CreateSharedPtr<AsyncFdopenStreamArg>();
+  if (arg == nullptr) {
+    HILOGE("Failed to request heap memory.");
+    NError(ENOMEM).ThrowErr(env);
+    return nullptr;
+  }
+  auto cbExec = [arg, fd = fd, mode = mode]() -> NError {
     FILE *file = fdopen(fd, mode.c_str());
     if (!file) {
-        HILOGE("Failed to fdopen file by path");
-        NError(errno).ThrowErr(env);
-        return nullptr;
+      HILOGE("Failed to fdopen file by path");
+      return NError(errno);
     }
-    std::shared_ptr<FILE> fp(file, fclose);
-    return CommonFunc::InstantiateStream(env, move(fp)).val_;
-}
+    arg->fp = std::shared_ptr<FILE>(file, fclose);
+    return NError(ERRNO_NOERR);
+  };
 
-napi_value FdopenStream::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::TWO, NARG_CNT::THREE)) {
-        HILOGE("Number of arguments unmatched");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
+  auto cbCompl = [arg](napi_env env, NError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
     }
+    return CommonFunc::InstantiateStream(env, move(arg->fp));
+  };
 
-    auto [resGetFdopenStreamArgs, fd, mode] = GetFdopenStreamArgs(env, funcArg);
-    if (!resGetFdopenStreamArgs || fd < 0) {
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
-
-    shared_ptr<AsyncFdopenStreamArg> arg = CreateSharedPtr<AsyncFdopenStreamArg>();
-    if (arg == nullptr) {
-        HILOGE("Failed to request heap memory.");
-        NError(ENOMEM).ThrowErr(env);
-        return nullptr;
-    }
-    auto cbExec = [arg, fd = fd, mode = mode]() -> NError {
-        FILE *file = fdopen(fd, mode.c_str());
-        if (!file) {
-            HILOGE("Failed to fdopen file by path");
-            return NError(errno);
-        }
-        arg->fp = std::shared_ptr<FILE>(file, fclose);
-        return NError(ERRNO_NOERR);
-    };
-
-    auto cbCompl = [arg](napi_env env, NError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        }
-        return CommonFunc::InstantiateStream(env, move(arg->fp));
-    };
-
-    NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::TWO) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_FDOPENSTREAM_NAME, cbExec, cbCompl).val_;
-    } else {
-        NVal cb(env, funcArg[NARG_POS::THIRD]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(PROCEDURE_FDOPENSTREAM_NAME, cbExec, cbCompl).val_;
-    }
+  NVal thisVar(env, funcArg.GetThisVar());
+  if (funcArg.GetArgc() == NARG_CNT::TWO) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(PROCEDURE_FDOPENSTREAM_NAME, cbExec, cbCompl)
+        .val_;
+  } else {
+    NVal cb(env, funcArg[NARG_POS::THIRD]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(PROCEDURE_FDOPENSTREAM_NAME, cbExec, cbCompl)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace FileManagement

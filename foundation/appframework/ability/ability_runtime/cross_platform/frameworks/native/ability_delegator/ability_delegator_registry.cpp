@@ -37,10 +37,10 @@ std::shared_ptr<AbilityDelegatorArgs> AbilityDelegatorRegistry::GetArguments()
 }
 
 void AbilityDelegatorRegistry::RegisterInstance(
-    const std::shared_ptr<AbilityDelegator> &delegator, const std::shared_ptr<AbilityDelegatorArgs> &args)
+    const std::shared_ptr<AbilityDelegator>& delegator, const std::shared_ptr<AbilityDelegatorArgs>& args)
 {
     abilityDelegator_ = delegator;
     abilityDelegatorArgs_ = args;
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

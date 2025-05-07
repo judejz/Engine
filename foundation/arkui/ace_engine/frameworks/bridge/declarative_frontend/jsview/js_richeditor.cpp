@@ -29,6 +29,7 @@
 #include "bridge/declarative_frontend/engine/functions/js_function.h"
 #include "bridge/declarative_frontend/engine/js_ref_ptr.h"
 #include "bridge/declarative_frontend/engine/js_types.h"
+#include "bridge/declarative_frontend/engine/jsi/js_ui_index.h"
 #include "bridge/declarative_frontend/engine/jsi/jsi_types.h"
 #include "bridge/declarative_frontend/jsview/js_container_base.h"
 #include "bridge/declarative_frontend/jsview/js_image.h"
@@ -54,7 +55,6 @@
 #include "core/components_v2/inspector/utils.h"
 #include "frameworks/bridge/common/utils/engine_helper.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_text.h"
-#include "bridge/declarative_frontend/engine/jsi/js_ui_index.h"
 
 namespace OHOS::Ace {
 std::unique_ptr<RichEditorModel> RichEditorModel::instance_ = nullptr;
@@ -81,11 +81,7 @@ RichEditorModel* RichEditorModel::GetInstance()
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
-enum class RenderingStrategy {
-    SINGLE = 0,
-    MULTIPLE_COLOR,
-    MULTIPLE_OPACITY
-};
+enum class RenderingStrategy { SINGLE = 0, MULTIPLE_COLOR, MULTIPLE_OPACITY };
 
 CalcDimension JSRichEditor::ParseLengthMetrics(const JSRef<JSObject>& obj)
 {
@@ -443,11 +439,10 @@ void JSRichEditor::SetOnSelectionChange(const JSCallbackInfo& args)
     if (args.Length() < 1 || !args[0]->IsFunction()) {
         return;
     }
-    auto jsSelectFunc =
-        AceType::MakeRefPtr<JsEventFunction<SelectionRangeInfo, 1>>(JSRef<JSFunc>::Cast(args[0]),
-        CreateJSSelectionRange);
-    auto onSelectionChange =
-        [execCtx = args.GetExecutionContext(), func = std::move(jsSelectFunc)](const BaseEventInfo* info) {
+    auto jsSelectFunc = AceType::MakeRefPtr<JsEventFunction<SelectionRangeInfo, 1>>(
+        JSRef<JSFunc>::Cast(args[0]), CreateJSSelectionRange);
+    auto onSelectionChange = [execCtx = args.GetExecutionContext(), func = std::move(jsSelectFunc)](
+                                 const BaseEventInfo* info) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         const auto* eventInfo = TypeInfoHelper::DynamicCast<SelectionRangeInfo>(info);
         func->Execute(*eventInfo);
@@ -629,7 +624,7 @@ void JSRichEditor::SetCustomKeyboard(const JSCallbackInfo& args)
         return;
     }
     bool supportAvoidance = false;
-    if (args.Length() == 2 && args[1]->IsObject()) {  //  2 here refers to the number of parameters
+    if (args.Length() == 2 && args[1]->IsObject()) { //  2 here refers to the number of parameters
         auto paramObject = JSRef<JSObject>::Cast(args[1]);
         auto isSupportAvoidance = paramObject->GetProperty("supportAvoidance");
         if (!isSupportAvoidance->IsNull() && isSupportAvoidance->IsBoolean()) {
@@ -755,8 +750,7 @@ void JSRichEditor::SetJSDeleteSpan(JSRef<JSObject>& spanResultObj, const NG::Ric
         }
         case NG::SpanResultType::SYMBOL: {
             spanResultObj->SetProperty<std::string>("value", it.GetValueString());
-            spanResultObj->SetPropertyObject(
-                "symbolSpanStyle", CreateJSSymbolSpanStyleResult(it.GetSymbolSpanStyle()));
+            spanResultObj->SetPropertyObject("symbolSpanStyle", CreateJSSymbolSpanStyleResult(it.GetSymbolSpanStyle()));
             spanResultObj->SetPropertyObject("valueResource", CreateJSValueResource(it.GetValueResource()));
             break;
         }
@@ -799,8 +793,8 @@ void JSRichEditor::SetChangeTextSpans(
     }
 }
 
-void JSRichEditor::SetTextChangeSpanResult(JSRef<JSObject>& resultObj,
-    const NG::RichEditorAbstractSpanResult& spanResult)
+void JSRichEditor::SetTextChangeSpanResult(
+    JSRef<JSObject>& resultObj, const NG::RichEditorAbstractSpanResult& spanResult)
 {
     JSRef<JSObject> textStyleObj = JSRef<JSObject>::New();
     CreateTextStyleObj(textStyleObj, spanResult);
@@ -810,16 +804,16 @@ void JSRichEditor::SetTextChangeSpanResult(JSRef<JSObject>& resultObj,
     resultObj->SetPropertyObject("paragraphStyle", CreateJSParagraphStyle(spanResult.GetTextStyle()));
 }
 
-void JSRichEditor::SetSymbolChangeSpanResult(JSRef<JSObject>& resultObj,
-    const NG::RichEditorAbstractSpanResult& spanResult)
+void JSRichEditor::SetSymbolChangeSpanResult(
+    JSRef<JSObject>& resultObj, const NG::RichEditorAbstractSpanResult& spanResult)
 {
     resultObj->SetPropertyObject("symbolSpanStyle", CreateJSSymbolSpanStyleResult(spanResult.GetSymbolSpanStyle()));
     resultObj->SetPropertyObject("valueResource", CreateJSValueResource(spanResult.GetValueResource()));
     resultObj->SetPropertyObject("paragraphStyle", CreateJSParagraphStyle(spanResult.GetTextStyle()));
 }
 
-void JSRichEditor::SetImageChangeSpanResult(JSRef<JSObject>& resultObj,
-    const NG::RichEditorAbstractSpanResult& spanResult)
+void JSRichEditor::SetImageChangeSpanResult(
+    JSRef<JSObject>& resultObj, const NG::RichEditorAbstractSpanResult& spanResult)
 {
     auto valuePixelMap = spanResult.GetValuePixelMap();
     auto returnWidth = spanResult.GetSizeWidth();
@@ -1214,9 +1208,8 @@ void JSRichEditor::SetEnterKeyType(const JSCallbackInfo& info)
 Local<JSValueRef> JSRichEditor::JsKeepEditableState(panda::JsiRuntimeCallInfo* info)
 {
     Local<JSValueRef> thisObj = info->GetThisRef();
-    auto eventInfo =
-        static_cast<NG::TextFieldCommonEvent*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-            info->GetVM(), 0));
+    auto eventInfo = static_cast<NG::TextFieldCommonEvent*>(
+        panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(info->GetVM(), 0));
     if (eventInfo) {
         eventInfo->SetKeepEditable(true);
     }
@@ -1417,8 +1410,7 @@ void JSRichEditorController::ParseJsSymbolSpanStyle(
     }
 }
 
-void ParseUserGesture(
-    const JSCallbackInfo& args, UserGestureOptions& gestureOption, const std::string& spanType)
+void ParseUserGesture(const JSCallbackInfo& args, UserGestureOptions& gestureOption, const std::string& spanType)
 {
     if (args.Length() < 2) {
         return;
@@ -1458,7 +1450,7 @@ void ParseUserGesture(
             auto jsLongPressFunc = AceType::MakeRefPtr<JsClickFunction>(JSRef<JSFunc>::Cast(onLongPressFunc));
             auto* targetNode = NG::ViewStackProcessor::GetInstance()->GetMainFrameNode();
             auto onLongPress = [execCtx = args.GetExecutionContext(), func = jsLongPressFunc, spanTypeInner = spanType,
-                                   node =  AceType::WeakClaim(targetNode)](BaseEventInfo* info) {
+                                   node = AceType::WeakClaim(targetNode)](BaseEventInfo* info) {
                 JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
                 auto* longPressInfo = TypeInfoHelper::DynamicCast<GestureEvent>(info);
                 ACE_SCORING_EVENT(spanTypeInner + ".onLongPress");
@@ -1616,8 +1608,8 @@ void JSRichEditorController::AddTextSpan(const JSCallbackInfo& args)
     }
     TextSpanOptions options;
     std::string spanValue;
-    if (!args[0]->IsEmpty() && args[0]->IsString() && args[0]->ToString() != ""
-        && JSContainerBase::ParseJsString(args[0], spanValue)) {
+    if (!args[0]->IsEmpty() && args[0]->IsString() && args[0]->ToString() != "" &&
+        JSContainerBase::ParseJsString(args[0], spanValue)) {
         options.value = spanValue;
     } else {
         TAG_LOGE(AceLogTag::ACE_RICH_TEXT, "args error");
@@ -1935,8 +1927,8 @@ std::pair<int32_t, int32_t> ParseRange(const JSRef<JSObject>& object)
 }
 } // namespace
 
-void JSRichEditorController::ParseWordBreakParagraphStyle(const JSRef<JSObject>& styleObject,
-    struct UpdateParagraphStyle& style)
+void JSRichEditorController::ParseWordBreakParagraphStyle(
+    const JSRef<JSObject>& styleObject, struct UpdateParagraphStyle& style)
 {
     auto wordBreakObj = styleObject->GetProperty("wordBreak");
     if (wordBreakObj->IsNull() || !wordBreakObj->IsNumber()) {
@@ -1962,8 +1954,8 @@ void JSRichEditorController::ParseLineBreakStrategyParagraphStyle(
     }
 }
 
-void JSRichEditorController::ParseTextAlignParagraphStyle(const JSRef<JSObject>& styleObject,
-    struct UpdateParagraphStyle& style)
+void JSRichEditorController::ParseTextAlignParagraphStyle(
+    const JSRef<JSObject>& styleObject, struct UpdateParagraphStyle& style)
 {
     auto textAlignObj = styleObject->GetProperty("textAlign");
     if (!textAlignObj->IsNull() && textAlignObj->IsNumber()) {
@@ -2165,8 +2157,8 @@ void JSRichEditorBaseController::SetTypingStyle(const JSCallbackInfo& info)
     ContainerScope scope(instanceId_ < 0 ? Container::CurrentId() : instanceId_);
     auto controller = controllerWeak_.Upgrade();
     CHECK_NULL_VOID(controller);
-    bool isBelowApi12 = !AceApplicationInfo::GetInstance().
-        GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE);
+    bool isBelowApi12 =
+        !AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE);
     if (isBelowApi12 && !info[0]->IsObject()) {
         return;
     }
@@ -2300,9 +2292,8 @@ void JSRichEditorBaseController::ParseJsLineHeightLetterSpacingTextStyle(const J
     }
 }
 
-
-void JSRichEditorBaseController::ParseJsFontFeatureTextStyle(const JSRef<JSObject>& styleObject,
-    TextStyle& style, struct UpdateSpanStyle& updateSpanStyle)
+void JSRichEditorBaseController::ParseJsFontFeatureTextStyle(
+    const JSRef<JSObject>& styleObject, TextStyle& style, struct UpdateSpanStyle& updateSpanStyle)
 {
     JSRef<JSVal> fontFeature = styleObject->GetProperty("fontFeature");
     std::string feature;
@@ -2412,19 +2403,18 @@ JSRef<JSObject> JSRichEditorBaseController::CreateTypingStyleResult(const struct
         decorationObj->SetProperty<int32_t>("type", static_cast<int32_t>(typingStyle.updateTextDecoration.value()));
     }
     if (typingStyle.updateTextDecorationColor.has_value()) {
-        decorationObj->SetProperty<std::string>(
-            "color", typingStyle.updateTextDecorationColor.value().ColorToString());
+        decorationObj->SetProperty<std::string>("color", typingStyle.updateTextDecorationColor.value().ColorToString());
     }
     if (typingStyle.updateTextDecorationStyle.has_value()) {
-        decorationObj->SetProperty<int32_t>("style",
-            static_cast<int32_t>(typingStyle.updateTextDecorationStyle.value()));
+        decorationObj->SetProperty<int32_t>(
+            "style", static_cast<int32_t>(typingStyle.updateTextDecorationStyle.value()));
     }
     if (typingStyle.updateTextDecoration.has_value() || typingStyle.updateTextDecorationColor.has_value()) {
         tyingStyleObj->SetPropertyObject("decoration", decorationObj);
     }
     if (typingStyle.updateTextShadows.has_value()) {
-        tyingStyleObj->SetPropertyObject("textShadows",
-            JSRichEditor::CreateJsTextShadowObjectArray(typingStyle.updateTextShadows.value()));
+        tyingStyleObj->SetPropertyObject(
+            "textShadows", JSRichEditor::CreateJsTextShadowObjectArray(typingStyle.updateTextShadows.value()));
     }
     return tyingStyleObj;
 }

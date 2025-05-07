@@ -12,14 +12,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <string>
-#include "gtest/gtest.h"
+#include "avcodec_codec_name.h"
+#include "native_avcodec_base.h"
 #include "native_avcodec_videodecoder.h"
 #include "native_averrors.h"
-#include "videodec_sample.h"
 #include "videodec_api11_sample.h"
-#include "native_avcodec_base.h"
-#include "avcodec_codec_name.h"
+#include "videodec_sample.h"
+#include "gtest/gtest.h"
+#include <string>
 
 #ifdef SUPPORT_DRM
 #include "native_mediakeysession.h"
@@ -37,19 +37,19 @@ namespace OHOS {
 namespace Media {
 class SwdecFuncNdkTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    void InputFunc();
-    void OutputFunc();
-    void Release();
-    int32_t Stop();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  void InputFunc();
+  void OutputFunc();
+  void Release();
+  int32_t Stop();
 
 protected:
-    const string CODEC_NAME = "video_decoder.avc";
-    const char *INP_DIR_720_30 = "/data/test/media/1280_720_30_10Mb.h264";
-    const char *INP_DIR_1080_30 = "/data/test/media/1920_1080_10_30Mb.h264";
+  const string CODEC_NAME = "video_decoder.avc";
+  const char *INP_DIR_720_30 = "/data/test/media/1280_720_30_10Mb.h264";
+  const char *INP_DIR_1080_30 = "/data/test/media/1920_1080_10_30Mb.h264";
 };
 } // namespace Media
 } // namespace OHOS
@@ -65,10 +65,10 @@ namespace {
  * @tc.name      : create nonexist decoder
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0200, TestSize.Level1)
-{
-    OH_AVCodec *vdec_ = OH_VideoDecoder_CreateByName("OMX.h264.decode.111.222.333");
-    ASSERT_EQ(nullptr, vdec_);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0200, TestSize.Level1) {
+  OH_AVCodec *vdec_ =
+      OH_VideoDecoder_CreateByName("OMX.h264.decode.111.222.333");
+  ASSERT_EQ(nullptr, vdec_);
 }
 
 /**
@@ -76,17 +76,17 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0200, TestSize.Level1)
  * @tc.name      : test h264  decode buffer
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0300, TestSize.Level0)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = false;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->RunVideoDec("OH.Media.Codec.Decoder.Video.AVC"));
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0300, TestSize.Level0) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = false;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->RunVideoDec("OH.Media.Codec.Decoder.Video.AVC"));
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -94,20 +94,20 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0300, TestSize.Level0)
  * @tc.name      : test h264  decode surface
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0400, TestSize.Level0)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->SURFACE_OUTPUT = true;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->RunVideoDec_Surface("OH.Media.Codec.Decoder.Video.AVC"));
-    vDecSample->WaitForEOS();
-    bool isVaild = false;
-    OH_VideoDecoder_IsValid(vDecSample->vdec_, &isVaild);
-    ASSERT_EQ(false, isVaild);
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0400, TestSize.Level0) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->SURFACE_OUTPUT = true;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  ASSERT_EQ(AV_ERR_OK, vDecSample->RunVideoDec_Surface(
+                           "OH.Media.Codec.Decoder.Video.AVC"));
+  vDecSample->WaitForEOS();
+  bool isVaild = false;
+  OH_VideoDecoder_IsValid(vDecSample->vdec_, &isVaild);
+  ASSERT_EQ(false, isVaild);
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -115,20 +115,20 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0400, TestSize.Level0)
  * @tc.name      : test set EOS when last frame
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0700, TestSize.Level1)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = false;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
-    ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0700, TestSize.Level1) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = false;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
+  ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -136,21 +136,21 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0700, TestSize.Level1)
  * @tc.name      : test set EOS before last frame then stop
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0800, TestSize.Level1)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = false;
-    vDecSample->BEFORE_EOS_INPUT = true;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
-    ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0800, TestSize.Level1) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = false;
+  vDecSample->BEFORE_EOS_INPUT = true;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
+  ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 /**
  * @tc.number    : VIDEO_SWDEC_FUNCTION_4000
@@ -158,18 +158,18 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0800, TestSize.Level1)
  * @tc.desc      : function test
  */
 
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_4000, TestSize.Level1)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = true;
-    vDecSample->BEFORE_EOS_INPUT = true;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->RunVideoDec_Surface("OH.Media.Codec.Decoder.Video.AVC"));
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_4000, TestSize.Level1) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = true;
+  vDecSample->BEFORE_EOS_INPUT = true;
+  ASSERT_EQ(AV_ERR_OK, vDecSample->RunVideoDec_Surface(
+                           "OH.Media.Codec.Decoder.Video.AVC"));
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -177,27 +177,27 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_4000, TestSize.Level1)
  * @tc.name      : test reconfigure for new file with one decoder
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1000, TestSize.Level1)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = false;
-    vDecSample->AFTER_EOS_DESTORY_CODEC = false;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
-    ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(AV_ERR_OK, vDecSample->errCount);
-    ASSERT_EQ(AV_ERR_OK, vDecSample->Reset());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1000, TestSize.Level1) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = false;
+  vDecSample->AFTER_EOS_DESTORY_CODEC = false;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
+  ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(AV_ERR_OK, vDecSample->errCount);
+  ASSERT_EQ(AV_ERR_OK, vDecSample->Reset());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -205,26 +205,27 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1000, TestSize.Level1)
  * @tc.name      : test reconfigure for new file with the recreated decoder
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1100, TestSize.Level1)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = false;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
-    ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
-    ASSERT_EQ(AV_ERR_OK, vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
-    ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1100, TestSize.Level1) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = false;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
+  ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
+  ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -232,21 +233,21 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1100, TestSize.Level1)
  * @tc.name      : repeat start and stop 5 times before EOS
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1200, TestSize.Level2)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = false;
-    vDecSample->REPEAT_START_STOP_BEFORE_EOS = 5;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
-    ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1200, TestSize.Level2) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = false;
+  vDecSample->REPEAT_START_STOP_BEFORE_EOS = 5;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
+  ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -254,21 +255,21 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1200, TestSize.Level2)
  * @tc.name      : repeat start and flush 5 times before EOS
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1300, TestSize.Level2)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = false;
-    vDecSample->REPEAT_START_FLUSH_BEFORE_EOS = 5;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
-    ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1300, TestSize.Level2) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = false;
+  vDecSample->REPEAT_START_FLUSH_BEFORE_EOS = 5;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
+  ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -276,21 +277,21 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1300, TestSize.Level2)
  * @tc.name      : set larger width and height
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1400, TestSize.Level2)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_720_30;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = false;
-    vDecSample->checkOutPut = false;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
-    ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1400, TestSize.Level2) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_720_30;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = false;
+  vDecSample->checkOutPut = false;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
+  ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -298,21 +299,21 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1400, TestSize.Level2)
  * @tc.name      : set the width and height to a samller value
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1500, TestSize.Level2)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->DEFAULT_WIDTH = 1280;
-    vDecSample->DEFAULT_HEIGHT = 720;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = false;
-    vDecSample->checkOutPut = false;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
-    ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1500, TestSize.Level2) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->DEFAULT_WIDTH = 1280;
+  vDecSample->DEFAULT_HEIGHT = 720;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = false;
+  vDecSample->checkOutPut = false;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
+  ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -320,21 +321,21 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1500, TestSize.Level2)
  * @tc.name      : resolution change
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1600, TestSize.Level2)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = "/data/test/media/resolutionChange.h264";
-    vDecSample->DEFAULT_WIDTH = 1104;
-    vDecSample->DEFAULT_HEIGHT = 622;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = false;
-    vDecSample->checkOutPut = false;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
-    ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1600, TestSize.Level2) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = "/data/test/media/resolutionChange.h264";
+  vDecSample->DEFAULT_WIDTH = 1104;
+  vDecSample->DEFAULT_HEIGHT = 622;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = false;
+  vDecSample->checkOutPut = false;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->CreateVideoDecoder("OH.Media.Codec.Decoder.Video.AVC"));
+  ASSERT_EQ(AV_ERR_OK, vDecSample->ConfigureVideoDecoder());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->SetVideoDecoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vDecSample->StartVideoDecoder());
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -342,17 +343,17 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1600, TestSize.Level2)
  * @tc.name      : decode h264 stream ,output pixel format is nv21
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1700, TestSize.Level2)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->DEFAULT_PIXEL_FORMAT = AV_PIXEL_FORMAT_NV21;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->RunVideoDec("OH.Media.Codec.Decoder.Video.AVC"));
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1700, TestSize.Level2) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->DEFAULT_PIXEL_FORMAT = AV_PIXEL_FORMAT_NV21;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->RunVideoDec("OH.Media.Codec.Decoder.Video.AVC"));
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -360,17 +361,17 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1700, TestSize.Level2)
  * @tc.name      : decode h264 stream ,output pixel format is rgba
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1800, TestSize.Level2)
-{
-    auto vDecSample = make_shared<VDecNdkSample>();
-    vDecSample->INP_DIR = INP_DIR_1080_30;
-    vDecSample->DEFAULT_WIDTH = 1920;
-    vDecSample->DEFAULT_HEIGHT = 1080;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->DEFAULT_PIXEL_FORMAT = AV_PIXEL_FORMAT_RGBA;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->RunVideoDec("OH.Media.Codec.Decoder.Video.AVC"));
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1800, TestSize.Level2) {
+  auto vDecSample = make_shared<VDecNdkSample>();
+  vDecSample->INP_DIR = INP_DIR_1080_30;
+  vDecSample->DEFAULT_WIDTH = 1920;
+  vDecSample->DEFAULT_HEIGHT = 1080;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->DEFAULT_PIXEL_FORMAT = AV_PIXEL_FORMAT_RGBA;
+  ASSERT_EQ(AV_ERR_OK,
+            vDecSample->RunVideoDec("OH.Media.Codec.Decoder.Video.AVC"));
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 
 /**
@@ -378,17 +379,17 @@ HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_1800, TestSize.Level2)
  * @tc.name      : test h264 asyn decode surface,use at time
  * @tc.desc      : function test
  */
-HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_ATTIME_0010, TestSize.Level0)
-{
-    auto vDecSample = make_shared<VDecAPI11Sample>();
-    vDecSample->INP_DIR = INP_DIR_720_30;
-    vDecSample->DEFAULT_WIDTH = 1280;
-    vDecSample->DEFAULT_HEIGHT = 720;
-    vDecSample->DEFAULT_FRAME_RATE = 30;
-    vDecSample->SURFACE_OUTPUT = true;
-    vDecSample->rsAtTime = true;
-    ASSERT_EQ(AV_ERR_OK, vDecSample->RunVideoDec_Surface("OH.Media.Codec.Decoder.Video.AVC"));
-    vDecSample->WaitForEOS();
-    ASSERT_EQ(0, vDecSample->errCount);
+HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_ATTIME_0010, TestSize.Level0) {
+  auto vDecSample = make_shared<VDecAPI11Sample>();
+  vDecSample->INP_DIR = INP_DIR_720_30;
+  vDecSample->DEFAULT_WIDTH = 1280;
+  vDecSample->DEFAULT_HEIGHT = 720;
+  vDecSample->DEFAULT_FRAME_RATE = 30;
+  vDecSample->SURFACE_OUTPUT = true;
+  vDecSample->rsAtTime = true;
+  ASSERT_EQ(AV_ERR_OK, vDecSample->RunVideoDec_Surface(
+                           "OH.Media.Codec.Decoder.Video.AVC"));
+  vDecSample->WaitForEOS();
+  ASSERT_EQ(0, vDecSample->errCount);
 }
 } // namespace

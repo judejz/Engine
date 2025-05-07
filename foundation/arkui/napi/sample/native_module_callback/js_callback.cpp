@@ -17,7 +17,6 @@
 
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
-
 #include "uv.h"
 
 struct CallbackContext {
@@ -34,7 +33,7 @@ void callbackTest(CallbackContext* context)
     uv_work_t* work = new uv_work_t;
     context->retData = 1;
     work->data = (void*)context;
-    
+
     uv_queue_work(
         loop, work, [](uv_work_t* work) {},
         // using callback function back to JS thread
@@ -61,8 +60,7 @@ void callbackTest(CallbackContext* context)
             }
 
             delete context;
-        }
-    );
+        });
 }
 
 static napi_value JSTest(napi_env env, napi_callback_info info)
@@ -93,9 +91,7 @@ static napi_value JSTest(napi_env env, napi_callback_info info)
  ***********************************************/
 static napi_value CallbackExport(napi_env env, napi_value exports)
 {
-    static napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("test", JSTest)
-    };
+    static napi_property_descriptor desc[] = { DECLARE_NAPI_FUNCTION("test", JSTest) };
     NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
     return exports;
 }

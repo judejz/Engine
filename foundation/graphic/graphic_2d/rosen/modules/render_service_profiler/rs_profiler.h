@@ -22,7 +22,6 @@
 #include <string>
 
 #include "common/rs_vector4.h"
-
 #include "params/rs_display_render_params.h"
 
 #define RS_PROFILER_INIT(renderSevice) RSProfiler::Init(renderSevice)
@@ -159,8 +158,8 @@ public:
     RSB_EXPORT static void ExecuteCommand(const RSCommand* command);
     RSB_EXPORT static bool MarshalPixelMap(Parcel& parcel, const std::shared_ptr<Media::PixelMap>& map);
     RSB_EXPORT static Media::PixelMap* UnmarshalPixelMap(Parcel& parcel);
-    RSB_EXPORT static void MarshalDrawingImage(std::shared_ptr<Drawing::Image>& image,
-        std::shared_ptr<Drawing::Data>& compressData);
+    RSB_EXPORT static void MarshalDrawingImage(
+        std::shared_ptr<Drawing::Image>& image, std::shared_ptr<Drawing::Data>& compressData);
     RSB_EXPORT static void SetDirtyRegion(const Occlusion::Region& dirtyRegion);
 
     RSB_EXPORT static void WriteParcelData(Parcel& parcel);
@@ -292,7 +291,7 @@ private:
     static void HiddenSpaceTurnOff();
     static void HiddenSpaceTurnOn();
 
-    static void ScheduleTask(std::function<void()> && task);
+    static void ScheduleTask(std::function<void()>&& task);
     static void RequestNextVSync();
     static void AwakeRenderServiceThread();
     static void AwakeRenderServiceThreadResetCaches();

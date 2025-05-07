@@ -16,69 +16,70 @@
 #ifndef HISTREAMER_PLUGIN_LIST_H
 #define HISTREAMER_PLUGIN_LIST_H
 
-#include <vector>
-#include <string>
-#include <cstring>
 #include "media_types.h"
+#include <cstring>
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 struct PluginDescription {
-    std::string pluginName;
-    std::string packageName;
-    PluginType pluginType;
-    std::string cap;
-    int32_t rank;
+  std::string pluginName;
+  std::string packageName;
+  PluginType pluginType;
+  std::string cap;
+  int32_t rank;
 };
 
 class PluginList {
 public:
-    ~PluginList();
-    static PluginList &GetInstance();
-    std::vector<PluginDescription> GetAllPlugins();
-    PluginDescription GetPluginByCap(PluginType pluginType, std::string needCap);
-    PluginDescription GetPluginByName(std::string name);
-    std::vector<PluginDescription> GetPluginsByType(PluginType pluginType);
+  ~PluginList();
+  static PluginList &GetInstance();
+  std::vector<PluginDescription> GetAllPlugins();
+  PluginDescription GetPluginByCap(PluginType pluginType, std::string needCap);
+  PluginDescription GetPluginByName(std::string name);
+  std::vector<PluginDescription> GetPluginsByType(PluginType pluginType);
+
 private:
-    PluginList();
+  PluginList();
 
-    void AddDataSourceStreamPlugins();
-    void AddFileFdSourcePlugins();
-    void AddFileSourcePlugins();
-    void AddHttpSourcePlugins();
-    void AddAacDemuxerPlugin();
-    void AddAmrDemuxerPlugin();
-    void AddAmrnbDemuxerPlugin();
-    void AddAmrwbDemuxerPlugin();
-    void AddApeDemuxerPlugin();
-    void AddAsfDemuxerPlugin();
-    void AddAsfoDemuxerPlugin();
-    void AddFlacDemuxerPlugin();
-    void AddFlvDemuxerPlugin();
-    void AddMatroskaDemuxerPlugin();
-    void AddMovDemuxerPlugin();
-    void AddMp3DemuxerPlugin();
-    void AddMpegDemuxerPlugin();
-    void AddFFmpegDemuxerPlugins();
-    void AddMpegAudioDecoderPlugin();
-    void AddAacAudioDecoderPlugin();
-    void AddFFmpegAudioDecodersPlugins();
-    void AddAudioVividDecodersPlugins();
-    void AddG711muAudioDecoderPlugins();
-    void AddLbvcAudioDecoderPlugins();
-    void AddOpusAudioDecoderPlugins();
-    void AddAudioServerSinkPlugins();
-    void AddFFmpegAudioEncodersPlugins();
-    void AddG711muAudioEncoderPlugins();
-    void AddLbvcAudioEncoderPlugins();
-    void AddOpusAudioEncoderPlugins();
-    void AddAmrwbAudioEncoderPlugins();
-    void AddAmrnbAudioEncoderPlugins();
-    void AddMp3AudioEncoderPlugins();
-    void AddFFmpegMuxerPlugins();
+  void AddDataSourceStreamPlugins();
+  void AddFileFdSourcePlugins();
+  void AddFileSourcePlugins();
+  void AddHttpSourcePlugins();
+  void AddAacDemuxerPlugin();
+  void AddAmrDemuxerPlugin();
+  void AddAmrnbDemuxerPlugin();
+  void AddAmrwbDemuxerPlugin();
+  void AddApeDemuxerPlugin();
+  void AddAsfDemuxerPlugin();
+  void AddAsfoDemuxerPlugin();
+  void AddFlacDemuxerPlugin();
+  void AddFlvDemuxerPlugin();
+  void AddMatroskaDemuxerPlugin();
+  void AddMovDemuxerPlugin();
+  void AddMp3DemuxerPlugin();
+  void AddMpegDemuxerPlugin();
+  void AddFFmpegDemuxerPlugins();
+  void AddMpegAudioDecoderPlugin();
+  void AddAacAudioDecoderPlugin();
+  void AddFFmpegAudioDecodersPlugins();
+  void AddAudioVividDecodersPlugins();
+  void AddG711muAudioDecoderPlugins();
+  void AddLbvcAudioDecoderPlugins();
+  void AddOpusAudioDecoderPlugins();
+  void AddAudioServerSinkPlugins();
+  void AddFFmpegAudioEncodersPlugins();
+  void AddG711muAudioEncoderPlugins();
+  void AddLbvcAudioEncoderPlugins();
+  void AddOpusAudioEncoderPlugins();
+  void AddAmrwbAudioEncoderPlugins();
+  void AddAmrnbAudioEncoderPlugins();
+  void AddMp3AudioEncoderPlugins();
+  void AddFFmpegMuxerPlugins();
 
-    std::vector<PluginDescription> pluginDescriptionList_;
+  std::vector<PluginDescription> pluginDescriptionList_;
 };
 } // namespace Plugins
 } // namespace Media

@@ -16,11 +16,11 @@
 #ifndef OHOS_FILE_FS_RANDOMACCESSFILE_IMPL_H
 #define OHOS_FILE_FS_RANDOMACCESSFILE_IMPL_H
 
-#include "utils.h"
-#include "uni_error.h"
-#include "ffi_remote_data.h"
 #include "cj_common_ffi.h"
+#include "ffi_remote_data.h"
 #include "randomaccessfile_entity.h"
+#include "uni_error.h"
+#include "utils.h"
 
 #include <cstdint>
 #include <string>
@@ -29,28 +29,33 @@ namespace OHOS {
 namespace CJSystemapi {
 class RandomAccessFileImpl : public OHOS::FFI::FFIData {
 public:
-    explicit RandomAccessFileImpl(std::shared_ptr<OHOS::FileManagement::ModuleFileIO::RandomAccessFileEntity> entity);
-    int32_t GetFd();
-    int64_t GetFPointer();
-    void SetFilePointerSync(int64_t fp);
-    void CloseSync();
-    std::tuple<int32_t, int64_t> WriteSync(char* buf, size_t len, int64_t offset);
-    std::tuple<int32_t, int64_t> ReadSync(char* buf, size_t len, int64_t offset);
+  explicit RandomAccessFileImpl(
+      std::shared_ptr<
+          OHOS::FileManagement::ModuleFileIO::RandomAccessFileEntity>
+          entity);
+  int32_t GetFd();
+  int64_t GetFPointer();
+  void SetFilePointerSync(int64_t fp);
+  void CloseSync();
+  std::tuple<int32_t, int64_t> WriteSync(char *buf, size_t len, int64_t offset);
+  std::tuple<int32_t, int64_t> ReadSync(char *buf, size_t len, int64_t offset);
 
-    OHOS::FFI::RuntimeType* GetRuntimeType() override { return GetClassType(); }
+  OHOS::FFI::RuntimeType *GetRuntimeType() override { return GetClassType(); }
+
 private:
-    std::shared_ptr<OHOS::FileManagement::ModuleFileIO::RandomAccessFileEntity> entity_;
+  std::shared_ptr<OHOS::FileManagement::ModuleFileIO::RandomAccessFileEntity>
+      entity_;
 
-    friend class OHOS::FFI::RuntimeType;
-    friend class OHOS::FFI::TypeBase;
-    static OHOS::FFI::RuntimeType* GetClassType()
-    {
-        static OHOS::FFI::RuntimeType runtimeType =
-            OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("RandomAccessFileImpl");
-        return &runtimeType;
-    }
+  friend class OHOS::FFI::RuntimeType;
+  friend class OHOS::FFI::TypeBase;
+  static OHOS::FFI::RuntimeType *GetClassType() {
+    static OHOS::FFI::RuntimeType runtimeType =
+        OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>(
+            "RandomAccessFileImpl");
+    return &runtimeType;
+  }
 };
-} // OHOS::FileManagement::ModuleFileIO
-}
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_IMPL_H

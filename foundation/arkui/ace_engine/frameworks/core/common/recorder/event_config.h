@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_RECORDER_EVENT_CONFIG_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_RECORDER_EVENT_CONFIG_H
 
-#include <string>
 #include <list>
 #include <memory>
+#include <string>
 #include <unordered_map>
 
 #include "base/json/json_util.h"

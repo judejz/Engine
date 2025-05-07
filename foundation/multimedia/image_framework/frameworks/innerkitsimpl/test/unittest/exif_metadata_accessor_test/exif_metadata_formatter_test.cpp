@@ -13,22 +13,23 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include <memory>
 #include "exif_metadata_formatter.h"
 #include "image_log.h"
+#include <gtest/gtest.h>
+#include <memory>
 
 using namespace OHOS::Media;
 using namespace testing::ext;
 
 namespace OHOS {
 namespace Multimedia {
-static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test_exif.jpg";
+static const std::string IMAGE_INPUT_JPEG_PATH =
+    "/data/local/tmp/image/test_exif.jpg";
 
 class ExifMetadataFormatterTest : public testing::Test {
 public:
-    ExifMetadataFormatterTest() {}
-    ~ExifMetadataFormatterTest() {}
+  ExifMetadataFormatterTest() {}
+  ~ExifMetadataFormatterTest() {}
 };
 
 std::string g_modifyData[][3] = {
@@ -69,30 +70,28 @@ std::string g_modifyData[][3] = {
     {"UserComment", "comm", "comm"},
 };
 
-HWTEST_F(ExifMetadataFormatterTest, Validate001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ExifMetadataFormatterTest: Validate001 start";
-    ASSERT_EQ(ExifMetadatFormatter::Validate("BitsPerSample", "9,9,8"), 0);
-    ASSERT_EQ(ExifMetadatFormatter::Validate("Orientation", "1"), 0);
-    ASSERT_EQ(ExifMetadatFormatter::Validate("ImageLength", "100"), 0);
-    ASSERT_EQ(ExifMetadatFormatter::Validate("ImageWidth", "100"), 0);
-    ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLatitude", "39,54"), 0);
-    ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLatitude", "39,54,20"), 0);
-    ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLongitude", "39,54"), 0);
-    ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLongitude", "39,54,20"), 0);
-    ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLatitudeRef", "N"), 0);
-    ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLongitudeRef", "E"), 0);
-    GTEST_LOG_(INFO) << "ExifMetadataFormatterTest: Validate001 end";
+HWTEST_F(ExifMetadataFormatterTest, Validate001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ExifMetadataFormatterTest: Validate001 start";
+  ASSERT_EQ(ExifMetadatFormatter::Validate("BitsPerSample", "9,9,8"), 0);
+  ASSERT_EQ(ExifMetadatFormatter::Validate("Orientation", "1"), 0);
+  ASSERT_EQ(ExifMetadatFormatter::Validate("ImageLength", "100"), 0);
+  ASSERT_EQ(ExifMetadatFormatter::Validate("ImageWidth", "100"), 0);
+  ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLatitude", "39,54"), 0);
+  ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLatitude", "39,54,20"), 0);
+  ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLongitude", "39,54"), 0);
+  ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLongitude", "39,54,20"), 0);
+  ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLatitudeRef", "N"), 0);
+  ASSERT_EQ(ExifMetadatFormatter::Validate("GPSLongitudeRef", "E"), 0);
+  GTEST_LOG_(INFO) << "ExifMetadataFormatterTest: Validate001 end";
 }
 
-HWTEST_F(ExifMetadataFormatterTest, Validate002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ExifMetadataFormatterTest: Validate002 start";
-    ASSERT_NE(ExifMetadatFormatter::Validate("BitsPerSample", "xx"), 0);
-    ASSERT_NE(ExifMetadatFormatter::Validate("ImageLength", "XXX"), 0);
-    ASSERT_NE(ExifMetadatFormatter::Validate("GPSLatitudeRef", "C"), 0);
-    ASSERT_NE(ExifMetadatFormatter::Validate("GPSLongitudeRef", "C"), 0);
-    GTEST_LOG_(INFO) << "ExifMetadataFormatterTest: Validate002 end";
+HWTEST_F(ExifMetadataFormatterTest, Validate002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ExifMetadataFormatterTest: Validate002 start";
+  ASSERT_NE(ExifMetadatFormatter::Validate("BitsPerSample", "xx"), 0);
+  ASSERT_NE(ExifMetadatFormatter::Validate("ImageLength", "XXX"), 0);
+  ASSERT_NE(ExifMetadatFormatter::Validate("GPSLatitudeRef", "C"), 0);
+  ASSERT_NE(ExifMetadatFormatter::Validate("GPSLongitudeRef", "C"), 0);
+  GTEST_LOG_(INFO) << "ExifMetadataFormatterTest: Validate002 end";
 }
 } // namespace Multimedia
 } // namespace OHOS

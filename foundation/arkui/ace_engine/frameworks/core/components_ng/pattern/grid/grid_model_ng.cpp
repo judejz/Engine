@@ -372,8 +372,8 @@ void GridModelNG::SetOnReachEnd(OnReachEvent&& onReachEnd)
 
 RefPtr<FrameNode> GridModelNG::CreateFrameNode(int32_t nodeId)
 {
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::GRID_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<GridPattern>(); });
+    auto frameNode =
+        FrameNode::GetOrCreateFrameNode(V2::GRID_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<GridPattern>(); });
 
     return frameNode;
 }

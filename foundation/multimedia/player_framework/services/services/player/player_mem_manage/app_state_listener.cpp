@@ -14,60 +14,55 @@
  */
 
 #include "app_state_listener.h"
-#include "player_mem_manage.h"
 #include "media_log.h"
+#include "player_mem_manage.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "AppStateListener"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER,
+                                               "AppStateListener"};
 }
 
 namespace OHOS {
 namespace Media {
-AppStateListener::AppStateListener()
-{
-    MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
+AppStateListener::AppStateListener() {
+  MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
 
-AppStateListener::~AppStateListener()
-{
-    MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
+AppStateListener::~AppStateListener() {
+  MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-void AppStateListener::OnConnected()
-{
-    MEDIA_LOGI("enter");
-    PlayerMemManage::GetInstance().HandleOnConnected();
+void AppStateListener::OnConnected() {
+  MEDIA_LOGI("enter");
+  PlayerMemManage::GetInstance().HandleOnConnected();
 }
 
-void AppStateListener::OnDisconnected()
-{
-    MEDIA_LOGI("enter");
-    PlayerMemManage::GetInstance().HandleOnDisconnected();
+void AppStateListener::OnDisconnected() {
+  MEDIA_LOGI("enter");
+  PlayerMemManage::GetInstance().HandleOnDisconnected();
 }
 
-void AppStateListener::OnRemoteDied(const wptr<IRemoteObject> &object)
-{
-    (void)object;
-    MEDIA_LOGI("enter");
-    PlayerMemManage::GetInstance().HandleOnRemoteDied(object);
+void AppStateListener::OnRemoteDied(const wptr<IRemoteObject> &object) {
+  (void)object;
+  MEDIA_LOGI("enter");
+  PlayerMemManage::GetInstance().HandleOnRemoteDied(object);
 }
 
-void AppStateListener::ForceReclaim(int32_t pid, int32_t uid)
-{
-    MEDIA_LOGI("enter");
-    PlayerMemManage::GetInstance().HandleForceReclaim(uid, pid);
+void AppStateListener::ForceReclaim(int32_t pid, int32_t uid) {
+  MEDIA_LOGI("enter");
+  PlayerMemManage::GetInstance().HandleForceReclaim(uid, pid);
 }
 
-void AppStateListener::OnTrim(Memory::SystemMemoryLevel level)
-{
-    MEDIA_LOGI("enter level:%{public}d", level);
-    PlayerMemManage::GetInstance().HandleOnTrim(level);
+void AppStateListener::OnTrim(Memory::SystemMemoryLevel level) {
+  MEDIA_LOGI("enter level:%{public}d", level);
+  PlayerMemManage::GetInstance().HandleOnTrim(level);
 }
 
-void AppStateListener::OnAppStateChanged(int32_t pid, int32_t uid, int32_t state)
-{
-    MEDIA_LOGI("enter pid:%{public}d, uid:%{public}d, state:%{public}d", pid, uid, state);
-    PlayerMemManage::GetInstance().RecordAppState(uid, pid, state);
+void AppStateListener::OnAppStateChanged(int32_t pid, int32_t uid,
+                                         int32_t state) {
+  MEDIA_LOGI("enter pid:%{public}d, uid:%{public}d, state:%{public}d", pid, uid,
+             state);
+  PlayerMemManage::GetInstance().RecordAppState(uid, pid, state);
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

@@ -16,48 +16,51 @@
 #ifndef HISTREAMER_PLUGIN_CORE_DEMUXER_H
 #define HISTREAMER_PLUGIN_CORE_DEMUXER_H
 
-#include <memory>
 #include "plugin/common/plugin_buffer.h"
 #include "plugin/core/base.h"
+#include <memory>
 
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 struct MediaInfoHelper {
-    Meta globalMeta;
-    std::vector<Meta> trackMeta;
+  Meta globalMeta;
+  std::vector<Meta> trackMeta;
 };
 
 struct DataSourceHelper {
-    virtual ~DataSourceHelper() = default;
-    virtual Status ReadAt(int64_t offset, std::shared_ptr<Buffer> &buffer, size_t expectedLen) = 0;
-    virtual Status GetSize(uint64_t& size) = 0;
-    virtual Seekable GetSeekable() = 0;
+  virtual ~DataSourceHelper() = default;
+  virtual Status ReadAt(int64_t offset, std::shared_ptr<Buffer> &buffer,
+                        size_t expectedLen) = 0;
+  virtual Status GetSize(uint64_t &size) = 0;
+  virtual Seekable GetSeekable() = 0;
 };
 
 struct DemuxerPlugin;
 
 class Demuxer : public Base {
 public:
-    Demuxer(const Demuxer &) = delete;
-    Demuxer operator=(const Demuxer &) = delete;
-    ~Demuxer() override = default;
+  Demuxer(const Demuxer &) = delete;
+  Demuxer operator=(const Demuxer &) = delete;
+  ~Demuxer() override = default;
 
-    Status SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode, int64_t& realSeekTime);
+  Status SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode,
+                int64_t &realSeekTime);
 
-    Status SetDataSource(const std::shared_ptr<DataSourceHelper> &source);
+  Status SetDataSource(const std::shared_ptr<DataSourceHelper> &source);
 
-    Status GetMediaInfo(MediaInfoHelper &mediaInfo);
+  Status GetMediaInfo(MediaInfoHelper &mediaInfo);
 
-    Status ReadFrame(Buffer &info, int32_t timeOutMs);
-
-private:
-    friend class PluginManager;
-
-    Demuxer(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<DemuxerPlugin> plugin);
+  Status ReadFrame(Buffer &info, int32_t timeOutMs);
 
 private:
-    std::shared_ptr<DemuxerPlugin> demuxer_;
+  friend class PluginManager;
+
+  Demuxer(uint32_t pkgVer, uint32_t apiVer,
+          std::shared_ptr<DemuxerPlugin> plugin);
+
+private:
+  std::shared_ptr<DemuxerPlugin> demuxer_;
 };
 } // namespace Plugin
 } // namespace Media

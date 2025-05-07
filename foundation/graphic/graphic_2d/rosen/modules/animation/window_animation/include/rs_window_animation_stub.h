@@ -16,9 +16,8 @@
 #ifndef WINDOW_ANIMATION_RS_WINDOW_ANIMATION_STUB_H
 #define WINDOW_ANIMATION_RS_WINDOW_ANIMATION_STUB_H
 
-#include <map>
-
 #include <iremote_stub.h>
+#include <map>
 #include <nocopyable.h>
 
 #include "rs_iwindow_animation_controller.h"

@@ -18,13 +18,13 @@
 #include <algorithm>
 #include <string>
 
-#include "common/rs_obj_abs_geometry.h"
 #include "command/rs_canvas_node_command.h"
 #include "command/rs_node_command.h"
-#include "platform/common/rs_log.h"
+#include "common/rs_obj_abs_geometry.h"
 #include "common/rs_obj_geometry.h"
 #include "pipeline/rs_draw_cmd_list.h"
 #include "pipeline/rs_node_map.h"
+#include "platform/common/rs_log.h"
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_hdr_manager.h"
 
@@ -45,7 +45,8 @@ RSCanvasNode::SharedPtr RSCanvasNode::Create(bool isRenderServiceNode, bool isTe
 }
 
 RSCanvasNode::RSCanvasNode(bool isRenderServiceNode, bool isTextureExportNode)
-    : RSNode(isRenderServiceNode, isTextureExportNode) {}
+    : RSNode(isRenderServiceNode, isTextureExportNode)
+{}
 
 RSCanvasNode::~RSCanvasNode()
 {
@@ -183,8 +184,8 @@ void RSCanvasNode::OnBoundsSizeChanged() const
 
 void RSCanvasNode::SetBoundsChangedCallback(BoundsChangedCallback callback)
 {
-  std::lock_guard<std::mutex> lock(mutex_);
-  boundsChangedCallback_ = callback;
+    std::lock_guard<std::mutex> lock(mutex_);
+    boundsChangedCallback_ = callback;
 }
 
 } // namespace Rosen

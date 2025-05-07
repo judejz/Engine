@@ -22,15 +22,14 @@
 #include "include/gpu/gl/GrGLInterface.h"
 #include "rs_trace.h"
 #include "sk_image_chain.h"
+
 #include "platform/common/rs_system_properties.h"
 
 namespace OHOS {
 namespace Rosen {
-SKImageChain::SKImageChain(SkCanvas* canvas, sk_sp<SkImage> image) : canvas_(canvas), image_(image)
-{}
+SKImageChain::SKImageChain(SkCanvas* canvas, sk_sp<SkImage> image) : canvas_(canvas), image_(image) {}
 
-SKImageChain::SKImageChain(std::shared_ptr<Media::PixelMap> srcPixelMap) : srcPixelMap_(srcPixelMap)
-{}
+SKImageChain::SKImageChain(std::shared_ptr<Media::PixelMap> srcPixelMap) : srcPixelMap_(srcPixelMap) {}
 
 void SKImageChain::InitWithoutCanvas()
 {
@@ -39,7 +38,7 @@ void SKImageChain::InitWithoutCanvas()
         return;
     }
     imageInfo_ = SkImageInfo::Make(srcPixelMap_->GetWidth(), srcPixelMap_->GetHeight(),
-    PixelFormatConvert(srcPixelMap_->GetPixelFormat()), static_cast<SkAlphaType>(srcPixelMap_->GetAlphaType()));
+        PixelFormatConvert(srcPixelMap_->GetPixelFormat()), static_cast<SkAlphaType>(srcPixelMap_->GetAlphaType()));
     SkPixmap srcPixmap(imageInfo_, srcPixelMap_->GetPixels(), srcPixelMap_->GetRowStride());
     SkBitmap srcBitmap;
     srcBitmap.installPixels(srcPixmap);
@@ -61,8 +60,8 @@ bool SKImageChain::CreateCPUCanvas()
         LOGE("The dstPixmap_ is nullptr.");
         return false;
     }
-    cpuSurface_ = SkSurface::MakeRasterDirect(imageInfo_, const_cast<void*>(dstPixmap_->addr()),
-    dstPixelMap_->GetRowStride());
+    cpuSurface_ =
+        SkSurface::MakeRasterDirect(imageInfo_, const_cast<void*>(dstPixmap_->addr()), dstPixelMap_->GetRowStride());
     if (!cpuSurface_) {
         LOGE("Failed to create surface for CPU.");
         return false;
@@ -239,5 +238,5 @@ SkColorType SKImageChain::PixelFormatConvert(const Media::PixelFormat& pixelForm
     }
     return colorType;
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

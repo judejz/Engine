@@ -28,32 +28,30 @@ using namespace OHOS::NativeRdb;
 
 class RdbSqlUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp(void){};
-    void TearDown(void){};
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp(void){};
+  void TearDown(void){};
 };
 
-void RdbSqlUtilsTest::SetUpTestCase(void)
-{
-}
+void RdbSqlUtilsTest::SetUpTestCase(void) {}
 
-void RdbSqlUtilsTest::TearDownTestCase(void)
-{
-}
+void RdbSqlUtilsTest::TearDownTestCase(void) {}
 
 /**
  * @tc.name: RdbStore_SqliteUtils_001
- * @tc.desc: Normal testCase of sqlite_utils for IsSpecial, if sqlType is special
+ * @tc.desc: Normal testCase of sqlite_utils for IsSpecial, if sqlType is
+ * special
  * @tc.type: FUNC
  */
-HWTEST_F(RdbSqlUtilsTest, RdbSqlUtils_Test_001, TestSize.Level1)
-{
-    auto [dataBasePath, errCode] = RdbSqlUtils::GetDefaultDatabasePath("/data/test", "RdbTest.db");
-    EXPECT_EQ(dataBasePath, "/data/test/rdb/RdbTest.db");
-    EXPECT_EQ(errCode, E_OK);
+HWTEST_F(RdbSqlUtilsTest, RdbSqlUtils_Test_001, TestSize.Level1) {
+  auto [dataBasePath, errCode] =
+      RdbSqlUtils::GetDefaultDatabasePath("/data/test", "RdbTest.db");
+  EXPECT_EQ(dataBasePath, "/data/test/rdb/RdbTest.db");
+  EXPECT_EQ(errCode, E_OK);
 
-    auto [dataBasePath1, errCode1] = RdbSqlUtils::GetDefaultDatabasePath("/data/test", "RdbTest.db", "myself");
-    EXPECT_EQ(dataBasePath1, "/data/test/rdb/myself/RdbTest.db");
-    EXPECT_EQ(errCode1, E_OK);
+  auto [dataBasePath1, errCode1] =
+      RdbSqlUtils::GetDefaultDatabasePath("/data/test", "RdbTest.db", "myself");
+  EXPECT_EQ(dataBasePath1, "/data/test/rdb/myself/RdbTest.db");
+  EXPECT_EQ(errCode1, E_OK);
 }

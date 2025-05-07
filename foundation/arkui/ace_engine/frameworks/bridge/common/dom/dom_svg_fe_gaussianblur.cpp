@@ -47,5 +47,4 @@ void DOMSvgFeGaussianBlur::PrepareSpecializedComponent()
     }
 }
 
-
 } // namespace OHOS::Ace::Framework

@@ -16,33 +16,37 @@
 #ifndef INTERRUPT_MULTI_RENDERER_TEST_H
 #define INTERRUPT_MULTI_RENDERER_TEST_H
 
+#include "audio_info.h"
+#include "audio_renderer.h"
 #include <cstdint>
 #include <cstdio>
 #include <memory>
-#include "audio_info.h"
-#include "audio_renderer.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioRendererCallbackTestImpl : public AudioRendererCallback {
 public:
-    void OnInterrupt(const InterruptEvent &interruptEvent) override;
-    void OnStateChange(const RendererState state, const StateChangeCmdType __attribute__((unused)) cmdType) override;
-    bool isRendererPaused_ = false;
-    bool isStopInProgress_ = false;
-    bool isRendererStopped_ = false;
-    bool isRendererResumed_ = false;
+  void OnInterrupt(const InterruptEvent &interruptEvent) override;
+  void OnStateChange(const RendererState state, const StateChangeCmdType
+                     __attribute__((unused)) cmdType) override;
+  bool isRendererPaused_ = false;
+  bool isStopInProgress_ = false;
+  bool isRendererStopped_ = false;
+  bool isRendererResumed_ = false;
 };
 class InterruptMultiRendererTest {
 public:
-    int32_t TestPlayback(int argc, char *argv[]) const;
+  int32_t TestPlayback(int argc, char *argv[]) const;
+
 private:
-    AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat) const;
-    bool InitRender(const std::unique_ptr<AudioRenderer> &audioRenderer, FILE* &wavFile) const;
-    bool StartRender(const std::unique_ptr<AudioRenderer> &audioRenderer) const;
-    void WriteBuffer(AudioRenderer* audioRenderer, FILE* wavFile,
-                     const std::shared_ptr<AudioRendererCallbackTestImpl> &cb) const;
-    int32_t ValidateFile(char *filePath, char path[]) const;
+  AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat) const;
+  bool InitRender(const std::unique_ptr<AudioRenderer> &audioRenderer,
+                  FILE *&wavFile) const;
+  bool StartRender(const std::unique_ptr<AudioRenderer> &audioRenderer) const;
+  void
+  WriteBuffer(AudioRenderer *audioRenderer, FILE *wavFile,
+              const std::shared_ptr<AudioRendererCallbackTestImpl> &cb) const;
+  int32_t ValidateFile(char *filePath, char path[]) const;
 };
 } // namespace AudioStandard
 } // namespace OHOS

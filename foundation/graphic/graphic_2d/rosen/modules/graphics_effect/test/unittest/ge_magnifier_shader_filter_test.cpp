@@ -66,8 +66,8 @@ void GEMagnifierShaderFilterTest::TearDown() {}
  */
 HWTEST_F(GEMagnifierShaderFilterTest, GetDescription001, TestSize.Level1)
 {
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
+    Drawing::GEMagnifierShaderFilterParams params { 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000 };
     auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -82,8 +82,8 @@ HWTEST_F(GEMagnifierShaderFilterTest, GetDescription001, TestSize.Level1)
  */
 HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage001, TestSize.Level1)
 {
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
+    Drawing::GEMagnifierShaderFilterParams params { 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000 };
     auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -98,8 +98,8 @@ HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage001, TestSize.Level1)
  */
 HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage002, TestSize.Level1)
 {
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
+    Drawing::GEMagnifierShaderFilterParams params { 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000 };
     auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -113,8 +113,8 @@ HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage002, TestSize.Level1)
  */
 HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage003, TestSize.Level1)
 {
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
+    Drawing::GEMagnifierShaderFilterParams params { 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000 };
     auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -131,8 +131,8 @@ HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage003, TestSize.Level1)
  */
 HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage004, TestSize.Level1)
 {
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
+    Drawing::GEMagnifierShaderFilterParams params { 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000 };
     auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -150,8 +150,8 @@ HWTEST_F(GEMagnifierShaderFilterTest, ProcessImage004, TestSize.Level1)
  */
 HWTEST_F(GEMagnifierShaderFilterTest, ConvertToRgba001, TestSize.Level1)
 {
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
+    Drawing::GEMagnifierShaderFilterParams params { 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000 };
     auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -167,8 +167,8 @@ HWTEST_F(GEMagnifierShaderFilterTest, ConvertToRgba001, TestSize.Level1)
  */
 HWTEST_F(GEMagnifierShaderFilterTest, ConvertToRgba002, TestSize.Level1)
 {
-    Drawing::GEMagnifierShaderFilterParams params{1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
-        0x00000000, 0x00000000};
+    Drawing::GEMagnifierShaderFilterParams params { 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0x00000000, 0x00000000,
+        0x00000000, 0x00000000 };
     auto filter = std::make_shared<GEMagnifierShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 

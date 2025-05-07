@@ -30,7 +30,8 @@ class AnimatableFloat final {
 public:
     AnimatableFloat() = default;
     explicit AnimatableFloat(float value, const AnimationOption& option = AnimationOption())
-        : value_(value), animationOption_(option) {}
+        : value_(value), animationOption_(option)
+    {}
     ~AnimatableFloat() = default;
     using RenderNodeAnimationCallback = std::function<void()>;
 
@@ -74,8 +75,8 @@ public:
     {
         SetAnimationOption(newValue.GetAnimationOption());
         auto pipelineContext = context_.Upgrade();
-        if (NearEqual(value_, std::numeric_limits<float>::max()) || NearEqual(value_, newValue.GetValue())
-            || !pipelineContext || !animationCallback_) {
+        if (NearEqual(value_, std::numeric_limits<float>::max()) || NearEqual(value_, newValue.GetValue()) ||
+            !pipelineContext || !animationCallback_) {
             SetValue(newValue.GetValue());
             return *this;
         }
@@ -110,8 +111,8 @@ private:
         if (!animationController_) {
             animationController_ = CREATE_ANIMATOR(context_);
         }
-        RefPtr<CurveAnimation<float>> animation = AceType::MakeRefPtr<CurveAnimation<float>>(
-            GetValue(), endValue, animationOption_.GetCurve());
+        RefPtr<CurveAnimation<float>> animation =
+            AceType::MakeRefPtr<CurveAnimation<float>>(GetValue(), endValue, animationOption_.GetCurve());
         animation->AddListener(std::bind(&AnimatableFloat::OnAnimationCallback, this, std::placeholders::_1));
 
         animationController_->AddInterpolator(animation);

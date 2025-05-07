@@ -14,7 +14,6 @@
  */
 
 #include "gtest/gtest.h"
-
 #include "pixel_map.h"
 #include "recording/cmd_list.h"
 #include "recording/cmd_list_helper.h"
@@ -84,8 +83,8 @@ HWTEST_F(DrawCmdTest, Marshalling000, TestSize.Level1)
 {
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     PaintHandle paintHandle;
-    DrawPointsOpItem::ConstructorHandle handle{PointMode::POINTS_POINTMODE, {0, 0}, paintHandle};
-    DrawPointsOpItem opItem{*drawCmdList, &handle};
+    DrawPointsOpItem::ConstructorHandle handle { PointMode::POINTS_POINTMODE, { 0, 0 }, paintHandle };
+    DrawPointsOpItem opItem { *drawCmdList, &handle };
     opItem.Marshalling(*drawCmdList);
     auto recordingCanvas = std::make_shared<RecordingCanvas>(10, 10); // 10: width, height
     opItem.Playback(recordingCanvas.get(), nullptr);
@@ -170,10 +169,10 @@ HWTEST_F(DrawCmdTest, DrawCmdTestBlurDrawLooper001, TestSize.Level1)
     paint1.SetAntiAlias(true);
     // 1.f 2.f  3.f and 0x12345678 is setted to compare.
     float radius = 1.f;
-    Point point{2.f, 3.f};
+    Point point { 2.f, 3.f };
     Color color = Color(0x12345678);
-    std::shared_ptr<BlurDrawLooper> blurDrawLooper1 = BlurDrawLooper::CreateBlurDrawLooper(radius,
-        point.GetX(), point.GetY(), color);
+    std::shared_ptr<BlurDrawLooper> blurDrawLooper1 =
+        BlurDrawLooper::CreateBlurDrawLooper(radius, point.GetX(), point.GetY(), color);
     EXPECT_NE(blurDrawLooper1, nullptr);
     paint1.SetLooper(blurDrawLooper1);
 
@@ -230,13 +229,12 @@ HWTEST_F(DrawCmdTest, DrawCmdTestBlurDrawLooper002, TestSize.Level1)
 HWTEST_F(DrawCmdTest, GenerateCachedOpItem001, TestSize.Level1)
 {
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
-    GenerateCachedOpItemPlayer player{*drawCmdList, nullptr, nullptr};
+    GenerateCachedOpItemPlayer player { *drawCmdList, nullptr, nullptr };
     player.GenerateCachedOpItem(DrawOpItem::TEXT_BLOB_OPITEM, nullptr);
     OpDataHandle opDataHandle;
     uint64_t globalUniqueId = 0;
     PaintHandle paintHandle;
-    DrawTextBlobOpItem::ConstructorHandle handle{opDataHandle,
-        globalUniqueId, 0, 0, paintHandle};
+    DrawTextBlobOpItem::ConstructorHandle handle { opDataHandle, globalUniqueId, 0, 0, paintHandle };
     player.GenerateCachedOpItem(DrawOpItem::TEXT_BLOB_OPITEM, &handle);
     player.GenerateCachedOpItem(DrawOpItem::PICTURE_OPITEM, &handle);
 }
@@ -254,8 +252,8 @@ HWTEST_F(DrawCmdTest, DrawShadowOpItem001, TestSize.Level1)
     Point3 devLightPos;
     Color ambientColor = 0xFF000000;
     Color spotColor = 0xFF000000;
-    DrawShadowOpItem opItem{path, planeParams, devLightPos,
-        10, ambientColor, spotColor, ShadowFlags::NONE}; // 10: lightRadius
+    DrawShadowOpItem opItem { path, planeParams, devLightPos, 10, ambientColor, spotColor,
+        ShadowFlags::NONE }; // 10: lightRadius
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     opItem.Marshalling(*drawCmdList);
 }
@@ -273,8 +271,8 @@ HWTEST_F(DrawCmdTest, DrawShadowStyleOpItem001, TestSize.Level1)
     Point3 devLightPos;
     Color ambientColor = 0xFF000000;
     Color spotColor = 0xFF000000;
-    DrawShadowStyleOpItem opItem{path, planeParams, devLightPos,
-        10, ambientColor, spotColor, ShadowFlags::NONE, true}; // 10: lightRadius
+    DrawShadowStyleOpItem opItem { path, planeParams, devLightPos, 10, ambientColor, spotColor, ShadowFlags::NONE,
+        true }; // 10: lightRadius
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     opItem.Marshalling(*drawCmdList);
 }
@@ -288,7 +286,7 @@ HWTEST_F(DrawCmdTest, DrawShadowStyleOpItem001, TestSize.Level1)
 HWTEST_F(DrawCmdTest, ClipPathOpItem001, TestSize.Level1)
 {
     Path path;
-    ClipPathOpItem opItem{path, ClipOp::DIFFERENCE, true};
+    ClipPathOpItem opItem { path, ClipOp::DIFFERENCE, true };
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     opItem.Marshalling(*drawCmdList);
 }
@@ -302,19 +300,19 @@ HWTEST_F(DrawCmdTest, ClipPathOpItem001, TestSize.Level1)
 HWTEST_F(DrawCmdTest, SaveLayerOpItem001, TestSize.Level1)
 {
     SaveLayerOps ops;
-    SaveLayerOpItem opItem{ops};
+    SaveLayerOpItem opItem { ops };
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     opItem.Marshalling(*drawCmdList);
     auto recordingCanvas = std::make_shared<RecordingCanvas>(10, 10); // 10: width, height
     Rect rect1;
     opItem.Playback(recordingCanvas.get(), &rect1);
-    Rect rect2{0, 0, 100, 100}; // 100: right, bottom
+    Rect rect2 { 0, 0, 100, 100 }; // 100: right, bottom
     opItem.Playback(recordingCanvas.get(), &rect2);
 
     Rect bounds;
     Brush brush;
-    SaveLayerOps ops2{&bounds, &brush, 0};
-    SaveLayerOpItem opItem2{ops2};
+    SaveLayerOps ops2 { &bounds, &brush, 0 };
+    SaveLayerOpItem opItem2 { ops2 };
     opItem2.Marshalling(*drawCmdList);
     opItem2.Playback(recordingCanvas.get(), &rect1);
 }
@@ -332,28 +330,28 @@ HWTEST_F(DrawCmdTest, DrawSymbolOpItem001, TestSize.Level1)
     DrawingSymbolLayers symbolInfo;
     DrawingRenderGroup groups;
     DrawingGroupInfo info;
-    info.layerIndexes = {1, 4};
-    info.maskIndexes = {1, 4};
-    groups.groupInfos = {info};
-    symbolInfo.renderGroups = {groups};
-    symbolInfo.layers = {{1}, {1}, {1}};
+    info.layerIndexes = { 1, 4 };
+    info.maskIndexes = { 1, 4 };
+    groups.groupInfos = { info };
+    symbolInfo.renderGroups = { groups };
+    symbolInfo.layers = { { 1 }, { 1 }, { 1 } };
     drawingHMSymbolData.symbolInfo_ = symbolInfo;
     Point point;
     Paint paint;
-    DrawSymbolOpItem opItem{drawingHMSymbolData, point, paint};
+    DrawSymbolOpItem opItem { drawingHMSymbolData, point, paint };
     Path path;
     opItem.Marshalling(*drawCmdList);
     SymbolOpHandle symbolOpHandle;
     PaintHandle paintHandle;
     Point locate;
-    DrawSymbolOpItem::ConstructorHandle handle{symbolOpHandle, locate, paintHandle};
+    DrawSymbolOpItem::ConstructorHandle handle { symbolOpHandle, locate, paintHandle };
     opItem.Unmarshalling(*drawCmdList, &handle);
     auto recordingCanvas = std::make_shared<RecordingCanvas>(10, 10); // 10: width, height
     opItem.Playback(recordingCanvas.get(), nullptr);
     opItem.Playback(nullptr, nullptr);
 
     DrawingHMSymbolData drawingHMSymbolData2;
-    DrawSymbolOpItem opItem2{drawingHMSymbolData2, point, paint};
+    DrawSymbolOpItem opItem2 { drawingHMSymbolData2, point, paint };
     opItem2.Playback(recordingCanvas.get(), nullptr);
 }
 
@@ -368,8 +366,8 @@ HWTEST_F(DrawCmdTest, Marshalling001, TestSize.Level1)
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     Point point;
     PaintHandle paintHandle;
-    DrawPointOpItem::ConstructorHandle handle{point, paintHandle};
-    DrawPointOpItem opItem{*drawCmdList, &handle};
+    DrawPointOpItem::ConstructorHandle handle { point, paintHandle };
+    DrawPointOpItem opItem { *drawCmdList, &handle };
     opItem.Marshalling(*drawCmdList);
 }
 
@@ -384,8 +382,8 @@ HWTEST_F(DrawCmdTest, Marshalling002, TestSize.Level1)
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     Rect rect;
     PaintHandle paintHandle;
-    DrawPieOpItem::ConstructorHandle handle{rect, 0, 0, paintHandle};
-    DrawPieOpItem opItem{*drawCmdList, &handle};
+    DrawPieOpItem::ConstructorHandle handle { rect, 0, 0, paintHandle };
+    DrawPieOpItem opItem { *drawCmdList, &handle };
     opItem.Marshalling(*drawCmdList);
 }
 
@@ -400,8 +398,8 @@ HWTEST_F(DrawCmdTest, Marshalling003, TestSize.Level1)
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     Rect rect;
     PaintHandle paintHandle;
-    DrawOvalOpItem::ConstructorHandle handle{rect, paintHandle};
-    DrawOvalOpItem opItem{*drawCmdList, &handle};
+    DrawOvalOpItem::ConstructorHandle handle { rect, paintHandle };
+    DrawOvalOpItem opItem { *drawCmdList, &handle };
     opItem.Marshalling(*drawCmdList);
 }
 
@@ -416,8 +414,8 @@ HWTEST_F(DrawCmdTest, Marshalling004, TestSize.Level1)
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     Point point;
     PaintHandle paintHandle;
-    DrawCircleOpItem::ConstructorHandle handle{point, 100, paintHandle}; // 100: radius
-    DrawCircleOpItem opItem{*drawCmdList, &handle};
+    DrawCircleOpItem::ConstructorHandle handle { point, 100, paintHandle }; // 100: radius
+    DrawCircleOpItem opItem { *drawCmdList, &handle };
     opItem.Marshalling(*drawCmdList);
 }
 
@@ -432,7 +430,7 @@ HWTEST_F(DrawCmdTest, Marshalling005, TestSize.Level1)
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     Path path;
     Paint paint;
-    DrawPathOpItem opItem{path, paint};
+    DrawPathOpItem opItem { path, paint };
     opItem.Marshalling(*drawCmdList);
 }
 
@@ -446,8 +444,8 @@ HWTEST_F(DrawCmdTest, Marshalling006, TestSize.Level1)
 {
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     BrushHandle brushHandle;
-    DrawBackgroundOpItem::ConstructorHandle handle{brushHandle};
-    DrawBackgroundOpItem opItem{*drawCmdList, &handle};
+    DrawBackgroundOpItem::ConstructorHandle handle { brushHandle };
+    DrawBackgroundOpItem opItem { *drawCmdList, &handle };
     opItem.Marshalling(*drawCmdList);
 }
 
@@ -462,7 +460,7 @@ HWTEST_F(DrawCmdTest, Marshalling007, TestSize.Level1)
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     Region region;
     Paint paint;
-    DrawRegionOpItem opItem{region, paint};
+    DrawRegionOpItem opItem { region, paint };
     opItem.Marshalling(*drawCmdList);
 }
 
@@ -477,7 +475,7 @@ HWTEST_F(DrawCmdTest, Marshalling008, TestSize.Level1)
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     Vertices vertices;
     Paint paint;
-    DrawVerticesOpItem opItem{vertices, BlendMode::SRC_OVER, paint};
+    DrawVerticesOpItem opItem { vertices, BlendMode::SRC_OVER, paint };
     opItem.Marshalling(*drawCmdList);
     auto recordingCanvas = std::make_shared<RecordingCanvas>(10, 10); // 10: width, height
     opItem.Playback(recordingCanvas.get(), nullptr);
@@ -492,9 +490,9 @@ HWTEST_F(DrawCmdTest, Marshalling008, TestSize.Level1)
 HWTEST_F(DrawCmdTest, Marshalling009, TestSize.Level1)
 {
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
-    ColorQuad colorQuad{0};
-    DrawColorOpItem::ConstructorHandle handle{colorQuad, BlendMode::SRC_OVER};
-    DrawColorOpItem opItem{&handle};
+    ColorQuad colorQuad { 0 };
+    DrawColorOpItem::ConstructorHandle handle { colorQuad, BlendMode::SRC_OVER };
+    DrawColorOpItem opItem { &handle };
     opItem.Marshalling(*drawCmdList);
     auto recordingCanvas = std::make_shared<RecordingCanvas>(10, 10); // 10: width, height
     opItem.Playback(recordingCanvas.get(), nullptr);
@@ -513,15 +511,15 @@ HWTEST_F(DrawCmdTest, Marshalling010, TestSize.Level1)
     RectI recti;
     Rect rect;
     BrushHandle brushHandle;
-    DrawImageNineOpItem::ConstructorHandle handle{opDataHandle, recti, rect, FilterMode::NEAREST, brushHandle, true};
+    DrawImageNineOpItem::ConstructorHandle handle { opDataHandle, recti, rect, FilterMode::NEAREST, brushHandle, true };
     Image image;
     Brush brush;
-    DrawImageNineOpItem opItem{&image, recti, rect, FilterMode::NEAREST, &brush};
+    DrawImageNineOpItem opItem { &image, recti, rect, FilterMode::NEAREST, &brush };
     opItem.Marshalling(*drawCmdList);
     opItem.Unmarshalling(*drawCmdList, &handle);
     auto recordingCanvas = std::make_shared<RecordingCanvas>(10, 10); // 10: width, height
     opItem.Playback(recordingCanvas.get(), nullptr);
-    DrawImageNineOpItem opItem2{&image, recti, rect, FilterMode::NEAREST, nullptr};
+    DrawImageNineOpItem opItem2 { &image, recti, rect, FilterMode::NEAREST, nullptr };
     opItem2.Marshalling(*drawCmdList);
 }
 
@@ -538,7 +536,7 @@ HWTEST_F(DrawCmdTest, Marshalling011, TestSize.Level1)
     Lattice lattice;
     Rect dst;
     Paint paint;
-    DrawImageLatticeOpItem opItem{&image, lattice, dst, FilterMode::NEAREST, paint};
+    DrawImageLatticeOpItem opItem { &image, lattice, dst, FilterMode::NEAREST, paint };
     opItem.Marshalling(*drawCmdList);
     auto recordingCanvas = std::make_shared<RecordingCanvas>(10, 10); // 10: width, height
     opItem.Playback(recordingCanvas.get(), nullptr);
@@ -555,7 +553,7 @@ HWTEST_F(DrawCmdTest, Marshalling012, TestSize.Level1)
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     Bitmap bitmap;
     Paint paint;
-    DrawBitmapOpItem opItem{bitmap, 0, 0, paint};
+    DrawBitmapOpItem opItem { bitmap, 0, 0, paint };
     opItem.Marshalling(*drawCmdList);
 }
 
@@ -571,7 +569,7 @@ HWTEST_F(DrawCmdTest, Marshalling013, TestSize.Level1)
     Image image;
     SamplingOptions options;
     Paint paint;
-    DrawImageOpItem opItem{image, 0, 0, options, paint};
+    DrawImageOpItem opItem { image, 0, 0, options, paint };
     opItem.Marshalling(*drawCmdList);
 }
 
@@ -589,11 +587,11 @@ HWTEST_F(DrawCmdTest, Marshalling014, TestSize.Level1)
     Rect dst;
     SamplingOptions samplingOptions;
     Paint paint;
-    DrawImageRectOpItem opItem{image, src, dst, samplingOptions,
-        SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT, paint, false};
+    DrawImageRectOpItem opItem { image, src, dst, samplingOptions, SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT, paint,
+        false };
     opItem.Marshalling(*drawCmdList);
-    DrawImageRectOpItem opItem2{image, src, dst, samplingOptions,
-        SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT, paint, true};
+    DrawImageRectOpItem opItem2 { image, src, dst, samplingOptions, SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT,
+        paint, true };
     opItem2.Marshalling(*drawCmdList);
     auto recordingCanvas = std::make_shared<RecordingCanvas>(10, 10); // 10: width, height
     Rect rect;
@@ -610,7 +608,7 @@ HWTEST_F(DrawCmdTest, Marshalling015, TestSize.Level1)
 {
     auto drawCmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     Picture picture;
-    DrawPictureOpItem opItem{picture};
+    DrawPictureOpItem opItem { picture };
     opItem.Marshalling(*drawCmdList);
 }
 
@@ -631,7 +629,7 @@ HWTEST_F(DrawCmdTest, DrawTextBlobOpItem001, TestSize.Level1)
     color.alphaF_ = 0;
     color.blueF_ = 1;
     paint.SetColor(color, space);
-    DrawTextBlobOpItem opItem{textBlob.get(), 0, 0, paint};
+    DrawTextBlobOpItem opItem { textBlob.get(), 0, 0, paint };
     opItem.Marshalling(*drawCmdList);
     auto recordingCanvas = std::make_shared<RecordingCanvas>(1, 10); // 1: width, 10: height
     Rect rect;
@@ -643,7 +641,7 @@ HWTEST_F(DrawCmdTest, DrawTextBlobOpItem001, TestSize.Level1)
 
     DrawTextBlobOpItem::ConstructorHandle::GenerateCachedOpItem(*drawCmdList, nullptr, 0, 0, paint);
     DrawTextBlobOpItem::ConstructorHandle::GenerateCachedOpItem(*drawCmdList, textBlob.get(), 0, 0, paint);
-    TextBlob textBlob2{nullptr};
+    TextBlob textBlob2 { nullptr };
     DrawTextBlobOpItem::ConstructorHandle::GenerateCachedOpItem(*drawCmdList, &textBlob2, 0, 0, paint);
 
     auto opDataHandle = CmdListHelper::AddTextBlobToCmdList(*drawCmdList, textBlob.get());
@@ -651,7 +649,7 @@ HWTEST_F(DrawCmdTest, DrawTextBlobOpItem001, TestSize.Level1)
     opDataHandle.size = 10;
     uint64_t globalUniqueId = 0;
     PaintHandle paintHandle;
-    DrawTextBlobOpItem::ConstructorHandle handler{opDataHandle, globalUniqueId, 10, 10, paintHandle}; // 10: x, y
+    DrawTextBlobOpItem::ConstructorHandle handler { opDataHandle, globalUniqueId, 10, 10, paintHandle }; // 10: x, y
     handler.GenerateCachedOpItem(*drawCmdList, &canvas);
 }
 
@@ -677,8 +675,7 @@ HWTEST_F(DrawCmdTest, DrawCmdList002, TestSize.Level1)
     drawCmdList->ClearOp();
     delete drawCmdList;
 
-    auto drawCmdList2 = new DrawCmdList(
-        10, 10, DrawCmdList::UnmarshalMode::IMMEDIATE); // 10: width, height
+    auto drawCmdList2 = new DrawCmdList(10, 10, DrawCmdList::UnmarshalMode::IMMEDIATE); // 10: width, height
     EXPECT_TRUE(drawCmdList2->IsEmpty());
     EXPECT_TRUE(drawCmdList2->GetOpItemSize() >= 0);
     drawCmdList2->AddDrawOp(nullptr);
@@ -795,7 +792,7 @@ HWTEST_F(DrawCmdTest, GenerateCache001, TestSize.Level1)
     drawCmdList->AddDrawOp(nullptr);
     drawCmdList->UnmarshallingDrawOps();
     delete drawCmdList;
-    
+
     auto drawCmdList2 = new DrawCmdList(DrawCmdList::UnmarshalMode::DEFERRED);
     drawCmdList2->SetIsCache(false);
     drawCmdList2->GenerateCache(recordingCanvas.get(), &rect);

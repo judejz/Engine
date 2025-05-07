@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "netnative_log_wrapper.h"
 #include "netsys_net_diag_data.h"
+#include "netnative_log_wrapper.h"
 
 namespace OHOS {
 namespace NetsysNative {
@@ -163,7 +163,7 @@ bool NetDiagPingResult::Marshalling(Parcel &parcel) const
         return false;
     }
     if (!parcel.WriteUint32(
-        static_cast<uint32_t>(std::min(ICMP_SEQ_LIST_MAX_SIZE, static_cast<uint32_t>(icmpRespList_.size()))))) {
+            static_cast<uint32_t>(std::min(ICMP_SEQ_LIST_MAX_SIZE, static_cast<uint32_t>(icmpRespList_.size()))))) {
         return false;
     }
     uint32_t count = 0;
@@ -389,8 +389,8 @@ bool NeyDiagNetProtoSocketInfo::Unmarshalling(Parcel &parcel, NeyDiagNetProtoSoc
 
 bool NetDiagSocketsInfo::Marshalling(Parcel &parcel) const
 {
-    if (!parcel.WriteUint32(
-        static_cast<uint32_t>(std::min(SOCKET_INFO_LIST_MAX_SIZE, static_cast<uint32_t>(unixSocketsInfo_.size()))))) {
+    if (!parcel.WriteUint32(static_cast<uint32_t>(
+            std::min(SOCKET_INFO_LIST_MAX_SIZE, static_cast<uint32_t>(unixSocketsInfo_.size()))))) {
         return false;
     }
     uint32_t count = 0;
@@ -477,8 +477,8 @@ bool NetDiagIfaceConfig::Marshalling(Parcel &parcel) const
         !parcel.WriteString(ipv4Addr_) || !parcel.WriteString(ipv4Bcast_) || !parcel.WriteString(ipv4Mask_)) {
         return false;
     }
-    if (!parcel.WriteUint32(static_cast<uint32_t>(
-        std::min(IFCONFIG_MAX_IPV6_ADDR_NUM, static_cast<uint32_t>(ipv6Addrs_.size()))))) {
+    if (!parcel.WriteUint32(
+            static_cast<uint32_t>(std::min(IFCONFIG_MAX_IPV6_ADDR_NUM, static_cast<uint32_t>(ipv6Addrs_.size()))))) {
         return false;
     }
     uint32_t count = 0;

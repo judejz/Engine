@@ -23,7 +23,8 @@ class NativeEngineTest : public testing::Test {
 public:
     NativeEngineTest();
     virtual ~NativeEngineTest();
-    static void *Run(void *args);
+    static void* Run(void* args);
+
 protected:
     NativeEngine* engine_;
     NativeEngine* moduleNameEngine_;

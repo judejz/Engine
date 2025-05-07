@@ -49,7 +49,7 @@ constexpr int TRACE_LEVEL_TWO = 2;
 #if defined(ROSEN_OHOS) && (defined(RS_ENABLE_VK))
 constexpr uint8_t ASTC_HEADER_SIZE = 16;
 #endif
-}
+} // namespace
 
 RSDrawable::Ptr RSShadowDrawable::OnGenerate(const RSRenderNode& node)
 {
@@ -78,8 +78,8 @@ bool RSShadowDrawable::OnUpdate(const RSRenderNode& node)
         return false;
     }
 
-    stagingPath_ = RSPropertyDrawableUtils::CreateShadowPath(properties.GetShadowPath(),
-        properties.GetClipBounds(), properties.GetRRect());
+    stagingPath_ = RSPropertyDrawableUtils::CreateShadowPath(
+        properties.GetShadowPath(), properties.GetClipBounds(), properties.GetRRect());
     stagingOffsetX_ = properties.GetShadowOffsetX();
     stagingOffsetY_ = properties.GetShadowOffsetY();
     stagingElevation_ = properties.GetShadowElevation();
@@ -118,20 +118,20 @@ Drawing::RecordingCanvas::DrawFunc RSShadowDrawable::CreateDrawFunc() const
         }
         Drawing::Path path = ptr->path_;
         if (ptr->colorStrategy_ == SHADOW_COLOR_STRATEGY::COLOR_STRATEGY_NONE) {
-            RSPropertyDrawableUtils::DrawShadow(canvas, path, ptr->offsetX_, ptr->offsetY_,
-                ptr->elevation_, ptr->isFilled_, ptr->color_);
+            RSPropertyDrawableUtils::DrawShadow(
+                canvas, path, ptr->offsetX_, ptr->offsetY_, ptr->elevation_, ptr->isFilled_, ptr->color_);
             return;
         }
-        Color colorPicked = RSPropertyDrawableUtils::GetColorForShadowSyn(canvas, path,
-            ptr->color_, ptr->colorStrategy_);
+        Color colorPicked =
+            RSPropertyDrawableUtils::GetColorForShadowSyn(canvas, path, ptr->color_, ptr->colorStrategy_);
         if (ptr->radius_ > 0.f) {
-            RSPropertyDrawableUtils::DrawShadowMaskFilter(canvas, path, ptr->offsetX_, ptr->offsetY_,
-                ptr->radius_, colorPicked);
+            RSPropertyDrawableUtils::DrawShadowMaskFilter(
+                canvas, path, ptr->offsetX_, ptr->offsetY_, ptr->radius_, colorPicked);
             return;
         }
         if (ptr->elevation_ > 0.f) {
-            RSPropertyDrawableUtils::DrawShadow(canvas, path, ptr->offsetX_, ptr->offsetY_,
-                ptr->elevation_, ptr->isFilled_, colorPicked);
+            RSPropertyDrawableUtils::DrawShadow(
+                canvas, path, ptr->offsetX_, ptr->offsetY_, ptr->elevation_, ptr->isFilled_, colorPicked);
             return;
         }
     };
@@ -157,11 +157,12 @@ bool RSMaskShadowDrawable::OnUpdate(const RSRenderNode& node)
         auto shadowOffsetX = properties.GetShadowOffsetX();
         auto shadowOffsetY = properties.GetShadowOffsetY();
         RSPropertyDrawable::stagingPropertyDescription_ = "DrawShadow, Radius: " + std::to_string(shadowRadius) +
-            " ShadowOffsetX: " + std::to_string(shadowOffsetX) +" ShadowOffsetY: " + std::to_string(shadowOffsetY);
+                                                          " ShadowOffsetX: " + std::to_string(shadowOffsetX) +
+                                                          " ShadowOffsetY: " + std::to_string(shadowOffsetY);
     }
     Drawing::AutoCanvasRestore acr(canvas, true);
-    Drawing::Path path = RSPropertyDrawableUtils::CreateShadowPath(properties.GetShadowPath(),
-        properties.GetClipBounds(), properties.GetRRect());
+    Drawing::Path path = RSPropertyDrawableUtils::CreateShadowPath(
+        properties.GetShadowPath(), properties.GetClipBounds(), properties.GetRRect());
     if (!properties.GetShadowIsFilled()) {
         canvas.ClipPath(path, Drawing::ClipOp::DIFFERENCE, true);
     }
@@ -299,8 +300,8 @@ bool RSBackgroundColorDrawable::OnUpdate(const RSRenderNode& node)
         if (Rosen::RSSystemProperties::GetDebugTraceLevel() >= TRACE_LEVEL_TWO) {
             RSPropertyDrawable::stagingPropertyDescription_ = properties.GetBgBrightnessDescription();
         }
-        auto blender = RSPropertyDrawableUtils::MakeDynamicBrightnessBlender(
-            properties.GetBgBrightnessParams().value());
+        auto blender =
+            RSPropertyDrawableUtils::MakeDynamicBrightnessBlender(properties.GetBgBrightnessParams().value());
         brush.SetBlender(blender);
     }
 
@@ -477,8 +478,8 @@ std::shared_ptr<Drawing::Image> RSBackgroundImageDrawable::MakeFromTextureForVK(
     Drawing::ColorType colorType = GetColorTypeFromVKFormat(vkTextureInfo->format);
     Drawing::BitmapFormat bitmapFormat = { colorType, Drawing::AlphaType::ALPHATYPE_PREMUL };
     if (!dmaImage->BuildFromTexture(*canvas.GetGPUContext(), backendTexture_.GetTextureInfo(),
-        Drawing::TextureOrigin::TOP_LEFT, bitmapFormat, nullptr, NativeBufferUtils::DeleteVkImage,
-        cleanUpHelper_->Ref())) {
+            Drawing::TextureOrigin::TOP_LEFT, bitmapFormat, nullptr, NativeBufferUtils::DeleteVkImage,
+            cleanUpHelper_->Ref())) {
         RS_LOGE("MakeFromTextureForVK build image failed");
         return nullptr;
     }
@@ -497,7 +498,7 @@ void RSBackgroundImageDrawable::SetCompressedDataForASTC()
     if (pixelMap->GetAllocatorType() == Media::AllocatorType::DMA_ALLOC &&
         RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN) {
         if (!nativeWindowBuffer_) {
-            sptr<SurfaceBuffer> surfaceBuf(reinterpret_cast<SurfaceBuffer *>(pixelMap->GetFd()));
+            sptr<SurfaceBuffer> surfaceBuf(reinterpret_cast<SurfaceBuffer*>(pixelMap->GetFd()));
             nativeWindowBuffer_ = CreateNativeWindowBufferFromSurfaceBuffer(&surfaceBuf);
         }
         OH_NativeBuffer* nativeBuffer = OH_NativeBufferFromNativeWindowBuffer(nativeWindowBuffer_);
@@ -508,8 +509,8 @@ void RSBackgroundImageDrawable::SetCompressedDataForASTC()
     } else {
         const void* data = pixelMap->GetPixels();
         if (pixelMap->GetCapacity() > ASTC_HEADER_SIZE &&
-            (data == nullptr || !fileData->BuildWithoutCopy((void*)((char*) data + ASTC_HEADER_SIZE),
-            pixelMap->GetCapacity() - ASTC_HEADER_SIZE))) {
+            (data == nullptr || !fileData->BuildWithoutCopy((void*)((char*)data + ASTC_HEADER_SIZE),
+                                    pixelMap->GetCapacity() - ASTC_HEADER_SIZE))) {
             RS_LOGE("SetCompressedDataForASTC data BuildWithoutCopy fail");
             return;
         }

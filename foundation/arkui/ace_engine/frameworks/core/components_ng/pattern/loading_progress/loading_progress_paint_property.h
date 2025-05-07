@@ -69,8 +69,8 @@ public:
         auto progressTheme = pipeline->GetTheme<ProgressTheme>();
         CHECK_NULL_VOID(progressTheme);
 
-        json->PutExtAttr("color",
-            propColor_.value_or(progressTheme->GetLoadingColor()).ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "color", propColor_.value_or(progressTheme->GetLoadingColor()).ColorToString().c_str(), filter);
         json->PutExtAttr("enableLoading", GetEnableLoading().value_or(true) ? "true" : "false", filter);
     }
 

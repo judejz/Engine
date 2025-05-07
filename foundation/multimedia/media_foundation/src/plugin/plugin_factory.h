@@ -15,28 +15,26 @@
 #ifndef HISTREAMER_PLUGINS_FACTORY_H
 #define HISTREAMER_PLUGINS_FACTORY_H
 
-#include "plugin/plugin_manager.h"
 #include "plugin/generic_plugin.h"
+#include "plugin/plugin_manager.h"
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
-template <typename T>
-class AutoRegisterPlugin {
+template <typename T> class AutoRegisterPlugin {
 public:
-    explicit AutoRegisterPlugin(const GenericPluginDef& pluginDef)
-    {
-        PluginManager::Instance().RegisterGenericPlugin(pluginDef);
-    }
+  explicit AutoRegisterPlugin(const GenericPluginDef &pluginDef) {
+    PluginManager::Instance().RegisterGenericPlugin(pluginDef);
+  }
 
-    explicit AutoRegisterPlugin(const std::vector<GenericPluginDef>& vecPluginDef)
-    {
-        PluginManager::Instance().RegisterGenericPlugins(vecPluginDef);
-    }
+  explicit AutoRegisterPlugin(
+      const std::vector<GenericPluginDef> &vecPluginDef) {
+    PluginManager::Instance().RegisterGenericPlugins(vecPluginDef);
+  }
 
-    ~AutoRegisterPlugin() = default;
+  ~AutoRegisterPlugin() = default;
 };
 } // namespace Plugins
 } // namespace Media
 } // namespace OHOS
-#endif //HISTREAMER_PLUGINS_FACTORY_H
+#endif // HISTREAMER_PLUGINS_FACTORY_H

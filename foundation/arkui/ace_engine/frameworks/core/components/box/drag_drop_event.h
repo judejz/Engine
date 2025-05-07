@@ -20,8 +20,8 @@
 #include "core/pipeline/base/component.h"
 #include "frameworks/base/memory/ace_type.h"
 #include "frameworks/base/window/drag_window.h"
-#include "frameworks/core/gestures/gesture_recognizer.h"
 #include "frameworks/core/common/clipboard/clipboard_proxy.h"
+#include "frameworks/core/gestures/gesture_recognizer.h"
 
 namespace OHOS::Ace {
 

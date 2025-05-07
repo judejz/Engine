@@ -43,8 +43,8 @@ void ResetShapeViewPort(ArkUINodeHandle node)
     ShapeModelNG::SetViewPort(frameNode, dimLeft, dimTop, dimWidth, dimHeight);
 }
 
-void SetShapeMesh(ArkUINodeHandle node, const ArkUI_Float32* mesh, ArkUI_Uint32 arrayItemCount,
-    ArkUI_Int32 column, ArkUI_Int32 row)
+void SetShapeMesh(
+    ArkUINodeHandle node, const ArkUI_Float32* mesh, ArkUI_Uint32 arrayItemCount, ArkUI_Int32 column, ArkUI_Int32 row)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -74,5 +74,5 @@ const CJUIShapeModifier* GetCJUIShapeModifier()
     static const CJUIShapeModifier modifier = { SetShapeViewPort, ResetShapeViewPort, SetShapeMesh, ResetShapeMesh };
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

@@ -33,24 +33,24 @@ namespace NetStack {
 namespace TlsSocket {
 class TLSNapiContext final : public BaseContext {
 public:
-    TLSNapiContext() = delete;
-    explicit TLSNapiContext(napi_env env, EventManager *manager);
+  TLSNapiContext() = delete;
+  explicit TLSNapiContext(napi_env env, EventManager *manager);
 
 public:
-    std::string protocol_;
-    std::vector<std::string> cipherSuites_;
-    X509CertRawData localCert_;
-    X509CertRawData remoteCert_;
-    std::vector<std::string> signatureAlgorithms_;
-    int32_t errorNumber_ = 0;
-    Socket::SocketStateBase state_;
-    Socket::NetAddress address_;
+  std::string protocol_;
+  std::vector<std::string> cipherSuites_;
+  X509CertRawData localCert_;
+  X509CertRawData remoteCert_;
+  std::vector<std::string> signatureAlgorithms_;
+  int32_t errorNumber_ = 0;
+  Socket::SocketStateBase state_;
+  Socket::NetAddress address_;
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 using GetCipherSuitesContext = TLSNapiContext;

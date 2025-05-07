@@ -159,7 +159,7 @@ HWTEST_F(CalendarPickerTestUpdate, CalendarPickerUpdateButtonStyles002, TestSize
     ButtonInfo info2;
     info1.fontWeight = FontWeight::W100;
     info2.fontWeight = FontWeight::W200;
-    
+
     buttonInfos.push_back(info1);
     buttonInfos.push_back(info2);
     auto* stack = ViewStackProcessor::GetInstance();
@@ -184,7 +184,7 @@ HWTEST_F(CalendarPickerTestUpdate, CalendarPickerUpdateButtonStyles002, TestSize
     auto buttonTheme = AceType::MakeRefPtr<ButtonTheme>();
     ASSERT_NE(buttonTheme, nullptr);
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
-    
+
     size_t sizet = 0;
     CalendarDialogView::UpdateButtonStyles(buttonInfos, sizet, buttonLayoutProperty, renderContext);
     ASSERT_NE(buttonLayoutProperty, nullptr);
@@ -327,7 +327,7 @@ HWTEST_F(CalendarPickerTestUpdate, CalendarPickerUpdateButtonStyles005, TestSize
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
     CalendarDialogView::UpdateButtonStyles(buttonInfos, sizet, buttonLayoutProperty, renderContext);
     ASSERT_NE(buttonLayoutProperty, nullptr);
-    
+
     auto testval = buttonLayoutProperty->GetFontStyleValue();
     EXPECT_EQ(testval, Ace::FontStyle::ITALIC);
 }
@@ -373,7 +373,7 @@ HWTEST_F(CalendarPickerTestUpdate, CalendarPickerUpdateButtonStyles006, TestSize
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
     CalendarDialogView::UpdateButtonStyles(buttonInfos, sizet, buttonLayoutProperty, renderContext);
     ASSERT_NE(buttonLayoutProperty, nullptr);
-    
+
     auto testval = buttonLayoutProperty->GetTypeValue();
     EXPECT_EQ(testval, ButtonType::CIRCLE);
 }
@@ -418,7 +418,7 @@ HWTEST_F(CalendarPickerTestUpdate, CalendarPickerUpdateButtonStyles007, TestSize
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
     CalendarDialogView::UpdateButtonStyles(buttonInfos, sizet, buttonLayoutProperty, renderContext);
     ASSERT_NE(buttonLayoutProperty, nullptr);
-    
+
     auto testval = buttonLayoutProperty->GetButtonStyleValue();
     EXPECT_EQ(testval, ButtonStyleMode::EMPHASIZE);
 }
@@ -463,7 +463,7 @@ HWTEST_F(CalendarPickerTestUpdate, CalendarPickerUpdateButtonStyles008, TestSize
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
     CalendarDialogView::UpdateButtonStyles(buttonInfos, sizet, buttonLayoutProperty, renderContext);
     ASSERT_NE(buttonLayoutProperty, nullptr);
-    
+
     auto testval = buttonLayoutProperty->GetButtonRoleValue();
     EXPECT_EQ(testval, ButtonRole::ERROR);
 }
@@ -1471,37 +1471,31 @@ HWTEST_F(CalendarPickerTestUpdate, CalendarPickerPatternTest055, TestSize.Level1
     EXPECT_EQ(element->GetTag(), V2::CALENDAR_PICKER_ETS_TAG);
     auto frameNode = AceType::DynamicCast<FrameNode>(element);
     ASSERT_NE(frameNode, nullptr);
-    auto contentFrameNode = FrameNode::GetOrCreateFrameNode(
-        V2::STACK_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        []() { return AceType::MakeRefPtr<StackPattern>(); });
+    auto contentFrameNode = FrameNode::GetOrCreateFrameNode(V2::STACK_ETS_TAG,
+        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<StackPattern>(); });
     ASSERT_NE(contentFrameNode, nullptr);
 
-    auto yearNode = FrameNode::GetOrCreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+    auto yearNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<TextPattern>(); });
     ASSERT_NE(yearNode, nullptr);
     yearNode->MountToParent(contentFrameNode);
 
-    auto textNode1 = FrameNode::GetOrCreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+    auto textNode1 = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<TextPattern>(); });
     ASSERT_NE(textNode1, nullptr);
     textNode1->MountToParent(contentFrameNode);
 
-    auto monthNode = FrameNode::GetOrCreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+    auto monthNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<TextPattern>(); });
     ASSERT_NE(monthNode, nullptr);
     monthNode->MountToParent(contentFrameNode);
 
-    auto textNode2 = FrameNode::GetOrCreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+    auto textNode2 = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<TextPattern>(); });
     ASSERT_NE(textNode2, nullptr);
     textNode2->MountToParent(contentFrameNode);
 
-    auto dayNode = FrameNode::GetOrCreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+    auto dayNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<TextPattern>(); });
     ASSERT_NE(dayNode, nullptr);
     dayNode->MountToParent(contentFrameNode);
@@ -1532,37 +1526,31 @@ HWTEST_F(CalendarPickerTestUpdate, CalendarPickerPatternTest056, TestSize.Level1
     EXPECT_EQ(element->GetTag(), V2::CALENDAR_PICKER_ETS_TAG);
     auto frameNode = AceType::DynamicCast<FrameNode>(element);
     ASSERT_NE(frameNode, nullptr);
-    auto contentFrameNode = FrameNode::GetOrCreateFrameNode(
-        V2::STACK_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        []() { return AceType::MakeRefPtr<StackPattern>(); });
+    auto contentFrameNode = FrameNode::GetOrCreateFrameNode(V2::STACK_ETS_TAG,
+        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<StackPattern>(); });
     ASSERT_NE(contentFrameNode, nullptr);
 
-    auto yearNode = FrameNode::GetOrCreateFrameNode(
-        V2::BLANK_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+    auto yearNode = FrameNode::GetOrCreateFrameNode(V2::BLANK_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<StackPattern>(); });
     ASSERT_NE(yearNode, nullptr);
     yearNode->MountToParent(contentFrameNode);
 
-    auto textNode1 = FrameNode::GetOrCreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+    auto textNode1 = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<TextPattern>(); });
     ASSERT_NE(textNode1, nullptr);
     textNode1->MountToParent(contentFrameNode);
 
-    auto monthNode = FrameNode::GetOrCreateFrameNode(
-        V2::STACK_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+    auto monthNode = FrameNode::GetOrCreateFrameNode(V2::STACK_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<StackPattern>(); });
     ASSERT_NE(monthNode, nullptr);
     monthNode->MountToParent(contentFrameNode);
 
-    auto textNode2 = FrameNode::GetOrCreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+    auto textNode2 = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<TextPattern>(); });
     ASSERT_NE(textNode2, nullptr);
     textNode2->MountToParent(contentFrameNode);
 
-    auto dayNode = FrameNode::GetOrCreateFrameNode(
-        V2::STACK_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+    auto dayNode = FrameNode::GetOrCreateFrameNode(V2::STACK_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<StackPattern>(); });
     ASSERT_NE(dayNode, nullptr);
     dayNode->MountToParent(contentFrameNode);

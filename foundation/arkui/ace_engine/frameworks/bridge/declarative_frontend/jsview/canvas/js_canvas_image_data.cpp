@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+#include "bridge/declarative_frontend/jsview/canvas/js_canvas_image_data.h"
+
 #include <securec.h>
 
-#include "bridge/declarative_frontend/jsview/canvas/js_canvas_image_data.h"
 #include "bridge/declarative_frontend/jsview/canvas/js_rendering_context.h"
 
 namespace OHOS::Ace::Framework {

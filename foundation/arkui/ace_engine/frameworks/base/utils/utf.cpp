@@ -191,8 +191,8 @@ uint32_t HandleAndDecodeInvalidUTF16(uint16_t const* utf16, size_t len, size_t* 
     return first;
 }
 
-size_t DebuggerConvertRegionUtf16ToUtf8(const uint16_t* utf16In, uint8_t* utf8Out, size_t utf16Len, size_t utf8Len,
-    size_t start)
+size_t DebuggerConvertRegionUtf16ToUtf8(
+    const uint16_t* utf16In, uint8_t* utf8Out, size_t utf16Len, size_t utf8Len, size_t start)
 {
     if (utf16In == nullptr || utf8Out == nullptr || utf8Len == 0) {
         return 0;
@@ -235,7 +235,7 @@ bool IsUTF8(std::string& data)
         // Check for multi-byte UTF-8 sequences
         if ((c & UTF8_HIGH_BIT) != 0) { // High bit is set, indicating a non-ASCII character
             if ((c & UTF8_TWO_BYTE_MASK) == UTF8_TWO_BYTE_PATTERN && i + INDEX_ONE < data.size() &&
-                (data[i + INDEX_ONE ] & UTF8_HIGH_BIT) == UTF8_MULTIBYTE_FOLLOWER) {
+                (data[i + INDEX_ONE] & UTF8_HIGH_BIT) == UTF8_MULTIBYTE_FOLLOWER) {
                 // Two-byte UTF-8 character
                 hasMultiByteUTF8 = true;
                 i += INDEX_ONE; // Skip the next byte
@@ -271,7 +271,7 @@ bool IsUTF8(std::string& data)
 void ConvertIllegalStr(std::string& str)
 {
     if (IsUTF8(str)) {
-        uint8_t* buf8 =  reinterpret_cast<uint8_t*>(const_cast<char*>(str.c_str()));
+        uint8_t* buf8 = reinterpret_cast<uint8_t*>(const_cast<char*>(str.c_str()));
         size_t utf8Len = str.size();
         auto utf16Len = MUtf8ToUtf16Size(buf8, utf8Len);
         std::unique_ptr<uint16_t[]> buf16 = std::make_unique<uint16_t[]>(utf16Len);

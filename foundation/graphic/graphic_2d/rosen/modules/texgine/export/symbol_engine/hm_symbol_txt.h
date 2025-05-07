@@ -37,7 +37,7 @@ public:
 
     void SetRenderColor(const RSSColor& colorList)
     {
-        colorList_ = {colorList};
+        colorList_ = { colorList };
     }
 
     void SetRenderMode(RSSymbolRenderingStrategy renderMode)
@@ -65,8 +65,8 @@ public:
         return effectStrategy_;
     }
 
-    bool operator ==(HMSymbolTxt const &sym) const;
-     
+    bool operator==(HMSymbolTxt const& sym) const;
+
 public:
     std::vector<RSSColor> colorList_;
     RSSymbolRenderingStrategy renderMode_ = RSSymbolRenderingStrategy::SINGLE;

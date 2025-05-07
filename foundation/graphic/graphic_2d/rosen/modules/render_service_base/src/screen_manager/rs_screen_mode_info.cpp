@@ -19,13 +19,11 @@ namespace OHOS {
 namespace Rosen {
 RSScreenModeInfo::RSScreenModeInfo(int32_t width, int32_t height, uint32_t refreshRate, int32_t id)
     : width_(width), height_(height), refreshRate_(refreshRate), modeId_(id)
-{
-}
+{}
 
-RSScreenModeInfo::RSScreenModeInfo(const RSScreenModeInfo& other) : width_(other.width_),
-    height_(other.height_), refreshRate_(other.refreshRate_), modeId_(other.modeId_)
-{
-}
+RSScreenModeInfo::RSScreenModeInfo(const RSScreenModeInfo& other)
+    : width_(other.width_), height_(other.height_), refreshRate_(other.refreshRate_), modeId_(other.modeId_)
+{}
 
 RSScreenModeInfo& RSScreenModeInfo::operator=(const RSScreenModeInfo& other)
 {
@@ -38,8 +36,8 @@ RSScreenModeInfo& RSScreenModeInfo::operator=(const RSScreenModeInfo& other)
 
 bool RSScreenModeInfo::Marshalling(Parcel& parcel) const
 {
-    return parcel.WriteInt32(width_) && parcel.WriteInt32(height_) &&
-        parcel.WriteUint32(refreshRate_) && parcel.WriteInt32(modeId_);
+    return parcel.WriteInt32(width_) && parcel.WriteInt32(height_) && parcel.WriteUint32(refreshRate_) &&
+           parcel.WriteInt32(modeId_);
 }
 
 RSScreenModeInfo* RSScreenModeInfo::Unmarshalling(Parcel& parcel)
@@ -48,8 +46,8 @@ RSScreenModeInfo* RSScreenModeInfo::Unmarshalling(Parcel& parcel)
     int32_t height;
     uint32_t refreshRate;
     int32_t id;
-    if (!(parcel.ReadInt32(width) && parcel.ReadInt32(height) && parcel.ReadUint32(refreshRate)
-        && parcel.ReadInt32(id))) {
+    if (!(parcel.ReadInt32(width) && parcel.ReadInt32(height) && parcel.ReadUint32(refreshRate) &&
+            parcel.ReadInt32(id))) {
         return nullptr;
     }
 

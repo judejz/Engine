@@ -36,7 +36,8 @@
 
 #include <stdarg.h>
 
-#if !(defined(MAC_PLATFORM) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM))
+#if !(defined(MAC_PLATFORM) || defined(ANDROID_PLATFORM) ||                    \
+      defined(IOS_PLATFORM))
 
 #include <cstdlib>
 
@@ -59,67 +60,62 @@
 namespace OHOS {
 namespace NativePreferences {
 
-static UNUSED_FUNCTION void *DBDlOpen()
-{
+static UNUSED_FUNCTION void *DBDlOpen() {
 #ifndef _WIN32
-    return dlopen("libarkdata_db_core.z.so", RTLD_LAZY);
+  return dlopen("libarkdata_db_core.z.so", RTLD_LAZY);
 #else
-    return nullptr;
+  return nullptr;
 #endif
 }
 
-static UNUSED_FUNCTION int Mkdir(const std::string &filePath)
-{
+static UNUSED_FUNCTION int Mkdir(const std::string &filePath) {
 #if defined(WINDOWS_PLATFORM)
-    return mkdir(filePath.c_str());
+  return mkdir(filePath.c_str());
 #else
-    return mkdir(filePath.c_str(), FILE_MODE);
+  return mkdir(filePath.c_str(), FILE_MODE);
 #endif
 }
 
-static UNUSED_FUNCTION int Access(const std::string &filePath)
-{
+static UNUSED_FUNCTION int Access(const std::string &filePath) {
 #if defined(WINDOWS_PLATFORM)
-    return _access(filePath.c_str(), FILE_EXIST);
+  return _access(filePath.c_str(), FILE_EXIST);
 #else
-    return access(filePath.c_str(), FILE_EXIST);
+  return access(filePath.c_str(), FILE_EXIST);
 #endif
 }
 
-static UNUSED_FUNCTION bool Fsync(const std::string &filePath)
-{
+static UNUSED_FUNCTION bool Fsync(const std::string &filePath) {
 #if defined(WINDOWS_PLATFORM)
-    int fd = _open(filePath.c_str(), _O_WRONLY, _S_IWRITE);
-    if (fd == -1) {
-        return false;
-    }
-    HANDLE handle = (HANDLE)_get_osfhandle(fd);
-    if (handle == INVALID_HANDLE_VALUE || !FlushFileBuffers(handle)) {
-        _close(fd);
-        return false;
-    }
+  int fd = _open(filePath.c_str(), _O_WRONLY, _S_IWRITE);
+  if (fd == -1) {
+    return false;
+  }
+  HANDLE handle = (HANDLE)_get_osfhandle(fd);
+  if (handle == INVALID_HANDLE_VALUE || !FlushFileBuffers(handle)) {
     _close(fd);
+    return false;
+  }
+  _close(fd);
 #else
-    int fd = open(filePath.c_str(), O_RDWR, S_IRUSR | S_IWUSR);
-    if (fd == -1) {
-        return false;
-    }
-    if (fsync(fd) == -1) {
-        close(fd);
-        return false;
-    }
+  int fd = open(filePath.c_str(), O_RDWR, S_IRUSR | S_IWUSR);
+  if (fd == -1) {
+    return false;
+  }
+  if (fsync(fd) == -1) {
     close(fd);
+    return false;
+  }
+  close(fd);
 #endif
-    return true;
+  return true;
 }
 
-static UNUSED_FUNCTION std::string ExtractFileName(const std::string &path)
-{
-    auto pos = path.rfind('/');
-    if (pos == std::string::npos) {
-        return path;
-    }
-    return path.substr(pos + 1);
+static UNUSED_FUNCTION std::string ExtractFileName(const std::string &path) {
+  auto pos = path.rfind('/');
+  if (pos == std::string::npos) {
+    return path;
+  }
+  return path.substr(pos + 1);
 }
 } // namespace NativePreferences
 } // namespace OHOS

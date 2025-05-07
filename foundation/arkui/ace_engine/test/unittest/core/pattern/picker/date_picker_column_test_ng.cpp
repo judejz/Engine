@@ -605,8 +605,8 @@ HWTEST_F(DatePickerColumnTest, DatePickerDialogView003, TestSize.Level1)
      * @tc.steps: step2.call CreateButtonNodeForAging.
      * @tc.expected:CreateButtonNodeForAging is executed correctly.
      */
-    auto contentRow = DatePickerDialogView::CreateButtonNodeForAging(settingData, timePickerNode, monthDaysNode,
-        dateNode, buttonInfos, dialogEvent, dialogCancelEvent);
+    auto contentRow = DatePickerDialogView::CreateButtonNodeForAging(
+        settingData, timePickerNode, monthDaysNode, dateNode, buttonInfos, dialogEvent, dialogCancelEvent);
     ASSERT_NE(contentRow, nullptr);
 }
 
@@ -657,8 +657,8 @@ HWTEST_F(DatePickerColumnTest, DatePickerDialogView004, TestSize.Level1)
      * @tc.steps: step2.call CreateButtonNodeForAging.
      * @tc.expected:CreateButtonNodeForAging is executed correctly.
      */
-    auto contentRow = DatePickerDialogView::CreateButtonNodeForAging(settingData, timePickerNode, monthDaysNode,
-        dateNode, buttonInfos, dialogEvent, dialogCancelEvent);
+    auto contentRow = DatePickerDialogView::CreateButtonNodeForAging(
+        settingData, timePickerNode, monthDaysNode, dateNode, buttonInfos, dialogEvent, dialogCancelEvent);
     ASSERT_NE(contentRow, nullptr);
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
@@ -709,8 +709,8 @@ HWTEST_F(DatePickerColumnTest, DatePickerDialogView005, TestSize.Level1)
      * @tc.expected:CreateButtonNodeForAging is executed correctly.
      */
     DatePickerDialogView::switchTimePickerFlag_ = true;
-    auto contentRow = DatePickerDialogView::CreateButtonNodeForAging(settingData, timePickerNode, monthDaysNode,
-        dateNode, buttonInfos, dialogEvent, dialogCancelEvent);
+    auto contentRow = DatePickerDialogView::CreateButtonNodeForAging(
+        settingData, timePickerNode, monthDaysNode, dateNode, buttonInfos, dialogEvent, dialogCancelEvent);
     ASSERT_NE(contentRow, nullptr);
 }
 

@@ -17,11 +17,11 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SEARCH_SEARCH_EVENT_HUB_H
 
 #include "base/memory/ace_type.h"
+#include "core/common/recorder/event_recorder.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/pattern/search/search_gesture_event_hub.h"
-#include "core/common/recorder/event_recorder.h"
 
 namespace OHOS::Ace::NG {
 using ChangeAndSubmitEvent = std::function<void(const std::string)>;

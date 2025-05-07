@@ -56,8 +56,7 @@ void RosenRenderCapsuleTrack::DrawShape(RenderContext& context, const Offset& of
     brush.SetColor(GetBackgroundColor().GetValue());
     brush.SetAntiAlias(true);
     RSRoundRect rRect(
-        RSRect(0, 0, static_cast<RSScalar>(progressSize.Width()),
-            static_cast<RSScalar>(progressSize.Height())),
+        RSRect(0, 0, static_cast<RSScalar>(progressSize.Width()), static_cast<RSScalar>(progressSize.Height())),
         rrectRadius, rrectRadius);
 
     rRect.Offset(offset.GetX(), offset.GetY());
@@ -67,8 +66,7 @@ void RosenRenderCapsuleTrack::DrawShape(RenderContext& context, const Offset& of
 #endif
 }
 
-void RosenRenderCapsuleTrack::DrawCapsuleProgressAnimation(RenderContext& context,
-                                                           const Offset& offset)
+void RosenRenderCapsuleTrack::DrawCapsuleProgressAnimation(RenderContext& context, const Offset& offset)
 {
     auto canvas = static_cast<RosenRenderContext*>(&context)->GetCanvas();
     if (!canvas) {
@@ -81,12 +79,12 @@ void RosenRenderCapsuleTrack::DrawCapsuleProgressAnimation(RenderContext& contex
 
     Size canvasSize = GetLayoutSize();
     double capsuleHeight = canvasSize.Height();
-    double capsuleWidth  = canvasSize.Width();
+    double capsuleWidth = canvasSize.Width();
     Size progressSize = Size(capsuleWidth, capsuleHeight);
 
     double radius = progressSize.Height() / 2.0;
 
-    double progressWidth = progressSize.Width()*GetTotalRatio();
+    double progressWidth = progressSize.Width() * GetTotalRatio();
 
 #ifndef USE_ROSEN_DRAWING
     SkPath path;
@@ -112,18 +110,17 @@ void RosenRenderCapsuleTrack::DrawCapsuleProgressAnimation(RenderContext& contex
     canvas->drawPath(path, paint);
 #else
     RSRecordingPath path;
-    path.AddArc(RSRect(
-        offsetX, offsetY, progressSize.Height() + offsetX, progressSize.Height() + offsetY), 90, 180);
+    path.AddArc(RSRect(offsetX, offsetY, progressSize.Height() + offsetX, progressSize.Height() + offsetY), 90, 180);
     if (LessNotEqual(progressWidth, radius)) {
-        path.AddArc(RSRect(
-            progressWidth + offsetX, offsetY, progressSize.Height() - progressWidth + offsetX,
-            progressSize.Height() + offsetY), 270, -180);
+        path.AddArc(RSRect(progressWidth + offsetX, offsetY, progressSize.Height() - progressWidth + offsetX,
+                        progressSize.Height() + offsetY),
+            270, -180);
     } else if (GreatNotEqual(progressWidth, progressSize.Width() - radius)) {
         path.AddRect(radius + offsetX, offsetY, progressSize.Width() - radius + offsetX,
             progressSize.Height() + offsetY, RSPathDirection::CW_DIRECTION);
-        path.AddArc(RSRect(
-            (progressSize.Width() - radius) * 2.0 - progressWidth + offsetX, offsetY,
-            progressWidth + offsetX, progressSize.Height() + offsetY), 270, 180);
+        path.AddArc(RSRect((progressSize.Width() - radius) * 2.0 - progressWidth + offsetX, offsetY,
+                        progressWidth + offsetX, progressSize.Height() + offsetY),
+            270, 180);
     } else {
         path.AddRect(radius + offsetX, offsetY, progressWidth + offsetX, progressSize.Height() + offsetY);
     }
@@ -154,7 +151,7 @@ void RosenRenderCapsuleTrack::DrawCapsuleProgressVerticalAnimation(RenderContext
     Size progressSize = Size(capsuleWidth, capsuleHeight);
 
     double radius = progressSize.Width() / 2.0;
-    double progressWidth = progressSize.Height()*GetTotalRatio();
+    double progressWidth = progressSize.Height() * GetTotalRatio();
 
 #ifndef USE_ROSEN_DRAWING
     SkPath path;
@@ -180,22 +177,19 @@ void RosenRenderCapsuleTrack::DrawCapsuleProgressVerticalAnimation(RenderContext
     canvas->drawPath(path, paint);
 #else
     RSRecordingPath path;
-    path.AddArc(RSRect(
-        offsetX, offsetY, progressSize.Width() + offsetX,
-        progressSize.Width() + offsetY), 0, -180);
+    path.AddArc(RSRect(offsetX, offsetY, progressSize.Width() + offsetX, progressSize.Width() + offsetY), 0, -180);
     if (LessNotEqual(progressWidth, radius)) {
-        path.AddArc(RSRect(
-            offsetX, offsetY + progressWidth, progressSize.Width() + offsetX,
-            progressSize.Width() - progressWidth + offsetY), 180, 180);
+        path.AddArc(RSRect(offsetX, offsetY + progressWidth, progressSize.Width() + offsetX,
+                        progressSize.Width() - progressWidth + offsetY),
+            180, 180);
     } else if (GreatNotEqual(progressWidth, progressSize.Height() - radius)) {
         path.AddRect(
             offsetX, offsetY + radius, progressSize.Width() + offsetX, progressSize.Height() - radius + offsetY);
-        path.AddArc(RSRect(
-            offsetX, offsetY + (progressSize.Height() - radius) * 2.0 - progressWidth,
-            progressSize.Width() + offsetX, progressWidth + offsetY), 180, -180);
+        path.AddArc(RSRect(offsetX, offsetY + (progressSize.Height() - radius) * 2.0 - progressWidth,
+                        progressSize.Width() + offsetX, progressWidth + offsetY),
+            180, -180);
     } else {
-        path.AddRect(RSRect(
-            offsetX, radius + offsetY, offsetX + progressSize.Width(), progressWidth + offsetY));
+        path.AddRect(RSRect(offsetX, radius + offsetY, offsetX + progressSize.Width(), progressWidth + offsetY));
     }
 
     RSBrush brush;

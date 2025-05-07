@@ -359,7 +359,8 @@ void RosenRenderBox::Paint(RenderContext& context, const Offset& offset)
 #ifndef USE_ROSEN_DRAWING
             Rosen::RSModifierType::OVERLAY_STYLE, [weak = WeakClaim(this), position](std::shared_ptr<SkCanvas> canvas) {
 #else
-            Rosen::RSModifierType::OVERLAY_STYLE, [weak = WeakClaim(this), position](std::shared_ptr<RSCanvas> canvas) {
+            Rosen::RSModifierType::OVERLAY_STYLE,
+            [weak = WeakClaim(this), position](std::shared_ptr<RSCanvas> canvas) {
 #endif
                 auto renderBox = weak.Upgrade();
                 if (renderBox == nullptr) {
@@ -440,8 +441,8 @@ void RosenRenderBox::Paint(RenderContext& context, const Offset& offset)
 #else
         RSRecordingPath drawingPath;
         if (mask_->IsPath()) {
-            if (!CreatePath(mask_->GetMaskPath()->GetBasicShape(),
-                mask_->GetMaskPath()->GetGeometryBoxType(), &drawingPath)) {
+            if (!CreatePath(
+                    mask_->GetMaskPath()->GetBasicShape(), mask_->GetMaskPath()->GetGeometryBoxType(), &drawingPath)) {
                 LOGE("CreatePath is failed.");
                 return;
             }
@@ -522,7 +523,7 @@ SkAlphaType ConvertToSkAlphaType(AlphaType alphaType)
     }
     return skAlphaType;
 }
-#else // USE_ROSEN_DRAWING
+#else  // USE_ROSEN_DRAWING
 RSColorType ConvertToColorType(PixelFormat pixelFormat)
 {
     switch (pixelFormat) {
@@ -810,13 +811,12 @@ RSRoundRect RosenRenderBox::GetBoxRRect(const Offset& offset, const Border& bord
     if (CheckBorderEdgeForRRect(border)) {
         BorderEdge borderEdge = border.Left();
         double borderWidth = NormalizeToPx(borderEdge.GetWidth());
-        drawingRect = RSRect(
-            static_cast<RSScalar>(offset.GetX() + shrinkFactor * borderWidth),
+        drawingRect = RSRect(static_cast<RSScalar>(offset.GetX() + shrinkFactor * borderWidth),
             static_cast<RSScalar>(offset.GetY() + shrinkFactor * borderWidth),
             static_cast<RSScalar>(adjustedSize.Width() - shrinkFactor * DOUBLE_WIDTH * borderWidth) +
-            static_cast<RSScalar>(offset.GetX() + shrinkFactor * borderWidth),
+                static_cast<RSScalar>(offset.GetX() + shrinkFactor * borderWidth),
             static_cast<RSScalar>(adjustedSize.Height() - shrinkFactor * DOUBLE_WIDTH * borderWidth) +
-            static_cast<RSScalar>(offset.GetY() + shrinkFactor * borderWidth));
+                static_cast<RSScalar>(offset.GetY() + shrinkFactor * borderWidth));
         if (isRound) {
             fRadii[RSRoundRect::TOP_LEFT_POS] = GetRadii(border.TopLeftRadius(), shrinkFactor, borderWidth);
             fRadii[RSRoundRect::TOP_RIGHT_POS] = GetRadii(border.TopRightRadius(), shrinkFactor, borderWidth);
@@ -924,8 +924,8 @@ bool RosenRenderBox::CreatePath(
     Offset position;
     GetSizeAndPosition(geometryBoxType, size, position);
     if (basicShape == nullptr || basicShape->GetBasicShapeType() == BasicShapeType::NONE) {
-        drawingPath->AddRect(RSRect(position.GetX(), position.GetY(),
-            size.Width() + position.GetX(), size.Height() + position.GetY()));
+        drawingPath->AddRect(
+            RSRect(position.GetX(), position.GetY(), size.Width() + position.GetX(), size.Height() + position.GetY()));
         return true;
     }
     bool ret = false;

@@ -15,10 +15,10 @@
 
 #include <gtest/gtest.h>
 
-#include "property/rs_property_drawable_frame_geometry.h"
-#include "property/rs_properties.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "pipeline/rs_render_content.h"
+#include "property/rs_properties.h"
+#include "property/rs_property_drawable_frame_geometry.h"
 
 using namespace testing;
 using namespace testing::ext;

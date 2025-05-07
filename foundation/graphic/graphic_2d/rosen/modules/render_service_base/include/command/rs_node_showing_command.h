@@ -92,13 +92,13 @@ public:
     }
 
 private:
-    RSNodeGetShowingPropertiesAndCancelAnimation(uint64_t timeoutNS): RSSyncTask(timeoutNS) {}
+    RSNodeGetShowingPropertiesAndCancelAnimation(uint64_t timeoutNS) : RSSyncTask(timeoutNS) {}
     PropertiesMap propertiesMap_;
     using Registrar = RSCommandRegister<commandType, commandSubType, Unmarshalling>;
     static Registrar instance_;
 };
 
-class RSB_EXPORT RSNodeGetAnimationsValueFraction: public RSSyncTask {
+class RSB_EXPORT RSNodeGetAnimationsValueFraction : public RSSyncTask {
     constexpr static uint16_t commandType = RS_NODE_SYNCHRONOUS_GET_VALUE_FRACTION;
     constexpr static uint16_t commandSubType = GET_VALUE_FRACTION;
 
@@ -122,7 +122,7 @@ public:
     }
 
 private:
-    RSNodeGetAnimationsValueFraction(uint64_t timeoutNS): RSSyncTask(timeoutNS) {}
+    RSNodeGetAnimationsValueFraction(uint64_t timeoutNS) : RSSyncTask(timeoutNS) {}
     NodeId nodeId_;
     AnimationId animationId_;
     float fraction_ { 0.0f };

@@ -21,12 +21,7 @@
 
 namespace OHOS::Rosen {
 
-enum class SocketState {
-    INITIAL,
-    CREATE,
-    ACCEPT,
-    SHUTDOWN
-};
+enum class SocketState { INITIAL, CREATE, ACCEPT, SHUTDOWN };
 
 class Socket final {
 public:

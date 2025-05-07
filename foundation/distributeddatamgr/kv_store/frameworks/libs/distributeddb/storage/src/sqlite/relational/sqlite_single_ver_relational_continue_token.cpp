@@ -19,197 +19,202 @@
 namespace DistributedDB {
 SQLiteSingleVerRelationalContinueToken::SQLiteSingleVerRelationalContinueToken(
     const SyncTimeRange &timeRange, const QueryObject &object)
-    : isGettingDeletedData_(false), queryObj_(object), tableName_(queryObj_.GetTableName()), timeRange_(timeRange)
-{}
+    : isGettingDeletedData_(false), queryObj_(object),
+      tableName_(queryObj_.GetTableName()), timeRange_(timeRange) {}
 
-bool SQLiteSingleVerRelationalContinueToken::CheckValid() const
-{
-    bool isValid = (magicBegin_ == MAGIC_BEGIN && magicEnd_ == MAGIC_END);
-    if (!isValid) {
-        LOGE("Invalid continue token.");
-    }
-    return isValid;
+bool SQLiteSingleVerRelationalContinueToken::CheckValid() const {
+  bool isValid = (magicBegin_ == MAGIC_BEGIN && magicEnd_ == MAGIC_END);
+  if (!isValid) {
+    LOGE("Invalid continue token.");
+  }
+  return isValid;
 }
 
-int SQLiteSingleVerRelationalContinueToken::GetStatement(sqlite3 *db, sqlite3_stmt *&queryStmt, sqlite3_stmt *&fullStmt,
-    bool &isGettingDeletedData)
-{
-    isGettingDeletedData = isGettingDeletedData_;
-    if (isGettingDeletedData) {
-        return GetDeletedDataStmt(db, queryStmt);
-    }
+int SQLiteSingleVerRelationalContinueToken::GetStatement(
+    sqlite3 *db, sqlite3_stmt *&queryStmt, sqlite3_stmt *&fullStmt,
+    bool &isGettingDeletedData) {
+  isGettingDeletedData = isGettingDeletedData_;
+  if (isGettingDeletedData) {
+    return GetDeletedDataStmt(db, queryStmt);
+  }
 
-    int errCode = GetQuerySyncStatement(db, queryStmt);
-    if (errCode != E_OK) {
-        return errCode;
-    }
-
-    // if lastQueryTime equals 0, that means never sync before, need not to send miss query data.
-    // if queryObj is empty, that means to send all data now, need not to send miss query data.
-    if (timeRange_.lastQueryTime != 0 && !queryObj_.Empty()) {
-        errCode = GetMissQueryStatement(db, fullStmt);
-    }
-    if (errCode != E_OK) {
-        SQLiteUtils::ResetStatement(queryStmt, true, errCode);
-    }
+  int errCode = GetQuerySyncStatement(db, queryStmt);
+  if (errCode != E_OK) {
     return errCode;
+  }
+
+  // if lastQueryTime equals 0, that means never sync before, need not to send
+  // miss query data. if queryObj is empty, that means to send all data now,
+  // need not to send miss query data.
+  if (timeRange_.lastQueryTime != 0 && !queryObj_.Empty()) {
+    errCode = GetMissQueryStatement(db, fullStmt);
+  }
+  if (errCode != E_OK) {
+    SQLiteUtils::ResetStatement(queryStmt, true, errCode);
+  }
+  return errCode;
 }
 
-void SQLiteSingleVerRelationalContinueToken::SetNextBeginTime(const DataItem &theLastItem)
-{
-    Timestamp nextBeginTime = theLastItem.timestamp + 1;
-    if (nextBeginTime > INT64_MAX) {
-        nextBeginTime = INT64_MAX;
-    }
-    if (!isGettingDeletedData_) {
-        timeRange_.beginTime = nextBeginTime;
-        timeRange_.lastQueryTime = std::max(nextBeginTime, timeRange_.lastQueryTime);
-        return;
-    }
-    if ((theLastItem.flag & DataItem::DELETE_FLAG) != 0) {  // The last one could be non-deleted.
-        timeRange_.deleteBeginTime = nextBeginTime;
-    }
-}
-
-void SQLiteSingleVerRelationalContinueToken::FinishGetData()
-{
-    if (isGettingDeletedData_) {
-        timeRange_.deleteEndTime = 0;
-        return;
-    }
-    isGettingDeletedData_ = true;
-    timeRange_.endTime = 0;
+void SQLiteSingleVerRelationalContinueToken::SetNextBeginTime(
+    const DataItem &theLastItem) {
+  Timestamp nextBeginTime = theLastItem.timestamp + 1;
+  if (nextBeginTime > INT64_MAX) {
+    nextBeginTime = INT64_MAX;
+  }
+  if (!isGettingDeletedData_) {
+    timeRange_.beginTime = nextBeginTime;
+    timeRange_.lastQueryTime =
+        std::max(nextBeginTime, timeRange_.lastQueryTime);
     return;
+  }
+  if ((theLastItem.flag & DataItem::DELETE_FLAG) !=
+      0) { // The last one could be non-deleted.
+    timeRange_.deleteBeginTime = nextBeginTime;
+  }
 }
 
-bool SQLiteSingleVerRelationalContinueToken::IsGetAllDataFinished() const
-{
-    return timeRange_.beginTime >= timeRange_.endTime && timeRange_.deleteBeginTime >= timeRange_.deleteEndTime;
+void SQLiteSingleVerRelationalContinueToken::FinishGetData() {
+  if (isGettingDeletedData_) {
+    timeRange_.deleteEndTime = 0;
+    return;
+  }
+  isGettingDeletedData_ = true;
+  timeRange_.endTime = 0;
+  return;
 }
 
-int SQLiteSingleVerRelationalContinueToken::GetQuerySyncStatement(sqlite3 *db, sqlite3_stmt *&stmt)
-{
-    int errCode = E_OK;
-    SqliteQueryHelper helper = queryObj_.GetQueryHelper(errCode);
-    if (errCode != E_OK) {
-        return errCode;
-    }
-    if (fieldNames_.empty()) {
-        LOGE("field names cannot be empty.");
-        return -E_INTERNAL_ERROR;
-    }
-    return helper.GetRelationalQueryStatement(db, timeRange_.beginTime, timeRange_.endTime, fieldNames_, stmt);
+bool SQLiteSingleVerRelationalContinueToken::IsGetAllDataFinished() const {
+  return timeRange_.beginTime >= timeRange_.endTime &&
+         timeRange_.deleteBeginTime >= timeRange_.deleteEndTime;
 }
 
-int SQLiteSingleVerRelationalContinueToken::GetMissQueryStatement(sqlite3 *db, sqlite3_stmt *&stmt)
-{
-    int errCode = E_OK;
-    SqliteQueryHelper helper = queryObj_.GetQueryHelper(errCode);
-    if (errCode != E_OK) {
-        return errCode;
-    }
-    return helper.GetRelationalMissQueryStatement(db, timeRange_.lastQueryTime + 1, INT64_MAX, fieldNames_, stmt);
-}
-
-int SQLiteSingleVerRelationalContinueToken::GetDeletedDataStmt(sqlite3 *db, sqlite3_stmt *&stmt) const
-{
-    // get stmt
-    const std::string sql = GetDeletedDataSQL();
-    int errCode = SQLiteUtils::GetStatement(db, sql, stmt);
-    if (errCode != E_OK) {
-        return errCode;
-    }
-
-    // bind stmt
-    errCode = SQLiteUtils::BindInt64ToStatement(stmt, 1, timeRange_.deleteBeginTime); // 1 means begin time
-    if (errCode != E_OK) {
-        goto ERROR;
-    }
-    errCode = SQLiteUtils::BindInt64ToStatement(stmt, 2, timeRange_.deleteEndTime); // 2 means end time
-    if (errCode != E_OK) {
-        goto ERROR;
-    }
+int SQLiteSingleVerRelationalContinueToken::GetQuerySyncStatement(
+    sqlite3 *db, sqlite3_stmt *&stmt) {
+  int errCode = E_OK;
+  SqliteQueryHelper helper = queryObj_.GetQueryHelper(errCode);
+  if (errCode != E_OK) {
     return errCode;
+  }
+  if (fieldNames_.empty()) {
+    LOGE("field names cannot be empty.");
+    return -E_INTERNAL_ERROR;
+  }
+  return helper.GetRelationalQueryStatement(
+      db, timeRange_.beginTime, timeRange_.endTime, fieldNames_, stmt);
+}
+
+int SQLiteSingleVerRelationalContinueToken::GetMissQueryStatement(
+    sqlite3 *db, sqlite3_stmt *&stmt) {
+  int errCode = E_OK;
+  SqliteQueryHelper helper = queryObj_.GetQueryHelper(errCode);
+  if (errCode != E_OK) {
+    return errCode;
+  }
+  return helper.GetRelationalMissQueryStatement(
+      db, timeRange_.lastQueryTime + 1, INT64_MAX, fieldNames_, stmt);
+}
+
+int SQLiteSingleVerRelationalContinueToken::GetDeletedDataStmt(
+    sqlite3 *db, sqlite3_stmt *&stmt) const {
+  // get stmt
+  const std::string sql = GetDeletedDataSQL();
+  int errCode = SQLiteUtils::GetStatement(db, sql, stmt);
+  if (errCode != E_OK) {
+    return errCode;
+  }
+
+  // bind stmt
+  errCode = SQLiteUtils::BindInt64ToStatement(
+      stmt, 1, timeRange_.deleteBeginTime); // 1 means begin time
+  if (errCode != E_OK) {
+    goto ERROR;
+  }
+  errCode = SQLiteUtils::BindInt64ToStatement(
+      stmt, 2, timeRange_.deleteEndTime); // 2 means end time
+  if (errCode != E_OK) {
+    goto ERROR;
+  }
+  return errCode;
 
 ERROR:
-    SQLiteUtils::ResetStatement(stmt, true, errCode);
+  SQLiteUtils::ResetStatement(stmt, true, errCode);
+  return errCode;
+}
+
+const QueryObject &SQLiteSingleVerRelationalContinueToken::GetQuery() const {
+  return queryObj_;
+}
+
+std::string SQLiteSingleVerRelationalContinueToken::GetDeletedDataSQL() const {
+  std::string tableName = DBConstant::RELATIONAL_PREFIX + tableName_ + "_log";
+  return "SELECT * FROM " + tableName +
+         " WHERE timestamp >= ? AND timestamp < ? AND (flag&0x03 = 0x03) ORDER "
+         "BY timestamp ASC;";
+}
+
+void SQLiteSingleVerRelationalContinueToken::SetFieldNames(
+    const std::vector<std::string> &fieldNames) {
+  fieldNames_ = fieldNames;
+}
+
+void SQLiteSingleVerRelationalContinueToken::UpdateNextSyncOffset(
+    int addOffset) {
+  if (!queryObj_.HasLimit() || queryObj_.HasOrderBy()) {
+    return;
+  }
+  int limit;
+  int offset;
+  queryObj_.GetLimitVal(limit, offset);
+  if (limit < addOffset) {
+    LOGW("Sync data is over limit.");
+    return;
+  }
+  queryObj_.SetLimit(limit - addOffset, offset + addOffset);
+}
+
+void SQLiteSingleVerRelationalContinueToken::SetCloudTableSchema(
+    const TableSchema &schema) {
+  tableSchema_ = schema;
+}
+
+int SQLiteSingleVerRelationalContinueToken::GetCloudStatement(
+    sqlite3 *db, CloudSyncData &cloudDataResult, sqlite3_stmt *&queryStmt,
+    bool &isFirstTime) {
+  if (queryStmt_ != nullptr) {
+    queryStmt = queryStmt_;
+    isFirstTime = false;
+    return E_OK;
+  }
+  int errCode;
+  SqliteQueryHelper helper = queryObj_.GetQueryHelper(errCode);
+  if (errCode != E_OK) {
     return errCode;
+  }
+  std::string sql = helper.GetRelationalCloudQuerySql(
+      tableSchema_.fields, cloudDataResult.isCloudForcePushStrategy,
+      cloudDataResult.isCompensatedTask, cloudDataResult.mode);
+  errCode = helper.GetCloudQueryStatement(true, db, timeRange_.beginTime, sql,
+                                          queryStmt_);
+  if (errCode == E_OK) {
+    queryStmt = queryStmt_;
+  }
+  isFirstTime = true;
+  return errCode;
 }
 
-const QueryObject &SQLiteSingleVerRelationalContinueToken::GetQuery() const
-{
-    return queryObj_;
+void SQLiteSingleVerRelationalContinueToken::GetCloudTableSchema(
+    TableSchema &tableSchema) const {
+  tableSchema = tableSchema_;
 }
 
-std::string SQLiteSingleVerRelationalContinueToken::GetDeletedDataSQL() const
-{
-    std::string tableName = DBConstant::RELATIONAL_PREFIX + tableName_ + "_log";
-    return "SELECT * FROM " + tableName +
-        " WHERE timestamp >= ? AND timestamp < ? AND (flag&0x03 = 0x03) ORDER BY timestamp ASC;";
+int SQLiteSingleVerRelationalContinueToken::ReleaseCloudStatement() {
+  if (queryStmt_ == nullptr) {
+    return E_OK;
+  }
+  int errCode = E_OK;
+  SQLiteUtils::ResetStatement(queryStmt_, true, errCode);
+  queryStmt_ = nullptr;
+  return errCode;
 }
-
-void SQLiteSingleVerRelationalContinueToken::SetFieldNames(const std::vector<std::string> &fieldNames)
-{
-    fieldNames_ = fieldNames;
-}
-
-void SQLiteSingleVerRelationalContinueToken::UpdateNextSyncOffset(int addOffset)
-{
-    if (!queryObj_.HasLimit() || queryObj_.HasOrderBy()) {
-        return;
-    }
-    int limit;
-    int offset;
-    queryObj_.GetLimitVal(limit, offset);
-    if (limit < addOffset) {
-        LOGW("Sync data is over limit.");
-        return;
-    }
-    queryObj_.SetLimit(limit - addOffset, offset + addOffset);
-}
-
-void SQLiteSingleVerRelationalContinueToken::SetCloudTableSchema(const TableSchema &schema)
-{
-    tableSchema_ = schema;
-}
-
-int SQLiteSingleVerRelationalContinueToken::GetCloudStatement(sqlite3 *db, CloudSyncData &cloudDataResult,
-    sqlite3_stmt *&queryStmt, bool &isFirstTime)
-{
-    if (queryStmt_ != nullptr) {
-        queryStmt = queryStmt_;
-        isFirstTime = false;
-        return E_OK;
-    }
-    int errCode;
-    SqliteQueryHelper helper = queryObj_.GetQueryHelper(errCode);
-    if (errCode != E_OK) {
-        return errCode;
-    }
-    std::string sql = helper.GetRelationalCloudQuerySql(tableSchema_.fields, cloudDataResult.isCloudForcePushStrategy,
-        cloudDataResult.isCompensatedTask, cloudDataResult.mode);
-    errCode = helper.GetCloudQueryStatement(true, db, timeRange_.beginTime, sql, queryStmt_);
-    if (errCode == E_OK) {
-        queryStmt = queryStmt_;
-    }
-    isFirstTime = true;
-    return errCode;
-}
-
-void SQLiteSingleVerRelationalContinueToken::GetCloudTableSchema(TableSchema &tableSchema) const
-{
-    tableSchema = tableSchema_;
-}
-
-int SQLiteSingleVerRelationalContinueToken::ReleaseCloudStatement()
-{
-    if (queryStmt_ == nullptr) {
-        return E_OK;
-    }
-    int errCode = E_OK;
-    SQLiteUtils::ResetStatement(queryStmt_, true, errCode);
-    queryStmt_ = nullptr;
-    return errCode;
-}
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif

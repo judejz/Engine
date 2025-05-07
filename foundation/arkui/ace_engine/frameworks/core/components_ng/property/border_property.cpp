@@ -133,8 +133,8 @@ bool BorderWidthPropertyT<Dimension>::UpdateWithCheck(const BorderWidthPropertyT
     return isModified;
 }
 
-void BorderColorProperty::ToJsonValue(std::unique_ptr<JsonValue>& json,
-    std::unique_ptr<JsonValue>& borderJson, const InspectorFilter& filter, bool isOutline) const
+void BorderColorProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, std::unique_ptr<JsonValue>& borderJson,
+    const InspectorFilter& filter, bool isOutline) const
 {
     /* no fixed attr below, just return */
     if (filter.IsFastFilter()) {

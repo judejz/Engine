@@ -23,122 +23,131 @@
 namespace OHOS {
 namespace Media {
 enum RingtoneState {
-    /** INVALID state */
-    STATE_INVALID = -1,
-    /** Create New instance */
-    STATE_NEW,
-    /** Prepared state */
-    STATE_PREPARED,
-    /** Running state */
-    STATE_RUNNING,
-    /** Stopped state */
-    STATE_STOPPED,
-    /** Released state */
-    STATE_RELEASED,
-    /** Paused state */
-    STATE_PAUSED
+  /** INVALID state */
+  STATE_INVALID = -1,
+  /** Create New instance */
+  STATE_NEW,
+  /** Prepared state */
+  STATE_PREPARED,
+  /** Running state */
+  STATE_RUNNING,
+  /** Stopped state */
+  STATE_STOPPED,
+  /** Released state */
+  STATE_RELEASED,
+  /** Paused state */
+  STATE_PAUSED
 };
 
 class RingtonePlayerInterruptCallback;
 
 class RingtonePlayer {
 public:
-    virtual ~RingtonePlayer() = default;
+  virtual ~RingtonePlayer() = default;
 
-    /**
-     * @brief Returns the current ringtone state
-     *
-     * @return Returns the current state of ringtone player.
-     * @since 1.0
-     * @version 1.0
-     */
-    virtual RingtoneState GetRingtoneState() = 0;
+  /**
+   * @brief Returns the current ringtone state
+   *
+   * @return Returns the current state of ringtone player.
+   * @since 1.0
+   * @version 1.0
+   */
+  virtual RingtoneState GetRingtoneState() = 0;
 
-    /**
-     * @brief Configure the ringtone player before playing any audio
-     *
-     * @param volume Configures the volume at which the ringtone has to be played
-     * @param loop Boolean parameter indicating whether to enable or disable looping
-     * @return Returns {@link MSERR_OK} if the looping parameter is set successfully to player;
-     * returns an error code defined in {@link media_errors.h} otherwise.
-     * @since 1.0
-     * @version 1.0
-     */
-    virtual int32_t Configure(const float &volume, const bool &loop) = 0;
+  /**
+   * @brief Configure the ringtone player before playing any audio
+   *
+   * @param volume Configures the volume at which the ringtone has to be played
+   * @param loop Boolean parameter indicating whether to enable or disable
+   * looping
+   * @return Returns {@link MSERR_OK} if the looping parameter is set
+   * successfully to player; returns an error code defined in {@link
+   * media_errors.h} otherwise.
+   * @since 1.0
+   * @version 1.0
+   */
+  virtual int32_t Configure(const float &volume, const bool &loop) = 0;
 
-    /**
-     * @brief Start playing ringtone
-     *
-     * @return Returns {@link MSERR_OK} if the looping parameter is set successfully to player;
-     * returns an error code defined in {@link media_errors.h} otherwise.
-     * @since 1.0
-     * @version 1.0
-     */
-    virtual int32_t Start() = 0;
+  /**
+   * @brief Start playing ringtone
+   *
+   * @return Returns {@link MSERR_OK} if the looping parameter is set
+   * successfully to player; returns an error code defined in {@link
+   * media_errors.h} otherwise.
+   * @since 1.0
+   * @version 1.0
+   */
+  virtual int32_t Start() = 0;
 
-    /**
-     * @brief Stop playing ringtone
-     *
-     * @return Returns {@link MSERR_OK} if the looping parameter is set successfully to player;
-     * returns an error code defined in {@link media_errors.h} otherwise.
-     * @since 1.0
-     * @version 1.0
-     */
-    virtual int32_t Stop() = 0;
+  /**
+   * @brief Stop playing ringtone
+   *
+   * @return Returns {@link MSERR_OK} if the looping parameter is set
+   * successfully to player; returns an error code defined in {@link
+   * media_errors.h} otherwise.
+   * @since 1.0
+   * @version 1.0
+   */
+  virtual int32_t Stop() = 0;
 
-    /**
-     * @brief Returns the audio contetnt type and stream uage details to the clients
-     *
-     * @return Returns {@link MSERR_OK} if the looping parameter is set successfully to player;
-     * returns an error code defined in {@link media_errors.h} otherwise.
-     * @since 1.0
-     * @version 1.0
-     */
-    virtual int32_t GetAudioRendererInfo(AudioStandard::AudioRendererInfo &rendererInfo) const = 0;
+  /**
+   * @brief Returns the audio contetnt type and stream uage details to the
+   * clients
+   *
+   * @return Returns {@link MSERR_OK} if the looping parameter is set
+   * successfully to player; returns an error code defined in {@link
+   * media_errors.h} otherwise.
+   * @since 1.0
+   * @version 1.0
+   */
+  virtual int32_t GetAudioRendererInfo(
+      AudioStandard::AudioRendererInfo &rendererInfo) const = 0;
 
-    /**
-     * @brief Returns the title of the uri set.
-     *
-     * @return Returns title as string if the title is obtained successfully from media library.
-     * returns an empty string otherwise.
-     * @since 1.0
-     * @version 1.0
-     */
-    virtual std::string GetTitle() = 0;
+  /**
+   * @brief Returns the title of the uri set.
+   *
+   * @return Returns title as string if the title is obtained successfully from
+   * media library. returns an empty string otherwise.
+   * @since 1.0
+   * @version 1.0
+   */
+  virtual std::string GetTitle() = 0;
 
-    /**
-     * @brief Releases the ringtone client resources
-     *
-     * @return Returns {@link MSERR_OK} if the looping parameter is set successfully to player;
-     * returns an error code defined in {@link media_errors.h} otherwise.
-     * @since 1.0
-     * @version 1.0
-     */
-    virtual int32_t Release() = 0;
+  /**
+   * @brief Releases the ringtone client resources
+   *
+   * @return Returns {@link MSERR_OK} if the looping parameter is set
+   * successfully to player; returns an error code defined in {@link
+   * media_errors.h} otherwise.
+   * @since 1.0
+   * @version 1.0
+   */
+  virtual int32_t Release() = 0;
 
-    /**
-     * @brief Registers the ringtone player callback listener.
-     *
-     * @return Returns {@link MSERR_OK} if callback registration is successful;
-     * returns an error code defined in {@link media_errors.h} otherwise.
-     * @since 1.0
-     * @version 1.0
-     */
-    virtual int32_t SetRingtonePlayerInterruptCallback
-        (const std::shared_ptr<RingtonePlayerInterruptCallback> &interruptCallback) = 0;
+  /**
+   * @brief Registers the ringtone player callback listener.
+   *
+   * @return Returns {@link MSERR_OK} if callback registration is successful;
+   * returns an error code defined in {@link media_errors.h} otherwise.
+   * @since 1.0
+   * @version 1.0
+   */
+  virtual int32_t SetRingtonePlayerInterruptCallback(
+      const std::shared_ptr<RingtonePlayerInterruptCallback>
+          &interruptCallback) = 0;
 };
-
 
 class RingtonePlayerInterruptCallback {
 public:
-    virtual ~RingtonePlayerInterruptCallback() = default;
-    /**
-     * Called when an interrupt is received.
-     *
-     * @param interruptEvent Indicates the InterruptEvent information needed by client.
-     * For details, refer InterruptEventInternal struct in audio_info.h
-     */
-    virtual void OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) = 0;
+  virtual ~RingtonePlayerInterruptCallback() = default;
+  /**
+   * Called when an interrupt is received.
+   *
+   * @param interruptEvent Indicates the InterruptEvent information needed by
+   * client. For details, refer InterruptEventInternal struct in audio_info.h
+   */
+  virtual void
+  OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) = 0;
 };
 } // namespace Media
 } // namespace OHOS

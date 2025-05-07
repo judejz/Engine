@@ -21,8 +21,8 @@
 
 #include "frameworks/core/components/text_field/text_field_component.h"
 #include "frameworks/core/components/text_field/textfield_theme.h"
-#include "frameworks/core/components_ng/pattern/text_field/text_field_model.h"
 #include "frameworks/core/components_ng/pattern/text_field/text_field_event_hub.h"
+#include "frameworks/core/components_ng/pattern/text_field/text_field_model.h"
 
 namespace OHOS::Ace::Framework {
 

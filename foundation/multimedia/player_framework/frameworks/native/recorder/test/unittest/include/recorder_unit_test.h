@@ -15,19 +15,20 @@
 #ifndef RECORDER_UNIT_TEST_H
 #define RECORDER_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "recorder_mock.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace Media {
 class RecorderUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp(void);
-    void TearDown(void);
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp(void);
+  void TearDown(void);
+
 protected:
-    std::shared_ptr<RecorderMock> recorder_ = nullptr;
+  std::shared_ptr<RecorderMock> recorder_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

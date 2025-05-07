@@ -17,6 +17,7 @@
 #define RENDER_SERVICE_CLIENT_CORE_TRANSITION_RS_TRANSITION_H
 
 #include <cinttypes>
+
 #include "animation/rs_animation.h"
 #include "animation/rs_animation_timing_curve.h"
 #include "animation/rs_interpolator.h"

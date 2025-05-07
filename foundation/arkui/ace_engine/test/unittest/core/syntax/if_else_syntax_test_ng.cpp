@@ -23,8 +23,9 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 
 #define private public
-#include "core/components_ng/syntax/if_else_node.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
+
+#include "core/components_ng/syntax/if_else_node.h"
 
 using namespace testing;
 using namespace testing::ext;

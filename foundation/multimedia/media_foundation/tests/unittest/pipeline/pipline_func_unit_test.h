@@ -14,31 +14,33 @@
  */
 #ifndef PIPELINE_UNITTEST_H
 #define PIPELINE_UNITTEST_H
-#include <gtest/gtest.h>
-#include "pipeline/pipeline.h"
 #include "filter/filter.h"
+#include "pipeline/pipeline.h"
+#include <gtest/gtest.h>
 namespace OHOS {
 namespace Media {
 namespace PiplineFuncUT {
 class TestFilter : public Pipeline::Filter {
 public:
-    TestFilter(std::string name, Pipeline::FilterType type): Pipeline::Filter(std::move(name), type) {};
-    ~TestFilter() override = default;
+  TestFilter(std::string name, Pipeline::FilterType type)
+      : Pipeline::Filter(std::move(name), type){};
+  ~TestFilter() override = default;
 };
 class PiplineUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp(void);
+  void SetUp(void);
 
-    void TearDown(void);
+  void TearDown(void);
+
 private:
-    std::shared_ptr<Pipeline::Pipeline> pipeline_;
-    std::shared_ptr<TestFilter> filterOne_;
-    std::shared_ptr<TestFilter> filterTwo_;
-    std::string testId;
+  std::shared_ptr<Pipeline::Pipeline> pipeline_;
+  std::shared_ptr<TestFilter> filterOne_;
+  std::shared_ptr<TestFilter> filterTwo_;
+  std::string testId;
 };
 } // namespace PiplineFuncUT
 } // namespace Media

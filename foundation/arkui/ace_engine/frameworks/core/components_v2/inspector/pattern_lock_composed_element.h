@@ -44,6 +44,6 @@ public:
         return PatternLockElement::TypeId();
     }
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_PATTERN_LOCK_COMPOSED_ELEMENT_H

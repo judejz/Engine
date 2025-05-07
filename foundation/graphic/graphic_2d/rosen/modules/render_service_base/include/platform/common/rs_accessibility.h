@@ -24,7 +24,7 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSAccessibility {
 public:
-    static RSAccessibility &GetInstance();
+    static RSAccessibility& GetInstance();
     RSAccessibility() = default;
     virtual ~RSAccessibility() = default;
 
@@ -32,10 +32,10 @@ public:
     virtual void ListenHighContrastChange(OnHighContrastChange callback) = 0;
 
 private:
-    RSAccessibility(RSAccessibility &&) = delete;
-    RSAccessibility(const RSAccessibility &) = delete;
-    RSAccessibility &operator =(RSAccessibility &&) = delete;
-    RSAccessibility &operator =(const RSAccessibility &) = delete;
+    RSAccessibility(RSAccessibility&&) = delete;
+    RSAccessibility(const RSAccessibility&) = delete;
+    RSAccessibility& operator=(RSAccessibility&&) = delete;
+    RSAccessibility& operator=(const RSAccessibility&) = delete;
 };
 } // namespace Rosen
 } // namespace OHOS

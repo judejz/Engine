@@ -72,40 +72,35 @@ std::unique_ptr<JsonValue> TextComposedElement::ToJsonObject() const
 std::string TextComposedElement::GetTextAlign() const
 {
     auto renderText = GetRenderText();
-    auto textAlign =
-        renderText ? renderText->GetTextStyle().GetTextAlign() : TextAlign::START;
+    auto textAlign = renderText ? renderText->GetTextStyle().GetTextAlign() : TextAlign::START;
     return ConvertWrapTextAlignToString(textAlign);
 }
 
 std::string TextComposedElement::GetTextOverflow() const
 {
     auto renderText = GetRenderText();
-    auto textOverflow =
-        renderText ? renderText->GetTextStyle().GetTextOverflow() : TextOverflow::CLIP;
+    auto textOverflow = renderText ? renderText->GetTextStyle().GetTextOverflow() : TextOverflow::CLIP;
     return ConvertWrapTextOverflowToString(textOverflow);
 }
 
 std::string TextComposedElement::GetMaxLines() const
 {
     auto renderText = GetRenderText();
-    auto maxLines =
-        renderText ? renderText->GetTextStyle().GetMaxLines() : UINT32_MAX;
+    auto maxLines = renderText ? renderText->GetTextStyle().GetMaxLines() : UINT32_MAX;
     return std::to_string(static_cast<uint32_t>(maxLines));
 }
 
 std::string TextComposedElement::GetLineHeight() const
 {
     auto renderText = GetRenderText();
-    auto lineHeight =
-        renderText ? renderText->GetTextStyle().GetLineHeight() : Dimension();
+    auto lineHeight = renderText ? renderText->GetTextStyle().GetLineHeight() : Dimension();
     return lineHeight.ToString();
 }
 
 std::string TextComposedElement::GetTextDecoration() const
 {
     auto renderText = GetRenderText();
-    auto textDecoration =
-        renderText ? renderText->GetTextStyle().GetTextDecoration() : TextDecoration::NONE;
+    auto textDecoration = renderText ? renderText->GetTextStyle().GetTextDecoration() : TextDecoration::NONE;
     auto textDecorationColor = renderText ? renderText->GetTextStyle().GetTextDecorationColor() : Color::BLACK;
     auto textDecorationStyle =
         renderText ? renderText->GetTextStyle().GetTextDecorationStyle() : TextDecorationStyle::SOLID;
@@ -119,48 +114,42 @@ std::string TextComposedElement::GetTextDecoration() const
 std::string TextComposedElement::GetBaseLineOffset() const
 {
     auto renderText = GetRenderText();
-    auto baseLineOffset =
-        renderText ? renderText->GetTextStyle().GetBaselineOffset() : Dimension();
+    auto baseLineOffset = renderText ? renderText->GetTextStyle().GetBaselineOffset() : Dimension();
     return std::to_string(static_cast<int32_t>(baseLineOffset.Value()));
 }
 
 std::string TextComposedElement::GetTextCase() const
 {
     auto renderText = GetRenderText();
-    auto textCase =
-        renderText ? renderText->GetTextStyle().GetTextCase() : TextCase::NORMAL;
+    auto textCase = renderText ? renderText->GetTextStyle().GetTextCase() : TextCase::NORMAL;
     return ConvertWrapTextCaseToStirng(textCase);
 }
 
 std::string TextComposedElement::GetTextFontColor() const
 {
     auto renderText = GetRenderText();
-    auto fontColor =
-        renderText ? renderText->GetTextStyle().GetTextColor() : Color::BLACK;
+    auto fontColor = renderText ? renderText->GetTextStyle().GetTextColor() : Color::BLACK;
     return fontColor.ColorToString();
 }
 
 std::string TextComposedElement::GetTextFontSize() const
 {
     auto renderText = GetRenderText();
-    auto fontSize =
-        renderText ? renderText->GetTextStyle().GetFontSize() : Dimension();
+    auto fontSize = renderText ? renderText->GetTextStyle().GetFontSize() : Dimension();
     return fontSize.ToString();
 }
 
 std::string TextComposedElement::GetTextFontStyle() const
 {
     auto renderText = GetRenderText();
-    auto fontStyle =
-        renderText ? renderText->GetTextStyle().GetFontStyle() : FontStyle::NORMAL;
+    auto fontStyle = renderText ? renderText->GetTextStyle().GetFontStyle() : FontStyle::NORMAL;
     return ConvertWrapFontStyleToStirng(fontStyle);
 }
 
 std::string TextComposedElement::GetTextFontWeight() const
 {
     auto renderText = GetRenderText();
-    auto fontWeight =
-        renderText ? renderText->GetTextStyle().GetFontWeight() : FontWeight::NORMAL;
+    auto fontWeight = renderText ? renderText->GetTextStyle().GetFontWeight() : FontWeight::NORMAL;
     return ConvertWrapFontWeightToStirng(fontWeight);
 }
 
@@ -170,7 +159,6 @@ std::string TextComposedElement::GetTextFontFamily() const
     auto fontFamily = renderText ? renderText->GetTextStyle().GetFontFamilies() : std::vector<std::string>();
     return ConvertFontFamily(fontFamily);
 }
-
 
 std::string TextComposedElement::GetData() const
 {

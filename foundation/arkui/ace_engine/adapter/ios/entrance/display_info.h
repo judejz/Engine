@@ -17,15 +17,16 @@
 #define FOUNDATION_DMSERVER_DISPLAY_INFO_H
 
 #include <cstdint>
-#include <parcel.h>
 #include <map>
+#include <parcel.h>
 #include <string>
 
-#include "base/utils/macros.h"
 #include "dm_common.h"
+#include "nocopyable.h"
 #include "wm_common.h"
 #include "wm_single_instance.h"
-#include "nocopyable.h"
+
+#include "base/utils/macros.h"
 
 namespace OHOS::Rosen {
 class ACE_EXPORT DisplayInfo : public virtual RefBase {

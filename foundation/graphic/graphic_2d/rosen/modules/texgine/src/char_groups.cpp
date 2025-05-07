@@ -24,7 +24,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-std::ostream &operator<<(std::ostream &os, const struct IndexRange &range)
+std::ostream& operator<<(std::ostream& os, const struct IndexRange& range)
 {
     os << "[" << range.start << ", " << range.end << ")";
     return os;
@@ -34,7 +34,7 @@ CharGroups CharGroups::CreateEmpty()
 {
     CharGroups cgs;
     cgs.pcgs_ = std::make_shared<std::vector<struct CharGroup>>();
-    cgs.range_ = {0, 0};
+    cgs.range_ = { 0, 0 };
     return cgs;
 }
 
@@ -67,12 +67,12 @@ size_t CharGroups::GetNumberOfCharGroup() const
     return range_.end - range_.start;
 }
 
-const IndexRange &CharGroups::GetRange() const
+const IndexRange& CharGroups::GetRange() const
 {
     return range_;
 }
 
-CharGroup &CharGroups::GetBack() const
+CharGroup& CharGroups::GetBack() const
 {
     if (!IsValid()) {
         throw TEXGINE_EXCEPTION(INVALID_CHAR_GROUPS);
@@ -100,7 +100,7 @@ bool CharGroups::IsValid() const
         return false;
     }
 
-    if (range_.start > range_.end || range_.start < 0 ||  range_.end < 0 ||
+    if (range_.start > range_.end || range_.start < 0 || range_.end < 0 ||
         range_.end > static_cast<int>(pcgs_->size()) || range_.start > static_cast<int>(pcgs_->size())) {
         return false;
     }
@@ -108,12 +108,12 @@ bool CharGroups::IsValid() const
     return true;
 }
 
-bool CharGroups::IsSameCharGroups(const CharGroups &right) const
+bool CharGroups::IsSameCharGroups(const CharGroups& right) const
 {
     return pcgs_ == right.pcgs_;
 }
 
-bool CharGroups::IsIntersect(const CharGroups &right) const
+bool CharGroups::IsIntersect(const CharGroups& right) const
 {
     if (!IsValid()) {
         throw TEXGINE_EXCEPTION(INVALID_CHAR_GROUPS);
@@ -123,7 +123,7 @@ bool CharGroups::IsIntersect(const CharGroups &right) const
         if (!right.IsValid()) {
             throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
         }
-    } catch(const struct TexgineException &err) {
+    } catch (const struct TexgineException& err) {
         throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
     }
 
@@ -134,7 +134,7 @@ bool CharGroups::IsIntersect(const CharGroups &right) const
     return range_.start < right.range_.end && right.range_.start < range_.end;
 }
 
-CharGroupsPair CharGroups::GetSplit(const int &index) const
+CharGroupsPair CharGroups::GetSplit(const int& index) const
 {
     if (index < 0) {
         throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
@@ -143,7 +143,7 @@ CharGroupsPair CharGroups::GetSplit(const int &index) const
     return GetSplitAll(index + range_.start);
 }
 
-CharGroupsPair CharGroups::GetSplitAll(const int &index) const
+CharGroupsPair CharGroups::GetSplitAll(const int& index) const
 {
     if (!IsValid()) {
         throw TEXGINE_EXCEPTION(INVALID_CHAR_GROUPS);
@@ -160,7 +160,7 @@ CharGroupsPair CharGroups::GetSplitAll(const int &index) const
     return retval;
 }
 
-CharGroups CharGroups::GetSub(const int &start, const int &end) const
+CharGroups CharGroups::GetSub(const int& start, const int& end) const
 {
     if (!(0 <= start && start <= end)) {
         throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
@@ -169,7 +169,7 @@ CharGroups CharGroups::GetSub(const int &start, const int &end) const
     return GetSubAll(start + range_.start, end + range_.start);
 }
 
-CharGroups CharGroups::GetSubAll(const int &start, const int &end) const
+CharGroups CharGroups::GetSubAll(const int& start, const int& end) const
 {
     if (!IsValid()) {
         throw TEXGINE_EXCEPTION(INVALID_CHAR_GROUPS);
@@ -180,11 +180,11 @@ CharGroups CharGroups::GetSubAll(const int &start, const int &end) const
     }
 
     CharGroups cgs = *this;
-    cgs.range_ = {start, end};
+    cgs.range_ = { start, end };
     return cgs;
 }
 
-CharGroups CharGroups::GetSubFromU16RangeAll(const int &u16start, const int &u16end) const
+CharGroups CharGroups::GetSubFromU16RangeAll(const int& u16start, const int& u16end) const
 {
     if (!IsValid()) {
         throw TEXGINE_EXCEPTION(INVALID_CHAR_GROUPS);
@@ -214,7 +214,7 @@ CharGroups CharGroups::GetSubFromU16RangeAll(const int &u16start, const int &u16
     return GetSubAll(startIndex, endIndex + 1);
 }
 
-CharGroups CharGroups::GetIntersect(const CharGroups &right) const
+CharGroups CharGroups::GetIntersect(const CharGroups& right) const
 {
     if (!IsValid()) {
         throw TEXGINE_EXCEPTION(INVALID_CHAR_GROUPS);
@@ -224,7 +224,7 @@ CharGroups CharGroups::GetIntersect(const CharGroups &right) const
         if (!right.IsValid()) {
             throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
         }
-    } catch(const TexgineException &err) {
+    } catch (const TexgineException& err) {
         throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
     }
 
@@ -238,7 +238,7 @@ CharGroups CharGroups::GetIntersect(const CharGroups &right) const
     return retval;
 }
 
-struct CharGroup &CharGroups::Get(const int32_t &index) const
+struct CharGroup& CharGroups::Get(const int32_t& index) const
 {
     if (index < 0) {
         throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
@@ -247,7 +247,7 @@ struct CharGroup &CharGroups::Get(const int32_t &index) const
     return GetAll(index + range_.start);
 }
 
-struct CharGroup &CharGroups::GetAll(const int32_t &index) const
+struct CharGroup& CharGroups::GetAll(const int32_t& index) const
 {
     if (!IsValid()) {
         throw TEXGINE_EXCEPTION(INVALID_CHAR_GROUPS);
@@ -281,7 +281,7 @@ std::vector<uint16_t> CharGroups::ToUTF16All() const
     }
 
     std::vector<uint16_t> u16;
-    for (const auto &cg : *pcgs_) {
+    for (const auto& cg : *pcgs_) {
         u16.insert(u16.end(), cg.chars.begin(), cg.chars.end());
     }
 
@@ -318,7 +318,7 @@ CharGroups CharGroups::Clone() const
     return ret;
 }
 
-void CharGroups::Merge(const CharGroups &right)
+void CharGroups::Merge(const CharGroups& right)
 {
     if (!IsValid()) {
         throw TEXGINE_EXCEPTION(INVALID_CHAR_GROUPS);
@@ -328,7 +328,7 @@ void CharGroups::Merge(const CharGroups &right)
         if (!right.IsValid()) {
             throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
         }
-    } catch(const struct TexgineException &err) {
+    } catch (const struct TexgineException& err) {
         throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
     }
 
@@ -340,7 +340,7 @@ void CharGroups::Merge(const CharGroups &right)
     range_.end += right.range_.end - right.range_.start;
 }
 
-void CharGroups::PushBack(const struct CharGroup &cg)
+void CharGroups::PushBack(const struct CharGroup& cg)
 {
     if (!IsValid()) {
         throw TEXGINE_EXCEPTION(INVALID_CHAR_GROUPS);
@@ -372,7 +372,7 @@ bool CharGroups::CheckCodePoint() const
     if (!GetSize()) {
         return false;
     }
-    for (auto &charGroup : *pcgs_) {
+    for (auto& charGroup : *pcgs_) {
         if (!charGroup.CheckCodePoint()) {
             return false;
         }
@@ -398,7 +398,7 @@ double CharGroups::GetAllCharWidth() const
         return allCharWidth;
     }
 
-    for (const auto &charGroup : *pcgs_) {
+    for (const auto& charGroup : *pcgs_) {
         allCharWidth += charGroup.GetWidth();
     }
     return allCharWidth;
@@ -418,7 +418,7 @@ double CharGroups::GetCharWidth(const size_t index) const
     return pcgs_->at(index).GetWidth();
 }
 
-std::vector<uint16_t> CharGroups::GetCharsToU16(size_t start, size_t end, const SpacesModel &spacesModel)
+std::vector<uint16_t> CharGroups::GetCharsToU16(size_t start, size_t end, const SpacesModel& spacesModel)
 {
     if (pcgs_ == nullptr) {
         LOGEX_FUNC_LINE(ERROR) << "pcgs_ is null";
@@ -427,8 +427,8 @@ std::vector<uint16_t> CharGroups::GetCharsToU16(size_t start, size_t end, const 
     // size - 1 means last index of the array
     size_t maxIndex = pcgs_->size() - 1 >= 0 ? pcgs_->size() - 1 : 0;
     if ((start > end) || (start > maxIndex) || (end > maxIndex)) {
-        LOGEX_FUNC_LINE(ERROR) << "invalid parameter, start = " << start <<
-            " end = " << end << " size = " << pcgs_->size();
+        LOGEX_FUNC_LINE(ERROR) << "invalid parameter, start = " << start << " end = " << end
+                               << " size = " << pcgs_->size();
         return {};
     }
 
@@ -471,7 +471,7 @@ bool CharGroups::IsSingleWord() const
         return false;
     }
     bool isSingleWord = true;
-    for (const auto &charGroup : *pcgs_) {
+    for (const auto& charGroup : *pcgs_) {
         if (charGroup.HasWhitesSpace()) {
             isSingleWord = false;
             break;
@@ -518,10 +518,10 @@ std::vector<uint16_t> CharGroups::GetSubCharsToU16(const int start, const int en
         LOGEX_FUNC_LINE(ERROR) << "pcgs_ is null";
         return {};
     }
-    if ((start < range_.start) || (start >= range_.end) ||
-        (end < range_.start) || (end >= range_.end) || (start > end)) {
-        LOGEX_FUNC_LINE(ERROR) << "invalid parameter, start = " << start <<
-            " end = " << end << " range_.start = " << range_.start << " range_.end = " << range_.end;
+    if ((start < range_.start) || (start >= range_.end) || (end < range_.start) || (end >= range_.end) ||
+        (start > end)) {
+        LOGEX_FUNC_LINE(ERROR) << "invalid parameter, start = " << start << " end = " << end
+                               << " range_.start = " << range_.start << " range_.end = " << range_.end;
         return {};
     }
 

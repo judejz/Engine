@@ -17,8 +17,9 @@
 #define FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_RESOURCE_CONVERTOR_H
 
 #include "resource_manager.h"
-#include "base/utils/utils.h"
+
 #include "base/utils/resource_configuration.h"
+#include "base/utils/utils.h"
 #include "core/common/ace_application_info.h"
 
 namespace OHOS::Ace {

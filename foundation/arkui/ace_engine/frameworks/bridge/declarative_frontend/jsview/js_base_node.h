@@ -46,7 +46,7 @@ public:
     void PostTouchEvent(const JSCallbackInfo& info);
     void UpdateStart(const JSCallbackInfo& info);
     void UpdateEnd(const JSCallbackInfo& info);
-    void Dispose(const JSCallbackInfo&  /*info*/)
+    void Dispose(const JSCallbackInfo& /*info*/)
     {
         viewNode_.Reset();
     }

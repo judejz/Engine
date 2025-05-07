@@ -15,13 +15,14 @@
 
 #include "core/components_ng/pattern/security_component/security_component_accessibility_property.h"
 
-#include "base/utils/utils.h"
-#include "core/components_ng/base/frame_node.h"
-#include "core/components_ng/pattern/text/text_pattern.h"
 #include "location_button/location_button_common.h"
 #include "paste_button/paste_button_common.h"
 #include "save_button/save_button_common.h"
 #include "security_component_theme.h"
+
+#include "base/utils/utils.h"
+#include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/pattern/text/text_pattern.h"
 
 namespace OHOS::Ace::NG {
 std::string SecurityComponentAccessibilityProperty::GetText() const
@@ -54,14 +55,11 @@ std::string SecurityComponentAccessibilityProperty::GetText() const
             return std::string();
         }
         if (nodeType == V2::LOCATION_BUTTON_ETS_TAG) {
-            value = theme->GetLocationDescriptions(
-                static_cast<int32_t>(LocationButtonLocationDescription::LOCATING));
+            value = theme->GetLocationDescriptions(static_cast<int32_t>(LocationButtonLocationDescription::LOCATING));
         } else if (nodeType == V2::PASTE_BUTTON_ETS_TAG) {
-            value = theme->GetPasteDescriptions(
-                static_cast<int32_t>(PasteButtonPasteDescription::PASTE));
+            value = theme->GetPasteDescriptions(static_cast<int32_t>(PasteButtonPasteDescription::PASTE));
         } else if (nodeType == V2::SAVE_BUTTON_ETS_TAG) {
-            value = theme->GetSaveDescriptions(
-                static_cast<int32_t>(SaveButtonSaveDescription::SAVE));
+            value = theme->GetSaveDescriptions(static_cast<int32_t>(SaveButtonSaveDescription::SAVE));
         }
     }
     return value;

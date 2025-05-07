@@ -18,21 +18,16 @@
 #include "input_manager.h"
 #include "key_event.h"
 #include "pointer_event.h"
+#include "session/host/include/session.h"
 
 #include "adapter/ohos/entrance/ace_view_ohos.h"
 #include "base/memory/referenced.h"
 #include "base/utils/utils.h"
 #include "core/common/container.h"
+#include "core/components_ng/pattern/search/search_pattern.h"
+#include "core/components_ng/pattern/text_field/text_field_pattern.h"
 #include "core/components_ng/pattern/window_scene/scene/system_window_scene.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "core/components_ng/pattern/text_field/text_field_pattern.h"
-#include "core/components_ng/pattern/search/search_pattern.h"
-#include "core/pipeline_ng/pipeline_context.h"
-#include "session/host/include/session.h"
-
-#include "key_event.h"
-#include "pointer_event.h"
-#include "adapter/ohos/entrance/ace_view_ohos.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
 #if not defined(ACE_UNITTEST)
@@ -99,7 +94,7 @@ bool WindowSceneHelper::IsWindowScene(const RefPtr<FrameNode>& focusedFrameNode)
 
 int32_t WindowSceneHelper::GetFocusSystemWindowId(const RefPtr<FrameNode>& focusedFrameNode)
 {
-    int32_t  focusSystemWindowId = 0;
+    int32_t focusSystemWindowId = 0;
     bool isWindowScene = IsWindowScene(focusedFrameNode);
     sptr<Rosen::Session> window2patternSession = GetCurSession(focusedFrameNode);
     if (window2patternSession == nullptr) {
@@ -144,7 +139,7 @@ bool WindowSceneHelper::IsFocusWindowSceneCloseKeyboard(const RefPtr<FrameNode>&
 
 void WindowSceneHelper::IsWindowSceneCloseKeyboard(const RefPtr<FrameNode>& frameNode)
 {
-#if defined (ENABLE_STANDARD_INPUT)
+#if defined(ENABLE_STANDARD_INPUT)
     // If focus pattern does not need softkeyboard, close it, in windowScene.
     auto curPattern = frameNode->GetPattern<NG::Pattern>();
     CHECK_NULL_VOID(curPattern);
@@ -166,7 +161,7 @@ void WindowSceneHelper::IsWindowSceneCloseKeyboard(const RefPtr<FrameNode>& fram
 
 void WindowSceneHelper::IsCloseKeyboard(const RefPtr<FrameNode>& frameNode)
 {
-#if defined (ENABLE_STANDARD_INPUT)
+#if defined(ENABLE_STANDARD_INPUT)
     // If focus pattern does not need softkeyboard, close it, not in windowScene.
     auto curPattern = frameNode->GetPattern<NG::Pattern>();
     CHECK_NULL_VOID(curPattern);

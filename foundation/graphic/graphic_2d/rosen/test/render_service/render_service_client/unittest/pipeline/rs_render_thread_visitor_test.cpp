@@ -18,10 +18,12 @@
 #include "gtest/gtest.h"
 #include "limit_number.h"
 
-#include "platform/ohos/overdraw/rs_overdraw_controller.h"
+#include "common/rs_obj_abs_geometry.h"
 #include "pipeline/rs_base_render_node.h"
 #include "pipeline/rs_canvas_render_node.h"
 #include "pipeline/rs_context.h"
+#include "pipeline/rs_dirty_region_manager.h"
+#include "pipeline/rs_effect_render_node.h"
 #include "pipeline/rs_node_map.h"
 #include "pipeline/rs_proxy_render_node.h"
 #include "pipeline/rs_render_node.h"
@@ -30,12 +32,10 @@
 #include "pipeline/rs_root_render_node.h"
 #include "pipeline/rs_surface_render_node.h"
 #include "platform/common/rs_system_properties.h"
-#include "ui/rs_surface_node.h"
-#include "pipeline/rs_effect_render_node.h"
-#include "pipeline/rs_dirty_region_manager.h"
-#include "property/rs_properties.h"
-#include "common/rs_obj_abs_geometry.h"
 #include "platform/ohos/backend/rs_surface_frame_ohos_gl.h"
+#include "platform/ohos/overdraw/rs_overdraw_controller.h"
+#include "property/rs_properties.h"
+#include "ui/rs_surface_node.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -1224,8 +1224,7 @@ HWTEST_F(RSRenderThreadVisitorTest, ClipHoleForSurfaceNode001, TestSize.Level1)
     properties.boundsGeo_->SetHeight(3.f);
     Drawing::Canvas canvas;
     visitor.canvas_ = std::make_shared<RSPaintFilterCanvas>(&canvas);
-    std::function<void(float, float, float, float)> fun = [](
-        float a, float b, float c, float d) {};
+    std::function<void(float, float, float, float)> fun = [](float a, float b, float c, float d) {};
     visitor.surfaceCallbacks_[0] = fun;
     visitor.ClipHoleForSurfaceNode(node);
     EXPECT_TRUE(!visitor.surfaceCallbacks_.empty());

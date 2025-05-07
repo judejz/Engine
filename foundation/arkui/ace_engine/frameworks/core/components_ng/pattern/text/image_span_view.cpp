@@ -21,9 +21,9 @@
 #include "core/components/common/properties/text_style.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#include "core/components_ng/pattern/image/image_model_ng.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/text/span_node.h"
-#include "core/components_ng/pattern/image/image_model_ng.h"
 #include "core/image/image_source_info.h"
 
 namespace OHOS::Ace::NG {

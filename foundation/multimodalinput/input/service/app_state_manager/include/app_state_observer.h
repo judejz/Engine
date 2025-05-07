@@ -30,31 +30,38 @@
 
 namespace OHOS {
 namespace MMI {
-class ApplicationStateObserver : public AppExecFwk::ApplicationStateObserverStub {
+class ApplicationStateObserver
+    : public AppExecFwk::ApplicationStateObserverStub {
 public:
-    ApplicationStateObserver() {};
-    ~ApplicationStateObserver() = default;
-    void OnProcessStateChanged(const AppExecFwk::ProcessData &processData) override;
-    std::vector<AppExecFwk::AppStateData> GetForegroundAppData();
+  ApplicationStateObserver(){};
+  ~ApplicationStateObserver() = default;
+  void
+  OnProcessStateChanged(const AppExecFwk::ProcessData &processData) override;
+  std::vector<AppExecFwk::AppStateData> GetForegroundAppData();
+
 private:
-    sptr<AppExecFwk::IAppMgr> appManager_ = nullptr;
-    OHOS::sptr<OHOS::AppExecFwk::IAppMgr> GetAppMgr();
-    int32_t GetForegroundApplicationInfo(std::vector<AppExecFwk::AppStateData> &list);
+  sptr<AppExecFwk::IAppMgr> appManager_ = nullptr;
+  OHOS::sptr<OHOS::AppExecFwk::IAppMgr> GetAppMgr();
+  int32_t
+  GetForegroundApplicationInfo(std::vector<AppExecFwk::AppStateData> &list);
 };
 
 class AppObserverManager final {
-    DECLARE_DELAYED_SINGLETON(AppObserverManager);
+  DECLARE_DELAYED_SINGLETON(AppObserverManager);
+
 public:
-    DISALLOW_COPY_AND_MOVE(AppObserverManager);
-    void InitAppStateObserver();
-    void SetForegroundAppData(std::vector<AppExecFwk::AppStateData> list);
-    std::vector<AppExecFwk::AppStateData> GetForegroundAppData();
+  DISALLOW_COPY_AND_MOVE(AppObserverManager);
+  void InitAppStateObserver();
+  void SetForegroundAppData(std::vector<AppExecFwk::AppStateData> list);
+  std::vector<AppExecFwk::AppStateData> GetForegroundAppData();
+
 private:
-    bool hasInit_ { false };
-    std::vector<AppExecFwk::AppStateData> foregroundAppData_ {};
+  bool hasInit_{false};
+  std::vector<AppExecFwk::AppStateData> foregroundAppData_{};
 };
 
-#define APP_OBSERVER_MGR ::OHOS::DelayedSingleton<AppObserverManager>::GetInstance()
+#define APP_OBSERVER_MGR                                                       \
+  ::OHOS::DelayedSingleton<AppObserverManager>::GetInstance()
 } // namespace MMI
 } // namespace OHOS
 #endif // OHOS_APP_STATE_OBSERVER_H

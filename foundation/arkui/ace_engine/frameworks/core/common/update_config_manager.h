@@ -29,13 +29,14 @@ namespace OHOS::Ace {
 template<class T>
 class UpdateConfigManager : public virtual AceType {
     DECLARE_ACE_TYPE(UpdateConfigManager<T>, AceType);
+
 public:
     struct UpdateTask {
         CancelableCallback<void()> updateTask;
         T target;
     };
 
-    void UpdateConfigSync(const T& config, std::function<void()> &&task)
+    void UpdateConfigSync(const T& config, std::function<void()>&& task)
     {
         // Update current state
         {
@@ -47,7 +48,7 @@ public:
         task();
     }
 
-    void UpdatePromiseConfig(const T& config, std::function<void()> &&task, const RefPtr<Container>& container,
+    void UpdatePromiseConfig(const T& config, std::function<void()>&& task, const RefPtr<Container>& container,
         const std::string& taskName, TaskExecutor::TaskType type = TaskExecutor::TaskType::PLATFORM)
     {
         std::lock_guard<std::mutex> taskLock(updateTaskMutex_);
@@ -58,8 +59,8 @@ public:
         CHECK_NULL_VOID(taskExecutor);
         taskExecutor->PostTask(std::move(task), type, taskName);
     }
-    
-    void UpdateConfig(const T& config, std::function<void()> &&task, const RefPtr<Container>& container,
+
+    void UpdateConfig(const T& config, std::function<void()>&& task, const RefPtr<Container>& container,
         const std::string& taskName, TaskExecutor::TaskType type = TaskExecutor::TaskType::PLATFORM)
     {
         CancelableCallback<void()> cancelableTask(std::move(task));
@@ -85,8 +86,9 @@ public:
     {
         return aceConfig_.config_ == other;
     }
+
 private:
-    void PostUpdateConfigTaskLocked(const T& config, CancelableCallback<void()> &&task,
+    void PostUpdateConfigTaskLocked(const T& config, CancelableCallback<void()>&& task,
         const RefPtr<Container>& container, const std::string& taskName, TaskExecutor::TaskType type)
     {
         currentTask_ = {
@@ -109,5 +111,5 @@ private:
 
     T aceConfig_;
 };
-} // OHOS::Ace
+} // namespace OHOS::Ace
 #endif // FOUNDATION_ARKUI_ACE_ENGINE_FRAMEWORKS_CORE_COMMON_UPDATE_CONFIG_MANAGER_H

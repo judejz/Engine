@@ -23,11 +23,13 @@
 namespace OHOS {
 namespace NativePreferences {
 /**
-* @brief The constant Indicates the maximum length of the key in the preferences.
-*/
+ * @brief The constant Indicates the maximum length of the key in the
+ * preferences.
+ */
 static constexpr uint32_t MAX_KEY_LENGTH = 1024;
 /**
- * @brief The constant Indicates the maximum length of the value in the preferences.
+ * @brief The constant Indicates the maximum length of the value in the
+ * preferences.
  */
 static constexpr uint32_t MAX_VALUE_LENGTH = 16 * 1024 * 1024;
 
@@ -38,7 +40,8 @@ static const char *STR_QUERY = "?";
 static const char *STR_SLASH = "/";
 static const char *STR_SCHEME = "sharepreferences://";
 
-std::string MakeFilePath(const std::string &prefPath, const std::string &suffix);
+std::string MakeFilePath(const std::string &prefPath,
+                         const std::string &suffix);
 
 int CheckKey(const std::string &key);
 

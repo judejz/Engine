@@ -13,11 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-
 #include "drawing_bitmap.h"
 #include "drawing_error_code.h"
 #include "drawing_types.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -31,6 +30,7 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
+
 protected:
     OH_Drawing_Bitmap* bitmap_ = nullptr;
 };
@@ -137,7 +137,7 @@ HWTEST_F(NativeDrawingBitmapTest, NativeDrawingBitmapTest_bitmapCreateFromPixels
     OH_Drawing_Image_Info imageInfo;
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
     OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
@@ -189,9 +189,9 @@ HWTEST_F(NativeDrawingBitmapTest, NativeDrawingBitmapTest_BitmapReadPixels007, T
 {
     const unsigned int width = 500;
     const unsigned int height = 500;
-    OH_Drawing_BitmapFormat bitmapFormat {COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL};
+    OH_Drawing_BitmapFormat bitmapFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL };
     OH_Drawing_BitmapBuild(bitmap_, width, height, &bitmapFormat);
-    OH_Drawing_Image_Info imageInfo {width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL};
+    OH_Drawing_Image_Info imageInfo { width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL };
     void* pixels = new uint32_t[width * height];
     bool res = OH_Drawing_BitmapReadPixels(nullptr, nullptr, nullptr, width * 4, 0, 0);
     EXPECT_EQ(res, false);
@@ -223,25 +223,15 @@ HWTEST_F(NativeDrawingBitmapTest, NativeDrawingBitmapTest_GetColorFormat008, Tes
 {
     const unsigned int width = 500;
     const unsigned int height = 500;
-    OH_Drawing_ColorFormat formats[] = {
-        COLOR_FORMAT_UNKNOWN,
-        COLOR_FORMAT_ALPHA_8,
-        COLOR_FORMAT_RGB_565,
-        COLOR_FORMAT_ARGB_4444,
-        COLOR_FORMAT_RGBA_8888,
-        COLOR_FORMAT_BGRA_8888
-    };
+    OH_Drawing_ColorFormat formats[] = { COLOR_FORMAT_UNKNOWN, COLOR_FORMAT_ALPHA_8, COLOR_FORMAT_RGB_565,
+        COLOR_FORMAT_ARGB_4444, COLOR_FORMAT_RGBA_8888, COLOR_FORMAT_BGRA_8888 };
 
-    OH_Drawing_AlphaFormat alphaFormats[] = {
-        ALPHA_FORMAT_UNKNOWN,
-        ALPHA_FORMAT_OPAQUE,
-        ALPHA_FORMAT_PREMUL,
-        ALPHA_FORMAT_UNPREMUL
-    };
+    OH_Drawing_AlphaFormat alphaFormats[] = { ALPHA_FORMAT_UNKNOWN, ALPHA_FORMAT_OPAQUE, ALPHA_FORMAT_PREMUL,
+        ALPHA_FORMAT_UNPREMUL };
     OH_Drawing_ColorFormat colorFormat_;
     for (int i = 1; i < 6; i++) {
-        OH_Drawing_Bitmap *bitmap = OH_Drawing_BitmapCreate();
-        OH_Drawing_BitmapFormat bitmapFormat = {formats[i], alphaFormats[2]};
+        OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
+        OH_Drawing_BitmapFormat bitmapFormat = { formats[i], alphaFormats[2] };
         OH_Drawing_BitmapBuild(bitmap, width, height, &bitmapFormat);
         if (bitmap == nullptr) {
             colorFormat_ = OH_Drawing_BitmapGetColorFormat(bitmap);
@@ -263,25 +253,15 @@ HWTEST_F(NativeDrawingBitmapTest, NativeDrawingBitmapTest_GetAlphaFormat009, Tes
 {
     const unsigned int width = 500;
     const unsigned int height = 500;
-    OH_Drawing_ColorFormat formats[] = {
-        COLOR_FORMAT_UNKNOWN,
-        COLOR_FORMAT_ALPHA_8,
-        COLOR_FORMAT_RGB_565,
-        COLOR_FORMAT_ARGB_4444,
-        COLOR_FORMAT_RGBA_8888,
-        COLOR_FORMAT_BGRA_8888
-    };
+    OH_Drawing_ColorFormat formats[] = { COLOR_FORMAT_UNKNOWN, COLOR_FORMAT_ALPHA_8, COLOR_FORMAT_RGB_565,
+        COLOR_FORMAT_ARGB_4444, COLOR_FORMAT_RGBA_8888, COLOR_FORMAT_BGRA_8888 };
 
-    OH_Drawing_AlphaFormat alphaFormats[] = {
-        ALPHA_FORMAT_UNKNOWN,
-        ALPHA_FORMAT_OPAQUE,
-        ALPHA_FORMAT_PREMUL,
-        ALPHA_FORMAT_UNPREMUL
-    };
+    OH_Drawing_AlphaFormat alphaFormats[] = { ALPHA_FORMAT_UNKNOWN, ALPHA_FORMAT_OPAQUE, ALPHA_FORMAT_PREMUL,
+        ALPHA_FORMAT_UNPREMUL };
     OH_Drawing_AlphaFormat alphaFormat_;
     for (int i = 1; i < 4; i++) {
-        OH_Drawing_Bitmap *bitmap = OH_Drawing_BitmapCreate();
-        OH_Drawing_BitmapFormat bitmapFormat = {formats[3], alphaFormats[i]};
+        OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
+        OH_Drawing_BitmapFormat bitmapFormat = { formats[3], alphaFormats[i] };
         OH_Drawing_BitmapBuild(bitmap, width, height, &bitmapFormat);
         if (bitmap == nullptr) {
             alphaFormat_ = OH_Drawing_BitmapGetAlphaFormat(bitmap);

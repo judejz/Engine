@@ -15,113 +15,105 @@
 #define LOG_TAG "Config"
 #include "sqlite_global_config.h"
 
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <chrono>
-#include <cerrno>
-#include <cinttypes>
 #include "logger.h"
+#include "rdb_errno.h"
 #include "sqlite3sym.h"
 #include "sqlite_utils.h"
-#include "rdb_errno.h"
+#include <cerrno>
+#include <chrono>
+#include <cinttypes>
+#include <sys/stat.h>
+#include <sys/types.h>
 
 namespace OHOS {
 namespace NativeRdb {
 using namespace OHOS::Rdb;
 using namespace std::chrono;
-void SqliteGlobalConfig::InitSqliteGlobalConfig()
-{
-    static SqliteGlobalConfig globalConfig;
+void SqliteGlobalConfig::InitSqliteGlobalConfig() {
+  static SqliteGlobalConfig globalConfig;
 }
 
-SqliteGlobalConfig::SqliteGlobalConfig()
-{
-    umask(GlobalExpr::APP_DEFAULT_UMASK);
+SqliteGlobalConfig::SqliteGlobalConfig() {
+  umask(GlobalExpr::APP_DEFAULT_UMASK);
 
-    sqlite3_config(SQLITE_CONFIG_LOOKASIDE, 0, 0);
+  sqlite3_config(SQLITE_CONFIG_LOOKASIDE, 0, 0);
 
-    sqlite3_config(SQLITE_CONFIG_LOG, &Log,
-        GlobalExpr::CALLBACK_LOG_SWITCH ? reinterpret_cast<void *>(1) : NULL);
+  sqlite3_config(SQLITE_CONFIG_LOG, &Log,
+                 GlobalExpr::CALLBACK_LOG_SWITCH ? reinterpret_cast<void *>(1)
+                                                 : NULL);
 
-    sqlite3_soft_heap_limit(GlobalExpr::SOFT_HEAP_LIMIT);
+  sqlite3_soft_heap_limit(GlobalExpr::SOFT_HEAP_LIMIT);
 
-    sqlite3_initialize();
+  sqlite3_initialize();
 }
 
-SqliteGlobalConfig::~SqliteGlobalConfig()
-{
-}
+SqliteGlobalConfig::~SqliteGlobalConfig() {}
 
-void SqliteGlobalConfig::Log(const void *data, int err, const char *msg)
-{
-    bool verboseLog = (data != nullptr);
-    auto errType = static_cast<unsigned int>(err);
-    errType &= 0xFF;
-    if (errType == 0 || errType == SQLITE_CONSTRAINT || errType == SQLITE_SCHEMA || errType == SQLITE_NOTICE
-        || err == SQLITE_WARNING_AUTOINDEX) {
-        if (verboseLog) {
-            LOG_INFO("Error(%{public}d) %{public}s ", err, msg);
-        }
-    } else if (errType == SQLITE_WARNING) {
-        LOG_WARN("WARNING(%{public}d) %{public}s ", err, SqliteUtils::Anonymous(msg).c_str());
-    } else {
-        LOG_ERROR("Error(%{public}d) errno is:%{public}d %{public}s.", err, errno, msg);
+void SqliteGlobalConfig::Log(const void *data, int err, const char *msg) {
+  bool verboseLog = (data != nullptr);
+  auto errType = static_cast<unsigned int>(err);
+  errType &= 0xFF;
+  if (errType == 0 || errType == SQLITE_CONSTRAINT ||
+      errType == SQLITE_SCHEMA || errType == SQLITE_NOTICE ||
+      err == SQLITE_WARNING_AUTOINDEX) {
+    if (verboseLog) {
+      LOG_INFO("Error(%{public}d) %{public}s ", err, msg);
     }
+  } else if (errType == SQLITE_WARNING) {
+    LOG_WARN("WARNING(%{public}d) %{public}s ", err,
+             SqliteUtils::Anonymous(msg).c_str());
+  } else {
+    LOG_ERROR("Error(%{public}d) errno is:%{public}d %{public}s.", err, errno,
+              msg);
+  }
 }
 
-std::string SqliteGlobalConfig::GetMemoryDbPath()
-{
-    return GlobalExpr::MEMORY_DB_PATH;
+std::string SqliteGlobalConfig::GetMemoryDbPath() {
+  return GlobalExpr::MEMORY_DB_PATH;
 }
 
-int SqliteGlobalConfig::GetPageSize()
-{
-    return GlobalExpr::DB_PAGE_SIZE;
+int SqliteGlobalConfig::GetPageSize() { return GlobalExpr::DB_PAGE_SIZE; }
+
+std::string SqliteGlobalConfig::GetSyncMode() {
+  return GlobalExpr::DEFAULE_SYNC_MODE;
 }
 
-std::string SqliteGlobalConfig::GetSyncMode()
-{
-    return GlobalExpr::DEFAULE_SYNC_MODE;
+int SqliteGlobalConfig::GetJournalFileSize() {
+  return GlobalExpr::DB_JOURNAL_SIZE;
 }
 
-int SqliteGlobalConfig::GetJournalFileSize()
-{
-    return GlobalExpr::DB_JOURNAL_SIZE;
+int SqliteGlobalConfig::GetWalAutoCheckpoint() {
+  return GlobalExpr::WAL_AUTO_CHECKPOINT;
 }
 
-int SqliteGlobalConfig::GetWalAutoCheckpoint()
-{
-    return GlobalExpr::WAL_AUTO_CHECKPOINT;
+std::string SqliteGlobalConfig::GetDefaultJournalMode() {
+  return GlobalExpr::JOURNAL_MODE_WAL;
 }
 
-std::string SqliteGlobalConfig::GetDefaultJournalMode()
-{
-    return GlobalExpr::JOURNAL_MODE_WAL;
-}
+int SqliteGlobalConfig::GetDbPath(const RdbStoreConfig &config,
+                                  std::string &dbPath) {
+  std::string path;
+  if (config.GetRoleType() == VISITOR) {
+    path = config.GetVisitorDir();
+  } else {
+    path = config.GetPath();
+  }
 
-int SqliteGlobalConfig::GetDbPath(const RdbStoreConfig &config, std::string &dbPath)
-{
-    std::string path;
+  if (config.GetStorageMode() == StorageMode::MODE_MEMORY) {
     if (config.GetRoleType() == VISITOR) {
-        path = config.GetVisitorDir();
-    } else {
-        path = config.GetPath();
+      LOG_ERROR(
+          "not support MODE_MEMORY, storeName:%{public}s, role:%{public}d",
+          config.GetName().c_str(), config.GetRoleType());
+      return E_NOT_SUPPORT;
     }
-
-    if (config.GetStorageMode() == StorageMode::MODE_MEMORY) {
-        if (config.GetRoleType() == VISITOR) {
-            LOG_ERROR("not support MODE_MEMORY, storeName:%{public}s, role:%{public}d", config.GetName().c_str(),
-                config.GetRoleType());
-            return E_NOT_SUPPORT;
-        }
-        dbPath = SqliteGlobalConfig::GetMemoryDbPath();
-    } else if (path.empty() || (path.front() != '/' && path.at(1) != ':')) {
-        LOG_ERROR("SqliteConnection GetDbPath input empty database path.");
-        return E_INVALID_FILE_PATH;
-    } else {
-        dbPath = path;
-    }
-    return E_OK;
+    dbPath = SqliteGlobalConfig::GetMemoryDbPath();
+  } else if (path.empty() || (path.front() != '/' && path.at(1) != ':')) {
+    LOG_ERROR("SqliteConnection GetDbPath input empty database path.");
+    return E_INVALID_FILE_PATH;
+  } else {
+    dbPath = path;
+  }
+  return E_OK;
 }
 } // namespace NativeRdb
 } // namespace OHOS

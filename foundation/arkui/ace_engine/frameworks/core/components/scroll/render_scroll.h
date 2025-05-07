@@ -21,6 +21,7 @@
 #include "base/geometry/axis.h"
 #include "base/memory/ace_type.h"
 #include "core/animation/curve.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/scroll_bar.h"
 #include "core/components/refresh/render_refresh_target.h"
 #include "core/components/scroll/scroll_bar_controller.h"
@@ -29,7 +30,6 @@
 #include "core/components/scroll/scroll_position_controller.h"
 #include "core/gestures/raw_recognizer.h"
 #include "core/pipeline/base/render_node.h"
-#include "core/components/common/layout/constants.h"
 
 namespace OHOS::Ace {
 
@@ -145,7 +145,7 @@ public:
 
     bool IsColReverse() const
     {
-        return  direction_ == FlexDirection::COLUMN_REVERSE;
+        return direction_ == FlexDirection::COLUMN_REVERSE;
     }
 
     virtual bool ReachMaxCount() const

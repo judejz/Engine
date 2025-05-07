@@ -14,6 +14,7 @@
  */
 
 #include "test/unittest/core/manager/drag_drop_manager_test_ng.h"
+
 #include "test/mock/core/render/mock_render_context.h"
 
 using namespace testing;

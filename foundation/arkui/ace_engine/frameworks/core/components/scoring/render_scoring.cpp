@@ -20,7 +20,6 @@
 
 namespace OHOS::Ace {
 
-
 RefPtr<RenderNode> RenderScoring::Create()
 {
     return AceType::MakeRefPtr<RenderScoring>();

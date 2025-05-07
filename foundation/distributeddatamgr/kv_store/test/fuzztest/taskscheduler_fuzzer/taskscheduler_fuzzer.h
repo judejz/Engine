@@ -19,4 +19,3 @@
 #define FUZZ_PROJECT_NAME "taskscheduler_fuzzer"
 
 #endif // TASKSCHEDULER_FUZZER_H
-

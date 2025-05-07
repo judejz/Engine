@@ -94,7 +94,7 @@ void CheckBoxLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
             child->GetGeometryNode()->SetContentSize(SizeF());
         }
         PerformMeasureSelf(layoutWrapper);
-    }  else if (pattern->UseContentModifier()) {
+    } else if (pattern->UseContentModifier()) {
         const auto& childList = layoutWrapper->GetAllChildrenWithBuild();
         std::list<RefPtr<LayoutWrapper>> list;
         for (const auto& child : childList) {
@@ -116,7 +116,7 @@ void CheckBoxLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
             childConstraint.maxSize.SetSizeT(contentSize);
             childConstraint.percentReference.SetSizeT(contentSize);
         }
-        for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+        for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
             child->Measure(childConstraint);
         }
         PerformMeasureSelf(layoutWrapper);

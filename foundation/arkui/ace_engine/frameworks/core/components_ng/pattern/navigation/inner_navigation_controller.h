@@ -16,8 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_NAVIGATION_INNER_NAVIGATION_CONTROLLER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_NAVIGATION_INNER_NAVIGATION_CONTROLLER_H
 
-#include "base/memory/ace_type.h"
 #include "interfaces/inner_api/ace/navigation_controller.h"
+
+#include "base/memory/ace_type.h"
 
 namespace OHOS {
 namespace Ace {

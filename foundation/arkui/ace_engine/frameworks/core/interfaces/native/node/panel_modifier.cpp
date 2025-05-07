@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 #include "core/interfaces/native/node/panel_modifier.h"
-#include "core/pipeline/base/element_register.h"
+
+#include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/panel/sliding_panel_model_ng.h"
-#include "core/components/common/layout/constants.h"
+#include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
 constexpr int32_t DEFAULT_PANEL_MODE = 1;
@@ -178,24 +179,22 @@ void ResetShow(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIPanelModifier* GetPanelModifier()
 {
-    static const ArkUIPanelModifier modifier = { SetPanelMode, ResetPanelMode, SetPanelFullHeight,
-        ResetPanelFullHeight, SetPanelHalfHeight, ResetPanelHalfHeight, SetPanelMiniHeight, ResetPanelMiniHeight,
-        SetPanelBackgroundMask, ResetPanelBackgroundMask, SetPanelType, ResetPanelType, SetPanelCustomHeight,
-        SetPanelCustomHeightByString, ResetPanelCustomHeight, SetShowCloseIcon, ResetShowCloseIcon, SetDragBar,
-        ResetDragBar, SetShow, ResetShow };
+    static const ArkUIPanelModifier modifier = { SetPanelMode, ResetPanelMode, SetPanelFullHeight, ResetPanelFullHeight,
+        SetPanelHalfHeight, ResetPanelHalfHeight, SetPanelMiniHeight, ResetPanelMiniHeight, SetPanelBackgroundMask,
+        ResetPanelBackgroundMask, SetPanelType, ResetPanelType, SetPanelCustomHeight, SetPanelCustomHeightByString,
+        ResetPanelCustomHeight, SetShowCloseIcon, ResetShowCloseIcon, SetDragBar, ResetDragBar, SetShow, ResetShow };
 
     return &modifier;
 }
 
 const CJUIPanelModifier* GetCJUIPanelModifier()
 {
-    static const CJUIPanelModifier modifier = { SetPanelMode, ResetPanelMode, SetPanelFullHeight,
-        ResetPanelFullHeight, SetPanelHalfHeight, ResetPanelHalfHeight, SetPanelMiniHeight, ResetPanelMiniHeight,
-        SetPanelBackgroundMask, ResetPanelBackgroundMask, SetPanelType, ResetPanelType, SetPanelCustomHeight,
-        SetPanelCustomHeightByString, ResetPanelCustomHeight, SetShowCloseIcon, ResetShowCloseIcon, SetDragBar,
-        ResetDragBar, SetShow, ResetShow };
+    static const CJUIPanelModifier modifier = { SetPanelMode, ResetPanelMode, SetPanelFullHeight, ResetPanelFullHeight,
+        SetPanelHalfHeight, ResetPanelHalfHeight, SetPanelMiniHeight, ResetPanelMiniHeight, SetPanelBackgroundMask,
+        ResetPanelBackgroundMask, SetPanelType, ResetPanelType, SetPanelCustomHeight, SetPanelCustomHeightByString,
+        ResetPanelCustomHeight, SetShowCloseIcon, ResetShowCloseIcon, SetDragBar, ResetDragBar, SetShow, ResetShow };
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

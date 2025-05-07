@@ -119,14 +119,13 @@ void RSInterfacesTestUtils::RootNodeInit(std::shared_ptr<RSUIDirector> rsUiDirec
     rsUiDirector->SetRoot(rootNode_->GetId());
 }
 
-sptr<Window> RSInterfacesTestUtils::CreateWindowByDisplayParam(DisplayId displayId, std::string name,
-    Rect rect)
+sptr<Window> RSInterfacesTestUtils::CreateWindowByDisplayParam(DisplayId displayId, std::string name, Rect rect)
 {
     sptr<WindowOption> option = new WindowOption();
     if (option == nullptr) {
         return nullptr;
     }
-    Rect displayRect = {rect.posX_, rect.posY_, rect.width_, rect.height_};
+    Rect displayRect = { rect.posX_, rect.posY_, rect.width_, rect.height_ };
     option->SetDisplayId(displayId);
     option->SetWindowRect(displayRect);
     option->SetWindowType(WindowType::APP_MAIN_WINDOW_BASE);
@@ -135,5 +134,5 @@ sptr<Window> RSInterfacesTestUtils::CreateWindowByDisplayParam(DisplayId display
     sptr<Window> window = Window::Create(option->GetWindowName(), option);
     return window;
 }
-} // namespace ROSEN
+} // namespace Rosen
 } // namespace OHOS

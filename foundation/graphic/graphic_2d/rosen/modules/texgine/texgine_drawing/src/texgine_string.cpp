@@ -18,7 +18,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-std::string *TexgineString::GetString()
+std::string* TexgineString::GetString()
 {
     return string_.get();
 }

@@ -17,9 +17,10 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_XCOMPONENT_XCOMPONENT_MODEL_NG_H
 
 #include <optional>
+
 #include "base/memory/referenced.h"
-#include "core/components_ng/pattern/xcomponent/xcomponent_model.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/pattern/xcomponent/xcomponent_model.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
 namespace OHOS::Ace::NG {
@@ -39,8 +40,8 @@ public:
     void Create(const std::optional<std::string>& id, XComponentType type,
         const std::optional<std::string>& libraryname,
         const std::shared_ptr<InnerXComponentController>& xcomponentController) override;
-    RefPtr<AceType> Create(int32_t nodeId, float width, float height,
-        const std::string& id, XComponentType type, const std::string& libraryname,
+    RefPtr<AceType> Create(int32_t nodeId, float width, float height, const std::string& id, XComponentType type,
+        const std::string& libraryname,
         const std::shared_ptr<InnerXComponentController>& xcomponentController) override;
     XComponentType GetType() override;
     std::optional<std::string> GetLibraryName() override;

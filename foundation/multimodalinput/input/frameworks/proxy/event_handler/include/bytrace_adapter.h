@@ -25,34 +25,32 @@ namespace OHOS {
 namespace MMI {
 class BytraceAdapter final {
 public:
-    enum TraceBtn {
-        TRACE_STOP = 0,
-        TRACE_START = 1
-    };
-    enum HandlerType {
-        KEY_INTERCEPT_EVENT = 1,
-        KEY_LAUNCH_EVENT = 2,
-        KEY_SUBSCRIBE_EVENT = 3,
-        KEY_DISPATCH_EVENT = 4,
-        POINT_INTERCEPT_EVENT = 5,
-        POINT_DISPATCH_EVENT = 6
-    };
-    enum EventType {
-        START_EVENT = 1,
-        LAUNCH_EVENT = 2,
-        STOP_EVENT = 3
-    };
+  enum TraceBtn { TRACE_STOP = 0, TRACE_START = 1 };
+  enum HandlerType {
+    KEY_INTERCEPT_EVENT = 1,
+    KEY_LAUNCH_EVENT = 2,
+    KEY_SUBSCRIBE_EVENT = 3,
+    KEY_DISPATCH_EVENT = 4,
+    POINT_INTERCEPT_EVENT = 5,
+    POINT_DISPATCH_EVENT = 6
+  };
+  enum EventType { START_EVENT = 1, LAUNCH_EVENT = 2, STOP_EVENT = 3 };
 
-    static void StartBytrace(std::shared_ptr<KeyEvent> keyEvent);
-    static void StartBytrace(std::shared_ptr<KeyEvent> key, HandlerType handlerType);
-    static void StartBytrace(std::shared_ptr<PointerEvent> pointerEvent, TraceBtn traceBtn);
-    static void StartBytrace(std::shared_ptr<KeyEvent> keyEvent, TraceBtn traceBtn, HandlerType handlerType);
-    static void StartBytrace(std::shared_ptr<PointerEvent> pointerEvent, TraceBtn traceBtn, HandlerType handlerType);
-    static void StartBytrace(TraceBtn traceBtn, EventType eventType);
+  static void StartBytrace(std::shared_ptr<KeyEvent> keyEvent);
+  static void StartBytrace(std::shared_ptr<KeyEvent> key,
+                           HandlerType handlerType);
+  static void StartBytrace(std::shared_ptr<PointerEvent> pointerEvent,
+                           TraceBtn traceBtn);
+  static void StartBytrace(std::shared_ptr<KeyEvent> keyEvent,
+                           TraceBtn traceBtn, HandlerType handlerType);
+  static void StartBytrace(std::shared_ptr<PointerEvent> pointerEvent,
+                           TraceBtn traceBtn, HandlerType handlerType);
+  static void StartBytrace(TraceBtn traceBtn, EventType eventType);
 
 private:
-    static std::string GetPointerTraceString(std::shared_ptr<PointerEvent> pointerEvent);
-    static std::string GetKeyTraceString(std::shared_ptr<KeyEvent> keyEvent);
+  static std::string
+  GetPointerTraceString(std::shared_ptr<PointerEvent> pointerEvent);
+  static std::string GetKeyTraceString(std::shared_ptr<KeyEvent> keyEvent);
 };
 } // namespace MMI
 } // namespace OHOS

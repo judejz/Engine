@@ -407,7 +407,7 @@ void TextFieldModelImpl::SetOnChange(std::function<void(const std::string&, Prev
     auto* stack = ViewStackProcessor::GetInstance();
     auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
-    auto onChange = [func] (const std::string& value) {
+    auto onChange = [func](const std::string& value) {
         if (!func) {
             PreviewText previewText {};
             func(value, previewText);

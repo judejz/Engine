@@ -27,8 +27,8 @@
 /**
  * @file image_mdk.h
  *
- * @brief Declares functions that access the image rectangle, size, format, and component data.
- * Need link <b>libimagendk.z.so</b>
+ * @brief Declares functions that access the image rectangle, size, format, and
+ * component data. Need link <b>libimagendk.z.so</b>
  *
  * @since 10
  * @version 2.0
@@ -36,8 +36,8 @@
 
 #ifndef INTERFACES_KITS_NATIVE_INCLUDE_IMAGE_MDK_H
 #define INTERFACES_KITS_NATIVE_INCLUDE_IMAGE_MDK_H
-#include "napi/native_api.h"
 #include "image_mdk_common.h"
+#include "napi/native_api.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -60,10 +60,10 @@ typedef struct ImageNative_ ImageNative;
  * @version 2.0
  */
 enum {
-    /** YCbCr422 semi-planar format. */
-    OHOS_IMAGE_FORMAT_YCBCR_422_SP = 1000,
-    /** JPEG encoding format. */
-    OHOS_IMAGE_FORMAT_JPEG = 2000
+  /** YCbCr422 semi-planar format. */
+  OHOS_IMAGE_FORMAT_YCBCR_422_SP = 1000,
+  /** JPEG encoding format. */
+  OHOS_IMAGE_FORMAT_JPEG = 2000
 };
 
 /**
@@ -73,14 +73,14 @@ enum {
  * @version 2.0
  */
 enum {
-    /** Luminance component. */
-    OHOS_IMAGE_COMPONENT_FORMAT_YUV_Y = 1,
-    /** Chrominance component - blue projection. */
-    OHOS_IMAGE_COMPONENT_FORMAT_YUV_U = 2,
-    /** Chrominance component - red projection. */
-    OHOS_IMAGE_COMPONENT_FORMAT_YUV_V = 3,
-    /** JPEG format. */
-    OHOS_IMAGE_COMPONENT_FORMAT_JPEG = 4,
+  /** Luminance component. */
+  OHOS_IMAGE_COMPONENT_FORMAT_YUV_Y = 1,
+  /** Chrominance component - blue projection. */
+  OHOS_IMAGE_COMPONENT_FORMAT_YUV_U = 2,
+  /** Chrominance component - red projection. */
+  OHOS_IMAGE_COMPONENT_FORMAT_YUV_V = 3,
+  /** JPEG format. */
+  OHOS_IMAGE_COMPONENT_FORMAT_JPEG = 4,
 };
 
 /**
@@ -90,14 +90,14 @@ enum {
  * @version 2.0
  */
 struct OhosImageRect {
-    /** X coordinate of the rectangle. */
-    int32_t x;
-    /** Y coordinate of the rectangle. */
-    int32_t y;
-    /** Width of the rectangle, in pixels. */
-    int32_t width;
-    /** Height of the rectangle, in pixels. */
-    int32_t height;
+  /** X coordinate of the rectangle. */
+  int32_t x;
+  /** Y coordinate of the rectangle. */
+  int32_t y;
+  /** Width of the rectangle, in pixels. */
+  int32_t width;
+  /** Height of the rectangle, in pixels. */
+  int32_t height;
 };
 
 /**
@@ -107,113 +107,137 @@ struct OhosImageRect {
  * @version 2.0
  */
 struct OhosImageComponent {
-    /** Buffer that stores the pixel data. */
-    uint8_t* byteBuffer;
-    /** Size of the pixel data in the memory. */
-    size_t size;
-    /** Type of the pixel data. */
-    int32_t componentType;
-    /** Row stride of the pixel data. */
-    int32_t rowStride;
-    /** Pixel stride of the pixel data */
-    int32_t pixelStride;
+  /** Buffer that stores the pixel data. */
+  uint8_t *byteBuffer;
+  /** Size of the pixel data in the memory. */
+  size_t size;
+  /** Type of the pixel data. */
+  int32_t componentType;
+  /** Row stride of the pixel data. */
+  int32_t rowStride;
+  /** Pixel stride of the pixel data */
+  int32_t pixelStride;
 };
 
 /**
- * @brief Parses an {@link ImageNative} object at the native layer from a JavaScript native API <b>image </b> object.
+ * @brief Parses an {@link ImageNative} object at the native layer from a
+ * JavaScript native API <b>image </b> object.
  *
- * @param env Indicates the pointer to the Java Native Interface (JNI) environment.
+ * @param env Indicates the pointer to the Java Native Interface (JNI)
+ * environment.
  * @param source Indicates a JavaScript native API <b>image </b> object.
- * @return Returns an {@link ImageNative} pointer object if the operation is successful
- * returns a null pointer otherwise.
+ * @return Returns an {@link ImageNative} pointer object if the operation is
+ * successful returns a null pointer otherwise.
  * @see ImageNative, OH_Image_Release
  * @since 10
  * @version 2.0
  */
-ImageNative* OH_Image_InitImageNative(napi_env env, napi_value source);
+ImageNative *OH_Image_InitImageNative(napi_env env, napi_value source);
 
 /**
- * @brief Obtains {@link OhosImageRect} of an {@link ImageNative} at the native layer.
+ * @brief Obtains {@link OhosImageRect} of an {@link ImageNative} at the native
+ * layer.
  *
- * @param native Indicates the pointer to an {@link ImageNative} object at the native layer.
- * @param rect Indicates the pointer to the {@link OhosImageRect} object obtained.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED - if Failed to obtain parameters for surface.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
+ * @param native Indicates the pointer to an {@link ImageNative} object at the
+ * native layer.
+ * @param rect Indicates the pointer to the {@link OhosImageRect} object
+ * obtained.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED - if Failed to obtain
+ * parameters for surface. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
  * @see ImageNative, OhosImageRect
  * @since 10
  * @version 2.0
  */
-int32_t OH_Image_ClipRect(const ImageNative* native, struct OhosImageRect* rect);
+int32_t OH_Image_ClipRect(const ImageNative *native,
+                          struct OhosImageRect *rect);
 
 /**
- * @brief Obtains {@link OhosImageSize} of an {@link ImageNative} object at the native layer.
+ * @brief Obtains {@link OhosImageSize} of an {@link ImageNative} object at the
+ * native layer.
  *
- * @param native Indicates the pointer to an {@link ImageNative} object at the native layer.
- * @param size Indicates the pointer to the {@link OhosImageSize} object obtained.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED - if Failed to obtain parameters for surface.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
+ * @param native Indicates the pointer to an {@link ImageNative} object at the
+ * native layer.
+ * @param size Indicates the pointer to the {@link OhosImageSize} object
+ * obtained.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED - if Failed to obtain
+ * parameters for surface. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
  * @see ImageNative, OhosImageSize
  * @since 10
  * @version 2.0
  */
-int32_t OH_Image_Size(const ImageNative* native, struct OhosImageSize* size);
+int32_t OH_Image_Size(const ImageNative *native, struct OhosImageSize *size);
 
 /**
- * @brief Obtains the image format of an {@link ImageNative} object at the native layer.
+ * @brief Obtains the image format of an {@link ImageNative} object at the
+ * native layer.
  *
- * @param native Indicates the pointer to an {@link ImageNative} object at the native layer.
+ * @param native Indicates the pointer to an {@link ImageNative} object at the
+ * native layer.
  * @param format Indicates the pointer to the image format obtained.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED - if Failed to obtain parameters for surface.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED - if Failed to obtain
+ * parameters for surface. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
  * @see ImageNative
  * @since 10
  * @version 2.0
  */
-int32_t OH_Image_Format(const ImageNative* native, int32_t* format);
+int32_t OH_Image_Format(const ImageNative *native, int32_t *format);
 
 /**
- * @brief Obtains {@link OhosImageComponent} of an {@link ImageNative} object at the native layer.
+ * @brief Obtains {@link OhosImageComponent} of an {@link ImageNative} object at
+ * the native layer.
  *
- * @param native Indicates the pointer to an {@link ImageNative} object at the native layer.
+ * @param native Indicates the pointer to an {@link ImageNative} object at the
+ * native layer.
  * @param componentType Indicates the type of the required component.
- * @param componentNative Indicates the pointer to the {@link OhosImageComponent} object obtained.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED - if Failed to obtain parameters for surface.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
+ * @param componentNative Indicates the pointer to the {@link
+ * OhosImageComponent} object obtained.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED - if Failed to obtain
+ * parameters for surface. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
  * @see ImageNative, OhosImageComponent
  * @since 10
  * @version 2.0
  */
-int32_t OH_Image_GetComponent(const ImageNative* native,
-    int32_t componentType, struct OhosImageComponent* componentNative);
+int32_t OH_Image_GetComponent(const ImageNative *native, int32_t componentType,
+                              struct OhosImageComponent *componentNative);
 
 /**
  * @brief Releases an {@link ImageNative} object at the native layer.
- * Note: This API is not used to release a JavaScript native API <b>Image</b> object.
- * It is used to release the object {@link ImageNative} at the native layer
- * parsed by calling {@link OH_Image_InitImageNative}.
+ * Note: This API is not used to release a JavaScript native API <b>Image</b>
+ * object. It is used to release the object {@link ImageNative} at the native
+ * layer parsed by calling {@link OH_Image_InitImageNative}.
  *
- * @param native Indicates the pointer to an {@link ImageNative} object at the native layer.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
+ * @param native Indicates the pointer to an {@link ImageNative} object at the
+ * native layer.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
  * @see ImageNative, OH_Image_InitImageNative
  * @since 10
  * @version 2.0
  */
-int32_t OH_Image_Release(ImageNative* native);
+int32_t OH_Image_Release(ImageNative *native);
 #ifdef __cplusplus
 };
 #endif

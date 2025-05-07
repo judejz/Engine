@@ -25,21 +25,24 @@ namespace Plugins {
 namespace HttpPlugin {
 class SidxBoxParser {
 public:
-    static int32_t ParseSidxBox(char *bitStream, uint32_t streamSize, int64_t sidxEndOffset,
-                                DashList<std::shared_ptr<SubSegmentIndex>> &subSegIndexTable);
+  static int32_t
+  ParseSidxBox(char *bitStream, uint32_t streamSize, int64_t sidxEndOffset,
+               DashList<std::shared_ptr<SubSegmentIndex>> &subSegIndexTable);
 
-    SidxBoxParser() = default;
-    ~SidxBoxParser();
-
-private:
-    static void BuildSubSegmentIndexes(char *bitStream, int64_t sidxEndOffset,
-                                       DashList<std::shared_ptr<SubSegmentIndex>> &subSegIndexTable, uint32_t &currPos);
+  SidxBoxParser() = default;
+  ~SidxBoxParser();
 
 private:
-    static constexpr uint32_t BASE_BOX_HEAD_SIZE = 8;
+  static void BuildSubSegmentIndexes(
+      char *bitStream, int64_t sidxEndOffset,
+      DashList<std::shared_ptr<SubSegmentIndex>> &subSegIndexTable,
+      uint32_t &currPos);
+
+private:
+  static constexpr uint32_t BASE_BOX_HEAD_SIZE = 8;
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // SIDX_BOX_PARSER_H

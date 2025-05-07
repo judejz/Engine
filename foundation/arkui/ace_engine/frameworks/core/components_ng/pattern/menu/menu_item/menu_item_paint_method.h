@@ -41,6 +41,7 @@ public:
     MenuItemPaintMethod() = default;
     ~MenuItemPaintMethod() override = default;
     CanvasDrawFunction GetOverlayDrawFunction(PaintWrapper* paintWrapper) override;
+
 private:
     void PaintDivider(RSCanvas& canvas, PaintWrapper* paintWrapper, ItemDividerInfo info);
 

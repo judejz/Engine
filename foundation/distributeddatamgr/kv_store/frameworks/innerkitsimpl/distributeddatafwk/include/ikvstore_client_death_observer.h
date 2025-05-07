@@ -25,20 +25,23 @@ namespace OHOS {
 namespace DistributedKv {
 class IKvStoreClientDeathObserver : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.DistributedKv.IKvStoreClientDeathObserver");
+  DECLARE_INTERFACE_DESCRIPTOR(
+      u"OHOS.DistributedKv.IKvStoreClientDeathObserver");
 };
 
-class KvStoreClientDeathObserverStub : public IRemoteStub<IKvStoreClientDeathObserver> {
-};
+class KvStoreClientDeathObserverStub
+    : public IRemoteStub<IKvStoreClientDeathObserver> {};
 
-class API_EXPORT KvStoreClientDeathObserverProxy : public IRemoteProxy<IKvStoreClientDeathObserver> {
+class API_EXPORT KvStoreClientDeathObserverProxy
+    : public IRemoteProxy<IKvStoreClientDeathObserver> {
 public:
-    explicit KvStoreClientDeathObserverProxy(const sptr<IRemoteObject> &impl);
-    ~KvStoreClientDeathObserverProxy() = default;
-private:
-    static inline BrokerDelegator<KvStoreClientDeathObserverProxy> delegator_;
-};
-}  // namespace DistributedKv
-}  // namespace OHOS
+  explicit KvStoreClientDeathObserverProxy(const sptr<IRemoteObject> &impl);
+  ~KvStoreClientDeathObserverProxy() = default;
 
-#endif  // I_KVSTORE_CLIENT_DEATH_OBSERVER_H
+private:
+  static inline BrokerDelegator<KvStoreClientDeathObserverProxy> delegator_;
+};
+} // namespace DistributedKv
+} // namespace OHOS
+
+#endif // I_KVSTORE_CLIENT_DEATH_OBSERVER_H

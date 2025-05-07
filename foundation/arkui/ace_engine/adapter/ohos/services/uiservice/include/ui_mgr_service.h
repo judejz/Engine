@@ -25,7 +25,6 @@
 #include "event_handler.h"
 #include "event_runner.h"
 #include "iremote_object.h"
-
 #include "system_ability.h"
 #include "ui_service_mgr_stub.h"
 
@@ -35,9 +34,7 @@ using EventRunner = OHOS::AppExecFwk::EventRunner;
 using EventHandler = OHOS::AppExecFwk::EventHandler;
 enum class UIServiceRunningState { STATE_NOT_START, STATE_RUNNING };
 
-class UIMgrService : public SystemAbility,
-                          public UIServiceMgrStub,
-                          public std::enable_shared_from_this<UIMgrService> {
+class UIMgrService : public SystemAbility, public UIServiceMgrStub, public std::enable_shared_from_this<UIMgrService> {
     DECLARE_DELAYED_SINGLETON(UIMgrService)
     DECLEAR_SYSTEM_ABILITY(UIMgrService)
 public:
@@ -47,8 +44,8 @@ public:
 
     int32_t RegisterCallBack(const AAFwk::Want& want, const sptr<IUIService>& uiService) override;
     int32_t UnregisterCallBack(const AAFwk::Want& want) override;
-    int32_t Push(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
-        const std::string& data, const std::string& extraData) override;
+    int32_t Push(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath, const std::string& data,
+        const std::string& extraData) override;
 
     int32_t Request(const AAFwk::Want& want, const std::string& name, const std::string& data) override;
     int32_t ReturnRequest(const AAFwk::Want& want, const std::string& source, const std::string& data,
@@ -59,7 +56,7 @@ public:
 private:
     bool Init();
     bool CheckCallBackFromMap(const std::string& key);
-    int32_t HandleRegister(const AAFwk::Want& want,  const sptr<IUIService>& uiService);
+    int32_t HandleRegister(const AAFwk::Want& want, const sptr<IUIService>& uiService);
     int32_t HandleUnregister(const AAFwk::Want& want);
 
     std::string GetCallBackKeyStr(const AAFwk::Want& want);
@@ -70,6 +67,6 @@ private:
     std::map<std::string, sptr<IUIService>> callbackMap_;
     std::recursive_mutex uiMutex_;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_MANAGER_SERVICE_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_MANAGER_SERVICE_H

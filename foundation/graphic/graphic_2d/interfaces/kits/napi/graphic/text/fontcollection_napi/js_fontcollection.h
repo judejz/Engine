@@ -16,9 +16,9 @@
 #ifndef OHOS_ROSEN_JS_FONTCOLLECTION_H
 #define OHOS_ROSEN_JS_FONTCOLLECTION_H
 
+#include <memory>
 #include <native_engine/native_engine.h>
 #include <native_engine/native_value.h>
-#include <memory>
 
 #include "font_collection.h"
 #include "napi_common.h"
@@ -38,6 +38,7 @@ public:
     static napi_value LoadFontAsync(napi_env env, napi_callback_info info);
 
     std::shared_ptr<FontCollection> GetFontCollection();
+
 private:
     static thread_local napi_ref constructor_;
     napi_value OnLoadFont(napi_env env, napi_callback_info info);
@@ -46,8 +47,8 @@ private:
     bool SpiltAbsoluteFontPath(std::string& absolutePath);
     bool ParseResourcePath(const std::string familyName, ResourceInfo& info);
     bool ParseResourceType(napi_env env, napi_value value, ResourceInfo& info);
-    bool GetResourcePartData(napi_env env, ResourceInfo& info, napi_value paramsNApi,
-        napi_value bundleNameNApi, napi_value moduleNameNApi);
+    bool GetResourcePartData(
+        napi_env env, ResourceInfo& info, napi_value paramsNApi, napi_value bundleNameNApi, napi_value moduleNameNApi);
     bool GetFontFileProperties(const std::string path, const std::string familyName);
     napi_value OnLoadFontAsync(napi_env env, napi_callback_info info);
 

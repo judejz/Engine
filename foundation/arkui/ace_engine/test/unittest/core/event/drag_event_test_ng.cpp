@@ -338,7 +338,7 @@ HWTEST_F(DragEventTestNg, DragEventTestNg002, TestSize.Level1)
     auto gestureEventHub = AceType::MakeRefPtr<GestureEventHub>(AceType::WeakClaim(AceType::RawPtr(eventHub)));
     auto dragEventActuator = AceType::MakeRefPtr<DragEventActuator>(
         AceType::WeakClaim(AceType::RawPtr(gestureEventHub)), DRAG_DIRECTION, FINGERS_NUMBER, DISTANCE);
-    
+
     /**
      * @tc.steps: step4. Create DragEvent and set as DragEventActuator's DragEvent.
      * @tc.expected: dragEventActuator's userCallback_ is not null.
@@ -346,20 +346,17 @@ HWTEST_F(DragEventTestNg, DragEventTestNg002, TestSize.Level1)
     TouchTestResult finalResult;
     ResponseLinkResult responseLinkResult;
     double unknownPropertyValue = GESTURE_EVENT_PROPERTY_DEFAULT_VALUE;
-    GestureEventFunc actionStart = [&unknownPropertyValue](GestureEvent& info) {
-        unknownPropertyValue = info.GetScale();
-    };
-    GestureEventFunc actionUpdate = [&unknownPropertyValue](GestureEvent& info) {
-        unknownPropertyValue = info.GetScale();
-    };
-    GestureEventFunc actionEnd = [&unknownPropertyValue](GestureEvent& info) {
-        unknownPropertyValue = info.GetScale();
-    };
+    GestureEventFunc actionStart = [&unknownPropertyValue](
+                                       GestureEvent& info) { unknownPropertyValue = info.GetScale(); };
+    GestureEventFunc actionUpdate = [&unknownPropertyValue](
+                                        GestureEvent& info) { unknownPropertyValue = info.GetScale(); };
+    GestureEventFunc actionEnd = [&unknownPropertyValue](
+                                     GestureEvent& info) { unknownPropertyValue = info.GetScale(); };
     GestureEventNoParameter actionCancel = [&unknownPropertyValue]() {
         unknownPropertyValue = GESTURE_EVENT_PROPERTY_VALUE;
     };
-    auto dragEvent = AceType::MakeRefPtr<DragEvent>(std::move(actionStart), std::move(actionUpdate),
-        std::move(actionEnd), std::move(actionCancel));
+    auto dragEvent = AceType::MakeRefPtr<DragEvent>(
+        std::move(actionStart), std::move(actionUpdate), std::move(actionEnd), std::move(actionCancel));
     dragEventActuator->ReplaceDragEvent(dragEvent);
     dragEventActuator->SetCustomDragEvent(dragEvent);
     EXPECT_NE(dragEventActuator->userCallback_, nullptr);
@@ -413,8 +410,8 @@ HWTEST_F(DragEventTestNg, DragEventTestNg003, TestSize.Level1)
     GestureEventFunc actionUpdate = [](GestureEvent& info) {};
     GestureEventFunc actionEnd = [](GestureEvent& info) {};
     GestureEventNoParameter actionCancel = []() {};
-    auto dragEvent = AceType::MakeRefPtr<DragEvent>(std::move(actionStart), std::move(actionUpdate),
-        std::move(actionEnd), std::move(actionCancel));
+    auto dragEvent = AceType::MakeRefPtr<DragEvent>(
+        std::move(actionStart), std::move(actionUpdate), std::move(actionEnd), std::move(actionCancel));
     dragEventActuator->ReplaceDragEvent(dragEvent);
     dragEventActuator->SetCustomDragEvent(dragEvent);
     EXPECT_NE(dragEventActuator->userCallback_, nullptr);
@@ -481,8 +478,8 @@ HWTEST_F(DragEventTestNg, DragEventTestNg004, TestSize.Level1)
     GestureEventFunc actionUpdate = [](GestureEvent& info) {};
     GestureEventFunc actionEnd = [](GestureEvent& info) {};
     GestureEventNoParameter actionCancel = []() {};
-    auto dragEvent = AceType::MakeRefPtr<DragEvent>(std::move(actionStart), std::move(actionUpdate),
-        std::move(actionEnd), std::move(actionCancel));
+    auto dragEvent = AceType::MakeRefPtr<DragEvent>(
+        std::move(actionStart), std::move(actionUpdate), std::move(actionEnd), std::move(actionCancel));
     dragEventActuator->ReplaceDragEvent(dragEvent);
     dragEventActuator->SetCustomDragEvent(dragEvent);
     EXPECT_NE(dragEventActuator->userCallback_, nullptr);
@@ -528,8 +525,8 @@ HWTEST_F(DragEventTestNg, DragEventTestNg005, TestSize.Level1)
     GestureEventFunc actionUpdate = [](GestureEvent& info) {};
     GestureEventFunc actionEnd = [](GestureEvent& info) {};
     GestureEventNoParameter actionCancel = []() {};
-    auto dragEvent = AceType::MakeRefPtr<DragEvent>(std::move(actionStart), std::move(actionUpdate),
-        std::move(actionEnd), std::move(actionCancel));
+    auto dragEvent = AceType::MakeRefPtr<DragEvent>(
+        std::move(actionStart), std::move(actionUpdate), std::move(actionEnd), std::move(actionCancel));
     dragEventActuator->ReplaceDragEvent(dragEvent);
     dragEventActuator->SetCustomDragEvent(dragEvent);
     EXPECT_NE(dragEventActuator->userCallback_, nullptr);
@@ -620,8 +617,8 @@ HWTEST_F(DragEventTestNg, DragEventTestNg006, TestSize.Level1)
     GestureEventFunc actionUpdate = [](GestureEvent& info) {};
     GestureEventFunc actionEnd = [](GestureEvent& info) {};
     GestureEventNoParameter actionCancel = []() {};
-    auto dragEvent = AceType::MakeRefPtr<DragEvent>(std::move(actionStart), std::move(actionUpdate),
-        std::move(actionEnd), std::move(actionCancel));
+    auto dragEvent = AceType::MakeRefPtr<DragEvent>(
+        std::move(actionStart), std::move(actionUpdate), std::move(actionEnd), std::move(actionCancel));
     dragEventActuator->ReplaceDragEvent(dragEvent);
     dragEventActuator->SetCustomDragEvent(dragEvent);
     EXPECT_NE(dragEventActuator->userCallback_, nullptr);
@@ -700,8 +697,8 @@ HWTEST_F(DragEventTestNg, DragEventTestNg007, TestSize.Level1)
     GestureEventNoParameter actionCancel = [&unknownPropertyValue]() {
         unknownPropertyValue = GESTURE_EVENT_PROPERTY_VALUE;
     };
-    auto dragEvent = AceType::MakeRefPtr<DragEvent>(std::move(actionStart), std::move(actionUpdate),
-        std::move(actionEnd), std::move(actionCancel));
+    auto dragEvent = AceType::MakeRefPtr<DragEvent>(
+        std::move(actionStart), std::move(actionUpdate), std::move(actionEnd), std::move(actionCancel));
     dragEventActuator->ReplaceDragEvent(dragEvent);
     dragEventActuator->SetCustomDragEvent(dragEvent);
     EXPECT_NE(dragEventActuator->userCallback_, nullptr);
@@ -877,7 +874,7 @@ HWTEST_F(DragEventTestNg, DragEventTestNg010, TestSize.Level1)
 
     auto frameNode = FrameNode::CreateFrameNode(
         V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-    
+
     EXPECT_EQ(DragEventActuator::GetPreviewPixelMap(NO_COMPONENT_ID, frameNode), nullptr);
     EXPECT_EQ(DragEventActuator::GetPreviewPixelMap(COMPONENT_ID, frameNode), nullptr);
 }
@@ -1081,14 +1078,14 @@ HWTEST_F(DragEventTestNg, DragEventShowBadgeTest02, TestSize.Level1)
         V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
     auto imageNode2 = FrameNode::CreateFrameNode(
         V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
-    GatherNodeChildInfo gatherNodeChildInfo1 = {imageNode1, {0, 0}, 100, 100};
-    GatherNodeChildInfo gatherNodeChildInfo2 = {imageNode2, {100, 100}, 100, 100};
+    GatherNodeChildInfo gatherNodeChildInfo1 = { imageNode1, { 0, 0 }, 100, 100 };
+    GatherNodeChildInfo gatherNodeChildInfo2 = { imageNode2, { 100, 100 }, 100, 100 };
     auto pipeline = PipelineContext::GetCurrentContext();
     auto overlayManager = pipeline->GetOverlayManager();
     EXPECT_NE(overlayManager, nullptr);
     overlayManager->gatherNodeChildrenInfo_.push_back(gatherNodeChildInfo1);
     overlayManager->gatherNodeChildrenInfo_.push_back(gatherNodeChildInfo2);
-    EXPECT_EQ(overlayManager->gatherNodeChildrenInfo_.size(), 2); //gatherNodeChildInfo size.
+    EXPECT_EQ(overlayManager->gatherNodeChildrenInfo_.size(), 2); // gatherNodeChildInfo size.
 
     /**
      * @tc.steps: step3. CreatePixelMap and Invoke CreatePreviewNode function.
@@ -1239,13 +1236,13 @@ HWTEST_F(DragEventTestNg, TestCreateGatherNode001, TestSize.Level1)
     /**
      * @tc.steps: step2. Create List Item Node.
      */
-    auto listItemNode1 = FrameNode::CreateFrameNode(V2::LIST_ITEM_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
+    auto listItemNode1 =
+        FrameNode::CreateFrameNode(V2::LIST_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
     ASSERT_NE(listItemNode1, nullptr);
-    auto listItemNode2 = FrameNode::CreateFrameNode(V2::LIST_ITEM_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
+    auto listItemNode2 =
+        FrameNode::CreateFrameNode(V2::LIST_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
     ASSERT_NE(listItemNode2, nullptr);
     auto itemPattern1 = listItemNode1->GetPattern<ListItemPattern>();
     ASSERT_NE(itemPattern1, nullptr);
@@ -1296,13 +1293,13 @@ HWTEST_F(DragEventTestNg, TestCreateGatherNode002, TestSize.Level1)
     /**
      * @tc.steps: step2. Create Grid Item Node.
      */
-    auto gridItemNode1 = FrameNode::CreateFrameNode(
-        V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
+    auto gridItemNode1 =
+        FrameNode::CreateFrameNode(V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
     ASSERT_NE(gridItemNode1, nullptr);
-    auto gridItemNode2 = FrameNode::CreateFrameNode(
-        V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
+    auto gridItemNode2 =
+        FrameNode::CreateFrameNode(V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
     ASSERT_NE(gridItemNode2, nullptr);
     auto itemPattern1 = gridItemNode1->GetPattern<GridItemPattern>();
     ASSERT_NE(itemPattern1, nullptr);
@@ -1379,7 +1376,7 @@ HWTEST_F(DragEventTestNg, TestResetNode001, TestSize.Level1)
      */
     auto renderContext = frameNode->GetRenderContext();
     ASSERT_NE(renderContext, nullptr);
-    renderContext->UpdateTransformScale({0.9f, 0.9f});
+    renderContext->UpdateTransformScale({ 0.9f, 0.9f });
     auto scale = renderContext->GetTransformScaleValue({ 1.0f, 1.0f });
     EXPECT_EQ(scale.x, 0.9f);
     EXPECT_EQ(scale.y, 0.9f);
@@ -1439,9 +1436,9 @@ HWTEST_F(DragEventTestNg, TestIsBelongToMultiItemNode001, TestSize.Level1)
     /**
      * @tc.steps: step1. Create ListItemNode.
      */
-    auto listItemNode = FrameNode::CreateFrameNode(
-        V2::LIST_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
+    auto listItemNode =
+        FrameNode::CreateFrameNode(V2::LIST_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
     ASSERT_NE(listItemNode, nullptr);
     auto itemPattern = listItemNode->GetPattern<ListItemPattern>();
     ASSERT_NE(itemPattern, nullptr);
@@ -1488,9 +1485,9 @@ HWTEST_F(DragEventTestNg, TestIsBelongToMultiItemNode002, TestSize.Level1)
     /**
      * @tc.steps: step1. Create GridItemNode.
      */
-    auto gridItemNode = FrameNode::CreateFrameNode(
-        V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
+    auto gridItemNode =
+        FrameNode::CreateFrameNode(V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
     ASSERT_NE(gridItemNode, nullptr);
     auto itemPattern = gridItemNode->GetPattern<GridItemPattern>();
     ASSERT_NE(itemPattern, nullptr);
@@ -1537,9 +1534,9 @@ HWTEST_F(DragEventTestNg, TestIsSelectedItemNode001, TestSize.Level1)
     /**
      * @tc.steps: step1. Create GridItemNode.
      */
-    auto gridItemNode = FrameNode::CreateFrameNode(
-        V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
+    auto gridItemNode =
+        FrameNode::CreateFrameNode(V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
     ASSERT_NE(gridItemNode, nullptr);
     auto itemPattern = gridItemNode->GetPattern<GridItemPattern>();
     ASSERT_NE(itemPattern, nullptr);
@@ -1580,9 +1577,9 @@ HWTEST_F(DragEventTestNg, TestIsSelectedItemNode002, TestSize.Level1)
     /**
      * @tc.steps: step1. Create ListItemNode.
      */
-    auto listItemNode = FrameNode::CreateFrameNode(
-        V2::LIST_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
+    auto listItemNode =
+        FrameNode::CreateFrameNode(V2::LIST_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
     ASSERT_NE(listItemNode, nullptr);
     auto itemPattern = listItemNode->GetPattern<ListItemPattern>();
     ASSERT_NE(itemPattern, nullptr);
@@ -1629,13 +1626,13 @@ HWTEST_F(DragEventTestNg, TestIsNeedGather001, TestSize.Level1)
     /**
      * @tc.steps: step2. Create List Item Node.
      */
-    auto listItemNode1 = FrameNode::CreateFrameNode(
-        V2::LIST_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
+    auto listItemNode1 =
+        FrameNode::CreateFrameNode(V2::LIST_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
     ASSERT_NE(listItemNode1, nullptr);
-    auto listItemNode2 = FrameNode::CreateFrameNode(
-        V2::LIST_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
+    auto listItemNode2 =
+        FrameNode::CreateFrameNode(V2::LIST_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
     ASSERT_NE(listItemNode2, nullptr);
     auto itemPattern1 = listItemNode1->GetPattern<ListItemPattern>();
     ASSERT_NE(itemPattern1, nullptr);
@@ -1769,7 +1766,7 @@ HWTEST_F(DragEventTestNg, TestApplyShadow, TestSize.Level1)
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<ShadowTheme>()));
-    
+
     dragPreviewOption.options.shadow = DragEventActuator::GetDefaultShadow();
     frameNode->SetDragPreviewOptions(dragPreviewOption);
     /**
@@ -1806,9 +1803,9 @@ HWTEST_F(DragEventTestNg, TestBrulStyleToEffection001, TestSize.Level1)
     /**
      * @tc.steps: step2. Invoke BrulStyleToEffection function.
      */
-    std::vector<float> vecGrayScale = {0.0f, 0.0f};
-    BlurStyleOption blurStyleInfo = {BlurStyle::NO_MATERIAL, ThemeColorMode::SYSTEM,
-     AdaptiveColor::DEFAULT, 1.0, {vecGrayScale}};
+    std::vector<float> vecGrayScale = { 0.0f, 0.0f };
+    BlurStyleOption blurStyleInfo = { BlurStyle::NO_MATERIAL, ThemeColorMode::SYSTEM, AdaptiveColor::DEFAULT, 1.0,
+        { vecGrayScale } };
     std::optional<BlurStyleOption> optBlurStyleInfo(blurStyleInfo);
     auto optEffectOption = dragEventActuator->BrulStyleToEffection(optBlurStyleInfo);
     auto pipeline = PipelineContext::GetCurrentContext();
@@ -1863,7 +1860,7 @@ HWTEST_F(DragEventTestNg, TestRadiusToSigma001, TestSize.Level1)
     float radius = -1.0f;
     auto sigMa = dragEventActuator->RadiusToSigma(radius);
     EXPECT_EQ(sigMa, 0.0f);
-     /**
+    /**
      * @tc.steps: step3. Invoke RadiusToSigma function.
      */
     float scaleHalf = 0.5f;
@@ -1928,9 +1925,9 @@ HWTEST_F(DragEventTestNg, GetSetPressedKeyCodesTest001, TestSize.Level1)
     GestureEventFunc actionUpdate = [](GestureEvent& info) {};
     GestureEventFunc actionEnd = [](GestureEvent& info) {};
     GestureEventNoParameter actionCancel = []() {};
-    auto dragEvent = AceType::MakeRefPtr<DragEvent>(std::move(actionStart), std::move(actionUpdate),
-        std::move(actionEnd), std::move(actionCancel));
-    dragEvent->SetPressedKeyCodes({KeyCode::KEY_DPAD_LEFT, KeyCode::KEY_DPAD_RIGHT});
+    auto dragEvent = AceType::MakeRefPtr<DragEvent>(
+        std::move(actionStart), std::move(actionUpdate), std::move(actionEnd), std::move(actionCancel));
+    dragEvent->SetPressedKeyCodes({ KeyCode::KEY_DPAD_LEFT, KeyCode::KEY_DPAD_RIGHT });
     auto pressedKeyCodes = dragEvent->GetPressedKeyCodes();
     EXPECT_EQ(pressedKeyCodes.size(), 2);
     EXPECT_EQ(pressedKeyCodes[1], KeyCode::KEY_DPAD_RIGHT);

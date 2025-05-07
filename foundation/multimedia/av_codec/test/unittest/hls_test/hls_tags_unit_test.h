@@ -17,11 +17,11 @@
 #define HLS_TAGS_UNIT_TEST_H
 
 #include "hls/hls_tags.h"
+#include "gtest/gtest.h"
 #include <list>
 #include <memory>
 #include <string>
 #include <vector>
-#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace Media {
@@ -29,25 +29,28 @@ namespace Plugins {
 namespace HttpPlugin {
 class AttributeUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 };
 const std::string G_TAG_NAME = "#EXT-X-VERSION";
 const std::string G_VALUE = "3";
 const std::string G_KEY = "METHOD";
 const std::string G_KEY_VALUE = "AES-128";
-std::shared_ptr<Attribute> attribute = std::make_shared<Attribute>(G_TAG_NAME, G_VALUE);
+std::shared_ptr<Attribute> attribute =
+    std::make_shared<Attribute>(G_TAG_NAME, G_VALUE);
 std::shared_ptr<Tag> tag = std::make_shared<Tag>(HlsTag::EXTXKEY);
-std::shared_ptr<SingleValueTag> singleValueTag = std::make_shared<SingleValueTag>(HlsTag::EXTXKEY, G_VALUE);
-std::shared_ptr<AttributesTag> attributeTag = std::make_shared<AttributesTag>(HlsTag::EXTXKEY, G_KEY_VALUE);
-}
-}
-}
-}
+std::shared_ptr<SingleValueTag> singleValueTag =
+    std::make_shared<SingleValueTag>(HlsTag::EXTXKEY, G_VALUE);
+std::shared_ptr<AttributesTag> attributeTag =
+    std::make_shared<AttributesTag>(HlsTag::EXTXKEY, G_KEY_VALUE);
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif // HLS_TAGS_UNIT_TEST_H

@@ -28,8 +28,8 @@ public:
     virtual ~NetDetectionCallbackProxy();
 
 public:
-    int32_t OnNetDetectionResultChanged(
-        NetDetectionResultCode detectionResult, const std::string &urlRedirect) override;
+    int32_t OnNetDetectionResultChanged(NetDetectionResultCode detectionResult,
+                                        const std::string &urlRedirect) override;
 
 private:
     bool WriteInterfaceToken(MessageParcel &data);

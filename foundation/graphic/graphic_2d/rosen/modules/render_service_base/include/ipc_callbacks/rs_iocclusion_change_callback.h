@@ -27,7 +27,7 @@ public:
     virtual ~RSIOcclusionChangeCallback() noexcept = default;
     virtual void OnOcclusionVisibleChanged(std::shared_ptr<RSOcclusionData> occlusionData) = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

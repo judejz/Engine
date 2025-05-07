@@ -90,7 +90,7 @@ void ScrollBarProxy::NotifyScrollableNode(
 {
     auto scrollBar = weakScrollBar.Upgrade();
     CHECK_NULL_VOID(scrollBar);
-    float barScrollableDistance  = scrollBar->GetScrollableDistance();
+    float barScrollableDistance = scrollBar->GetScrollableDistance();
 
     for (const auto& node : scrollableNodes_) {
         if (node.onPositionChanged == nullptr) {

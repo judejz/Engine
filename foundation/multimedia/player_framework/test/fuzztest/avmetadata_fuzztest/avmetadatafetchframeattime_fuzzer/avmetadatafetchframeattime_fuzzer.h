@@ -23,11 +23,11 @@ namespace OHOS {
 namespace Media {
 class AVMetadataFetchFrameAtTimeFuzzer : public TestMetadata {
 public:
-    AVMetadataFetchFrameAtTimeFuzzer();
-    ~AVMetadataFetchFrameAtTimeFuzzer();
-    bool FuzzAVMetadataFetchFrameAtTime(uint8_t *data, size_t size);
+  AVMetadataFetchFrameAtTimeFuzzer();
+  ~AVMetadataFetchFrameAtTimeFuzzer();
+  bool FuzzAVMetadataFetchFrameAtTime(uint8_t *data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzTestAVMetadataFetchFrameAtTime(uint8_t *data, size_t size);
-}
+} // namespace OHOS
 #endif

@@ -24,18 +24,18 @@ using namespace std;
 namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFile {
-static napi_value Export(napi_env env, napi_value exports)
-{
-    std::vector<unique_ptr<NExporter> > products;
-    products.emplace_back(make_unique<FileNExporter>(env, exports));
+static napi_value Export(napi_env env, napi_value exports) {
+  std::vector<unique_ptr<NExporter>> products;
+  products.emplace_back(make_unique<FileNExporter>(env, exports));
 
-    for (auto &&product : products) {
-        if (!product->Export()) {
-            HILOGE("INNER BUG. Failed to export class %{public}s for module file", product->GetClassName().c_str());
-            return nullptr;
-        }
+  for (auto &&product : products) {
+    if (!product->Export()) {
+      HILOGE("INNER BUG. Failed to export class %{public}s for module file",
+             product->GetClassName().c_str());
+      return nullptr;
     }
-    return exports;
+  }
+  return exports;
 }
 
 NAPI_MODULE(file, Export)

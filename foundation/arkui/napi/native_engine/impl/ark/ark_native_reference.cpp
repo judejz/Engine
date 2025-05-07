@@ -31,14 +31,8 @@ ArkNativeReference::ArkNativeReference(ArkNativeEngine* engine,
                                        void* hint,
                                        bool isAsyncCall,
                                        size_t nativeBindingSize)
-    : engine_(engine),
-      value_(engine->GetEcmaVm(), LocalValueFromJsValue(value)),
-      refCount_(initialRefcount),
-      deleteSelf_(deleteSelf),
-      isAsyncCall_(isAsyncCall),
-      napiCallback_(napiCallback),
-      data_(data),
-      hint_(hint),
+    : engine_(engine), value_(engine->GetEcmaVm(), LocalValueFromJsValue(value)), refCount_(initialRefcount),
+      deleteSelf_(deleteSelf), isAsyncCall_(isAsyncCall), napiCallback_(napiCallback), data_(data), hint_(hint),
       nativeBindingSize_(nativeBindingSize)
 {
     ArkNativeReferenceConstructor(initialRefcount, deleteSelf);
@@ -53,14 +47,8 @@ ArkNativeReference::ArkNativeReference(ArkNativeEngine* engine,
                                        void* hint,
                                        bool isAsyncCall,
                                        size_t nativeBindingSize)
-    : engine_(engine),
-      value_(engine->GetEcmaVm(), value),
-      refCount_(initialRefcount),
-      deleteSelf_(deleteSelf),
-      isAsyncCall_(isAsyncCall),
-      napiCallback_(napiCallback),
-      data_(data),
-      hint_(hint),
+    : engine_(engine), value_(engine->GetEcmaVm(), value), refCount_(initialRefcount), deleteSelf_(deleteSelf),
+      isAsyncCall_(isAsyncCall), napiCallback_(napiCallback), data_(data), hint_(hint),
       nativeBindingSize_(nativeBindingSize)
 {
     ArkNativeReferenceConstructor(initialRefcount, deleteSelf);

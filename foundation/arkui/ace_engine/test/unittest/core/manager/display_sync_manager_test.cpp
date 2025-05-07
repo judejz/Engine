@@ -14,10 +14,10 @@
  */
 
 #include "gtest/gtest.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 #include "core/components_ng/manager/display_sync/ui_display_sync.h"
 #include "core/components_ng/manager/display_sync/ui_display_sync_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -60,8 +60,8 @@ HWTEST_F(DisplaySyncManagerTestNg, DisplaySyncManagerTest001, TestSize.Level1)
      * @tc.steps: step2. Construct DisplaySync and set the callback function and expected frame rate.
      */
     RefPtr<UIDisplaySync> displaySync = AceType::MakeRefPtr<UIDisplaySync>();
-    displaySync->RegisterOnFrame([] () {});
-    displaySync->SetExpectedFrameRateRange({0, 120, 60});
+    displaySync->RegisterOnFrame([]() {});
+    displaySync->SetExpectedFrameRateRange({ 0, 120, 60 });
 
     /**
      * @tc.steps: step3. Add a DisplaySync to DisplaySyncManager for management.
@@ -121,16 +121,16 @@ HWTEST_F(DisplaySyncManagerTestNg, DisplaySyncManagerTest002, TestSize.Level1)
      * @tc.steps: step2. Construct three DisplaySync and set the callback function and expected frame rate.
      */
     RefPtr<UIDisplaySync> displaySync1 = AceType::MakeRefPtr<UIDisplaySync>();
-    displaySync1->RegisterOnFrame([] () {});
-    displaySync1->SetExpectedFrameRateRange({0, 120, 60});
+    displaySync1->RegisterOnFrame([]() {});
+    displaySync1->SetExpectedFrameRateRange({ 0, 120, 60 });
 
     RefPtr<UIDisplaySync> displaySync2 = AceType::MakeRefPtr<UIDisplaySync>();
-    displaySync2->RegisterOnFrame([] () {});
-    displaySync2->SetExpectedFrameRateRange({0, 120, 60});
+    displaySync2->RegisterOnFrame([]() {});
+    displaySync2->SetExpectedFrameRateRange({ 0, 120, 60 });
 
     RefPtr<UIDisplaySync> displaySync3 = AceType::MakeRefPtr<UIDisplaySync>();
-    displaySync3->RegisterOnFrame([] () {});
-    displaySync3->SetExpectedFrameRateRange({0, 120, 60});
+    displaySync3->RegisterOnFrame([]() {});
+    displaySync3->SetExpectedFrameRateRange({ 0, 120, 60 });
 
     /**
      * @tc.steps: step3. Add a DisplaySync to DisplaySyncManager for management.
@@ -170,7 +170,7 @@ HWTEST_F(DisplaySyncManagerTestNg, DisplaySyncManagerTest002, TestSize.Level1)
     bool isExisted4 = displaySyncManager->HasDisplaySync(displaySync2);
     EXPECT_FALSE(isExisted4);
 
-        /**
+    /**
      * @tc.steps: step7. Remove two DisplaySync from DisplaySyncManager.
      */
     displaySync1->DelFromPipelineOnContainer();
@@ -213,10 +213,8 @@ HWTEST_F(DisplaySyncManagerTestNg, DisplaySyncManagerTest003, TestSize.Level1)
     int32_t count = 0;
     int32_t countCopy = count;
     RefPtr<UIDisplaySync> displaySync = AceType::MakeRefPtr<UIDisplaySync>();
-    displaySync->RegisterOnFrame([&count] () {
-        count++;
-    });
-    displaySync->SetExpectedFrameRateRange({0, 120, 60});
+    displaySync->RegisterOnFrame([&count]() { count++; });
+    displaySync->SetExpectedFrameRateRange({ 0, 120, 60 });
 
     displaySync->AddToPipelineOnContainer();
 
@@ -387,11 +385,11 @@ HWTEST_F(DisplaySyncManagerTestNg, DisplaySyncManagerTest007, TestSize.Level1)
      */
     uint64_t nanoTimestamp = 0;
     RefPtr<UIDisplaySync> displaySync1 = AceType::MakeRefPtr<UIDisplaySync>();
-    displaySync1->SetExpectedFrameRateRange({0, 120, 30});
+    displaySync1->SetExpectedFrameRateRange({ 0, 120, 30 });
     displaySync1->AddToPipelineOnContainer();
 
     RefPtr<UIDisplaySync> displaySync2 = AceType::MakeRefPtr<UIDisplaySync>();
-    displaySync2->SetExpectedFrameRateRange({0, 120, 60});
+    displaySync2->SetExpectedFrameRateRange({ 0, 120, 60 });
     displaySync2->AddToPipelineOnContainer();
 
     /**
@@ -439,11 +437,11 @@ HWTEST_F(DisplaySyncManagerTestNg, DisplaySyncManagerTest008, TestSize.Level1)
      */
     uint64_t nanoTimestamp = 0;
     RefPtr<UIDisplaySync> displaySync1 = AceType::MakeRefPtr<UIDisplaySync>();
-    displaySync1->SetExpectedFrameRateRange({0, 10, 30});
+    displaySync1->SetExpectedFrameRateRange({ 0, 10, 30 });
     displaySync1->AddToPipelineOnContainer();
 
     RefPtr<UIDisplaySync> displaySync2 = AceType::MakeRefPtr<UIDisplaySync>();
-    displaySync2->SetExpectedFrameRateRange({0, 120, 60});
+    displaySync2->SetExpectedFrameRateRange({ 0, 120, 60 });
     displaySync2->AddToPipelineOnContainer();
 
     /**
@@ -570,11 +568,11 @@ HWTEST_F(DisplaySyncManagerTestNg, DisplaySyncManagerTest010, TestSize.Level1)
     int32_t matchedRate = displaySync->FindMatchedRefreshRate(120, 70);
     EXPECT_EQ(60, matchedRate);
 
-    displaySync->SetExpectedFrameRateRange({0, 120, 60});
+    displaySync->SetExpectedFrameRateRange({ 0, 120, 60 });
     int32_t matchedRate1 = displaySync->SearchMatchedRate(90);
     EXPECT_EQ(90, matchedRate1);
 
-    displaySync->SetExpectedFrameRateRange({30, 60, 60});
+    displaySync->SetExpectedFrameRateRange({ 30, 60, 60 });
     int32_t matchedRate2 = displaySync->SearchMatchedRate(90);
     EXPECT_EQ(45, matchedRate2);
 
@@ -624,7 +622,7 @@ HWTEST_F(DisplaySyncManagerTestNg, DisplaySyncManagerTest011, TestSize.Level1)
     animatorExpectedRate = displaySync->GetAnimatorExpectedRate();
     EXPECT_EQ(0, animatorExpectedRate);
 
-    displaySync->SetExpectedFrameRateRange({0, 120, 60});
+    displaySync->SetExpectedFrameRateRange({ 0, 120, 60 });
     mgrAnimatorRate = displaySyncManager->GetAnimatorRate();
     EXPECT_EQ(60, mgrAnimatorRate);
     EXPECT_FALSE(displaySyncManager->IsAnimatorStopped());

@@ -16,7 +16,6 @@
 #include "animation_module.h"
 
 #include <cerrno>
-
 #include <gslogger.h>
 #include <scoped_bytrace.h>
 #include <securec.h>
@@ -48,8 +47,7 @@ GSError AnimationModule::StartRotationAnimation(int32_t did, int32_t degree)
 {
     if (isAnimationRunning == false) {
         struct Animation animation {
-            .degree = degree,
-            .retval = new Promise<GSError>(),
+            .degree = degree, .retval = new Promise<GSError>(),
         };
         handler->PostTask(std::bind(&AnimationModule::StartAnimation, this, std::ref(animation)));
         return animation.retval->Await();
@@ -57,7 +55,7 @@ GSError AnimationModule::StartRotationAnimation(int32_t did, int32_t degree)
     return GSERROR_ANIMATION_RUNNING;
 }
 
-void AnimationModule::OnScreenShot(const struct WMImageInfo &info)
+void AnimationModule::OnScreenShot(const struct WMImageInfo& info)
 {
     int32_t length = info.size;
     struct AnimationScreenshotInfo ainfo = {
@@ -82,7 +80,7 @@ void AnimationModule::OnScreenShot(const struct WMImageInfo &info)
     screenshotPromise->Resolve(ainfo);
 }
 
-void AnimationModule::StartAnimation(struct Animation &animation)
+void AnimationModule::StartAnimation(struct Animation& animation)
 {
     if (isAnimationRunning) {
         animation.retval->Resolve(GSERROR_ANIMATION_RUNNING);
@@ -116,8 +114,9 @@ void AnimationModule::StartAnimation(struct Animation &animation)
 
     ranimation = std::make_unique<RotationAnimation>();
     constexpr int32_t rotationAnimationDuration = 500;
-    auto now = std::chrono::duration_cast<std::chrono::milliseconds>(
-        std::chrono::steady_clock::now().time_since_epoch()).count();
+    auto now =
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch())
+            .count();
     struct RotationAnimationParam param = {
         .data = asinfo.ptr,
         .width = window->GetWidth(),
@@ -138,7 +137,7 @@ void AnimationModule::StartAnimation(struct Animation &animation)
     animation.retval->Resolve(static_cast<enum GSError>(vhelper->RequestFrameCallback(cb)));
 }
 
-void AnimationModule::AnimationSync(int64_t time, void *data)
+void AnimationModule::AnimationSync(int64_t time, void* data)
 {
     ScopedBytrace trace(__func__);
     if (ranimation->Draw()) {

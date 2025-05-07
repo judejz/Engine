@@ -14,93 +14,87 @@
  */
 #define LOG_TAG "SystemApi"
 #include "system_api.h"
-#include <regex>
-#include <sys/stat.h>
-#include <unistd.h>
 #include "log_print.h"
 #include "security_label.h"
 #include "store_util.h"
+#include <regex>
+#include <sys/stat.h>
+#include <unistd.h>
 namespace OHOS::DistributedKv {
 using Label = DistributedDB::SecurityLabel;
 using Flag = DistributedDB::SecurityFlag;
 using SecurityLabel = OHOS::FileManagement::ModuleSecurityLabel::SecurityLabel;
-SystemApi::SystemApi()
-{
+SystemApi::SystemApi() {}
+
+SystemApi::~SystemApi() {}
+
+SystemApi::DBStatus
+SystemApi::RegOnAccessControlledEvent(const AccessEventHanle &callback) {
+  return DBStatus::NOT_SUPPORT;
 }
 
-SystemApi::~SystemApi()
-{
-}
+bool SystemApi::IsAccessControlled() const { return false; }
 
-SystemApi::DBStatus SystemApi::RegOnAccessControlledEvent(const AccessEventHanle &callback)
-{
+SystemApi::DBStatus SystemApi::SetSecurityOption(const std::string &filePath,
+                                                 const DBOption &option) {
+  if (filePath.empty() || option.securityLabel < Label::NOT_SET ||
+      option.securityLabel > Label::S4) {
+    return DBStatus::INVALID_ARGS;
+  }
+
+  struct stat curStat;
+  stat(filePath.c_str(), &curStat);
+  if (S_ISDIR(curStat.st_mode)) {
     return DBStatus::NOT_SUPPORT;
-}
+  }
 
-bool SystemApi::IsAccessControlled() const
-{
-    return false;
-}
+  if (access(filePath.c_str(), F_OK) != 0) {
+    return DBStatus::INVALID_ARGS;
+  }
 
-SystemApi::DBStatus SystemApi::SetSecurityOption(const std::string &filePath, const DBOption &option)
-{
-    if (filePath.empty() || option.securityLabel < Label::NOT_SET || option.securityLabel > Label::S4) {
-        return DBStatus::INVALID_ARGS;
-    }
-
-    struct stat curStat;
-    stat(filePath.c_str(), &curStat);
-    if (S_ISDIR(curStat.st_mode)) {
-        return DBStatus::NOT_SUPPORT;
-    }
-
-    if (access(filePath.c_str(), F_OK) != 0) {
-        return DBStatus::INVALID_ARGS;
-    }
-
-    if (option.securityLabel == Label::NOT_SET) {
-        return DBStatus::OK;
-    }
-
-    auto secLevel = std::string("s") + std::to_string(option.securityLabel - 1);
-    bool result = SecurityLabel::SetSecurityLabel(filePath, secLevel);
-    if (!result) {
-        ZLOGE("set label failed! level:%{public}s, file:%{public}s", secLevel.c_str(),
-            StoreUtil::Anonymous(filePath).c_str());
-        return DBStatus::DB_ERROR;
-    }
-
+  if (option.securityLabel == Label::NOT_SET) {
     return DBStatus::OK;
+  }
+
+  auto secLevel = std::string("s") + std::to_string(option.securityLabel - 1);
+  bool result = SecurityLabel::SetSecurityLabel(filePath, secLevel);
+  if (!result) {
+    ZLOGE("set label failed! level:%{public}s, file:%{public}s",
+          secLevel.c_str(), StoreUtil::Anonymous(filePath).c_str());
+    return DBStatus::DB_ERROR;
+  }
+
+  return DBStatus::OK;
 }
 
-SystemApi::DBStatus SystemApi::GetSecurityOption(const std::string &filePath, DBOption &option) const
-{
-    if (filePath.empty()) {
-        return DBStatus::INVALID_ARGS;
-    }
+SystemApi::DBStatus SystemApi::GetSecurityOption(const std::string &filePath,
+                                                 DBOption &option) const {
+  if (filePath.empty()) {
+    return DBStatus::INVALID_ARGS;
+  }
 
-    struct stat curStat;
-    stat(filePath.c_str(), &curStat);
-    if (S_ISDIR(curStat.st_mode)) {
-        return DBStatus::NOT_SUPPORT;
-    }
+  struct stat curStat;
+  stat(filePath.c_str(), &curStat);
+  if (S_ISDIR(curStat.st_mode)) {
+    return DBStatus::NOT_SUPPORT;
+  }
 
-    if (access(filePath.c_str(), F_OK) != 0) {
-        option = {Label::NOT_SET, Flag::ECE};
-        return DBStatus::OK;
-    }
-
-    std::string value = SecurityLabel::GetSecurityLabel(filePath);
-    if (!std::regex_match(value, std::regex("s([01234])"))) {
-        option = {Label::NOT_SET, Flag::ECE};
-        return DBStatus::OK;
-    }
-    option = { (value[1] - '0') + 1, value[1] == '3' ? Flag::SECE : Flag::ECE};
+  if (access(filePath.c_str(), F_OK) != 0) {
+    option = {Label::NOT_SET, Flag::ECE};
     return DBStatus::OK;
+  }
+
+  std::string value = SecurityLabel::GetSecurityLabel(filePath);
+  if (!std::regex_match(value, std::regex("s([01234])"))) {
+    option = {Label::NOT_SET, Flag::ECE};
+    return DBStatus::OK;
+  }
+  option = {(value[1] - '0') + 1, value[1] == '3' ? Flag::SECE : Flag::ECE};
+  return DBStatus::OK;
 }
 
-bool SystemApi::CheckDeviceSecurityAbility(const std::string &devId, const DBOption &option) const
-{
-    return false;
+bool SystemApi::CheckDeviceSecurityAbility(const std::string &devId,
+                                           const DBOption &option) const {
+  return false;
 }
 } // namespace OHOS::DistributedKv

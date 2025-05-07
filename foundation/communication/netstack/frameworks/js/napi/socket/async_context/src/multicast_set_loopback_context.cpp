@@ -22,103 +22,99 @@
 #include "socket_constant.h"
 
 namespace OHOS::NetStack::Socket {
-MulticastSetLoopbackContext::MulticastSetLoopbackContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager)
-{
+MulticastSetLoopbackContext::MulticastSetLoopbackContext(napi_env env,
+                                                         EventManager *manager)
+    : BaseContext(env, manager) {}
+
+void MulticastSetLoopbackContext::ParseParams(napi_value *params,
+                                              size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
+
+  isLoopback_ = NapiUtils::GetBooleanFromValue(GetEnv(), params[0]);
+
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[1]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-void MulticastSetLoopbackContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
+bool MulticastSetLoopbackContext::CheckParamsType(napi_value *params,
+                                                  size_t paramsCount) {
+  if (paramsCount == PARAM_JUST_OPTIONS) {
+    if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_boolean) {
+      NETSTACK_LOGE("first param is not loopback");
+      SetNeedThrowException(true);
+      SetError(PARSE_ERROR_CODE, PARSE_ERROR_MSG);
+      return false;
     }
-
-    isLoopback_ = NapiUtils::GetBooleanFromValue(GetEnv(), params[0]);
-
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[1]) == napi_ok);
-        return;
+  } else if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_boolean) {
+      NETSTACK_LOGE("first param is not loopback");
+      SetNeedThrowException(true);
+      SetError(PARSE_ERROR_CODE, PARSE_ERROR_MSG);
+      return false;
     }
-    SetParseOK(true);
-}
-
-bool MulticastSetLoopbackContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_JUST_OPTIONS) {
-        if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_boolean) {
-            NETSTACK_LOGE("first param is not loopback");
-            SetNeedThrowException(true);
-            SetError(PARSE_ERROR_CODE, PARSE_ERROR_MSG);
-            return false;
-        }
-    } else if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_boolean) {
-            NETSTACK_LOGE("first param is not loopback");
-            SetNeedThrowException(true);
-            SetError(PARSE_ERROR_CODE, PARSE_ERROR_MSG);
-            return false;
-        }
-        if (NapiUtils::GetValueType(GetEnv(), params[1]) != napi_function) {
-            NETSTACK_LOGE("second param is not function");
-            return false;
-        }
-    } else {
-        NETSTACK_LOGE("invalid param count");
-        return false;
+    if (NapiUtils::GetValueType(GetEnv(), params[1]) != napi_function) {
+      NETSTACK_LOGE("second param is not function");
+      return false;
     }
-    return true;
+  } else {
+    NETSTACK_LOGE("invalid param count");
+    return false;
+  }
+  return true;
 }
 
-void MulticastSetLoopbackContext::SetLoopbackMode(bool mode)
-{
-    isLoopback_ = mode;
+void MulticastSetLoopbackContext::SetLoopbackMode(bool mode) {
+  isLoopback_ = mode;
 }
 
-bool MulticastSetLoopbackContext::GetLoopbackMode() const
-{
-    return isLoopback_;
+bool MulticastSetLoopbackContext::GetLoopbackMode() const {
+  return isLoopback_;
 }
 
-int MulticastSetLoopbackContext::GetSocketFd() const
-{
-    return manager_->GetData() ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) : -1;
+int MulticastSetLoopbackContext::GetSocketFd() const {
+  return manager_->GetData()
+             ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData()))
+             : -1;
 }
 
-int32_t MulticastSetLoopbackContext::GetErrorCode() const
-{
-    auto err = BaseContext::GetErrorCode();
-    if (err == PARSE_ERROR_CODE) {
-        return PARSE_ERROR_CODE;
-    }
+int32_t MulticastSetLoopbackContext::GetErrorCode() const {
+  auto err = BaseContext::GetErrorCode();
+  if (err == PARSE_ERROR_CODE) {
+    return PARSE_ERROR_CODE;
+  }
 
-    if (BaseContext::IsPermissionDenied()) {
-        return PERMISSION_DENIED_CODE;
-    }
+  if (BaseContext::IsPermissionDenied()) {
+    return PERMISSION_DENIED_CODE;
+  }
 
 #if defined(IOS_PLATFORM)
-    err = ErrCodePlatformAdapter::GetOHOSErrCode(err);
+  err = ErrCodePlatformAdapter::GetOHOSErrCode(err);
 #endif
-    return err + SOCKET_ERROR_CODE_BASE;
+  return err + SOCKET_ERROR_CODE_BASE;
 }
 
-std::string MulticastSetLoopbackContext::GetErrorMessage() const
-{
-    if (BaseContext::IsPermissionDenied()) {
-        return PERMISSION_DENIED_MSG;
-    }
+std::string MulticastSetLoopbackContext::GetErrorMessage() const {
+  if (BaseContext::IsPermissionDenied()) {
+    return PERMISSION_DENIED_MSG;
+  }
 
-    auto errCode = BaseContext::GetErrorCode();
-    if (errCode == PARSE_ERROR_CODE) {
-        return PARSE_ERROR_MSG;
-    }
+  auto errCode = BaseContext::GetErrorCode();
+  if (errCode == PARSE_ERROR_CODE) {
+    return PARSE_ERROR_MSG;
+  }
 #if defined(IOS_PLATFORM)
-    std::string errMessage;
-    ErrCodePlatformAdapter::GetOHOSErrMessage(errCode, errMessage);
-    return errMessage;
+  std::string errMessage;
+  ErrCodePlatformAdapter::GetOHOSErrMessage(errCode, errMessage);
+  return errMessage;
 #else
-    char err[MAX_ERR_NUM] = {0};
-    (void)strerror_r(errCode, err, MAX_ERR_NUM);
-    return err;
+  char err[MAX_ERR_NUM] = {0};
+  (void)strerror_r(errCode, err, MAX_ERR_NUM);
+  return err;
 #endif
 }
 } // namespace OHOS::NetStack::Socket

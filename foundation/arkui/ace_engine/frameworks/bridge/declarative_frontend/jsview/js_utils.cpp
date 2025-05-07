@@ -16,6 +16,7 @@
 #include "bridge/declarative_frontend/jsview/js_utils.h"
 
 #include "scope_manager/native_scope_manager.h"
+
 #include "base/image/drawing_lattice.h"
 
 #if !defined(PREVIEW)
@@ -129,8 +130,8 @@ RefPtr<PixelMap> CreatePixelMapFromNapiValue(const JSRef<JSVal>& obj, NativeEngi
     return PixelMap::CreatePixelMap(pixmapPtrAddr);
 }
 
-bool GetPixelMapListFromAnimatedDrawable(JSRef<JSVal> obj, std::vector<RefPtr<PixelMap>>& pixelMaps,
-    int32_t& duration, int32_t& iterations)
+bool GetPixelMapListFromAnimatedDrawable(
+    JSRef<JSVal> obj, std::vector<RefPtr<PixelMap>>& pixelMaps, int32_t& duration, int32_t& iterations)
 {
     return PixelMap::GetPxielMapListFromAnimatedDrawable(UnwrapNapiValue(obj), pixelMaps, duration, iterations);
 }

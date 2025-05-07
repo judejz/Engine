@@ -482,8 +482,7 @@ void SliderModelNG::ResetBlockColor(FrameNode* frameNode)
 
 void SliderModelNG::ResetBlockImage(FrameNode* frameNode)
 {
-    ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(
-        SliderPaintProperty, BlockImage, PROPERTY_UPDATE_RENDER, frameNode);
+    ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, BlockImage, PROPERTY_UPDATE_RENDER, frameNode);
     ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(
         SliderPaintProperty, BlockImageBundleName, PROPERTY_UPDATE_RENDER, frameNode);
     ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(
@@ -576,8 +575,7 @@ void SliderModelNG::SetValidSlideRange(FrameNode* frameNode, float from, float t
         GreatNotEqual(step, 0.0f)) {
         auto toValueCorrection = NearEqual(toValue - step * std::floor(toValue / step), 0) ? 0 : 1;
         fromValue = LessOrEqual(fromValue, minValue) ? minValue : std::floor(fromValue / step) * step;
-        toValue = GreatOrEqual(toValue, maxValue) ?
-                  maxValue : (std::floor(toValue / step) + toValueCorrection) * step;
+        toValue = GreatOrEqual(toValue, maxValue) ? maxValue : (std::floor(toValue / step) + toValueCorrection) * step;
         auto sliderValue = std::clamp(paintProperty->GetValueValue(fromValue), fromValue, toValue);
         RefPtr<SliderModel::SliderValidRange> rangeValue =
             AceType::MakeRefPtr<SliderModel::SliderValidRange>(fromValue, toValue);
@@ -599,8 +597,7 @@ Color SliderModelNG::GetBlockColor(FrameNode* frameNode)
 Gradient SliderModelNG::GetTrackBackgroundColor(FrameNode* frameNode)
 {
     Gradient value;
-    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
-        SliderPaintProperty, TrackBackgroundColor, value, frameNode,
+    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(SliderPaintProperty, TrackBackgroundColor, value, frameNode,
         SliderModelNG::CreateSolidGradient(Color(TRACK_COLOR)));
     return value;
 }
@@ -616,8 +613,7 @@ Color SliderModelNG::GetSelectColor(FrameNode* frameNode)
 bool SliderModelNG::GetShowSteps(FrameNode* frameNode)
 {
     bool value = false;
-    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
-        SliderPaintProperty, ShowSteps, value, frameNode, false);
+    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(SliderPaintProperty, ShowSteps, value, frameNode, false);
     return value;
 }
 
@@ -632,23 +628,20 @@ SliderModel::BlockStyleType SliderModelNG::GetBlockType(FrameNode* frameNode)
 float SliderModelNG::GetSliderValue(FrameNode* frameNode)
 {
     float value = DEFAULT_MIN_VALUE;
-    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
-        SliderPaintProperty, Value, value, frameNode, DEFAULT_MIN_VALUE);
+    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(SliderPaintProperty, Value, value, frameNode, DEFAULT_MIN_VALUE);
     return value;
 }
 
 float SliderModelNG::GetMinLabel(FrameNode* frameNode)
 {
     float value = DEFAULT_MIN_VALUE;
-    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
-        SliderPaintProperty, Min, value, frameNode, DEFAULT_MIN_VALUE);
+    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(SliderPaintProperty, Min, value, frameNode, DEFAULT_MIN_VALUE);
     return value;
 }
 float SliderModelNG::GetMaxLabel(FrameNode* frameNode)
 {
     float value = DEFAULT_MAX_VALUE;
-    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
-        SliderPaintProperty, Max, value, frameNode, DEFAULT_MAX_VALUE);
+    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(SliderPaintProperty, Max, value, frameNode, DEFAULT_MAX_VALUE);
     return value;
 }
 
@@ -669,23 +662,20 @@ OHOS::Ace::Axis SliderModelNG::GetDirection(FrameNode* frameNode)
 bool SliderModelNG::GetReverse(FrameNode* frameNode)
 {
     bool value = false;
-    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
-        SliderPaintProperty, Reverse, value, frameNode, false);
+    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(SliderPaintProperty, Reverse, value, frameNode, false);
     return value;
 }
 float SliderModelNG::GetStep(FrameNode* frameNode)
 {
     float value = DEFAULT_STEP;
-    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
-        SliderPaintProperty, Step, value, frameNode, DEFAULT_STEP);
+    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(SliderPaintProperty, Step, value, frameNode, DEFAULT_STEP);
     return value;
 }
 
 std::string SliderModelNG::GetBlockImageValue(FrameNode* frameNode)
 {
     std::string value = "";
-    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
-        SliderPaintProperty, BlockImage, value, frameNode, value);
+    ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(SliderPaintProperty, BlockImage, value, frameNode, value);
     return value;
 }
 

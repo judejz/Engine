@@ -18,6 +18,7 @@
 
 #include <unordered_map>
 
+#include "form_skeleton_params.h"
 #include "transaction/rs_interfaces.h"
 
 #include "core/common/ace_application_info.h"
@@ -27,7 +28,6 @@
 #include "core/components_ng/pattern/form/form_event_hub.h"
 #include "core/components_ng/pattern/form/form_layout_property.h"
 #include "core/components_ng/pattern/pattern.h"
-#include "form_skeleton_params.h"
 
 namespace OHOS {
 namespace MMI {
@@ -42,27 +42,27 @@ namespace NG {
 enum class FormChildNodeType : int32_t {
     /**
      * Arkts card node type
-    */
+     */
     FORM_SURFACE_NODE,
 
     /**
      * static form image node type
-    */
+     */
     FORM_STATIC_IMAGE_NODE,
 
     /**
      * form skeleton node type
-    */
+     */
     FORM_SKELETON_NODE,
 
     /**
      * forbidden form root node
-    */
+     */
     FORM_FORBIDDEN_ROOT_NODE,
 
     /**
      * forbidden form text node
-    */
+     */
     FORM_FORBIDDEN_TEXT_NODE,
 };
 
@@ -93,8 +93,8 @@ public:
 
     const RefPtr<SubContainer>& GetSubContainer() const;
 
-    void DispatchPointerEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-        SerializedGesture& serializedGesture);
+    void DispatchPointerEvent(
+        const std::shared_ptr<MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture);
 
     void OnSnapshot(std::shared_ptr<Media::PixelMap> pixelMap);
 
@@ -116,7 +116,7 @@ public:
         formLinkInfos_ = infos;
     }
 
-    void GetRectRelativeToWindow(int32_t &top, int32_t &left);
+    void GetRectRelativeToWindow(int32_t& top, int32_t& left);
 
     bool IsJsCard() const
     {
@@ -138,7 +138,7 @@ public:
 
     void OnLanguageConfigurationUpdate() override;
 
-    void GetTimeLimitResource(std::string &content);
+    void GetTimeLimitResource(std::string& content);
 
     void UnregisterAccessibility();
 
@@ -185,7 +185,7 @@ private:
     void HandleStaticFormEvent(const PointF& touchPoint);
     void ProcDeleteImageNode(const AAFwk::Want& want);
     void AttachRSNode(const std::shared_ptr<Rosen::RSSurfaceNode>& node, const AAFwk::Want& want);
-    void AttachJsRSNode(const std::shared_ptr<Rosen::RSNode> &jsNode);
+    void AttachJsRSNode(const std::shared_ptr<Rosen::RSNode>& jsNode);
     void HandleEnableForm(const bool enable);
 
     void InitClickEvent();
@@ -193,7 +193,7 @@ private:
     void HandleTouchUpEvent(const TouchEventInfo& event);
 
     void LoadFormSkeleton(bool isRefresh = false);
-    bool ShouldLoadFormSkeleton(bool isTransparencyEnabled, const RequestFormInfo &info);
+    bool ShouldLoadFormSkeleton(bool isTransparencyEnabled, const RequestFormInfo& info);
     void LoadDisableFormStyle(const RequestFormInfo& info, bool isRefresh = false);
     void RemoveDisableFormStyle(const RequestFormInfo& info);
     void RemoveFormChildNode(FormChildNodeType formChildNodeType);
@@ -202,15 +202,15 @@ private:
     RefPtr<FrameNode> CreateTimeLimitNode();
     RefPtr<FrameNode> CreateRectNode(const RefPtr<FrameNode>& parent, const CalcSize& idealSize,
         const MarginProperty& margin, uint32_t fillColor, double opacity);
-    void CreateSkeletonView(const RefPtr<FrameNode>& parent, const std::shared_ptr<FormSkeletonParams>& params,
-        int32_t dimensionHeight);
+    void CreateSkeletonView(
+        const RefPtr<FrameNode>& parent, const std::shared_ptr<FormSkeletonParams>& params, int32_t dimensionHeight);
     void AddFormChildNode(FormChildNodeType formChildNodeType, const RefPtr<FrameNode> child);
     RefPtr<FrameNode> GetFormChildNode(FormChildNodeType formChildNodeType) const;
     double GetTimeLimitFontSize();
-    bool IsMaskEnableForm(const RequestFormInfo &info);
+    bool IsMaskEnableForm(const RequestFormInfo& info);
     void UpdateChildNodeOpacity(FormChildNodeType formChildNodeType, double opacity);
     void SnapshotSurfaceNode();
-    bool CheckFormBundleForbidden(const std::string &bundleName);
+    bool CheckFormBundleForbidden(const std::string& bundleName);
     void DelayResetManuallyClickFlag();
     void RemoveDelayResetManuallyClickFlagTask();
     // used by ArkTS Card, for RSSurfaceNode from FRS,

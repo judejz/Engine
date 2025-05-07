@@ -21,20 +21,24 @@
 
 namespace OHOS {
 namespace Media {
-class ScreenCaptureControllerClient : public IScreenCaptureController, public NoCopyable {
+class ScreenCaptureControllerClient : public IScreenCaptureController,
+                                      public NoCopyable {
 public:
-    static std::shared_ptr<ScreenCaptureControllerClient>
-        Create(const sptr<IStandardScreenCaptureController> &ipcProxy);
-    explicit ScreenCaptureControllerClient(const sptr<IStandardScreenCaptureController> &ipcProxy);
-    ~ScreenCaptureControllerClient();
+  static std::shared_ptr<ScreenCaptureControllerClient>
+  Create(const sptr<IStandardScreenCaptureController> &ipcProxy);
+  explicit ScreenCaptureControllerClient(
+      const sptr<IStandardScreenCaptureController> &ipcProxy);
+  ~ScreenCaptureControllerClient();
 
-    // ScreenCaptureControllerClient
-    void MediaServerDied();
-    int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice) override;
+  // ScreenCaptureControllerClient
+  void MediaServerDied();
+  int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId,
+                                          std::string choice) override;
 
 private:
-    sptr<IStandardScreenCaptureController> screenCaptureControllerProxy_ = nullptr;
-    std::mutex mutex_;
+  sptr<IStandardScreenCaptureController> screenCaptureControllerProxy_ =
+      nullptr;
+  std::mutex mutex_;
 };
 } // namespace Media
 } // namespace OHOS

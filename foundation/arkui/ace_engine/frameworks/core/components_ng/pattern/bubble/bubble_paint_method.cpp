@@ -22,6 +22,7 @@
 #include "base/geometry/rect.h"
 #include "base/geometry/rrect.h"
 #include "base/utils/utils.h"
+#include "core/common/container.h"
 #include "core/components/common/properties/alignment.h"
 #include "core/components/common/properties/border.h"
 #include "core/components/common/properties/color.h"
@@ -37,7 +38,6 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "core/common/container.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -473,15 +473,14 @@ void BubblePaintMethod::BuildTopLinePath(RSPath& path, float arrowOffset, float 
         case Placement::BOTTOM:
         case Placement::BOTTOM_LEFT:
         case Placement::BOTTOM_RIGHT:
-            path.LineTo(arrowTopOffset - BEZIER_WIDTH_HALF.ConvertToPx() + borderOffset,
-                childOffsetY + borderOffset);
+            path.LineTo(arrowTopOffset - BEZIER_WIDTH_HALF.ConvertToPx() + borderOffset, childOffsetY + borderOffset);
             path.QuadTo(arrowTopOffset - BEZIER_HORIZON_OFFSET_THIRD.ConvertToPx(),
                 arrowPositionY + BEZIER_VERTICAL_OFFSET_THIRD.ConvertToPx() + borderOffset,
                 arrowTopOffset - BEZIER_HORIZON_OFFSET_SECOND.ConvertToPx(),
                 arrowPositionY + BEZIER_VERTICAL_OFFSET_SECOND.ConvertToPx() + borderOffset);
             path.QuadTo(arrowTopOffset - BEZIER_HORIZON_OFFSET_FIRST.ConvertToPx(),
-                arrowPositionY - BEZIER_VERTICAL_OFFSET_FIRST.ConvertToPx() + borderOffset,
-                arrowTopOffset, arrowPositionY + borderOffset);
+                arrowPositionY - BEZIER_VERTICAL_OFFSET_FIRST.ConvertToPx() + borderOffset, arrowTopOffset,
+                arrowPositionY + borderOffset);
             path.QuadTo(arrowTopOffset + BEZIER_HORIZON_OFFSET_FIRST.ConvertToPx(),
                 arrowPositionY - BEZIER_VERTICAL_OFFSET_FIRST.ConvertToPx() + borderOffset,
                 arrowTopOffset + BEZIER_HORIZON_OFFSET_SECOND.ConvertToPx(),
@@ -512,15 +511,14 @@ void BubblePaintMethod::BuildTopDoubleBorderPath(RSPath& path, float radius)
         case Placement::BOTTOM_LEFT:
         case Placement::BOTTOM_RIGHT:
             borderOffset = GetBorderOffset();
-            path.LineTo(arrowTopOffset + arrowOffsetsFromClip_[P1INDEX][0] + borderOffset / HALF,
-                childOffsetY + borderOffset);
+            path.LineTo(
+                arrowTopOffset + arrowOffsetsFromClip_[P1INDEX][0] + borderOffset / HALF, childOffsetY + borderOffset);
             path.LineTo(arrowTopOffset + arrowOffsetsFromClip_[P2INDEX][0] + borderOffset,
                 childOffsetY + arrowOffsetsFromClip_[P2INDEX][1] - BUBBLE_ARROW_HEIGHT.ConvertToPx());
-            path.ArcTo(ARROW_RADIUS.ConvertToPx(), ARROW_RADIUS.ConvertToPx(), 0.0f,
-                RSPathDirection::CW_DIRECTION, arrowTopOffset + arrowOffsetsFromClip_[P3INDEX][0],
+            path.ArcTo(ARROW_RADIUS.ConvertToPx(), ARROW_RADIUS.ConvertToPx(), 0.0f, RSPathDirection::CW_DIRECTION,
+                arrowTopOffset + arrowOffsetsFromClip_[P3INDEX][0],
                 childOffsetY + arrowOffsetsFromClip_[P3INDEX][1] - BUBBLE_ARROW_HEIGHT.ConvertToPx() + borderOffset);
-            path.LineTo(arrowTopOffset + arrowOffsetsFromClip_[P4INDEX][0],
-                childOffsetY + borderOffset);
+            path.LineTo(arrowTopOffset + arrowOffsetsFromClip_[P4INDEX][0], childOffsetY + borderOffset);
             break;
         default:
             break;
@@ -534,8 +532,8 @@ void BubblePaintMethod::BuildCornerPath(RSPath& path, const Placement& placement
     float childOffsetY = childOffset_.GetY();
     switch (placement) {
         case Placement::TOP_LEFT:
-            path.ArcTo(radius, radius, 0.0f, RSPathDirection::CW_DIRECTION,
-                childOffset_.GetX() + radius, childOffsetY + borderOffset);
+            path.ArcTo(radius, radius, 0.0f, RSPathDirection::CW_DIRECTION, childOffset_.GetX() + radius,
+                childOffsetY + borderOffset);
             break;
         case Placement::TOP_RIGHT:
             path.ArcTo(radius, radius, 0.0f, RSPathDirection::CW_DIRECTION,
@@ -543,12 +541,10 @@ void BubblePaintMethod::BuildCornerPath(RSPath& path, const Placement& placement
             break;
         case Placement::BOTTOM_RIGHT:
             path.ArcTo(radius, radius, 0.0f, RSPathDirection::CW_DIRECTION,
-                childOffset_.GetX() + childSize_.Width() - radius,
-                childOffsetY + childSize_.Height() - borderOffset);
+                childOffset_.GetX() + childSize_.Width() - radius, childOffsetY + childSize_.Height() - borderOffset);
             break;
         case Placement::BOTTOM_LEFT:
-            path.ArcTo(radius, radius, 0.0f, RSPathDirection::CW_DIRECTION,
-                childOffset_.GetX() + borderOffset,
+            path.ArcTo(radius, radius, 0.0f, RSPathDirection::CW_DIRECTION, childOffset_.GetX() + borderOffset,
                 childOffsetY + childSize_.Height() - radius - borderOffset);
             break;
         default:
@@ -601,24 +597,24 @@ void BubblePaintMethod::BuildRightDoubleBorderPath(RSPath& path, float radius)
         case Placement::LEFT_BOTTOM:
             path.LineTo(childOffset_.GetX() + childSize_.Width() - borderOffset,
                 arrowRightOffset + arrowOffsetsFromClip_[P1INDEX][1] + borderOffset / HALF);
-            path.LineTo(childOffset_.GetX() + arrowOffsetsFromClip_[P2INDEX][0] - BUBBLE_ARROW_HEIGHT.ConvertToPx()
-                - borderOffset, arrowRightOffset + arrowOffsetsFromClip_[P2INDEX][1]);
-            path.ArcTo(ARROW_RADIUS.ConvertToPx(), ARROW_RADIUS.ConvertToPx(), 0.0f,
-                RSPathDirection::CW_DIRECTION, childOffset_.GetX() + arrowOffsetsFromClip_[P3INDEX][0]
-                - BUBBLE_ARROW_HEIGHT.ConvertToPx() - borderOffset,
+            path.LineTo(childOffset_.GetX() + arrowOffsetsFromClip_[P2INDEX][0] - BUBBLE_ARROW_HEIGHT.ConvertToPx() -
+                            borderOffset,
+                arrowRightOffset + arrowOffsetsFromClip_[P2INDEX][1]);
+            path.ArcTo(ARROW_RADIUS.ConvertToPx(), ARROW_RADIUS.ConvertToPx(), 0.0f, RSPathDirection::CW_DIRECTION,
+                childOffset_.GetX() + arrowOffsetsFromClip_[P3INDEX][0] - BUBBLE_ARROW_HEIGHT.ConvertToPx() -
+                    borderOffset,
                 arrowRightOffset + arrowOffsetsFromClip_[P3INDEX][1]);
-            path.LineTo(childOffset_.GetX()+ childSize_.Width() - borderOffset,
+            path.LineTo(childOffset_.GetX() + childSize_.Width() - borderOffset,
                 arrowRightOffset + arrowOffsetsFromClip_[P4INDEX][1] - borderOffset / HALF);
             break;
         default:
             break;
     }
     if (childOffsetY + childSize_.Height() - radius < childOffset_.GetY() + radius) {
-        path.LineTo(childOffset_.GetX() + childSize_.Width() - borderOffset,
-            childOffset_.GetY() + radius);
+        path.LineTo(childOffset_.GetX() + childSize_.Width() - borderOffset, childOffset_.GetY() + radius);
     } else {
-        path.LineTo(childOffset_.GetX() + childSize_.Width() - borderOffset,
-            childOffsetY + childSize_.Height() - radius);
+        path.LineTo(
+            childOffset_.GetX() + childSize_.Width() - borderOffset, childOffsetY + childSize_.Height() - radius);
     }
 }
 
@@ -648,8 +644,8 @@ void BubblePaintMethod::BuildBottomLinePath(RSPath& path, float arrowOffset, flo
                 arrowBottomOffset + BEZIER_HORIZON_OFFSET_SECOND.ConvertToPx(),
                 arrowPositionY - BEZIER_VERTICAL_OFFSET_SECOND.ConvertToPx() - borderOffset);
             path.QuadTo(arrowBottomOffset + BEZIER_HORIZON_OFFSET_FIRST.ConvertToPx(),
-                arrowPositionY - BEZIER_VERTICAL_OFFSET_FIRST.ConvertToPx() - borderOffset,
-                arrowBottomOffset, arrowPositionY - borderOffset);
+                arrowPositionY - BEZIER_VERTICAL_OFFSET_FIRST.ConvertToPx() - borderOffset, arrowBottomOffset,
+                arrowPositionY - borderOffset);
             path.QuadTo(arrowBottomOffset - BEZIER_HORIZON_OFFSET_FIRST.ConvertToPx(),
                 arrowPositionY - BEZIER_VERTICAL_OFFSET_FIRST.ConvertToPx() - borderOffset,
                 arrowBottomOffset - BEZIER_HORIZON_OFFSET_SECOND.ConvertToPx(),
@@ -678,8 +674,8 @@ void BubblePaintMethod::BuildBottomDoubleBorderPath(RSPath& path, float radius)
                 childOffsetY + childSize_.Height() - borderOffset);
             path.LineTo(arrowBottomOffset + arrowOffsetsFromClip_[P2INDEX][0],
                 childOffsetY + arrowOffsetsFromClip_[P2INDEX][1] - BUBBLE_ARROW_HEIGHT.ConvertToPx() - borderOffset);
-            path.ArcTo(ARROW_RADIUS.ConvertToPx(), ARROW_RADIUS.ConvertToPx(), 0.0f,
-                RSPathDirection::CW_DIRECTION, arrowBottomOffset + arrowOffsetsFromClip_[P3INDEX][0],
+            path.ArcTo(ARROW_RADIUS.ConvertToPx(), ARROW_RADIUS.ConvertToPx(), 0.0f, RSPathDirection::CW_DIRECTION,
+                arrowBottomOffset + arrowOffsetsFromClip_[P3INDEX][0],
                 childOffsetY + arrowOffsetsFromClip_[P3INDEX][1] - BUBBLE_ARROW_HEIGHT.ConvertToPx() - borderOffset);
             path.LineTo(arrowBottomOffset + arrowOffsetsFromClip_[P4INDEX][0],
                 childOffsetY + childSize_.Height() - borderOffset);
@@ -699,13 +695,13 @@ void BubblePaintMethod::BuildLeftDoubleBorderPath(RSPath& path, float radius)
         case Placement::RIGHT:
         case Placement::RIGHT_TOP:
         case Placement::RIGHT_BOTTOM:
-            path.LineTo(childOffset_.GetX() + borderOffset,
-                arrowLeftOffset + arrowOffsetsFromClip_[P1INDEX][1]);
-            path.LineTo(childOffset_.GetX() + arrowOffsetsFromClip_[P2INDEX][0] - BUBBLE_ARROW_HEIGHT.ConvertToPx()
-                + borderOffset, arrowLeftOffset + arrowOffsetsFromClip_[P2INDEX][1]);
-            path.ArcTo(ARROW_RADIUS.ConvertToPx(), ARROW_RADIUS.ConvertToPx(), 0.0f,
-                RSPathDirection::CW_DIRECTION, childOffset_.GetX() + arrowOffsetsFromClip_[P3INDEX][0]
-                - BUBBLE_ARROW_HEIGHT.ConvertToPx() + borderOffset,
+            path.LineTo(childOffset_.GetX() + borderOffset, arrowLeftOffset + arrowOffsetsFromClip_[P1INDEX][1]);
+            path.LineTo(childOffset_.GetX() + arrowOffsetsFromClip_[P2INDEX][0] - BUBBLE_ARROW_HEIGHT.ConvertToPx() +
+                            borderOffset,
+                arrowLeftOffset + arrowOffsetsFromClip_[P2INDEX][1]);
+            path.ArcTo(ARROW_RADIUS.ConvertToPx(), ARROW_RADIUS.ConvertToPx(), 0.0f, RSPathDirection::CW_DIRECTION,
+                childOffset_.GetX() + arrowOffsetsFromClip_[P3INDEX][0] - BUBBLE_ARROW_HEIGHT.ConvertToPx() +
+                    borderOffset,
                 arrowLeftOffset + arrowOffsetsFromClip_[P3INDEX][1]);
             path.LineTo(childOffset_.GetX() + borderOffset, arrowLeftOffset + arrowOffsetsFromClip_[P4INDEX][1]);
             break;

@@ -16,21 +16,24 @@
 #ifndef WBMP_FORMAT_AGENT_H
 #define WBMP_FORMAT_AGENT_H
 
-#include <cstdint>
 #include "abs_image_format_agent.h"
 #include "iosfwd"
 #include "plugin_class_base.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace ImagePlugin {
-class WbmpFormatAgent : public AbsImageFormatAgent, public OHOS::MultimediaPlugin::PluginClassBase {
+class WbmpFormatAgent : public AbsImageFormatAgent,
+                        public OHOS::MultimediaPlugin::PluginClassBase {
 public:
-    std::string GetFormatType() override;
-    uint32_t GetHeaderSize() override;
-    bool CheckFormat(const void *headerData, uint32_t dataSize) override;
-    bool read_byte(uint8_t *stream, uint8_t &value, uint32_t &offset, uint32_t dataSize);
-    bool read_mbf(uint8_t *stream, uint64_t &value, uint32_t &offset, uint32_t dataSize);
-    bool read_header(const void *stream, uint32_t dataSize);
+  std::string GetFormatType() override;
+  uint32_t GetHeaderSize() override;
+  bool CheckFormat(const void *headerData, uint32_t dataSize) override;
+  bool read_byte(uint8_t *stream, uint8_t &value, uint32_t &offset,
+                 uint32_t dataSize);
+  bool read_mbf(uint8_t *stream, uint64_t &value, uint32_t &offset,
+                uint32_t dataSize);
+  bool read_header(const void *stream, uint32_t dataSize);
 };
 } // namespace ImagePlugin
 } // namespace OHOS

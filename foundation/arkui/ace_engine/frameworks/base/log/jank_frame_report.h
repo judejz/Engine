@@ -16,10 +16,10 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BASE_JANK_FRAME_REPORT_H
 #define FOUNDATION_ACE_FRAMEWORKS_BASE_JANK_FRAME_REPORT_H
 
-#include "base/utils/macros.h"
-
 #include <string>
 #include <vector>
+
+#include "base/utils/macros.h"
 
 namespace OHOS::Ace {
 using JankFrameFlag = uint32_t;

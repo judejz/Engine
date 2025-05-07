@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef MMI_HOT_PLUG_DETECTOR_H
 #define MMI_HOT_PLUG_DETECTOR_H
 
@@ -26,27 +26,24 @@ namespace OHOS {
 namespace MMI {
 class HotplugDetector final {
 public:
-    using callback = std::function<void(std::string)>;
-    HotplugDetector();
-    ~HotplugDetector();
-    DISALLOW_COPY_AND_MOVE(HotplugDetector);
+  using callback = std::function<void(std::string)>;
+  HotplugDetector();
+  ~HotplugDetector();
+  DISALLOW_COPY_AND_MOVE(HotplugDetector);
 
-    bool Init(const callback& addFunc, const callback& removeFunc);
-    void Stop();
-    void OnEvent() const;
+  bool Init(const callback &addFunc, const callback &removeFunc);
+  void Stop();
+  void OnEvent() const;
 
-    int32_t GetFd() const
-    {
-        return inotifyFd_;
-    }
+  int32_t GetFd() const { return inotifyFd_; }
 
 private:
-    bool Scan() const;
+  bool Scan() const;
 
-    callback addFunc_;
-    callback removeFunc_;
+  callback addFunc_;
+  callback removeFunc_;
 
-    UniqueFd inotifyFd_;
+  UniqueFd inotifyFd_;
 };
 } // namespace MMI
 } // namespace OHOS

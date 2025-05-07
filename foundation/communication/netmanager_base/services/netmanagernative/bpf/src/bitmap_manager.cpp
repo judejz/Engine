@@ -92,12 +92,12 @@ void Bitmap::Or(const Bitmap &other)
     }
 }
 
-bool Bitmap::operator == (const Bitmap &other) const
+bool Bitmap::operator==(const Bitmap &other) const
 {
     return (memcmp(bitmap_, other.bitmap_, sizeof(bitmap_)) == 0);
 }
 
-Bitmap &Bitmap::operator = (const Bitmap &other)
+Bitmap &Bitmap::operator=(const Bitmap &other)
 {
     memcpy_s(bitmap_, sizeof(bitmap_), other.bitmap_, sizeof(bitmap_));
     return *this;
@@ -185,7 +185,7 @@ int32_t BitmapManager::InsertIp4SegBitmap(const NetFirewallIpParam &item, Bitmap
         uint32_t ipInt = item.ipv4.startIp.s_addr;
         ip4Map->OrInsert(ipInt, static_cast<uint32_t>(item.mask), bitmap);
         NETNATIVE_LOG_D("InsertIpBitmap ipp[%{public}u] ipn[%{public}s] mask[%{public}u]", ipInt,
-            item.GetStartIp().c_str(), item.mask);
+                        item.GetStartIp().c_str(), item.mask);
     } else if (item.type == MULTIPLE_IP) {
         std::vector<Ip4Data> ips;
         int32_t ret = IpParamParser::GetIp4AndMask(item.ipv4.startIp, item.ipv4.endIp, ips);
@@ -200,7 +200,6 @@ int32_t BitmapManager::InsertIp4SegBitmap(const NetFirewallIpParam &item, Bitmap
     return NETFIREWALL_SUCCESS;
 }
 
-
 int32_t BitmapManager::InsertIp6SegBitmap(const NetFirewallIpParam &item, Bitmap &bitmap, Ip6RuleMap *ip6Map)
 {
     if (ip6Map == nullptr) {
@@ -210,7 +209,7 @@ int32_t BitmapManager::InsertIp6SegBitmap(const NetFirewallIpParam &item, Bitmap
         ip6Map->OrInsert(item.ipv6.startIp, static_cast<uint32_t>(item.mask), bitmap);
         std::string addrStr = IpParamParser::Addr6ToStr(item.ipv6.startIp);
         NETNATIVE_LOG_D("InsertIp6SegBitmap ip[%{public}s], mask[%{public}u]",
-            CommonUtils::ToAnonymousIp(addrStr).c_str(), item.mask);
+                        CommonUtils::ToAnonymousIp(addrStr).c_str(), item.mask);
     } else if (item.type == MULTIPLE_IP) {
         std::vector<Ip6Data> ips;
         int32_t ret = IpParamParser::GetIp6AndMask(item.ipv6.startIp, item.ipv6.endIp, ips);
@@ -277,7 +276,7 @@ void BitmapManager::OrInsertPortBitmap(SegmentBitmapMap &portSegMap, BpfUnordere
 }
 
 void BitmapManager::AddPortBitmap(const std::vector<NetFirewallPortParam> &port, Bitmap &bitmap,
-    SegmentBitmapMap &portMap)
+                                  SegmentBitmapMap &portMap)
 {
     for (const NetFirewallPortParam &item : port) {
         uint16_t startPort = item.startPort;
@@ -380,7 +379,7 @@ bool BitmapManager::IsNotNeedPort(NetworkProtocol protocol)
 
 int32_t IpParamParser::GetIpUint32(const std::string &address, uint32_t &ipInt)
 {
-    in_addr out = { 0 };
+    in_addr out = {0};
     memset_s(&out, sizeof(out), 0, sizeof(out));
     if (inet_pton(AF_INET, address.c_str(), &out) != 1) {
         return NETFIREWALL_IP_STR_ERR;
@@ -527,7 +526,7 @@ int32_t IpParamParser::GetInAddr6(const std::string &ipStr, in6_addr &addr)
 
 std::string IpParamParser::Addr6ToStr(const in6_addr &v6Addr)
 {
-    char buf[INET6_ADDRSTRLEN] = { 0 };
+    char buf[INET6_ADDRSTRLEN] = {0};
     if (inet_ntop(AF_INET6, &v6Addr, buf, INET6_ADDRSTRLEN) == NULL) {
         return "error in6_addr";
     }
@@ -604,8 +603,8 @@ void IpParamParser::AddIp6(const in6_addr &addr, uint32_t prefixlen, std::vector
     list.emplace_back(info);
 
     std::string startIpStr = IpParamParser::Addr6ToStr(info.data);
-    NETNATIVE_LOG_D("AddIp6 ip[%{public}s], mask[%{public}u]",
-        CommonUtils::ToAnonymousIp(startIpStr).c_str(), info.prefixlen);
+    NETNATIVE_LOG_D("AddIp6 ip[%{public}s], mask[%{public}u]", CommonUtils::ToAnonymousIp(startIpStr).c_str(),
+                    info.prefixlen);
 }
 
 void IpParamParser::ChangeIp6Start(uint32_t startBit, in6_addr &addr)

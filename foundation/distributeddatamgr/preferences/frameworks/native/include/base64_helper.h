@@ -23,8 +23,8 @@ namespace OHOS {
 namespace NativePreferences {
 class Base64Helper {
 public:
-    static std::string Encode(const std::vector<uint8_t> &input);
-    static bool Decode(const std::string &input, std::vector<uint8_t> &output);
+  static std::string Encode(const std::vector<uint8_t> &input);
+  static bool Decode(const std::string &input, std::vector<uint8_t> &output);
 };
 } // namespace NativePreferences
 } // namespace OHOS

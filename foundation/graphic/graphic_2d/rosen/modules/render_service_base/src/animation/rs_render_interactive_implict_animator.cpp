@@ -14,12 +14,14 @@
  */
 
 #include "animation/rs_render_interactive_implict_animator.h"
+
 #include "pipeline/rs_context.h"
 
 namespace OHOS {
 namespace Rosen {
 RSRenderInteractiveImplictAnimator::RSRenderInteractiveImplictAnimator(
-    InteractiveImplictAnimatorId id, const std::weak_ptr<RSContext>& context) : id_(id), context_(context)
+    InteractiveImplictAnimatorId id, const std::weak_ptr<RSContext>& context)
+    : id_(id), context_(context)
 {}
 
 void RSRenderInteractiveImplictAnimator::AddAnimations(std::vector<std::pair<NodeId, AnimationId>> animations)

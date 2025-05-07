@@ -16,46 +16,47 @@
 #define AVCODEC_AUDIO_CODEC_INNER_IMPL_H
 
 #include "avcodec_audio_codec.h"
-#include "nocopyable.h"
 #include "i_avcodec_service.h"
+#include "nocopyable.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVCodecAudioCodecInnerImpl : public AVCodecAudioCodec, public NoCopyable {
 public:
-    AVCodecAudioCodecInnerImpl();
-    ~AVCodecAudioCodecInnerImpl();
+  AVCodecAudioCodecInnerImpl();
+  ~AVCodecAudioCodecInnerImpl();
 
-    int32_t Init(AVCodecType type, bool isMimeType, const std::string &name);
+  int32_t Init(AVCodecType type, bool isMimeType, const std::string &name);
 
-    int32_t Configure(const std::shared_ptr<Media::Meta> &meta) override;
+  int32_t Configure(const std::shared_ptr<Media::Meta> &meta) override;
 
-    int32_t SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer> &bufferQueueProducer) override;
+  int32_t SetOutputBufferQueue(
+      const sptr<Media::AVBufferQueueProducer> &bufferQueueProducer) override;
 
-    int32_t Prepare() override;
+  int32_t Prepare() override;
 
-    sptr<Media::AVBufferQueueProducer> GetInputBufferQueue() override;
+  sptr<Media::AVBufferQueueProducer> GetInputBufferQueue() override;
 
-    int32_t Start() override;
+  int32_t Start() override;
 
-    int32_t Stop() override;
+  int32_t Stop() override;
 
-    int32_t Flush() override;
+  int32_t Flush() override;
 
-    int32_t Reset() override;
+  int32_t Reset() override;
 
-    int32_t Release() override;
+  int32_t Release() override;
 
-    int32_t NotifyEos() override;
+  int32_t NotifyEos() override;
 
-    int32_t SetParameter(const std::shared_ptr<Media::Meta> &parameter) override;
+  int32_t SetParameter(const std::shared_ptr<Media::Meta> &parameter) override;
 
-    int32_t GetOutputFormat(std::shared_ptr<Media::Meta> &parameter) override;
+  int32_t GetOutputFormat(std::shared_ptr<Media::Meta> &parameter) override;
 
-    void ProcessInputBuffer() override;
+  void ProcessInputBuffer() override;
 
 private:
-    std::shared_ptr<ICodecService> codecService_ = nullptr;
+  std::shared_ptr<ICodecService> codecService_ = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

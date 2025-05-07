@@ -43,53 +43,52 @@ public:
         const EcmaVM* vm, const Local<JSValueRef>& jsObj, DimensionUnit dimensionUnit, CalcDimension& result);
     static bool ParseStringArray(
         const EcmaVM* vm, const Local<JSValueRef>& arg, std::string* array, int32_t defaultLength);
-    static bool ParseJsInteger(const EcmaVM *vm, const Local<JSValueRef> &value, int32_t &result);
-    static bool ParseJsInteger(const EcmaVM *vm, const Local<JSValueRef> &value, uint32_t &result);
+    static bool ParseJsInteger(const EcmaVM* vm, const Local<JSValueRef>& value, int32_t& result);
+    static bool ParseJsInteger(const EcmaVM* vm, const Local<JSValueRef>& value, uint32_t& result);
     static bool ParseJsIntegerWithResource(const EcmaVM* vm, const Local<JSValueRef>& jsValue, int32_t& result);
-    static bool ParseJsDouble(const EcmaVM *vm, const Local<JSValueRef> &value, double &result);
-    static bool ParseAllBorder(const EcmaVM *vm, const Local<JSValueRef> &args, CalcDimension &result);
-    static bool ParseAllRadius(const EcmaVM *vm, const Local<JSValueRef> &args, CalcDimension &result);
-    static bool ParseJsFontFamiliesToString(const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::string &result);
+    static bool ParseJsDouble(const EcmaVM* vm, const Local<JSValueRef>& value, double& result);
+    static bool ParseAllBorder(const EcmaVM* vm, const Local<JSValueRef>& args, CalcDimension& result);
+    static bool ParseAllRadius(const EcmaVM* vm, const Local<JSValueRef>& args, CalcDimension& result);
+    static bool ParseJsFontFamiliesToString(const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::string& result);
     static bool ParseJsFontFamilies(
-        const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::vector<std::string> &result);
+        const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::vector<std::string>& result);
     static bool ParseJsFontFamiliesFromResource(
-        const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::vector<std::string> &result);
-    static bool ParseJsLengthMetrics(
-        const EcmaVM *vm, const Local<JSValueRef> &obj, CalcDimension &result);
-    static bool ParseJsDimension(const EcmaVM *vm, const Local<JSValueRef> &jsValue, CalcDimension &result,
+        const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::vector<std::string>& result);
+    static bool ParseJsLengthMetrics(const EcmaVM* vm, const Local<JSValueRef>& obj, CalcDimension& result);
+    static bool ParseJsDimension(const EcmaVM* vm, const Local<JSValueRef>& jsValue, CalcDimension& result,
         DimensionUnit defaultUnit, bool isSupportPercent = true, bool enableCheckInvalidvalue = true);
-    static bool ParseJsDimensionFp(const EcmaVM *vm, const Local<JSValueRef> &jsValue, CalcDimension &result,
+    static bool ParseJsDimensionFp(const EcmaVM* vm, const Local<JSValueRef>& jsValue, CalcDimension& result,
         bool isSupportPercent = true, bool enableCheckInvalidvalue = true);
-    static bool ParseJsDimensionFpNG(const EcmaVM *vm, const Local<JSValueRef> &jsValue, CalcDimension &result,
-        bool isSupportPercent = true);
+    static bool ParseJsDimensionFpNG(
+        const EcmaVM* vm, const Local<JSValueRef>& jsValue, CalcDimension& result, bool isSupportPercent = true);
     static bool ParseJsDimensionVp(
-        const EcmaVM *vm, const Local<JSValueRef> &value, CalcDimension &result, bool enableCheckInvalidvalue = true);
-    static bool ParseJsDimensionNG(const EcmaVM *vm, const Local<JSValueRef> &jsValue, CalcDimension &result,
+        const EcmaVM* vm, const Local<JSValueRef>& value, CalcDimension& result, bool enableCheckInvalidvalue = true);
+    static bool ParseJsDimensionNG(const EcmaVM* vm, const Local<JSValueRef>& jsValue, CalcDimension& result,
         DimensionUnit defaultUnit, bool isSupportPercent = true);
-    static bool ParseJsDimensionVpNG(const EcmaVM *vm, const Local<JSValueRef> &jsValue, CalcDimension &result,
-        bool isSupportPercent = true);
-    static bool ParseJsMedia(const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::string& result);
-    static bool ParseJsMediaFromResource(const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::string& result);
+    static bool ParseJsDimensionVpNG(
+        const EcmaVM* vm, const Local<JSValueRef>& jsValue, CalcDimension& result, bool isSupportPercent = true);
+    static bool ParseJsMedia(const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::string& result);
+    static bool ParseJsMediaFromResource(const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::string& result);
     static bool ParseResourceToDouble(const EcmaVM* vm, const Local<JSValueRef>& jsValue, double& result);
     static bool ParseJsIntegerArray(const EcmaVM* vm, Local<JSValueRef> values, std::vector<uint32_t>& result);
-    static bool ParseJsString(const EcmaVM *vm, const Local<JSValueRef> &value, std::string& result);
+    static bool ParseJsString(const EcmaVM* vm, const Local<JSValueRef>& value, std::string& result);
     static panda::Local<panda::ObjectRef> GetContext(EcmaVM* vm);
-    static bool ParseJsStringFromResource(const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::string& result);
+    static bool ParseJsStringFromResource(const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::string& result);
     static uint32_t parseShadowColor(const EcmaVM* vm, const Local<JSValueRef>& jsValue);
     static uint32_t parseShadowFill(const EcmaVM* vm, const Local<JSValueRef>& jsValue);
     static uint32_t parseShadowType(const EcmaVM* vm, const Local<JSValueRef>& jsValue);
     static double parseShadowRadius(const EcmaVM* vm, const Local<JSValueRef>& jsValue);
     static double parseShadowOffset(const EcmaVM* vm, const Local<JSValueRef>& jsValue);
-    static bool ParseJsSymbolId(const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::uint32_t& symbolId);
-    static void ParseOuterBorder(EcmaVM* vm, const Local<JSValueRef>& args,
-        std::optional<CalcDimension>& optionalDimension);
-    static void ParseOuterBorderForDashParams(EcmaVM* vm, const Local<JSValueRef>& args,
-        std::optional<CalcDimension>& optionalDimension);
+    static bool ParseJsSymbolId(const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::uint32_t& symbolId);
+    static void ParseOuterBorder(
+        EcmaVM* vm, const Local<JSValueRef>& args, std::optional<CalcDimension>& optionalDimension);
+    static void ParseOuterBorderForDashParams(
+        EcmaVM* vm, const Local<JSValueRef>& args, std::optional<CalcDimension>& optionalDimension);
     static void PushOuterBorderDimensionVector(const std::optional<CalcDimension>& valueDim,
         std::vector<ArkUI_Float32>& values, std::vector<ArkUI_Int32>& units);
-    template <class T>
-    static bool ParseArray(const EcmaVM *vm, const Local<JSValueRef> &arg, T *array, int32_t defaultLength,
-        std::function<T(const EcmaVM *, const Local<JSValueRef> &)> getValue)
+    template<class T>
+    static bool ParseArray(const EcmaVM* vm, const Local<JSValueRef>& arg, T* array, int32_t defaultLength,
+        std::function<T(const EcmaVM*, const Local<JSValueRef>&)> getValue)
     {
         CHECK_NULL_RETURN(vm, false);
         CHECK_NULL_RETURN(array, false);
@@ -110,19 +109,18 @@ public:
         }
         return true;
     }
-    static void GetStringFromJS(const EcmaVM *vm, const Local<JSValueRef> &value, std::string& result);
-    static bool ParseJsResource(const EcmaVM *vm, const Local<JSValueRef> &jsValue, CalcDimension &result);
+    static void GetStringFromJS(const EcmaVM* vm, const Local<JSValueRef>& value, std::string& result);
+    static bool ParseJsResource(const EcmaVM* vm, const Local<JSValueRef>& jsValue, CalcDimension& result);
     static void GetJsMediaBundleInfo(
         const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::string& bundleName, std::string& moduleName);
     static bool ParseJsColorStrategy(
         const EcmaVM* vm, const Local<JSValueRef>& value, ForegroundColorStrategy& strategy);
-    static bool GetJsPasswordIcon(const EcmaVM *vm, const Local<JSValueRef> &jsOnIconSrc,
-        const Local<JSValueRef> &jsOffIconSrc, PasswordIcon& result);
+    static bool GetJsPasswordIcon(const EcmaVM* vm, const Local<JSValueRef>& jsOnIconSrc,
+        const Local<JSValueRef>& jsOffIconSrc, PasswordIcon& result);
     static void ParsePadding(
         const EcmaVM* vm, const Local<JSValueRef>& value, CalcDimension& dimen, ArkUISizeType& result);
-    static bool ParseResponseRegion(
-        const EcmaVM* vm, const Local<JSValueRef>& jsValue,
-        ArkUI_Float32* regionValues, int32_t* regionUnits, uint32_t length);
+    static bool ParseResponseRegion(const EcmaVM* vm, const Local<JSValueRef>& jsValue, ArkUI_Float32* regionValues,
+        int32_t* regionUnits, uint32_t length);
     template<typename T>
     static RefPtr<T> GetTheme()
     {
@@ -143,24 +141,22 @@ public:
     }
     static BorderStyle ConvertBorderStyle(int32_t value);
     static void PushOuterBorderDimensionVector(
-        const std::optional<CalcDimension>& valueDim, std::vector<ArkUI_Float32> &options);
+        const std::optional<CalcDimension>& valueDim, std::vector<ArkUI_Float32>& options);
     static void ParseOuterBorderWidth(
-        ArkUIRuntimeCallInfo *runtimeCallInfo, EcmaVM *vm, std::vector<ArkUI_Float32> &values);
-    static void PushOuterBorderColorVector(
-        const std::optional<Color>& valueColor, std::vector<uint32_t> &options);
-    static void ParseOuterBorderColor(ArkUIRuntimeCallInfo* runtimeCallInfo,
-        EcmaVM* vm, std::vector<uint32_t>& values, int32_t argsIndex);
-    static void ParseOuterBorderRadius(ArkUIRuntimeCallInfo* runtimeCallInfo,
-        EcmaVM* vm, std::vector<ArkUI_Float32>& values, int32_t argsIndex);
-    static void ParseOuterBorderRadius(ArkUIRuntimeCallInfo* runtimeCallInfo,
-        EcmaVM* vm, std::vector<ArkUI_Float32>& values, std::vector<ArkUI_Int32>& units, int32_t argsIndex);
-    static void PushOuterBorderStyleVector(
-        const std::optional<BorderStyle>& value, std::vector<uint32_t> &options);
-    static void ParseOuterBorderStyle(ArkUIRuntimeCallInfo* runtimeCallInfo,
-        EcmaVM* vm, std::vector<uint32_t>& values, int32_t argsIndex);
-    static void SetBorderWidthArray(const EcmaVM* vm, const Local<JSValueRef>& args,
-        ArkUI_Float32 values[], int units[], int index);
-    static ArkUISizeType ParseJsToArkUISize(const EcmaVM *vm, const Local<JSValueRef> &arg);
+        ArkUIRuntimeCallInfo* runtimeCallInfo, EcmaVM* vm, std::vector<ArkUI_Float32>& values);
+    static void PushOuterBorderColorVector(const std::optional<Color>& valueColor, std::vector<uint32_t>& options);
+    static void ParseOuterBorderColor(
+        ArkUIRuntimeCallInfo* runtimeCallInfo, EcmaVM* vm, std::vector<uint32_t>& values, int32_t argsIndex);
+    static void ParseOuterBorderRadius(
+        ArkUIRuntimeCallInfo* runtimeCallInfo, EcmaVM* vm, std::vector<ArkUI_Float32>& values, int32_t argsIndex);
+    static void ParseOuterBorderRadius(ArkUIRuntimeCallInfo* runtimeCallInfo, EcmaVM* vm,
+        std::vector<ArkUI_Float32>& values, std::vector<ArkUI_Int32>& units, int32_t argsIndex);
+    static void PushOuterBorderStyleVector(const std::optional<BorderStyle>& value, std::vector<uint32_t>& options);
+    static void ParseOuterBorderStyle(
+        ArkUIRuntimeCallInfo* runtimeCallInfo, EcmaVM* vm, std::vector<uint32_t>& values, int32_t argsIndex);
+    static void SetBorderWidthArray(
+        const EcmaVM* vm, const Local<JSValueRef>& args, ArkUI_Float32 values[], int units[], int index);
+    static ArkUISizeType ParseJsToArkUISize(const EcmaVM* vm, const Local<JSValueRef>& arg);
     static bool IsDrawable(const EcmaVM* vm, const Local<JSValueRef>& jsValue);
     static RefPtr<PixelMap> GetDrawablePixmap(const EcmaVM* vm, Local<JSValueRef> obj);
     static void* UnwrapNapiValue(const EcmaVM* vm, const Local<JSValueRef>& obj);
@@ -169,8 +165,8 @@ public:
 #endif
     static bool ParseSelectionMenuOptions(ArkUIRuntimeCallInfo* info, const EcmaVM* vm,
         NG::OnCreateMenuCallback& onCreateMenuCallback, NG::OnMenuItemClickCallback& onMenuItemClickCallback);
-    static void ParseOnCreateMenu(const EcmaVM* vm, FrameNode* frameNode,
-        const Local<JSValueRef>& jsValueOnCreateMenu, NG::OnCreateMenuCallback& onCreateMenuCallback);
+    static void ParseOnCreateMenu(const EcmaVM* vm, FrameNode* frameNode, const Local<JSValueRef>& jsValueOnCreateMenu,
+        NG::OnCreateMenuCallback& onCreateMenuCallback);
     static Local<panda::ArrayRef> CreateJsSystemMenuItems(
         const EcmaVM* vm, const std::vector<NG::MenuItemParam>& systemMenuItems);
     static Local<panda::ObjectRef> CreateJsTextMenuItem(const EcmaVM* vm, const NG::MenuItemParam& menuItemParam);

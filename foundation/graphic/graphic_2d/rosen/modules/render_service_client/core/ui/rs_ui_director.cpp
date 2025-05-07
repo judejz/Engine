@@ -15,18 +15,18 @@
 
 #include "ui/rs_ui_director.h"
 
+#include "hyper_graphic_manager/core/utils/hgm_command.h"
+#include "rs_frame_report.h"
 #include "rs_trace.h"
 #include "sandbox_utils.h"
 
 #include "animation/rs_animation_trace_utils.h"
 #include "command/rs_message_processor.h"
-#include "hyper_graphic_manager/core/utils/hgm_command.h"
 #include "modifier/rs_modifier_manager.h"
 #include "modifier/rs_modifier_manager_map.h"
 #include "pipeline/rs_node_map.h"
 #include "pipeline/rs_render_thread.h"
 #include "platform/common/rs_log.h"
-#include "rs_frame_report.h"
 #include "transaction/rs_application_agent_impl.h"
 #include "transaction/rs_interfaces.h"
 #include "transaction/rs_transaction.h"
@@ -49,8 +49,8 @@
 #endif
 
 #ifdef __gnu_linux__
-#include <sys/types.h>
 #include <sys/syscall.h>
+#include <sys/types.h>
 #define gettid []() -> int32_t { return static_cast<int32_t>(syscall(SYS_gettid)); }
 #endif
 
@@ -374,7 +374,7 @@ void RSUIDirector::ProcessMessages(std::shared_ptr<RSTransactionData> cmds)
     // message ID for correspondence UI thread and IPC thread
     static uint32_t messageId = 0;
     std::map<int32_t, std::vector<std::unique_ptr<RSCommand>>> m;
-    for (auto &[id, _, cmd] : cmds->GetPayload()) {
+    for (auto& [id, _, cmd] : cmds->GetPayload()) {
         NodeId realId = (id == 0 && cmd) ? cmd->GetNodeId() : id;
         int32_t instanceId = RSNodeMap::Instance().GetNodeInstanceId(realId);
         if (instanceId == INSTANCE_ID_UNDEFINED) {
@@ -383,19 +383,20 @@ void RSUIDirector::ProcessMessages(std::shared_ptr<RSTransactionData> cmds)
         m[instanceId].push_back(std::move(cmd));
     }
     auto msgId = ++messageId;
-    RS_TRACE_NAME_FMT("RSUIDirector::ProcessMessages [messageId:%lu,cmdIndex:%llu,cmdCount:%lu]",
-        msgId, cmds->GetIndex(), cmds->GetCommandCount());
+    RS_TRACE_NAME_FMT("RSUIDirector::ProcessMessages [messageId:%lu,cmdIndex:%llu,cmdCount:%lu]", msgId,
+        cmds->GetIndex(), cmds->GetCommandCount());
     auto counter = std::make_shared<std::atomic_size_t>(m.size());
-    for (auto &[instanceId, commands] : m) {
+    for (auto& [instanceId, commands] : m) {
         ROSEN_LOGI("RSUIDirector::ProcessMessages messageId:%{public}d, cmdCount:%{public}lu, "
-            "instanceId:%{public}d", msgId, static_cast<unsigned long>(commands.size()), instanceId);
+                   "instanceId:%{public}d",
+            msgId, static_cast<unsigned long>(commands.size()), instanceId);
         PostTask(
-            [cmds = std::make_shared<std::vector<std::unique_ptr<RSCommand>>>(std::move(commands)),
-                counter, msgId, tempInstanceId = instanceId] {
+            [cmds = std::make_shared<std::vector<std::unique_ptr<RSCommand>>>(std::move(commands)), counter, msgId,
+                tempInstanceId = instanceId] {
                 RS_TRACE_NAME_FMT("RSUIDirector::ProcessMessages PostTask messageId [%lu]", msgId);
                 ROSEN_LOGI("RSUIDirector::PostTask messageId:%{public}d, cmdCount:%{public}lu, instanceId:%{public}d",
                     msgId, static_cast<unsigned long>(cmds->size()), tempInstanceId);
-                for (auto &cmd : *cmds) {
+                for (auto& cmd : *cmds) {
                     RSContext context; // RSCommand->process() needs it
                     cmd->Process(context);
                 }
@@ -408,7 +409,8 @@ void RSUIDirector::ProcessMessages(std::shared_ptr<RSTransactionData> cmds)
                     }
                     ROSEN_LOGD("ProcessMessages end");
                 }
-            }, instanceId);
+            },
+            instanceId);
     }
 }
 
@@ -420,7 +422,8 @@ void RSUIDirector::AnimationCallbackProcessor(NodeId nodeId, AnimationId animId,
     if (auto nodePtr = RSNodeMap::Instance().GetNode<RSNode>(nodeId)) {
         if (!nodePtr->AnimationCallback(animId, event)) {
             ROSEN_LOGE("RSUIDirector::AnimationCallbackProcessor, could not find animation %{public}" PRIu64 ""
-                "on node %{public}" PRIu64, animId, nodeId);
+                       "on node %{public}" PRIu64,
+                animId, nodeId);
         }
         return;
     }
@@ -428,11 +431,12 @@ void RSUIDirector::AnimationCallbackProcessor(NodeId nodeId, AnimationId animId,
     // if node not found, try fallback node
     auto& fallbackNode = RSNodeMap::Instance().GetAnimationFallbackNode();
     if (fallbackNode && fallbackNode->AnimationCallback(animId, event)) {
-        ROSEN_LOGD("RSUIDirector::AnimationCallbackProcessor, found animation %{public}" PRIu64 " on fallback node.",
-            animId);
+        ROSEN_LOGD(
+            "RSUIDirector::AnimationCallbackProcessor, found animation %{public}" PRIu64 " on fallback node.", animId);
     } else {
         ROSEN_LOGE("RSUIDirector::AnimationCallbackProcessor, could not find animation %{public}" PRIu64 " on"
-            " fallback node.", animId);
+                   " fallback node.",
+            animId);
     }
 }
 
@@ -449,7 +453,7 @@ void RSUIDirector::PostTask(const std::function<void()>& task, int32_t instanceI
 void RSUIDirector::PostDelayTask(const std::function<void()>& task, uint32_t delay, int32_t instanceId)
 {
     std::unique_lock<std::mutex> lock(g_uiTaskRunnersVisitorMutex);
-    for (const auto &[director, taskRunner] : g_uiTaskRunners) {
+    for (const auto& [director, taskRunner] : g_uiTaskRunners) {
         if (director->instanceId_ != instanceId) {
             continue;
         }
@@ -460,7 +464,7 @@ void RSUIDirector::PostDelayTask(const std::function<void()>& task, uint32_t del
     if (instanceId != INSTANCE_ID_UNDEFINED) {
         ROSEN_LOGW("RSUIDirector::PostTask instanceId=%{public}d not found", instanceId);
     }
-    for (const auto &[_, taskRunner] : g_uiTaskRunners) {
+    for (const auto& [_, taskRunner] : g_uiTaskRunners) {
         ROSEN_LOGD("RSUIDirector::PostTask success");
         taskRunner(task, delay);
         return;

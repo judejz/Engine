@@ -27,10 +27,11 @@
 #include <unistd.h>
 #endif
 
-#include "gtest/gtest.h"
-#include <unicode/uversion.h>
 #include <unicode/putil.h>
 #include <unicode/uclean.h>
+#include <unicode/uversion.h>
+
+#include "gtest/gtest.h"
 
 #define private public
 #define protected public
@@ -62,21 +63,21 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/text_style.h"
+#include "core/components/common/properties/text_style_parser.h"
 #include "core/components/scroll/scroll_bar_theme.h"
 #include "core/components/text_field/textfield_theme.h"
 #include "core/components/theme/theme_manager.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
+#include "core/components_ng/pattern/text_field/text_field_event_hub.h"
 #include "core/components_ng/pattern/text_field/text_field_manager.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "core/components_ng/pattern/text_field/text_field_model_ng.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
-#include "core/components_ng/pattern/text_field/text_field_event_hub.h"
 #include "core/components_ng/pattern/text_field/text_input_response_area.h"
 #include "core/event/key_event.h"
 #include "core/event/touch_event.h"
 #include "core/gestures/gesture_info.h"
-#include "core/components/common/properties/text_style_parser.h"
 
 #undef private
 #undef protected
@@ -227,9 +228,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent002, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -250,9 +249,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent003, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -273,9 +270,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent004, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -296,9 +291,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent005, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -319,9 +312,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent006, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -342,9 +333,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent007, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -365,9 +354,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent008, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -388,9 +375,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent009, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -411,9 +396,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent010, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -434,9 +417,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent011, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -457,9 +438,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent012, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(HELLO_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -480,9 +459,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent013, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -503,9 +480,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent014, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -526,9 +501,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent015, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -549,9 +522,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent016, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -572,9 +543,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent017, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -595,9 +564,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent018, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(WORLD_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -618,9 +585,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent019, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -641,9 +606,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent020, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -664,9 +627,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent021, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -687,9 +648,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent022, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -710,9 +669,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent023, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -733,9 +690,7 @@ HWTEST_F(TextInputAreaTest, testTextIndent024, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(TEXTCASE_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent

@@ -16,14 +16,14 @@
 #ifndef SCREENCAPTUREACQUIREVIDEOBUFFERNDK_FUZZER
 #define SCREENCAPTUREACQUIREVIDEOBUFFERNDK_FUZZER
 
+#include "test_ndk_screen_capture.h"
+#include <climits>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <fcntl.h>
 #include <securec.h>
 #include <unistd.h>
-#include <cstdint>
-#include <climits>
-#include <cstdio>
-#include <cstdlib>
-#include "test_ndk_screen_capture.h"
 
 #define FUZZ_PROJECT_NAME "screencaptureacquirevideobuffer_ndk_fuzzer"
 
@@ -31,11 +31,11 @@ namespace OHOS {
 namespace Media {
 class ScreenCaptureAcquireVideoBufferNdkFuzzer : public TestNdkScreenCapture {
 public:
-    ScreenCaptureAcquireVideoBufferNdkFuzzer();
-    ~ScreenCaptureAcquireVideoBufferNdkFuzzer();
-    bool FuzzScreenCaptureAcquireVideoBufferNdk(uint8_t *data, size_t size);
-    OH_AVScreenCapture* screenCapture = nullptr;
-    std::shared_ptr<TestScreenCaptureNdkCallback> screenCaptureCb = nullptr;
+  ScreenCaptureAcquireVideoBufferNdkFuzzer();
+  ~ScreenCaptureAcquireVideoBufferNdkFuzzer();
+  bool FuzzScreenCaptureAcquireVideoBufferNdk(uint8_t *data, size_t size);
+  OH_AVScreenCapture *screenCapture = nullptr;
+  std::shared_ptr<TestScreenCaptureNdkCallback> screenCaptureCb = nullptr;
 };
 } // namespace Media
 bool FuzzTestScreenCaptureAcquireVideoBufferNdk(uint8_t *data, size_t size);

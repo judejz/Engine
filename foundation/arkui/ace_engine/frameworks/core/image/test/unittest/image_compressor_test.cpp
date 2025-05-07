@@ -80,7 +80,7 @@ HWTEST_F(ImageCompressorTest, ImageCompressor002, TestSize.Level1)
     /**
      * @tc.steps: step1. cache images one by one.
      */
-    std::string &path = const_cast<std::string &>(instance->shader_path_);
+    std::string& path = const_cast<std::string&>(instance->shader_path_);
     path = "";
     instance->Init();
     auto image = LoadImage();
@@ -92,7 +92,7 @@ HWTEST_F(ImageCompressorTest, ImageCompressor002, TestSize.Level1)
         int32_t height = static_cast<int32_t>(pixmap.height());
         auto compressData = instance->GpuCompress(key, pixmap, width, height);
         ASSERT_TRUE(compressData == nullptr);
-        instance->WriteToFile(key, compressData, {width, height});
+        instance->WriteToFile(key, compressData, { width, height });
     }
     path = "/system/bin/astc.bin";
 }
@@ -115,7 +115,7 @@ HWTEST_F(ImageCompressorTest, ImageCompressor003, TestSize.Level1)
         int32_t height = static_cast<int32_t>(pixmap.height());
         auto compressData = instance->GpuCompress(key, pixmap, width, height);
         ASSERT_TRUE(compressData != nullptr);
-        instance->WriteToFile(key, compressData, {width, height});
+        instance->WriteToFile(key, compressData, { width, height });
     }
 }
 
@@ -138,7 +138,7 @@ HWTEST_F(ImageCompressorTest, ImageCompressor004, TestSize.Level1)
         int32_t height = static_cast<int32_t>(pixmap.height());
         auto compressData = instance->GpuCompress(key, pixmap, width, height);
         ASSERT_TRUE(compressData == nullptr);
-        instance->WriteToFile(key, compressData, {width, height});
+        instance->WriteToFile(key, compressData, { width, height });
     }
 }
 
@@ -160,7 +160,7 @@ HWTEST_F(ImageCompressorTest, ImageCompressor005, TestSize.Level1)
         int32_t height = static_cast<int32_t>(pixmap.height());
         auto compressData = instance->GpuCompress(key, pixmap, width, height);
         ASSERT_TRUE(compressData != nullptr);
-        instance->WriteToFile(key, compressData, {width, height});
+        instance->WriteToFile(key, compressData, { width, height });
         auto task = instance->ScheduleReleaseTask();
         task();
         ASSERT_TRUE(instance->context_ == nullptr);

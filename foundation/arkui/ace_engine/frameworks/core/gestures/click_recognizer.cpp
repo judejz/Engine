@@ -123,8 +123,8 @@ void ClickRecognizer::HandleTouchDownEvent(const TouchEvent& event)
     // the gesture will be rejected when one of them touch up.
     if (pointsCount_ == fingers_) {
         pointsCount_++;
-        LOGE("number of fingers put on the screen more than %{public}d, current fingers is %{public}d",
-            fingers_, pointsCount_);
+        LOGE("number of fingers put on the screen more than %{public}d, current fingers is %{public}d", fingers_,
+            pointsCount_);
         return;
     }
 

@@ -26,36 +26,37 @@ namespace PostProcessing {
 
 class DynamicController : public Controller<DynamicController> {
 public:
-    ~DynamicController();
+  ~DynamicController();
 
-    bool LoadInterfacesImpl();
-    void UnloadInterfacesImpl();
+  bool LoadInterfacesImpl();
+  void UnloadInterfacesImpl();
 
-    bool IsColorSpaceConversionSupportedImpl(const CapabilityInfo& input, const CapabilityInfo& output);
-    int32_t CreateImpl();
-    void DestroyImpl();
-    int32_t SetCallbackImpl(void* callback, void* userData);
-    int32_t SetOutputSurfaceImpl(sptr<Surface> surface);
-    int32_t CreateInputSurfaceImpl(sptr<Surface>& surface);
-    int32_t SetParameterImpl(Media::Format& parameter);
-    int32_t GetParameterImpl(Media::Format& parameter);
-    int32_t ConfigureImpl(Media::Format& config);
-    int32_t PrepareImpl();
-    int32_t StartImpl();
-    int32_t StopImpl();
-    int32_t FlushImpl();
-    int32_t GetOutputFormatImpl(Media::Format& format);
-    int32_t ResetImpl();
-    int32_t ReleaseImpl();
-    int32_t ReleaseOutputBufferImpl(uint32_t index, bool render);
+  bool IsColorSpaceConversionSupportedImpl(const CapabilityInfo &input,
+                                           const CapabilityInfo &output);
+  int32_t CreateImpl();
+  void DestroyImpl();
+  int32_t SetCallbackImpl(void *callback, void *userData);
+  int32_t SetOutputSurfaceImpl(sptr<Surface> surface);
+  int32_t CreateInputSurfaceImpl(sptr<Surface> &surface);
+  int32_t SetParameterImpl(Media::Format &parameter);
+  int32_t GetParameterImpl(Media::Format &parameter);
+  int32_t ConfigureImpl(Media::Format &config);
+  int32_t PrepareImpl();
+  int32_t StartImpl();
+  int32_t StopImpl();
+  int32_t FlushImpl();
+  int32_t GetOutputFormatImpl(Media::Format &format);
+  int32_t ResetImpl();
+  int32_t ReleaseImpl();
+  int32_t ReleaseOutputBufferImpl(uint32_t index, bool render);
 
 private:
-    GSError OnProducerBufferReleased(sptr<SurfaceBuffer> &buffer);
+  GSError OnProducerBufferReleased(sptr<SurfaceBuffer> &buffer);
 
-    bool ready_{false};
-    DynamicInterface interface_;
-    DynamicColorSpaceConverterHandle* instance_{nullptr};
-    static constexpr HiviewDFX::HiLogLabel LABEL{LogLabel("DynamicController")};
+  bool ready_{false};
+  DynamicInterface interface_;
+  DynamicColorSpaceConverterHandle *instance_{nullptr};
+  static constexpr HiviewDFX::HiLogLabel LABEL{LogLabel("DynamicController")};
 };
 
 } // namespace PostProcessing

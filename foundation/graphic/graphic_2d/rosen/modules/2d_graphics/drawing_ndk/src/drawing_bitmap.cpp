@@ -49,8 +49,8 @@ OH_Drawing_Bitmap* OH_Drawing_BitmapCreateFromPixels(OH_Drawing_Image_Info* cIma
         return nullptr;
     }
 
-    ImageInfo imageInfo(cImageInfo->width, cImageInfo->height,
-        static_cast<ColorType>(cImageInfo->colorType), static_cast<AlphaType>(cImageInfo->alphaType));
+    ImageInfo imageInfo(cImageInfo->width, cImageInfo->height, static_cast<ColorType>(cImageInfo->colorType),
+        static_cast<AlphaType>(cImageInfo->alphaType));
 
     Bitmap* bitmap = new Bitmap;
     bool ret = bitmap->InstallPixels(imageInfo, pixels, rowBytes);
@@ -138,16 +138,16 @@ void OH_Drawing_BitmapGetImageInfo(OH_Drawing_Bitmap* cBitmap, OH_Drawing_Image_
     cImageInfo->alphaType = static_cast<OH_Drawing_AlphaFormat>(imageInfo.GetAlphaType());
 }
 
-bool OH_Drawing_BitmapReadPixels(OH_Drawing_Bitmap* cBitmap, const OH_Drawing_Image_Info* dstInfo,
-    void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY)
+bool OH_Drawing_BitmapReadPixels(OH_Drawing_Bitmap* cBitmap, const OH_Drawing_Image_Info* dstInfo, void* dstPixels,
+    size_t dstRowBytes, int32_t srcX, int32_t srcY)
 {
     if (cBitmap == nullptr || dstInfo == nullptr || dstPixels == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
 
-    ImageInfo imageInfo(dstInfo->width, dstInfo->height,
-        static_cast<ColorType>(dstInfo->colorType), static_cast<AlphaType>(dstInfo->alphaType));
+    ImageInfo imageInfo(dstInfo->width, dstInfo->height, static_cast<ColorType>(dstInfo->colorType),
+        static_cast<AlphaType>(dstInfo->alphaType));
 
     return CastToBitmap(cBitmap)->ReadPixels(imageInfo, dstPixels, dstRowBytes, srcX, srcY);
 }

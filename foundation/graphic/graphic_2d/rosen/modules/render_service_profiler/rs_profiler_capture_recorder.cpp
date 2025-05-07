@@ -26,6 +26,10 @@
 #include "include/core/SkSerialProcs.h"
 #include "include/core/SkStream.h"
 #include "include/utils/SkNWayCanvas.h"
+#include "rs_profiler_network.h"
+#include "rs_profiler_packet.h"
+#include "rs_profiler_settings.h"
+#include "rs_profiler_utils.h"
 #include "src/utils/SkMultiPictureDocument.h"
 #include "tools/SkSharingProc.h"
 
@@ -36,11 +40,6 @@
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 #include "transaction/rs_marshalling_helper.h"
-
-#include "rs_profiler_network.h"
-#include "rs_profiler_packet.h"
-#include "rs_profiler_settings.h"
-#include "rs_profiler_utils.h"
 
 namespace OHOS::Rosen {
 

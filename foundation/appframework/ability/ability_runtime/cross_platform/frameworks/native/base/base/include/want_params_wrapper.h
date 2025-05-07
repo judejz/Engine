@@ -22,61 +22,58 @@ namespace AAFwk {
 class WantParams;
 INTERFACE(IWantParams, a75b9db6 - 9813 - 4371 - 8848 - d2966ce6ec68)
 {
-    inline static IWantParams *Query(IInterface * object)
+    inline static IWantParams* Query(IInterface * object)
     {
         if (object == nullptr) {
             return nullptr;
         }
-        return static_cast<IWantParams *>(object->Query(g_IID_IWantParams));
+        return static_cast<IWantParams*>(object->Query(g_IID_IWantParams));
     }
 
     virtual ErrCode GetValue(WantParams & value) = 0;
 };
 class WantParamWrapper final : public Object, public IWantParams {
 public:
-    inline WantParamWrapper(const WantParams &value) : wantParams_(value)
-    {}
+    inline WantParamWrapper(const WantParams& value) : wantParams_(value) {}
     /**
      * @brief Constructor for move semantics
      */
-    inline WantParamWrapper(WantParams &&value) : wantParams_(std::move(value))
-    {}
+    inline WantParamWrapper(WantParams&& value) : wantParams_(std::move(value)) {}
 
-    inline ~WantParamWrapper()
-    {}
+    inline ~WantParamWrapper() {}
 
     IINTERFACE_DECL();
 
-    ErrCode GetValue(WantParams &value) override;
+    ErrCode GetValue(WantParams& value) override;
 
-    bool Equals(IObject &other) override;
+    bool Equals(IObject& other) override;
 
     std::string ToString() override;
 
-    static sptr<IWantParams> Box(const WantParams &value);
+    static sptr<IWantParams> Box(const WantParams& value);
     /**
      * @brief Wrap a wantParam into a WantParamWrapper using move semantics and return the wrapper.
      *
      * @param value
      * @return sptr<IWantParams>
      */
-    static sptr<IWantParams> Box(WantParams &&value);
+    static sptr<IWantParams> Box(WantParams&& value);
 
-    static WantParams Unbox(IWantParams *object);
+    static WantParams Unbox(IWantParams* object);
 
-    static bool ValidateStr(const std::string &str);
+    static bool ValidateStr(const std::string& str);
 
-    static sptr<IWantParams> Parse(const std::string &str);
+    static sptr<IWantParams> Parse(const std::string& str);
 
-    static WantParams ParseWantParams(const std::string &str);
+    static WantParams ParseWantParams(const std::string& str);
 
-    static WantParams ParseWantParamsWithBrackets(const std::string &str);
+    static WantParams ParseWantParamsWithBrackets(const std::string& str);
 
     static constexpr char SIGNATURE = 'W';
 
 private:
     WantParams wantParams_;
 };
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_WANT_PARAMS_WRAPPER_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_WANT_PARAMS_WRAPPER_H

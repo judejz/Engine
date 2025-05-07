@@ -22,8 +22,8 @@
 #include "pipeline/rs_surface_render_node.h"
 #include "platform/common/rs_log.h"
 #include "screen_manager/screen_types.h"
-#include "visitor/rs_node_visitor.h"
 #include "transaction/rs_render_service_client.h"
+#include "visitor/rs_node_visitor.h"
 namespace OHOS {
 namespace Rosen {
 RSDisplayRenderNode::RSDisplayRenderNode(
@@ -32,7 +32,7 @@ RSDisplayRenderNode::RSDisplayRenderNode(
       isMirroredDisplay_(config.isMirrored), dirtyManager_(std::make_shared<RSDirtyRegionManager>(true))
 {
     RS_LOGI("RSDisplayRenderNode ctor id:%{public}" PRIu64 "", id);
-    MemoryInfo info = {sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE};
+    MemoryInfo info = { sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE };
     MemoryTrack::Instance().AddNodeRecord(id, info);
 }
 
@@ -42,9 +42,8 @@ RSDisplayRenderNode::~RSDisplayRenderNode()
     MemoryTrack::Instance().RemoveNodeRecord(GetId());
 }
 
-void RSDisplayRenderNode::CollectSurface(
-    const std::shared_ptr<RSBaseRenderNode>& node, std::vector<RSBaseRenderNode::SharedPtr>& vec, bool isUniRender,
-    bool onlyFirstLevel)
+void RSDisplayRenderNode::CollectSurface(const std::shared_ptr<RSBaseRenderNode>& node,
+    std::vector<RSBaseRenderNode::SharedPtr>& vec, bool isUniRender, bool onlyFirstLevel)
 {
     for (auto& child : *node->GetSortedChildren()) {
         child->CollectSurface(child, vec, isUniRender, onlyFirstLevel);
@@ -78,8 +77,8 @@ void RSDisplayRenderNode::Process(const std::shared_ptr<RSNodeVisitor>& visitor)
     visitor->ProcessDisplayRenderNode(*this);
 }
 
-void RSDisplayRenderNode::SetIsOnTheTree(bool flag, NodeId instanceRootNodeId, NodeId firstLevelNodeId,
-    NodeId cacheNodeId, NodeId uifirstRootNodeId)
+void RSDisplayRenderNode::SetIsOnTheTree(
+    bool flag, NodeId instanceRootNodeId, NodeId firstLevelNodeId, NodeId cacheNodeId, NodeId uifirstRootNodeId)
 {
     // if node is marked as cacheRoot, update subtree status when update surface
     // in case prepare stage upper cacheRoot cannot specify dirty subnode
@@ -143,8 +142,7 @@ void RSDisplayRenderNode::SetIsMirrorDisplay(bool isMirror)
 
 void RSDisplayRenderNode::SetBootAnimation(bool isBootAnimation)
 {
-    ROSEN_LOGD("SetBootAnimation:: id:[%{public}" PRIu64 ", isBootAnimation:%{public}d",
-        GetId(), isBootAnimation);
+    ROSEN_LOGD("SetBootAnimation:: id:[%{public}" PRIu64 ", isBootAnimation:%{public}d", GetId(), isBootAnimation);
     isBootAnimation_ = isBootAnimation;
 
     auto parent = GetParent().lock();
@@ -173,8 +171,8 @@ void RSDisplayRenderNode::InitRenderParams()
 
 void RSDisplayRenderNode::OnSync()
 {
-    RS_OPTIONAL_TRACE_NAME_FMT("RSDisplayRenderNode::OnSync global dirty[%s]",
-        dirtyManager_->GetCurrentFrameDirtyRegion().ToString().c_str());
+    RS_OPTIONAL_TRACE_NAME_FMT(
+        "RSDisplayRenderNode::OnSync global dirty[%s]", dirtyManager_->GetCurrentFrameDirtyRegion().ToString().c_str());
     auto displayParams = static_cast<RSDisplayRenderParams*>(stagingRenderParams_.get());
     if (displayParams == nullptr) {
         RS_LOGE("RSDisplayRenderNode::OnSync displayParams is null");
@@ -275,8 +273,9 @@ bool RSDisplayRenderNode::SkipFrame(uint32_t refreshRate, uint32_t skipFrameInte
     if (refreshRate == 0 || skipFrameInterval <= 1) {
         return false;
     }
-    int64_t currentTime = std::chrono::duration_cast<std::chrono::nanoseconds>(
-        std::chrono::steady_clock::now().time_since_epoch()).count();
+    int64_t currentTime =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+            .count();
     int64_t refreshInterval = currentTime - lastRefreshTime_;
     // 1000000000ns == 1s, 110/100 allows 10% over.
     bool needSkip = refreshInterval < (1000000000LL / refreshRate) * (skipFrameInterval - 1) * 110 / 100;
@@ -295,7 +294,6 @@ void RSDisplayRenderNode::SetDisplayGlobalZOrder(float zOrder)
     }
     displayParams->SetGlobalZOrder(zOrder);
 }
-
 
 ScreenRotation RSDisplayRenderNode::GetRotation() const
 {
@@ -440,7 +438,7 @@ Occlusion::Region RSDisplayRenderNode::GetDisappearedSurfaceRegionBelowCurrent(N
         if (currentFrameSurfacePos_.count(it->first) != 0) {
             break;
         }
-        Occlusion::Region disappearedSurface{ Occlusion::Rect{ it->second } };
+        Occlusion::Region disappearedSurface { Occlusion::Rect { it->second } };
         result.OrSelf(disappearedSurface);
     }
     return result;

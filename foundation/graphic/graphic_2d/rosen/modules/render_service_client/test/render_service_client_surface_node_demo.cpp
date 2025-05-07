@@ -13,32 +13,30 @@
  * limitations under the License.
  */
 
-#include <iostream>
-#include <surface.h>
 #include <cinttypes>
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
+#include <iostream>
 #include <memory>
 #include <securec.h>
 #include <sstream>
+#include <surface.h>
 #include <unistd.h>
 
+#include "media_callback.h"
+#include "media_data_source.h"
+#include "nocopyable.h"
+#include "player.h"
 #include "window.h"
 #include "window_scene.h"
 
 #include "transaction/rs_transaction.h"
-#include "ui/rs_root_node.h"
 #include "ui/rs_display_node.h"
-#include "ui/rs_surface_node.h"
+#include "ui/rs_root_node.h"
 #include "ui/rs_surface_extractor.h"
+#include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
-
-#include "media_callback.h"
-
-#include "player.h"
-#include "nocopyable.h"
-#include "media_data_source.h"
 
 const char* SURFACE_STRIDE_ALIGNMENT = "8";
 constexpr int32_t SURFACE_QUEUE_SIZE = 3;
@@ -86,7 +84,6 @@ void DoNext()
     }
 }
 
-
 void Init(std::shared_ptr<RSUIDirector> rsUiDirector, int width, int height)
 {
     std::cout << "rs SurfaceNode demo Init Rosen Backend!" << std::endl;
@@ -122,9 +119,7 @@ void Init(std::shared_ptr<RSUIDirector> rsUiDirector, int width, int height)
     cout << "surfaceNode id = " << surfaceNode->GetId() << endl;
     // SetBounds also can be (300, 300, 960, 540);
     surfaceNode->SetBounds(30, 30, 512, 256);
-    surfaceNode->SetBufferAvailableCallback([]() {
-         cout << "SetBufferAvailableCallback" << endl;
-    });
+    surfaceNode->SetBufferAvailableCallback([]() { cout << "SetBufferAvailableCallback" << endl; });
 
     canvasNode->AddChild(surfaceNode, -1);
     rsUiDirector->SendMessages();
@@ -160,10 +155,10 @@ void Init(std::shared_ptr<RSUIDirector> rsUiDirector, int width, int height)
     }
 
     media_ret = player->PrepareAsync();
-        if (media_ret !=  0) {
-            cout << "PrepareAsync fail" << endl;
-            return;
-        }
+    if (media_ret != 0) {
+        cout << "PrepareAsync fail" << endl;
+        return;
+    }
     DoNext();
     sleep(10);
 }
@@ -175,7 +170,7 @@ int main()
     sptr<WindowOption> option = new WindowOption();
     option->SetWindowMode(WindowMode::WINDOW_MODE_FLOATING);
     // SetWindowRect also can be {200, 200, 1501, 1200}
-    option->SetWindowRect({120, 120, 512, 512});
+    option->SetWindowRect({ 120, 120, 512, 512 });
 
     auto scene = new WindowScene();
 

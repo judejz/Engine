@@ -31,8 +31,8 @@ enum class AllocatorType : int32_t {
     DEFAULT = 0,
     HEAP_ALLOC = 1,
     SHARE_MEM_ALLOC = 2,
-    CUSTOM_ALLOC = 3,  // external
-    DMA_ALLOC = 4, // SurfaceBuffer
+    CUSTOM_ALLOC = 3, // external
+    DMA_ALLOC = 4,    // SurfaceBuffer
 };
 
 enum class ColorSpace : int32_t {
@@ -98,14 +98,14 @@ enum class EncodedFormat : int32_t {
 
 enum class PixelFormat : int32_t {
     UNKNOWN = 0,
-    ARGB_8888 = 1,  // Each pixel is stored on 4 bytes.
-    RGB_565 = 2,    // Each pixel is stored on 2 bytes
+    ARGB_8888 = 1, // Each pixel is stored on 4 bytes.
+    RGB_565 = 2,   // Each pixel is stored on 2 bytes
     RGBA_8888 = 3,
     BGRA_8888 = 4,
     RGB_888 = 5,
     ALPHA_8 = 6,
     RGBA_F16 = 7,
-    NV21 = 8,  // Each pixel is sorted on 3/2 bytes.
+    NV21 = 8, // Each pixel is sorted on 3/2 bytes.
     NV12 = 9,
     CMYK = 10,
     RGBA_1010102 = 14,
@@ -120,7 +120,7 @@ enum class AlphaType : int32_t {
 
 enum class MemoryUsagePreference : int32_t {
     DEFAULT = 0,
-    LOW_RAM = 1,  // low memory
+    LOW_RAM = 1, // low memory
 };
 
 enum class FinalOutputStep : int32_t {

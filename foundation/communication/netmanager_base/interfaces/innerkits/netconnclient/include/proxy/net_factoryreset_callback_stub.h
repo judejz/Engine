@@ -29,10 +29,10 @@ public:
     NetFactoryResetCallbackStub();
     virtual ~NetFactoryResetCallbackStub();
 
-    int32_t OnRemoteRequest(
-        uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
 
     int32_t OnNetFactoryReset() override;
+
 private:
     using NetFactoryResetCallbackFunc = int32_t (NetFactoryResetCallbackStub::*)(MessageParcel &, MessageParcel &);
 

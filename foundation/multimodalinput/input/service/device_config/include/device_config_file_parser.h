@@ -22,27 +22,29 @@
 struct libinput_device;
 
 struct VendorConfig {
-    int32_t pointerSpeed { -1 };
+  int32_t pointerSpeed{-1};
 };
 
 namespace OHOS {
 namespace MMI {
 enum class ConfigFileItem {
-    INVALID = -1,
-    POINTER_BASE = 0,
-    POINTER_SPEED,
+  INVALID = -1,
+  POINTER_BASE = 0,
+  POINTER_SPEED,
 };
 class DeviceConfigManagement {
 public:
-    DeviceConfigManagement() = default;
-    ~DeviceConfigManagement() = default;
+  DeviceConfigManagement() = default;
+  ~DeviceConfigManagement() = default;
+
 public:
-    VendorConfig GetVendorConfig(struct libinput_device *device) const;
+  VendorConfig GetVendorConfig(struct libinput_device *device) const;
 
 private:
-    std::string CombDeviceFileName(struct libinput_device *device) const;
-    std::map<ConfigFileItem, int32_t> ReadConfigFile(const std::string &filePath) const;
-    ConfigFileItem ConfigItemName2Id(const std::string &name) const;
+  std::string CombDeviceFileName(struct libinput_device *device) const;
+  std::map<ConfigFileItem, int32_t>
+  ReadConfigFile(const std::string &filePath) const;
+  ConfigFileItem ConfigItemName2Id(const std::string &name) const;
 };
 } // namespace MMI
 } // namespace OHOS

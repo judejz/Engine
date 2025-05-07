@@ -24,61 +24,56 @@
 
 namespace OHOS {
 namespace UDMF {
-enum DataStatus : int32_t {
-    WORKING = 0,
-    HISTORY,
-    DELETED,
-    FADE
-};
+enum DataStatus : int32_t { WORKING = 0, HISTORY, DELETED, FADE };
 
 struct Summary {
-    std::map<std::string, int64_t> summary;
-    int64_t totalSize;
+  std::map<std::string, int64_t> summary;
+  int64_t totalSize;
 };
 
 struct Privilege {
-    uint32_t tokenId;
-    std::string readPermission;
-    std::string writePermission;
+  uint32_t tokenId;
+  std::string readPermission;
+  std::string writePermission;
 };
 
 struct Runtime {
-    UnifiedKey key;
-    bool isPrivate {};
-    std::vector<Privilege> privileges;
-    // time when the data is created
-    time_t createTime {};
-    // name of the package for creating data
-    std::string sourcePackage;
-    // current data status
-    DataStatus dataStatus { WORKING };
-    // current data version
-    std::int32_t dataVersion {};
-    // time when the data is last modified
-    time_t lastModifiedTime {};
-    // time when data is written to the udmf
-    std::string createPackage;
-    // device ID of the data source
-    std::string deviceId;
-    std::uint32_t recordTotalNum {};
-    uint32_t tokenId;
+  UnifiedKey key;
+  bool isPrivate{};
+  std::vector<Privilege> privileges;
+  // time when the data is created
+  time_t createTime{};
+  // name of the package for creating data
+  std::string sourcePackage;
+  // current data status
+  DataStatus dataStatus{WORKING};
+  // current data version
+  std::int32_t dataVersion{};
+  // time when the data is last modified
+  time_t lastModifiedTime{};
+  // time when data is written to the udmf
+  std::string createPackage;
+  // device ID of the data source
+  std::string deviceId;
+  std::uint32_t recordTotalNum{};
+  uint32_t tokenId;
 };
 
 /*
  * Options for sharing data through UDMF.
  */
 struct CustomOption {
-    Intention intention {};
-    uint32_t tokenId {};
+  Intention intention{};
+  uint32_t tokenId{};
 };
 
 /*
  * Options for querying data from UDMF.
  */
 struct QueryOption {
-    std::string key;
-    Intention intention {};
-    uint32_t  tokenId {};
+  std::string key;
+  Intention intention{};
+  uint32_t tokenId{};
 };
 } // namespace UDMF
 } // namespace OHOS

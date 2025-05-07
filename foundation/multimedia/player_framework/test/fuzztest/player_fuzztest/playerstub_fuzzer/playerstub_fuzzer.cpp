@@ -14,76 +14,78 @@
  */
 
 #include "playerstub_fuzzer.h"
-#include <unistd.h>
-#include "stub_common.h"
-#include "media_server.h"
-#include "media_parcel.h"
 #include "i_standard_player_service.h"
+#include "media_parcel.h"
+#include "media_server.h"
+#include "stub_common.h"
+#include <unistd.h>
 
 namespace OHOS {
 namespace Media {
-bool FuzzPlayerStub(uint8_t *data, size_t size)
-{
-    if (data == nullptr || size < sizeof(int64_t)) {
-        return true;
-    }
-    sptr<PlayerServiceProxyFuzzer> playerProxy = PlayerServiceProxyFuzzer::Create();
-    if (playerProxy == nullptr) {
-        return false;
-    }
-    for (uint32_t codeId = 0; codeId < PlayerServiceProxyFuzzer::MAX_IPC_ID; codeId++) {
-        if (codeId != PlayerServiceProxyFuzzer::DESTROY) {
-            playerProxy->SendRequest(codeId, data, size, true);
-        }
-    }
-    playerProxy->SendRequest(PlayerServiceProxyFuzzer::DESTROY, data, size, false);
+bool FuzzPlayerStub(uint8_t *data, size_t size) {
+  if (data == nullptr || size < sizeof(int64_t)) {
     return true;
+  }
+  sptr<PlayerServiceProxyFuzzer> playerProxy =
+      PlayerServiceProxyFuzzer::Create();
+  if (playerProxy == nullptr) {
+    return false;
+  }
+  for (uint32_t codeId = 0; codeId < PlayerServiceProxyFuzzer::MAX_IPC_ID;
+       codeId++) {
+    if (codeId != PlayerServiceProxyFuzzer::DESTROY) {
+      playerProxy->SendRequest(codeId, data, size, true);
+    }
+  }
+  playerProxy->SendRequest(PlayerServiceProxyFuzzer::DESTROY, data, size,
+                           false);
+  return true;
 }
 
 const int32_t SYSTEM_ABILITY_ID = 3002;
 const bool RUN_ON_CREATE = false;
-bool FuzzPlayerStubLocal(uint8_t *data, size_t size)
-{
-    if (data == nullptr || size < sizeof(int64_t)) {
-        return true;
-    }
-    std::shared_ptr<MediaServer> mediaServer =
-        std::make_shared<MediaServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
-    sptr<IRemoteObject> listener = new(std::nothrow) MediaListenerStubFuzzer();
-    sptr<IRemoteObject> player = mediaServer->GetSubSystemAbility(
-        IStandardMediaService::MediaSystemAbility::MEDIA_PLAYER, listener);
-    if (player == nullptr) {
-        return false;
-    }
-
-    sptr<IRemoteStub<IStandardPlayerService>> playerStub = iface_cast<IRemoteStub<IStandardPlayerService>>(player);
-    if (playerStub == nullptr) {
-        return false;
-    }
-
-    bool isWirteToken = size >0 && data[0] % 9 != 0;
-    for (uint32_t code = 0; code <= PlayerServiceProxyFuzzer::MAX_IPC_ID; code++) {
-        MessageParcel msg;
-        if (isWirteToken) {
-            msg.WriteInterfaceToken(playerStub->GetDescriptor());
-        }
-        msg.WriteBuffer(data, size);
-        msg.RewindRead(0);
-        MessageParcel reply;
-        MessageOption option;
-        playerStub->OnRemoteRequest(code, msg, reply, option);
-    }
-
+bool FuzzPlayerStubLocal(uint8_t *data, size_t size) {
+  if (data == nullptr || size < sizeof(int64_t)) {
     return true;
+  }
+  std::shared_ptr<MediaServer> mediaServer =
+      std::make_shared<MediaServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
+  sptr<IRemoteObject> listener = new (std::nothrow) MediaListenerStubFuzzer();
+  sptr<IRemoteObject> player = mediaServer->GetSubSystemAbility(
+      IStandardMediaService::MediaSystemAbility::MEDIA_PLAYER, listener);
+  if (player == nullptr) {
+    return false;
+  }
+
+  sptr<IRemoteStub<IStandardPlayerService>> playerStub =
+      iface_cast<IRemoteStub<IStandardPlayerService>>(player);
+  if (playerStub == nullptr) {
+    return false;
+  }
+
+  bool isWirteToken = size > 0 && data[0] % 9 != 0;
+  for (uint32_t code = 0; code <= PlayerServiceProxyFuzzer::MAX_IPC_ID;
+       code++) {
+    MessageParcel msg;
+    if (isWirteToken) {
+      msg.WriteInterfaceToken(playerStub->GetDescriptor());
+    }
+    msg.WriteBuffer(data, size);
+    msg.RewindRead(0);
+    MessageParcel reply;
+    MessageOption option;
+    playerStub->OnRemoteRequest(code, msg, reply, option);
+  }
+
+  return true;
 }
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::Media::FuzzPlayerStub(data, size);
-    OHOS::Media::FuzzPlayerStubLocal(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::Media::FuzzPlayerStub(data, size);
+  OHOS::Media::FuzzPlayerStubLocal(data, size);
+  return 0;
 }

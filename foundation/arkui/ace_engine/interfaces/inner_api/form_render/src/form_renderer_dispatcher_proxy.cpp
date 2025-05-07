@@ -23,11 +23,11 @@
 namespace OHOS {
 namespace Ace {
 FormRendererDispatcherProxy::FormRendererDispatcherProxy(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<IFormRendererDispatcher>(impl) {}
+    : IRemoteProxy<IFormRendererDispatcher>(impl)
+{}
 
 void FormRendererDispatcherProxy::DispatchPointerEvent(
-    const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent,
-    SerializedGesture& serializedGesture)
+    const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture)
 {
     if (pointerEvent == nullptr) {
         HILOG_ERROR("%{public}s, pointerEvent is null", __func__);
@@ -48,8 +48,7 @@ void FormRendererDispatcherProxy::DispatchPointerEvent(
     MessageParcel reply;
     MessageOption option;
     int error = Remote()->SendRequest(
-        static_cast<uint32_t>(IFormRendererDispatcher::Message::DISPATCH_POINTER_EVENT),
-        data, reply, option);
+        static_cast<uint32_t>(IFormRendererDispatcher::Message::DISPATCH_POINTER_EVENT), data, reply, option);
 
     int32_t size = 0;
     reply.ReadInt32(size);
@@ -84,8 +83,7 @@ void FormRendererDispatcherProxy::SetAllowUpdate(bool allowUpdate)
     MessageParcel reply;
     MessageOption option;
     int error = Remote()->SendRequest(
-        static_cast<uint32_t>(IFormRendererDispatcher::Message::SET_ALLOW_UPDATE),
-        data, reply, option);
+        static_cast<uint32_t>(IFormRendererDispatcher::Message::SET_ALLOW_UPDATE), data, reply, option);
     if (error != ERR_OK) {
         HILOG_ERROR("%{public}s, failed to SendRequest: %{public}d", __func__, error);
     }
@@ -123,7 +121,7 @@ void FormRendererDispatcherProxy::DispatchSurfaceChangeEvent(float width, float 
     }
 }
 
-bool FormRendererDispatcherProxy::WriteInterfaceToken(MessageParcel &data)
+bool FormRendererDispatcherProxy::WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(FormRendererDispatcherProxy::GetDescriptor())) {
         HILOG_ERROR("%{public}s, failed to write interface token", __func__);
@@ -148,8 +146,7 @@ void FormRendererDispatcherProxy::SetObscured(bool isObscured)
     MessageParcel reply;
     MessageOption option;
     int error = Remote()->SendRequest(
-        static_cast<uint32_t>(IFormRendererDispatcher::Message::SET_OBSCURED),
-        data, reply, option);
+        static_cast<uint32_t>(IFormRendererDispatcher::Message::SET_OBSCURED), data, reply, option);
     if (error != ERR_OK) {
         HILOG_ERROR("failed to SendRequest: %{public}d", error);
     }
@@ -179,8 +176,8 @@ void FormRendererDispatcherProxy::OnAccessibilityChildTreeRegister(
     MessageParcel reply;
     MessageOption option(MessageOption::TF_ASYNC);
     int error = Remote()->SendRequest(
-        static_cast<uint32_t>(IFormRendererDispatcher::Message::ACCESSIBILITY_CHILD_TREE_REGISTER),
-        data, reply, option);
+        static_cast<uint32_t>(IFormRendererDispatcher::Message::ACCESSIBILITY_CHILD_TREE_REGISTER), data, reply,
+        option);
     if (error != ERR_OK) {
         HILOG_ERROR("failed to SendRequest: %{public}d", error);
     }
@@ -197,8 +194,8 @@ void FormRendererDispatcherProxy::OnAccessibilityChildTreeDeregister()
     MessageParcel reply;
     MessageOption option(MessageOption::TF_ASYNC);
     int error = Remote()->SendRequest(
-        static_cast<uint32_t>(IFormRendererDispatcher::Message::ACCESSIBILITY_CHILD_TREE_DEREGISTER),
-        data, reply, option);
+        static_cast<uint32_t>(IFormRendererDispatcher::Message::ACCESSIBILITY_CHILD_TREE_DEREGISTER), data, reply,
+        option);
     if (error != ERR_OK) {
         HILOG_ERROR("failed to SendRequest: %{public}d", error);
     }
@@ -220,8 +217,7 @@ void FormRendererDispatcherProxy::OnAccessibilityDumpChildInfo(
     MessageParcel reply;
     MessageOption option;
     int error = Remote()->SendRequest(
-        static_cast<uint32_t>(IFormRendererDispatcher::Message::ACCESSIBILITY_DUMP_CHILD_INFO),
-        data, reply, option);
+        static_cast<uint32_t>(IFormRendererDispatcher::Message::ACCESSIBILITY_DUMP_CHILD_INFO), data, reply, option);
     if (error != ERR_OK) {
         HILOG_ERROR("failed to SendRequest: %{public}d", error);
         return;
@@ -231,19 +227,16 @@ void FormRendererDispatcherProxy::OnAccessibilityDumpChildInfo(
     }
 }
 
-void FormRendererDispatcherProxy::OnAccessibilityTransferHoverEvent(float pointX, float pointY, int32_t sourceType,
-    int32_t eventType, int64_t timeMs)
+void FormRendererDispatcherProxy::OnAccessibilityTransferHoverEvent(
+    float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
         HILOG_ERROR("failed to write interface token");
         return;
     }
-    if (!data.WriteFloat(pointX) ||
-        !data.WriteFloat(pointY) ||
-        !data.WriteInt32(sourceType) ||
-        !data.WriteInt32(eventType) ||
-        !data.WriteInt64(timeMs)) {
+    if (!data.WriteFloat(pointX) || !data.WriteFloat(pointY) || !data.WriteInt32(sourceType) ||
+        !data.WriteInt32(eventType) || !data.WriteInt64(timeMs)) {
         HILOG_ERROR("Write TransferAccessibilityHoverEvent data failed");
         return;
     }
@@ -251,8 +244,8 @@ void FormRendererDispatcherProxy::OnAccessibilityTransferHoverEvent(float pointX
     MessageParcel reply;
     MessageOption option(MessageOption::TF_ASYNC);
     int error = Remote()->SendRequest(
-        static_cast<uint32_t>(IFormRendererDispatcher::Message::ACCESSIBILITY_TRANSFER_HOVER_EVENT),
-        data, reply, option);
+        static_cast<uint32_t>(IFormRendererDispatcher::Message::ACCESSIBILITY_TRANSFER_HOVER_EVENT), data, reply,
+        option);
     if (error != ERR_OK) {
         HILOG_ERROR("failed to SendRequest: %{public}d", error);
     }

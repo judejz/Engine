@@ -25,15 +25,15 @@ namespace Media {
  */
 class AVVirtualAllocator : public AVAllocator {
 public:
-    friend class AVAllocatorFactory;
-    ~AVVirtualAllocator() override = default;
+  friend class AVAllocatorFactory;
+  ~AVVirtualAllocator() override = default;
 
-    void *Alloc(int32_t capacity) override;
-    bool Free(void *ptr) override;
-    MemoryType GetMemoryType() override;
+  void *Alloc(int32_t capacity) override;
+  bool Free(void *ptr) override;
+  MemoryType GetMemoryType() override;
 
 private:
-    AVVirtualAllocator();
+  AVVirtualAllocator();
 };
 } // namespace Media
 } // namespace OHOS

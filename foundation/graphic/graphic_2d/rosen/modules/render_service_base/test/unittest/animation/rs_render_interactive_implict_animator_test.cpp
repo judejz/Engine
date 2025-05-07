@@ -67,8 +67,8 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, AddAnimations001, TestSize.Leve
     auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+    auto renderCurveAnimation =
+        std::make_shared<RSRenderCurveAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
     renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
     std::vector<std::pair<NodeId, AnimationId>> animations3;
     animations3.emplace_back(NODE_ID, ANIMATION_ID);
@@ -110,8 +110,8 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, PauseAnimator001, TestSize.Leve
     auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+    auto renderCurveAnimation =
+        std::make_shared<RSRenderCurveAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
     renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
 
     std::vector<std::pair<NodeId, AnimationId>> animations;
@@ -153,8 +153,8 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ContinueAnimator001, TestSize.L
     auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+    auto renderCurveAnimation =
+        std::make_shared<RSRenderCurveAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
     renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
 
     std::vector<std::pair<NodeId, AnimationId>> animations;
@@ -196,8 +196,8 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, FinishAnimator001, TestSize.Lev
     auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+    auto renderCurveAnimation =
+        std::make_shared<RSRenderCurveAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
     renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
 
     std::vector<std::pair<NodeId, AnimationId>> animations;
@@ -239,8 +239,8 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, ReverseAnimator001, TestSize.Le
     auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+    auto renderCurveAnimation =
+        std::make_shared<RSRenderCurveAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
     renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
 
     std::vector<std::pair<NodeId, AnimationId>> animations;
@@ -282,8 +282,8 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, SetFractionAnimator001, TestSiz
     auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
-    auto renderCurveAnimation = std::make_shared<RSRenderCurveAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+    auto renderCurveAnimation =
+        std::make_shared<RSRenderCurveAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
     renderNode->GetAnimationManager().AddAnimation(renderCurveAnimation);
 
     std::vector<std::pair<NodeId, AnimationId>> animations;

@@ -88,13 +88,9 @@ void RosenRenderDivider::Paint(RenderContext& context, const Offset& offset)
 #else
     canvas->AttachPen(pen);
     if (vertical_) {
-        canvas->DrawLine(
-            RSPoint(startPointX, startPointY),
-            RSPoint(startPointX, startPointY + dividerLength_));
+        canvas->DrawLine(RSPoint(startPointX, startPointY), RSPoint(startPointX, startPointY + dividerLength_));
     } else {
-        canvas->DrawLine(
-            RSPoint(startPointX, startPointY),
-            RSPoint(startPointX + dividerLength_, startPointY));
+        canvas->DrawLine(RSPoint(startPointX, startPointY), RSPoint(startPointX + dividerLength_, startPointY));
     }
     canvas->DetachPen();
 #endif

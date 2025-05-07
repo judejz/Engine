@@ -32,8 +32,9 @@ public:
         std::string dns1_;
         std::string dns2_;
     };
+
 public:
-    virtual ~NetsysControllerCallback() {};
+    virtual ~NetsysControllerCallback(){};
     virtual int32_t OnInterfaceAddressUpdated(const std::string &, const std::string &, int, int) = 0;
     virtual int32_t OnInterfaceAddressRemoved(const std::string &, const std::string &, int, int) = 0;
     virtual int32_t OnInterfaceAdded(const std::string &ifName) = 0;

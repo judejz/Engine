@@ -37,16 +37,11 @@ const std::unordered_map<std::string, std::function<std::string(const WaterFlowC
 void WaterFlowComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("columnsTemplate: ").append(GetColumnsTemplate()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("rowsTemplate: ").append(GetRowsTemplate()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("columnsGap: ").append(GetColumnsGap()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("rowsGap: ").append(GetRowsGap()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("itemConstraintSize: ").append(GetItemConstraintSize()));
+    DumpLog::GetInstance().AddDesc(std::string("columnsTemplate: ").append(GetColumnsTemplate()));
+    DumpLog::GetInstance().AddDesc(std::string("rowsTemplate: ").append(GetRowsTemplate()));
+    DumpLog::GetInstance().AddDesc(std::string("columnsGap: ").append(GetColumnsGap()));
+    DumpLog::GetInstance().AddDesc(std::string("rowsGap: ").append(GetRowsGap()));
+    DumpLog::GetInstance().AddDesc(std::string("itemConstraintSize: ").append(GetItemConstraintSize()));
 }
 
 std::unique_ptr<JsonValue> WaterFlowComposedElement::ToJsonObject() const

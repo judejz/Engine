@@ -18,6 +18,15 @@
 #include <optional>
 #include <unordered_map>
 
+#include "recording/recording_canvas.h"
+#include "ui_effect/effect/include/background_color_effect_para.h"
+#include "ui_effect/effect/include/visual_effect.h"
+#include "ui_effect/filter/include/filter.h"
+#include "ui_effect/filter/include/filter_blur_para.h"
+#include "ui_effect/filter/include/filter_fly_out_para.h"
+#include "ui_effect/filter/include/filter_pixel_stretch_para.h"
+#include "ui_effect/filter/include/filter_water_ripple_para.h"
+
 #include "animation/rs_animation_timing_curve.h"
 #include "animation/rs_animation_timing_protocol.h"
 #include "animation/rs_motion_path_option.h"
@@ -34,21 +43,12 @@
 #include "property/rs_properties.h"
 #include "render/rs_mask.h"
 #include "render/rs_path.h"
-#include "ui_effect/effect/include/background_color_effect_para.h"
-#include "ui_effect/effect/include/visual_effect.h"
-#include "ui_effect/filter/include/filter.h"
-#include "ui_effect/filter/include/filter_pixel_stretch_para.h"
-#include "ui_effect/filter/include/filter_blur_para.h"
-#include "ui_effect/filter/include/filter_water_ripple_para.h"
-#include "ui_effect/filter/include/filter_fly_out_para.h"
-
-#include "recording/recording_canvas.h"
 
 namespace OHOS {
 namespace Rosen {
 using DrawFunc = std::function<void(std::shared_ptr<Drawing::Canvas>)>;
 using PropertyCallback = std::function<void()>;
-using BoundsChangedCallback = std::function<void (const Rosen::Vector4f&)>;
+using BoundsChangedCallback = std::function<void(const Rosen::Vector4f&)>;
 class RSAnimation;
 class RSCommand;
 class RSImplicitAnimParam;
@@ -338,9 +338,9 @@ public:
     void SetLightUpEffectDegree(float LightUpEffectDegree);
 
     void SetPixelStretch(const Vector4f& stretchSize, Drawing::TileMode stretchTileMode = Drawing::TileMode::CLAMP);
-    void SetPixelStretchPercent(const Vector4f& stretchPercent,
-        Drawing::TileMode stretchTileMode = Drawing::TileMode::CLAMP);
-    
+    void SetPixelStretchPercent(
+        const Vector4f& stretchPercent, Drawing::TileMode stretchTileMode = Drawing::TileMode::CLAMP);
+
     void SetWaterRippleParams(const RSWaterRipplePara& params, float progress);
     void SetFlyOutParams(const RSFlyOutPara& params, float degree);
 
@@ -438,7 +438,7 @@ public:
 
     std::string GetFrameNodeTag();
 
-    virtual void SetBoundsChangedCallback(BoundsChangedCallback callback){};
+    virtual void SetBoundsChangedCallback(BoundsChangedCallback callback) {};
     bool IsTextureExportNode() const
     {
         return isTextureExportNode_;
@@ -449,9 +449,7 @@ public:
     std::unordered_map<uint64_t, std::unordered_map<NodeId, SharedPtr>> canvasNodesListMap;
 
     // key: status : 1 appear, -1 invalid, value:symbol node animation config
-    std::unordered_map<int,
-        std::unordered_map<NodeId,
-            OHOS::Rosen::AnimationNodeConfig>> replaceNodesSwapMap;
+    std::unordered_map<int, std::unordered_map<NodeId, OHOS::Rosen::AnimationNodeConfig>> replaceNodesSwapMap;
 
     void SetInstanceId(int32_t instanceId);
     int32_t GetInstanceId() const
@@ -463,6 +461,7 @@ public:
     {
         return nodeName_;
     }
+
 protected:
     explicit RSNode(bool isRenderServiceNode, bool isTextureExportNode = false);
     explicit RSNode(bool isRenderServiceNode, NodeId id, bool isTextureExportNode = false);
@@ -491,6 +490,7 @@ protected:
     {
         return propertyMutex_;
     }
+
 private:
     static NodeId GenerateId();
     static void InitUniRenderEnabled();
@@ -520,7 +520,7 @@ private:
     void SetForegroundBlurColorMode(int colorMode);
     void SetForegroundBlurRadiusX(float blurRadiusX);
     void SetForegroundBlurRadiusY(float blurRadiusY);
-    
+
     bool AnimationCallback(AnimationId animationId, AnimationCallbackEvent event);
     bool HasPropertyAnimation(const PropertyId& id);
     std::vector<AnimationId> GetAnimationByPropertyId(const PropertyId& id);

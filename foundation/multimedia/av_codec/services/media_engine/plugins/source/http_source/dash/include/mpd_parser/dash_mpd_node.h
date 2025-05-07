@@ -16,9 +16,9 @@
 #ifndef DASH_MPD_NODE_H
 #define DASH_MPD_NODE_H
 
-#include <cstdint>
 #include "i_dash_mpd_node.h"
 #include "mpd_parser_def.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace Media {
@@ -26,37 +26,39 @@ namespace Plugins {
 namespace HttpPlugin {
 class DashMpdNode : public IDashMpdNode {
 public:
-    DashMpdNode();
-    ~DashMpdNode() override;
+  DashMpdNode();
+  ~DashMpdNode() override;
 
-    void ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement) override;
-    void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
-    void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
-    void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
-    void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
-    void GetAttr(const std::string &attrName, double &dAttrVal) override;
+  void ParseNode(std::shared_ptr<XmlParser> xmlParser,
+                 std::shared_ptr<XmlElement> rootElement) override;
+  void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
+  void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
+  void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
+  void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
+  void GetAttr(const std::string &attrName, double &dAttrVal) override;
 
 private:
-    static constexpr int32_t DASH_MPD_ATTR_NUM = 15;
-    static constexpr const char *mpdAttrs_[DASH_MPD_ATTR_NUM] = {"id",
-                                                                 "profiles",
-                                                                 "type",
-                                                                 "availabilityStartTime",
-                                                                 "availabilityEndTime",
-                                                                 "mediaPresentationDuration",
-                                                                 "minimumUpdatePeriod",
-                                                                 "minBufferTime",
-                                                                 "timeShiftBufferDepth",
-                                                                 "suggestedPresentationDelay",
-                                                                 "maxSegmentDuration",
-                                                                 "maxSubsegmentDuration",
-                                                                 "mediaType",
-                                                                 "hwTotalViewNumber",
-                                                                 "hwDefaultViewIndex"};
-    NodeAttr mpdAttr_[DASH_MPD_ATTR_NUM];
+  static constexpr int32_t DASH_MPD_ATTR_NUM = 15;
+  static constexpr const char *mpdAttrs_[DASH_MPD_ATTR_NUM] = {
+      "id",
+      "profiles",
+      "type",
+      "availabilityStartTime",
+      "availabilityEndTime",
+      "mediaPresentationDuration",
+      "minimumUpdatePeriod",
+      "minBufferTime",
+      "timeShiftBufferDepth",
+      "suggestedPresentationDelay",
+      "maxSegmentDuration",
+      "maxSubsegmentDuration",
+      "mediaType",
+      "hwTotalViewNumber",
+      "hwDefaultViewIndex"};
+  NodeAttr mpdAttr_[DASH_MPD_ATTR_NUM];
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_MPD_NODE_H

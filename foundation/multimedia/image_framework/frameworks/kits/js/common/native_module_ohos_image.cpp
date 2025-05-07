@@ -28,44 +28,40 @@ namespace Media {
 /*
  * Function registering all props and functions of ohos.medialibrary module
  */
-static napi_value Export(napi_env env, napi_value exports)
-{
-    IMAGE_LOGD("ImagePackerNapi CALL");
-    ImagePackerNapi::Init(env, exports);
-    IMAGE_LOGD("PixelMapNapi CALL");
-    PixelMapNapi::Init(env, exports);
-    IMAGE_LOGD("ImageSourceNapi CALL");
-    ImageSourceNapi::Init(env, exports);
+static napi_value Export(napi_env env, napi_value exports) {
+  IMAGE_LOGD("ImagePackerNapi CALL");
+  ImagePackerNapi::Init(env, exports);
+  IMAGE_LOGD("PixelMapNapi CALL");
+  PixelMapNapi::Init(env, exports);
+  IMAGE_LOGD("ImageSourceNapi CALL");
+  ImageSourceNapi::Init(env, exports);
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-    IMAGE_LOGD("ImageReceiverNapi CALL");
-    ImageReceiverNapi::Init(env, exports);
-    IMAGE_LOGD("ImageCreatorNapi CALL");
-    ImageCreatorNapi::Init(env, exports);
-    IMAGE_LOGD("ImageNapi CALL");
-    ImageNapi::Init(env, exports);
+  IMAGE_LOGD("ImageReceiverNapi CALL");
+  ImageReceiverNapi::Init(env, exports);
+  IMAGE_LOGD("ImageCreatorNapi CALL");
+  ImageCreatorNapi::Init(env, exports);
+  IMAGE_LOGD("ImageNapi CALL");
+  ImageNapi::Init(env, exports);
 #endif
-    return exports;
+  return exports;
 }
 
 /*
  * module define
  */
-static napi_module g_module = {
-    .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = nullptr,
-    .nm_register_func = Export,
-    .nm_modname = "multimedia.image",
-    .nm_priv = (reinterpret_cast<void *>(0)),
-    .reserved = {0}
-};
+static napi_module g_module = {.nm_version = 1,
+                               .nm_flags = 0,
+                               .nm_filename = nullptr,
+                               .nm_register_func = Export,
+                               .nm_modname = "multimedia.image",
+                               .nm_priv = (reinterpret_cast<void *>(0)),
+                               .reserved = {0}};
 
 /*
  * module register
  */
-extern "C" __attribute__((constructor)) void ImageRegisterModule(void)
-{
-    napi_module_register(&g_module);
+extern "C" __attribute__((constructor)) void ImageRegisterModule(void) {
+  napi_module_register(&g_module);
 }
 } // namespace Media
 } // namespace OHOS

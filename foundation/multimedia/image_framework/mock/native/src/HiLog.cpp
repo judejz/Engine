@@ -14,42 +14,27 @@
  */
 
 #include "__config"
-#include "iosfwd"
 #include "hilog/log.h"
 #include "hilog/log_cpp.h"
+#include "iosfwd"
 #include "ostream"
 
-int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char *tag, const char *fmt, ...)
-{
-    return 0;
+int HiLogPrint(LogType type, LogLevel level, unsigned int domain,
+               const char *tag, const char *fmt, ...) {
+  return 0;
 }
 
 namespace OHOS {
 namespace HiviewDFX {
 using namespace std;
-int HiLog::Debug(const HiLogLabel &label, const char *fmt, ...)
-{
-    return 0;
-}
+int HiLog::Debug(const HiLogLabel &label, const char *fmt, ...) { return 0; }
 
-int HiLog::Info(const HiLogLabel &label, const char *fmt, ...)
-{
-    return 0;
-}
+int HiLog::Info(const HiLogLabel &label, const char *fmt, ...) { return 0; }
 
-int HiLog::Warn(const HiLogLabel &label, const char *fmt, ...)
-{
-    return 0;
-}
+int HiLog::Warn(const HiLogLabel &label, const char *fmt, ...) { return 0; }
 
-int HiLog::Error(const HiLogLabel &label, const char *fmt, ...)
-{
-    return 0;
-}
+int HiLog::Error(const HiLogLabel &label, const char *fmt, ...) { return 0; }
 
-int HiLog::Fatal(const HiLogLabel &label, const char *fmt, ...)
-{
-    return 0;
-}
+int HiLog::Fatal(const HiLogLabel &label, const char *fmt, ...) { return 0; }
 } // namespace HiviewDFX
 } // namespace OHOS

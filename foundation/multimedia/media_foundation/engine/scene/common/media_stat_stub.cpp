@@ -17,63 +17,59 @@
 
 #include "media_stat_stub.h"
 
-#include <algorithm>
 #include "foundation/log.h"
 #include "foundation/osal/thread/scoped_lock.h"
+#include <algorithm>
 
 namespace OHOS {
 namespace Media {
-void MediaStatStub::Reset()
-{
-    OSAL::ScopedLock lock(mediaStatMutex_);
-    mediaStats_.clear();
+void MediaStatStub::Reset() {
+  OSAL::ScopedLock lock(mediaStatMutex_);
+  mediaStats_.clear();
 }
 
-void MediaStatStub::Append(const std::string& reporter)
-{
-    OSAL::ScopedLock lock(mediaStatMutex_);
-    for (auto& stat : mediaStats_) {
-        if (stat.reporter == reporter) {
-            return;
-        }
+void MediaStatStub::Append(const std::string &reporter) {
+  OSAL::ScopedLock lock(mediaStatMutex_);
+  for (auto &stat : mediaStats_) {
+    if (stat.reporter == reporter) {
+      return;
     }
-    mediaStats_.emplace_back(reporter);
+  }
+  mediaStats_.emplace_back(reporter);
 }
 
-void MediaStatStub::ReceiveEvent(const Event& event)
-{
-    switch (event.type) {
-        case EventType::EVENT_COMPLETE: {
-            OSAL::ScopedLock lock(mediaStatMutex_);
-            for (auto& stat : mediaStats_) {
-                if (stat.reporter == event.srcFilter) {
-                    stat.completeEventReceived = true;
-                    break;
-                }
-            }
-            break;
-        }
-        default:
-            MEDIA_LOG_W("MediaStats::ReceiveEvent receive unexpected event " PUBLIC_LOG_D32,
-                        static_cast<int>(event.type));
-            break;
-    }
-}
-
-bool MediaStatStub::IsEventCompleteAllReceived()
-{
+void MediaStatStub::ReceiveEvent(const Event &event) {
+  switch (event.type) {
+  case EventType::EVENT_COMPLETE: {
     OSAL::ScopedLock lock(mediaStatMutex_);
-    return std::all_of(mediaStats_.begin(), mediaStats_.end(), [](const MediaStat& stat) {
-        return stat.completeEventReceived.load();
-    });
+    for (auto &stat : mediaStats_) {
+      if (stat.reporter == event.srcFilter) {
+        stat.completeEventReceived = true;
+        break;
+      }
+    }
+    break;
+  }
+  default:
+    MEDIA_LOG_W(
+        "MediaStats::ReceiveEvent receive unexpected event " PUBLIC_LOG_D32,
+        static_cast<int>(event.type));
+    break;
+  }
 }
 
-void MediaStatStub::ResetEventCompleteAllReceived()
-{
-    OSAL::ScopedLock lock(mediaStatMutex_);
-    for (auto& mediaStat : mediaStats_) {
-        mediaStat.completeEventReceived = false;
-    }
+bool MediaStatStub::IsEventCompleteAllReceived() {
+  OSAL::ScopedLock lock(mediaStatMutex_);
+  return std::all_of(
+      mediaStats_.begin(), mediaStats_.end(),
+      [](const MediaStat &stat) { return stat.completeEventReceived.load(); });
 }
-} // Media
-} // OHOS
+
+void MediaStatStub::ResetEventCompleteAllReceived() {
+  OSAL::ScopedLock lock(mediaStatMutex_);
+  for (auto &mediaStat : mediaStats_) {
+    mediaStat.completeEventReceived = false;
+  }
+}
+} // namespace Media
+} // namespace OHOS

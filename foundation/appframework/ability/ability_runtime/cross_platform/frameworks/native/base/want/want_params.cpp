@@ -46,62 +46,62 @@ constexpr int32_t MAX_RECURSION_DEPTH = 100;
 std::string WantParams::GetStringByType(const sptr<IInterface> iIt, int typeId)
 {
     if (typeId == VALUE_TYPE_BOOLEAN) {
-        return static_cast<Boolean *>(IBoolean::Query(iIt))->ToString();
+        return static_cast<Boolean*>(IBoolean::Query(iIt))->ToString();
     } else if (typeId == VALUE_TYPE_BYTE) {
-        return static_cast<Byte *>(IByte::Query(iIt))->ToString();
+        return static_cast<Byte*>(IByte::Query(iIt))->ToString();
     } else if (typeId == VALUE_TYPE_CHAR) {
-        return static_cast<Char *>(IChar::Query(iIt))->ToString();
+        return static_cast<Char*>(IChar::Query(iIt))->ToString();
     } else if (typeId == VALUE_TYPE_SHORT) {
-        return static_cast<Short *>(IShort::Query(iIt))->ToString();
+        return static_cast<Short*>(IShort::Query(iIt))->ToString();
     } else if (typeId == VALUE_TYPE_INT) {
-        return static_cast<Integer *>(IInteger::Query(iIt))->ToString();
+        return static_cast<Integer*>(IInteger::Query(iIt))->ToString();
     } else if (typeId == VALUE_TYPE_LONG) {
-        return static_cast<Long *>(ILong::Query(iIt))->ToString();
+        return static_cast<Long*>(ILong::Query(iIt))->ToString();
     } else if (typeId == VALUE_TYPE_FLOAT) {
-        return static_cast<Float *>(IFloat::Query(iIt))->ToString();
+        return static_cast<Float*>(IFloat::Query(iIt))->ToString();
     } else if (typeId == VALUE_TYPE_DOUBLE) {
-        return static_cast<Double *>(IDouble::Query(iIt))->ToString();
+        return static_cast<Double*>(IDouble::Query(iIt))->ToString();
     } else if (typeId == VALUE_TYPE_STRING) {
-        return static_cast<String *>(IString::Query(iIt))->ToString();
+        return static_cast<String*>(IString::Query(iIt))->ToString();
     } else if (typeId == VALUE_TYPE_ARRAY) {
-        return static_cast<Array *>(IArray::Query(iIt))->ToString();
+        return static_cast<Array*>(IArray::Query(iIt))->ToString();
     } else if (typeId == VALUE_TYPE_WANTPARAMS) {
-        return static_cast<WantParamWrapper *>(IWantParams::Query(iIt))->ToString();
+        return static_cast<WantParamWrapper*>(IWantParams::Query(iIt))->ToString();
     } else {
         return "";
     }
     return "";
 }
 template<typename T1, typename T2, typename T3>
-static void SetNewArray(const AAFwk::InterfaceID &id, AAFwk::IArray *orgIArray, sptr<AAFwk::IArray> &ao);
+static void SetNewArray(const AAFwk::InterfaceID& id, AAFwk::IArray* orgIArray, sptr<AAFwk::IArray>& ao);
 /**
  * @description: A constructor used to create an WantParams instance by using the parameters of an existing
  * WantParams object.
  * @param wantParams  Indicates the existing WantParams object.
  */
-WantParams::WantParams(const WantParams &wantParams)
+WantParams::WantParams(const WantParams& wantParams)
 {
     params_.clear();
     NewParams(wantParams, *this);
 }
 
-WantParams::WantParams(WantParams &&other) noexcept
+WantParams::WantParams(WantParams&& other) noexcept
 {
     *this = std::move(other);
 }
 
 // inner use function
-bool WantParams::NewFds(const WantParams &source, WantParams &dest)
+bool WantParams::NewFds(const WantParams& source, WantParams& dest)
 {
     // Deep copy
     for (auto it : source.fds_) {
         dest.fds_[it.first] = it.second;
     }
     return true;
-}  // namespace AAFwk
+} // namespace AAFwk
 
 // inner use function
-bool WantParams::NewParams(const WantParams &source, WantParams &dest)
+bool WantParams::NewParams(const WantParams& source, WantParams& dest)
 {
     // Deep copy
     for (auto it = source.params_.begin(); it != source.params_.end(); it++) {
@@ -135,9 +135,9 @@ bool WantParams::NewParams(const WantParams &source, WantParams &dest)
         }
     }
     return true;
-}  // namespace AAFwk
+} // namespace AAFwk
 // inner use
-bool WantParams::NewArrayData(IArray *source, sptr<IArray> &dest)
+bool WantParams::NewArrayData(IArray* source, sptr<IArray>& dest)
 {
     if (Array::IsBooleanArray(source)) {
         SetNewArray<bool, AAFwk::Boolean, AAFwk::IBoolean>(AAFwk::g_IID_IBoolean, source, dest);
@@ -174,7 +174,7 @@ bool WantParams::NewArrayData(IArray *source, sptr<IArray> &dest)
  *
  * @param other  Indicates the existing WantParams object.
  */
-WantParams &WantParams::operator=(const WantParams &other)
+WantParams& WantParams::operator=(const WantParams& other)
 {
     if (this != &other) {
         params_.clear();
@@ -185,7 +185,7 @@ WantParams &WantParams::operator=(const WantParams &other)
     return *this;
 }
 
-WantParams &WantParams::operator=(WantParams &&other) noexcept
+WantParams& WantParams::operator=(WantParams&& other) noexcept
 {
     if (this != &other) {
         // free existing resources.
@@ -200,7 +200,7 @@ WantParams &WantParams::operator=(WantParams &&other) noexcept
     return *this;
 }
 
-bool WantParams::operator==(const WantParams &other)
+bool WantParams::operator==(const WantParams& other)
 {
     if (this->params_.size() != other.params_.size()) {
         return false;
@@ -251,7 +251,7 @@ int WantParams::GetDataType(const sptr<IInterface> iIt)
     return VALUE_TYPE_NULL;
 }
 
-sptr<IInterface> WantParams::GetInterfaceByType(int typeId, const std::string &value)
+sptr<IInterface> WantParams::GetInterfaceByType(int typeId, const std::string& value)
 {
     if (typeId == VALUE_TYPE_BOOLEAN) {
         return Boolean::Parse(value);
@@ -284,39 +284,39 @@ bool WantParams::CompareInterface(const sptr<IInterface> iIt1, const sptr<IInter
     switch (typeId) {
         case VALUE_TYPE_BOOLEAN:
             flag =
-                static_cast<Boolean *>(IBoolean::Query(iIt1))->Equals(*(static_cast<Boolean *>(IBoolean::Query(iIt2))));
+                static_cast<Boolean*>(IBoolean::Query(iIt1))->Equals(*(static_cast<Boolean*>(IBoolean::Query(iIt2))));
             break;
         case VALUE_TYPE_BYTE:
-            flag = static_cast<Byte *>(IByte::Query(iIt1))->Equals(*(static_cast<Byte *>(IByte::Query(iIt2))));
+            flag = static_cast<Byte*>(IByte::Query(iIt1))->Equals(*(static_cast<Byte*>(IByte::Query(iIt2))));
             break;
         case VALUE_TYPE_CHAR:
-            flag = static_cast<Char *>(IChar::Query(iIt1))->Equals(*(static_cast<Char *>(IChar::Query(iIt2))));
+            flag = static_cast<Char*>(IChar::Query(iIt1))->Equals(*(static_cast<Char*>(IChar::Query(iIt2))));
             break;
         case VALUE_TYPE_SHORT:
-            flag = static_cast<Short *>(IShort::Query(iIt1))->Equals(*(static_cast<Short *>(IShort::Query(iIt2))));
+            flag = static_cast<Short*>(IShort::Query(iIt1))->Equals(*(static_cast<Short*>(IShort::Query(iIt2))));
             break;
         case VALUE_TYPE_INT:
             flag =
-                static_cast<Integer *>(IInteger::Query(iIt1))->Equals(*(static_cast<Integer *>(IInteger::Query(iIt2))));
+                static_cast<Integer*>(IInteger::Query(iIt1))->Equals(*(static_cast<Integer*>(IInteger::Query(iIt2))));
             break;
         case VALUE_TYPE_LONG:
-            flag = static_cast<Long *>(ILong::Query(iIt1))->Equals(*(static_cast<Long *>(ILong::Query(iIt2))));
+            flag = static_cast<Long*>(ILong::Query(iIt1))->Equals(*(static_cast<Long*>(ILong::Query(iIt2))));
             break;
         case VALUE_TYPE_FLOAT:
-            flag = static_cast<Float *>(IFloat::Query(iIt1))->Equals(*(static_cast<Float *>(IFloat::Query(iIt2))));
+            flag = static_cast<Float*>(IFloat::Query(iIt1))->Equals(*(static_cast<Float*>(IFloat::Query(iIt2))));
             break;
         case VALUE_TYPE_DOUBLE:
-            flag = static_cast<Double *>(IDouble::Query(iIt1))->Equals(*(static_cast<Double *>(IDouble::Query(iIt2))));
+            flag = static_cast<Double*>(IDouble::Query(iIt1))->Equals(*(static_cast<Double*>(IDouble::Query(iIt2))));
             break;
         case VALUE_TYPE_STRING:
-            flag = static_cast<String *>(IString::Query(iIt1))->Equals(*(static_cast<String *>(IString::Query(iIt2))));
+            flag = static_cast<String*>(IString::Query(iIt1))->Equals(*(static_cast<String*>(IString::Query(iIt2))));
             break;
         case VALUE_TYPE_ARRAY:
-            flag = static_cast<Array *>(IArray::Query(iIt1))->Equals(*(static_cast<Array *>(IArray::Query(iIt2))));
+            flag = static_cast<Array*>(IArray::Query(iIt1))->Equals(*(static_cast<Array*>(IArray::Query(iIt2))));
             break;
         case VALUE_TYPE_WANTPARAMS:
-            flag = static_cast<WantParamWrapper *>(IWantParams::Query(iIt1))->
-                Equals(*(static_cast<WantParamWrapper *>(IWantParams::Query(iIt2))));
+            flag = static_cast<WantParamWrapper*>(IWantParams::Query(iIt1))
+                       ->Equals(*(static_cast<WantParamWrapper*>(IWantParams::Query(iIt2))));
             break;
         default:
             break;
@@ -328,7 +328,7 @@ bool WantParams::CompareInterface(const sptr<IInterface> iIt1, const sptr<IInter
  * @description: Sets a parameter in key-value pair format.
  * @param key Indicates the key matching the parameter.
  */
-void WantParams::SetParam(const std::string &key, IInterface *value)
+void WantParams::SetParam(const std::string& key, IInterface* value)
 {
     params_[key] = value;
 }
@@ -338,7 +338,7 @@ void WantParams::SetParam(const std::string &key, IInterface *value)
  * @param key Indicates the key matching the parameter.
  * @return Returns the value matching the given key.
  */
-sptr<IInterface> WantParams::GetParam(const std::string &key) const
+sptr<IInterface> WantParams::GetParam(const std::string& key) const
 {
     auto it = params_.find(key);
     if (it == params_.cend()) {
@@ -350,7 +350,7 @@ sptr<IInterface> WantParams::GetParam(const std::string &key) const
 WantParams WantParams::GetWantParams(const std::string& key) const
 {
     auto value = GetParam(key);
-    IWantParams *wp = IWantParams::Query(value);
+    IWantParams* wp = IWantParams::Query(value);
     if (wp != nullptr) {
         return WantParamWrapper::Unbox(wp);
     }
@@ -360,7 +360,7 @@ WantParams WantParams::GetWantParams(const std::string& key) const
 std::string WantParams::GetStringParam(const std::string& key) const
 {
     auto value = GetParam(key);
-    IString *ao = IString::Query(value);
+    IString* ao = IString::Query(value);
     if (ao != nullptr) {
         return String::Unbox(ao);
     }
@@ -370,7 +370,7 @@ std::string WantParams::GetStringParam(const std::string& key) const
 int WantParams::GetIntParam(const std::string& key, const int defaultValue) const
 {
     auto value = GetParam(key);
-    IInteger *ao = IInteger::Query(value);
+    IInteger* ao = IInteger::Query(value);
     if (ao != nullptr) {
         return Integer::Unbox(ao);
     }
@@ -383,7 +383,7 @@ int WantParams::GetIntParam(const std::string& key, const int defaultValue) cons
  * @return Returns the value matching the given key.
  */
 
-const std::map<std::string, sptr<IInterface>> &WantParams::GetParams() const
+const std::map<std::string, sptr<IInterface>>& WantParams::GetParams() const
 {
     return params_;
 }
@@ -408,7 +408,7 @@ const std::set<std::string> WantParams::KeySet() const
  * @description: Removes the parameter matching the given key.
  * @param key Indicates the key matching the parameter to be removed.
  */
-void WantParams::Remove(const std::string &key)
+void WantParams::Remove(const std::string& key)
 {
     params_.erase(key);
 }
@@ -418,7 +418,7 @@ void WantParams::Remove(const std::string &key)
  * @param key Indicates the key to check.
  * @return Returns true if the Want contains the key; returns false otherwise.
  */
-bool WantParams::HasParam(const std::string &key) const
+bool WantParams::HasParam(const std::string& key) const
 {
     return (params_.count(key) > 0);
 }
@@ -442,7 +442,7 @@ bool WantParams::IsEmpty() const
 }
 
 template<typename dataType, typename className>
-static bool SetArray(const InterfaceID &id, const std::vector<dataType> &value, sptr<IArray> &ao)
+static bool SetArray(const InterfaceID& id, const std::vector<dataType>& value, sptr<IArray>& ao)
 {
     typename std::vector<dataType>::size_type size = value.size();
     ao = new (std::nothrow) Array(size, id);
@@ -456,11 +456,11 @@ static bool SetArray(const InterfaceID &id, const std::vector<dataType> &value, 
 }
 
 template<typename T1, typename T2, typename T3>
-static void FillArray(IArray *ao, std::vector<T1> &array)
+static void FillArray(IArray* ao, std::vector<T1>& array)
 {
-    auto func = [&](IInterface *object) {
+    auto func = [&](IInterface* object) {
         if (object != nullptr) {
-            T3 *value = T3::Query(object);
+            T3* value = T3::Query(object);
             if (value != nullptr) {
                 array.push_back(T2::Unbox(value));
             }
@@ -470,15 +470,15 @@ static void FillArray(IArray *ao, std::vector<T1> &array)
 }
 // inner use template function
 template<typename T1, typename T2, typename T3>
-static void SetNewArray(const AAFwk::InterfaceID &id, AAFwk::IArray *orgIArray, sptr<AAFwk::IArray> &ao)
+static void SetNewArray(const AAFwk::InterfaceID& id, AAFwk::IArray* orgIArray, sptr<AAFwk::IArray>& ao)
 {
     if (orgIArray == nullptr) {
         return;
     }
     std::vector<T1> array;
-    auto func = [&](IInterface *object) {
+    auto func = [&](IInterface* object) {
         if (object != nullptr) {
-            T3 *value = T3::Query(object);
+            T3* value = T3::Query(object);
             if (value != nullptr) {
                 array.push_back(T2::Unbox(value));
             }
@@ -533,5 +533,5 @@ void WantParams::DupAllFd()
         }
     }
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

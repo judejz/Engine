@@ -16,46 +16,54 @@
 #ifndef AVMETADATAHELPER_SERVICE_CLIENT_H
 #define AVMETADATAHELPER_SERVICE_CLIENT_H
 
+#include "helper_listener_stub.h"
 #include "i_avmetadatahelper_service.h"
 #include "i_standard_avmetadatahelper_service.h"
 #include "media_data_source_stub.h"
-#include "helper_listener_stub.h"
 
 namespace OHOS {
 namespace Media {
-class AVMetadataHelperClient : public IAVMetadataHelperService, public NoCopyable {
+class AVMetadataHelperClient : public IAVMetadataHelperService,
+                               public NoCopyable {
 public:
-    static std::shared_ptr<AVMetadataHelperClient> Create(const sptr<IStandardAVMetadataHelperService> &ipcProxy);
-    explicit AVMetadataHelperClient(const sptr<IStandardAVMetadataHelperService> &ipcProxy);
-    ~AVMetadataHelperClient();
+  static std::shared_ptr<AVMetadataHelperClient>
+  Create(const sptr<IStandardAVMetadataHelperService> &ipcProxy);
+  explicit AVMetadataHelperClient(
+      const sptr<IStandardAVMetadataHelperService> &ipcProxy);
+  ~AVMetadataHelperClient();
 
-    // IAVMetadataHelperService override
-    int32_t SetHelperCallback(const std::shared_ptr<HelperCallback> &callback) override;
-    int32_t SetSource(const std::string &uri, int32_t usage) override;
-    int32_t SetSource(int32_t fd, int64_t offset, int64_t size, int32_t usage) override;
-    int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) override;
-    std::string ResolveMetadata(int32_t key) override;
-    std::unordered_map<int32_t, std::string> ResolveMetadata() override;
-    std::shared_ptr<Meta> GetAVMetadata() override;
-    std::shared_ptr<AVSharedMemory> FetchArtPicture() override;
-    std::shared_ptr<AVSharedMemory> FetchFrameAtTime(int64_t timeUs,
-        int32_t option, const OutputConfiguration &param) override;
-    std::shared_ptr<AVBuffer> FetchFrameYuv(int64_t timeUs,
-        int32_t option, const OutputConfiguration &param) override;
-    int32_t GetTimeByFrameIndex(uint32_t index, uint64_t &time) override;
-    int32_t GetFrameIndexByTime(uint64_t time, uint32_t &index) override;
-    void Release() override;
+  // IAVMetadataHelperService override
+  int32_t
+  SetHelperCallback(const std::shared_ptr<HelperCallback> &callback) override;
+  int32_t SetSource(const std::string &uri, int32_t usage) override;
+  int32_t SetSource(int32_t fd, int64_t offset, int64_t size,
+                    int32_t usage) override;
+  int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) override;
+  std::string ResolveMetadata(int32_t key) override;
+  std::unordered_map<int32_t, std::string> ResolveMetadata() override;
+  std::shared_ptr<Meta> GetAVMetadata() override;
+  std::shared_ptr<AVSharedMemory> FetchArtPicture() override;
+  std::shared_ptr<AVSharedMemory>
+  FetchFrameAtTime(int64_t timeUs, int32_t option,
+                   const OutputConfiguration &param) override;
+  std::shared_ptr<AVBuffer>
+  FetchFrameYuv(int64_t timeUs, int32_t option,
+                const OutputConfiguration &param) override;
+  int32_t GetTimeByFrameIndex(uint32_t index, uint64_t &time) override;
+  int32_t GetFrameIndexByTime(uint64_t time, uint32_t &index) override;
+  void Release() override;
 
-    // AVMetadataHelperClient
-    void MediaServerDied();
+  // AVMetadataHelperClient
+  void MediaServerDied();
+
 private:
-    int32_t CreateListenerObject();
+  int32_t CreateListenerObject();
 
-    sptr<IStandardAVMetadataHelperService> avMetadataHelperProxy_ = nullptr;
-    std::mutex mutex_;
-    std::shared_ptr<HelperCallback> callback_ = nullptr;
-    sptr<MediaDataSourceStub> dataSrcStub_ = nullptr;
-    sptr<HelperListenerStub> listenerStub_ = nullptr;
+  sptr<IStandardAVMetadataHelperService> avMetadataHelperProxy_ = nullptr;
+  std::mutex mutex_;
+  std::shared_ptr<HelperCallback> callback_ = nullptr;
+  sptr<MediaDataSourceStub> dataSrcStub_ = nullptr;
+  sptr<HelperListenerStub> listenerStub_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

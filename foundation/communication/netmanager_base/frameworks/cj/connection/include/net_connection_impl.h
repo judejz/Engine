@@ -64,6 +64,7 @@ private:
 
 class NetConnectionProxy : public OHOS::FFI::FFIData {
     DECL_TYPE(NetConnectionProxy, OHOS::FFI::FFIData);
+
 public:
     NetConnectionProxy(CNetSpecifier specifier, uint32_t timeout);
 

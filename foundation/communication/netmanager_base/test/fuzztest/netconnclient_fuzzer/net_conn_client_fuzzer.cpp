@@ -78,7 +78,7 @@ SecureData GetSecureDataFromData(int8_t strlen)
     for (int i = 0; i < strlen - 1; i++) {
         cstr[i] = NetConnGetData<char>();
     }
-    secureData.append(cstr, strlen-1);
+    secureData.append(cstr, strlen - 1);
     return secureData;
 }
 
@@ -390,7 +390,7 @@ void RegisterNetSupplierCallbackFuzzTest(const uint8_t *data, size_t size)
 
     OnRemoteRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_SUPPLIER_CALLBACK),
                     dataParcelNoSupplierId);
-    
+
     MessageParcel dataParcelNoRemoteObject;
     if (!IsConnClientDataAndSizeValid(data, size, dataParcelNoRemoteObject)) {
         return;
@@ -431,7 +431,7 @@ void RegisterNetConnCallbackBySpecifierFuzzTest(const uint8_t *data, size_t size
 
     OnRemoteRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_CONN_CALLBACK_BY_SPECIFIER),
                     dataParcelNoNetSpecifier);
-    
+
     MessageParcel dataParcelNoRemoteObject;
     if (!IsConnClientDataAndSizeValid(data, size, dataParcelNoRemoteObject)) {
         return;
@@ -487,7 +487,7 @@ void UnregisterNetConnCallbackFuzzTest(const uint8_t *data, size_t size)
     dataParcel.WriteRemoteObject(callback->AsObject().GetRefPtr());
 
     OnRemoteRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UNREGISTER_NET_CONN_CALLBACK), dataParcel);
-    
+
     MessageParcel dataParcelNoRemoteObject;
     if (!WriteInterfaceToken(dataParcelNoRemoteObject)) {
         return;
@@ -577,7 +577,6 @@ void IsDefaultNetMeteredFuzzTest(const uint8_t *data, size_t size)
     }
     OnRemoteRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_IS_DEFAULT_NET_METERED), dataParcel);
 }
-
 
 void SetAppHttpProxyFuzzTest(const uint8_t *data, size_t size)
 {
@@ -693,7 +692,7 @@ void GetNetInterfaceConfigurationFuzzTest(const uint8_t *data, size_t size)
     }
     dataParcel.WriteString(iface);
     OnRemoteRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_INTERFACE_CONFIGURATION), dataParcel);
-    
+
     MessageParcel dataParcelNoIface;
     if (!IsConnClientDataAndSizeValid(data, size, dataParcelNoIface)) {
         return;
@@ -723,7 +722,7 @@ void SetInternetPermissionFuzzTest(const uint8_t *data, size_t size)
 
     dataParcelNoUid.WriteUint8(allow);
     OnRemoteRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_INTERNET_PERMISSION), dataParcelNoUid);
-    
+
     MessageParcel dataParcelNoAllow;
     if (!IsConnClientDataAndSizeValid(data, size, dataParcelNoAllow)) {
         return;
@@ -836,8 +835,7 @@ void RegisterNetDetectionCallbackFuzzTest(const uint8_t *data, size_t size)
     dataParcel.WriteInt32(netId);
     dataParcel.WriteRemoteObject(callback->AsObject().GetRefPtr());
 
-    OnRemoteRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_DETECTION_RET_CALLBACK),
-                    dataParcel);
+    OnRemoteRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_DETECTION_RET_CALLBACK), dataParcel);
 
     MessageParcel dataParcelNoNetId;
     if (!IsConnClientDataAndSizeValid(data, size, dataParcelNoNetId)) {
@@ -874,9 +872,8 @@ void UnRegisterNetDetectionCallbackFuzzTest(const uint8_t *data, size_t size)
     dataParcel.WriteInt32(netId);
     dataParcel.WriteRemoteObject(callback->AsObject().GetRefPtr());
 
-    OnRemoteRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UNREGISTER_NET_DETECTION_RET_CALLBACK),
-                    dataParcel);
-    
+    OnRemoteRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UNREGISTER_NET_DETECTION_RET_CALLBACK), dataParcel);
+
     MessageParcel dataParcelNoNetId;
     if (!IsConnClientDataAndSizeValid(data, size, dataParcelNoNetId)) {
         return;
@@ -910,7 +907,7 @@ void GetSpecificNetFuzzTest(const uint8_t *data, size_t size)
     dataParcel.WriteUint32(bearerType);
 
     OnRemoteRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_SPECIFIC_NET), dataParcel);
-    
+
     MessageParcel dataParcelNoBearerType;
     if (!IsConnClientDataAndSizeValid(data, size, dataParcelNoBearerType)) {
         return;

@@ -52,8 +52,8 @@ public:
     virtual std::pair<float, float> CalculatePointCenterX(
         const LinearVector<float>& itemHalfSizes, float margin, float padding, float space, int32_t index);
     void CalculateHoverIndex(const LinearVector<float>& itemHalfSizes);
-    bool isHoverPoint(const PointF& hoverPoint, const OffsetF& leftCenter,
-        const OffsetF& rightCenter, const LinearVector<float>& itemHalfSizes);
+    bool isHoverPoint(const PointF& hoverPoint, const OffsetF& leftCenter, const OffsetF& rightCenter,
+        const LinearVector<float>& itemHalfSizes);
 
     void UpdateBackground(const PaintWrapper* paintWrapper);
     void SetCurrentIndex(int32_t index)
@@ -150,6 +150,7 @@ public:
     {
         isHorizontalAndRightToLeft_ = axis_ == Axis::HORIZONTAL && textDirection == TextDirection::RTL;
     }
+
 protected:
     struct StarAndEndPointCenter {
         float startLongPointLeftCenterX = 0.0f;
@@ -158,8 +159,7 @@ protected:
         float endLongPointRightCenterX = 0.0f;
     };
     virtual std::pair<float, float> CalculatePointCenterX(const StarAndEndPointCenter& starAndEndPointCenter,
-        const LinearVector<float>& startVectorBlackPointCenterX,
-        const LinearVector<float>& endVectorBlackPointCenterX);
+        const LinearVector<float>& startVectorBlackPointCenterX, const LinearVector<float>& endVectorBlackPointCenterX);
     virtual std::tuple<std::pair<float, float>, LinearVector<float>> CalculateLongPointCenterX(
         const PaintWrapper* paintWrapper);
     virtual std::pair<float, float> ForwardCalculation(

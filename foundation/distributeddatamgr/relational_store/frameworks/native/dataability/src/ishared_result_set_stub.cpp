@@ -24,100 +24,101 @@ namespace OHOS::NativeRdb {
 using namespace OHOS::Rdb;
 
 std::function<sptr<ISharedResultSet>(std::shared_ptr<AbsSharedResultSet>,
-    MessageParcel &)> ISharedResultSet::providerCreator_ = ISharedResultSetStub::CreateStub;
-constexpr ISharedResultSetStub::Handler ISharedResultSetStub::handlers[static_cast<uint32_t>(ResultSetCode::FUNC_BUTT)];
+                                     MessageParcel &)>
+    ISharedResultSet::providerCreator_ = ISharedResultSetStub::CreateStub;
+constexpr ISharedResultSetStub::Handler
+    ISharedResultSetStub::handlers[static_cast<uint32_t>(
+        ResultSetCode::FUNC_BUTT)];
 
-sptr<ISharedResultSet> ISharedResultSetStub::CreateStub(std::shared_ptr<AbsSharedResultSet> result,
-    OHOS::MessageParcel &parcel)
-{
-    sptr<ISharedResultSet> stub = new (std::nothrow) ISharedResultSetStub(result);
-    if (stub == nullptr) {
-        LOG_ERROR("stub is nullptr.");
-        return nullptr;
-    }
-    if (result == nullptr) {
-        LOG_ERROR("result is nullptr.");
-        return nullptr;
-    }
-    parcel.WriteRemoteObject(stub->AsObject());
-    auto block = result->GetBlock();
-    if (block != nullptr) {
-        block->WriteMessageParcel(parcel);
-    }
-    return stub;
+sptr<ISharedResultSet>
+ISharedResultSetStub::CreateStub(std::shared_ptr<AbsSharedResultSet> result,
+                                 OHOS::MessageParcel &parcel) {
+  sptr<ISharedResultSet> stub = new (std::nothrow) ISharedResultSetStub(result);
+  if (stub == nullptr) {
+    LOG_ERROR("stub is nullptr.");
+    return nullptr;
+  }
+  if (result == nullptr) {
+    LOG_ERROR("result is nullptr.");
+    return nullptr;
+  }
+  parcel.WriteRemoteObject(stub->AsObject());
+  auto block = result->GetBlock();
+  if (block != nullptr) {
+    block->WriteMessageParcel(parcel);
+  }
+  return stub;
 }
 
-ISharedResultSetStub::ISharedResultSetStub(std::shared_ptr<AbsSharedResultSet> resultSet)
-    : resultSet_(std::move(resultSet))
-{
-}
-ISharedResultSetStub::~ISharedResultSetStub()
-{
-}
+ISharedResultSetStub::ISharedResultSetStub(
+    std::shared_ptr<AbsSharedResultSet> resultSet)
+    : resultSet_(std::move(resultSet)) {}
+ISharedResultSetStub::~ISharedResultSetStub() {}
 
-int ISharedResultSetStub::OnRemoteRequest(uint32_t code, OHOS::MessageParcel &data,
-    OHOS::MessageParcel &reply, OHOS::MessageOption &option)
-{
-    if (GetDescriptor() != data.ReadInterfaceToken()) {
-        LOG_ERROR("IPC descriptor is  not equal.");
-        return INVALID_FD;
-    }
+int ISharedResultSetStub::OnRemoteRequest(uint32_t code,
+                                          OHOS::MessageParcel &data,
+                                          OHOS::MessageParcel &reply,
+                                          OHOS::MessageOption &option) {
+  if (GetDescriptor() != data.ReadInterfaceToken()) {
+    LOG_ERROR("IPC descriptor is  not equal.");
+    return INVALID_FD;
+  }
 
-    if (code >= static_cast<uint32_t>(ResultSetCode::FUNC_BUTT)) {
-        LOG_ERROR("OnRemoteRequest method code(%{public}d) out of range.", code);
-        return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-    }
-    Handler handler = handlers[code];
-    if (handler == nullptr) {
-        LOG_ERROR("OnRemoteRequest method code(%{public}d) is not support.", code);
-        return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
-    }
-    return (this->*handler)(data, reply);
+  if (code >= static_cast<uint32_t>(ResultSetCode::FUNC_BUTT)) {
+    LOG_ERROR("OnRemoteRequest method code(%{public}d) out of range.", code);
+    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  }
+  Handler handler = handlers[code];
+  if (handler == nullptr) {
+    LOG_ERROR("OnRemoteRequest method code(%{public}d) is not support.", code);
+    return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
+  }
+  return (this->*handler)(data, reply);
 }
 
-int ISharedResultSetStub::HandleGetRowCountRequest(MessageParcel &data, MessageParcel &reply)
-{
-    int count = -1;
-    int errCode = resultSet_->GetRowCount(count);
-    reply.WriteInt32(errCode);
-    if (errCode == E_OK) {
-        reply.WriteInt32(count);
-    }
-    LOG_DEBUG("HandleGetRowCountRequest call %{public}d", errCode);
-    return NO_ERROR;
+int ISharedResultSetStub::HandleGetRowCountRequest(MessageParcel &data,
+                                                   MessageParcel &reply) {
+  int count = -1;
+  int errCode = resultSet_->GetRowCount(count);
+  reply.WriteInt32(errCode);
+  if (errCode == E_OK) {
+    reply.WriteInt32(count);
+  }
+  LOG_DEBUG("HandleGetRowCountRequest call %{public}d", errCode);
+  return NO_ERROR;
 }
 
-int ISharedResultSetStub::HandleGetColumnNamesRequest(MessageParcel &data, MessageParcel &reply)
-{
-    auto [errCode, names] = GetColumnNames();
-    reply.WriteInt32(errCode);
-    if (errCode == E_OK) {
-        reply.WriteStringVector(names);
-    }
-    LOG_DEBUG("HandleGetColumnNamesRequest call %{public}d", errCode);
-    return NO_ERROR;
+int ISharedResultSetStub::HandleGetColumnNamesRequest(MessageParcel &data,
+                                                      MessageParcel &reply) {
+  auto [errCode, names] = GetColumnNames();
+  reply.WriteInt32(errCode);
+  if (errCode == E_OK) {
+    reply.WriteStringVector(names);
+  }
+  LOG_DEBUG("HandleGetColumnNamesRequest call %{public}d", errCode);
+  return NO_ERROR;
 }
 
-int ISharedResultSetStub::HandleOnGoRequest(MessageParcel &data, MessageParcel &reply)
-{
-    int oldRow = data.ReadInt32();
-    int newRow = data.ReadInt32();
-    int errCode = resultSet_->OnGo(oldRow, newRow);
-    reply.WriteInt32(errCode);
-    LOG_DEBUG("HandleOnGoRequest call %{public}d", errCode);
-    return NO_ERROR;
+int ISharedResultSetStub::HandleOnGoRequest(MessageParcel &data,
+                                            MessageParcel &reply) {
+  int oldRow = data.ReadInt32();
+  int newRow = data.ReadInt32();
+  int errCode = resultSet_->OnGo(oldRow, newRow);
+  reply.WriteInt32(errCode);
+  LOG_DEBUG("HandleOnGoRequest call %{public}d", errCode);
+  return NO_ERROR;
 }
 
-int ISharedResultSetStub::HandleCloseRequest(MessageParcel &data, MessageParcel &reply)
-{
-    int errCode = resultSet_->Close();
-    reply.WriteInt32(errCode);
-    LOG_DEBUG("HandleCloseRequest call %{public}d", errCode);
-    return NO_ERROR;
+int ISharedResultSetStub::HandleCloseRequest(MessageParcel &data,
+                                             MessageParcel &reply) {
+  int errCode = resultSet_->Close();
+  reply.WriteInt32(errCode);
+  LOG_DEBUG("HandleCloseRequest call %{public}d", errCode);
+  return NO_ERROR;
 }
 
-std::pair<int, std::vector<std::string>> ISharedResultSetStub::GetColumnNames()
-{
-    return resultSet_->GetColumnNames();
+std::pair<int, std::vector<std::string>>
+ISharedResultSetStub::GetColumnNames() {
+  return resultSet_->GetColumnNames();
 }
 } // namespace OHOS::NativeRdb

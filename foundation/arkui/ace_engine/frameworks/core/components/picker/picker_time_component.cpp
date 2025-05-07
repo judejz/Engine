@@ -104,8 +104,8 @@ void PickerTimeComponent::HandleHourColumnBuilding()
     }
 }
 
-std::string PickerTimeComponent::GetSelectedObject(bool isColumnChange,
-    const std::string& changeColumnTag, int32_t status) const
+std::string PickerTimeComponent::GetSelectedObject(
+    bool isColumnChange, const std::string& changeColumnTag, int32_t status) const
 {
     auto time = selectedTime_;
     if (isColumnChange) {
@@ -114,8 +114,8 @@ std::string PickerTimeComponent::GetSelectedObject(bool isColumnChange,
     return time.ToString(true, hasSecond_, status);
 }
 
-void PickerTimeComponent::OnDataLinking(const std::string& tag, bool isAdd, uint32_t index,
-    std::vector<std::string>& resultTags)
+void PickerTimeComponent::OnDataLinking(
+    const std::string& tag, bool isAdd, uint32_t index, std::vector<std::string>& resultTags)
 {
     if (tag != PICKER_HOUR_COLUMN) {
         return;
@@ -149,26 +149,26 @@ void PickerTimeComponent::HandleHour12Change(bool isAdd, uint32_t index, std::ve
     }
 
     if (amPm->GetCurrentIndex() == 0 && isAdd && index == 11) { // hour index start from 0 to 11
-        amPm->SetCurrentIndex(1); // add to PM's index
+        amPm->SetCurrentIndex(1);                               // add to PM's index
         resultTags.emplace_back(PICKER_AMPM_COLUMN);
         return;
     }
 
     if (amPm->GetCurrentIndex() == 1 && !isAdd && index == 10) { // reduce to 11 hour (index is 10)
-        amPm->SetCurrentIndex(0); // change to AM whose index is 0
+        amPm->SetCurrentIndex(0);                                // change to AM whose index is 0
         resultTags.emplace_back(PICKER_AMPM_COLUMN);
         return;
     }
 
     if (amPm->GetCurrentIndex() == 1 && isAdd && index == 11) { // is PM (index is 1) and last hour (index is 11)
-        amPm->SetCurrentIndex(0); // change to PM (index is 0)
+        amPm->SetCurrentIndex(0);                               // change to PM (index is 0)
         resultTags.emplace_back(PICKER_AMPM_COLUMN);
         resultTags.emplace_back(PICKER_MONTHDAY_COLUMN);
         return;
     }
 
     if (amPm->GetCurrentIndex() == 0 && !isAdd && index == 10) { // reduce to 11 hour(index is 10)
-        amPm->SetCurrentIndex(1); // change to PM
+        amPm->SetCurrentIndex(1);                                // change to PM
         resultTags.emplace_back(PICKER_AMPM_COLUMN);
         resultTags.emplace_back(PICKER_MONTHDAY_COLUMN);
         return;
@@ -269,13 +269,13 @@ bool PickerTimeComponent::IsAmHour(uint32_t hourOf24) const
 uint32_t PickerTimeComponent::GetAmPmHour(uint32_t hourOf24) const
 {
     if (hourOf24 == 0) {
-        return 12; // AM 12:00 means 00:00 in 24 hour style
+        return 12;                                // AM 12:00 means 00:00 in 24 hour style
     } else if (1 <= hourOf24 && hourOf24 <= 11) { // 00:00 to 11:00 is the same for any hour style
         return hourOf24;
     } else if (hourOf24 == 12) { // 12:00 means PM start hour
-        return 12; // 12 PM
-    } else { // hour from 13 to 23
-        return hourOf24 - 12; // need reduce 12 to 12 hours style
+        return 12;               // 12 PM
+    } else {                     // hour from 13 to 23
+        return hourOf24 - 12;    // need reduce 12 to 12 hours style
     }
 }
 
@@ -323,7 +323,7 @@ std::string PickerTimeComponent::GetSecondFormatString(uint32_t second) const
 std::string PickerTimeComponent::AddZeroPrefix(const std::string& value) const
 {
     if (value.size() == 1 && '0' <= value[0] && value[0] <= '9') { // value is number in range [0, 9]
-        return std::string("0") + value; // add prefix '0'
+        return std::string("0") + value;                           // add prefix '0'
     }
     return value;
 }

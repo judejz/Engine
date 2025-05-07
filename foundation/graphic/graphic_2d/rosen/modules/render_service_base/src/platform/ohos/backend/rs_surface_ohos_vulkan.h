@@ -17,18 +17,19 @@
 #define RS_SURFACE_OHOS_VULKAN_H
 
 #include <cstdint>
-
 #include <list>
-#include <unordered_map>
-#include "native_window.h"
-#include "vulkan/vulkan_core.h"
-#include "platform/ohos/backend/rs_vulkan_context.h"
-#include "sync_fence.h"
-#include "native_buffer_utils.h"
-#include "image/image.h"
-#include "platform/ohos/rs_surface_ohos.h"
-#include "rs_surface_frame_ohos_vulkan.h"
 #include <surface.h>
+#include <unordered_map>
+
+#include "native_buffer_utils.h"
+#include "native_window.h"
+#include "rs_surface_frame_ohos_vulkan.h"
+#include "sync_fence.h"
+#include "vulkan/vulkan_core.h"
+
+#include "image/image.h"
+#include "platform/ohos/backend/rs_vulkan_context.h"
+#include "platform/ohos/rs_surface_ohos.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -38,11 +39,11 @@ struct DestroySemaphoreInfo {
     VkSemaphore mSemaphore;
 
     int mRefs = 2;
-    DestroySemaphoreInfo(PFN_vkDestroySemaphore destroyFunction, VkDevice device,
-                        VkSemaphore semaphore)
-        : mDestroyFunction(destroyFunction), mDevice(device), mSemaphore(semaphore) {}
+    DestroySemaphoreInfo(PFN_vkDestroySemaphore destroyFunction, VkDevice device, VkSemaphore semaphore)
+        : mDestroyFunction(destroyFunction), mDevice(device), mSemaphore(semaphore)
+    {}
 
-    static void DestroySemaphore(void *context)
+    static void DestroySemaphore(void* context)
     {
         if (context == nullptr) {
             return;
@@ -87,6 +88,7 @@ public:
         }
         mSurfaceMap.clear();
     }
+
 private:
     struct NativeWindow* mNativeWindow = nullptr;
     int mWidth = -1;
@@ -96,10 +98,10 @@ private:
     std::list<NativeWindowBuffer*> mSurfaceList;
     std::unordered_map<NativeWindowBuffer*, NativeBufferUtils::NativeSurfaceInfo> mSurfaceMap;
     std::shared_ptr<Drawing::GPUContext> mSkContext = nullptr;
-    int32_t RequestNativeWindowBuffer(NativeWindowBuffer** nativeWindowBuffer,
-        int32_t width, int32_t height, int& fenceFd, bool useAFBC, bool isProtected = false);
-    void CreateVkSemaphore(VkSemaphore& semaphore,
-        RsVulkanContext& vkContext, NativeBufferUtils::NativeSurfaceInfo& nativeSurface);
+    int32_t RequestNativeWindowBuffer(NativeWindowBuffer** nativeWindowBuffer, int32_t width, int32_t height,
+        int& fenceFd, bool useAFBC, bool isProtected = false);
+    void CreateVkSemaphore(
+        VkSemaphore& semaphore, RsVulkanContext& vkContext, NativeBufferUtils::NativeSurfaceInfo& nativeSurface);
 };
 
 } // namespace Rosen

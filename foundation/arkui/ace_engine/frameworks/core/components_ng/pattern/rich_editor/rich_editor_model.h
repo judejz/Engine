@@ -58,10 +58,8 @@ struct SpanPositionInfo {
 
     std::string ToString() const
     {
-        return "spanIndex: " + std::to_string(spanIndex_)
-            + ", spanStart: " + std::to_string(spanStart_)
-            + ", spanEnd" + std::to_string(spanEnd_)
-            + ", spanOffset: " + std::to_string(spanOffset_);
+        return "spanIndex: " + std::to_string(spanIndex_) + ", spanStart: " + std::to_string(spanStart_) + ", spanEnd" +
+               std::to_string(spanEnd_) + ", spanOffset: " + std::to_string(spanOffset_);
     }
 };
 
@@ -196,11 +194,8 @@ struct RangeOptions {
 
     std::string ToString() const
     {
-        return "["
-            + (start ? std::to_string(*start) : "nullopt")
-            + ","
-            + (end ? std::to_string(*end) : "nullopt")
-            + "]";
+        return "[" + (start ? std::to_string(*start) : "nullopt") + "," + (end ? std::to_string(*end) : "nullopt") +
+               "]";
     }
 };
 
@@ -281,8 +276,8 @@ class ACE_EXPORT RichEditorBaseControllerBase : public AceType {
 public:
     virtual int32_t GetCaretOffset() = 0;
     virtual bool SetCaretOffset(int32_t caretPosition) = 0;
-    virtual void SetTypingStyle(std::optional<struct UpdateSpanStyle> typingStyle,
-        std::optional<TextStyle> textStyle) = 0;
+    virtual void SetTypingStyle(
+        std::optional<struct UpdateSpanStyle> typingStyle, std::optional<TextStyle> textStyle) = 0;
     virtual std::optional<struct UpdateSpanStyle> GetTypingStyle() = 0;
     virtual void CloseSelectionMenu() = 0;
     virtual bool IsEditing() = 0;
@@ -302,8 +297,7 @@ public:
     virtual int32_t AddSymbolSpan(const SymbolSpanOptions& options) = 0;
     virtual int32_t AddPlaceholderSpan(const RefPtr<NG::UINode>& customNode, const SpanOptionBase& options) = 0;
     virtual void UpdateParagraphStyle(int32_t start, int32_t end, const UpdateParagraphStyle& style) = 0;
-    virtual void UpdateSpanStyle(
-        int32_t start, int32_t end, TextStyle textStyle, ImageSpanAttribute imageStyle) = 0;
+    virtual void UpdateSpanStyle(int32_t start, int32_t end, TextStyle textStyle, ImageSpanAttribute imageStyle) = 0;
     virtual void SetUpdateSpanStyle(struct UpdateSpanStyle updateSpanStyle) = 0;
     virtual SelectionInfo GetSpansInfo(int32_t start, int32_t end) = 0;
     virtual std::vector<ParagraphInfo> GetParagraphsInfo(int32_t start, int32_t end) = 0;
@@ -320,8 +314,8 @@ public:
     virtual void SetStyledString(const RefPtr<SpanStringBase>& value) = 0;
     virtual RefPtr<SpanStringBase> GetStyledString() = 0;
     virtual SelectionRangeInfo GetSelection() = 0;
-    virtual void SetOnWillChange(std::function<bool(const NG::StyledStringChangeValue&)> && func) = 0;
-    virtual void SetOnDidChange(std::function<void(const NG::StyledStringChangeValue&)> && func) = 0;
+    virtual void SetOnWillChange(std::function<bool(const NG::StyledStringChangeValue&)>&& func) = 0;
+    virtual void SetOnDidChange(std::function<void(const NG::StyledStringChangeValue&)>&& func) = 0;
 };
 
 class ACE_FORCE_EXPORT RichEditorModel {
@@ -357,8 +351,10 @@ public:
     virtual void SetOnCut(std::function<void(NG::TextCommonEvent&)>&& func) = 0;
     virtual void SetOnCopy(std::function<void(NG::TextCommonEvent&)>&& func) = 0;
     virtual void SetSelectionMenuOptions(
-        const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick) {}
+        const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick)
+    {}
     virtual void SetRequestKeyboardOnFocus(bool needToRequest) {}
+
 private:
     static std::unique_ptr<RichEditorModel> instance_;
     static std::mutex mutex_;

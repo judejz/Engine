@@ -21,10 +21,10 @@
 #include <map>
 #include <string>
 
-#include "base/memory/ace_type.h"
-#include "base/memory/referenced.h"
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/rect_t.h"
+#include "base/memory/ace_type.h"
+#include "base/memory/referenced.h"
 #include "core/event/touch_event.h"
 
 namespace OHOS::Ace::NG {
@@ -73,15 +73,15 @@ struct EventTreeRecord {
 
     void AddGestureSnapshot(int32_t finger, RefPtr<GestureSnapshot>&& gesture);
 
-    void AddGestureProcedure(uint64_t id,
-        const std::string& procedure, const std::string& state, const std::string& disposal, int64_t timestamp = 0);
+    void AddGestureProcedure(uint64_t id, const std::string& procedure, const std::string& state,
+        const std::string& disposal, int64_t timestamp = 0);
 
-    void AddGestureProcedure(uint64_t id,
-        const TouchEvent& point, const std::string& state, const std::string& disposal, int64_t timestamp = 0);
+    void AddGestureProcedure(uint64_t id, const TouchEvent& point, const std::string& state,
+        const std::string& disposal, int64_t timestamp = 0);
 
     void Dump(std::list<std::pair<int32_t, std::string>>& dumpList, int32_t depth, int32_t startNumber = 0) const;
 
     std::list<EventTree> eventTreeList;
 };
-}
+} // namespace OHOS::Ace::NG
 #endif

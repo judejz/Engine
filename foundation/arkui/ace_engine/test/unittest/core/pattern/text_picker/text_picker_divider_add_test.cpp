@@ -20,11 +20,11 @@
 
 #define private public
 #define protected public
+#include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/common/mock_theme_default.h"
 #include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "test/mock/base/mock_task_executor.h"
-#include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/rosen/mock_canvas.h"
 
 #include "base/geometry/dimension.h"
@@ -266,7 +266,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines001, TestSize.Level1)
     ASSERT_NE(textPickerPaintMethod, nullptr);
     ItemDivider itemDivider;
     itemDivider.strokeWidth = TEST_STROKEWIDTH_10;
-    
+
     /**
      * @tc.steps: step2. set the dividerInfo
      * @tc.expected: strokeWidth is equal to value was set
@@ -285,7 +285,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines001, TestSize.Level1)
 
     auto result = textPickerPaintMethod->SetStrokeWidth(itemDivider, dividerHeight, dividerInfo);
     EXPECT_TRUE(result);
-    
+
     /**
      * @tc.steps: step3. set dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -338,7 +338,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines002, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider2, dividerHeight, dividerInfo2);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.steps: step3. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -391,7 +391,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines003, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider3, dividerHeight, dividerInfo3);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step3. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -439,7 +439,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines004, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider4, dividerHeight, dividerInfo4);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step3. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -489,7 +489,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines005, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider5, dividerHeight, dividerInfo5);
     EXPECT_EQ(temp, false);
-    
+
     /**
      * @tc.step: step3. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is false
@@ -537,7 +537,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines006, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider6, dividerHeight, dividerInfo6);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step3. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -583,7 +583,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines007, TestSize.Level1)
      */
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider7, dividerHeight, dividerInfo7);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -626,7 +626,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines008, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider8, dividerHeight, dividerInfo8);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -668,7 +668,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines009, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider9, dividerHeight, dividerInfo9);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -709,7 +709,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines0010, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider10, dividerHeight, dividerInfo10);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -750,7 +750,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines011, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider11, dividerHeight, dividerInfo11);
     EXPECT_EQ(temp, false);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is false
@@ -794,7 +794,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines012, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider12, dividerHeight, dividerInfo12);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is false
@@ -841,7 +841,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines013, TestSize.Level1)
     contentRect.SetHeight(5000);
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider13, dividerHeight, dividerInfo13);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -931,7 +931,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines015, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider15, dividerHeight, dividerInfo15);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -975,7 +975,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines016, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider16, dividerHeight, dividerInfo16);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -1024,7 +1024,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines017, TestSize.Level1)
     contentRect.SetHeight(0);
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider17, dividerHeight, dividerInfo17);
     EXPECT_FALSE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and set dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is false
@@ -1068,7 +1068,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines018, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider18, dividerHeight, dividerInfo18);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -1118,7 +1118,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines019, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider19, dividerHeight, dividerInfo19);
     EXPECT_TRUE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -1165,7 +1165,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines020, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider20, dividerHeight, dividerInfo18);
     EXPECT_FALSE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -1217,7 +1217,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines021, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider21, dividerHeight, dividerInfo21);
     EXPECT_FALSE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -1269,7 +1269,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines022, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider22, dividerHeight, dividerInfo22);
     EXPECT_FALSE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true
@@ -1321,7 +1321,7 @@ HWTEST_F(TextPickerDividerAddTestNg, NeedPaintDividerLines023, TestSize.Level1)
 
     auto temp = textPickerPaintMethod->SetStrokeWidth(itemDivider23, dividerHeight, dividerInfo23);
     EXPECT_FALSE(temp);
-    
+
     /**
      * @tc.step: step2. set stroke Width and get dividerInfo
      * @tc.expected: NeedPaintDividerLines the result is true

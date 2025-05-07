@@ -82,8 +82,7 @@ void RichTextDelegate::Stop()
         LOGE("fail to get context when stop");
         return;
     }
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(),
-        TaskExecutor::TaskType::PLATFORM);
+    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
     if (platformTaskExecutor.IsRunOnCurrentThread()) {
         UnregisterEvent();
     } else {
@@ -93,7 +92,8 @@ void RichTextDelegate::Stop()
                 if (delegate) {
                     delegate->UnregisterEvent();
                 }
-            }, "ArkUIRichTextUnregisterEvent");
+            },
+            "ArkUIRichTextUnregisterEvent");
     }
 }
 
@@ -138,8 +138,8 @@ void RichTextDelegate::CreatePluginResource(
         return;
     }
     context_ = context;
-    auto platformTaskExecutor = SingleTaskExecutor::Make(pipelineContext->GetTaskExecutor(),
-                                                         TaskExecutor::TaskType::PLATFORM);
+    auto platformTaskExecutor =
+        SingleTaskExecutor::Make(pipelineContext->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
     auto resRegister = pipelineContext->GetPlatformResRegister();
     auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
     platformTaskExecutor.PostTask(
@@ -176,10 +176,10 @@ void RichTextDelegate::CreatePluginResource(
             std::stringstream paramStream;
             paramStream << NTC_PARAM_RICH_TEXT << RICHTEXT_PARAM_EQUALS << delegate->id_ << RICHTEXT_PARAM_AND
                         << NTC_PARAM_CONTENT_DATA << RICHTEXT_PARAM_EQUALS << webCom->GetData() << RICHTEXT_PARAM_AND
-                        << NTC_PARAM_LEFT << RICHTEXT_PARAM_EQUALS << left << RICHTEXT_PARAM_AND
-                        << NTC_PARAM_TOP << RICHTEXT_PARAM_EQUALS << top << RICHTEXT_PARAM_AND
-                        << NTC_PARAM_RICHTEXT_VISIBILITY << RICHTEXT_PARAM_EQUALS << richTextVisible
-                        << RICHTEXT_PARAM_AND << NTC_PARAM_PAGE_PATH << RICHTEXT_PARAM_EQUALS << pageUrl;
+                        << NTC_PARAM_LEFT << RICHTEXT_PARAM_EQUALS << left << RICHTEXT_PARAM_AND << NTC_PARAM_TOP
+                        << RICHTEXT_PARAM_EQUALS << top << RICHTEXT_PARAM_AND << NTC_PARAM_RICHTEXT_VISIBILITY
+                        << RICHTEXT_PARAM_EQUALS << richTextVisible << RICHTEXT_PARAM_AND << NTC_PARAM_PAGE_PATH
+                        << RICHTEXT_PARAM_EQUALS << pageUrl;
 
             std::string param = paramStream.str();
             delegate->id_ = resRegister->CreateResource(RICH_TEXT_RESOURCE_NAME, param);
@@ -192,7 +192,8 @@ void RichTextDelegate::CreatePluginResource(
             delegate->RegisterWebEvent();
             delegate->BindPopPageSuccessMethod();
             delegate->BindIsPagePathInvalidMethod();
-        }, "ArkUIRichTextCreatePluginResource");
+        },
+        "ArkUIRichTextCreatePluginResource");
 }
 
 void RichTextDelegate::InitWebEvent()
@@ -204,16 +205,13 @@ void RichTextDelegate::InitWebEvent()
         return;
     }
     if (!webCom->GetPageStartedEventId().IsEmpty()) {
-        onPageStarted_ =
-            AceAsyncEvent<void(const std::string&)>::Create(webCom->GetPageStartedEventId(), context_);
+        onPageStarted_ = AceAsyncEvent<void(const std::string&)>::Create(webCom->GetPageStartedEventId(), context_);
     }
     if (!webCom->GetPageFinishedEventId().IsEmpty()) {
-        onPageFinished_ =
-            AceAsyncEvent<void(const std::string&)>::Create(webCom->GetPageFinishedEventId(), context_);
+        onPageFinished_ = AceAsyncEvent<void(const std::string&)>::Create(webCom->GetPageFinishedEventId(), context_);
     }
     if (!webCom->GetPageErrorEventId().IsEmpty()) {
-        onPageError_ =
-            AceAsyncEvent<void(const std::string&)>::Create(webCom->GetPageErrorEventId(), context_);
+        onPageError_ = AceAsyncEvent<void(const std::string&)>::Create(webCom->GetPageErrorEventId(), context_);
     }
 }
 
@@ -224,29 +222,29 @@ void RichTextDelegate::RegisterWebEvent()
         return;
     }
     auto resRegister = context->GetPlatformResRegister();
-    resRegister->RegisterEvent(MakeEventHash(RICH_TEXT_EVENT_LOAD_START),
-        [weak = WeakClaim(this)](const std::string& param) {
+    resRegister->RegisterEvent(
+        MakeEventHash(RICH_TEXT_EVENT_LOAD_START), [weak = WeakClaim(this)](const std::string& param) {
             auto delegate = weak.Upgrade();
             if (delegate) {
                 delegate->OnPageStarted(param);
             }
         });
-    resRegister->RegisterEvent(MakeEventHash(RICH_TEXT_EVENT_LOAD_FINISHED),
-        [weak = WeakClaim(this)](const std::string& param) {
+    resRegister->RegisterEvent(
+        MakeEventHash(RICH_TEXT_EVENT_LOAD_FINISHED), [weak = WeakClaim(this)](const std::string& param) {
             auto delegate = weak.Upgrade();
             if (delegate) {
                 delegate->OnPageFinished(param);
             }
         });
-    resRegister->RegisterEvent(MakeEventHash(RICH_TEXT_EVENT_GOT_LAYOUT_PARAM),
-        [weak = WeakClaim(this)](const std::string& param) {
+    resRegister->RegisterEvent(
+        MakeEventHash(RICH_TEXT_EVENT_GOT_LAYOUT_PARAM), [weak = WeakClaim(this)](const std::string& param) {
             auto delegate = weak.Upgrade();
             if (delegate) {
                 delegate->OnGotLayoutParam(param);
             }
         });
-    resRegister->RegisterEvent(MakeEventHash(RICH_TEXT_EVENT_LOAD_ERROR),
-        [weak = WeakClaim(this)](const std::string& param) {
+    resRegister->RegisterEvent(
+        MakeEventHash(RICH_TEXT_EVENT_LOAD_ERROR), [weak = WeakClaim(this)](const std::string& param) {
             auto delegate = weak.Upgrade();
             if (delegate) {
                 delegate->OnPageError(param);
@@ -317,8 +315,8 @@ void RichTextDelegate::UpdateWebPostion(const int32_t top, const int32_t left)
 
     Method updateLayoutPositionMethod = MakeMethodHash(RICH_TEXT_METHOD_UPDATE_TRANSLATE);
     std::stringstream paramStream;
-    paramStream << NTC_PARAM_LEFT << RICHTEXT_PARAM_EQUALS << left << RICHTEXT_PARAM_AND
-    << NTC_PARAM_TOP << RICHTEXT_PARAM_EQUALS << top;
+    paramStream << NTC_PARAM_LEFT << RICHTEXT_PARAM_EQUALS << left << RICHTEXT_PARAM_AND << NTC_PARAM_TOP
+                << RICHTEXT_PARAM_EQUALS << top;
     std::string param = paramStream.str();
     CallResRegisterMethod(updateLayoutPositionMethod, param, nullptr);
 }
@@ -329,8 +327,8 @@ void RichTextDelegate::UpdateContentScroll(const int32_t x, const int32_t y)
 
     Method updateLayoutPositionMethod = MakeMethodHash(RICH_TEXT_METHOD_UPDATE_CONTENT_TRANSLATE);
     std::stringstream paramStream;
-    paramStream << NTC_PARAM_X << RICHTEXT_PARAM_EQUALS << x << RICHTEXT_PARAM_AND
-                << NTC_PARAM_Y << RICHTEXT_PARAM_EQUALS << y;
+    paramStream << NTC_PARAM_X << RICHTEXT_PARAM_EQUALS << x << RICHTEXT_PARAM_AND << NTC_PARAM_Y
+                << RICHTEXT_PARAM_EQUALS << y;
     std::string param = paramStream.str();
     CallResRegisterMethod(updateLayoutPositionMethod, param, nullptr);
 }
@@ -416,25 +414,22 @@ void RichTextDelegate::OnPageError(const std::string& param)
         std::string url = GetUrlStringParam(param, NTC_PARAM_URL);
         std::string description = GetStringParam(param, NTC_PARAM_DESCRIPTION);
 
-        std::string paramUrl = std::string(R"(")").append(url)
-                                                  .append(std::string(R"(")"))
-                                                  .append(",");
+        std::string paramUrl = std::string(R"(")").append(url).append(std::string(R"(")")).append(",");
 
-        std::string paramErrorCode = std::string(R"(")").append(NTC_PARAM_ERROR_CODE)
-                                                        .append(std::string(R"(")"))
-                                                        .append(":")
-                                                        .append(std::to_string(errorCode))
-                                                        .append(",");
+        std::string paramErrorCode = std::string(R"(")")
+                                         .append(NTC_PARAM_ERROR_CODE)
+                                         .append(std::string(R"(")"))
+                                         .append(":")
+                                         .append(std::to_string(errorCode))
+                                         .append(",");
 
-        std::string paramDesc = std::string(R"(")").append(NTC_PARAM_DESCRIPTION)
-                                                   .append(std::string(R"(")"))
-                                                   .append(":")
-                                                   .append(std::string(R"(")")
-                                                   .append(description)
-                                                   .append(std::string(R"(")")));
-        std::string param = std::string(R"("error",{"url":)")
-                                           .append((paramUrl + paramErrorCode + paramDesc)
-                                           .append("},null"));
+        std::string paramDesc = std::string(R"(")")
+                                    .append(NTC_PARAM_DESCRIPTION)
+                                    .append(std::string(R"(")"))
+                                    .append(":")
+                                    .append(std::string(R"(")").append(description).append(std::string(R"(")")));
+        std::string param =
+            std::string(R"("error",{"url":)").append((paramUrl + paramErrorCode + paramDesc).append("},null"));
         onPageError_(param);
     }
 }
@@ -466,7 +461,7 @@ void RichTextDelegate::BindPopPageSuccessMethod()
                 if (delegate) {
                     delegate->CallPopPageSuccessPageUrl(url, pageId);
                 }
-        });
+            });
     }
 }
 

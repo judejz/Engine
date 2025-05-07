@@ -28,8 +28,8 @@ void TabsElement::PerformBuild()
     ComponentGroupElement::PerformBuild();
 
     if (!tabBarPendingItems_.empty()) {
-        auto tabBarElement = AceType::DynamicCast<TabBarElement>
-            (TabsHelper::FindFirstChildOfType<TabBarElement>(AceType::Claim(this)));
+        auto tabBarElement =
+            AceType::DynamicCast<TabBarElement>(TabsHelper::FindFirstChildOfType<TabBarElement>(AceType::Claim(this)));
         if (!tabBarElement) {
             tabBarPendingItems_.clear();
             LOGE("TabBar missing");
@@ -44,7 +44,7 @@ void TabsElement::PerformBuild()
     auto tabsComponent = AceType::DynamicCast<TabsComponent>(component_);
     CHECK_NULL_VOID(tabsComponent);
     isVertical_ = (tabsComponent->GetDirection() == FlexDirection::COLUMN ||
-                       tabsComponent->GetDirection() == FlexDirection::COLUMN_REVERSE);
+                   tabsComponent->GetDirection() == FlexDirection::COLUMN_REVERSE);
 }
 
 bool TabsElement::RequestNextFocus(bool vertical, bool reverse, const Rect& rect)

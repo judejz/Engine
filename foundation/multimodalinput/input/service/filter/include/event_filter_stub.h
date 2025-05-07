@@ -27,13 +27,16 @@ namespace OHOS {
 namespace MMI {
 class EventFilterStub : public IRemoteStub<IEventFilter> {
 public:
-    EventFilterStub() = default;
-    DISALLOW_COPY_AND_MOVE(EventFilterStub);
-    virtual ~EventFilterStub() = default;
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& options) override;
+  EventFilterStub() = default;
+  DISALLOW_COPY_AND_MOVE(EventFilterStub);
+  virtual ~EventFilterStub() = default;
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply,
+                          MessageOption &options) override;
+
 protected:
-    int32_t StubHandleKeyEvent(MessageParcel& data, MessageParcel& reply);
-    int32_t StubHandlePointerEvent(MessageParcel& data, MessageParcel& reply);
+  int32_t StubHandleKeyEvent(MessageParcel &data, MessageParcel &reply);
+  int32_t StubHandlePointerEvent(MessageParcel &data, MessageParcel &reply);
 };
 } // namespace MMI
 } // namespace OHOS

@@ -83,13 +83,11 @@ bool TextFieldManager::UpdatePanelForVirtualKeyboard(double offsetY, double full
 #ifndef NG_BUILD
     auto slidingPanelParent = onFocusTextField->GetSlidingPanelAncest();
     CHECK_NULL_RETURN(slidingPanelParent, false);
-    if (GreatNotEqual(onFocusTextField->GetPaintRect().Height() +
-        onFocusTextField->GetGlobalOffset().GetY(), fullHeight)) {
+    if (GreatNotEqual(
+            onFocusTextField->GetPaintRect().Height() + onFocusTextField->GetGlobalOffset().GetY(), fullHeight)) {
         LOGI("Raising panel with offset %{public}f",
-            onFocusTextField->GetPaintRect().Height() +
-            onFocusTextField->GetGlobalOffset().GetY() - fullHeight);
-        offsetY -= onFocusTextField->GetPaintRect().Height() +
-            onFocusTextField->GetGlobalOffset().GetY() - fullHeight;
+            onFocusTextField->GetPaintRect().Height() + onFocusTextField->GetGlobalOffset().GetY() - fullHeight);
+        offsetY -= onFocusTextField->GetPaintRect().Height() + onFocusTextField->GetGlobalOffset().GetY() - fullHeight;
     }
     slidingPanelParent->LiftPanelForVirtualKeyboard(offsetY);
 #endif

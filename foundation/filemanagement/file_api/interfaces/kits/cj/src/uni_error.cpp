@@ -19,30 +19,28 @@ namespace OHOS {
 namespace CJSystemapi {
 namespace FileFs {
 
-int ConvertUVCode2ErrCode(int errCode)
-{
-    if (errCode >= 0) {
-        return errCode;
-    }
-    auto uvCode = std::string(uv_err_name(errCode));
-    if (uvCode2ErrCodeTable.find(uvCode) != uvCode2ErrCodeTable.end()) {
-        return uvCode2ErrCodeTable.at(uvCode);
-    }
-    return UNKNOWN_ERR;
+int ConvertUVCode2ErrCode(int errCode) {
+  if (errCode >= 0) {
+    return errCode;
+  }
+  auto uvCode = std::string(uv_err_name(errCode));
+  if (uvCode2ErrCodeTable.find(uvCode) != uvCode2ErrCodeTable.end()) {
+    return uvCode2ErrCodeTable.at(uvCode);
+  }
+  return UNKNOWN_ERR;
 }
 
-int GetErrorCode(int errCode)
-{
-    int32_t code;
-    int genericCode = ConvertUVCode2ErrCode(errCode);
-    if (errCodeTable.find(genericCode) != errCodeTable.end()) {
-        code = errCodeTable.at(genericCode);
-    } else {
-        code = errCodeTable.at(UNKNOWN_ERR);
-    }
-    return code;
+int GetErrorCode(int errCode) {
+  int32_t code;
+  int genericCode = ConvertUVCode2ErrCode(errCode);
+  if (errCodeTable.find(genericCode) != errCodeTable.end()) {
+    code = errCodeTable.at(genericCode);
+  } else {
+    code = errCodeTable.at(UNKNOWN_ERR);
+  }
+  return code;
 }
 
-}
-}
-}
+} // namespace FileFs
+} // namespace CJSystemapi
+} // namespace OHOS

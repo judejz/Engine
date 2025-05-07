@@ -37,36 +37,36 @@ constexpr const char *MPD_LABEL_PSSH = "pssh";
 constexpr const char *MPD_LABEL_DEFAULT_KID = "default_KID";
 
 struct NodeAttr {
-    std::string attr_;
-    std::string val_;
+  std::string attr_;
+  std::string val_;
 };
 
 /**
  * synchronize client time with server time
  */
 struct TimeBase {
-    time_t server_;
-    time_t client_;
+  time_t server_;
+  time_t client_;
 };
 
 class SubSegmentIndex {
 public:
-    SubSegmentIndex() = default;
-    ~SubSegmentIndex() = default;
+  SubSegmentIndex() = default;
+  ~SubSegmentIndex() = default;
 
 public:
-    bool startsSap_{false};
-    int32_t sapType_{0};
-    int32_t referenceType_{0};
-    int32_t referencedSize_{0};
-    uint32_t duration_{0};
-    uint32_t timeScale_{1};
-    uint32_t sapDeltaTime_{0};
-    int64_t startPos_{0};
-    int64_t endPos_{0};
+  bool startsSap_{false};
+  int32_t sapType_{0};
+  int32_t referenceType_{0};
+  int32_t referencedSize_{0};
+  uint32_t duration_{0};
+  uint32_t timeScale_{1};
+  uint32_t sapDeltaTime_{0};
+  int64_t startPos_{0};
+  int64_t endPos_{0};
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // MPD_PARSER_DEF_H

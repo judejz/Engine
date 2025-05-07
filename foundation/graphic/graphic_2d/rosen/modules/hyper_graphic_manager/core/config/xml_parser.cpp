@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "xml_parser.h"
+
 #include <algorithm>
 
 #include "config_policy_utils.h"
@@ -41,7 +42,7 @@ int32_t XMLParser::Parse()
         HGM_LOGE("XMLParser xmlDocument_ is empty, should do LoadConfiguration first");
         return HGM_ERROR;
     }
-    xmlNode *root = xmlDocGetRootElement(xmlDocument_);
+    xmlNode* root = xmlDocGetRootElement(xmlDocument_);
     if (root == nullptr) {
         HGM_LOGE("XMLParser xmlDocGetRootElement failed");
         return XML_GET_ROOT_FAIL;
@@ -62,7 +63,7 @@ void XMLParser::Destroy()
     }
 }
 
-int32_t XMLParser::GetHgmXmlNodeAsInt(xmlNode &node)
+int32_t XMLParser::GetHgmXmlNodeAsInt(xmlNode& node)
 {
     if (!xmlStrcmp(node.name, reinterpret_cast<const xmlChar*>("Param"))) {
         return HGM_XML_PARAM;
@@ -74,10 +75,10 @@ int32_t XMLParser::GetHgmXmlNodeAsInt(xmlNode &node)
     return HGM_XML_UNDEFINED;
 }
 
-bool XMLParser::ParseInternal(xmlNode &node)
+bool XMLParser::ParseInternal(xmlNode& node)
 {
     HGM_LOGD("XMLParser parsing an internal node");
-    xmlNode *currNode = &node;
+    xmlNode* currNode = &node;
     if (currNode->xmlChildrenNode == nullptr) {
         HGM_LOGD("XMLParser stop parsing internal, no children nodes");
         return false;
@@ -102,7 +103,7 @@ bool XMLParser::ParseInternal(xmlNode &node)
     return true;
 }
 
-int32_t XMLParser::ParseParam(xmlNode &node)
+int32_t XMLParser::ParseParam(xmlNode& node)
 {
     HGM_LOGI("XMLParser parsing a parameter");
     if (!mParsedData_) {
@@ -117,13 +118,13 @@ int32_t XMLParser::ParseParam(xmlNode &node)
         mParsedData_->defaultRefreshRateMode_ = mode;
 
         HGM_LOGI("HgmXMLParser ParseParam default_refreshrate_mode %{public}s",
-                 mParsedData_->defaultRefreshRateMode_.c_str());
+            mParsedData_->defaultRefreshRateMode_.c_str());
     }
 
     return EXEC_SUCCESS;
 }
 
-int32_t XMLParser::ParseSubSequentParams(xmlNode &node, std::string &paraName)
+int32_t XMLParser::ParseSubSequentParams(xmlNode& node, std::string& paraName)
 {
     int32_t setResult = EXEC_SUCCESS;
 
@@ -157,7 +158,7 @@ int32_t XMLParser::ParseSubSequentParams(xmlNode &node, std::string &paraName)
     return setResult;
 }
 
-int32_t XMLParser::ParseParams(xmlNode &node)
+int32_t XMLParser::ParseParams(xmlNode& node)
 {
     std::string paraName = ExtractPropertyValue("name", node);
     if (paraName.empty()) {
@@ -177,14 +178,14 @@ int32_t XMLParser::ParseParams(xmlNode &node)
             setResult = ParseSimplex(node, refreshRateForSettings, "id");
         }
         mParsedData_->refreshRateForSettings_.clear();
-        for (auto &[name, id]: refreshRateForSettings) {
+        for (auto& [name, id] : refreshRateForSettings) {
             if (IsNumber(name) && IsNumber(id)) {
                 mParsedData_->refreshRateForSettings_.emplace_back(
                     std::pair<int32_t, int32_t>(std::stoi(name), std::stoi(id)));
             }
         }
         std::sort(mParsedData_->refreshRateForSettings_.begin(), mParsedData_->refreshRateForSettings_.end(),
-            [=] (auto rateId0, auto rateId1) { return rateId0.first < rateId1.first; });
+            [=](auto rateId0, auto rateId1) { return rateId0.first < rateId1.first; });
     } else {
         setResult = ParseSubSequentParams(node, paraName);
     }
@@ -195,16 +196,16 @@ int32_t XMLParser::ParseParams(xmlNode &node)
     return EXEC_SUCCESS;
 }
 
-int32_t XMLParser::ParseVideoFrameVoteConfig(xmlNode &node)
+int32_t XMLParser::ParseVideoFrameVoteConfig(xmlNode& node)
 {
     mParsedData_->videoFrameRateVoteSwitch_ = ExtractPropertyValue("switch", node) == "1";
     return ParseSimplex(node, mParsedData_->videoFrameRateList_);
 }
 
-int32_t XMLParser::ParseStrategyConfig(xmlNode &node)
+int32_t XMLParser::ParseStrategyConfig(xmlNode& node)
 {
     HGM_LOGD("XMLParser parsing strategyConfig");
-    xmlNode *currNode = &node;
+    xmlNode* currNode = &node;
     if (currNode->xmlChildrenNode == nullptr) {
         HGM_LOGD("XMLParser stop parsing strategyConfig, no children nodes");
         return HGM_ERROR;
@@ -240,17 +241,17 @@ int32_t XMLParser::ParseStrategyConfig(xmlNode &node)
         strategy.down = IsNumber(down) ? std::stoi(down) : strategy.max;
         ParseBufferStrategyList(*currNode, strategy);
         mParsedData_->strategyConfigs_[name] = strategy;
-        HGM_LOGI("HgmXMLParser ParseStrategyConfig name=%{public}s min=%{public}d drawMin=%{public}d",
-                 name.c_str(), mParsedData_->strategyConfigs_[name].min, mParsedData_->strategyConfigs_[name].drawMin);
+        HGM_LOGI("HgmXMLParser ParseStrategyConfig name=%{public}s min=%{public}d drawMin=%{public}d", name.c_str(),
+            mParsedData_->strategyConfigs_[name].min, mParsedData_->strategyConfigs_[name].drawMin);
     }
 
     return EXEC_SUCCESS;
 }
 
-void XMLParser::ParseAppBufferList(xmlNode &node)
+void XMLParser::ParseAppBufferList(xmlNode& node)
 {
     HGM_LOGD("XMLParser parsing ParseAppBufferList");
-    xmlNode *currNode = &node;
+    xmlNode* currNode = &node;
     if (currNode->xmlChildrenNode == nullptr) {
         HGM_LOGD("XMLParser stop parsing ParseAppBufferList, no children nodes");
         return;
@@ -267,13 +268,13 @@ void XMLParser::ParseAppBufferList(xmlNode &node)
     }
 }
 
-void XMLParser::ParseBufferStrategyList(xmlNode &node, PolicyConfigData::StrategyConfig &strategy)
+void XMLParser::ParseBufferStrategyList(xmlNode& node, PolicyConfigData::StrategyConfig& strategy)
 {
     if (mParsedData_->appBufferList_.empty()) {
         return;
     }
     std::unordered_map<std::string, std::string> config;
-    for (auto &name : mParsedData_->appBufferList_) {
+    for (auto& name : mParsedData_->appBufferList_) {
         auto fps = ExtractPropertyValue(name, node);
         if (IsNumber(fps)) {
             config.insert(make_pair(name, fps));
@@ -282,7 +283,7 @@ void XMLParser::ParseBufferStrategyList(xmlNode &node, PolicyConfigData::Strateg
     if (config.empty()) {
         return;
     }
-    for (auto &it : config) {
+    for (auto& it : config) {
         if (std::stoi(it.second) == 0) {
             strategy.appBufferBlackList.push_back(it.first);
         } else {
@@ -294,16 +295,16 @@ void XMLParser::ParseBufferStrategyList(xmlNode &node, PolicyConfigData::Strateg
     }
     std::sort(strategy.appBufferList.begin(), strategy.appBufferList.end(),
         [](const std::pair<std::string, int32_t>& a, const std::pair<std::string, int32_t>& b) {
-        return a.second > b.second;
-    });
+            return a.second > b.second;
+        });
 
     return;
 }
 
-int32_t XMLParser::ParseScreenConfig(xmlNode &node)
+int32_t XMLParser::ParseScreenConfig(xmlNode& node)
 {
     HGM_LOGD("XMLParser parsing screenConfig");
-    xmlNode *currNode = &node;
+    xmlNode* currNode = &node;
     if (currNode->xmlChildrenNode == nullptr) {
         HGM_LOGD("XMLParser stop parsing screenConfig, no children nodes");
         return HGM_ERROR;
@@ -319,7 +320,7 @@ int32_t XMLParser::ParseScreenConfig(xmlNode &node)
         PolicyConfigData::ScreenSetting screenSetting;
         auto id = ExtractPropertyValue("id", *currNode);
         screenSetting.strategy = ExtractPropertyValue("strategy", *currNode);
-        for (xmlNode *thresholdNode = currNode->xmlChildrenNode; thresholdNode; thresholdNode = thresholdNode->next) {
+        for (xmlNode* thresholdNode = currNode->xmlChildrenNode; thresholdNode; thresholdNode = thresholdNode->next) {
             ParseSubScreenConfig(*thresholdNode, screenSetting);
         }
         screenConfig[id] = screenSetting;
@@ -329,9 +330,9 @@ int32_t XMLParser::ParseScreenConfig(xmlNode &node)
     return EXEC_SUCCESS;
 }
 
-int32_t XMLParser::ParseSubScreenConfig(xmlNode &node, PolicyConfigData::ScreenSetting& screenSetting)
+int32_t XMLParser::ParseSubScreenConfig(xmlNode& node, PolicyConfigData::ScreenSetting& screenSetting)
 {
-    xmlNode *thresholdNode = &node;
+    xmlNode* thresholdNode = &node;
     if (thresholdNode->type != XML_ELEMENT_NODE) {
         return HGM_ERROR;
     }
@@ -367,11 +368,11 @@ int32_t XMLParser::ParseSubScreenConfig(xmlNode &node, PolicyConfigData::ScreenS
     return setResult;
 }
 
-int32_t XMLParser::ParseSimplex(xmlNode &node, std::unordered_map<std::string, std::string> &config,
-                                const std::string &valueName, const std::string &keyName)
+int32_t XMLParser::ParseSimplex(xmlNode& node, std::unordered_map<std::string, std::string>& config,
+    const std::string& valueName, const std::string& keyName)
 {
     HGM_LOGD("XMLParser parsing simplex");
-    xmlNode *currNode = &node;
+    xmlNode* currNode = &node;
     if (currNode->xmlChildrenNode == nullptr) {
         HGM_LOGD("XMLParser stop parsing simplex, no children nodes");
         return HGM_ERROR;
@@ -392,17 +393,17 @@ int32_t XMLParser::ParseSimplex(xmlNode &node, std::unordered_map<std::string, s
         }
         config[key] = value;
 
-        HGM_LOGI("HgmXMLParser ParseSimplex %{public}s=%{public}s %{public}s=%{public}s",
-                 keyName.c_str(), key.c_str(), valueName.c_str(), config[key].c_str());
+        HGM_LOGI("HgmXMLParser ParseSimplex %{public}s=%{public}s %{public}s=%{public}s", keyName.c_str(), key.c_str(),
+            valueName.c_str(), config[key].c_str());
     }
 
     return EXEC_SUCCESS;
 }
 
-int32_t XMLParser::ParserDynamicSetting(xmlNode &node, PolicyConfigData::DynamicSettingMap &dynamicSettingMap)
+int32_t XMLParser::ParserDynamicSetting(xmlNode& node, PolicyConfigData::DynamicSettingMap& dynamicSettingMap)
 {
     HGM_LOGD("XMLParser parsing dynamicSetting");
-    xmlNode *currNode = &node;
+    xmlNode* currNode = &node;
     if (currNode->xmlChildrenNode == nullptr) {
         HGM_LOGD("XMLParser stop parsing dynamicSetting, no children nodes");
         return HGM_ERROR;
@@ -415,7 +416,7 @@ int32_t XMLParser::ParserDynamicSetting(xmlNode &node, PolicyConfigData::Dynamic
         auto dynamicSettingType = ExtractPropertyValue("name", *currNode);
         PolicyConfigData::DynamicSetting dynamicSetting;
         dynamicSettingMap[dynamicSettingType] = dynamicSetting;
-        for (xmlNode *thresholdNode = currNode->xmlChildrenNode; thresholdNode; thresholdNode = thresholdNode->next) {
+        for (xmlNode* thresholdNode = currNode->xmlChildrenNode; thresholdNode; thresholdNode = thresholdNode->next) {
             if (thresholdNode->type != XML_ELEMENT_NODE) {
                 continue;
             }
@@ -434,16 +435,16 @@ int32_t XMLParser::ParserDynamicSetting(xmlNode &node, PolicyConfigData::Dynamic
             dynamicSettingMap[dynamicSettingType][name] = dynamicConfig;
 
             HGM_LOGI("HgmXMLParser ParserDynamicSetting dynamicType=%{public}s name=%{public}s min=%{public}d",
-                     dynamicSettingType.c_str(), name.c_str(), dynamicSettingMap[dynamicSettingType][name].min);
+                dynamicSettingType.c_str(), name.c_str(), dynamicSettingMap[dynamicSettingType][name].min);
         }
     }
     return EXEC_SUCCESS;
 }
 
-int32_t XMLParser::ParseSceneList(xmlNode &node, PolicyConfigData::SceneConfigMap &sceneList)
+int32_t XMLParser::ParseSceneList(xmlNode& node, PolicyConfigData::SceneConfigMap& sceneList)
 {
     HGM_LOGD("XMLParser parsing sceneList");
-    xmlNode *currNode = &node;
+    xmlNode* currNode = &node;
     if (currNode->xmlChildrenNode == nullptr) {
         HGM_LOGD("XMLParser stop parsing sceneList, no children nodes");
         return HGM_ERROR;
@@ -462,33 +463,32 @@ int32_t XMLParser::ParseSceneList(xmlNode &node, PolicyConfigData::SceneConfigMa
         sceneConfig.priority = ExtractPropertyValue("priority", *currNode);
 
         sceneList[name] = sceneConfig;
-        HGM_LOGI("HgmXMLParser ParseSceneList name=%{public}s strategy=%{public}s priority=%{public}s",
-                 name.c_str(), sceneList[name].strategy.c_str(), sceneList[name].priority.c_str());
+        HGM_LOGI("HgmXMLParser ParseSceneList name=%{public}s strategy=%{public}s priority=%{public}s", name.c_str(),
+            sceneList[name].strategy.c_str(), sceneList[name].priority.c_str());
     }
 
     return EXEC_SUCCESS;
 }
 
-int32_t XMLParser::ParseMultiAppStrategy(xmlNode &node, PolicyConfigData::ScreenSetting &screenSetting)
+int32_t XMLParser::ParseMultiAppStrategy(xmlNode& node, PolicyConfigData::ScreenSetting& screenSetting)
 {
     auto multiAppStrategy = ExtractPropertyValue("multi_app_strategy", node);
     if (multiAppStrategy == "focus") {
         screenSetting.multiAppStrategyType = MultiAppStrategyType::FOLLOW_FOCUS;
     } else if (multiAppStrategy.find("strategy_") != std::string::npos) {
         screenSetting.multiAppStrategyType = MultiAppStrategyType::USE_STRATEGY_NUM;
-        screenSetting.multiAppStrategyName = multiAppStrategy.substr(
-            std::string("strategy_").size(), multiAppStrategy.size());
+        screenSetting.multiAppStrategyName =
+            multiAppStrategy.substr(std::string("strategy_").size(), multiAppStrategy.size());
     } else {
         screenSetting.multiAppStrategyType = MultiAppStrategyType::USE_MAX;
     }
     return ParseSimplex(node, screenSetting.appList, "strategy");
 }
 
-
-int32_t XMLParser::ParseAppTypes(xmlNode &node, std::unordered_map<int32_t, std::string> &appTypes)
+int32_t XMLParser::ParseAppTypes(xmlNode& node, std::unordered_map<int32_t, std::string>& appTypes)
 {
     HGM_LOGD("XMLParser parsing appTypes");
-    xmlNode *currNode = &node;
+    xmlNode* currNode = &node;
     if (currNode->xmlChildrenNode == nullptr) {
         HGM_LOGD("XMLParser stop parsing appTypes, no children nodes");
         return HGM_ERROR;
@@ -513,11 +513,11 @@ int32_t XMLParser::ParseAppTypes(xmlNode &node, std::unordered_map<int32_t, std:
     return EXEC_SUCCESS;
 }
 
-std::string XMLParser::ExtractPropertyValue(const std::string &propName, xmlNode &node)
+std::string XMLParser::ExtractPropertyValue(const std::string& propName, xmlNode& node)
 {
     HGM_LOGD("XMLParser extracting value : %{public}s", propName.c_str());
     std::string propValue = "";
-    xmlChar *tempValue = nullptr;
+    xmlChar* tempValue = nullptr;
 
     if (xmlHasProp(&node, reinterpret_cast<const xmlChar*>(propName.c_str()))) {
         tempValue = xmlGetProp(&node, reinterpret_cast<const xmlChar*>(propName.c_str()));
@@ -538,9 +538,8 @@ bool XMLParser::IsNumber(const std::string& str)
     if (str.length() == 0) {
         return false;
     }
-    auto number = static_cast<uint32_t>(std::count_if(str.begin(), str.end(), [](unsigned char c) {
-        return std::isdigit(c);
-    }));
+    auto number =
+        static_cast<uint32_t>(std::count_if(str.begin(), str.end(), [](unsigned char c) { return std::isdigit(c); }));
     return number == str.length() || (str.compare(0, 1, "-") == 0 && number == str.length() - 1);
 }
 

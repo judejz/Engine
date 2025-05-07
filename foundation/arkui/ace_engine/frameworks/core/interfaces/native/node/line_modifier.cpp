@@ -14,15 +14,15 @@
  */
 #include "core/interfaces/native/node/line_modifier.h"
 
-#include "core/pipeline/base/element_register.h"
+#include "base/geometry/shape.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/shape/line_model_ng.h"
-#include "core/components/common/layout/constants.h"
-#include "base/geometry/shape.h"
+#include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
-void SetStartPoint(ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits,
-    const char* pointStr[])
+void SetStartPoint(
+    ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits, const char* pointStr[])
 {
     ShapePoint point;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -42,8 +42,8 @@ void ResetStartPoint(ArkUINodeHandle node)
     LineModelNG::StartPoint(frameNode, point);
 }
 
-void SetEndPoint(ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits,
-    const char* pointStr[])
+void SetEndPoint(
+    ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits, const char* pointStr[])
 {
     ShapePoint point;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -66,14 +66,14 @@ void ResetEndPoint(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUILineModifier* GetLineModifier()
 {
-    static const ArkUILineModifier modifier = {SetStartPoint, ResetStartPoint, SetEndPoint, ResetEndPoint};
+    static const ArkUILineModifier modifier = { SetStartPoint, ResetStartPoint, SetEndPoint, ResetEndPoint };
     return &modifier;
 }
 
 const CJUILineModifier* GetCJUILineModifier()
 {
-    static const CJUILineModifier modifier = {SetStartPoint, ResetStartPoint, SetEndPoint, ResetEndPoint};
+    static const CJUILineModifier modifier = { SetStartPoint, ResetStartPoint, SetEndPoint, ResetEndPoint };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

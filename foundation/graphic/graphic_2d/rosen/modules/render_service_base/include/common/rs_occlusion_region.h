@@ -17,10 +17,11 @@
 
 #include <algorithm>
 #include <iostream>
-#include <vector>
 #include <string>
+#include <vector>
 
 #include "rs_rect.h"
+
 #include "common/rs_macros.h"
 #include "platform/common/rs_log.h"
 
@@ -28,8 +29,8 @@ namespace OHOS {
 namespace Rosen {
 namespace Occlusion {
 
-constexpr int MAX_REGION_VALUE = 1000000;       // normal region value should not exceed 1000000
-constexpr int MIN_REGION_VALUE = -1000000;      // normal region value should not less than -1000000
+constexpr int MAX_REGION_VALUE = 1000000;  // normal region value should not exceed 1000000
+constexpr int MIN_REGION_VALUE = -1000000; // normal region value should not less than -1000000
 class Rect {
 public:
     // assumption: left-top is [0,0]
@@ -39,14 +40,13 @@ public:
     int bottom_ = 0;
 
     Rect() : left_(0), top_(0), right_(0), bottom_(0) {}
-    Rect(int l, int t, int r, int b, bool checkValue = true)
-        : left_(l), top_(t), right_(r), bottom_(b)
+    Rect(int l, int t, int r, int b, bool checkValue = true) : left_(l), top_(t), right_(r), bottom_(b)
     {
         if (checkValue) {
             CheckAndCorrectValue();
             if (left_ != l || top_ != t || right_ != r || bottom_ != b) {
                 RS_LOGE("Occlusion::Rect initialized with invalid value, ltrb[%{public}d, %{public}d, %{public}d, "
-                    "%{public}d], should in range [%{public}d, %{public}d]",
+                        "%{public}d], should in range [%{public}d, %{public}d]",
                     l, t, t, b, MIN_REGION_VALUE, MAX_REGION_VALUE);
             }
         }
@@ -59,7 +59,7 @@ public:
             CheckAndCorrectValue();
             if (left_ != r.left_ || top_ != r.top_ || right_ != r.GetRight() || bottom_ != r.GetBottom()) {
                 RS_LOGE("Occlusion::Rect initialized with invalid value, ltrb[%{public}d, %{public}d, %{public}d, "
-                    "%{public}d], should in range [%{public}d, %{public}d]",
+                        "%{public}d], should in range [%{public}d, %{public}d]",
                     r.left_, r.top_, r.GetRight(), r.GetBottom(), MIN_REGION_VALUE, MAX_REGION_VALUE);
             }
         }
@@ -112,16 +112,13 @@ public:
 
     std::string GetRectInfo() const
     {
-        return std::string("[" +
-            std::to_string(left_) + ", " +
-            std::to_string(top_) + ", " +
-            std::to_string(right_ - left_) + ", " +
-            std::to_string(bottom_ - top_) + "]");
+        return std::string("[" + std::to_string(left_) + ", " + std::to_string(top_) + ", " +
+                           std::to_string(right_ - left_) + ", " + std::to_string(bottom_ - top_) + "]");
     }
 
     RectI ToRectI() const
     {
-        return RectI{left_, top_, right_ - left_, bottom_ - top_};
+        return RectI { left_, top_, right_ - left_, bottom_ - top_ };
     }
 
     int Area() const
@@ -240,7 +237,7 @@ public:
         // bit index 1: lhs & rhs
         // bit index 2: rhs
         AND = 2, // 010
-        OR  = 7, // 111
+        OR = 7,  // 111
         XOR = 5, // 101
         SUB = 1  // 001
     };
@@ -251,7 +248,7 @@ public:
         rects_.push_back(r);
         bound_ = Rect { r };
     }
-    
+
     Region(const Region& reg) : rects_(reg.rects_), bound_(reg.bound_) {}
     ~Region() {}
 
@@ -387,7 +384,7 @@ private:
     void getRange(std::vector<Range>& ranges, Node& node, OP op);
     // update tmp rects and region according to current ranges
     void UpdateRects(Rects& r, std::vector<Range>& ranges, std::vector<int>& indexAt, Region& res);
-    
+
 private:
     std::vector<Rect> rects_;
     Rect bound_;

@@ -31,64 +31,68 @@
 namespace OHOS {
 namespace MMI {
 enum EpollEventType {
-    EPOLL_EVENT_BEGIN = 0,
-    EPOLL_EVENT_INPUT = EPOLL_EVENT_BEGIN,
-    EPOLL_EVENT_SOCKET,
-    EPOLL_EVENT_SIGNAL,
-    EPOLL_EVENT_ETASK,
-    EPOLL_EVENT_END,
+  EPOLL_EVENT_BEGIN = 0,
+  EPOLL_EVENT_INPUT = EPOLL_EVENT_BEGIN,
+  EPOLL_EVENT_SOCKET,
+  EPOLL_EVENT_SIGNAL,
+  EPOLL_EVENT_ETASK,
+  EPOLL_EVENT_END,
 };
 
 struct mmi_epoll_event {
-    int32_t fd{ 0 };
-    EpollEventType event_type{ EPOLL_EVENT_BEGIN };
+  int32_t fd{0};
+  EpollEventType event_type{EPOLL_EVENT_BEGIN};
 };
 
-using MsgServerFunCallback = std::function<void(SessionPtr, NetPacket&)>;
+using MsgServerFunCallback = std::function<void(SessionPtr, NetPacket &)>;
 class UDSServer : public UDSSocket, public IUdsServer {
 public:
-    UDSServer() = default;
-    DISALLOW_COPY_AND_MOVE(UDSServer);
-    virtual ~UDSServer();
-    void UdsStop();
-    bool SendMsg(int32_t fd, NetPacket& pkt);
-    void Multicast(const std::vector<int32_t>& fdList, NetPacket& pkt);
-    void Dump(int32_t fd, const std::vector<std::string> &args);
-    int32_t GetClientFd(int32_t pid) const;
-    int32_t GetClientPid(int32_t fd) const;
-    void AddSessionDeletedCallback(std::function<void(SessionPtr)> callback);
-    int32_t AddSocketPairInfo(const std::string& programName, const int32_t moduleType, const int32_t uid,
-        const int32_t pid, int32_t& serverFd, int32_t& toReturnClientFd, int32_t& tokenType) override;
+  UDSServer() = default;
+  DISALLOW_COPY_AND_MOVE(UDSServer);
+  virtual ~UDSServer();
+  void UdsStop();
+  bool SendMsg(int32_t fd, NetPacket &pkt);
+  void Multicast(const std::vector<int32_t> &fdList, NetPacket &pkt);
+  void Dump(int32_t fd, const std::vector<std::string> &args);
+  int32_t GetClientFd(int32_t pid) const;
+  int32_t GetClientPid(int32_t fd) const;
+  void AddSessionDeletedCallback(std::function<void(SessionPtr)> callback);
+  int32_t AddSocketPairInfo(const std::string &programName,
+                            const int32_t moduleType, const int32_t uid,
+                            const int32_t pid, int32_t &serverFd,
+                            int32_t &toReturnClientFd,
+                            int32_t &tokenType) override;
 
-    SessionPtr GetSession(int32_t fd) const;
-    SessionPtr GetSessionByPid(int32_t pid) const override;
+  SessionPtr GetSession(int32_t fd) const;
+  SessionPtr GetSessionByPid(int32_t pid) const override;
 
-    void AddEpollEvent(int32_t fd, std::shared_ptr<mmi_epoll_event> epollEvent);
-    void RemoveEpollEvent(int32_t fd);
-
-protected:
-    virtual void OnConnected(SessionPtr s);
-    virtual void OnDisconnected(SessionPtr s);
-    virtual int32_t AddEpoll(EpollEventType type, int32_t fd);
-
-    void SetRecvFun(MsgServerFunCallback fun);
-    void ReleaseSession(int32_t fd, epoll_event& ev);
-    void OnPacket(int32_t fd, NetPacket& pkt);
-    void OnEpollRecv(int32_t fd, epoll_event& ev);
-    void OnEpollEvent(epoll_event& ev);
-    bool AddSession(SessionPtr ses);
-    void DelSession(int32_t fd);
-    void DumpSession(const std::string& title);
-    void NotifySessionDeleted(SessionPtr ses);
-    int32_t SetFdProperty(int32_t& tokenType, int32_t& serverFd, int32_t& toReturnClientFd);
+  void AddEpollEvent(int32_t fd, std::shared_ptr<mmi_epoll_event> epollEvent);
+  void RemoveEpollEvent(int32_t fd);
 
 protected:
-    MsgServerFunCallback recvFun_ { nullptr };
-    std::map<int32_t, SessionPtr> sessionsMap_;
-    std::map<int32_t, int32_t> idxPidMap_;
-    std::map<int32_t, CircleStreamBuffer> circleBufMap_;
-    std::list<std::function<void(SessionPtr)>> callbacks_;
-    std::map<int32_t, std::shared_ptr<mmi_epoll_event>> epollEventMap_;
+  virtual void OnConnected(SessionPtr s);
+  virtual void OnDisconnected(SessionPtr s);
+  virtual int32_t AddEpoll(EpollEventType type, int32_t fd);
+
+  void SetRecvFun(MsgServerFunCallback fun);
+  void ReleaseSession(int32_t fd, epoll_event &ev);
+  void OnPacket(int32_t fd, NetPacket &pkt);
+  void OnEpollRecv(int32_t fd, epoll_event &ev);
+  void OnEpollEvent(epoll_event &ev);
+  bool AddSession(SessionPtr ses);
+  void DelSession(int32_t fd);
+  void DumpSession(const std::string &title);
+  void NotifySessionDeleted(SessionPtr ses);
+  int32_t SetFdProperty(int32_t &tokenType, int32_t &serverFd,
+                        int32_t &toReturnClientFd);
+
+protected:
+  MsgServerFunCallback recvFun_{nullptr};
+  std::map<int32_t, SessionPtr> sessionsMap_;
+  std::map<int32_t, int32_t> idxPidMap_;
+  std::map<int32_t, CircleStreamBuffer> circleBufMap_;
+  std::list<std::function<void(SessionPtr)>> callbacks_;
+  std::map<int32_t, std::shared_ptr<mmi_epoll_event>> epollEventMap_;
 };
 } // namespace MMI
 } // namespace OHOS

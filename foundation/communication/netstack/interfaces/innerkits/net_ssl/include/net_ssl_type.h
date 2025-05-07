@@ -20,21 +20,21 @@ namespace OHOS {
 namespace NetStack {
 namespace Ssl {
 enum CertType {
-    /** PEM certificate type */
-    CERT_TYPE_PEM = 0,
-    /** DER certificate type */
-    CERT_TYPE_DER = 1,
-    /** error certificate type */
-    CERT_TYPE_MAX
+  /** PEM certificate type */
+  CERT_TYPE_PEM = 0,
+  /** DER certificate type */
+  CERT_TYPE_DER = 1,
+  /** error certificate type */
+  CERT_TYPE_MAX
 };
 
 struct CertBlob {
-    /** certificate type */
-    CertType type;
-    /** certificate size */
-    uint32_t size;
-    /** certificate data */
-    uint8_t *data;
+  /** certificate type */
+  CertType type;
+  /** certificate size */
+  uint32_t size;
+  /** certificate data */
+  uint8_t *data;
 };
 } // namespace Ssl
 } // namespace NetStack

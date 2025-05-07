@@ -18,6 +18,7 @@
 
 #include "constant.h"
 #include "get_net_quota_policies_context.h"
+#include "get_network_access_policy_context.h"
 #include "get_policy_by_uid_context.h"
 #include "get_uids_by_policy_context.h"
 #include "is_uid_net_allowed_context.h"
@@ -32,11 +33,10 @@
 #include "set_bg_policy_context.h"
 #include "set_device_idle_allow_list_context.h"
 #include "set_net_quota_policies_context.h"
+#include "set_network_access_policy_context.h"
 #include "set_policy_by_uid_context.h"
 #include "set_power_save_allow_list_context.h"
 #include "update_remind_policy_context.h"
-#include "set_network_access_policy_context.h"
-#include "get_network_access_policy_context.h"
 
 #define DEFINE_REMIND(REMIND) \
     DECLARE_NAPI_STATIC_PROPERTY(#REMIND, NapiUtils::CreateUint32(env, static_cast<uint32_t>(RemindType::REMIND)))

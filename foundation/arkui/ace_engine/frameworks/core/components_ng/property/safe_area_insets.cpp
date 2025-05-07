@@ -62,6 +62,6 @@ std::string SafeAreaInsets::ToString() const
 bool SafeAreaInsets::Inset::IsOverlapped(float pos) const
 {
     return IsValid() && LessOrNearEqual(static_cast<float>(start), pos) &&
-        LessOrNearEqual(pos, static_cast<float>(end));
+           LessOrNearEqual(pos, static_cast<float>(end));
 }
 } // namespace OHOS::Ace::NG

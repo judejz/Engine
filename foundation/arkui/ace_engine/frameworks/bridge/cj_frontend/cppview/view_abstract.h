@@ -40,9 +40,10 @@
 #include "core/components/theme/theme_manager.h"
 #include "core/components/transform/transform_component.h"
 #endif
+#include "ffi_remote_data.h"
+
 #include "core/gestures/tap_gesture.h"
 #include "core/pipeline/base/component.h"
-#include "ffi_remote_data.h"
 
 namespace OHOS::Ace::Framework {
 
@@ -64,7 +65,7 @@ enum class CJResponseType : int32_t {
 };
 
 class ACE_EXPORT ViewAbstract : public OHOS::FFI::FFIData {
-DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
+    DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
 public:
     ViewAbstract() : FFIData() {}
 
@@ -91,7 +92,6 @@ public:
 
     static RefPtr<ThemeConstants> GetThemeConstants();
     static void CjEnabled(bool enabled);
-
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_VIEW_ABSTRACT_H

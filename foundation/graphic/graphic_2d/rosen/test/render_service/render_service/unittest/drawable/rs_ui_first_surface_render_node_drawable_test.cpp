@@ -14,11 +14,12 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "drawable/rs_surface_render_node_drawable.h"
-#include "pipeline/rs_surface_render_node.h"
 #include "params/rs_render_thread_params.h"
 #include "pipeline/rs_display_render_node.h"
 #include "pipeline/rs_render_node.h"
+#include "pipeline/rs_surface_render_node.h"
 #include "pipeline/rs_uifirst_manager.h"
 #include "pipeline/rs_uni_render_thread.h"
 
@@ -427,4 +428,4 @@ HWTEST_F(RSUIFirstSurfaceRenderNodeDrawableTest, ClearCacheSurfaceInThreadTest, 
     RSUifirstManager::Instance().useDmaBuffer_ = false;
     surfaceDrawable_->name_ = str;
 }
-}
+} // namespace OHOS::Rosen

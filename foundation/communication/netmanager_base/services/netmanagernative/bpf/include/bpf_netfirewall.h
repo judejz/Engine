@@ -16,12 +16,12 @@
 #ifndef NETMANAGER_EXT_BPF_NET_FIREWALL_H
 #define NETMANAGER_EXT_BPF_NET_FIREWALL_H
 
+#include <chrono>
+#include <functional>
 #include <netdb.h>
 #include <string>
 #include <thread>
 #include <unordered_map>
-#include <chrono>
-#include <functional>
 
 #include "bitmap_manager.h"
 #include "bpf_mapper.h"
@@ -264,7 +264,7 @@ private:
     void WriteActionBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction);
 
     int32_t SetBpfFirewallRules(const std::vector<sptr<NetFirewallIpRule>> &ruleList,
-        NetFirewallRuleDirection direction);
+                                NetFirewallRuleDirection direction);
 
     int32_t SetFirewallIpRules(const std::vector<sptr<NetFirewallIpRule>> &ruleList);
 

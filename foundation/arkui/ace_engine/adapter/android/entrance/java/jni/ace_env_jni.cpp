@@ -14,6 +14,7 @@
  */
 
 #include "adapter/android/entrance/java/jni/ace_env_jni.h"
+
 #include <jni.h>
 
 #include "jni_environment.h"

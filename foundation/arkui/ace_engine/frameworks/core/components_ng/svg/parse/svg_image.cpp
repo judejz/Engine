@@ -15,10 +15,10 @@
 
 #include "frameworks/core/components_ng/svg/parse/svg_image.h"
 
-#include "base/utils/utils.h"
 #include "base/base64/base64_util.h"
-#include "frameworks/core/components/declaration/svg/svg_image_declaration.h"
+#include "base/utils/utils.h"
 #include "frameworks/base/network/download_manager.h"
+#include "frameworks/core/components/declaration/svg/svg_image_declaration.h"
 
 namespace OHOS::Ace::NG {
 
@@ -81,9 +81,9 @@ std::shared_ptr<RSData> SvgImage::LoadLocalImage(const std::string& uri)
 
     std::string assetSrc(realPath);
     if (assetSrc[0] == '/') {
-        assetSrc = assetSrc.substr(1); // get the asset src without '/'.
+        assetSrc = assetSrc.substr(1);                                            // get the asset src without '/'.
     } else if (assetSrc[0] == '.' && assetSrc.size() > 2 && assetSrc[1] == '/') { // 2 : min length
-        assetSrc = assetSrc.substr(2); // 2 : get the asset src without './'.
+        assetSrc = assetSrc.substr(2);                                            // 2 : get the asset src without './'.
     }
 
     auto pipelineContext = PipelineContext::GetCurrentContext();
@@ -160,37 +160,23 @@ RSRect SvgImage::CalcDstRect(const Size& realSize, const Rect& viewBox)
     auto spaceX = viewBox.Width() - realSize.Width() * scaleValue;
     auto spaceY = viewBox.Height() - realSize.Height() * scaleValue;
     auto offsetX = viewBox.Left() + spaceX * 0.5f; // 0.5f Align Center
-    auto offsetY = viewBox.Top() + spaceY * 0.5f; // 0.5f Align Center
+    auto offsetY = viewBox.Top() + spaceY * 0.5f;  // 0.5f Align Center
     return RSRect(offsetX, offsetY, realSize.Width() * scaleValue + offsetX, realSize.Height() * scaleValue + offsetY);
 }
 
 bool SvgImage::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgImageAttribute&)> attrs[] = {
-        { DOM_SVG_HEIGHT,
-            [](const std::string& val, SvgImageAttribute& attr) {
-                attr.height = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_HREF,
-            [](const std::string& val, SvgImageAttribute& attr) {
-                attr.href = val;
-            } },
-        { DOM_SVG_WIDTH,
-            [](const std::string& val, SvgImageAttribute& attr) {
-                attr.width = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgImageAttribute& attr) {
-                attr.x = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_XLINK_HREF,
-            [](const std::string& val, SvgImageAttribute& attr) {
-                attr.href = val;
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgImageAttribute& attr) {
-                attr.y = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_HEIGHT, [](const std::string& val,
+                              SvgImageAttribute& attr) { attr.height = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_HREF, [](const std::string& val, SvgImageAttribute& attr) { attr.href = val; } },
+        { DOM_SVG_WIDTH, [](const std::string& val,
+                             SvgImageAttribute& attr) { attr.width = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_X, [](const std::string& val,
+                         SvgImageAttribute& attr) { attr.x = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_XLINK_HREF, [](const std::string& val, SvgImageAttribute& attr) { attr.href = val; } },
+        { DOM_SVG_Y, [](const std::string& val,
+                         SvgImageAttribute& attr) { attr.y = SvgAttributesParser::ParseDimension(val); } },
     };
     std::string key = name;
     StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);

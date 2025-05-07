@@ -16,29 +16,23 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_RENDER_RS_BORDER_H
 #define RENDER_SERVICE_CLIENT_CORE_RENDER_RS_BORDER_H
 
+#include <cinttypes>
 #include <iostream>
 #include <sstream>
 #include <vector>
-#include <cinttypes>
 
 #include "common/rs_color_palette.h"
 #include "common/rs_vector4.h"
-#include "property/rs_properties_def.h"
-
-#include "draw/canvas.h"
 #include "draw/brush.h"
+#include "draw/canvas.h"
 #include "draw/pen.h"
+#include "property/rs_properties_def.h"
 #include "utils/rect.h"
 #include "utils/round_rect.h"
 
 namespace OHOS {
 namespace Rosen {
-enum class BorderStyle : uint32_t {
-    SOLID = 0,
-    DASHED,
-    DOTTED,
-    NONE
-};
+enum class BorderStyle : uint32_t { SOLID = 0, DASHED, DOTTED, NONE };
 
 // also used for Outline
 class RSBorder final {

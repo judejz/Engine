@@ -44,7 +44,7 @@ Local<JSValueRef> FunctionCallback(panda::JsiRuntimeCallInfo* info)
     return package->Callback(info);
 }
 
-void FunctionDeleter(void *env, void *nativePointer, void *data)
+void FunctionDeleter(void* env, void* nativePointer, void* data)
 {
     auto info = reinterpret_cast<PandaFunctionData*>(data);
     if (info != nullptr) {
@@ -161,8 +161,8 @@ bool ArkJSRuntime::StartDebugger()
     if (!libPath_.empty()) {
         bool isDebugApp = AceApplicationInfo::GetInstance().IsDebugVersion();
 #if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
-        auto callback = [instanceId = instanceId_,
-                            weak = weak_from_this(), isDebugApp](int socketFd, std::string option) {
+        auto callback = [instanceId = instanceId_, weak = weak_from_this(), isDebugApp](
+                            int socketFd, std::string option) {
             LOGI("HdcRegister callback socket %{public}d, option %{public}s.", socketFd, option.c_str());
             if (option.find(DEBUGGER) == std::string::npos) {
                 if (isDebugApp) {
@@ -199,7 +199,7 @@ bool ArkJSRuntime::StartDebugger()
 }
 
 bool ArkJSRuntime::IsExecuteModuleInAbcFile(
-    const std::string &bundleName, const std::string &moduleName, const std::string &ohmurl)
+    const std::string& bundleName, const std::string& moduleName, const std::string& ohmurl)
 {
     JSExecutionScope executionScope(vm_);
     LocalScope scope(vm_);
@@ -234,8 +234,8 @@ bool ArkJSRuntime::EvaluateJsCode(const uint8_t* buffer, int32_t size, const std
     return ret;
 }
 
-bool ArkJSRuntime::ExecuteJsBin(const std::string& fileName,
-    const std::function<void(const std::string&, int32_t)>& errorCallback)
+bool ArkJSRuntime::ExecuteJsBin(
+    const std::string& fileName, const std::function<void(const std::string&, int32_t)>& errorCallback)
 {
     JSExecutionScope executionScope(vm_);
     LocalScope scope(vm_);
@@ -245,8 +245,8 @@ bool ArkJSRuntime::ExecuteJsBin(const std::string& fileName,
     return ret;
 }
 
-bool ArkJSRuntime::ExecuteJsBinForAOT(const std::string& fileName,
-    const std::function<void(const std::string&, int32_t)>& errorCallback)
+bool ArkJSRuntime::ExecuteJsBinForAOT(
+    const std::string& fileName, const std::function<void(const std::string&, int32_t)>& errorCallback)
 {
     JSExecutionScope executionScope(vm_);
     LocalScope scope(vm_);
@@ -335,8 +335,8 @@ shared_ptr<JsValue> ArkJSRuntime::NewFunction(RegisterFunctionType func)
 {
     LocalScope scope(vm_);
     auto data = new PandaFunctionData(shared_from_this(), func);
-    return std::make_shared<ArkJSValue>(shared_from_this(),
-        FunctionRef::NewConcurrent(vm_, FunctionCallback, FunctionDeleter, data));
+    return std::make_shared<ArkJSValue>(
+        shared_from_this(), FunctionRef::NewConcurrent(vm_, FunctionCallback, FunctionDeleter, data));
 }
 
 shared_ptr<JsValue> ArkJSRuntime::NewNativePointer(void* ptr)
@@ -368,14 +368,13 @@ bool ArkJSRuntime::HasPendingException()
     return JSNApi::HasPendingException(vm_);
 }
 
-void ArkJSRuntime::HandleUncaughtException(panda::TryCatch& trycatch,
-    const std::function<void(const std::string&, int32_t)>& errorCallback)
+void ArkJSRuntime::HandleUncaughtException(
+    panda::TryCatch& trycatch, const std::function<void(const std::string&, int32_t)>& errorCallback)
 {
     if (errorCallback != nullptr) {
         Local<ObjectRef> exception = trycatch.GetAndClearException();
         if (!exception.IsEmpty() && !exception->IsHole()) {
-            errorCallback("loading js file has crash or the uri of router is not exist.",
-                ERROR_CODE_URI_ERROR);
+            errorCallback("loading js file has crash or the uri of router is not exist.", ERROR_CODE_URI_ERROR);
             return;
         }
     }
@@ -390,8 +389,8 @@ void ArkJSRuntime::HandleUncaughtException(panda::TryCatch& trycatch,
     HandleUncaughtExceptionWithoutNativeEngine(trycatch, errorCallback);
 }
 
-void ArkJSRuntime::HandleUncaughtExceptionWithoutNativeEngine(panda::TryCatch& trycatch,
-    const std::function<void(const std::string&, int32_t)>& errorCallback)
+void ArkJSRuntime::HandleUncaughtExceptionWithoutNativeEngine(
+    panda::TryCatch& trycatch, const std::function<void(const std::string&, int32_t)>& errorCallback)
 {
     if (uncaughtErrorHandler_ == nullptr) {
         return;
@@ -469,8 +468,8 @@ Local<JSValueRef> PandaFunctionData::Callback(panda::JsiRuntimeCallInfo* info) c
     return scope.Escape(std::static_pointer_cast<ArkJSValue>(result)->GetValue(runtime));
 }
 
-int32_t ArkJSRuntime::LoadDestinationFile(const std::string& bundleName, const std::string& moduleName,
-    const std::string& pageSourceFile, bool isSingleton)
+int32_t ArkJSRuntime::LoadDestinationFile(
+    const std::string& bundleName, const std::string& moduleName, const std::string& pageSourceFile, bool isSingleton)
 {
     JSExecutionScope executionScope(vm_);
     LocalScope scope(vm_);

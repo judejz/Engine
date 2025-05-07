@@ -13,23 +13,23 @@
  * limitations under the License.
  */
 #include "avcodec_listener_proxy.h"
-#include "avcodec_log.h"
 #include "avcodec_errors.h"
+#include "avcodec_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecListenerProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK,
+                                               "AVCodecListenerProxy"};
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
 AVCodecListenerProxy::AVCodecListenerProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IStandardAVCodecListener>(impl)
-{
-    AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
+    : IRemoteProxy<IStandardAVCodecListener>(impl) {
+  AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
-AVCodecListenerProxy::~AVCodecListenerProxy()
-{
-    AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
+AVCodecListenerProxy::~AVCodecListenerProxy() {
+  AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances destroy",
+               FAKE_POINTER(this));
 }
 } // namespace MediaAVCodec
 } // namespace OHOS

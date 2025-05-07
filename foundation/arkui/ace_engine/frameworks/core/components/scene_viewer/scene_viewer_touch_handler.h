@@ -19,8 +19,9 @@
 #include <functional>
 #include <unordered_map>
 
-#include "core/event/touch_event.h"
 #include "foundation/graphic/graphic_3d/3d_widget_adapter/include/data_type/scene_viewer_touch_event.h"
+
+#include "core/event/touch_event.h"
 
 namespace OHOS::Ace {
 
@@ -28,6 +29,7 @@ using SceneViewerEventCallback = std::function<void(const OHOS::Render3D::SceneV
 
 class SceneViewerTouchHandler : public TouchEventTarget {
     DECLARE_ACE_TYPE(SceneViewerTouchHandler, TouchEventTarget);
+
 public:
     bool DispatchEvent(const TouchEvent& event) override;
     bool HandleEvent(const TouchEvent& event) override;

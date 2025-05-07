@@ -20,36 +20,41 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 
-unique_ptr<AudioDeviceDescriptor> PackageFilterRouter::GetMediaRenderDevice(StreamUsage streamUsage, int32_t clientUID)
-{
-    return make_unique<AudioDeviceDescriptor>();
+unique_ptr<AudioDeviceDescriptor>
+PackageFilterRouter::GetMediaRenderDevice(StreamUsage streamUsage,
+                                          int32_t clientUID) {
+  return make_unique<AudioDeviceDescriptor>();
 }
 
-unique_ptr<AudioDeviceDescriptor> PackageFilterRouter::GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID)
-{
-    return make_unique<AudioDeviceDescriptor>();
+unique_ptr<AudioDeviceDescriptor>
+PackageFilterRouter::GetCallRenderDevice(StreamUsage streamUsage,
+                                         int32_t clientUID) {
+  return make_unique<AudioDeviceDescriptor>();
 }
 
-unique_ptr<AudioDeviceDescriptor> PackageFilterRouter::GetCallCaptureDevice(SourceType sourceType, int32_t clientUID)
-{
-    return make_unique<AudioDeviceDescriptor>();
+unique_ptr<AudioDeviceDescriptor>
+PackageFilterRouter::GetCallCaptureDevice(SourceType sourceType,
+                                          int32_t clientUID) {
+  return make_unique<AudioDeviceDescriptor>();
 }
 
-vector<std::unique_ptr<AudioDeviceDescriptor>> PackageFilterRouter::GetRingRenderDevices(StreamUsage streamUsage,
-    int32_t clientUID)
-{
-    vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    return descs;
+vector<std::unique_ptr<AudioDeviceDescriptor>>
+PackageFilterRouter::GetRingRenderDevices(StreamUsage streamUsage,
+                                          int32_t clientUID) {
+  vector<unique_ptr<AudioDeviceDescriptor>> descs;
+  return descs;
 }
 
-unique_ptr<AudioDeviceDescriptor> PackageFilterRouter::GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID)
-{
-    return make_unique<AudioDeviceDescriptor>();
+unique_ptr<AudioDeviceDescriptor>
+PackageFilterRouter::GetRecordCaptureDevice(SourceType sourceType,
+                                            int32_t clientUID) {
+  return make_unique<AudioDeviceDescriptor>();
 }
 
-unique_ptr<AudioDeviceDescriptor> PackageFilterRouter::GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID)
-{
-    return make_unique<AudioDeviceDescriptor>();
+unique_ptr<AudioDeviceDescriptor>
+PackageFilterRouter::GetToneRenderDevice(StreamUsage streamUsage,
+                                         int32_t clientUID) {
+  return make_unique<AudioDeviceDescriptor>();
 }
 
 } // namespace AudioStandard

@@ -14,24 +14,26 @@
  */
 #ifndef OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_DEVICE_STORE_IMPL_H
 #define OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_DEVICE_STORE_IMPL_H
-#include <vector>
 #include "convertor.h"
+#include <vector>
 namespace OHOS::DistributedKv {
 class DeviceConvertor : public Convertor {
 public:
-    std::vector<uint8_t> ToLocalDBKey(const Key &key) const override;
-    std::vector<uint8_t> ToWholeDBKey(const Key &key) const override;
-    Key ToKey(DBKey &&key, std::string &deviceId) const override;
-    std::vector<uint8_t> GetPrefix(const Key &prefix) const override;
-    std::vector<uint8_t> GetPrefix(const DataQuery &query) const override;
+  std::vector<uint8_t> ToLocalDBKey(const Key &key) const override;
+  std::vector<uint8_t> ToWholeDBKey(const Key &key) const override;
+  Key ToKey(DBKey &&key, std::string &deviceId) const override;
+  std::vector<uint8_t> GetPrefix(const Key &prefix) const override;
+  std::vector<uint8_t> GetPrefix(const DataQuery &query) const override;
 
 protected:
-    std::string GetRealKey(const std::string &key, const DataQuery &query) const override;
+  std::string GetRealKey(const std::string &key,
+                         const DataQuery &query) const override;
 
 private:
-    static constexpr size_t MAX_DEV_KEY_LEN = 896;
-    std::vector<uint8_t> ConvertNetwork(const Key &in, bool withLen = false) const;
-    std::vector<uint8_t> ToLocal(const Key &in, bool withLen) const;
+  static constexpr size_t MAX_DEV_KEY_LEN = 896;
+  std::vector<uint8_t> ConvertNetwork(const Key &in,
+                                      bool withLen = false) const;
+  std::vector<uint8_t> ToLocal(const Key &in, bool withLen) const;
 };
 } // namespace OHOS::DistributedKv
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_DEVICE_STORE_IMPL_H

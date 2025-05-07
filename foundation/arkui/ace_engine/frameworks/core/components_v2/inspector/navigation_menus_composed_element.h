@@ -30,7 +30,6 @@ public:
 
     std::unique_ptr<JsonValue> ToJsonObject() const override;
     void UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent) override;
-    
 };
 
 } // namespace OHOS::Ace::V2

@@ -15,29 +15,29 @@
 #ifndef IASSET_LOADER_H
 #define IASSET_LOADER_H
 
+#include "cloud/cloud_store_types.h"
 #include <cstdint>
 #include <functional>
 #include <memory>
 #include <string>
 #include <vector>
-#include "cloud/cloud_store_types.h"
 
 namespace DistributedDB {
 class IAssetLoader {
 public:
-    virtual ~IAssetLoader() = default;
+  virtual ~IAssetLoader() = default;
 
-    // for single primary key data, prefix is the key; otherwise, prefix is default value of std::std::monostate
-    virtual DBStatus Download(const std::string &tableName, const std::string &gid, const Type &prefix,
-        std::map<std::string, Assets> &assets)
-    {
-        return DBStatus::OK;
-    }
+  // for single primary key data, prefix is the key; otherwise, prefix is
+  // default value of std::std::monostate
+  virtual DBStatus Download(const std::string &tableName,
+                            const std::string &gid, const Type &prefix,
+                            std::map<std::string, Assets> &assets) {
+    return DBStatus::OK;
+  }
 
-    virtual DBStatus RemoveLocalAssets(const std::vector<Asset> &assets)
-    {
-        return DBStatus::OK;
-    }
+  virtual DBStatus RemoveLocalAssets(const std::vector<Asset> &assets) {
+    return DBStatus::OK;
+  }
 };
 } // namespace DistributedDB
 

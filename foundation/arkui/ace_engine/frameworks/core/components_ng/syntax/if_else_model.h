@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_IF_ELSE_MODEL_H
 
 #include <cstdint>
-#include <memory>
 #include <list>
+#include <memory>
 #include <mutex>
 
 #include "base/utils/macros.h"

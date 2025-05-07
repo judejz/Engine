@@ -135,8 +135,7 @@ void PanRecognizer::OnAccepted()
     }
 
     auto node = GetAttachedNode().Upgrade();
-    TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW, "Pan accepted, tag = %{public}s",
-        node ? node->GetTag().c_str() : "null");
+    TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW, "Pan accepted, tag = %{public}s", node ? node->GetTag().c_str() : "null");
     refereeState_ = RefereeState::SUCCEED;
     ReportSlideOn();
     SendCallbackMsg(onActionStart_);
@@ -175,8 +174,7 @@ void PanRecognizer::UpdateTouchPointInVelocityTracker(const TouchEvent& event, b
         windowPoint.SetY(historyEvent.GetY());
         transformEvent.time = Platform::GetTouchEventOriginTimeStamp(end ? lastTouchEvent_ : event);
     }
-    NGGestureRecognizer::Transform(windowPoint, GetAttachedNode(), false,
-        isPostEventResult_, event.postEventNodeId);
+    NGGestureRecognizer::Transform(windowPoint, GetAttachedNode(), false, isPostEventResult_, event.postEventNodeId);
 
     transformEvent.x = windowPoint.GetX();
     transformEvent.y = windowPoint.GetY();
@@ -258,8 +256,8 @@ void PanRecognizer::HandleTouchDownEvent(const AxisEvent& event)
     if (event.isRotationEvent) {
         return;
     }
-    TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW,
-        "Id:%{public}d, pan axis start, state:%{public}d", event.touchEventId, refereeState_);
+    TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW, "Id:%{public}d, pan axis start, state:%{public}d", event.touchEventId,
+        refereeState_);
     fingers_ = newFingers_;
     distance_ = newDistance_;
     direction_ = newDirection_;
@@ -307,8 +305,8 @@ void PanRecognizer::HandleTouchUpEvent(const TouchEvent& event)
     }
     UpdateTouchEventInfo(event);
 
-    if ((currentFingers_ <= fingers_) &&
-        (refereeState_ != RefereeState::SUCCEED) && (refereeState_ != RefereeState::FAIL)) {
+    if ((currentFingers_ <= fingers_) && (refereeState_ != RefereeState::SUCCEED) &&
+        (refereeState_ != RefereeState::FAIL)) {
         Adjudicate(AceType::Claim(this), GestureDisposal::REJECT);
         if (isForDrag_ && onActionCancel_ && *onActionCancel_) {
             (*onActionCancel_)();
@@ -348,8 +346,8 @@ void PanRecognizer::HandleTouchUpEvent(const TouchEvent& event)
 void PanRecognizer::HandleTouchUpEvent(const AxisEvent& event)
 {
     isTouchEventFinished_ = false;
-    TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW,
-        "Id:%{public}d, pan axis end, state: %{public}d", event.touchEventId, refereeState_);
+    TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW, "Id:%{public}d, pan axis end, state: %{public}d", event.touchEventId,
+        refereeState_);
     // if axisEvent received rotateEvent, no need to active Pan recognizer.
     if (event.isRotationEvent) {
         return;
@@ -365,8 +363,8 @@ void PanRecognizer::HandleTouchUpEvent(const AxisEvent& event)
     if (velocityTrackerIter != panVelocity_.GetVelocityMap().end()) {
         velocityTrackerIter->second.DumpVelocityPoints();
     }
-    TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW,
-        "PanVelocity main axis velocity is %{public}f", panVelocity_.GetMainAxisVelocity());
+    TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW, "PanVelocity main axis velocity is %{public}f",
+        panVelocity_.GetMainAxisVelocity());
 
     if ((refereeState_ != RefereeState::SUCCEED) && (refereeState_ != RefereeState::FAIL)) {
         Adjudicate(AceType::Claim(this), GestureDisposal::REJECT);
@@ -618,12 +616,10 @@ Offset PanRecognizer::GetRawGlobalLocation(int32_t postEventNodeId)
     if (!lastTouchEvent_.history.empty() && (gestureInfo_ && gestureInfo_->GetType() == GestureTypeName::BOXSELECT)) {
         auto lastPoint = lastTouchEvent_.history.back();
         PointF rawLastPoint(lastPoint.GetOffset().GetX(), lastPoint.GetOffset().GetY());
-        NGGestureRecognizer::Transform(
-            rawLastPoint, GetAttachedNode(), false, isPostEventResult_, postEventNodeId);
+        NGGestureRecognizer::Transform(rawLastPoint, GetAttachedNode(), false, isPostEventResult_, postEventNodeId);
         return Offset(rawLastPoint.GetX(), rawLastPoint.GetY());
     }
-    NGGestureRecognizer::Transform(localPoint, GetAttachedNode(), false,
-        isPostEventResult_, postEventNodeId);
+    NGGestureRecognizer::Transform(localPoint, GetAttachedNode(), false, isPostEventResult_, postEventNodeId);
     return Offset(localPoint.GetX(), localPoint.GetY());
 }
 
@@ -949,10 +945,9 @@ void PanRecognizer::UpdateTouchEventInfo(const TouchEvent& event)
     lastTouchEvent_ = event;
     PointF windowPoint(event.GetOffset().GetX(), event.GetOffset().GetY());
     PointF windowTouchPoint(touchPoints_[event.id].GetOffset().GetX(), touchPoints_[event.id].GetOffset().GetY());
-    NGGestureRecognizer::Transform(windowPoint, GetAttachedNode(), false,
-        isPostEventResult_, event.postEventNodeId);
-    NGGestureRecognizer::Transform(windowTouchPoint, GetAttachedNode(), false,
-        isPostEventResult_, event.postEventNodeId);
+    NGGestureRecognizer::Transform(windowPoint, GetAttachedNode(), false, isPostEventResult_, event.postEventNodeId);
+    NGGestureRecognizer::Transform(
+        windowTouchPoint, GetAttachedNode(), false, isPostEventResult_, event.postEventNodeId);
     delta_ =
         (Offset(windowPoint.GetX(), windowPoint.GetY()) - Offset(windowTouchPoint.GetX(), windowTouchPoint.GetY()));
 

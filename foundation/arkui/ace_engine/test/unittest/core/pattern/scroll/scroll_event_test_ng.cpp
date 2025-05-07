@@ -386,9 +386,7 @@ HWTEST_F(ScrollEventTestNg, onWillScrollAndOnDidScroll001, TestSize.Level1)
         result.yOffset = y;
         return result;
     };
-    auto didEvent = [&didOffsetY](Dimension, Dimension y, ScrollState) {
-        didOffsetY = y.ConvertToPx();
-    };
+    auto didEvent = [&didOffsetY](Dimension, Dimension y, ScrollState) { didOffsetY = y.ConvertToPx(); };
     ScrollModelNG model = CreateScroll();
     model.SetOnWillScroll(std::move(willEvent));
     model.SetOnDidScroll(std::move(didEvent));
@@ -467,9 +465,7 @@ HWTEST_F(ScrollEventTestNg, onWillScrollAndOnDidScroll002, TestSize.Level1)
         result.yOffset = y;
         return result;
     };
-    auto didEvent = [&didOffsetX](Dimension x, Dimension, ScrollState) {
-        didOffsetX = x.ConvertToPx();
-    };
+    auto didEvent = [&didOffsetX](Dimension x, Dimension, ScrollState) { didOffsetX = x.ConvertToPx(); };
     ScrollModelNG model = CreateScroll();
     model.SetAxis(Axis::HORIZONTAL);
     model.SetOnWillScroll(std::move(willEvent));

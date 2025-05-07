@@ -21,27 +21,24 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-class AVCodecDeathRecipient : public IRemoteObject::DeathRecipient, public NoCopyable {
+class AVCodecDeathRecipient : public IRemoteObject::DeathRecipient,
+                              public NoCopyable {
 public:
-    explicit AVCodecDeathRecipient(pid_t pid) : pid_(pid) {}
-    virtual ~AVCodecDeathRecipient() = default;
+  explicit AVCodecDeathRecipient(pid_t pid) : pid_(pid) {}
+  virtual ~AVCodecDeathRecipient() = default;
 
-    void OnRemoteDied(const wptr<IRemoteObject> &remote) override
-    {
-        (void)remote;
-        if (diedCb_ != nullptr) {
-            diedCb_(pid_);
-        }
+  void OnRemoteDied(const wptr<IRemoteObject> &remote) override {
+    (void)remote;
+    if (diedCb_ != nullptr) {
+      diedCb_(pid_);
     }
-    using NotifyCbFunc = std::function<void(pid_t)>;
-    void SetNotifyCb(NotifyCbFunc func)
-    {
-        diedCb_ = func;
-    }
+  }
+  using NotifyCbFunc = std::function<void(pid_t)>;
+  void SetNotifyCb(NotifyCbFunc func) { diedCb_ = func; }
 
 private:
-    pid_t pid_ = 0;
-    NotifyCbFunc diedCb_ = nullptr;
+  pid_t pid_ = 0;
+  NotifyCbFunc diedCb_ = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

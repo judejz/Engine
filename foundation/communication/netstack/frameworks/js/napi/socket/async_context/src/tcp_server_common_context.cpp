@@ -22,76 +22,77 @@
 #include "socket_constant.h"
 
 namespace OHOS::NetStack::Socket {
-TcpServerCommonContext::TcpServerCommonContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TcpServerCommonContext::TcpServerCommonContext(napi_env env,
+                                               EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void TcpServerCommonContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    bool valid = CheckParamsType(params, paramsCount);
-    if (!valid) {
-        if (paramsCount == PARAM_JUST_CALLBACK) {
-            if (NapiUtils::GetValueType(GetEnv(), params[0]) == napi_function) {
-                SetCallback(params[0]);
-            }
-            return;
-        }
-        return;
-    }
-
-    if (paramsCount != PARAM_NONE) {
-        SetParseOK(SetCallback(params[0]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
-}
-
-int TcpServerCommonContext::GetSocketFd() const
-{
-    return manager_->GetData() ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) : -1;
-}
-
-bool TcpServerCommonContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_NONE) {
-        return true;
-    }
-
+void TcpServerCommonContext::ParseParams(napi_value *params,
+                                         size_t paramsCount) {
+  bool valid = CheckParamsType(params, paramsCount);
+  if (!valid) {
     if (paramsCount == PARAM_JUST_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_function) {
-            NETSTACK_LOGE("invalid parameter");
-            SetNeedThrowException(true);
-            SetError(PARSE_ERROR_CODE, PARSE_ERROR_MSG);
-            return false;
-        }
-        return true;
+      if (NapiUtils::GetValueType(GetEnv(), params[0]) == napi_function) {
+        SetCallback(params[0]);
+      }
+      return;
     }
-    return false;
+    return;
+  }
+
+  if (paramsCount != PARAM_NONE) {
+    SetParseOK(SetCallback(params[0]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-int32_t TcpServerCommonContext::GetErrorCode() const
-{
-    if (BaseContext::IsPermissionDenied()) {
-        return PERMISSION_DENIED_CODE;
-    }
-
-    auto err = BaseContext::GetErrorCode();
-    if (err == PARSE_ERROR_CODE) {
-        return PARSE_ERROR_CODE;
-    }
-    return err + SOCKET_ERROR_CODE_BASE;
+int TcpServerCommonContext::GetSocketFd() const {
+  return manager_->GetData()
+             ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData()))
+             : -1;
 }
 
-std::string TcpServerCommonContext::GetErrorMessage() const
-{
-    if (BaseContext::IsPermissionDenied()) {
-        return PERMISSION_DENIED_MSG;
-    }
+bool TcpServerCommonContext::CheckParamsType(napi_value *params,
+                                             size_t paramsCount) {
+  if (paramsCount == PARAM_NONE) {
+    return true;
+  }
 
-    auto errCode = BaseContext::GetErrorCode();
-    if (errCode == PARSE_ERROR_CODE) {
-        return PARSE_ERROR_MSG;
+  if (paramsCount == PARAM_JUST_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_function) {
+      NETSTACK_LOGE("invalid parameter");
+      SetNeedThrowException(true);
+      SetError(PARSE_ERROR_CODE, PARSE_ERROR_MSG);
+      return false;
     }
-    char err[MAX_ERR_NUM] = {0};
-    (void)strerror_r(errCode, err, MAX_ERR_NUM);
-    return err;
+    return true;
+  }
+  return false;
+}
+
+int32_t TcpServerCommonContext::GetErrorCode() const {
+  if (BaseContext::IsPermissionDenied()) {
+    return PERMISSION_DENIED_CODE;
+  }
+
+  auto err = BaseContext::GetErrorCode();
+  if (err == PARSE_ERROR_CODE) {
+    return PARSE_ERROR_CODE;
+  }
+  return err + SOCKET_ERROR_CODE_BASE;
+}
+
+std::string TcpServerCommonContext::GetErrorMessage() const {
+  if (BaseContext::IsPermissionDenied()) {
+    return PERMISSION_DENIED_MSG;
+  }
+
+  auto errCode = BaseContext::GetErrorCode();
+  if (errCode == PARSE_ERROR_CODE) {
+    return PARSE_ERROR_MSG;
+  }
+  char err[MAX_ERR_NUM] = {0};
+  (void)strerror_r(errCode, err, MAX_ERR_NUM);
+  return err;
 }
 } // namespace OHOS::NetStack::Socket

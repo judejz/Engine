@@ -71,6 +71,7 @@ protected:
     RefPtr<SelectComponent> data_;
     std::function<void()> onFocusCallback_;
     std::size_t index_ = 0;
+
 private:
     void ApplyRestoreInfo();
 };

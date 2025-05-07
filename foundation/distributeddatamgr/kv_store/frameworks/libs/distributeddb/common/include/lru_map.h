@@ -24,73 +24,69 @@
 
 namespace DistributedDB {
 // LRU map
-template<typename K, typename V>
-class LruMap final {
+template <typename K, typename V> class LruMap final {
 public:
-    LruMap() = default;
-    ~LruMap() = default;
+  LruMap() = default;
+  ~LruMap() = default;
 
-    DISABLE_COPY_ASSIGN_MOVE(LruMap);
+  DISABLE_COPY_ASSIGN_MOVE(LruMap);
 
-    int Get(const K &key, V &outValue)
-    {
-        std::lock_guard<std::mutex> autoLock(lruLock_);
-        if (cache_.find(key) == cache_.end()) {
-            return -E_NOT_FOUND;
-        }
-        outValue = cache_[key];
-        return Elimination(key, outValue);
+  int Get(const K &key, V &outValue) {
+    std::lock_guard<std::mutex> autoLock(lruLock_);
+    if (cache_.find(key) == cache_.end()) {
+      return -E_NOT_FOUND;
     }
+    outValue = cache_[key];
+    return Elimination(key, outValue);
+  }
 
-    int Put(const K &key, const V &inValue)
-    {
-        std::lock_guard<std::mutex> autoLock(lruLock_);
-        cache_[key] = inValue;
-        return Elimination(key, inValue);
-    }
+  int Put(const K &key, const V &inValue) {
+    std::lock_guard<std::mutex> autoLock(lruLock_);
+    cache_[key] = inValue;
+    return Elimination(key, inValue);
+  }
 
-    void RemoveWithPrefixKey(const K &prefixKey)
-    {
-        std::lock_guard<std::mutex> autoLock(lruLock_);
-        auto iterator = eliminationChain_.begin();
-        while (iterator != eliminationChain_.end()) {
-            const K &key = (*iterator).first;
-            if (key.find(prefixKey) == 0) {
-                (void)cache_.erase(key);
-                iterator = eliminationChain_.erase(iterator);
-            } else {
-                iterator++;
-            }
-        }
+  void RemoveWithPrefixKey(const K &prefixKey) {
+    std::lock_guard<std::mutex> autoLock(lruLock_);
+    auto iterator = eliminationChain_.begin();
+    while (iterator != eliminationChain_.end()) {
+      const K &key = (*iterator).first;
+      if (key.find(prefixKey) == 0) {
+        (void)cache_.erase(key);
+        iterator = eliminationChain_.erase(iterator);
+      } else {
+        iterator++;
+      }
     }
+  }
 
 private:
-    // move the node to last and remove the first node until the size less than limit
-    int Elimination(const K &key, const V &val)
-    {
-        auto iterator = eliminationChain_.begin();
-        while (iterator != eliminationChain_.end()) {
-            if ((*iterator).first == key) {
-                eliminationChain_.erase(iterator);
-                break;
-            }
-            iterator++;
-        }
-        std::pair<K, V> entry = {key, val};
-        eliminationChain_.push_back(entry);
-        while (eliminationChain_.size() > MAX_CACHE_ITEMS) {
-            std::pair<K, V> &pair = eliminationChain_.front();
-            cache_.erase(pair.first);
-            eliminationChain_.pop_front();
-        }
-        return E_OK;
+  // move the node to last and remove the first node until the size less than
+  // limit
+  int Elimination(const K &key, const V &val) {
+    auto iterator = eliminationChain_.begin();
+    while (iterator != eliminationChain_.end()) {
+      if ((*iterator).first == key) {
+        eliminationChain_.erase(iterator);
+        break;
+      }
+      iterator++;
     }
+    std::pair<K, V> entry = {key, val};
+    eliminationChain_.push_back(entry);
+    while (eliminationChain_.size() > MAX_CACHE_ITEMS) {
+      std::pair<K, V> &pair = eliminationChain_.front();
+      cache_.erase(pair.first);
+      eliminationChain_.pop_front();
+    }
+    return E_OK;
+  }
 
-    std::mutex lruLock_;
-    std::map<K, V> cache_;
-    std::deque<std::pair<K, V>> eliminationChain_;
+  std::mutex lruLock_;
+  std::map<K, V> cache_;
+  std::deque<std::pair<K, V>> eliminationChain_;
 
-    static const int MAX_CACHE_ITEMS = 200;
+  static const int MAX_CACHE_ITEMS = 200;
 };
 } // namespace DistributedDB
 #endif // LRU_MAP_H

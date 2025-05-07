@@ -19,6 +19,7 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+
 #include "core/components_ng/pattern/grid/grid_item_theme.h"
 
 namespace OHOS::Ace {

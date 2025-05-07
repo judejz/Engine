@@ -15,9 +15,9 @@
 #ifndef AUDIO_CHANNEL_BLEND_H
 #define AUDIO_CHANNEL_BLEND_H
 
+#include "audio_info.h"
 #include <cstdint>
 #include <string>
-#include "audio_info.h"
 
 namespace OHOS {
 namespace AudioStandard {
@@ -31,33 +31,33 @@ static constexpr int32_t CHANNEL_SEVEN = 6;
 static constexpr int32_t CHANNEL_EIGHT = 7;
 
 typedef struct {
-    int8_t value[3];
+  int8_t value[3];
 } __attribute__((__packed__)) int24_t;
 
 class AudioBlend {
 public:
-    AudioBlend();
-    AudioBlend(ChannelBlendMode blendMode, uint8_t format, uint8_t channel);
-    void Process(uint8_t *buffer, size_t bufferSize);
-    void SetParams(ChannelBlendMode blendMode, uint8_t format, uint8_t channel);
+  AudioBlend();
+  AudioBlend(ChannelBlendMode blendMode, uint8_t format, uint8_t channel);
+  void Process(uint8_t *buffer, size_t bufferSize);
+  void SetParams(ChannelBlendMode blendMode, uint8_t format, uint8_t channel);
 
 private:
-    template <typename T>
-    void BlendLR(T& left, T& right);
-    template <>
-    void BlendLR(int24_t& left, int24_t& right);
-    template <typename T>
-    void ProcessBlendLRModeWithFormat(T *buffer, size_t count, AudioChannel channel);
-    template <typename T>
-    void ProcessAllLeftModeWithFormat(T *buffer, size_t count, AudioChannel channel);
-    template <typename T>
-    void ProcessAllRightModeWithFormat(T *buffer, size_t count, AudioChannel channel);
-    template<typename T>
-    void ProcessWithBlendMode(T *buffer, size_t bufferSize);
+  template <typename T> void BlendLR(T &left, T &right);
+  template <> void BlendLR(int24_t &left, int24_t &right);
+  template <typename T>
+  void ProcessBlendLRModeWithFormat(T *buffer, size_t count,
+                                    AudioChannel channel);
+  template <typename T>
+  void ProcessAllLeftModeWithFormat(T *buffer, size_t count,
+                                    AudioChannel channel);
+  template <typename T>
+  void ProcessAllRightModeWithFormat(T *buffer, size_t count,
+                                     AudioChannel channel);
+  template <typename T> void ProcessWithBlendMode(T *buffer, size_t bufferSize);
 
-    ChannelBlendMode blendMode_;
-    uint8_t format_;
-    uint8_t channels_;
+  ChannelBlendMode blendMode_;
+  uint8_t format_;
+  uint8_t channels_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

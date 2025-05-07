@@ -18,9 +18,9 @@
 #include "animation/rs_render_transition.h"
 #include "command/rs_animation_command.h"
 #include "modifier/rs_property.h"
+#include "platform/common/rs_log.h"
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_node.h"
-#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -83,8 +83,7 @@ void RSTransition::StartRenderTransition()
     transition->SetInterpolator(interpolator);
     UpdateParamToRenderAnimation(transition);
 
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCreateTransition>(target->GetId(), transition);
+    std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCreateTransition>(target->GetId(), transition);
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy != nullptr) {
         transactionProxy->AddCommand(command, target->IsRenderServiceNode(), target->GetFollowType(), target->GetId());

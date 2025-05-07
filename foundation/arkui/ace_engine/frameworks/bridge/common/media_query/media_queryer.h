@@ -50,7 +50,6 @@ private:
     int32_t width_ = 0;
     int32_t height_ = 0;
     ColorMode colorMode_ = ColorMode::LIGHT;
-
 };
 
 } // namespace OHOS::Ace::Framework

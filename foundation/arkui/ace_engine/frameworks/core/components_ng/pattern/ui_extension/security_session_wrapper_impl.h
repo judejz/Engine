@@ -23,19 +23,16 @@
 
 #include "base/geometry/ng/rect_t.h"
 #include "base/memory/referenced.h"
-#include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 #include "core/components_ng/pattern/ui_extension/security_ui_extension_pattern.h"
+#include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 
 namespace OHOS::Ace::NG {
 class SecuritySessionWrapperImpl : public SessionWrapper {
     DECLARE_ACE_TYPE(SecuritySessionWrapperImpl, SessionWrapper);
 
 public:
-    SecuritySessionWrapperImpl(
-        const WeakPtr<SecurityUIExtensionPattern>& hostPattern,
-        int32_t instanceId,
-        bool isTransferringCaller,
-        SessionType sessionType);
+    SecuritySessionWrapperImpl(const WeakPtr<SecurityUIExtensionPattern>& hostPattern, int32_t instanceId,
+        bool isTransferringCaller, SessionType sessionType);
     ~SecuritySessionWrapperImpl() override;
 
     // About session
@@ -76,8 +73,8 @@ public:
     void OnAccessibilityEvent(const Accessibility::AccessibilityEventInfo& info, int64_t offset) override;
 
     // The interface about the accessibility
-    void TransferAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType, int32_t eventType,
-        int64_t timeMs) override;
+    void TransferAccessibilityHoverEvent(
+        float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs) override;
     void TransferAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId, int64_t accessibilityId) override;
     void TransferAccessibilityChildTreeDeregister() override;
     void TransferAccessibilityDumpChildInfo(

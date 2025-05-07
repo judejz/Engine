@@ -19,13 +19,13 @@
 
 #undef UNIT_TEST
 
+#include "foundation/osal/base/synchronizer.h"
+#include "foundation/osal/thread/task.h"
+#include "foundation/pre_defines.h"
 #include <atomic>   // NOLINT
 #include <chrono>   // NOLINT
 #include <iostream> // NOLINT
 #include <memory>   // NOLINT
-#include "foundation/osal/base/synchronizer.h"
-#include "foundation/osal/thread/task.h"
-#include "foundation/pre_defines.h"
 
 using namespace testing::ext;
 
@@ -36,99 +36,95 @@ using namespace OSAL;
 
 class TestSynchronizer : public ::testing::Test {
 public:
-    void SetUp() override
-    {
-        task1 = std::make_shared<Task>("workTask1");
-        task2 = std::make_shared<Task>("workTask2");
-        task3 = std::make_shared<Task>("workTask3");
-        isDataRcved = false;
-        isStarted = false;
-    }
+  void SetUp() override {
+    task1 = std::make_shared<Task>("workTask1");
+    task2 = std::make_shared<Task>("workTask2");
+    task3 = std::make_shared<Task>("workTask3");
+    isDataRcved = false;
+    isStarted = false;
+  }
 
-    void TearDown() override
-    {
-    }
+  void TearDown() override {}
 
-    std::shared_ptr<Task> task1;
-    std::shared_ptr<Task> task2;
-    std::shared_ptr<Task> task3;
-    std::atomic<bool> isDataRcved;
-    std::atomic<bool> isStarted;
-    static Synchronizer<int, int> synchronizer;
+  std::shared_ptr<Task> task1;
+  std::shared_ptr<Task> task2;
+  std::shared_ptr<Task> task3;
+  std::atomic<bool> isDataRcved;
+  std::atomic<bool> isStarted;
+  static Synchronizer<int, int> synchronizer;
 };
 
 Synchronizer<int, int> TestSynchronizer::synchronizer("sync");
 
-HWTEST_F(TestSynchronizer, test_waitfor_fail, TestSize.Level1)
-{
-    int syncId = 0;
-    task1->RegisterHandler([this, syncId] {
-        UNUSED_VARIABLE(this);
-        synchronizer.Notify(syncId, 1234);
-    });
-    int timeoutMs = 100;
-    auto start = std::chrono::high_resolution_clock::now();
-    auto rtv = synchronizer.WaitFor(
-        syncId, [] {}, timeoutMs);
-    auto end = std::chrono::high_resolution_clock::now();
-    auto diff = static_cast<std::chrono::duration<double>>(end - start).count() * 1000;
-    EXPECT_EQ(false, rtv);
-    EXPECT_TRUE((std::abs(static_cast<int>(diff) - timeoutMs) < 25) || (diff < 5));
-    std::cout << "TestSynchronizer time diff: " << diff << std::endl;
+HWTEST_F(TestSynchronizer, test_waitfor_fail, TestSize.Level1) {
+  int syncId = 0;
+  task1->RegisterHandler([this, syncId] {
+    UNUSED_VARIABLE(this);
+    synchronizer.Notify(syncId, 1234);
+  });
+  int timeoutMs = 100;
+  auto start = std::chrono::high_resolution_clock::now();
+  auto rtv = synchronizer.WaitFor(
+      syncId, [] {}, timeoutMs);
+  auto end = std::chrono::high_resolution_clock::now();
+  auto diff =
+      static_cast<std::chrono::duration<double>>(end - start).count() * 1000;
+  EXPECT_EQ(false, rtv);
+  EXPECT_TRUE((std::abs(static_cast<int>(diff) - timeoutMs) < 25) ||
+              (diff < 5));
+  std::cout << "TestSynchronizer time diff: " << diff << std::endl;
 }
 
-HWTEST_F(TestSynchronizer, test_waitfor_succ, TestSize.Level1)
-{
-    int syncId = 0;
-    task1->RegisterHandler([this, syncId] {
-        UNUSED_VARIABLE(this);
-        synchronizer.Notify(syncId, 1234);
-    });
-    task1->Start();
-    int timeoutMs = 1000;
-    auto rtv = synchronizer.WaitFor(
-        syncId, [] {}, timeoutMs);
-    EXPECT_EQ(true, rtv);
+HWTEST_F(TestSynchronizer, test_waitfor_succ, TestSize.Level1) {
+  int syncId = 0;
+  task1->RegisterHandler([this, syncId] {
+    UNUSED_VARIABLE(this);
+    synchronizer.Notify(syncId, 1234);
+  });
+  task1->Start();
+  int timeoutMs = 1000;
+  auto rtv = synchronizer.WaitFor(
+      syncId, [] {}, timeoutMs);
+  EXPECT_EQ(true, rtv);
 }
 
-HWTEST_F(TestSynchronizer, test_waitfor_with_result_succ, TestSize.Level1)
-{
-    int syncId = 0;
-    int expect = 1234;
-    task1->RegisterHandler([this, syncId, expect] {
-        UNUSED_VARIABLE(this);
-        synchronizer.Notify(syncId, expect);
-    });
-    task1->Start();
-    int timeoutMs = 1000;
-    int result = 0;
-    auto rtv = synchronizer.WaitFor(
-        syncId, [] { return true; }, timeoutMs, result);
-    EXPECT_EQ(true, rtv);
-    EXPECT_EQ(expect, result);
+HWTEST_F(TestSynchronizer, test_waitfor_with_result_succ, TestSize.Level1) {
+  int syncId = 0;
+  int expect = 1234;
+  task1->RegisterHandler([this, syncId, expect] {
+    UNUSED_VARIABLE(this);
+    synchronizer.Notify(syncId, expect);
+  });
+  task1->Start();
+  int timeoutMs = 1000;
+  int result = 0;
+  auto rtv = synchronizer.WaitFor(
+      syncId, [] { return true; }, timeoutMs, result);
+  EXPECT_EQ(true, rtv);
+  EXPECT_EQ(expect, result);
 }
 
-HWTEST_F(TestSynchronizer, test_wait_succ, TestSize.Level1)
-{
-    int syncId = 0;
-    int result = 0;
-    int expect = 1234;
-    task1->RegisterHandler([this, syncId, &result] {
-        UNUSED_VARIABLE(this);
-        if (!isDataRcved.load()) {
-            synchronizer.Wait(
-                syncId, [] {}, result);
-            isDataRcved = true;
-        }
-    });
-    task1->Start();
-    task2->RegisterHandler([this, syncId, expect] {
-        UNUSED_VARIABLE(this);
-        synchronizer.Notify(syncId, expect);
-    });
-    task2->Start();
-    while (!isDataRcved.load()) {}
-    EXPECT_EQ(expect, result);
+HWTEST_F(TestSynchronizer, test_wait_succ, TestSize.Level1) {
+  int syncId = 0;
+  int result = 0;
+  int expect = 1234;
+  task1->RegisterHandler([this, syncId, &result] {
+    UNUSED_VARIABLE(this);
+    if (!isDataRcved.load()) {
+      synchronizer.Wait(
+          syncId, [] {}, result);
+      isDataRcved = true;
+    }
+  });
+  task1->Start();
+  task2->RegisterHandler([this, syncId, expect] {
+    UNUSED_VARIABLE(this);
+    synchronizer.Notify(syncId, expect);
+  });
+  task2->Start();
+  while (!isDataRcved.load()) {
+  }
+  EXPECT_EQ(expect, result);
 }
 } // namespace Test
 } // namespace Media

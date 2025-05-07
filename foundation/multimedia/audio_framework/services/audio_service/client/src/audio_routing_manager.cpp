@@ -28,107 +28,111 @@
 namespace OHOS {
 namespace AudioStandard {
 using namespace std;
-AudioRoutingManager *AudioRoutingManager::GetInstance()
-{
-    static AudioRoutingManager audioRoutingManager;
-    return &audioRoutingManager;
+AudioRoutingManager *AudioRoutingManager::GetInstance() {
+  static AudioRoutingManager audioRoutingManager;
+  return &audioRoutingManager;
 }
 
-int32_t AudioRoutingManager::GetCallingPid()
-{
-    return getpid();
-}
+int32_t AudioRoutingManager::GetCallingPid() { return getpid(); }
 
 int32_t AudioRoutingManager::SetMicStateChangeCallback(
-    const std::shared_ptr<AudioManagerMicStateChangeCallback> &callback)
-{
-    AudioSystemManager* audioSystemManager = AudioSystemManager::GetInstance();
-    std::shared_ptr<AudioGroupManager> groupManager = audioSystemManager->GetGroupManager(DEFAULT_VOLUME_GROUP_ID);
-    CHECK_AND_RETURN_RET_LOG(groupManager != nullptr, ERR_INVALID_PARAM,
-        "setMicrophoneMuteCallback falied, groupManager is null");
-    return groupManager->SetMicStateChangeCallback(callback);
+    const std::shared_ptr<AudioManagerMicStateChangeCallback> &callback) {
+  AudioSystemManager *audioSystemManager = AudioSystemManager::GetInstance();
+  std::shared_ptr<AudioGroupManager> groupManager =
+      audioSystemManager->GetGroupManager(DEFAULT_VOLUME_GROUP_ID);
+  CHECK_AND_RETURN_RET_LOG(
+      groupManager != nullptr, ERR_INVALID_PARAM,
+      "setMicrophoneMuteCallback falied, groupManager is null");
+  return groupManager->SetMicStateChangeCallback(callback);
 }
 
-int32_t AudioRoutingManager::GetPreferredOutputDeviceForRendererInfo(AudioRendererInfo rendererInfo,
-    std::vector<sptr<AudioDeviceDescriptor>> &desc)
-{
-    AUDIO_INFO_LOG("Entered %{public}s", __func__);
+int32_t AudioRoutingManager::GetPreferredOutputDeviceForRendererInfo(
+    AudioRendererInfo rendererInfo,
+    std::vector<sptr<AudioDeviceDescriptor>> &desc) {
+  AUDIO_INFO_LOG("Entered %{public}s", __func__);
 
-    desc = AudioPolicyManager::GetInstance().GetPreferredOutputDeviceDescriptors(rendererInfo);
+  desc = AudioPolicyManager::GetInstance().GetPreferredOutputDeviceDescriptors(
+      rendererInfo);
 
-    return SUCCESS;
+  return SUCCESS;
 }
 
-int32_t AudioRoutingManager::GetPreferredInputDeviceForCapturerInfo(AudioCapturerInfo captureInfo,
-    std::vector<sptr<AudioDeviceDescriptor>> &desc)
-{
-    desc = AudioPolicyManager::GetInstance().GetPreferredInputDeviceDescriptors(captureInfo);
+int32_t AudioRoutingManager::GetPreferredInputDeviceForCapturerInfo(
+    AudioCapturerInfo captureInfo,
+    std::vector<sptr<AudioDeviceDescriptor>> &desc) {
+  desc = AudioPolicyManager::GetInstance().GetPreferredInputDeviceDescriptors(
+      captureInfo);
 
-    return SUCCESS;
+  return SUCCESS;
 }
 
-int32_t AudioRoutingManager::SetPreferredOutputDeviceChangeCallback(AudioRendererInfo rendererInfo,
-    const std::shared_ptr<AudioPreferredOutputDeviceChangeCallback>& callback)
-{
-    AUDIO_INFO_LOG("Entered %{public}s", __func__);
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "callback is nullptr");
+int32_t AudioRoutingManager::SetPreferredOutputDeviceChangeCallback(
+    AudioRendererInfo rendererInfo,
+    const std::shared_ptr<AudioPreferredOutputDeviceChangeCallback> &callback) {
+  AUDIO_INFO_LOG("Entered %{public}s", __func__);
+  CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM,
+                           "callback is nullptr");
 
-    int32_t clientId = GetCallingPid();
-    return AudioPolicyManager::GetInstance().SetPreferredOutputDeviceChangeCallback(clientId, callback);
+  int32_t clientId = GetCallingPid();
+  return AudioPolicyManager::GetInstance()
+      .SetPreferredOutputDeviceChangeCallback(clientId, callback);
 }
 
-int32_t AudioRoutingManager::SetPreferredInputDeviceChangeCallback(AudioCapturerInfo captureInfo,
-    const std::shared_ptr<AudioPreferredInputDeviceChangeCallback> &callback)
-{
-    AUDIO_INFO_LOG("Entered %{public}s", __func__);
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "callback is nullptr");
+int32_t AudioRoutingManager::SetPreferredInputDeviceChangeCallback(
+    AudioCapturerInfo captureInfo,
+    const std::shared_ptr<AudioPreferredInputDeviceChangeCallback> &callback) {
+  AUDIO_INFO_LOG("Entered %{public}s", __func__);
+  CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM,
+                           "callback is nullptr");
 
-    return AudioPolicyManager::GetInstance().SetPreferredInputDeviceChangeCallback(callback);
+  return AudioPolicyManager::GetInstance()
+      .SetPreferredInputDeviceChangeCallback(callback);
 }
 
-int32_t AudioRoutingManager::UnsetPreferredOutputDeviceChangeCallback()
-{
-    AUDIO_INFO_LOG("Entered %{public}s", __func__);
-    int32_t clientId = GetCallingPid();
-    return AudioPolicyManager::GetInstance().UnsetPreferredOutputDeviceChangeCallback(clientId);
+int32_t AudioRoutingManager::UnsetPreferredOutputDeviceChangeCallback() {
+  AUDIO_INFO_LOG("Entered %{public}s", __func__);
+  int32_t clientId = GetCallingPid();
+  return AudioPolicyManager::GetInstance()
+      .UnsetPreferredOutputDeviceChangeCallback(clientId);
 }
 
-int32_t AudioRoutingManager::UnsetPreferredInputDeviceChangeCallback()
-{
-    AUDIO_INFO_LOG("Entered %{public}s", __func__);
-    return AudioPolicyManager::GetInstance().UnsetPreferredInputDeviceChangeCallback();
+int32_t AudioRoutingManager::UnsetPreferredInputDeviceChangeCallback() {
+  AUDIO_INFO_LOG("Entered %{public}s", __func__);
+  return AudioPolicyManager::GetInstance()
+      .UnsetPreferredInputDeviceChangeCallback();
 }
 
-vector<sptr<MicrophoneDescriptor>> AudioRoutingManager::GetAvailableMicrophones()
-{
-    return AudioPolicyManager::GetInstance().GetAvailableMicrophones();
+vector<sptr<MicrophoneDescriptor>>
+AudioRoutingManager::GetAvailableMicrophones() {
+  return AudioPolicyManager::GetInstance().GetAvailableMicrophones();
 }
 
-std::vector<std::unique_ptr<AudioDeviceDescriptor>> AudioRoutingManager::GetAvailableDevices(AudioDeviceUsage usage)
-{
-    return AudioPolicyManager::GetInstance().GetAvailableDevices(usage);
+std::vector<std::unique_ptr<AudioDeviceDescriptor>>
+AudioRoutingManager::GetAvailableDevices(AudioDeviceUsage usage) {
+  return AudioPolicyManager::GetInstance().GetAvailableDevices(usage);
 }
 
-std::unique_ptr<AudioDeviceDescriptor> AudioRoutingManager::GetActiveBluetoothDevice()
-{
-    return AudioPolicyManager::GetInstance().GetActiveBluetoothDevice();
+std::unique_ptr<AudioDeviceDescriptor>
+AudioRoutingManager::GetActiveBluetoothDevice() {
+  return AudioPolicyManager::GetInstance().GetActiveBluetoothDevice();
 }
 
-int32_t AudioRoutingManager::SetAudioDeviceRefinerCallback(const std::shared_ptr<AudioDeviceRefiner> &callback)
-{
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "callback is nullptr");
+int32_t AudioRoutingManager::SetAudioDeviceRefinerCallback(
+    const std::shared_ptr<AudioDeviceRefiner> &callback) {
+  CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM,
+                           "callback is nullptr");
 
-    return AudioPolicyManager::GetInstance().SetAudioDeviceRefinerCallback(callback);
+  return AudioPolicyManager::GetInstance().SetAudioDeviceRefinerCallback(
+      callback);
 }
 
-int32_t AudioRoutingManager::UnsetAudioDeviceRefinerCallback()
-{
-    return AudioPolicyManager::GetInstance().UnsetAudioDeviceRefinerCallback();
+int32_t AudioRoutingManager::UnsetAudioDeviceRefinerCallback() {
+  return AudioPolicyManager::GetInstance().UnsetAudioDeviceRefinerCallback();
 }
 
-int32_t AudioRoutingManager::TriggerFetchDevice(AudioStreamDeviceChangeReasonExt reason)
-{
-    return AudioPolicyManager::GetInstance().TriggerFetchDevice(reason);
+int32_t AudioRoutingManager::TriggerFetchDevice(
+    AudioStreamDeviceChangeReasonExt reason) {
+  return AudioPolicyManager::GetInstance().TriggerFetchDevice(reason);
 }
 } // namespace AudioStandard
 } // namespace OHOS

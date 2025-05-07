@@ -15,9 +15,10 @@
 
 #include "modifier/rs_property.h"
 
+#include "sandbox_utils.h"
+
 #include "command/rs_node_command.h"
 #include "modifier/rs_modifier.h"
-#include "sandbox_utils.h"
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
@@ -40,8 +41,7 @@ PropertyId GeneratePropertyId()
 }
 } // namespace
 
-RSPropertyBase::RSPropertyBase() : id_(GeneratePropertyId())
-{}
+RSPropertyBase::RSPropertyBase() : id_(GeneratePropertyId()) {}
 
 void RSPropertyBase::MarkModifierDirty()
 {
@@ -78,8 +78,8 @@ float RSPropertyBase::GetThresholdByThresholdType(ThresholdType thresholdType) c
     }
 }
 
-std::shared_ptr<RSPropertyBase> operator+=(const std::shared_ptr<RSPropertyBase>& a,
-    const std::shared_ptr<const RSPropertyBase>& b)
+std::shared_ptr<RSPropertyBase> operator+=(
+    const std::shared_ptr<RSPropertyBase>& a, const std::shared_ptr<const RSPropertyBase>& b)
 {
     if (a == nullptr) {
         return {};
@@ -88,8 +88,8 @@ std::shared_ptr<RSPropertyBase> operator+=(const std::shared_ptr<RSPropertyBase>
     return a->Add(b);
 }
 
-std::shared_ptr<RSPropertyBase> operator-=(const std::shared_ptr<RSPropertyBase>& a,
-    const std::shared_ptr<const RSPropertyBase>& b)
+std::shared_ptr<RSPropertyBase> operator-=(
+    const std::shared_ptr<RSPropertyBase>& a, const std::shared_ptr<const RSPropertyBase>& b)
 {
     if (a == nullptr) {
         return {};
@@ -107,8 +107,8 @@ std::shared_ptr<RSPropertyBase> operator*=(const std::shared_ptr<RSPropertyBase>
     return value->Multiply(scale);
 }
 
-std::shared_ptr<RSPropertyBase> operator+(const std::shared_ptr<const RSPropertyBase>& a,
-    const std::shared_ptr<const RSPropertyBase>& b)
+std::shared_ptr<RSPropertyBase> operator+(
+    const std::shared_ptr<const RSPropertyBase>& a, const std::shared_ptr<const RSPropertyBase>& b)
 {
     if (a == nullptr) {
         return {};
@@ -117,8 +117,8 @@ std::shared_ptr<RSPropertyBase> operator+(const std::shared_ptr<const RSProperty
     return a->Clone()->Add(b);
 }
 
-std::shared_ptr<RSPropertyBase> operator-(const std::shared_ptr<const RSPropertyBase>& a,
-    const std::shared_ptr<const RSPropertyBase>& b)
+std::shared_ptr<RSPropertyBase> operator-(
+    const std::shared_ptr<const RSPropertyBase>& a, const std::shared_ptr<const RSPropertyBase>& b)
 {
     if (a == nullptr) {
         return {};
@@ -241,14 +241,12 @@ void RSProperty<std::shared_ptr<RSLinearGradientBlurPara>>::UpdateToRender(
     UPDATE_TO_RENDER(RSUpdatePropertyLinearGradientBlurPara, value, type);
 }
 template<>
-void RSProperty<RSWaterRipplePara>::UpdateToRender(
-    const RSWaterRipplePara& value, PropertyUpdateType type) const
+void RSProperty<RSWaterRipplePara>::UpdateToRender(const RSWaterRipplePara& value, PropertyUpdateType type) const
 {
     UPDATE_TO_RENDER(RSUpdatePropertyWaterRipple, value, type);
 }
 template<>
-void RSProperty<RSFlyOutPara>::UpdateToRender(
-    const RSFlyOutPara& value, PropertyUpdateType type) const
+void RSProperty<RSFlyOutPara>::UpdateToRender(const RSFlyOutPara& value, PropertyUpdateType type) const
 {
     UPDATE_TO_RENDER(RSUpdatePropertyFlyOut, value, type);
 }
@@ -288,14 +286,12 @@ void RSProperty<Vector2f>::UpdateToRender(const Vector2f& value, PropertyUpdateT
     UPDATE_TO_RENDER(RSUpdatePropertyVector2f, value, type);
 }
 template<>
-void RSProperty<Vector4<uint32_t>>::UpdateToRender(const Vector4<uint32_t>& value,
-    PropertyUpdateType type) const
+void RSProperty<Vector4<uint32_t>>::UpdateToRender(const Vector4<uint32_t>& value, PropertyUpdateType type) const
 {
     UPDATE_TO_RENDER(RSUpdatePropertyBorderStyle, value, type);
 }
 template<>
-void RSProperty<Vector4<Color>>::UpdateToRender(const Vector4<Color>& value,
-    PropertyUpdateType type) const
+void RSProperty<Vector4<Color>>::UpdateToRender(const Vector4<Color>& value, PropertyUpdateType type) const
 {
     UPDATE_TO_RENDER(RSUpdatePropertyVector4Color, value, type);
 }

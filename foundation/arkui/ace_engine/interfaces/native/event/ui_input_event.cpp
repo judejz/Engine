@@ -14,13 +14,13 @@
  */
 
 #include "interfaces/native/event/ui_input_event_impl.h"
-
-#include "base/utils/type_definition.h"
-#include "core/event/touch_event.h"
-#include "core/event/axis_event.h"
-#include "core/interfaces/arkoala/arkoala_api.h"
 #include "interfaces/native/node/event_converter.h"
+
 #include "base/error/error_code.h"
+#include "base/utils/type_definition.h"
+#include "core/event/axis_event.h"
+#include "core/event/touch_event.h"
+#include "core/interfaces/arkoala/arkoala_api.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -30,8 +30,7 @@ bool isCurrentCTouchEventParamValid(const ArkUITouchEvent* touchEvent, uint32_t 
     if (!touchEvent) {
         return false;
     }
-    if ((pointerIndex < 0 || pointerIndex >= touchEvent->touchPointSize) ||
-        !(touchEvent->touchPointes)) {
+    if ((pointerIndex < 0 || pointerIndex >= touchEvent->touchPointSize) || !(touchEvent->touchPointes)) {
         return false;
     }
     return true;
@@ -42,8 +41,7 @@ bool isHistoryCTouchEventParamValid(const ArkUITouchEvent* touchEvent, uint32_t 
     if (!touchEvent) {
         return false;
     }
-    if ((historyIndex < 0 || historyIndex >= touchEvent->historySize) ||
-        !touchEvent->historyEvents) {
+    if ((historyIndex < 0 || historyIndex >= touchEvent->historySize) || !touchEvent->historyEvents) {
         return false;
     }
     if ((pointerIndex < 0 || pointerIndex >= touchEvent->historyEvents[historyIndex].touchPointSize) ||
@@ -645,7 +643,7 @@ float OH_ArkUI_PointerEvent_GetPressure(const ArkUI_UIInputEvent* event, uint32_
             if (!touchEvent || touchEvent->touchPointSize <= 0) {
                 return 0.0f;
             }
-            return touchEvent->touchPointes[touchEvent->touchPointSize-1].pressure;
+            return touchEvent->touchPointes[touchEvent->touchPointSize - 1].pressure;
         }
         case C_MOUSE_EVENT_ID: {
             const auto* mouseEvent = reinterpret_cast<ArkUIMouseEvent*>(event->inputEvent);
@@ -671,7 +669,7 @@ float OH_ArkUI_PointerEvent_GetTiltX(const ArkUI_UIInputEvent* event, uint32_t p
             if (!touchEvent || touchEvent->touchPointSize <= 0) {
                 return 0.0f;
             }
-            return touchEvent->touchPointes[touchEvent->touchPointSize-1].tiltX;
+            return touchEvent->touchPointes[touchEvent->touchPointSize - 1].tiltX;
         }
         case C_MOUSE_EVENT_ID: {
             const auto* mouseEvent = reinterpret_cast<ArkUIMouseEvent*>(event->inputEvent);
@@ -697,7 +695,7 @@ float OH_ArkUI_PointerEvent_GetTiltY(const ArkUI_UIInputEvent* event, uint32_t p
             if (!touchEvent || touchEvent->touchPointSize <= 0) {
                 return 0.0f;
             }
-            return touchEvent->touchPointes[touchEvent->touchPointSize-1].tiltY;
+            return touchEvent->touchPointes[touchEvent->touchPointSize - 1].tiltY;
         }
         case C_MOUSE_EVENT_ID: {
             const auto* mouseEvent = reinterpret_cast<ArkUIMouseEvent*>(event->inputEvent);
@@ -723,7 +721,7 @@ float OH_ArkUI_PointerEvent_GetTouchAreaWidth(const ArkUI_UIInputEvent* event, u
             if (!touchEvent || touchEvent->touchPointSize <= 0) {
                 return 0.0f;
             }
-            return touchEvent->touchPointes[touchEvent->touchPointSize-1].contactAreaWidth;
+            return touchEvent->touchPointes[touchEvent->touchPointSize - 1].contactAreaWidth;
         }
         case C_MOUSE_EVENT_ID: {
             const auto* mouseEvent = reinterpret_cast<ArkUIMouseEvent*>(event->inputEvent);
@@ -749,7 +747,7 @@ float OH_ArkUI_PointerEvent_GetTouchAreaHeight(const ArkUI_UIInputEvent* event, 
             if (!touchEvent || touchEvent->touchPointSize <= 0) {
                 return 0.0f;
             }
-            return touchEvent->touchPointes[touchEvent->touchPointSize-1].contactAreaHeight;
+            return touchEvent->touchPointes[touchEvent->touchPointSize - 1].contactAreaHeight;
         }
         case C_MOUSE_EVENT_ID: {
             const auto* mouseEvent = reinterpret_cast<ArkUIMouseEvent*>(event->inputEvent);

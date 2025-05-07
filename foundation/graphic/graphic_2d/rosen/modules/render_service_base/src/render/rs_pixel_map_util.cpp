@@ -14,29 +14,29 @@
  */
 
 #include "render/rs_pixel_map_util.h"
+
 #include <memory>
 
 #include "pixel_map.h"
-#include "platform/common/rs_log.h"
-#include "platform/common/rs_system_properties.h"
+
 #include "drawing/engine_adapter/impl_interface/bitmap_impl.h"
 #include "image/yuv_info.h"
+#include "platform/common/rs_log.h"
+#include "platform/common/rs_system_properties.h"
 
 namespace OHOS {
 namespace Rosen {
 using namespace Media;
 namespace {
-    constexpr float HALF_F = 2;
+constexpr float HALF_F = 2;
 }
 
-static std::shared_ptr<Drawing::ColorSpace> ColorSpaceToDrawingColorSpace(
-    ColorManager::ColorSpaceName colorSpaceName)
+static std::shared_ptr<Drawing::ColorSpace> ColorSpaceToDrawingColorSpace(ColorManager::ColorSpaceName colorSpaceName)
 {
     switch (colorSpaceName) {
         case ColorManager::ColorSpaceName::DCI_P3:
         case ColorManager::ColorSpaceName::DISPLAY_P3:
-            return Drawing::ColorSpace::CreateRGB(
-                Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::DCIP3);
+            return Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::DCIP3);
         case ColorManager::ColorSpaceName::LINEAR_SRGB:
             return Drawing::ColorSpace::CreateSRGBLinear();
         case ColorManager::ColorSpaceName::SRGB:
@@ -88,7 +88,6 @@ static Drawing::AlphaType AlphaTypeToDrawingAlphaType(AlphaType alphaType)
     }
 }
 
-
 struct PixelMapReleaseContext {
     explicit PixelMapReleaseContext(std::shared_ptr<PixelMap> pixelMap) : pixelMap_(pixelMap) {}
 
@@ -119,8 +118,7 @@ std::shared_ptr<Drawing::ColorSpace> RSPixelMapUtil::GetPixelmapColorSpace(
     return ColorSpaceToDrawingColorSpace(pixelMap->InnerGetGrColorSpace().GetColorSpaceName());
 }
 
-std::shared_ptr<Drawing::Image> RSPixelMapUtil::ExtractDrawingImage(
-    std::shared_ptr<Media::PixelMap> pixelMap)
+std::shared_ptr<Drawing::Image> RSPixelMapUtil::ExtractDrawingImage(std::shared_ptr<Media::PixelMap> pixelMap)
 {
     if (!pixelMap) {
         return nullptr;
@@ -128,10 +126,10 @@ std::shared_ptr<Drawing::Image> RSPixelMapUtil::ExtractDrawingImage(
     ImageInfo imageInfo;
     pixelMap->GetImageInfo(imageInfo);
     Drawing::ImageInfo drawingImageInfo { imageInfo.size.width, imageInfo.size.height,
-        PixelFormatToDrawingColorType(imageInfo.pixelFormat),
-        AlphaTypeToDrawingAlphaType(imageInfo.alphaType),
+        PixelFormatToDrawingColorType(imageInfo.pixelFormat), AlphaTypeToDrawingAlphaType(imageInfo.alphaType),
         ColorSpaceToDrawingColorSpace(pixelMap->InnerGetGrColorSpace().GetColorSpaceName()) };
-    Drawing::Pixmap imagePixmap(drawingImageInfo, reinterpret_cast<const void*>(pixelMap->GetPixels()), pixelMap->GetRowStride());
+    Drawing::Pixmap imagePixmap(
+        drawingImageInfo, reinterpret_cast<const void*>(pixelMap->GetPixels()), pixelMap->GetRowStride());
     PixelMapReleaseContext* releaseContext = new PixelMapReleaseContext(pixelMap);
     auto image = Drawing::Image::MakeFromRaster(imagePixmap, PixelMapReleaseProc, releaseContext);
     if (!image) {
@@ -142,9 +140,8 @@ std::shared_ptr<Drawing::Image> RSPixelMapUtil::ExtractDrawingImage(
     return image;
 }
 
-
-void RSPixelMapUtil::TransformDataSetForAstc(std::shared_ptr<Media::PixelMap> pixelMap,
-                                             Drawing::Rect& src, Drawing::Rect& dst, Drawing::Canvas& canvas)
+void RSPixelMapUtil::TransformDataSetForAstc(
+    std::shared_ptr<Media::PixelMap> pixelMap, Drawing::Rect& src, Drawing::Rect& dst, Drawing::Canvas& canvas)
 {
     TransformData transformData;
     pixelMap->GetTransformData(transformData);
@@ -160,16 +157,16 @@ void RSPixelMapUtil::TransformDataSetForAstc(std::shared_ptr<Media::PixelMap> pi
     }
     Drawing::Matrix matrix;
     matrix.PostScale(transformData.scaleX, transformData.scaleY, dst.GetLeft() / HALF_F + dst.GetRight() / HALF_F,
-                     dst.GetTop() / HALF_F + dst.GetBottom() / HALF_F);
+        dst.GetTop() / HALF_F + dst.GetBottom() / HALF_F);
     matrix.PostRotate(transformData.rotateD, dst.GetLeft() / HALF_F + dst.GetRight() / HALF_F,
-                      dst.GetTop() / HALF_F + dst.GetBottom() / HALF_F);
+        dst.GetTop() / HALF_F + dst.GetBottom() / HALF_F);
     if (transformData.flipX) {
-        matrix.PostScale(-1, 1, dst.GetLeft() / HALF_F + dst.GetRight() / HALF_F,
-                         dst.GetTop() / HALF_F + dst.GetBottom() / HALF_F);
+        matrix.PostScale(
+            -1, 1, dst.GetLeft() / HALF_F + dst.GetRight() / HALF_F, dst.GetTop() / HALF_F + dst.GetBottom() / HALF_F);
     }
     if (transformData.flipY) {
-        matrix.PostScale(1, -1, dst.GetLeft() / HALF_F + dst.GetRight() / HALF_F,
-                         dst.GetTop() / HALF_F + dst.GetBottom() / HALF_F);
+        matrix.PostScale(
+            1, -1, dst.GetLeft() / HALF_F + dst.GetRight() / HALF_F, dst.GetTop() / HALF_F + dst.GetBottom() / HALF_F);
     }
     canvas.ConcatMatrix(matrix);
     if (transformData.cropLeft >= 0 && transformData.cropTop >= 0 && transformData.cropWidth > 0 &&
@@ -194,18 +191,16 @@ void RSPixelMapUtil::TransformDataSetForAstc(std::shared_ptr<Media::PixelMap> pi
     }
 }
 
-void RSPixelMapUtil::DrawPixelMap(Drawing::Canvas& canvas, Media::PixelMap& pixelMap,
-                                  const Drawing::scalar px, const Drawing::scalar py)
+void RSPixelMapUtil::DrawPixelMap(
+    Drawing::Canvas& canvas, Media::PixelMap& pixelMap, const Drawing::scalar px, const Drawing::scalar py)
 {
     ImageInfo imageInfo;
     pixelMap.GetImageInfo(imageInfo);
     Drawing::ImageInfo drawingImageInfo { imageInfo.size.width, imageInfo.size.height,
-        PixelFormatToDrawingColorType(imageInfo.pixelFormat),
-        AlphaTypeToDrawingAlphaType(imageInfo.alphaType),
+        PixelFormatToDrawingColorType(imageInfo.pixelFormat), AlphaTypeToDrawingAlphaType(imageInfo.alphaType),
         ColorSpaceToDrawingColorSpace(pixelMap.InnerGetGrColorSpace().GetColorSpaceName()) };
     Drawing::Bitmap pixelBitmap;
-    pixelBitmap.InstallPixels(
-        drawingImageInfo, reinterpret_cast<void*>(pixelMap.GetWritablePixels()),
+    pixelBitmap.InstallPixels(drawingImageInfo, reinterpret_cast<void*>(pixelMap.GetWritablePixels()),
         static_cast<uint32_t>(pixelMap.GetRowBytes()));
     canvas.DrawBitmap(pixelBitmap, px, py);
 }
@@ -266,17 +261,16 @@ std::shared_ptr<Drawing::Image> RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage
         ImageInfo imageInfo;
         pixelMap->GetImageInfo(imageInfo);
         Drawing::YUVInfo info(pixelMap->GetWidth(), pixelMap->GetHeight(),
-            YUVPixelFormatToPlaneConfig(imageInfo.pixelFormat),
-            YUVPixelFormatToSubSampling(imageInfo.pixelFormat),
+            YUVPixelFormatToPlaneConfig(imageInfo.pixelFormat), YUVPixelFormatToSubSampling(imageInfo.pixelFormat),
             YUVPixelFormatToYUVColorSpace(imageInfo.pixelFormat));
-        return Drawing::Image::MakeFromYUVAPixmaps(*gpuContext, info,
-            const_cast<void *>(reinterpret_cast<const void*>(pixelMap->GetPixels())));
+        return Drawing::Image::MakeFromYUVAPixmaps(
+            *gpuContext, info, const_cast<void*>(reinterpret_cast<const void*>(pixelMap->GetPixels())));
     }
     return nullptr;
 }
 
-bool RSPixelMapUtil::IsSupportZeroCopy(std::shared_ptr<Media::PixelMap> pixelMap,
-    const Drawing::SamplingOptions& sampling)
+bool RSPixelMapUtil::IsSupportZeroCopy(
+    std::shared_ptr<Media::PixelMap> pixelMap, const Drawing::SamplingOptions& sampling)
 {
     if (!(pixelMap->GetAllocatorType() == Media::AllocatorType::DMA_ALLOC)) {
         return false;

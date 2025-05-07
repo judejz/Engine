@@ -29,63 +29,59 @@ using namespace OHOS;
 using namespace OHOS::AudioStandard;
 
 namespace AudioDumpTest {
-    const int FIRST_ARG = 1;
-    const int SECOND_ARG = 2;
-}
+const int FIRST_ARG = 1;
+const int SECOND_ARG = 2;
+} // namespace AudioDumpTest
 
 const string AudioDumpKey = "PCM_DUMP";
 const string AudioDumpType = "R_AND_D";
 const set<string> SupportInput = {"0", "1"};
 
-static void PrintUsage(void)
-{
-    cout << "NAME" << endl << endl;
-    cout << "\taudio_dump_test - Audio Dump Test " << endl << endl;
-    cout << "\t./audio_dump_test [OPTIONS]..." << endl << endl;
-    cout << "\t OPTIONS: 0(close) or 1(open) " << endl << endl;
+static void PrintUsage(void) {
+  cout << "NAME" << endl << endl;
+  cout << "\taudio_dump_test - Audio Dump Test " << endl << endl;
+  cout << "\t./audio_dump_test [OPTIONS]..." << endl << endl;
+  cout << "\t OPTIONS: 0(close) or 1(open) " << endl << endl;
 }
 
-static bool IsSupportInputArgs(string& input)
-{
-    if (SupportInput.find(input) != SupportInput.end()) {
-        return true;
-    }
+static bool IsSupportInputArgs(string &input) {
+  if (SupportInput.find(input) != SupportInput.end()) {
+    return true;
+  }
 
-    return false;
+  return false;
 }
 
-static void AudioDumpCmd(int opt)
-{
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
-    vector<pair<string, string>> kvpairs;
-    if (opt) {
-        kvpairs.push_back({AudioDumpType, "true"});
-    } else {
-        kvpairs.push_back({AudioDumpType, "false"});
-    }
-    audioSystemMgr->SetExtraParameters(AudioDumpKey, kvpairs);
+static void AudioDumpCmd(int opt) {
+  AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+  vector<pair<string, string>> kvpairs;
+  if (opt) {
+    kvpairs.push_back({AudioDumpType, "true"});
+  } else {
+    kvpairs.push_back({AudioDumpType, "false"});
+  }
+  audioSystemMgr->SetExtraParameters(AudioDumpKey, kvpairs);
 }
 
-int main(int argc, char *argv[])
-{
-    int opt = 0;
-    if (argc < AudioDumpTest::SECOND_ARG) {
-        PrintUsage();
-        return 0;
-    }
-
-    if (geteuid() != 0) {
-        cout << "need root !" << endl << endl;
-        return 0;
-    }
-
-    string inArgv = argv[AudioDumpTest::FIRST_ARG];
-    if (!IsSupportInputArgs(inArgv)) {
-        PrintUsage();
-        return 0;
-    }
-
-    opt = stoi(inArgv);
-    AudioDumpCmd(opt);
+int main(int argc, char *argv[]) {
+  int opt = 0;
+  if (argc < AudioDumpTest::SECOND_ARG) {
+    PrintUsage();
     return 0;
+  }
+
+  if (geteuid() != 0) {
+    cout << "need root !" << endl << endl;
+    return 0;
+  }
+
+  string inArgv = argv[AudioDumpTest::FIRST_ARG];
+  if (!IsSupportInputArgs(inArgv)) {
+    PrintUsage();
+    return 0;
+  }
+
+  opt = stoi(inArgv);
+  AudioDumpCmd(opt);
+  return 0;
 }

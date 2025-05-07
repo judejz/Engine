@@ -192,9 +192,9 @@ void SvgGraphic::SetGradientStyle(double opacity)
                 static_cast<RSScalar>(info.r), colors, pos, static_cast<RSTileMode>(gradient->GetSpreadMethod())));
         } else {
             RSMatrix matrix;
-            fillBrush_.SetShaderEffect(RSRecordingShaderEffect::CreateTwoPointConical(focal, 0, center,
-                static_cast<RSScalar>(info.r), colors, pos, static_cast<RSTileMode>(gradient->GetSpreadMethod()),
-                &matrix));
+            fillBrush_.SetShaderEffect(
+                RSRecordingShaderEffect::CreateTwoPointConical(focal, 0, center, static_cast<RSScalar>(info.r), colors,
+                    pos, static_cast<RSTileMode>(gradient->GetSpreadMethod()), &matrix));
         }
     }
 #endif
@@ -233,9 +233,9 @@ void SvgGraphic::SetStrokeGradientStyle(double opacity)
                 static_cast<RSScalar>(info.r), colors, pos, static_cast<RSTileMode>(gradient->GetSpreadMethod())));
         } else {
             RSMatrix matrix;
-            strokePen_.SetShaderEffect(RSRecordingShaderEffect::CreateTwoPointConical(focal, 0, center,
-                static_cast<RSScalar>(info.r), colors, pos, static_cast<RSTileMode>(gradient->GetSpreadMethod()),
-                &matrix));
+            strokePen_.SetShaderEffect(
+                RSRecordingShaderEffect::CreateTwoPointConical(focal, 0, center, static_cast<RSScalar>(info.r), colors,
+                    pos, static_cast<RSTileMode>(gradient->GetSpreadMethod()), &matrix));
         }
     }
 #endif

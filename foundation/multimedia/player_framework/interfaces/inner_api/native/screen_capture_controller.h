@@ -25,24 +25,26 @@ namespace Media {
 
 class ScreenCaptureController {
 public:
-    virtual void ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice) = 0;
-    virtual ~ScreenCaptureController() = default;
+  virtual void ReportAVScreenCaptureUserChoice(int32_t sessionId,
+                                               std::string choice) = 0;
+  virtual ~ScreenCaptureController() = default;
 };
 
 class __attribute__((visibility("default"))) ScreenCaptureControllerFactory {
 public:
 #ifdef UNSUPPORT_SCREEN_CAPTURE
-    static std::shared_ptr<ScreenCaptureController> CreateScreenCaptureController()
-    {
-        return nullptr;
-    }
+  static std::shared_ptr<ScreenCaptureController>
+  CreateScreenCaptureController() {
+    return nullptr;
+  }
 #else
-    static std::shared_ptr<ScreenCaptureController> CreateScreenCaptureController();
+  static std::shared_ptr<ScreenCaptureController>
+  CreateScreenCaptureController();
 #endif
 
 private:
-    ScreenCaptureControllerFactory() = default;
-    ~ScreenCaptureControllerFactory() = default;
+  ScreenCaptureControllerFactory() = default;
+  ~ScreenCaptureControllerFactory() = default;
 };
 
 } // namespace Media

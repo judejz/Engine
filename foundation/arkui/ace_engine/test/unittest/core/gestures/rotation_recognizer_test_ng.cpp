@@ -770,7 +770,6 @@ HWTEST_F(RotationRecognizerTestNg, RotationGestureCreateRecognizerTest001, TestS
     EXPECT_EQ(rotationGestureThree.angle_, ROTATION_GESTURE_ANGLE);
 }
 
-
 /**
  * @tc.name: RotationGestureCreateRecognizerTest002
  * @tc.desc: Test RotationGesture CreateRecognizer function
@@ -902,7 +901,8 @@ HWTEST_F(RotationRecognizerTestNg, RotationRecognizerPtrHandleTouchUpEventTest00
         AceType::MakeRefPtr<RotationRecognizer>(SINGLE_FINGER_NUMBER, ROTATION_GESTURE_ANGLE);
     RefPtr<NG::TargetComponent> targetComponent = AceType::MakeRefPtr<TargetComponent>();
     auto gestureJudgeFunc = [](const RefPtr<GestureInfo>& gestureInfo, const std::shared_ptr<BaseGestureEvent>& info) {
-        return GestureJudgeResult::REJECT;};
+        return GestureJudgeResult::REJECT;
+    };
     targetComponent->SetOnGestureJudgeBegin(gestureJudgeFunc);
     TouchEvent touchEvent;
     touchEvent.tiltX.emplace(1.0f);

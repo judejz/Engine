@@ -13,29 +13,28 @@
  * limitations under the License.
  */
 
-#include <iostream>
-#include "arg_parser.h"
 #include "arg_checker.h"
-#include "sample_helper.h"
+#include "arg_parser.h"
 #include "av_codec_sample_error.h"
+#include "sample_helper.h"
+#include <iostream>
 
 using namespace OHOS::MediaAVCodec::Sample;
 
-int main(int argc, char *argv[])
-{
-    auto info = ParseDemoArg(argc, argv);
-    if (!SampleInfoChecker(info)) {
-        std::cout << "Demo arg check failed, exit" << std::endl;
-        return 1;
-    }
+int main(int argc, char *argv[]) {
+  auto info = ParseDemoArg(argc, argv);
+  if (!SampleInfoChecker(info)) {
+    std::cout << "Demo arg check failed, exit" << std::endl;
+    return 1;
+  }
 
-    for (int32_t times = 0; times < info.demoRepeatTimes; times++) {
-        int ret = RunSample(info);
-        std::cout << std::endl;
-        if (ret != AVCODEC_SAMPLE_ERR_OK) {
-            std::cout << "Demo run failed!" << std::endl;
-            return 1;
-        }
+  for (int32_t times = 0; times < info.demoRepeatTimes; times++) {
+    int ret = RunSample(info);
+    std::cout << std::endl;
+    if (ret != AVCODEC_SAMPLE_ERR_OK) {
+      std::cout << "Demo run failed!" << std::endl;
+      return 1;
     }
-    return 0;
+  }
+  return 0;
 }

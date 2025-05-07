@@ -26,8 +26,8 @@
 #include "core/common/manager_interface.h"
 #include "core/components/positioned/positioned_component.h"
 #include "core/components/web/resource/web_resource.h"
-#include "core/event/ace_events.h"
 #include "core/event/ace_event_helper.h"
+#include "core/event/ace_events.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -195,8 +195,7 @@ void RenderWeb::UpdateDelegate()
     delegate_->UpdateMultiWindowAccess(web_->GetMultiWindowAccessEnabled());
     delegate_->UpdateAllowWindowOpenMethod(web_->GetAllowWindowOpenMethod());
     delegate_->UpdateNativeVideoPlayerConfig(
-        std::get<0>(web_->GetNativeVideoPlayerConfig()),
-        std::get<1>(web_->GetNativeVideoPlayerConfig()));
+        std::get<0>(web_->GetNativeVideoPlayerConfig()), std::get<1>(web_->GetNativeVideoPlayerConfig()));
 }
 
 bool RenderWeb::ProcessVirtualKeyBoard(int32_t width, int32_t height, double keyboard)
@@ -253,8 +252,7 @@ void RenderWeb::SendDoubleClickEvent(const MouseClickInfo& info)
     if (!delegate_) {
         return;
     }
-    delegate_->OnMouseEvent(info.x,
-        info.y, MouseButton::LEFT_BUTTON, MouseAction::PRESS, DOUBLE_CLICK_NUM);
+    delegate_->OnMouseEvent(info.x, info.y, MouseButton::LEFT_BUTTON, MouseAction::PRESS, DOUBLE_CLICK_NUM);
 }
 
 bool RenderWeb::HandleDoubleClickEvent(const MouseEvent& event)
@@ -299,8 +297,8 @@ void RenderWeb::OnMouseEvent(const MouseEvent& event)
 
     auto localLocation = event.GetOffset() - Offset(GetCoordinatePoint().GetX(), GetCoordinatePoint().GetY());
     if (!HandleDoubleClickEvent(event)) {
-        delegate_->OnMouseEvent(localLocation.GetX(),
-            localLocation.GetY(), event.button, event.action, SINGLE_CLICK_NUM);
+        delegate_->OnMouseEvent(
+            localLocation.GetX(), localLocation.GetY(), event.button, event.action, SINGLE_CLICK_NUM);
     }
 
     // clear the recording position, for not move content when virtual keyboard popup when web get focused.
@@ -390,8 +388,8 @@ void RenderWeb::OnPositionChanged()
 
 void RenderWeb::OnSizeChanged()
 {
-    if (drawSize_.IsWidthInfinite() || drawSize_.IsHeightInfinite() ||
-        drawSize_.Width() == 0 || drawSize_.Height() == 0) {
+    if (drawSize_.IsWidthInfinite() || drawSize_.IsHeightInfinite() || drawSize_.Width() == 0 ||
+        drawSize_.Height() == 0) {
         return;
     }
     auto context = context_.Upgrade();
@@ -462,10 +460,8 @@ void RenderWeb::HandleDragMove(const GestureEvent& event)
             return;
         }
         auto localLocation = event.GetLocalLocation();
-        delegate_->HandleAxisEvent(
-            localLocation.GetX(), localLocation.GetY(),
-            event.GetDelta().GetX() * DEFAULT_AXIS_RATIO,
-            event.GetDelta().GetY() * DEFAULT_AXIS_RATIO);
+        delegate_->HandleAxisEvent(localLocation.GetX(), localLocation.GetY(),
+            event.GetDelta().GetX() * DEFAULT_AXIS_RATIO, event.GetDelta().GetY() * DEFAULT_AXIS_RATIO);
     }
 }
 
@@ -603,8 +599,8 @@ void RenderWeb::SetUpdateHandlePosition(
     updateHandlePosition_ = updateHandlePosition;
 }
 
-void RenderWeb::OnTouchTestHit(const Offset& coordinateOffset, const TouchRestrict& touchRestrict,
-    TouchTestResult& result)
+void RenderWeb::OnTouchTestHit(
+    const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result)
 {
     if (dragDropGesture_) {
         dragDropGesture_->SetCoordinateOffset(coordinateOffset);
@@ -671,8 +667,7 @@ bool RenderWeb::GetShowEndTouchHandle() const
     return showEndTouchHandle_;
 }
 
-bool RenderWeb::RunQuickMenu(
-    std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
+bool RenderWeb::RunQuickMenu(std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
     std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> callback)
 {
     auto context = context_.Upgrade();
@@ -686,9 +681,7 @@ bool RenderWeb::RunQuickMenu(
         params->GetTouchHandleState(OHOS::NWeb::NWebTouchHandleState::TouchHandleType::SELECTION_BEGIN_HANDLE);
     std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endTouchHandle =
         params->GetTouchHandleState(OHOS::NWeb::NWebTouchHandleState::TouchHandleType::SELECTION_END_HANDLE);
-    WebOverlayType overlayType = GetTouchHandleOverlayType(insertTouchHandle,
-                                                           beginTouchHandle,
-                                                           endTouchHandle);
+    WebOverlayType overlayType = GetTouchHandleOverlayType(insertTouchHandle, beginTouchHandle, endTouchHandle);
     insertHandle_ = insertTouchHandle;
     startSelectionHandle_ = beginTouchHandle;
     endSelectionHandle_ = endTouchHandle;
@@ -701,10 +694,10 @@ bool RenderWeb::RunQuickMenu(
     }
 
     showTextOveralyMenu_ = true;
-    showStartTouchHandle_ = (overlayType == INSERT_OVERLAY) ?
-        IsTouchHandleShow(insertTouchHandle) : IsTouchHandleShow(beginTouchHandle);
-    showEndTouchHandle_ = (overlayType == INSERT_OVERLAY) ?
-        IsTouchHandleShow(insertTouchHandle) : IsTouchHandleShow(endTouchHandle);
+    showStartTouchHandle_ =
+        (overlayType == INSERT_OVERLAY) ? IsTouchHandleShow(insertTouchHandle) : IsTouchHandleShow(beginTouchHandle);
+    showEndTouchHandle_ =
+        (overlayType == INSERT_OVERLAY) ? IsTouchHandleShow(insertTouchHandle) : IsTouchHandleShow(endTouchHandle);
 
     RegisterTextOverlayCallback(params->GetEditStateFlags(), callback);
     PushTextOverlayToStack();
@@ -738,8 +731,7 @@ void RenderWeb::PopTextOverlay()
     showEndTouchHandle_ = false;
 }
 
-void RenderWeb::RegisterTextOverlayCallback(int32_t flags,
-    std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> callback)
+void RenderWeb::RegisterTextOverlayCallback(int32_t flags, std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> callback)
 {
     if (!callback || !textOverlay_) {
         return;
@@ -748,68 +740,60 @@ void RenderWeb::RegisterTextOverlayCallback(int32_t flags,
     if (flags & OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_CUT) {
         textOverlay_->SetOnCut([weak = AceType::WeakClaim(this), callback] {
             if (callback) {
-                callback->Continue(OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_CUT,
-                    OHOS::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
+                callback->Continue(
+                    OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_CUT, OHOS::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
             }
         });
     }
     if (flags & OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_COPY) {
         textOverlay_->SetOnCopy([weak = AceType::WeakClaim(this), callback] {
             if (callback) {
-                callback->Continue(OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_COPY,
-                    OHOS::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
+                callback->Continue(
+                    OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_COPY, OHOS::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
             }
         });
     }
     if (flags & OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_PASTE) {
         textOverlay_->SetOnPaste([weak = AceType::WeakClaim(this), callback] {
             if (callback) {
-                callback->Continue(OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_PASTE,
-                    OHOS::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
+                callback->Continue(
+                    OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_PASTE, OHOS::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
             }
         });
     }
     if (flags & OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_SELECT_ALL) {
         textOverlay_->SetOnCopyAll(
-            [weak = AceType::WeakClaim(this), callback]
-            (const std::function<void(const Offset&, const Offset&)>& temp) {
+            [weak = AceType::WeakClaim(this), callback](const std::function<void(const Offset&, const Offset&)>& temp) {
                 callback->Continue(OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_SELECT_ALL,
                     OHOS::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
             });
     }
 }
 
-
-bool RenderWeb::IsTouchHandleValid(
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> handle)
+bool RenderWeb::IsTouchHandleValid(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> handle)
 {
     return (handle != nullptr) && (handle->IsEnable());
 }
 
-bool RenderWeb::IsTouchHandleShow(
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> handle)
+bool RenderWeb::IsTouchHandleShow(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> handle)
 {
-    if (handle->GetAlpha() > 0 &&
-        GreatOrEqual(handle->GetY(), static_cast<int32_t>(handle->GetEdgeHeight())) &&
+    if (handle->GetAlpha() > 0 && GreatOrEqual(handle->GetY(), static_cast<int32_t>(handle->GetEdgeHeight())) &&
         GreatNotEqual(GetLayoutSize().Height(), handle->GetY())) {
         return true;
     }
     return false;
 }
 
-WebOverlayType RenderWeb::GetTouchHandleOverlayType(
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
+WebOverlayType RenderWeb::GetTouchHandleOverlayType(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
     std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
     std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle)
 {
-    if (IsTouchHandleValid(insertHandle) &&
-        !IsTouchHandleValid(startSelectionHandle) &&
+    if (IsTouchHandleValid(insertHandle) && !IsTouchHandleValid(startSelectionHandle) &&
         !IsTouchHandleValid(endSelectionHandle)) {
         return INSERT_OVERLAY;
     }
 
-    if (!IsTouchHandleValid(insertHandle) &&
-        IsTouchHandleValid(startSelectionHandle) &&
+    if (!IsTouchHandleValid(insertHandle) && IsTouchHandleValid(startSelectionHandle) &&
         IsTouchHandleValid(endSelectionHandle)) {
         return SELECTION_OVERLAY;
     }
@@ -827,9 +811,7 @@ RefPtr<TextOverlayComponent> RenderWeb::CreateTextOverlay(
         return nullptr;
     }
 
-    WebOverlayType overlayType = GetTouchHandleOverlayType(insertHandle,
-                                                           startSelectionHandle,
-                                                           endSelectionHandle);
+    WebOverlayType overlayType = GetTouchHandleOverlayType(insertHandle, startSelectionHandle, endSelectionHandle);
     if (overlayType == INVALID_OVERLAY) {
         return nullptr;
     }
@@ -845,9 +827,10 @@ RefPtr<TextOverlayComponent> RenderWeb::CreateTextOverlay(
     float startEdgeHeight;
     float endEdgeHeight;
     if (overlayType == INSERT_OVERLAY) {
-        float lineHeight = GreatNotEqual(insertHandle->GetEdgeHeight(), insertHandle->GetY()) ?
-            insertHandle->GetY() : insertHandle->GetEdgeHeight();
-        startOffset = NormalizeTouchHandleOffset(insertHandle->GetX()+1, insertHandle->GetY());
+        float lineHeight = GreatNotEqual(insertHandle->GetEdgeHeight(), insertHandle->GetY())
+                               ? insertHandle->GetY()
+                               : insertHandle->GetEdgeHeight();
+        startOffset = NormalizeTouchHandleOffset(insertHandle->GetX() + 1, insertHandle->GetY());
         endOffset = startOffset;
         startEdgeHeight = lineHeight;
         endEdgeHeight = lineHeight;
@@ -896,11 +879,10 @@ Offset RenderWeb::NormalizeTouchHandleOffset(float x, float y)
         resultY = y + renderWebOffset.GetY();
     }
     resultY += offsetFix_;
-    return {resultX, resultY};
+    return { resultX, resultY };
 }
 
-void RenderWeb::OnTouchSelectionChanged(
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
+void RenderWeb::OnTouchSelectionChanged(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
     std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
     std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle)
 {
@@ -909,9 +891,7 @@ void RenderWeb::OnTouchSelectionChanged(
         return;
     }
 
-    WebOverlayType overlayType = GetTouchHandleOverlayType(insertHandle,
-                                                           startSelectionHandle,
-                                                           endSelectionHandle);
+    WebOverlayType overlayType = GetTouchHandleOverlayType(insertHandle, startSelectionHandle, endSelectionHandle);
     insertHandle_ = insertHandle;
     startSelectionHandle_ = startSelectionHandle;
     endSelectionHandle_ = endSelectionHandle;
@@ -941,8 +921,9 @@ void RenderWeb::OnTouchSelectionChanged(
             PopTextOverlay();
             return;
         }
-        float lineHeight = GreatNotEqual(insertHandle->GetEdgeHeight(), insertHandle->GetY()) ?
-            insertHandle->GetY() : insertHandle->GetEdgeHeight();
+        float lineHeight = GreatNotEqual(insertHandle->GetEdgeHeight(), insertHandle->GetY())
+                               ? insertHandle->GetY()
+                               : insertHandle->GetEdgeHeight();
         textOverlay_->SetStartHandleHeight(lineHeight);
         showTextOveralyMenu_ = false;
         OverlayShowOption option {
@@ -1003,7 +984,7 @@ DragItemInfo RenderWeb::GenerateDragItemInfo(const RefPtr<PipelineContext>& cont
 {
     DragItemInfo itemInfo;
     if (delegate_) {
-        itemInfo.pixelMap =  delegate_->GetDragPixelMap();
+        itemInfo.pixelMap = delegate_->GetDragPixelMap();
     }
 
     if (itemInfo.pixelMap) {
@@ -1024,8 +1005,8 @@ DragItemInfo RenderWeb::GenerateDragItemInfo(const RefPtr<PipelineContext>& cont
     return itemInfo;
 }
 
-void RenderWeb::OnDragWindowStartEvent(RefPtr<PipelineContext> pipelineContext, const GestureEvent& info,
-    const DragItemInfo& dragItemInfo)
+void RenderWeb::OnDragWindowStartEvent(
+    RefPtr<PipelineContext> pipelineContext, const GestureEvent& info, const DragItemInfo& dragItemInfo)
 {
     auto rect = pipelineContext->GetCurrentWindowRect();
     int32_t globalX = static_cast<int32_t>(info.GetGlobalPoint().GetX());
@@ -1056,7 +1037,7 @@ void RenderWeb::PanOnActionStart(const GestureEvent& info)
 #if !defined(WINDOWS_PLATFORM) and !defined(MAC_PLATFORM)
     if (dragItemInfo.pixelMap) {
         auto initRenderNode = AceType::Claim(this);
-        isDragDropNode_  = true;
+        isDragDropNode_ = true;
         pipelineContext->SetInitRenderNode(initRenderNode);
         AddDataToClipboard(pipelineContext, dragItemInfo.extraInfo, "", "");
         if (!dragWindow_) {
@@ -1076,7 +1057,7 @@ void RenderWeb::PanOnActionStart(const GestureEvent& info)
     positionedComponent->SetLeft(Dimension(GetGlobalOffset().GetX()));
     SetLocalPoint(info.GetGlobalPoint() - GetGlobalOffset());
     auto updatePosition = [renderBox = AceType::Claim(this)](
-                                const std::function<void(const Dimension&, const Dimension&)>& func) {
+                              const std::function<void(const Dimension&, const Dimension&)>& func) {
         if (!renderBox) {
             return;
         }
@@ -1108,7 +1089,7 @@ void RenderWeb::PanOnActionUpdate(const GestureEvent& info)
     }
 
 #if !defined(WINDOWS_PLATFORM) and !defined(MAC_PLATFORM)
-    if (isDragDropNode_  && dragWindow_) {
+    if (isDragDropNode_ && dragWindow_) {
         OnDragWindowMoveEvent(pipelineContext, info);
         return;
     }
@@ -1173,7 +1154,7 @@ void RenderWeb::PanOnActionEnd(const GestureEvent& info)
     }
 #if !defined(WINDOWS_PLATFORM) and !defined(MAC_PLATFORM)
     if (isDragDropNode_) {
-        isDragDropNode_  = false;
+        isDragDropNode_ = false;
         RestoreCilpboardData(pipelineContext);
         OnDragWindowDropEvent(pipelineContext, info);
     }
@@ -1277,8 +1258,7 @@ RefPtr<OptionComponent> RenderWeb::BuildSelectMenu(const std::string& value)
     return optionComponent;
 }
 
-void RenderWeb::OnSelectPopupMenu(
-    std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
+void RenderWeb::OnSelectPopupMenu(std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
     std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback> callback)
 {
     auto context = context_.Upgrade();
@@ -1311,16 +1291,13 @@ void RenderWeb::OnSelectPopupMenu(
         std::vector<int32_t> indices { static_cast<int32_t>(index) };
         callback->Continue(indices);
     });
-    popup_->SetPopupCanceledCallback([callback]() {
-        callback->Cancel();
-    });
+    popup_->SetPopupCanceledCallback([callback]() { callback->Cancel(); });
 
     std::shared_ptr<OHOS::NWeb::NWebSelectMenuBound> bound = params->GetSelectMenuBound();
     if (bound) {
-        Offset leftTop = { bound->GetX() + GetGlobalOffset().GetX(),
-                           bound->GetY() + GetGlobalOffset().GetY() };
+        Offset leftTop = { bound->GetX() + GetGlobalOffset().GetX(), bound->GetY() + GetGlobalOffset().GetY() };
         Offset rightBottom = { bound->GetX() + GetGlobalOffset().GetX() + bound->GetWidth(),
-                               bound->GetY() + GetGlobalOffset().GetY() + bound->GetHeight() };
+            bound->GetY() + GetGlobalOffset().GetY() + bound->GetHeight() };
         popup_->ShowDialog(stackElement, leftTop, rightBottom, false);
     } else {
         Offset leftTop = { GetGlobalOffset().GetX(), GetGlobalOffset().GetY() };

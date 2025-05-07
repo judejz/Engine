@@ -25,6 +25,7 @@ namespace OHOS::Ace::NG {
 
 class SkiaImageData : public ImageData {
     DECLARE_ACE_TYPE(SkiaImageData, ImageData);
+
 public:
     SkiaImageData(const void* data, size_t length);
     explicit SkiaImageData(sk_sp<SkData> skData) : skData_(std::move(skData)) {}

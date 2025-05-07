@@ -14,16 +14,16 @@
  */
 #include "render/rs_foreground_effect_filter.h"
 
+#include "src/core/SkOpts.h"
+
 #include "common/rs_common_def.h"
 #include "common/rs_optional_trace.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "platform/common/rs_log.h"
-#include "src/core/SkOpts.h"
 
 namespace OHOS {
 namespace Rosen {
-RSForegroundEffectFilter::RSForegroundEffectFilter(float blurRadius)
-    : RSDrawingFilterOriginal(nullptr)
+RSForegroundEffectFilter::RSForegroundEffectFilter(float blurRadius) : RSDrawingFilterOriginal(nullptr)
 {
     type_ = FilterType::FOREGROUND_EFFECT;
     MakeForegroundEffect();
@@ -37,9 +37,8 @@ RSForegroundEffectFilter::~RSForegroundEffectFilter() = default;
 
 std::string RSForegroundEffectFilter::GetDescription()
 {
-    return "ForegroundEffect radius: " + std::to_string(blurRadius_) +
-        ", scale: " + std::to_string(blurScale_) + ", passNum: " + std::to_string(numberOfPasses_) +
-        ", dirtyExtension: " + std::to_string(GetDirtyExtension());
+    return "ForegroundEffect radius: " + std::to_string(blurRadius_) + ", scale: " + std::to_string(blurScale_) +
+           ", passNum: " + std::to_string(numberOfPasses_) + ", dirtyExtension: " + std::to_string(GetDirtyExtension());
 }
 
 bool RSForegroundEffectFilter::IsValid() const
@@ -84,7 +83,7 @@ std::shared_ptr<Drawing::RuntimeShaderBuilder> RSForegroundEffectFilter::MakeFor
 
 void RSForegroundEffectFilter::ComputeParamter(int radius)
 {
-    static constexpr int noiseFactor = 3; // 3 : smooth the radius change
+    static constexpr int noiseFactor = 3;                 // 3 : smooth the radius change
     blurRadius_ = radius * 4 / noiseFactor * noiseFactor; // 4 : scale between gauss radius and kawase
     blurRadius_ = std::clamp(blurRadius_, 0.f, BLUR_RADIUS_LIMIT);
     AdjustRadiusAndScale();
@@ -93,11 +92,11 @@ void RSForegroundEffectFilter::ComputeParamter(int radius)
 
 void RSForegroundEffectFilter::AdjustRadiusAndScale()
 {
-    static constexpr int radiusStep1 = 50; // 50 : radius step1
-    static constexpr int radiusStep2 = 150; // 150 : radius step2
-    static constexpr int radiusStep3 = 400; // 400 : radius step3
-    static constexpr float scaleFactor1 = 0.25f; // 0.25 : downSample scale for step1
-    static constexpr float scaleFactor2 = 0.125f; // 0.125 : downSample scale for step2
+    static constexpr int radiusStep1 = 50;         // 50 : radius step1
+    static constexpr int radiusStep2 = 150;        // 150 : radius step2
+    static constexpr int radiusStep3 = 400;        // 400 : radius step3
+    static constexpr float scaleFactor1 = 0.25f;   // 0.25 : downSample scale for step1
+    static constexpr float scaleFactor2 = 0.125f;  // 0.125 : downSample scale for step2
     static constexpr float scaleFactor3 = 0.0625f; // 0.0625 : downSample scale for step3
 
     auto radius = static_cast<int>(blurRadius_);
@@ -134,8 +133,8 @@ float RSForegroundEffectFilter::GetDirtyExtension() const
     return std::ceil(EXPAND_UNIT_NUM * unit_ * numberOfPasses_ * 1 / blurScale_);
 }
 
-void RSForegroundEffectFilter::ApplyForegroundEffect(Drawing::Canvas& canvas,
-    const std::shared_ptr<Drawing::Image>& image, const ForegroundEffectParam& param) const
+void RSForegroundEffectFilter::ApplyForegroundEffect(
+    Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const ForegroundEffectParam& param) const
 {
     auto blurBuilder = MakeForegroundEffect();
     if (!blurBuilder || !image || image->GetWidth() == 0 || image->GetHeight() == 0) {
@@ -147,8 +146,8 @@ void RSForegroundEffectFilter::ApplyForegroundEffect(Drawing::Canvas& canvas,
     auto dst = param.dst;
 
     RS_OPTIONAL_TRACE_NAME("ApplyForegroundEffect");
-    ROSEN_LOGD("ForegroundEffect::kawase radius : %{public}f, scale : %{public}f, pass num : %{public}d",
-        blurRadius_, blurScale_, numberOfPasses_);
+    ROSEN_LOGD("ForegroundEffect::kawase radius : %{public}f, scale : %{public}f, pass num : %{public}d", blurRadius_,
+        blurScale_, numberOfPasses_);
 
     auto width = std::max(static_cast<int>(std::ceil(dst.GetWidth())), image->GetWidth());
     auto height = std::max(static_cast<int>(std::ceil(dst.GetHeight())), image->GetHeight());
@@ -161,24 +160,24 @@ void RSForegroundEffectFilter::ApplyForegroundEffect(Drawing::Canvas& canvas,
     Drawing::SamplingOptions linear(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::NONE);
 
     blurBuilder->SetChild("imageInput", Drawing::ShaderEffect::CreateImageShader(*image, Drawing::TileMode::DECAL,
-        Drawing::TileMode::DECAL, linear, blurMatrix));
+                                            Drawing::TileMode::DECAL, linear, blurMatrix));
     blurBuilder->SetUniform("in_blurOffset", radiusByPasses_ * blurScale_, radiusByPasses_ * blurScale_);
 
     float extension = static_cast<float>(std::ceil(GetDirtyExtension() * blurScale_));
     float halfExtension = 0.5 * extension;
-    auto scaledInfoGeo = Drawing::ImageInfo(std::ceil(width * blurScale_) + extension,
-        std::ceil(height * blurScale_) + extension, imgInfo.GetColorType(),
-        imgInfo.GetAlphaType(), imgInfo.GetColorSpace());
+    auto scaledInfoGeo =
+        Drawing::ImageInfo(std::ceil(width * blurScale_) + extension, std::ceil(height * blurScale_) + extension,
+            imgInfo.GetColorType(), imgInfo.GetAlphaType(), imgInfo.GetColorSpace());
     Drawing::Matrix blurMatrixGeo;
     blurMatrixGeo.Translate(halfExtension, halfExtension);
 
-    std::shared_ptr<Drawing::Image> tmpBlur(blurBuilder->MakeImage(
-        canvas.GetGPUContext().get(), &blurMatrixGeo, scaledInfoGeo, false));
+    std::shared_ptr<Drawing::Image> tmpBlur(
+        blurBuilder->MakeImage(canvas.GetGPUContext().get(), &blurMatrixGeo, scaledInfoGeo, false));
     // And now we'll build our chain of scaled blur stages
     for (auto i = 1; i < numberOfPasses_; i++) {
         const float stepScale = static_cast<float>(i) * blurScale_;
-        blurBuilder->SetChild("imageInput", Drawing::ShaderEffect::CreateImageShader(*tmpBlur,
-            Drawing::TileMode::DECAL, Drawing::TileMode::DECAL, linear, Drawing::Matrix()));
+        blurBuilder->SetChild("imageInput", Drawing::ShaderEffect::CreateImageShader(*tmpBlur, Drawing::TileMode::DECAL,
+                                                Drawing::TileMode::DECAL, linear, Drawing::Matrix()));
         blurBuilder->SetUniform("in_blurOffset", radiusByPasses_ * stepScale, radiusByPasses_ * stepScale);
 
         tmpBlur = blurBuilder->MakeImage(canvas.GetGPUContext().get(), nullptr, scaledInfoGeo, false);
@@ -191,8 +190,8 @@ void RSForegroundEffectFilter::ApplyForegroundEffect(Drawing::Canvas& canvas,
         return;
     }
     blurMatrixInv.PostScale(1 / scaleW, 1 / scaleH);
-    const auto blurShader = Drawing::ShaderEffect::CreateImageShader(*tmpBlur, Drawing::TileMode::DECAL,
-        Drawing::TileMode::DECAL, linear, blurMatrixInv);
+    const auto blurShader = Drawing::ShaderEffect::CreateImageShader(
+        *tmpBlur, Drawing::TileMode::DECAL, Drawing::TileMode::DECAL, linear, blurMatrixInv);
     Drawing::Brush brush;
 
     if (canvas.GetDrawingType() == Drawing::DrawingType::PAINT_FILTER) {

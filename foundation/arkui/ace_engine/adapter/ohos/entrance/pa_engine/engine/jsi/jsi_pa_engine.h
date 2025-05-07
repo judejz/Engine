@@ -22,6 +22,8 @@
 #include "data_ability_predicates.h"
 #include "event_handler.h"
 #include "event_runner.h"
+#include "js_backend_asset_manager.h"
+#include "js_runtime.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "native_engine/impl/ark/ark_native_engine.h"
@@ -35,17 +37,15 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/js_message_dispatcher.h"
 #include "frameworks/bridge/js_frontend/engine/jsi/js_runtime.h"
-#include "js_backend_asset_manager.h"
-#include "js_runtime.h"
 
 namespace OHOS::Ace {
 using namespace OHOS::Ace::Framework;
 using RdbValueBucketNewInstance = napi_value (*)(napi_env env, OHOS::NativeRdb::ValuesBucket& valueBucket);
 using RdbValueBucketGetNativeObject = OHOS::NativeRdb::ValuesBucket* (*)(napi_env env, napi_value& value);
-using RdbResultSetProxyNewInstance =
-    napi_value (*)(napi_env env, std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> resultSet);
-using RdbResultSetProxyGetNativeObject = std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> (*)(napi_env env,
-    napi_value arg);
+using RdbResultSetProxyNewInstance = napi_value (*)(
+    napi_env env, std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> resultSet);
+using RdbResultSetProxyGetNativeObject = std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> (*)(
+    napi_env env, napi_value arg);
 using DataAbilityPredicatesNewInstance = napi_value (*)(
     napi_env env, OHOS::NativeRdb::DataAbilityPredicates* predicates);
 using DataAbilityPredicatesGetNativeObject = OHOS::NativeRdb::DataAbilityPredicates* (*)(const napi_env env,

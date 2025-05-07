@@ -37,7 +37,7 @@ public:
     static constexpr int32_t MSG_UID_STATE_FOREGROUND = 6;
     static constexpr int32_t MSG_UID_STATE_BACKGROUND = 7;
 
-    NetPolicyEventHandler(const std::shared_ptr<NetPolicyCore> &core, ffrt::queue& ffrtQueue);
+    NetPolicyEventHandler(const std::shared_ptr<NetPolicyCore> &core, ffrt::queue &ffrtQueue);
     ~NetPolicyEventHandler() = default;
 
     /**
@@ -52,7 +52,7 @@ public:
 
 private:
     std::shared_ptr<NetPolicyCore> core_;
-    ffrt::queue& ffrtQueue_;
+    ffrt::queue &ffrtQueue_;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

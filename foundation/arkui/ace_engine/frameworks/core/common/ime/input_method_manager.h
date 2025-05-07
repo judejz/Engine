@@ -21,7 +21,6 @@
 
 namespace OHOS::Ace {
 class InputMethodManager final {
-
 public:
     static InputMethodManager* GetInstance();
     void OnFocusNodeChange(const RefPtr<NG::FrameNode>& focusNode);

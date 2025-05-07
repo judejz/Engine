@@ -15,21 +15,22 @@
 
 #include "typography_create.h"
 
+#include <unicode/utf8.h>
+
 #include "convert.h"
 #include "typography.h"
-#include <unicode/utf8.h>
 
 namespace OHOS {
 namespace Rosen {
-std::unique_ptr<TypographyCreate> TypographyCreate::Create(const TypographyStyle& style,
-    std::shared_ptr<FontCollection> collection)
+std::unique_ptr<TypographyCreate> TypographyCreate::Create(
+    const TypographyStyle& style, std::shared_ptr<FontCollection> collection)
 {
     return std::make_unique<AdapterTxt::TypographyCreate>(style, collection);
 }
 
 namespace AdapterTxt {
-TypographyCreate::TypographyCreate(const TypographyStyle& style,
-    std::shared_ptr<OHOS::Rosen::FontCollection> collection)
+TypographyCreate::TypographyCreate(
+    const TypographyStyle& style, std::shared_ptr<OHOS::Rosen::FontCollection> collection)
 {
     auto paragraphStyle = Convert(style);
     auto txtFontCollection = Convert(collection)->Get();
@@ -52,7 +53,7 @@ void TypographyCreate::AppendText(const std::u16string& text)
     builder_->AddText(text);
 }
 
-std::vector<uint16_t> TypographyCreate::SymbolToUTF16(const std::vector<uint32_t> &utf32Text)
+std::vector<uint16_t> TypographyCreate::SymbolToUTF16(const std::vector<uint32_t>& utf32Text)
 {
     size_t utf32Index = 0;
     size_t codePoint = 0;
@@ -68,7 +69,7 @@ std::vector<uint16_t> TypographyCreate::SymbolToUTF16(const std::vector<uint32_t
 
 void TypographyCreate::AppendSymbol(const uint32_t& symbolId)
 {
-    std::vector<uint32_t> symbolUnicode = {symbolId};
+    std::vector<uint32_t> symbolUnicode = { symbolId };
     std::vector<uint16_t> symbolUnicode16 = SymbolToUTF16(symbolUnicode);
     std::u16string text;
     std::copy(symbolUnicode16.begin(), symbolUnicode16.end(), std::back_inserter(text));

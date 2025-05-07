@@ -16,8 +16,8 @@
 #ifndef NATIVE_AVCENCINFO_H
 #define NATIVE_AVCENCINFO_H
 
-#include <stdint.h>
 #include "native_averrors.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -60,30 +60,30 @@ typedef struct OH_AVCencInfo OH_AVCencInfo;
  * @version 1.0
  */
 typedef enum DrmCencAlgorithm {
-    /**
-     * Unencrypted.
-     */
-    DRM_ALG_CENC_UNENCRYPTED = 0x0,
-    /**
-     * Aes ctr.
-     */
-    DRM_ALG_CENC_AES_CTR = 0x1,
-    /**
-     * Aes wv.
-     */
-    DRM_ALG_CENC_AES_WV = 0x2,
-    /**
-     * Aes cbc.
-     */
-    DRM_ALG_CENC_AES_CBC = 0x3,
-    /**
-     * Sm4 cbc.
-     */
-    DRM_ALG_CENC_SM4_CBC = 0x4,
-    /**
-     * Sm4 ctr.
-     */
-    DRM_ALG_CENC_SM4_CTR = 0x5
+  /**
+   * Unencrypted.
+   */
+  DRM_ALG_CENC_UNENCRYPTED = 0x0,
+  /**
+   * Aes ctr.
+   */
+  DRM_ALG_CENC_AES_CTR = 0x1,
+  /**
+   * Aes wv.
+   */
+  DRM_ALG_CENC_AES_WV = 0x2,
+  /**
+   * Aes cbc.
+   */
+  DRM_ALG_CENC_AES_CBC = 0x3,
+  /**
+   * Sm4 cbc.
+   */
+  DRM_ALG_CENC_SM4_CBC = 0x4,
+  /**
+   * Sm4 ctr.
+   */
+  DRM_ALG_CENC_SM4_CTR = 0x5
 } DrmCencAlgorithm;
 
 /**
@@ -92,10 +92,10 @@ typedef enum DrmCencAlgorithm {
  * @version 1.0
  */
 typedef enum DrmCencInfoMode {
-    /* key/iv/subsample set. */
-    DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET = 0x0,
-    /* key/iv/subsample not set. */
-    DRM_CENC_INFO_KEY_IV_SUBSAMPLES_NOT_SET = 0x1
+  /* key/iv/subsample set. */
+  DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET = 0x0,
+  /* key/iv/subsample not set. */
+  DRM_CENC_INFO_KEY_IV_SUBSAMPLES_NOT_SET = 0x1
 } DrmCencInfoMode;
 
 /**
@@ -104,19 +104,20 @@ typedef enum DrmCencInfoMode {
  * @version 1.0
  */
 typedef struct DrmSubsample {
-    /* Clear header len. */
-    uint32_t clearHeaderLen;
-    /* Payload Len. */
-    uint32_t payLoadLen;
+  /* Clear header len. */
+  uint32_t clearHeaderLen;
+  /* Payload Len. */
+  uint32_t payLoadLen;
 } DrmSubsample;
 
 /**
  * @brief Creates an OH_AVCencInfo instance for setting cencinfo.
  * Free the resources of the instance by calling OH_AVCencInfo_Destory.
  * @syscap SystemCapability.Multimedia.Media.Spliter
- * @return Returns the newly created OH_AVCencInfo object. If nullptr is returned, the object failed to be created.
- *         The possible failure is due to the application address space being full,
- *         or the data in the initialization object has failed.
+ * @return Returns the newly created OH_AVCencInfo object. If nullptr is
+ * returned, the object failed to be created. The possible failure is due to the
+ * application address space being full, or the data in the initialization
+ * object has failed.
  * @since 12
  * @version 1.0
  */
@@ -126,14 +127,15 @@ OH_AVCencInfo *OH_AVCencInfo_Create();
  * @brief Destroy the OH_AVCencInfo instance and free the internal resources.
  * The same instance can only be destroyed once. The destroyed instance
  * should not be used before it is created again. It is recommended setting
- * the instance pointer to NULL right after the instance is destroyed successfully.
+ * the instance pointer to NULL right after the instance is destroyed
+ * successfully.
  * @syscap SystemCapability.Multimedia.Media.Spliter
  * @param cencInfo Pointer to an OH_AVCencInfo instance.
  * @return {@link AV_ERR_OK} 0 - Success
  *         {@link AV_ERR_INVALID_VAL} 3 - cencInfo is nullptr.
  * @since 12
  * @version 1.0
-*/
+ */
 OH_AVErrCode OH_AVCencInfo_Destroy(OH_AVCencInfo *cencInfo);
 
 /**
@@ -146,7 +148,8 @@ OH_AVErrCode OH_AVCencInfo_Destroy(OH_AVCencInfo *cencInfo);
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVCencInfo_SetAlgorithm(OH_AVCencInfo *cencInfo, enum DrmCencAlgorithm algo);
+OH_AVErrCode OH_AVCencInfo_SetAlgorithm(OH_AVCencInfo *cencInfo,
+                                        enum DrmCencAlgorithm algo);
 
 /**
  * @brief Method to set key id and iv of cencinfo.
@@ -157,13 +160,15 @@ OH_AVErrCode OH_AVCencInfo_SetAlgorithm(OH_AVCencInfo *cencInfo, enum DrmCencAlg
  * @param iv Iv.
  * @param ivLen Iv len.
  * @return {@link AV_ERR_OK} 0 - Success
- *         {@link AV_ERR_INVALID_VAL} 3 - If cencInfo is nullptr, or keyId is nullptr, or keyIdLen != DRM_KEY_ID_SIZE,
- *         or iv is nullptr, or ivLen != DRM_KEY_IV_SIZE, or keyId copy fails, or iv copy fails.
+ *         {@link AV_ERR_INVALID_VAL} 3 - If cencInfo is nullptr, or keyId is
+ * nullptr, or keyIdLen != DRM_KEY_ID_SIZE, or iv is nullptr, or ivLen !=
+ * DRM_KEY_IV_SIZE, or keyId copy fails, or iv copy fails.
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVCencInfo_SetKeyIdAndIv(OH_AVCencInfo *cencInfo, uint8_t *keyId,
-    uint32_t keyIdLen, uint8_t *iv, uint32_t ivLen);
+OH_AVErrCode OH_AVCencInfo_SetKeyIdAndIv(OH_AVCencInfo *cencInfo,
+                                         uint8_t *keyId, uint32_t keyIdLen,
+                                         uint8_t *iv, uint32_t ivLen);
 
 /**
  * @brief Method to set subsample info of cencinfo.
@@ -175,13 +180,17 @@ OH_AVErrCode OH_AVCencInfo_SetKeyIdAndIv(OH_AVCencInfo *cencInfo, uint8_t *keyId
  * @param subsampleCount Subsample num.
  * @param subsamples Subsample info
  * @return {@link AV_ERR_OK} 0 - Success
- *         {@link AV_ERR_INVALID_VAL} 3 - If cencInfo is nullptr, or subsampleCount > DRM_KEY_MAX_SUB_SAMPLE_NUM,
- *         or subsamples is nullptr.
+ *         {@link AV_ERR_INVALID_VAL} 3 - If cencInfo is nullptr, or
+ * subsampleCount > DRM_KEY_MAX_SUB_SAMPLE_NUM, or subsamples is nullptr.
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVCencInfo_SetSubsampleInfo(OH_AVCencInfo *cencInfo, uint32_t encryptedBlockCount,
-    uint32_t skippedBlockCount, uint32_t firstEncryptedOffset, uint32_t subsampleCount, DrmSubsample *subsamples);
+OH_AVErrCode OH_AVCencInfo_SetSubsampleInfo(OH_AVCencInfo *cencInfo,
+                                            uint32_t encryptedBlockCount,
+                                            uint32_t skippedBlockCount,
+                                            uint32_t firstEncryptedOffset,
+                                            uint32_t subsampleCount,
+                                            DrmSubsample *subsamples);
 
 /**
  * @brief Method to set mode of cencinfo.
@@ -193,7 +202,8 @@ OH_AVErrCode OH_AVCencInfo_SetSubsampleInfo(OH_AVCencInfo *cencInfo, uint32_t en
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVCencInfo_SetMode(OH_AVCencInfo *cencInfo, enum DrmCencInfoMode mode);
+OH_AVErrCode OH_AVCencInfo_SetMode(OH_AVCencInfo *cencInfo,
+                                   enum DrmCencInfoMode mode);
 
 /**
  * @brief Method to attach cencinfo to AVBuffer.
@@ -201,12 +211,13 @@ OH_AVErrCode OH_AVCencInfo_SetMode(OH_AVCencInfo *cencInfo, enum DrmCencInfoMode
  * @param cencInfo Pointer to an OH_AVCencInfo instance.
  * @param buffer AVBuffer to attach cencinfo.
  * @return {@link AV_ERR_OK} 0 - Success
- *         {@link AV_ERR_INVALID_VAL} 3 - If cencInfo is nullptr, or buffer is nullptr, or buffer->buffer_ is nullptr,
- *         or buffer->buffer_->meta_ is nullptr.
+ *         {@link AV_ERR_INVALID_VAL} 3 - If cencInfo is nullptr, or buffer is
+ * nullptr, or buffer->buffer_ is nullptr, or buffer->buffer_->meta_ is nullptr.
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVCencInfo_SetAVBuffer(OH_AVCencInfo *cencInfo, OH_AVBuffer *buffer);
+OH_AVErrCode OH_AVCencInfo_SetAVBuffer(OH_AVCencInfo *cencInfo,
+                                       OH_AVBuffer *buffer);
 
 #ifdef __cplusplus
 }

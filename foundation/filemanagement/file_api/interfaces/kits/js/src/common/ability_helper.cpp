@@ -25,30 +25,29 @@ using namespace std;
 using OHOS::AppExecFwk::Ability;
 using OHOS::AppExecFwk::AbilityContext;
 
-Ability* AbilityHelper::GetJsAbility(napi_env env)
-{
-    napi_value global = nullptr;
-    napi_value abilityContext = nullptr;
-    napi_status status = napi_get_global(env, &global);
-    if (status != napi_ok || global == nullptr) {
-        HILOGE("Cannot get global instance for %{public}d", status);
-        return nullptr;
-    }
+Ability *AbilityHelper::GetJsAbility(napi_env env) {
+  napi_value global = nullptr;
+  napi_value abilityContext = nullptr;
+  napi_status status = napi_get_global(env, &global);
+  if (status != napi_ok || global == nullptr) {
+    HILOGE("Cannot get global instance for %{public}d", status);
+    return nullptr;
+  }
 
-    status = napi_get_named_property(env, global, "ability", &abilityContext);
-    if (status != napi_ok || abilityContext == nullptr) {
-        HILOGE("Cannot get ability context for %{public}d", status);
-        return nullptr;
-    }
+  status = napi_get_named_property(env, global, "ability", &abilityContext);
+  if (status != napi_ok || abilityContext == nullptr) {
+    HILOGE("Cannot get ability context for %{public}d", status);
+    return nullptr;
+  }
 
-    Ability *ability = nullptr;
-    status = napi_get_value_external(env, abilityContext, (void **)&ability);
-    if (status != napi_ok) {
-        HILOGE("Get ability form property failed for %{public}d", status);
-        return nullptr;
-    }
+  Ability *ability = nullptr;
+  status = napi_get_value_external(env, abilityContext, (void **)&ability);
+  if (status != napi_ok) {
+    HILOGE("Get ability form property failed for %{public}d", status);
+    return nullptr;
+  }
 
-    return ability;
+  return ability;
 }
 } // namespace DistributedFS
 } // namespace OHOS

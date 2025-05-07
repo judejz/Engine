@@ -17,7 +17,6 @@
 #define ROSEN_TEXT_ADAPTER_TXT_TYPOGRAPHY_CREATE_H
 
 #include "rosen_text/typography_create.h"
-
 #include "txt/paragraph_builder.h"
 
 namespace OHOS {
@@ -32,7 +31,7 @@ public:
     void AppendPlaceholder(const PlaceholderSpan& span) override;
     std::unique_ptr<OHOS::Rosen::Typography> CreateTypography() override;
     void AppendSymbol(const uint32_t& symbolId) override;
-    std::vector<uint16_t> SymbolToUTF16(const std::vector<uint32_t> &utf32Text);
+    std::vector<uint16_t> SymbolToUTF16(const std::vector<uint32_t>& utf32Text);
 
 private:
     std::unique_ptr<SPText::ParagraphBuilder> builder_ = nullptr;

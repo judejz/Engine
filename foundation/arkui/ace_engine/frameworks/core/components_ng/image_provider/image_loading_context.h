@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_IMAGE_LOADING_CONTEXT_H
 
 #include <cstdint>
+
 #include "base/geometry/ng/size_t.h"
 #include "base/thread/task_executor.h"
 #include "core/components/common/layout/constants.h"
@@ -193,7 +194,7 @@ private:
     {
         return dstSize_.IsPositive() && dstSize != dstSize_;
     }
-    
+
     ImageSourceInfo src_;
     RefPtr<ImageStateManager> stateManager_;
     RefPtr<ImageObject> imageObj_;
@@ -204,7 +205,7 @@ private:
     LoadNotifier notifiers_;
 
     // the container of the creator thread of this image loading context
-    const int32_t containerId_ {0};
+    const int32_t containerId_ { 0 };
 
     bool autoResize_ = true;
     bool syncLoad_ = false;

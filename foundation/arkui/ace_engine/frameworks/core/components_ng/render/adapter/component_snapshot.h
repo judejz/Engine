@@ -30,17 +30,15 @@ public:
 
     static void Get(const std::string& componentId, JsCallback&& callback, const SnapshotOptions& options);
     // add delay to ensure Rosen has finished rendering
-    static void Create(
-        const RefPtr<AceType>& customNode, JsCallback&& callback, bool enableInspector, const SnapshotParam& param,
-        bool flag = true);
+    static void Create(const RefPtr<AceType>& customNode, JsCallback&& callback, bool enableInspector,
+        const SnapshotParam& param, bool flag = true);
     static void GetNormalCapture(const RefPtr<FrameNode>& frameNode, NormalCallback&& callback);
 
-    static std::pair<int32_t, std::shared_ptr<Media::PixelMap>> GetSync(const std::string& componentId,
-        const SnapshotOptions& options);
+    static std::pair<int32_t, std::shared_ptr<Media::PixelMap>> GetSync(
+        const std::string& componentId, const SnapshotOptions& options);
 
     // create pixelMap in sync, this method only for drag.
-    static std::shared_ptr<Media::PixelMap> CreateSync(
-        const RefPtr<AceType>& customNode, const SnapshotParam& param);
+    static std::shared_ptr<Media::PixelMap> CreateSync(const RefPtr<AceType>& customNode, const SnapshotParam& param);
 
 private:
     static std::shared_ptr<Rosen::RSNode> GetRsNode(const RefPtr<FrameNode>& node);

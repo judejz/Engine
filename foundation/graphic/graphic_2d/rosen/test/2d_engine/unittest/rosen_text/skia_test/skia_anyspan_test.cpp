@@ -30,12 +30,12 @@ class OHSkiaAnySpanTest : public testing::Test {};
 
 void AnySpan::ReportMemoryUsage(const std::string& member, const bool needThis) const {}
 
-void FontFeatures::SetFeature(const std::string &ftag, int fvalue)
+void FontFeatures::SetFeature(const std::string& ftag, int fvalue)
 {
     features_[ftag] = fvalue;
 }
 
-const std::map<std::string, int> &FontFeatures::GetFeatures() const
+const std::map<std::string, int>& FontFeatures::GetFeatures() const
 {
     return features_;
 }
@@ -103,9 +103,7 @@ public:
         return baselineOffset;
     }
 
-    void Paint(TexgineCanvas &canvas, double offsetX, double offsetY) override
-    {
-    }
+    void Paint(TexgineCanvas& canvas, double offsetX, double offsetY) override {}
 
 private:
     double width;

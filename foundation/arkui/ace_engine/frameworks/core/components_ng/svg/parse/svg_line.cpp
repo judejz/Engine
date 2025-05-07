@@ -57,22 +57,14 @@ RSRecordingPath SvgLine::AsPath(const Size& viewPort) const
 bool SvgLine::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgLineAttribute&)> attrs[] = {
-        { DOM_SVG_X1,
-            [](const std::string& val, SvgLineAttribute& attr) {
-                attr.x1 = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_X2,
-            [](const std::string& val, SvgLineAttribute& attr) {
-                attr.x2 = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_Y1,
-            [](const std::string& val, SvgLineAttribute& attr) {
-                attr.y1 = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_Y2,
-            [](const std::string& val, SvgLineAttribute& attr) {
-                attr.y2 = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_X1, [](const std::string& val,
+                          SvgLineAttribute& attr) { attr.x1 = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_X2, [](const std::string& val,
+                          SvgLineAttribute& attr) { attr.x2 = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_Y1, [](const std::string& val,
+                          SvgLineAttribute& attr) { attr.y1 = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_Y2, [](const std::string& val,
+                          SvgLineAttribute& attr) { attr.y2 = SvgAttributesParser::ParseDimension(val); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), name.c_str());
     if (attrIter != -1) {

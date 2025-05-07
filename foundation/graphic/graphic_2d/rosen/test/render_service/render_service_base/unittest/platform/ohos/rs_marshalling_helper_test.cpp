@@ -50,6 +50,7 @@
 #include "buffer_utils.h"
 #endif
 #include "recording/mask_cmd_list.h"
+
 #include "property/rs_properties_def.h"
 
 #ifdef RS_ENABLE_RECORDING

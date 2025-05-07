@@ -20,10 +20,10 @@
 #include <fcntl.h>
 #include <memory>
 #include <poll.h>
+#include <pthread.h>
 #include <sys/socket.h>
 #include <unistd.h>
 #include <vector>
-#include <pthread.h>
 
 #include "ffrt.h"
 #include "ffrt_inner.h"

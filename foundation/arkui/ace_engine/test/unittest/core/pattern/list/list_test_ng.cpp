@@ -14,8 +14,10 @@
  */
 
 #include "list_test_ng.h"
+
 #include "test/mock/base/mock_task_executor.h"
 #include "test/mock/core/common/mock_theme_manager.h"
+
 #include "core/components/button/button_theme.h"
 #include "core/components/list/list_theme.h"
 #include "core/components_ng/pattern/linear_layout/column_model_ng.h"
@@ -65,7 +67,7 @@ void ListTestNg::TearDown()
     layoutProperty_ = nullptr;
     paintProperty_ = nullptr;
     accessibilityProperty_ = nullptr;
-    ClearOldNodes();  // Each testcase will create new list at begin
+    ClearOldNodes(); // Each testcase will create new list at begin
     AceApplicationInfo::GetInstance().isRightToLeft_ = false;
 }
 
@@ -218,8 +220,7 @@ void ListTestNg::CreateGroupWithItem(int32_t groupNumber, Axis axis)
 }
 
 void ListTestNg::CreateSwipeItems(
-    std::function<void()> startAction, std::function<void()> endAction,
-    V2::SwipeEdgeEffect effect, int32_t itemNumber)
+    std::function<void()> startAction, std::function<void()> endAction, V2::SwipeEdgeEffect effect, int32_t itemNumber)
 {
     for (int32_t index = 0; index < itemNumber; index++) {
         ListItemModelNG itemModel = CreateListItem();
@@ -286,8 +287,8 @@ void ListTestNg::ScrollToIndex(int32_t index, bool smooth, ScrollAlign align, st
         auto iter = pattern_->itemPosition_.find(index);
         float targetPos = 0.0f;
         if (iter->second.isGroup) {
-            if (!pattern_->GetListItemGroupAnimatePosWithoutIndexInGroup(index, iter->second.startPos,
-                iter->second.endPos, align, targetPos)) {
+            if (!pattern_->GetListItemGroupAnimatePosWithoutIndexInGroup(
+                    index, iter->second.startPos, iter->second.endPos, align, targetPos)) {
                 return;
             }
         } else {
@@ -418,8 +419,8 @@ AssertionResult ListTestNg::ScrollToIndex(int32_t index, bool smooth, ScrollAlig
         auto iter = pattern_->itemPosition_.find(index);
         float targetPos = 0.0f;
         if (iter->second.isGroup) {
-            pattern_->GetListItemGroupAnimatePosWithoutIndexInGroup(index, iter->second.startPos,
-                iter->second.endPos, align, targetPos);
+            pattern_->GetListItemGroupAnimatePosWithoutIndexInGroup(
+                index, iter->second.startPos, iter->second.endPos, align, targetPos);
         } else {
             pattern_->GetListItemAnimatePos(iter->second.startPos, iter->second.endPos, align, targetPos);
         }
@@ -450,8 +451,8 @@ AssertionResult ListTestNg::JumpToItemInGroup(
         auto iter = pattern_->itemPosition_.find(index);
         float targetPos = 0.0f;
         if (iter->second.isGroup) {
-            pattern_->GetListItemGroupAnimatePosWithIndexInGroup(index, indexInGroup,
-                iter->second.startPos, align, targetPos);
+            pattern_->GetListItemGroupAnimatePosWithIndexInGroup(
+                index, indexInGroup, iter->second.startPos, align, targetPos);
         } else {
             pattern_->GetListItemAnimatePos(iter->second.startPos, iter->second.endPos, align, targetPos);
         }
@@ -513,10 +514,8 @@ void ListTestNg::ScrollTo(float position)
 void ListTestNg::CreateRepeatVirtualScrollNode(int32_t itemNumber, const std::function<void(uint32_t)>& createFunc)
 {
     RepeatVirtualScrollModelNG repeatModel;
-    std::function<void(const std::string&, uint32_t)> updateFunc =
-        [&createFunc](const std::string& value, uint32_t idx) {
-            createFunc(idx);
-        };
+    std::function<void(const std::string&, uint32_t)> updateFunc = [&createFunc](const std::string& value,
+                                                                       uint32_t idx) { createFunc(idx); };
     std::function<std::list<std::string>(uint32_t, uint32_t)> getKeys = [](uint32_t start, uint32_t end) {
         std::list<std::string> keys;
         for (uint32_t i = start; i <= end; ++i) {
@@ -531,8 +530,7 @@ void ListTestNg::CreateRepeatVirtualScrollNode(int32_t itemNumber, const std::fu
         }
         return keys;
     };
-    std::function<void(uint32_t, uint32_t)> setActiveRange = [](uint32_t start, uint32_t end) {
-    };
+    std::function<void(uint32_t, uint32_t)> setActiveRange = [](uint32_t start, uint32_t end) {};
     repeatModel.Create(itemNumber, {}, createFunc, updateFunc, getKeys, getTypes, setActiveRange);
 }
 

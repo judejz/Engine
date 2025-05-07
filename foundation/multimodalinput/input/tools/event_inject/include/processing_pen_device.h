@@ -22,31 +22,42 @@
 namespace OHOS {
 namespace MMI {
 class ProcessingPenDevice : public DeviceBase {
-    struct PenEvent {
-        std::string eventType;
-        int32_t xPos { 0 };
-        int32_t yPos { 0 };
-        int32_t tiltX { 0 };
-        int32_t tiltY { 0 };
-        int32_t pressure { 0 };
-        int32_t distance { 0 };
-        int32_t keyValue { 0 };
-        int32_t keyStatus { 0 };
-    };
+  struct PenEvent {
+    std::string eventType;
+    int32_t xPos{0};
+    int32_t yPos{0};
+    int32_t tiltX{0};
+    int32_t tiltY{0};
+    int32_t pressure{0};
+    int32_t distance{0};
+    int32_t keyValue{0};
+    int32_t keyStatus{0};
+  };
+
 public:
-    ProcessingPenDevice() = default;
-    DISALLOW_COPY_AND_MOVE(ProcessingPenDevice);
-    ~ProcessingPenDevice() = default;
-    int32_t TransformJsonDataToInputData(const DeviceItem& inputEventArrays, InputEventArray& inputEventArray);
+  ProcessingPenDevice() = default;
+  DISALLOW_COPY_AND_MOVE(ProcessingPenDevice);
+  ~ProcessingPenDevice() = default;
+  int32_t TransformJsonDataToInputData(const DeviceItem &inputEventArrays,
+                                       InputEventArray &inputEventArray);
+
 private:
-    void TransformPenEventToInputEvent(const std::vector<PenEvent>& penEventArray, InputEventArray& inputEventArray);
-    void SetPenApproachPadEvent(const PenEvent &penEvent, InputEventArray& inputEventArray);
-    void SetPenSlidePadEvent(const PenEvent& penEvent, InputEventArray& inputEventArray);
-    void SetPenLeavePadEvent(const PenEvent& penEvent, InputEventArray& inputEventArray);
-    int32_t AnalysisPenPadEvent(const std::vector<DeviceEvent>& inputData, std::vector<PenEvent>& penEventArray);
-    int32_t AnalysisPenApproachPadEvent(const DeviceEvent& event, std::vector<PenEvent>& penEventArray);
-    int32_t AnalysisPenSlidePadEvent(const DeviceEvent& event, std::vector<PenEvent>& penEventArray);
-    int32_t AnalysisPenLeavePadEvent(const DeviceEvent& event, std::vector<PenEvent>& penEventArray);
+  void TransformPenEventToInputEvent(const std::vector<PenEvent> &penEventArray,
+                                     InputEventArray &inputEventArray);
+  void SetPenApproachPadEvent(const PenEvent &penEvent,
+                              InputEventArray &inputEventArray);
+  void SetPenSlidePadEvent(const PenEvent &penEvent,
+                           InputEventArray &inputEventArray);
+  void SetPenLeavePadEvent(const PenEvent &penEvent,
+                           InputEventArray &inputEventArray);
+  int32_t AnalysisPenPadEvent(const std::vector<DeviceEvent> &inputData,
+                              std::vector<PenEvent> &penEventArray);
+  int32_t AnalysisPenApproachPadEvent(const DeviceEvent &event,
+                                      std::vector<PenEvent> &penEventArray);
+  int32_t AnalysisPenSlidePadEvent(const DeviceEvent &event,
+                                   std::vector<PenEvent> &penEventArray);
+  int32_t AnalysisPenLeavePadEvent(const DeviceEvent &event,
+                                   std::vector<PenEvent> &penEventArray);
 };
 } // namespace MMI
 } // namespace OHOS

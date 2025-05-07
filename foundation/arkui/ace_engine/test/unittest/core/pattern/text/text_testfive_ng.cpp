@@ -13,13 +13,14 @@
  * limitations under the License.
  */
 
-#include "text_base.h"
+#include "test/mock/core/common/mock_font_manager.h"
+#include "test/mock/core/pattern/mock_nestable_scroll_container.h"
 #include "test/mock/core/render/mock_canvas_image.h"
+#include "text_base.h"
+
+#include "core/components/hyperlink/hyperlink_theme.h"
 #include "core/components_ng/pattern/text/text_content_modifier.h"
 #include "core/components_ng/render/adapter/pixelmap_image.h"
-#include "test/mock/core/pattern/mock_nestable_scroll_container.h"
-#include "test/mock/core/common/mock_font_manager.h"
-#include "core/components/hyperlink/hyperlink_theme.h"
 
 namespace OHOS::Ace::NG {
 
@@ -56,13 +57,12 @@ HWTEST_F(TextTestFiveNg, TextContentModifier030, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 300; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 300.
@@ -84,9 +84,10 @@ HWTEST_F(TextTestFiveNg, TextContentModifier030, TestSize.Level1)
         auto layoutProperty1 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty1, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty1->GetVisibility().has_value() &&
-            (layoutProperty1->GetVisibility().value() == VisibleType::INVISIBLE)), 1);
+                                       (layoutProperty1->GetVisibility().value() == VisibleType::INVISIBLE)),
+            1);
     }
-    
+
     textPattern->pManager_->Reset();
 }
 
@@ -117,13 +118,12 @@ HWTEST_F(TextTestFiveNg, TextContentModifier031, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 300; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 300.
@@ -137,7 +137,7 @@ HWTEST_F(TextTestFiveNg, TextContentModifier031, TestSize.Level1)
     ASSERT_NE(textPaintMethod, nullptr);
     auto textContentModifier = textPaintMethod->textContentModifier_;
     ASSERT_NE(textContentModifier, nullptr);
-  
+
     textContentModifier->UpdateImageNodeVisible(VisibleType::VISIBLE);
     EXPECT_EQ(textContentModifier->imageNodeList_.size(), 300);
     for (const auto& imageWeak : textContentModifier->imageNodeList_) {
@@ -146,7 +146,8 @@ HWTEST_F(TextTestFiveNg, TextContentModifier031, TestSize.Level1)
         auto layoutProperty2 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty2, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty2->GetVisibility().has_value() &&
-            (layoutProperty2->GetVisibility().value() == VisibleType::VISIBLE)), 1);
+                                       (layoutProperty2->GetVisibility().value() == VisibleType::VISIBLE)),
+            1);
     }
     textPattern->pManager_->Reset();
 }
@@ -178,13 +179,12 @@ HWTEST_F(TextTestFiveNg, TextContentModifier032, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 300; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 300.
@@ -198,7 +198,7 @@ HWTEST_F(TextTestFiveNg, TextContentModifier032, TestSize.Level1)
     ASSERT_NE(textPaintMethod, nullptr);
     auto textContentModifier = textPaintMethod->textContentModifier_;
     ASSERT_NE(textContentModifier, nullptr);
-  
+
     textContentModifier->UpdateImageNodeVisible(VisibleType::GONE);
     EXPECT_EQ(textContentModifier->imageNodeList_.size(), 300);
     for (const auto& imageWeak : textContentModifier->imageNodeList_) {
@@ -207,7 +207,8 @@ HWTEST_F(TextTestFiveNg, TextContentModifier032, TestSize.Level1)
         auto layoutProperty2 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty2, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty2->GetVisibility().has_value() &&
-            (layoutProperty2->GetVisibility().value() == VisibleType::GONE)), 1);
+                                       (layoutProperty2->GetVisibility().value() == VisibleType::GONE)),
+            1);
     }
     textPattern->pManager_->Reset();
 }
@@ -240,7 +241,7 @@ HWTEST_F(TextTestFiveNg, TextContentModifier033, TestSize.Level1)
         imageNodeList.emplace_back(nullptr);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 200.
@@ -260,7 +261,7 @@ HWTEST_F(TextTestFiveNg, TextContentModifier033, TestSize.Level1)
         auto imageNode = imageWeak.Upgrade();
         EXPECT_EQ(imageNode, nullptr);
     }
-    
+
     textPattern->pManager_->Reset();
 }
 
@@ -292,7 +293,7 @@ HWTEST_F(TextTestFiveNg, TextContentModifier034, TestSize.Level1)
         imageNodeList.emplace_back(nullptr);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 200.
@@ -306,7 +307,7 @@ HWTEST_F(TextTestFiveNg, TextContentModifier034, TestSize.Level1)
     ASSERT_NE(textPaintMethod, nullptr);
     auto textContentModifier = textPaintMethod->textContentModifier_;
     ASSERT_NE(textContentModifier, nullptr);
-    
+
     textContentModifier->UpdateImageNodeVisible(VisibleType::VISIBLE);
     EXPECT_EQ(textContentModifier->imageNodeList_.size(), 200);
     for (const auto& imageWeak : textContentModifier->imageNodeList_) {
@@ -447,10 +448,8 @@ HWTEST_F(TextTestFiveNg, GetTextHeight001, TestSize.Level1)
     std::vector<RectF> rects { RectF(0, 0, 5, 5) };
     EXPECT_CALL(*paragraph, GetRectsForRange(_, _, _)).WillRepeatedly(SetArgReferee<2>(rects));
     EXPECT_CALL(*paragraph, GetLineCount()).WillRepeatedly(Return(2));
-    textPattern->pManager_->AddParagraph(
-        { .paragraph = paragraph, .start = 0, .end = 2 });
-    textPattern->pManager_->AddParagraph(
-        { .paragraph = paragraph, .start = 2, .end = 4 });
+    textPattern->pManager_->AddParagraph({ .paragraph = paragraph, .start = 0, .end = 2 });
+    textPattern->pManager_->AddParagraph({ .paragraph = paragraph, .start = 2, .end = 4 });
 
     EXPECT_EQ(textPattern->GetTextHeight(0, false), 0.0);
     EXPECT_EQ(textPattern->GetTextHeight(0, true), 0.0);
@@ -639,8 +638,7 @@ HWTEST_F(TextTestFiveNg, DrawImage001, TestSize.Level1)
     auto frameNode = FrameNode::CreateFrameNode("Test", 1, pattern);
     ASSERT_NE(frameNode, nullptr);
     pattern->AttachToFrameNode(frameNode);
-    auto textContentModifier =
-        AceType::MakeRefPtr<TextContentModifier>(std::optional<TextStyle>(TextStyle()), pattern);
+    auto textContentModifier = AceType::MakeRefPtr<TextContentModifier>(std::optional<TextStyle>(TextStyle()), pattern);
     ASSERT_NE(textContentModifier, nullptr);
 
     RSCanvas canvas;
@@ -702,21 +700,21 @@ HWTEST_F(TextTestFiveNg, GetTextDirection001, TestSize.Level1)
     auto textLayoutProperty = AceType::DynamicCast<TextLayoutProperty>(layoutWrapper->GetLayoutProperty());
     ASSERT_NE(textLayoutProperty, nullptr);
 
-    EXPECT_EQ(MultipleParagraphLayoutAlgorithm::GetTextDirection(
-        content, layoutWrapper.GetRawPtr()), TextDirection::LTR);
+    EXPECT_EQ(
+        MultipleParagraphLayoutAlgorithm::GetTextDirection(content, layoutWrapper.GetRawPtr()), TextDirection::LTR);
 
     textLayoutProperty->UpdateLayoutDirection(TextDirection::LTR);
-    EXPECT_EQ(MultipleParagraphLayoutAlgorithm::GetTextDirection(
-        content, layoutWrapper.GetRawPtr()), TextDirection::LTR);
+    EXPECT_EQ(
+        MultipleParagraphLayoutAlgorithm::GetTextDirection(content, layoutWrapper.GetRawPtr()), TextDirection::LTR);
 
     textLayoutProperty->UpdateLayoutDirection(TextDirection::RTL);
-    EXPECT_EQ(MultipleParagraphLayoutAlgorithm::GetTextDirection(
-        content, layoutWrapper.GetRawPtr()), TextDirection::RTL);
+    EXPECT_EQ(
+        MultipleParagraphLayoutAlgorithm::GetTextDirection(content, layoutWrapper.GetRawPtr()), TextDirection::RTL);
 
     textLayoutProperty->UpdateLayoutDirection(TextDirection::AUTO);
     AceApplicationInfo::GetInstance().isRightToLeft_ = !AceApplicationInfo::GetInstance().IsRightToLeft();
-    EXPECT_EQ(MultipleParagraphLayoutAlgorithm::GetTextDirection(
-        content, layoutWrapper.GetRawPtr()), TextDirection::RTL);
+    EXPECT_EQ(
+        MultipleParagraphLayoutAlgorithm::GetTextDirection(content, layoutWrapper.GetRawPtr()), TextDirection::RTL);
     AceApplicationInfo::GetInstance().isRightToLeft_ = !AceApplicationInfo::GetInstance().IsRightToLeft();
 }
 
@@ -772,30 +770,34 @@ HWTEST_F(TextTestFiveNg, AdaptMinFontSize001, TestSize.Level1)
     LayoutConstraintF contentConstraint;
 
     EXPECT_EQ(textAdaptFontSizer->AdaptMinFontSize(
-        textStyle, content, stepUnit, contentConstraint, layoutWrapper.GetRawPtr()), true);
+                  textStyle, content, stepUnit, contentConstraint, layoutWrapper.GetRawPtr()),
+        true);
 
-    textStyle.SetAdaptTextSize(Dimension(100, DimensionUnit::PERCENT),
-        Dimension(10, DimensionUnit::PERCENT), Dimension(10, DimensionUnit::PERCENT));
+    textStyle.SetAdaptTextSize(Dimension(100, DimensionUnit::PERCENT), Dimension(10, DimensionUnit::PERCENT),
+        Dimension(10, DimensionUnit::PERCENT));
 
     contentConstraint.maxSize.SetWidth(-1.0);
     contentConstraint.maxSize.SetHeight(-1.0);
 
     EXPECT_EQ(textAdaptFontSizer->AdaptMinFontSize(
-        textStyle, content, stepUnit, contentConstraint, layoutWrapper.GetRawPtr()), true);
+                  textStyle, content, stepUnit, contentConstraint, layoutWrapper.GetRawPtr()),
+        true);
 
     contentConstraint.maxSize.SetWidth(1.0);
     contentConstraint.maxSize.SetHeight(1.0);
 
     EXPECT_EQ(textAdaptFontSizer->AdaptMinFontSize(
-        textStyle, content, stepUnit, contentConstraint, layoutWrapper.GetRawPtr()), true);
+                  textStyle, content, stepUnit, contentConstraint, layoutWrapper.GetRawPtr()),
+        true);
 
     TextStyle textStyleFP;
-    textStyleFP.SetAdaptTextSize(Dimension(100, DimensionUnit::FP),
-        Dimension(10, DimensionUnit::FP), Dimension(10, DimensionUnit::FP));
+    textStyleFP.SetAdaptTextSize(
+        Dimension(100, DimensionUnit::FP), Dimension(10, DimensionUnit::FP), Dimension(10, DimensionUnit::FP));
     textStyleFP.SetFontSize(Dimension(10, DimensionUnit::FP));
 
     EXPECT_EQ(textAdaptFontSizer->AdaptMinFontSize(
-        textStyleFP, content, stepUnit, contentConstraint, layoutWrapper.GetRawPtr()), true);
+                  textStyleFP, content, stepUnit, contentConstraint, layoutWrapper.GetRawPtr()),
+        true);
 }
 
 /**
@@ -836,8 +838,8 @@ HWTEST_F(TextTestFiveNg, IsNeedAdaptFontSize001, TestSize.Level1)
 
     textAdaptFontSizer->IsNeedAdaptFontSize(textStyle, contentConstraint);
 
-    textStyle.SetAdaptTextSize(Dimension(100, DimensionUnit::PERCENT),
-        Dimension(10, DimensionUnit::PERCENT), Dimension(10, DimensionUnit::PERCENT));
+    textStyle.SetAdaptTextSize(Dimension(100, DimensionUnit::PERCENT), Dimension(10, DimensionUnit::PERCENT),
+        Dimension(10, DimensionUnit::PERCENT));
     contentConstraint.maxSize.SetWidth(-1.0);
     contentConstraint.maxSize.SetHeight(-1.0);
     EXPECT_EQ(textAdaptFontSizer->IsNeedAdaptFontSize(textStyle, contentConstraint), false);
@@ -1010,14 +1012,16 @@ HWTEST_F(TextTestFiveNg, UpdateSymbolTextStyle001, TestSize.Level1)
     ParagraphStyle paragraphStyle;
     NG::SymbolEffectOptions symbolEffectOptions;
 
-    EXPECT_EQ(textLayoutAlgorithm->UpdateSymbolTextStyle(
-        textStyle, paragraphStyle, AceType::RawPtr(frameNode), frameNode), true);
+    EXPECT_EQ(
+        textLayoutAlgorithm->UpdateSymbolTextStyle(textStyle, paragraphStyle, AceType::RawPtr(frameNode), frameNode),
+        true);
 
     textStyle.SetRenderStrategy(-1);
     textStyle.SetEffectStrategy(-1);
     textStyle.SetSymbolEffectOptions(symbolEffectOptions);
-    EXPECT_EQ(textLayoutAlgorithm->UpdateSymbolTextStyle(
-        textStyle, paragraphStyle, AceType::RawPtr(frameNode), frameNode), true);
+    EXPECT_EQ(
+        textLayoutAlgorithm->UpdateSymbolTextStyle(textStyle, paragraphStyle, AceType::RawPtr(frameNode), frameNode),
+        true);
 }
 
 /**
@@ -1040,21 +1044,21 @@ HWTEST_F(TextTestFiveNg, AdaptMinTextSize001, TestSize.Level1)
     LayoutConstraintF contentConstraint;
 
     frameNode->pattern_ = nullptr;
-    EXPECT_EQ(textLayoutAlgorithm->AdaptMinTextSize(
-        textStyle, content, contentConstraint, AceType::RawPtr(frameNode)), false);
+    EXPECT_EQ(textLayoutAlgorithm->AdaptMinTextSize(textStyle, content, contentConstraint, AceType::RawPtr(frameNode)),
+        false);
 
-    textStyle.SetAdaptTextSize(Dimension(100, DimensionUnit::PX),
-        Dimension(10, DimensionUnit::PX), Dimension(10, DimensionUnit::PX));
-    EXPECT_EQ(textLayoutAlgorithm->AdaptMinTextSize(
-        textStyle, content, contentConstraint, AceType::RawPtr(frameNode)), false);
+    textStyle.SetAdaptTextSize(
+        Dimension(100, DimensionUnit::PX), Dimension(10, DimensionUnit::PX), Dimension(10, DimensionUnit::PX));
+    EXPECT_EQ(textLayoutAlgorithm->AdaptMinTextSize(textStyle, content, contentConstraint, AceType::RawPtr(frameNode)),
+        false);
     frameNode->pattern_ = pattern;
 
-    textStyle.SetAdaptTextSize(Dimension(100, DimensionUnit::PERCENT),
-        Dimension(10, DimensionUnit::PERCENT), Dimension(10, DimensionUnit::PERCENT));
+    textStyle.SetAdaptTextSize(Dimension(100, DimensionUnit::PERCENT), Dimension(10, DimensionUnit::PERCENT),
+        Dimension(10, DimensionUnit::PERCENT));
     contentConstraint.maxSize.SetHeight(-1.0);
     contentConstraint.maxSize.SetWidth(-1.0);
-    EXPECT_EQ(textLayoutAlgorithm->AdaptMinTextSize(
-        textStyle, content, contentConstraint, AceType::RawPtr(frameNode)), true);
+    EXPECT_EQ(
+        textLayoutAlgorithm->AdaptMinTextSize(textStyle, content, contentConstraint, AceType::RawPtr(frameNode)), true);
 
     auto paragraph = MockParagraph::GetOrCreateMockParagraph();
     std::vector<RectF> rects { RectF(0, 0, 5, 5) };
@@ -1062,13 +1066,12 @@ HWTEST_F(TextTestFiveNg, AdaptMinTextSize001, TestSize.Level1)
     EXPECT_CALL(*paragraph, GetLineCount()).WillRepeatedly(Return(2));
     EXPECT_CALL(*paragraph, GetHeight()).WillRepeatedly(Return(2));
     EXPECT_CALL(*paragraph, GetLongestLine()).WillRepeatedly(Return(2));
-    pattern->pManager_->AddParagraph(
-        { .paragraph = paragraph, .start = 0, .end = 2 });
+    pattern->pManager_->AddParagraph({ .paragraph = paragraph, .start = 0, .end = 2 });
 
     contentConstraint.maxSize.SetHeight(1.0);
     contentConstraint.maxSize.SetWidth(1.0);
-    EXPECT_EQ(textLayoutAlgorithm->AdaptMinTextSize(
-        textStyle, content, contentConstraint, AceType::RawPtr(frameNode)), true);
+    EXPECT_EQ(
+        textLayoutAlgorithm->AdaptMinTextSize(textStyle, content, contentConstraint, AceType::RawPtr(frameNode)), true);
 }
 
 /**
@@ -1543,24 +1546,23 @@ HWTEST_F(TextTestFiveNg, UpdateParagraphBySpan001, TestSize.Level1)
     TextStyle textStyle;
 
     paraStyle.maxLines = 1024;
-    EXPECT_EQ(textLayoutAlgorithm->UpdateParagraphBySpan(
-        AceType::RawPtr(layoutWrapper), paraStyle, 100, textStyle), true);
+    EXPECT_EQ(
+        textLayoutAlgorithm->UpdateParagraphBySpan(AceType::RawPtr(layoutWrapper), paraStyle, 100, textStyle), true);
 
     textLayoutAlgorithm->spanStringHasMaxLines_ = true;
-    EXPECT_EQ(textLayoutAlgorithm->UpdateParagraphBySpan(
-        AceType::RawPtr(layoutWrapper), paraStyle, 100, textStyle), true);
+    EXPECT_EQ(
+        textLayoutAlgorithm->UpdateParagraphBySpan(AceType::RawPtr(layoutWrapper), paraStyle, 100, textStyle), true);
 
     textLayoutAlgorithm->spanStringHasMaxLines_ = false;
     textLayoutAlgorithm->isSpanStringMode_ = true;
-    EXPECT_EQ(textLayoutAlgorithm->UpdateParagraphBySpan(
-        AceType::RawPtr(layoutWrapper), paraStyle, 100, textStyle), true);
+    EXPECT_EQ(
+        textLayoutAlgorithm->UpdateParagraphBySpan(AceType::RawPtr(layoutWrapper), paraStyle, 100, textStyle), true);
 
     auto paragraph = MockParagraph::GetOrCreateMockParagraph();
     std::vector<RectF> rects { RectF(0, 0, 5, 5) };
-    textLayoutAlgorithm->paragraphManager_->AddParagraph(
-        { .paragraph = paragraph, .start = 0, .end = 2 });
-    EXPECT_EQ(textLayoutAlgorithm->UpdateParagraphBySpan(
-        AceType::RawPtr(layoutWrapper), paraStyle, 100, textStyle), true);
+    textLayoutAlgorithm->paragraphManager_->AddParagraph({ .paragraph = paragraph, .start = 0, .end = 2 });
+    EXPECT_EQ(
+        textLayoutAlgorithm->UpdateParagraphBySpan(AceType::RawPtr(layoutWrapper), paraStyle, 100, textStyle), true);
 
     std::list<RefPtr<SpanItem>> group;
     spanNode = AceType::MakeRefPtr<ImageSpanNode>("Test2", 2, pattern);
@@ -1574,8 +1576,8 @@ HWTEST_F(TextTestFiveNg, UpdateParagraphBySpan001, TestSize.Level1)
     ASSERT_NE(spanItem1, nullptr);
     group.emplace_back(spanItem1);
     textLayoutAlgorithm->spans_.emplace_back(group);
-    EXPECT_EQ(textLayoutAlgorithm->UpdateParagraphBySpan(
-        AceType::RawPtr(layoutWrapper), paraStyle, 100, textStyle), true);
+    EXPECT_EQ(
+        textLayoutAlgorithm->UpdateParagraphBySpan(AceType::RawPtr(layoutWrapper), paraStyle, 100, textStyle), true);
 }
 
 /**
@@ -1618,11 +1620,8 @@ HWTEST_F(TextTestFiveNg, UpdateParagraphByCustomSpan001, TestSize.Level1)
     auto textLayoutProperty = AceType::DynamicCast<TextLayoutProperty>(layoutProperty);
     ASSERT_NE(textLayoutProperty, nullptr);
     textLayoutProperty->UpdateFontSize(Dimension(10.0));
-    customSpanItem->onMeasure = [](CustomSpanMeasureInfo info)->CustomSpanMetrics {
-        return CustomSpanMetrics();
-    };
-    customSpanItem->onDraw = [](NG::DrawingContext& context, CustomSpanOptions options) {
-    };
+    customSpanItem->onMeasure = [](CustomSpanMeasureInfo info) -> CustomSpanMetrics { return CustomSpanMetrics(); };
+    customSpanItem->onDraw = [](NG::DrawingContext& context, CustomSpanOptions options) {};
 
     textLayoutAlgorithm->UpdateParagraphByCustomSpan(
         customSpanItem, AceType::RawPtr(layoutWrapper), paragraph, spanTextLength, customSpanPlaceholder);
@@ -1690,7 +1689,7 @@ HWTEST_F(TextTestFiveNg, UpdateSymbolSpanParagraph001, TestSize.Level1)
     auto paragraph = MockParagraph::GetOrCreateMockParagraph();
     ASSERT_NE(paragraph, nullptr);
     int32_t callPushStyleCount = 0;
-    EXPECT_CALL(*paragraph, PushStyle(_)).WillRepeatedly([&callPushStyleCount](){ callPushStyleCount++; });
+    EXPECT_CALL(*paragraph, PushStyle(_)).WillRepeatedly([&callPushStyleCount]() { callPushStyleCount++; });
 
     EXPECT_EQ(callPushStyleCount, 0);
 
@@ -1980,7 +1979,7 @@ HWTEST_F(TextTestFiveNg, GetSpanResultObject001, TestSize.Level1)
      */
     RefPtr<ImageSpanItem> spanItem = AceType::MakeRefPtr<ImageSpanItem>();
     ASSERT_NE(spanItem, nullptr);
-    spanItem->interval = {0, 10};
+    spanItem->interval = { 0, 10 };
     auto obj = spanItem->GetSpanResultObject(1, 10);
     EXPECT_FALSE(obj.isInit);
     obj = spanItem->GetSpanResultObject(0, 9);
@@ -2095,9 +2094,7 @@ HWTEST_F(TextTestFiveNg, SetOnClickMenu001, TestSize.Level1)
     bool calledShowSelectOverlayFunc = false;
 
     AISpan aiSpan;
-    CalculateHandleFunc calculateHandleFunc = [&calledCalculateHandleFunc]() {
-        calledCalculateHandleFunc = true;
-    };
+    CalculateHandleFunc calculateHandleFunc = [&calledCalculateHandleFunc]() { calledCalculateHandleFunc = true; };
     ShowSelectOverlayFunc showSelectOverlayFunc = [&calledShowSelectOverlayFunc](const RectF&, const RectF&) {
         calledShowSelectOverlayFunc = true;
     };
@@ -2325,8 +2322,8 @@ HWTEST_F(TextTestFiveNg, MountImageNode001, TestSize.Level1)
 
     pattern->MountImageNode(imageSpanItem);
 
-    auto imageNode = ImageSpanNode::GetOrCreateSpanNode(V2::IMAGE_ETS_TAG,
-        imageSpanItem->imageNodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
+    auto imageNode = ImageSpanNode::GetOrCreateSpanNode(
+        V2::IMAGE_ETS_TAG, imageSpanItem->imageNodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
     ASSERT_NE(imageNode, nullptr);
     auto imageLayoutProperty = imageNode->GetLayoutProperty<ImageLayoutProperty>();
     EXPECT_EQ(imageLayoutProperty->HasImageFit(), false);
@@ -2340,8 +2337,8 @@ HWTEST_F(TextTestFiveNg, MountImageNode001, TestSize.Level1)
 
     pattern->MountImageNode(imageSpanItem);
 
-    imageNode = ImageSpanNode::GetOrCreateSpanNode(V2::IMAGE_ETS_TAG,
-        imageSpanItem->imageNodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
+    imageNode = ImageSpanNode::GetOrCreateSpanNode(
+        V2::IMAGE_ETS_TAG, imageSpanItem->imageNodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
     ASSERT_NE(imageNode, nullptr);
     imageLayoutProperty = imageNode->GetLayoutProperty<ImageLayoutProperty>();
     ASSERT_NE(imageLayoutProperty, nullptr);
@@ -2368,10 +2365,8 @@ HWTEST_F(TextTestFiveNg, PaintImage001, TestSize.Level1)
 
     int32_t callOnDrawCount = 0;
     std::vector<CustomSpanPlaceholderInfo> customSpanPlaceholder;
-    CustomSpanPlaceholderInfo customSpanPlaceholderInfo {
-        .customSpanIndex = 0,
-        .onDraw = [&callOnDrawCount](NG::DrawingContext&, CustomSpanOptions) { callOnDrawCount++; }
-    };
+    CustomSpanPlaceholderInfo customSpanPlaceholderInfo { .customSpanIndex = 0,
+        .onDraw = [&callOnDrawCount](NG::DrawingContext&, CustomSpanOptions) { callOnDrawCount++; } };
     customSpanPlaceholder.emplace_back(customSpanPlaceholderInfo);
     pattern->InitCustomSpanPlaceholderInfo(customSpanPlaceholder);
 
@@ -2380,12 +2375,10 @@ HWTEST_F(TextTestFiveNg, PaintImage001, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 10; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         auto imagePattern = imageNode->GetPattern<ImagePattern>();
         auto mockCanvasImage = AceType::MakeRefPtr<NG::MockCanvasImage>();
-        EXPECT_CALL(
-            *mockCanvasImage, DrawRect(_, _, _)).WillRepeatedly([&calledDrawRect]() { calledDrawRect = true; });
+        EXPECT_CALL(*mockCanvasImage, DrawRect(_, _, _)).WillRepeatedly([&calledDrawRect]() { calledDrawRect = true; });
         imagePattern->altImage_ = mockCanvasImage;
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         if (i > 0) {
@@ -2430,10 +2423,8 @@ HWTEST_F(TextTestFiveNg, PaintImage002, TestSize.Level1)
 
     int32_t callOnDrawCount = 0;
     std::vector<CustomSpanPlaceholderInfo> customSpanPlaceholder;
-    CustomSpanPlaceholderInfo customSpanPlaceholderInfo {
-        .customSpanIndex = 0,
-        .onDraw = [&callOnDrawCount](NG::DrawingContext&, CustomSpanOptions) { callOnDrawCount++; }
-    };
+    CustomSpanPlaceholderInfo customSpanPlaceholderInfo { .customSpanIndex = 0,
+        .onDraw = [&callOnDrawCount](NG::DrawingContext&, CustomSpanOptions) { callOnDrawCount++; } };
     customSpanPlaceholder.emplace_back(customSpanPlaceholderInfo);
     pattern->InitCustomSpanPlaceholderInfo(customSpanPlaceholder);
 
@@ -2442,12 +2433,10 @@ HWTEST_F(TextTestFiveNg, PaintImage002, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 10; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         auto imagePattern = imageNode->GetPattern<ImagePattern>();
         auto mockCanvasImage = AceType::MakeRefPtr<NG::MockCanvasImage>();
-        EXPECT_CALL(
-            *mockCanvasImage, DrawRect(_, _, _)).WillRepeatedly([&calledDrawRect]() { calledDrawRect = true; });
+        EXPECT_CALL(*mockCanvasImage, DrawRect(_, _, _)).WillRepeatedly([&calledDrawRect]() { calledDrawRect = true; });
         imagePattern->altImage_ = mockCanvasImage;
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         if (i > 0) {
@@ -2497,18 +2486,10 @@ HWTEST_F(TextTestFiveNg, PaintCustomSpan001, TestSize.Level1)
     int32_t callOnDrawCount = 0;
     std::vector<CustomSpanPlaceholderInfo> customSpanPlaceholder;
     CustomSpanPlaceholderInfo customSpanPlaceholderInfo0;
-    CustomSpanPlaceholderInfo customSpanPlaceholderInfo1 {
-        .customSpanIndex = 0,
-        .onDraw = [&callOnDrawCount](NG::DrawingContext&, CustomSpanOptions) {
-            callOnDrawCount++;
-        }
-    };
-    CustomSpanPlaceholderInfo customSpanPlaceholderInfo2 {
-        .customSpanIndex = 1,
-        .onDraw = [&callOnDrawCount](NG::DrawingContext&, CustomSpanOptions) {
-            callOnDrawCount++;
-        }
-    };
+    CustomSpanPlaceholderInfo customSpanPlaceholderInfo1 { .customSpanIndex = 0,
+        .onDraw = [&callOnDrawCount](NG::DrawingContext&, CustomSpanOptions) { callOnDrawCount++; } };
+    CustomSpanPlaceholderInfo customSpanPlaceholderInfo2 { .customSpanIndex = 1,
+        .onDraw = [&callOnDrawCount](NG::DrawingContext&, CustomSpanOptions) { callOnDrawCount++; } };
     customSpanPlaceholder.emplace_back(customSpanPlaceholderInfo0);
     customSpanPlaceholder.emplace_back(customSpanPlaceholderInfo1);
     customSpanPlaceholder.emplace_back(customSpanPlaceholderInfo2);
@@ -2550,12 +2531,12 @@ HWTEST_F(TextTestFiveNg, onDraw001, TestSize.Level1)
     Testing::TestingCanvas retCanvas;
     Testing::MockCanvas canvas;
     EXPECT_CALL(canvas, ClipRect(_, _, _)).WillRepeatedly([&calledClipRect]() { calledClipRect = true; });
-    EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(
-        [&calledAttachBrush, &retCanvas](const Testing::TestingBrush& brush)->Testing::TestingCanvas& {
-            calledAttachBrush = true;
-            return retCanvas;
-            }
-        );
+    EXPECT_CALL(canvas, AttachBrush(_))
+        .WillRepeatedly(
+            [&calledAttachBrush, &retCanvas](const Testing::TestingBrush& brush) -> Testing::TestingCanvas& {
+                calledAttachBrush = true;
+                return retCanvas;
+            });
     DrawingContext drawingContext = { canvas, 10, 10 };
 
     textContentModifier->onDraw(drawingContext);
@@ -2690,7 +2671,8 @@ HWTEST_F(TextTestFiveNg, ResumeAnimation001, TestSize.Level1)
     ASSERT_NE(textContentModifier, nullptr);
 
     AnimationOption option = AnimationOption();
-    textContentModifier->raceAnimation_ = AnimationUtils::StartAnimation(option, [&]() {}, []() {});
+    textContentModifier->raceAnimation_ = AnimationUtils::StartAnimation(
+        option, [&]() {}, []() {});
 
     textContentModifier->marqueeState_ = MarqueeState::PAUSED;
     textContentModifier->ResumeAnimation();

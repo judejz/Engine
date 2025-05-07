@@ -16,19 +16,20 @@
 #include "layer_context.h"
 
 #include <securec.h>
+
 #include "hdi_log.h"
 
 using namespace OHOS;
 using namespace OHOS::Rosen;
 
 namespace {
-#define LOGI(fmt, ...) ::OHOS::HiviewDFX::HiLog::Info(            \
-    ::OHOS::HiviewDFX::HiLogLabel {LOG_CORE, 0, "HelloComposer"}, \
-    "%{public}s: " fmt, __func__, ##__VA_ARGS__)
-#define LOGE(fmt, ...) ::OHOS::HiviewDFX::HiLog::Error(           \
-    ::OHOS::HiviewDFX::HiLogLabel {LOG_CORE, 0, "HelloComposer"}, \
-    "%{public}s: " fmt, __func__, ##__VA_ARGS__)
-}
+#define LOGI(fmt, ...)              \
+    ::OHOS::HiviewDFX::HiLog::Info( \
+        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define LOGE(fmt, ...)               \
+    ::OHOS::HiviewDFX::HiLog::Error( \
+        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+} // namespace
 
 LayerContext::LayerContext(GraphicIRect dst, GraphicIRect src, uint32_t zorder, LayerType layerType)
     : dst_(dst), src_(src), zorder_(zorder), cSurface_(IConsumerSurface::Create()), layerType_(layerType)
@@ -52,9 +53,7 @@ LayerContext::~LayerContext()
     hdiLayer_ = nullptr;
 }
 
-void LayerContext::OnBufferAvailable()
-{
-}
+void LayerContext::OnBufferAvailable() {}
 
 void LayerContext::SetTestClientStatus(bool status)
 {
@@ -116,9 +115,9 @@ SurfaceError LayerContext::DrawBufferColor()
         return SURFACE_ERROR_NULLPTR;
     }
 
-    auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
-    LOGI("buffer w:%{public}d h:%{public}d stride:%{public}d", buffer->GetWidth(),
-          buffer->GetHeight(), buffer->GetBufferHandle()->stride);
+    auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
+    LOGI("buffer w:%{public}d h:%{public}d stride:%{public}d", buffer->GetWidth(), buffer->GetHeight(),
+        buffer->GetBufferHandle()->stride);
     DrawColor(addr, buffer->GetWidth(), buffer->GetHeight());
 
     BufferFlushConfig flushConfig = {
@@ -183,16 +182,11 @@ SurfaceError LayerContext::FillHDIBuffer()
         if (layerType_ != LayerType::LAYER_LAUNCHER) {
             hdiLayer_->SetBuffer(buffer, acquireSyncFence);
         } else {
-            const uint32_t COLOR_R = 255;   // 255 is red color
-            const uint32_t COLOR_G = 255;   // 255 is green color
-            const uint32_t COLOR_B = 255;   // 255 is blue color
-            const uint32_t COLOR_A = 255;   // 255 is alpha
-            GraphicLayerColor color = {
-                .r = COLOR_R,
-                .g = COLOR_G,
-                .b = COLOR_B,
-                .a = COLOR_A
-            };
+            const uint32_t COLOR_R = 255; // 255 is red color
+            const uint32_t COLOR_G = 255; // 255 is green color
+            const uint32_t COLOR_B = 255; // 255 is blue color
+            const uint32_t COLOR_A = 255; // 255 is alpha
+            GraphicLayerColor color = { .r = COLOR_R, .g = COLOR_G, .b = COLOR_B, .a = COLOR_A };
 
             hdiLayer_->SetLayerColor(color);
         }
@@ -241,7 +235,7 @@ void LayerContext::SetLayerCompositionType()
     }
 }
 
-void LayerContext::DrawColor(void *image, int width, int height)
+void LayerContext::DrawColor(void* image, int width, int height)
 {
     if (layerType_ >= LayerType::LAYER_EXTRA) {
         DrawExtraColor(image, static_cast<uint32_t>(width), static_cast<uint32_t>(height));
@@ -250,7 +244,7 @@ void LayerContext::DrawColor(void *image, int width, int height)
     }
 }
 
-void LayerContext::DrawExtraColor(void *image, uint32_t width, uint32_t height)
+void LayerContext::DrawExtraColor(void* image, uint32_t width, uint32_t height)
 {
     frameCounter_ = frameCounter_ % 60; // 60 is cycle size
     if (frameCounter_ == 0) {
@@ -269,9 +263,9 @@ void LayerContext::DrawExtraColor(void *image, uint32_t width, uint32_t height)
     }
 
     LOGI("DrawExtraColor with GRAPHIC_PIXEL_FMT_RGBA_8888 format.");
-    uint32_t *pixel = static_cast<uint32_t *>(image);
+    uint32_t* pixel = static_cast<uint32_t*>(image);
     for (uint32_t x = 0; x < width; x++) {
-        for (uint32_t y = 0;  y < height; y++) {
+        for (uint32_t y = 0; y < height; y++) {
             if (testRotate_ && x <= 50) { // 0-50 is different color
                 *pixel++ = 0xffff1111;
             } else {
@@ -281,7 +275,7 @@ void LayerContext::DrawExtraColor(void *image, uint32_t width, uint32_t height)
     }
 }
 
-void LayerContext::DrawBaseColor(void *image, uint32_t width, uint32_t height)
+void LayerContext::DrawBaseColor(void* image, uint32_t width, uint32_t height)
 {
     static uint32_t value = 0x00;
     if (layerType_ == LayerType::LAYER_STATUS) {
@@ -292,15 +286,15 @@ void LayerContext::DrawBaseColor(void *image, uint32_t width, uint32_t height)
         value = 0xff00ffff;
     }
 
-    uint32_t *pixel = static_cast<uint32_t *>(image);
+    uint32_t* pixel = static_cast<uint32_t*>(image);
     for (uint32_t x = 0; x < width; x++) {
-        for (uint32_t y = 0;  y < height; y++) {
+        for (uint32_t y = 0; y < height; y++) {
             *pixel++ = value;
         }
     }
 }
 
-void LayerContext::ConvertRBGA2YUV(uint32_t pixelValueRBGA, YUVPixel *pixelValueYUV)
+void LayerContext::ConvertRBGA2YUV(uint32_t pixelValueRBGA, YUVPixel* pixelValueYUV)
 {
     // Get the components of pixelValueRBGA
     uint8_t R = pixelValueRBGA >> RBGA_R_MOVEBITS;
@@ -316,9 +310,9 @@ void LayerContext::ConvertRBGA2YUV(uint32_t pixelValueRBGA, YUVPixel *pixelValue
     pixelValueYUV->v = 0.500 * R - 0.419 * G - 0.081 * B + 128;
 }
 
-void LayerContext::DrawYUVColor(void *image, uint32_t width, uint32_t height, YUVPixel pixelValueYUV)
+void LayerContext::DrawYUVColor(void* image, uint32_t width, uint32_t height, YUVPixel pixelValueYUV)
 {
-    uint8_t *pixel = static_cast<uint8_t *>(image);
+    uint8_t* pixel = static_cast<uint8_t*>(image);
     width = (width / PIXEL_LINE_ALIGNMENT + 1) * PIXEL_LINE_ALIGNMENT;
     for (uint32_t index = 0; index < width * height * PIXEL_YCBCR420_BYTE; index++) {
         if (index < width * height) {
@@ -332,4 +326,3 @@ void LayerContext::DrawYUVColor(void *image, uint32_t width, uint32_t height, YU
         }
     }
 }
-

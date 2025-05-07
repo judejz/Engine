@@ -16,8 +16,8 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_COMMON_RS_COLOR_H
 #define RENDER_SERVICE_CLIENT_CORE_COMMON_RS_COLOR_H
 
-#include <sys/types.h>
 #include <stdint.h>
+#include <sys/types.h>
 
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"

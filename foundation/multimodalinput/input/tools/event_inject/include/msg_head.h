@@ -17,20 +17,20 @@
 #define MSG_HEAD_H
 
 #include <algorithm>
-#include <ctime>
 #include <cstdio>
 #include <cstring>
-#include <functional>
+#include <ctime>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <vector>
 
 #include <fcntl.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <unistd.h>
 #include <linux/input.h>
 #include <linux/uinput.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <unistd.h>
 
 #include "define_multimodal.h"
 #include "input_parse.h"
@@ -39,17 +39,17 @@
  * Structure for docking libinput
  */
 struct InputEvent {
-    uint16_t code;
-    int32_t target;
-    int32_t type;
-    int32_t value;
-    int32_t x;
-    int32_t y;
-    int32_t fp;
-    int32_t devType;
-    int32_t track;
-    int64_t blockTime;
-    int32_t multiReprot;
+  uint16_t code;
+  int32_t target;
+  int32_t type;
+  int32_t value;
+  int32_t x;
+  int32_t y;
+  int32_t fp;
+  int32_t devType;
+  int32_t track;
+  int64_t blockTime;
+  int32_t multiReprot;
 };
 
 /*
@@ -57,30 +57,30 @@ struct InputEvent {
  * such as mouse and keyboard
  */
 enum PressEvent {
-    EVENT_RELEASE = 0,
-    EVENT_PRESS = 1,
-    LONG_PRESS = 2,
-    TOUCH_PAD_PRESS = 15
+  EVENT_RELEASE = 0,
+  EVENT_PRESS = 1,
+  LONG_PRESS = 2,
+  TOUCH_PAD_PRESS = 15
 };
 
 struct DeviceInformation {
-    bool status;
-    int32_t devIndex;
-    int32_t devType;
-    int16_t fd;
-    char chipName[32];
+  bool status;
+  int32_t devIndex;
+  int32_t devType;
+  int16_t fd;
+  char chipName[32];
 };
 
 struct InjectEvent {
-    struct input_event event;
-    int64_t blockTime;
+  struct input_event event;
+  int64_t blockTime;
 };
 
 struct InputEventArray {
-    std::string deviceName;
-    std::string target;
-    std::vector<InjectEvent> events;
+  std::string deviceName;
+  std::string target;
+  std::vector<InjectEvent> events;
 };
 
-typedef std::function<int32_t (const InputEvent& inputEvent)> WriteDeviceFun;
+typedef std::function<int32_t(const InputEvent &inputEvent)> WriteDeviceFun;
 #endif // MSG_HEAD_H

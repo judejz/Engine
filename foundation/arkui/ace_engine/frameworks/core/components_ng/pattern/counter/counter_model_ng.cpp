@@ -167,11 +167,11 @@ void CounterModelNG::SetOnInc(CounterEventFunc&& onInc)
     CHECK_NULL_VOID(addNode);
     auto gestureHub = addNode->GetOrCreateGestureEventHub();
     GestureEventFunc gestureEventFunc = [clickEvent = std::move(onInc)](GestureEvent& /*unused*/) {
-                        clickEvent();
+        clickEvent();
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-                        UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "onInc");
+        UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "onInc");
 #endif
-                    };
+    };
     gestureHub->SetUserOnClick(std::move(gestureEventFunc));
 }
 
@@ -185,11 +185,11 @@ void CounterModelNG::SetOnDec(CounterEventFunc&& onDec)
     CHECK_NULL_VOID(subNode);
     auto gestureHub = subNode->GetOrCreateGestureEventHub();
     GestureEventFunc gestureEventFunc = [clickEvent = std::move(onDec)](GestureEvent& /*unused*/) {
-                        clickEvent();
+        clickEvent();
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-                        UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "onDec");
+        UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "onDec");
 #endif
-                    };
+    };
     gestureHub->SetUserOnClick(std::move(gestureEventFunc));
 }
 

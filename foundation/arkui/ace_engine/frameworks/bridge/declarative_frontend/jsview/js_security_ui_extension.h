@@ -46,12 +46,13 @@ public:
     void Off(const JSCallbackInfo& info);
     void SetProxy(const RefPtr<NG::SecurityUIExtensionProxy>& proxy);
     void SetInstanceId(int32_t instanceId);
+
 private:
     static void Constructor(const JSCallbackInfo& info);
     static void Destructor(JSSecurityUIExtensionProxy* uiExtensionProxy);
 
-    SecurityCallbackFuncPairList::const_iterator FindCbList(napi_env env, napi_value cb,
-        SecurityCallbackFuncPairList& callbackFuncPairList);
+    SecurityCallbackFuncPairList::const_iterator FindCbList(
+        napi_env env, napi_value cb, SecurityCallbackFuncPairList& callbackFuncPairList);
     void AddCallbackToList(napi_env env, napi_value cb, napi_handle_scope scope, RegisterType type,
         const std::function<void(const RefPtr<NG::SecurityUIExtensionProxy>&)>&& onFunc);
     void DeleteCallbackFromList(int argc, napi_env env, napi_value cb, RegisterType type);

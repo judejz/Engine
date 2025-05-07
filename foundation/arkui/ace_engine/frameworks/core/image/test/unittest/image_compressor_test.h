@@ -18,10 +18,11 @@
 
 #define private public
 #define protected public
-#include "core/image/image_compressor.h"
-#include "core/image/image_cache.h"
-#include "core/image/image_loader.h"
 #include "include/core/SkImage.h"
+
+#include "core/image/image_cache.h"
+#include "core/image/image_compressor.h"
+#include "core/image/image_loader.h"
 
 namespace OHOS::Ace {
 const std::string FILE_JPG = "file:///data/test/resource/imageprovider/images/unbroken.jpg";

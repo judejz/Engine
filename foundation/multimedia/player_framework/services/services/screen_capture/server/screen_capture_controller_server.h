@@ -15,25 +15,27 @@
 #ifndef SCREEN_CAPTURE_CONTROLLER_SERVER_H
 #define SCREEN_CAPTURE_CONTROLLER_SERVER_H
 
-#include <mutex>
-#include <cstdlib>
-#include <string>
-#include <memory>
-#include <atomic>
-#include <queue>
-#include <vector>
 #include "i_screen_capture_controller.h"
 #include "nocopyable.h"
+#include <atomic>
+#include <cstdlib>
+#include <memory>
+#include <mutex>
+#include <queue>
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace Media {
-class ScreenCaptureControllerServer : public IScreenCaptureController, public NoCopyable {
+class ScreenCaptureControllerServer : public IScreenCaptureController,
+                                      public NoCopyable {
 public:
-    static std::shared_ptr<IScreenCaptureController> Create();
-    ScreenCaptureControllerServer();
-    ~ScreenCaptureControllerServer();
+  static std::shared_ptr<IScreenCaptureController> Create();
+  ScreenCaptureControllerServer();
+  ~ScreenCaptureControllerServer();
 
-    int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice) override;
+  int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId,
+                                          std::string choice) override;
 };
 
 } // namespace Media

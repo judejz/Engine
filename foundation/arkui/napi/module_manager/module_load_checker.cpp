@@ -17,8 +17,8 @@
 
 #include "utils/log.h"
 
-bool ModuleLoadChecker::CheckModuleLoadable(
-    const char* moduleName, std::unique_ptr<ApiAllowListChecker>& apiAllowListChecker)
+bool ModuleLoadChecker::CheckModuleLoadable(const char* moduleName,
+                                            std::unique_ptr<ApiAllowListChecker>& apiAllowListChecker)
 {
     std::shared_lock lock(moduleCheckerDelegateMutex_);
     apiAllowListChecker = nullptr;

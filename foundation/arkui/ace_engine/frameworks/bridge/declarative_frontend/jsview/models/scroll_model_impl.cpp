@@ -64,9 +64,7 @@ void ScrollModelImpl::SetOnScrollBegin(OnScrollBeginEvent&& event)
     JSViewSetProperty(&ScrollComponent::SetOnScrollBegin, std::move(event));
 }
 
-void ScrollModelImpl::SetOnScrollFrameBegin(OnScrollFrameBeginEvent&& event)
-{
-}
+void ScrollModelImpl::SetOnScrollFrameBegin(OnScrollFrameBeginEvent&& event) {}
 
 void ScrollModelImpl::SetOnScroll(NG::ScrollEvent&& event)
 {

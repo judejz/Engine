@@ -19,10 +19,8 @@
 
 namespace OHOS {
 namespace Rosen {
-RSWindowAnimationCallback::RSWindowAnimationCallback(
-    const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback)
-    : RSWindowAnimationFinishedCallback(std::function<void()>()),
-    finishedCallback_(finishedCallback)
+RSWindowAnimationCallback::RSWindowAnimationCallback(const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback)
+    : RSWindowAnimationFinishedCallback(std::function<void()>()), finishedCallback_(finishedCallback)
 {}
 
 void RSWindowAnimationCallback::OnAnimationFinished()

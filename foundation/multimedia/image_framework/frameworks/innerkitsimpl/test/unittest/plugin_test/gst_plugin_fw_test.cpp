@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include <iostream>
-#include "gst_plugin_fw.h"
 #include "__mutex_base"
+#include "gst_plugin_fw.h"
 #include "map"
 #include "plugin_errors.h"
 #include "priority_scheme.h"
 #include "vector"
+#include <gtest/gtest.h>
+#include <iostream>
 
 using OHOS::DelayedRefSingleton;
 using std::string;
@@ -32,8 +32,8 @@ namespace OHOS {
 namespace Multimedia {
 class GstPluginFwTest : public testing::Test {
 public:
-    GstPluginFwTest() {}
-    ~GstPluginFwTest() {}
+  GstPluginFwTest() {}
+  ~GstPluginFwTest() {}
 };
 /**
  * @tc.name: GstPluginFwTest001
@@ -41,12 +41,12 @@ public:
  * @tc.type: FUNC
  */
 HWTEST_F(GstPluginFwTest, GstPluginFwTest001, TestSize.Level3) {
-    GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest001 start";
-    GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
-    const vector<string> canonicalPaths;
-    uint32_t ret = gstPluginFw_.Register(canonicalPaths);
-    ASSERT_EQ(ret, SUCCESS);
-    GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest001 end";
+  GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest001 start";
+  GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
+  const vector<string> canonicalPaths;
+  uint32_t ret = gstPluginFw_.Register(canonicalPaths);
+  ASSERT_EQ(ret, SUCCESS);
+  GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest001 end";
 }
 
 /**
@@ -55,16 +55,17 @@ HWTEST_F(GstPluginFwTest, GstPluginFwTest001, TestSize.Level3) {
  * @tc.type: FUNC
  */
 HWTEST_F(GstPluginFwTest, GstPluginFwTest002, TestSize.Level3) {
-    GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest002 start";
-    GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
-    vector<string> canonicalPaths;
-    const string implClassName = "";
-    uint16_t id = 0;
-    uint32_t errorCode;
-    PluginClassBase *obj = gstPluginFw_.CreateObject(id, implClassName, errorCode);
-    EXPECT_EQ(errorCode, ERR_MATCHING_PLUGIN);
-    ASSERT_EQ(obj, nullptr);
-    GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest002 end";
+  GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest002 start";
+  GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
+  vector<string> canonicalPaths;
+  const string implClassName = "";
+  uint16_t id = 0;
+  uint32_t errorCode;
+  PluginClassBase *obj =
+      gstPluginFw_.CreateObject(id, implClassName, errorCode);
+  EXPECT_EQ(errorCode, ERR_MATCHING_PLUGIN);
+  ASSERT_EQ(obj, nullptr);
+  GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest002 end";
 }
 
 /**
@@ -73,17 +74,18 @@ HWTEST_F(GstPluginFwTest, GstPluginFwTest002, TestSize.Level3) {
  * @tc.type: FUNC
  */
 HWTEST_F(GstPluginFwTest, GstPluginFwTest003, TestSize.Level3) {
-    GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest003 start";
-    GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
-    uint16_t id = 0;
-    uint16_t serviceType = 0;
-    const map<string, AttrData> capabilities;
-    PriorityScheme priorityScheme;
-    uint32_t errorCode;
-    PluginClassBase *obj = gstPluginFw_.CreateObject(id, serviceType, capabilities, priorityScheme, errorCode);
-    EXPECT_EQ(errorCode, ERR_MATCHING_PLUGIN);
-    ASSERT_EQ(obj, nullptr);
-    GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest003 end";
+  GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest003 start";
+  GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
+  uint16_t id = 0;
+  uint16_t serviceType = 0;
+  const map<string, AttrData> capabilities;
+  PriorityScheme priorityScheme;
+  uint32_t errorCode;
+  PluginClassBase *obj = gstPluginFw_.CreateObject(
+      id, serviceType, capabilities, priorityScheme, errorCode);
+  EXPECT_EQ(errorCode, ERR_MATCHING_PLUGIN);
+  ASSERT_EQ(obj, nullptr);
+  GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest003 end";
 }
 
 /**
@@ -92,15 +94,16 @@ HWTEST_F(GstPluginFwTest, GstPluginFwTest003, TestSize.Level3) {
  * @tc.type: FUNC
  */
 HWTEST_F(GstPluginFwTest, GstPluginFwTest004, TestSize.Level3) {
-    GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest004 start";
-    GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
-    uint16_t id = 0;
-    uint16_t serviceType = 0;
-    const map<string, AttrData> capabilities;
-    vector<ClassInfo> classesInfo;
-    uint32_t resultGst = gstPluginFw_.GstPluginFwGetClassInfo(id, serviceType, capabilities, classesInfo);
-    ASSERT_EQ(resultGst, ERR_MATCHING_PLUGIN);
-    GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest004 end";
+  GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest004 start";
+  GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
+  uint16_t id = 0;
+  uint16_t serviceType = 0;
+  const map<string, AttrData> capabilities;
+  vector<ClassInfo> classesInfo;
+  uint32_t resultGst = gstPluginFw_.GstPluginFwGetClassInfo(
+      id, serviceType, capabilities, classesInfo);
+  ASSERT_EQ(resultGst, ERR_MATCHING_PLUGIN);
+  GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest004 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

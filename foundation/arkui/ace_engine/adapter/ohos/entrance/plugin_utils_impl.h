@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_ACE_PLUGIN_UTILS_IMPL_H
 
 #include <string>
+
 #include "core/common/plugin_utils.h"
 
 namespace OHOS::Ace {

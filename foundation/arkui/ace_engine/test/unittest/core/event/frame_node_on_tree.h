@@ -22,12 +22,12 @@
 #include "core/components_ng/base/frame_node.h"
 namespace OHOS::Ace::NG {
 class FrameNodeOnTree : public FrameNode {
-
     DECLARE_ACE_TYPE(FrameNodeOnTree, FrameNode);
-public:
 
-    FrameNodeOnTree(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern,
-        bool isRoot = false, bool isLayoutNode = false) : FrameNode(tag, nodeId, pattern, isRoot, false)
+public:
+    FrameNodeOnTree(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false,
+        bool isLayoutNode = false)
+        : FrameNode(tag, nodeId, pattern, isRoot, false)
     {
         onMainTree_ = true;
     }

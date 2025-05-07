@@ -16,13 +16,14 @@
 #ifndef RENDER_SERVICE_CORE_PIPELINE_PARALLEL_RENDER_RS_SUB_THREAD_MANAGER_H
 #define RENDER_SERVICE_CORE_PIPELINE_PARALLEL_RENDER_RS_SUB_THREAD_MANAGER_H
 
-#include "rs_sub_thread.h"
-
 #include <condition_variable>
 #include <cstdint>
 #include <map>
 #include <mutex>
+
 #include "EGL/egl.h"
+#include "rs_sub_thread.h"
+
 #include "drawable/rs_surface_render_node_drawable.h"
 #include "pipeline/rs_base_render_node.h"
 #include "render_context/render_context.h"
@@ -33,8 +34,8 @@ constexpr char TOPIC_RCD_DISPLAY_ROTATION[] = "RCD_UPDATE_DISPLAY_ROTATION";
 constexpr char TOPIC_RCD_DISPLAY_NOTCH[] = "RCD_UPDATE_DISPLAY_NOTCH";
 class RSSubThreadManager {
 public:
-    static RSSubThreadManager *Instance();
-    void Start(RenderContext *context);
+    static RSSubThreadManager* Instance();
+    void Start(RenderContext* context);
     void PostTask(const std::function<void()>& task, uint32_t threadIndex, bool isSyncTask = false);
     void WaitNodeTask(uint64_t nodeId);
     void NodeTaskNotify(uint64_t nodeId);
@@ -59,10 +60,10 @@ public:
 private:
     RSSubThreadManager() = default;
     ~RSSubThreadManager() = default;
-    RSSubThreadManager(const RSSubThreadManager &) = delete;
-    RSSubThreadManager(const RSSubThreadManager &&) = delete;
-    RSSubThreadManager &operator = (const RSSubThreadManager &) = delete;
-    RSSubThreadManager &operator = (const RSSubThreadManager &&) = delete;
+    RSSubThreadManager(const RSSubThreadManager&) = delete;
+    RSSubThreadManager(const RSSubThreadManager&&) = delete;
+    RSSubThreadManager& operator=(const RSSubThreadManager&) = delete;
+    RSSubThreadManager& operator=(const RSSubThreadManager&&) = delete;
 
     uint32_t minLoadThreadIndex_ = 0;
     uint32_t defaultThreadIndex_ = 0;
@@ -76,5 +77,5 @@ private:
     bool needCancelTask_ = false;
     bool needCancelReleaseTextureTask_ = false;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RENDER_SERVICE_CORE_PIPELINE_PARALLEL_RENDER_RS_SUB_THREAD_MANAGER_H

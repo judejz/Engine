@@ -16,19 +16,19 @@
 #ifndef HISTREAMER_HIPLAYER_H
 #define HISTREAMER_HIPLAYER_H
 
-#include <memory>
 #include "player_interface.h"
+#include <memory>
 
 namespace OHOS {
 namespace Media {
 enum struct PlayerErrorTypeExt : int32_t {
-    SEEK_ERROR = 1,
+  SEEK_ERROR = 1,
 };
 
 #if defined(WIN32)
 __declspec(dllexport)
 #endif
-std::shared_ptr<Media::PlayerInterface> CreateHiPlayer();
+    std::shared_ptr<Media::PlayerInterface> CreateHiPlayer();
 } // namespace Media
 } // namespace OHOS
 #endif // MULTIMEDIA_HIPLAYER_H

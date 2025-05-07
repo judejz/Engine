@@ -78,4 +78,4 @@ ArkUINativeModuleValue FlexBridge::ResetFlexInitialize(ArkUIRuntimeCallInfo* run
     GetArkUINodeModifiers()->getFlexModifier()->resetFlexOptions(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

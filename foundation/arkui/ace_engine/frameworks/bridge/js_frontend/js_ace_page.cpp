@@ -27,8 +27,8 @@ namespace OHOS::Ace::Framework {
 #ifdef NG_BUILD
 JsAcePage::JsAcePage(int32_t pageId, const std::string& url) : AcePage(pageId), url_(url) {}
 #else
-JsAcePage::JsAcePage(int32_t pageId, const RefPtr<DOMDocument>& document, const std::string& url,
-    const WeakPtr<StageElement>& container)
+JsAcePage::JsAcePage(
+    int32_t pageId, const RefPtr<DOMDocument>& document, const std::string& url, const WeakPtr<StageElement>& container)
     : AcePage(pageId), domDoc_(document), url_(url), container_(container),
       radioGroups_(std::make_shared<JsPageRadioGroups>())
 {
@@ -271,8 +271,8 @@ void JsAcePage::RemoveAnimationBridge(NodeId nodeId)
             LOGE("taskExecutor is nullptr");
             return;
         }
-        taskExecutor->PostSyncTask([&bridge]() { bridge.Reset(); },
-            TaskExecutor::TaskType::JS, "ArkUIReleaseAnimationBridge");
+        taskExecutor->PostSyncTask(
+            [&bridge]() { bridge.Reset(); }, TaskExecutor::TaskType::JS, "ArkUIReleaseAnimationBridge");
     }
 }
 

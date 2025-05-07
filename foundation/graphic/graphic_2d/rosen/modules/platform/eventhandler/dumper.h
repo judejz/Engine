@@ -25,7 +25,7 @@ public:
      * Processes the content of a specified string.
      * @param message the content of a specified string.
      */
-    virtual void Dump(const std::string &message) = 0;
+    virtual void Dump(const std::string& message) = 0;
 
     /**
      * Obtains the tag information.
@@ -34,7 +34,7 @@ public:
      */
     virtual std::string GetTag() = 0;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // BASE_EVENTHANDLER_INTERFACES_INNER_API_DUMPER_H
+#endif // BASE_EVENTHANDLER_INTERFACES_INNER_API_DUMPER_H

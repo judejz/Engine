@@ -24,26 +24,27 @@
 namespace OHOS::NetStack::Websocket {
 class CloseContext final : public BaseContext {
 public:
-    DISALLOW_COPY_AND_MOVE(CloseContext);
+  DISALLOW_COPY_AND_MOVE(CloseContext);
 
-    CloseContext() = delete;
+  CloseContext() = delete;
 
-    CloseContext(napi_env env, EventManager *manager);
+  CloseContext(napi_env env, EventManager *manager);
 
-    CloseContext(napi_env env, const std::shared_ptr<EventManager> &sharedManager);
+  CloseContext(napi_env env,
+               const std::shared_ptr<EventManager> &sharedManager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+  void ParseParams(napi_value *params, size_t paramsCount) override;
 
-    [[nodiscard]] int32_t GetErrorCode() const override;
+  [[nodiscard]] int32_t GetErrorCode() const override;
 
-    [[nodiscard]] std::string GetErrorMessage() const override;
+  [[nodiscard]] std::string GetErrorMessage() const override;
 
-    uint32_t code;
+  uint32_t code;
 
-    std::string reason;
+  std::string reason;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace OHOS::NetStack::Websocket
 

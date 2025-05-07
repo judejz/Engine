@@ -19,9 +19,9 @@
 #include "movingphoto_controller.h"
 #include "movingphoto_model_ng.h"
 
+#include "base/resource/data_provider_manager.h"
 #include "base/utils/utils.h"
 #include "core/pipeline/pipeline_base.h"
-#include "base/resource/data_provider_manager.h"
 
 extern const char _binary_multimedia_movingphotoview_js_start[];
 extern const char _binary_multimedia_movingphotoview_abc_start[];
@@ -134,9 +134,7 @@ napi_value JsOnStart(napi_env env, napi_callback_info info)
         return ExtNapiUtils::CreateNull(env);
     }
     auto asyncEvent = std::make_shared<NapiAsyncEvent>(env, argv[0]);
-    auto onStart = [asyncEvent]() {
-        asyncEvent->Call(0, nullptr);
-    };
+    auto onStart = [asyncEvent]() { asyncEvent->Call(0, nullptr); };
     NG::MovingPhotoModelNG::GetInstance()->SetOnStart(std::move(onStart));
     return ExtNapiUtils::CreateNull(env);
 }
@@ -152,9 +150,7 @@ napi_value JsOnStop(napi_env env, napi_callback_info info)
         return ExtNapiUtils::CreateNull(env);
     }
     auto asyncEvent = std::make_shared<NapiAsyncEvent>(env, argv[0]);
-    auto onStop = [asyncEvent]() {
-        asyncEvent->Call(0, nullptr);
-    };
+    auto onStop = [asyncEvent]() { asyncEvent->Call(0, nullptr); };
     NG::MovingPhotoModelNG::GetInstance()->SetOnStop(std::move(onStop));
     return ExtNapiUtils::CreateNull(env);
 }
@@ -170,9 +166,7 @@ napi_value JsOnPause(napi_env env, napi_callback_info info)
         return ExtNapiUtils::CreateNull(env);
     }
     auto asyncEvent = std::make_shared<NapiAsyncEvent>(env, argv[0]);
-    auto onPause = [asyncEvent]() {
-        asyncEvent->Call(0, nullptr);
-    };
+    auto onPause = [asyncEvent]() { asyncEvent->Call(0, nullptr); };
     NG::MovingPhotoModelNG::GetInstance()->SetOnPause(std::move(onPause));
     return ExtNapiUtils::CreateNull(env);
 }
@@ -188,9 +182,7 @@ napi_value JsOnFinish(napi_env env, napi_callback_info info)
         return ExtNapiUtils::CreateNull(env);
     }
     auto asyncEvent = std::make_shared<NapiAsyncEvent>(env, argv[0]);
-    auto onFinish = [asyncEvent]() {
-        asyncEvent->Call(0, nullptr);
-    };
+    auto onFinish = [asyncEvent]() { asyncEvent->Call(0, nullptr); };
     NG::MovingPhotoModelNG::GetInstance()->SetOnFinish(std::move(onFinish));
     return ExtNapiUtils::CreateNull(env);
 }
@@ -206,9 +198,7 @@ napi_value JsOnError(napi_env env, napi_callback_info info)
         return ExtNapiUtils::CreateNull(env);
     }
     auto asyncEvent = std::make_shared<NapiAsyncEvent>(env, argv[0]);
-    auto onError = [asyncEvent]() {
-        asyncEvent->Call(0, nullptr);
-    };
+    auto onError = [asyncEvent]() { asyncEvent->Call(0, nullptr); };
     NG::MovingPhotoModelNG::GetInstance()->SetOnError(std::move(onError));
     return ExtNapiUtils::CreateNull(env);
 }
@@ -281,9 +271,9 @@ napi_value InitController(napi_env env, napi_value exports)
         DECLARE_NAPI_FUNCTION("startPlayback", StartPlayback),
         DECLARE_NAPI_FUNCTION("stopPlayback", StopPlayback),
     };
-    NAPI_CALL(env, napi_define_class(env, "MovingPhotoViewController", NAPI_AUTO_LENGTH,
-        MovingPhotoControllerConstructor, nullptr, sizeof(properties) / sizeof(*properties), properties,
-        &movingphotoControllerClass));
+    NAPI_CALL(
+        env, napi_define_class(env, "MovingPhotoViewController", NAPI_AUTO_LENGTH, MovingPhotoControllerConstructor,
+                 nullptr, sizeof(properties) / sizeof(*properties), properties, &movingphotoControllerClass));
     NAPI_CALL(env, napi_set_named_property(env, exports, "MovingPhotoViewController", movingphotoControllerClass));
     return exports;
 }
@@ -321,7 +311,7 @@ extern "C" __attribute__((visibility("default"))) void NAPI_multimedia_movingpho
     }
 }
 
-static napi_module movingphotoModule  = {
+static napi_module movingphotoModule = {
     .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,

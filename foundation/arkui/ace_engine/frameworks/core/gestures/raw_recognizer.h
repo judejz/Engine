@@ -91,6 +91,7 @@ public:
     }
 
     bool isFirstTrack_ = true;
+
 private:
     TouchEventInfo CreateTouchEventInfo(
         const std::string& type, const TouchEvent& point, bool ignoreCurrent = false) const;

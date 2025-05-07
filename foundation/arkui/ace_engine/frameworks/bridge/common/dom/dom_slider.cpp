@@ -77,7 +77,8 @@ bool DOMSlider::SetSpecializedAttr(const std::pair<std::string, std::string>& at
         { DOM_MAX_ICON, [](const std::string& val, DOMSlider& slider) { slider.maxIconUrl_ = val; } },
         { DOM_MIN, [](const std::string& val, DOMSlider& slider) { slider.min_ = StringToDouble(val); } },
         { DOM_MIN_ICON, [](const std::string& val, DOMSlider& slider) { slider.minIconUrl_ = val; } },
-        { DOM_SLIDER_MODE, [](const std::string& val, DOMSlider& slider) {
+        { DOM_SLIDER_MODE,
+            [](const std::string& val, DOMSlider& slider) {
                 if (val == DOM_INSET) {
                     slider.mode_ = SliderMode::INSET;
                 } else {
@@ -100,7 +101,8 @@ bool DOMSlider::SetSpecializedAttr(const std::pair<std::string, std::string>& at
                     slider.isContinuous_ = true;
                 }
             } },
-        { DOM_VALUE, [](const std::string& val, DOMSlider& slider) {
+        { DOM_VALUE,
+            [](const std::string& val, DOMSlider& slider) {
                 slider.val_ = StringToDouble(val);
                 slider.sliderChild_->SetCurrentValue(StringToDouble(val));
             } },

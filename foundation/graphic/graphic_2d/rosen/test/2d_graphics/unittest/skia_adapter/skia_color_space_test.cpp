@@ -14,8 +14,10 @@
  */
 
 #include <cstddef>
+
 #include "gtest/gtest.h"
 #include "skia_adapter/skia_color_space.h"
+
 #include "effect/color_space.h"
 #include "image/bitmap.h"
 #include "image/image.h"

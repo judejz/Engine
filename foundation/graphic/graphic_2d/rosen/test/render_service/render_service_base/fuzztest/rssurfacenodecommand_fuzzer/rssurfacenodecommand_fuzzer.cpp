@@ -67,7 +67,7 @@ bool DoSurfacenodecommand(const uint8_t* data, size_t size)
     RSContext context;
     Drawing::Matrix matrix;
     Drawing::Rect clipRect;
-    Vector4f bounds = {GetData<float>(), GetData<float>(), GetData<float>(), GetData<float>()};
+    Vector4f bounds = { GetData<float>(), GetData<float>(), GetData<float>(), GetData<float>() };
     uint64_t screenId = GetData<uint64_t>();
     SurfaceId surfaceId = GetData<SurfaceId>();
     SurfaceNodeCommandHelper::Create(context, id);
@@ -133,4 +133,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::DoCreateWithConfig(data, size);
     return 0;
 }
-

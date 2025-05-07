@@ -14,8 +14,8 @@
  */
 
 #include "gtest/gtest.h"
-
 #include "parameters.h"
+
 #include "draw/surface.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "pipeline/rs_uni_render_judgement.h"

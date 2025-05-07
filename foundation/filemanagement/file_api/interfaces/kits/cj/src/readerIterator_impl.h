@@ -16,35 +16,38 @@
 #ifndef OHOS_FILE_FS_READERITERATOR_ENTITY_H
 #define OHOS_FILE_FS_READERITERATOR_ENTITY_H
 
-#include "macro.h"
-#include "ffi_remote_data.h"
-#include "rust_file.h"
-#include "uni_error.h"
-#include "securec.h"
 #include "cj_common_ffi.h"
+#include "ffi_remote_data.h"
+#include "macro.h"
 #include "readeriterator_entity.h"
+#include "rust_file.h"
+#include "securec.h"
+#include "uni_error.h"
 
 namespace OHOS {
 namespace CJSystemapi {
 class ReadIteratorImpl : public OHOS::FFI::FFIData {
 public:
-    explicit ReadIteratorImpl(std::shared_ptr<OHOS::FileManagement::ModuleFileIO::ReaderIteratorEntity> entity);
-    std::tuple<int32_t, bool, char*> Next();
+  explicit ReadIteratorImpl(
+      std::shared_ptr<OHOS::FileManagement::ModuleFileIO::ReaderIteratorEntity>
+          entity);
+  std::tuple<int32_t, bool, char *> Next();
 
-    OHOS::FFI::RuntimeType* GetRuntimeType() override { return GetClassType(); }
+  OHOS::FFI::RuntimeType *GetRuntimeType() override { return GetClassType(); }
+
 private:
-    std::shared_ptr<OHOS::FileManagement::ModuleFileIO::ReaderIteratorEntity> entity_;
+  std::shared_ptr<OHOS::FileManagement::ModuleFileIO::ReaderIteratorEntity>
+      entity_;
 
-    friend class OHOS::FFI::RuntimeType;
-    friend class OHOS::FFI::TypeBase;
-    static OHOS::FFI::RuntimeType* GetClassType()
-    {
-        static OHOS::FFI::RuntimeType runtimeType =
-            OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("ReadIteratorImpl");
-        return &runtimeType;
-    }
+  friend class OHOS::FFI::RuntimeType;
+  friend class OHOS::FFI::TypeBase;
+  static OHOS::FFI::RuntimeType *GetClassType() {
+    static OHOS::FFI::RuntimeType runtimeType =
+        OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("ReadIteratorImpl");
+    return &runtimeType;
+  }
 };
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_READERITERATOR_ENTITY_H

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "net_mgr_log_wrapper.h"
 #include "http_proxy.h"
+#include "net_mgr_log_wrapper.h"
 
 #include <cstdint>
 #include <cstdlib>

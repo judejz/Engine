@@ -802,8 +802,8 @@ void ViewAbstractModelImpl::SetSharedTransition(
     }
 }
 
-void ViewAbstractModelImpl::SetGeometryTransition(const std::string& id,
-    bool followWithoutTransition, bool doRegisterSharedTransition)
+void ViewAbstractModelImpl::SetGeometryTransition(
+    const std::string& id, bool followWithoutTransition, bool doRegisterSharedTransition)
 {
     auto boxComponent = ViewStackProcessor::GetInstance()->GetBoxComponent();
     boxComponent->SetGeometryTransitionId(id);
@@ -1621,8 +1621,7 @@ void ViewAbstractModelImpl::SetAccessibilityText(const std::string& text)
     inspector->SetAccessibilitytext(text);
 }
 
-void ViewAbstractModelImpl::SetAccessibilityTextHint(const std::string& text)
-{}
+void ViewAbstractModelImpl::SetAccessibilityTextHint(const std::string& text) {}
 
 void ViewAbstractModelImpl::SetAccessibilityVirtualNode(std::function<void()>&& buildFunc) {}
 

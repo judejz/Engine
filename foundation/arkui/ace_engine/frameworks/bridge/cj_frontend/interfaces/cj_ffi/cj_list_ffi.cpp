@@ -14,12 +14,14 @@
  */
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_list_ffi.h"
-#include "core/components/scroll/scroll_controller_base.h"
-#include "core/components/scroll/scroll_controller.h"
+
 #include "cj_lambda.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_scroll_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "core/components/scroll/scroll_controller.h"
+#include "core/components/scroll/scroll_controller_base.h"
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/pattern/list/list_model.h"
@@ -34,8 +36,7 @@ namespace {
 const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL };
 const std::vector<EdgeEffect> LIST_EDGE_EFFECT = { EdgeEffect::SPRING, EdgeEffect::FADE, EdgeEffect::NONE };
 const std::vector<DisplayMode> DISPLAY_MODE = { DisplayMode::OFF, DisplayMode::AUTO, DisplayMode::ON };
-const std::vector<ScrollState> SCROLL_STATE = { ScrollState::IDLE, ScrollState::SCROLL,
-    ScrollState::FLING };
+const std::vector<ScrollState> SCROLL_STATE = { ScrollState::IDLE, ScrollState::SCROLL, ScrollState::FLING };
 const std::vector<V2::ListItemAlign> LIST_ITEM_ALIGN = { V2::ListItemAlign::START, V2::ListItemAlign::CENTER,
     V2::ListItemAlign::END };
 const std::vector<V2::StickyStyle> STICKY_STYLE = { V2::StickyStyle::NONE, V2::StickyStyle::HEADER,
@@ -45,7 +46,7 @@ std::function<void(Dimension, ScrollState)> FormatOnScrollFunction(void (*callba
 {
     auto result = [lambda = CJLambda::Create(callback)](const Dimension& offset, const ScrollState& state) -> void {
         int32_t offseState = 0;
-        for (size_t  i = 0; i < SCROLL_STATE.size(); i++) {
+        for (size_t i = 0; i < SCROLL_STATE.size(); i++) {
             if (SCROLL_STATE[i] == state) {
                 offseState = static_cast<int32_t>(i);
             }
@@ -198,8 +199,8 @@ void FfiOHOSAceFrameworkListSetSticky(int32_t style)
 
 void FfiOHOSAceFrameworkListSetNestedScroll(int32_t scrollForward, int32_t scrollBackward)
 {
-    NestedScrollOptions localNestedScrollOptions = {.forward = NestedScrollMode(scrollForward),
-        .backward = NestedScrollMode(scrollBackward)};
+    NestedScrollOptions localNestedScrollOptions = { .forward = NestedScrollMode(scrollForward),
+        .backward = NestedScrollMode(scrollBackward) };
     ListModel::GetInstance()->SetNestedScroll(localNestedScrollOptions);
 }
 
@@ -225,16 +226,14 @@ void FfiOHOSAceFrameworkListSetItemDeleteCallback(bool (*callback)(int32_t value
 
 void FfiOHOSAceFrameworkListSetScrollIndexCallback(void (*callback)(int32_t firstIndex, int32_t lastIndex))
 {
-    auto lambda = [callback = CJLambda::Create(callback)](int32_t a, int32_t b, int32_t c) {
-        callback(a, b);
-    };
+    auto lambda = [callback = CJLambda::Create(callback)](int32_t a, int32_t b, int32_t c) { callback(a, b); };
     ListModel::GetInstance()->SetOnScrollIndex(lambda);
 }
 
 void FfiOHOSAceFrameworkListSetOnScrollFrameBegin(double (*callback)(double offset, int32_t state))
 {
-    auto lambda = [callback = CJLambda::Create(callback)](const Dimension& offset, const ScrollState& state)
-     -> ScrollFrameResult {
+    auto lambda = [callback = CJLambda::Create(callback)](
+                      const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
         auto res = callback(offset.Value(), static_cast<int32_t>(state));
         ScrollFrameResult scrollRes { .offset = Dimension { res, DimensionUnit::VP } };
         return scrollRes;

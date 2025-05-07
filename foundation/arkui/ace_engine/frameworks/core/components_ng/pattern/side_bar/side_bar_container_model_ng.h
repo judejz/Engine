@@ -75,6 +75,7 @@ public:
     static void SetDividerEndMargin(FrameNode* frameNode, const Dimension& endMargin);
     static void ResetControlButtonLeft(FrameNode* frameNode);
     static void ResetControlButtonIconInfo(FrameNode* frameNode);
+
 private:
     void MarkNeedInitRealSideBarWidth() override;
     static void MarkNeedInitRealSideBarWidth(FrameNode* frameNode);

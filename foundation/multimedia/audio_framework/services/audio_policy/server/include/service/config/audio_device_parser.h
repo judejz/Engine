@@ -16,18 +16,18 @@
 #ifndef AUDIO_DEVICE_PARSER_H
 #define AUDIO_DEVICE_PARSER_H
 
-#include <list>
-#include <unordered_map>
-#include <string>
-#include <sstream>
 #include <libxml/parser.h>
 #include <libxml/tree.h>
+#include <list>
+#include <sstream>
+#include <string>
+#include <unordered_map>
 
-#include "audio_policy_log.h"
+#include "audio_device_manager.h"
 #include "audio_info.h"
+#include "audio_policy_log.h"
 #include "iport_observer.h"
 #include "parser.h"
-#include "audio_device_manager.h"
 
 namespace OHOS {
 namespace AudioStandard {
@@ -36,10 +36,10 @@ static const std::string PUBLIC_TYPE = "public";
 static const std::string NEGATIVE_TYPE = "negative";
 
 enum DeviceNodeName {
-    UNKNOWN_NODE = -1,
-    ADAPTER,
-    DEVICES,
-    DEVICE,
+  UNKNOWN_NODE = -1,
+  ADAPTER,
+  DEVICES,
+  DEVICE,
 };
 
 static std::map<std::string, DeviceType> deviceTypeMap_ = {
@@ -54,39 +54,45 @@ static std::map<std::string, DeviceType> deviceTypeMap_ = {
 
 class AudioDeviceParser : public Parser {
 public:
-    static constexpr char DEVICE_CONFIG_FILE[] = "system/etc/audio/audio_device_privacy.xml";
+  static constexpr char DEVICE_CONFIG_FILE[] =
+      "system/etc/audio/audio_device_privacy.xml";
 
-    bool LoadConfiguration() final;
-    bool Parse() final;
-    void Destroy() final;
+  bool LoadConfiguration() final;
+  bool Parse() final;
+  void Destroy() final;
 
-    AudioDeviceParser(AudioDeviceManager *audioDeviceManager)
-    {
-        audioDeviceManager_ = audioDeviceManager;
-    }
+  AudioDeviceParser(AudioDeviceManager *audioDeviceManager) {
+    audioDeviceManager_ = audioDeviceManager;
+  }
 
-    virtual ~AudioDeviceParser()
-    {
-        AUDIO_INFO_LOG("AudioDeviceParser dtor");
-        Destroy();
-    }
+  virtual ~AudioDeviceParser() {
+    AUDIO_INFO_LOG("AudioDeviceParser dtor");
+    Destroy();
+  }
 
 private:
-    DeviceNodeName GetDeviceNodeNameAsInt(xmlNode *node);
-    bool ParseInternal(xmlNode *node);
-    void ParseDevicePrivacyInfo(xmlNode *node, std::list<DevicePrivacyInfo> &deviceLists);
-    void ParserDevicePrivacyInfoList(xmlNode *node, std::list<DevicePrivacyInfo> &deviceLists);
-    void ParseAudioDevicePrivacyType(xmlNode *node, AudioDevicePrivacyType &deviceType);
-    void ParseDeviceRole(const std::string &deviceRole, uint32_t &deviceRoleFlag);
-    void ParseDeviceCategory(const std::string &deviceCategory, uint32_t &deviceCategoryFlag);
-    void ParseDeviceUsage(const std::string &deviceUsage, uint32_t &deviceUsageFlag);
-    std::string ExtractPropertyValue(const std::string &propName, xmlNode *node);
-    AudioDevicePrivacyType GetDevicePrivacyType(const std::string &devicePrivacyType);
+  DeviceNodeName GetDeviceNodeNameAsInt(xmlNode *node);
+  bool ParseInternal(xmlNode *node);
+  void ParseDevicePrivacyInfo(xmlNode *node,
+                              std::list<DevicePrivacyInfo> &deviceLists);
+  void ParserDevicePrivacyInfoList(xmlNode *node,
+                                   std::list<DevicePrivacyInfo> &deviceLists);
+  void ParseAudioDevicePrivacyType(xmlNode *node,
+                                   AudioDevicePrivacyType &deviceType);
+  void ParseDeviceRole(const std::string &deviceRole, uint32_t &deviceRoleFlag);
+  void ParseDeviceCategory(const std::string &deviceCategory,
+                           uint32_t &deviceCategoryFlag);
+  void ParseDeviceUsage(const std::string &deviceUsage,
+                        uint32_t &deviceUsageFlag);
+  std::string ExtractPropertyValue(const std::string &propName, xmlNode *node);
+  AudioDevicePrivacyType
+  GetDevicePrivacyType(const std::string &devicePrivacyType);
 
-    xmlDoc *mDoc_ = nullptr;
-    AudioDevicePrivacyType devicePrivacyType_ = {};
-    AudioDeviceManager *audioDeviceManager_;
-    std::unordered_map<AudioDevicePrivacyType, std::list<DevicePrivacyInfo>> devicePrivacyMaps_ = {};
+  xmlDoc *mDoc_ = nullptr;
+  AudioDevicePrivacyType devicePrivacyType_ = {};
+  AudioDeviceManager *audioDeviceManager_;
+  std::unordered_map<AudioDevicePrivacyType, std::list<DevicePrivacyInfo>>
+      devicePrivacyMaps_ = {};
 };
 } // namespace AudioStandard
 } // namespace OHOS

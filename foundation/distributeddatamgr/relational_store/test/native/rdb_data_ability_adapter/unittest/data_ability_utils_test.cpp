@@ -31,24 +31,16 @@ using namespace OHOS::DataShare;
 
 class DataAbilityUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void DataAbilityUtilsTest::SetUpTestCase(void)
-{
-}
-void DataAbilityUtilsTest::TearDownTestCase(void)
-{
-}
-void DataAbilityUtilsTest::SetUp(void)
-{
-}
-void DataAbilityUtilsTest::TearDown(void)
-{
-}
+void DataAbilityUtilsTest::SetUpTestCase(void) {}
+void DataAbilityUtilsTest::TearDownTestCase(void) {}
+void DataAbilityUtilsTest::SetUp(void) {}
+void DataAbilityUtilsTest::TearDown(void) {}
 
 /* *
  * @tc.name: DataAbilityUtilsTest_001
@@ -56,50 +48,51 @@ void DataAbilityUtilsTest::TearDown(void)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(DataAbilityUtilsTest, DataAbilityUtilsTest_001, TestSize.Level1)
-{
-    ValuesBucket valuesBucket;
-    valuesBucket.PutString("name", "Tom");
-    valuesBucket.PutInt("age", 10);
-    valuesBucket.PutDouble("weight", 50.5);
-    valuesBucket.PutBlob("data", { 1, 2, 3 });
+HWTEST_F(DataAbilityUtilsTest, DataAbilityUtilsTest_001, TestSize.Level1) {
+  ValuesBucket valuesBucket;
+  valuesBucket.PutString("name", "Tom");
+  valuesBucket.PutInt("age", 10);
+  valuesBucket.PutDouble("weight", 50.5);
+  valuesBucket.PutBlob("data", {1, 2, 3});
 
-    auto dataShareValuesBucket = RdbDataAbilityUtils::ToDataShareValuesBucket(valuesBucket);
+  auto dataShareValuesBucket =
+      RdbDataAbilityUtils::ToDataShareValuesBucket(valuesBucket);
 
-    bool isEmpty = dataShareValuesBucket.IsEmpty();
-    EXPECT_EQ(isEmpty, false);
+  bool isEmpty = dataShareValuesBucket.IsEmpty();
+  EXPECT_EQ(isEmpty, false);
 
-    auto iter = dataShareValuesBucket.valuesMap.find("name");
-    if (iter != dataShareValuesBucket.valuesMap.end()) {
-        std::string strValue = std::get<std::string>(iter->second);
-        EXPECT_EQ(strValue, "Tom");
-    } else {
-        EXPECT_EQ(true, false);
-    }
+  auto iter = dataShareValuesBucket.valuesMap.find("name");
+  if (iter != dataShareValuesBucket.valuesMap.end()) {
+    std::string strValue = std::get<std::string>(iter->second);
+    EXPECT_EQ(strValue, "Tom");
+  } else {
+    EXPECT_EQ(true, false);
+  }
 
-    if (iter != dataShareValuesBucket.valuesMap.end()) {
-        iter = dataShareValuesBucket.valuesMap.find("age");
-        int64_t intValue = std::get<int64_t>(iter->second);
-        EXPECT_EQ(intValue, 10);
-    } else {
-        EXPECT_EQ(true, false);
-    }
+  if (iter != dataShareValuesBucket.valuesMap.end()) {
+    iter = dataShareValuesBucket.valuesMap.find("age");
+    int64_t intValue = std::get<int64_t>(iter->second);
+    EXPECT_EQ(intValue, 10);
+  } else {
+    EXPECT_EQ(true, false);
+  }
 
-    if (iter != dataShareValuesBucket.valuesMap.end()) {
-        iter = dataShareValuesBucket.valuesMap.find("weight");
-        double doubleValue = std::get<double>(iter->second);
-        EXPECT_EQ(doubleValue, 50.5);
-    } else {
-        EXPECT_EQ(true, false);
-    }
+  if (iter != dataShareValuesBucket.valuesMap.end()) {
+    iter = dataShareValuesBucket.valuesMap.find("weight");
+    double doubleValue = std::get<double>(iter->second);
+    EXPECT_EQ(doubleValue, 50.5);
+  } else {
+    EXPECT_EQ(true, false);
+  }
 
-    if (iter != dataShareValuesBucket.valuesMap.end()) {
-        iter = dataShareValuesBucket.valuesMap.find("data");
-        std::vector<uint8_t> uint8Vec = std::get<std::vector<uint8_t>>(iter->second);
-        EXPECT_EQ(uint8Vec[0], 1);
-    } else {
-        EXPECT_EQ(true, false);
-    }
+  if (iter != dataShareValuesBucket.valuesMap.end()) {
+    iter = dataShareValuesBucket.valuesMap.find("data");
+    std::vector<uint8_t> uint8Vec =
+        std::get<std::vector<uint8_t>>(iter->second);
+    EXPECT_EQ(uint8Vec[0], 1);
+  } else {
+    EXPECT_EQ(true, false);
+  }
 }
 
 /* *
@@ -108,19 +101,19 @@ HWTEST_F(DataAbilityUtilsTest, DataAbilityUtilsTest_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(DataAbilityUtilsTest, DataAbilityUtilsTest_002, TestSize.Level1)
-{
-    std::string order = "age";
-    auto *predicates = new DataAbilityPredicates();
-    predicates->EqualTo("name", "Tom")->OrderByDesc("id")->Limit(2);
-    predicates->SetOrder(order);
-    predicates->Distinct();
+HWTEST_F(DataAbilityUtilsTest, DataAbilityUtilsTest_002, TestSize.Level1) {
+  std::string order = "age";
+  auto *predicates = new DataAbilityPredicates();
+  predicates->EqualTo("name", "Tom")->OrderByDesc("id")->Limit(2);
+  predicates->SetOrder(order);
+  predicates->Distinct();
 
-    std::string whereClause = "name = ? ";
-    auto dataSharePredicates = RdbDataAbilityUtils::ToDataSharePredicates(*predicates);
-    std::string dataShareWhereClause = dataSharePredicates.GetWhereClause();
-    EXPECT_EQ(dataShareWhereClause, whereClause);
+  std::string whereClause = "name = ? ";
+  auto dataSharePredicates =
+      RdbDataAbilityUtils::ToDataSharePredicates(*predicates);
+  std::string dataShareWhereClause = dataSharePredicates.GetWhereClause();
+  EXPECT_EQ(dataShareWhereClause, whereClause);
 
-    std::string dataShareOrder = dataSharePredicates.GetOrder();
-    EXPECT_EQ(dataShareOrder, order);
+  std::string dataShareOrder = dataSharePredicates.GetOrder();
+  EXPECT_EQ(dataShareOrder, order);
 }

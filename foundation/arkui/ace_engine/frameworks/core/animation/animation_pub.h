@@ -82,16 +82,9 @@ enum class TransitionEffect {
     UNFOLD,
 };
 
-enum class TransitionType {
-    ALL,
-    APPEARING,
-    DISAPPEARING
-};
+enum class TransitionType { ALL, APPEARING, DISAPPEARING };
 
-enum class FinishCallbackType {
-    REMOVED = 0,
-    LOGICALLY = 1
-};
+enum class FinishCallbackType { REMOVED = 0, LOGICALLY = 1 };
 
 using ShareId = std::string;
 

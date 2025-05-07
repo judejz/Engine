@@ -15,13 +15,14 @@
 
 #include <gtest/gtest.h>
 
-#include "drawable/rs_property_drawable_utils.h"
-#include "draw/surface.h"
-#include "property/rs_properties_painter.h"
-#include "render/rs_drawing_filter.h"
 #include "skia_adapter/skia_image.h"
 #include "skia_adapter/skia_image_info.h"
 #include "skia_adapter/skia_surface.h"
+
+#include "draw/surface.h"
+#include "drawable/rs_property_drawable_utils.h"
+#include "property/rs_properties_painter.h"
+#include "render/rs_drawing_filter.h"
 
 namespace OHOS::Rosen {
 class RSPropertyDrawableUtilsTest : public testing::Test {
@@ -149,7 +150,7 @@ HWTEST_F(RSPropertyDrawableUtilsTest, DrawAndBeginForegroundFilterTest006, testi
     rsShaderFilter->type_ = RSShaderFilter::LINEAR_GRADIENT_BLUR;
     rsFilter->shaderFilters_.emplace_back(rsShaderFilter);
     rsPropertyDrawableUtils->DrawFilter(&paintFilterCanvasTest1, rsFilter, cacheManager, true, true);
-    
+
     // second: BeginForegroundFilter test
     Drawing::Canvas canvasTest2;
     RSPaintFilterCanvas paintFilterCanvasTest2(&canvasTest2);

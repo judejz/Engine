@@ -17,67 +17,66 @@
 #define OH_AUDIO_SESSION_MANAGER_H
 
 #include "audio_log.h"
-#include "native_audio_session_manager.h"
 #include "audio_session_manager.h"
+#include "native_audio_session_manager.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class OHAudioSessionCallback : public AudioSessionCallback {
 public:
-    explicit OHAudioSessionCallback(OH_AudioSession_DeactivatedCallback callback)
-        : callback_(callback)
-    {
-    }
+  explicit OHAudioSessionCallback(OH_AudioSession_DeactivatedCallback callback)
+      : callback_(callback) {}
 
-    void OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent) override;
+  void OnAudioSessionDeactive(
+      const AudioSessionDeactiveEvent &deactiveEvent) override;
 
-    OH_AudioSession_DeactivatedCallback GetCallback()
-    {
-        return callback_;
-    }
+  OH_AudioSession_DeactivatedCallback GetCallback() { return callback_; }
 
-    ~OHAudioSessionCallback()
-    {
-        AUDIO_INFO_LOG("~OHAudioSessionCallback called.");
-        if (callback_ != nullptr) {
-            callback_ = nullptr;
-        }
+  ~OHAudioSessionCallback() {
+    AUDIO_INFO_LOG("~OHAudioSessionCallback called.");
+    if (callback_ != nullptr) {
+      callback_ = nullptr;
     }
+  }
+
 private:
-    OH_AudioSession_DeactivatedCallback callback_;
+  OH_AudioSession_DeactivatedCallback callback_;
 };
 
 class OHAudioSessionManager {
 public:
-    ~OHAudioSessionManager();
+  ~OHAudioSessionManager();
 
-    static OHAudioSessionManager* GetInstance()
-    {
-        if (!ohAudioSessionManager_) {
-            ohAudioSessionManager_ = new OHAudioSessionManager();
-        }
-        return ohAudioSessionManager_;
+  static OHAudioSessionManager *GetInstance() {
+    if (!ohAudioSessionManager_) {
+      ohAudioSessionManager_ = new OHAudioSessionManager();
     }
+    return ohAudioSessionManager_;
+  }
 
-    OH_AudioCommon_Result ActivateAudioSession(const AudioSessionStrategy &strategy);
+  OH_AudioCommon_Result
+  ActivateAudioSession(const AudioSessionStrategy &strategy);
 
-    OH_AudioCommon_Result DeactivateAudioSession();
+  OH_AudioCommon_Result DeactivateAudioSession();
 
-    bool IsAudioSessionActivated();
+  bool IsAudioSessionActivated();
 
-    OH_AudioCommon_Result SetAudioSessionCallback(OH_AudioSession_DeactivatedCallback callback);
+  OH_AudioCommon_Result
+  SetAudioSessionCallback(OH_AudioSession_DeactivatedCallback callback);
 
-    OH_AudioCommon_Result UnsetAudioSessionCallback(OH_AudioSession_DeactivatedCallback callback);
+  OH_AudioCommon_Result
+  UnsetAudioSessionCallback(OH_AudioSession_DeactivatedCallback callback);
 
 private:
-    OHAudioSessionManager();
-    
-    static OHAudioSessionManager *ohAudioSessionManager_;
+  OHAudioSessionManager();
 
-    AudioSessionManager *audioSessionManager_ = AudioSessionManager::GetInstance();
+  static OHAudioSessionManager *ohAudioSessionManager_;
+
+  AudioSessionManager *audioSessionManager_ =
+      AudioSessionManager::GetInstance();
 };
 
-OHAudioSessionManager* OHAudioSessionManager::ohAudioSessionManager_ = nullptr;
+OHAudioSessionManager *OHAudioSessionManager::ohAudioSessionManager_ = nullptr;
 } // namespace AudioStandard
 } // namespace OHOS
 #endif // OH_AUDIO_SESSION_MANAGER_H

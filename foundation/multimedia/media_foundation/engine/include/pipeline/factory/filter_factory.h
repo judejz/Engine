@@ -26,58 +26,59 @@
 
 namespace OHOS {
 namespace Media {
-using InstanceGenerator = std::function<std::shared_ptr<Pipeline::Filter>(const std::string&)>;
+using InstanceGenerator =
+    std::function<std::shared_ptr<Pipeline::Filter>(const std::string &)>;
 
 class FilterFactory {
 public:
-    ~FilterFactory() = default;
+  ~FilterFactory() = default;
 
-    FilterFactory(const FilterFactory&) = delete;
+  FilterFactory(const FilterFactory &) = delete;
 
-    FilterFactory operator=(const FilterFactory&) = delete;
+  FilterFactory operator=(const FilterFactory &) = delete;
 
-    static FilterFactory& Instance();
+  static FilterFactory &Instance();
 
-    void Init();
+  void Init();
 
-    void RegisterGenerator(const std::string& name, const InstanceGenerator& generator);
+  void RegisterGenerator(const std::string &name,
+                         const InstanceGenerator &generator);
 
-    std::shared_ptr<Pipeline::Filter> CreateFilter(const std::string& filterName, const std::string& aliasName);
+  std::shared_ptr<Pipeline::Filter> CreateFilter(const std::string &filterName,
+                                                 const std::string &aliasName);
 
-    template <typename T>
-    std::shared_ptr<T> CreateFilterWithType(const std::string& filterName, const std::string& aliasName)
-    {
-        auto filter = CreateFilter(filterName, aliasName);
-        auto typedFilter = Plugin::ReinterpretPointerCast<T>(filter);
-        return typedFilter;
-    }
+  template <typename T>
+  std::shared_ptr<T> CreateFilterWithType(const std::string &filterName,
+                                          const std::string &aliasName) {
+    auto filter = CreateFilter(filterName, aliasName);
+    auto typedFilter = Plugin::ReinterpretPointerCast<T>(filter);
+    return typedFilter;
+  }
 
-    template <typename T>
-    void RegisterFilter(const std::string& name)
-    {
-        RegisterGenerator(name, [](const std::string& aliaName) { return std::make_shared<T>(aliaName); });
-    }
+  template <typename T> void RegisterFilter(const std::string &name) {
+    RegisterGenerator(name, [](const std::string &aliaName) {
+      return std::make_shared<T>(aliaName);
+    });
+  }
 
 private:
-    FilterFactory() = default;
+  FilterFactory() = default;
 
-    std::unordered_map<std::string, InstanceGenerator> generators;
+  std::unordered_map<std::string, InstanceGenerator> generators;
 };
 
-template <typename T>
-class AutoRegisterFilter {
+template <typename T> class AutoRegisterFilter {
 public:
-    explicit AutoRegisterFilter(const std::string& name)
-    {
-        FilterFactory::Instance().RegisterFilter<T>(name);
-    }
+  explicit AutoRegisterFilter(const std::string &name) {
+    FilterFactory::Instance().RegisterFilter<T>(name);
+  }
 
-    AutoRegisterFilter(const std::string& name, const InstanceGenerator& generator)
-    {
-        FilterFactory::Instance().RegisterGenerator(name, generator);
-    }
+  AutoRegisterFilter(const std::string &name,
+                     const InstanceGenerator &generator) {
+    FilterFactory::Instance().RegisterGenerator(name, generator);
+  }
 
-    ~AutoRegisterFilter() = default;
+  ~AutoRegisterFilter() = default;
 };
 } // namespace Media
 } // namespace OHOS

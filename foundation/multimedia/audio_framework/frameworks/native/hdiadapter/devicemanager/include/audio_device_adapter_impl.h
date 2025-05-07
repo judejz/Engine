@@ -28,67 +28,86 @@
 namespace OHOS {
 namespace AudioStandard {
 struct DevicePortInfo {
-    IAudioDeviceAdapterCallback *devAdpCb;
-    uint32_t portId = 0;
+  IAudioDeviceAdapterCallback *devAdpCb;
+  uint32_t portId = 0;
 };
 
 class AudioDeviceAdapterImpl : public IAudioDeviceAdapter {
 public:
-    AudioDeviceAdapterImpl(const std::string &adapterName, sptr<IAudioAdapter> audioAdapter)
-        : adapterName_(adapterName), audioAdapter_(audioAdapter) {}
-    ~AudioDeviceAdapterImpl() = default;
+  AudioDeviceAdapterImpl(const std::string &adapterName,
+                         sptr<IAudioAdapter> audioAdapter)
+      : adapterName_(adapterName), audioAdapter_(audioAdapter) {}
+  ~AudioDeviceAdapterImpl() = default;
 
-    static int32_t ParamEventCallback(AudioExtParamKey key, const char *condition, const char *value, void *reserved,
-        std::shared_ptr<AudioDeviceAdapterImpl> cookie);
-    void SetParamCallback(std::shared_ptr<AudioDeviceAdapterImpl> callback);
-    static std::shared_ptr<AudioDeviceAdapterImpl> GetParamCallback();
+  static int32_t
+  ParamEventCallback(AudioExtParamKey key, const char *condition,
+                     const char *value, void *reserved,
+                     std::shared_ptr<AudioDeviceAdapterImpl> cookie);
+  void SetParamCallback(std::shared_ptr<AudioDeviceAdapterImpl> callback);
+  static std::shared_ptr<AudioDeviceAdapterImpl> GetParamCallback();
 
-    int32_t Init() override;
-    int32_t RegExtraParamObserver() override;
-    int32_t CreateRender(const AudioDeviceDescriptor &devDesc, const AudioSampleAttributes &attr,
-        sptr<IAudioRender> &audioRender, IAudioDeviceAdapterCallback *renderCb, uint32_t &renderId) override;
-    void DestroyRender(sptr<IAudioRender> audioRender, uint32_t &renderId) override;
-    int32_t CreateCapture(const AudioDeviceDescriptor &devDesc, const AudioSampleAttributes &attr,
-        sptr<IAudioCapture> &audioCapture, IAudioDeviceAdapterCallback *captureCb, uint32_t &captureId) override;
-    void DestroyCapture(sptr<IAudioCapture> audioCapture, uint32_t &captureId) override;
-    void SetAudioParameter(const AudioParamKey key, const std::string &condition, const std::string &value) override;
-    std::string GetAudioParameter(const AudioParamKey key, const std::string &condition) override;
-    int32_t UpdateAudioRoute(const AudioRoute &route) override;
-    int32_t Release() override;
+  int32_t Init() override;
+  int32_t RegExtraParamObserver() override;
+  int32_t CreateRender(const AudioDeviceDescriptor &devDesc,
+                       const AudioSampleAttributes &attr,
+                       sptr<IAudioRender> &audioRender,
+                       IAudioDeviceAdapterCallback *renderCb,
+                       uint32_t &renderId) override;
+  void DestroyRender(sptr<IAudioRender> audioRender,
+                     uint32_t &renderId) override;
+  int32_t CreateCapture(const AudioDeviceDescriptor &devDesc,
+                        const AudioSampleAttributes &attr,
+                        sptr<IAudioCapture> &audioCapture,
+                        IAudioDeviceAdapterCallback *captureCb,
+                        uint32_t &captureId) override;
+  void DestroyCapture(sptr<IAudioCapture> audioCapture,
+                      uint32_t &captureId) override;
+  void SetAudioParameter(const AudioParamKey key, const std::string &condition,
+                         const std::string &value) override;
+  std::string GetAudioParameter(const AudioParamKey key,
+                                const std::string &condition) override;
+  int32_t UpdateAudioRoute(const AudioRoute &route) override;
+  int32_t Release() override;
 
 private:
-    static int32_t HandleStateChangeEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter, const AudioParamKey key,
-        const char *condition, const char *value);
-    static int32_t HandleRenderParamEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter,
-        const AudioParamKey audioKey, const char *condition, const char *value);
-    static int32_t HandleCaptureParamEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter,
-        const AudioParamKey audioKey, const char *condition, const char *value);
-    size_t GetRenderPortsNum();
-    size_t GetCapturePortsNum();
+  static int32_t
+  HandleStateChangeEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter,
+                         const AudioParamKey key, const char *condition,
+                         const char *value);
+  static int32_t
+  HandleRenderParamEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter,
+                         const AudioParamKey audioKey, const char *condition,
+                         const char *value);
+  static int32_t
+  HandleCaptureParamEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter,
+                          const AudioParamKey audioKey, const char *condition,
+                          const char *value);
+  size_t GetRenderPortsNum();
+  size_t GetCapturePortsNum();
 
 private:
-    static constexpr uint32_t REMOTE_OUTPUT_STREAM_ID = 29; // 13 + 2 * 8
-    static constexpr int32_t INVALID_ROUT_HANDLE = -1;
-    static constexpr int32_t EVENT_DES_SIZE = 60;
-    static constexpr int32_t ADAPTER_STATE_CONTENT_DES_SIZE = 60;
-    static constexpr int32_t PARAMS_STATE_NUM = 2;
-    static constexpr char DAUDIO_DEV_TYPE_SPK = '1';
-    static constexpr char DAUDIO_DEV_TYPE_MIC = '2';
+  static constexpr uint32_t REMOTE_OUTPUT_STREAM_ID = 29; // 13 + 2 * 8
+  static constexpr int32_t INVALID_ROUT_HANDLE = -1;
+  static constexpr int32_t EVENT_DES_SIZE = 60;
+  static constexpr int32_t ADAPTER_STATE_CONTENT_DES_SIZE = 60;
+  static constexpr int32_t PARAMS_STATE_NUM = 2;
+  static constexpr char DAUDIO_DEV_TYPE_SPK = '1';
+  static constexpr char DAUDIO_DEV_TYPE_MIC = '2';
 
-    std::string adapterName_;
-    sptr<IAudioAdapter> audioAdapter_;
-    int32_t routeHandle_ = INVALID_ROUT_HANDLE;
+  std::string adapterName_;
+  sptr<IAudioAdapter> audioAdapter_;
+  int32_t routeHandle_ = INVALID_ROUT_HANDLE;
 #ifdef FEATURE_DISTRIBUTE_AUDIO
-    std::mutex regParamCbMtx_;
-    std::atomic<bool> isParamCbReg_ = false;
+  std::mutex regParamCbMtx_;
+  std::atomic<bool> isParamCbReg_ = false;
 #endif
-    std::mutex renderPortsMtx_;
-    std::mutex capturePortsMtx_;
-    std::map<sptr<IAudioRender>, DevicePortInfo> renderPorts_;
-    std::map<sptr<IAudioCapture>, DevicePortInfo> capturePorts_;
-    sptr<IAudioCallback> callbackStub_ = nullptr;
-    static std::shared_ptr<AudioDeviceAdapterImpl> paramCallback_;
+  std::mutex renderPortsMtx_;
+  std::mutex capturePortsMtx_;
+  std::map<sptr<IAudioRender>, DevicePortInfo> renderPorts_;
+  std::map<sptr<IAudioCapture>, DevicePortInfo> capturePorts_;
+  sptr<IAudioCallback> callbackStub_ = nullptr;
+  static std::shared_ptr<AudioDeviceAdapterImpl> paramCallback_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_DEVICE_ADAPTER_IMPL_H

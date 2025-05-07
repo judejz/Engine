@@ -16,6 +16,7 @@
 #include "core/components_ng/base/frame_node.h"
 
 #include <cstdint>
+
 #include "base/geometry/ng/rect_t.h"
 #include "core/pipeline/base/element_register.h"
 
@@ -1278,7 +1279,7 @@ void FrameNode::SwapDirtyLayoutWrapperOnMainThread(const RefPtr<LayoutWrapper>& 
         builderFunc_ = nullptr;
         backgroundNode_ = columnNode;
     }
-    
+
     // update focus state
     auto focusHub = GetFocusHub();
     if (focusHub && focusHub->IsCurrentFocus()) {
@@ -1543,17 +1544,17 @@ void FrameNode::TriggerVisibleAreaChangeCallback(uint64_t timestamp, bool forceD
             ProcessVisibleAreaChangeEvent(visibleResult.innerVisibleRect, visibleResult.frameRect,
                 visibleAreaInnerRatios, visibleAreaInnerCallback, false);
         } else {
-            ProcessVisibleAreaChangeEvent(visibleResult.visibleRect, visibleResult.frameRect,
-                visibleAreaInnerRatios, visibleAreaInnerCallback, false);
+            ProcessVisibleAreaChangeEvent(visibleResult.visibleRect, visibleResult.frameRect, visibleAreaInnerRatios,
+                visibleAreaInnerCallback, false);
         }
         if (hasUserCallback) {
-            ProcessVisibleAreaChangeEvent(visibleResult.visibleRect, visibleResult.frameRect,
-                visibleAreaUserRatios, visibleAreaUserCallback, true);
+            ProcessVisibleAreaChangeEvent(visibleResult.visibleRect, visibleResult.frameRect, visibleAreaUserRatios,
+                visibleAreaUserCallback, true);
         }
     } else {
         auto visibleResult = GetCacheVisibleRect(timestamp);
-        ProcessVisibleAreaChangeEvent(visibleResult.visibleRect, visibleResult.frameRect,
-            visibleAreaUserRatios, visibleAreaUserCallback, true);
+        ProcessVisibleAreaChangeEvent(
+            visibleResult.visibleRect, visibleResult.frameRect, visibleAreaUserRatios, visibleAreaUserCallback, true);
     }
 }
 
@@ -1572,8 +1573,8 @@ void FrameNode::ProcessVisibleAreaChangeEvent(const RectF& visibleRect, const Re
     } else {
         if (!NearEqual(currentVisibleRatio, lastInnerVisibleRatio_)) {
             auto lastVisibleCallbackRatio = lastInnerVisibleCallbackRatio_;
-            ProcessAllVisibleCallback(visibleAreaRatios, visibleAreaCallback, currentVisibleRatio,
-                lastVisibleCallbackRatio, false, true);
+            ProcessAllVisibleCallback(
+                visibleAreaRatios, visibleAreaCallback, currentVisibleRatio, lastVisibleCallbackRatio, false, true);
             lastInnerVisibleRatio_ = currentVisibleRatio;
         }
     }
@@ -1588,13 +1589,14 @@ double FrameNode::CalculateCurrentVisibleRatio(const RectF& visibleRect, const R
 }
 
 void FrameNode::ProcessAllVisibleCallback(const std::vector<double>& visibleAreaUserRatios,
-    VisibleCallbackInfo& visibleAreaUserCallback, double currentVisibleRatio, double lastVisibleRatio,
-    bool isThrottled, bool isInner)
+    VisibleCallbackInfo& visibleAreaUserCallback, double currentVisibleRatio, double lastVisibleRatio, bool isThrottled,
+    bool isInner)
 {
     bool isHandled = false;
     bool isVisible = false;
-    double* lastVisibleCallbackRatio = isThrottled ? &lastThrottledVisibleCbRatio_ :
-        (isInner ? &lastInnerVisibleCallbackRatio_ : &lastVisibleCallbackRatio_);
+    double* lastVisibleCallbackRatio = isThrottled
+                                           ? &lastThrottledVisibleCbRatio_
+                                           : (isInner ? &lastInnerVisibleCallbackRatio_ : &lastVisibleCallbackRatio_);
 
     for (const auto& callbackRatio : visibleAreaUserRatios) {
         if (GreatNotEqual(currentVisibleRatio, callbackRatio) && LessOrEqual(lastVisibleRatio, callbackRatio)) {
@@ -1639,7 +1641,7 @@ void FrameNode::ThrottledVisibleTask()
     GetVisibleRect(visibleRect, frameRect);
     double ratio = IsFrameDisappear() ? VISIBLE_RATIO_MIN
                                       : std::clamp(CalculateCurrentVisibleRatio(visibleRect, frameRect),
-                                          VISIBLE_RATIO_MIN, VISIBLE_RATIO_MAX);
+                                            VISIBLE_RATIO_MIN, VISIBLE_RATIO_MAX);
     if (NearEqual(ratio, lastThrottledVisibleRatio_)) {
         throttledCallbackOnTheWay_ = false;
         return;
@@ -2350,8 +2352,7 @@ bool FrameNode::IsOutOfTouchTestRegion(const PointF& parentRevertPoint, const To
     MapPointTo(revertPoint, GetOrRefreshRevertMatrixFromCache());
     auto subRevertPoint = revertPoint - paintRect.GetOffset();
     auto clip = renderContext_->GetClipEdge().value_or(false);
-    if (!InResponseRegionList(revertPoint, responseRegionList) || !GetTouchable() ||
-        IsPaintRectWithTransformValid()) {
+    if (!InResponseRegionList(revertPoint, responseRegionList) || !GetTouchable() || IsPaintRectWithTransformValid()) {
         if (clip) {
             return true;
         }
@@ -3666,7 +3667,7 @@ bool FrameNode::SelfExpansive()
 
 bool FrameNode::SelfExpansiveToKeyboard()
 {
-    auto && opts = GetLayoutProperty()->GetSafeAreaExpandOpts();
+    auto&& opts = GetLayoutProperty()->GetSafeAreaExpandOpts();
     return opts && opts->ExpansiveToKeyboard();
 }
 
@@ -4589,8 +4590,9 @@ void FrameNode::GetVisibleRectWithClip(RectF& visibleRect, RectF& visibleInnerRe
         if (isCalculateInnerVisibleRectClip_) {
             visibleInnerRect = ApplyFrameNodeTranformToRect(visibleInnerRect, parentUi);
             auto parentContext = parentUi->GetRenderContext();
-            if (!visibleInnerRect.IsEmpty() && ((parentContext && parentContext->GetClipEdge().value_or(false)) ||
-                parentUi->IsWindowBoundary() || parentUi->GetTag() == V2::ROOT_ETS_TAG)) {
+            if (!visibleInnerRect.IsEmpty() &&
+                ((parentContext && parentContext->GetClipEdge().value_or(false)) || parentUi->IsWindowBoundary() ||
+                    parentUi->GetTag() == V2::ROOT_ETS_TAG)) {
                 visibleInnerRect = visibleInnerRect.Constrain(parentRect);
             }
         }
@@ -4615,8 +4617,8 @@ CacheVisibleRectResult FrameNode::GetCacheVisibleRect(uint64_t timestamp)
     auto scale = GetTransformScale();
 
     if (!parentUi || IsWindowBoundary()) {
-        cachedVisibleRectResult_ = {timestamp,
-            {rectToParent.GetOffset(), rectToParent, rectToParent, scale, rectToParent, rectToParent}};
+        cachedVisibleRectResult_ = { timestamp,
+            { rectToParent.GetOffset(), rectToParent, rectToParent, scale, rectToParent, rectToParent } };
         return cachedVisibleRectResult_.second;
     }
 
@@ -4654,10 +4656,10 @@ CacheVisibleRectResult FrameNode::CalculateCacheVisibleRect(CacheVisibleRectResu
     }
     innerVisibleRect = rect.Constrain(innerBoundaryRect);
 
-    scale = {scale.x * parentCacheVisibleRect.cumulativeScale.x, scale.y * parentCacheVisibleRect.cumulativeScale.y};
+    scale = { scale.x * parentCacheVisibleRect.cumulativeScale.x, scale.y * parentCacheVisibleRect.cumulativeScale.y };
     cachedVisibleRectResult_ = { timestamp,
         { windowOffset, visibleRect, innerVisibleRect, scale, rect, innerBoundaryRect } };
-    return {windowOffset, visibleRect, innerVisibleRect, scale, rect, innerBoundaryRect};
+    return { windowOffset, visibleRect, innerVisibleRect, scale, rect, innerBoundaryRect };
 }
 
 bool FrameNode::IsContextTransparent()

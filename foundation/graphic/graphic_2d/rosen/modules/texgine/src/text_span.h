@@ -19,12 +19,12 @@
 #include <any>
 
 #include "char_groups.h"
+#include "symbol_animation_config.h"
+#include "texgine/typography.h"
+#include "texgine/typography_style.h"
 #include "texgine_canvas.h"
 #include "texgine_font_metrics.h"
 #include "texgine_text_blob.h"
-#include "texgine/typography.h"
-#include "texgine/typography_style.h"
-#include "symbol_animation_config.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -32,16 +32,16 @@ namespace TextEngine {
 class TextSpan : public std::enable_shared_from_this<TextSpan> {
 public:
     static std::shared_ptr<TextSpan> MakeEmpty();
-    static std::shared_ptr<TextSpan> MakeFromText(std::string const &text);
-    static std::shared_ptr<TextSpan> MakeFromText(std::u16string const &text);
-    static std::shared_ptr<TextSpan> MakeFromText(std::u32string const &text);
-    static std::shared_ptr<TextSpan> MakeFromText(std::vector<uint16_t> const &text);
-    static std::shared_ptr<TextSpan> MakeFromText(std::vector<uint32_t> const &text);
-    static std::shared_ptr<TextSpan> MakeFromCharGroups(const CharGroups &cgs);
+    static std::shared_ptr<TextSpan> MakeFromText(std::string const& text);
+    static std::shared_ptr<TextSpan> MakeFromText(std::u16string const& text);
+    static std::shared_ptr<TextSpan> MakeFromText(std::u32string const& text);
+    static std::shared_ptr<TextSpan> MakeFromText(std::vector<uint16_t> const& text);
+    static std::shared_ptr<TextSpan> MakeFromText(std::vector<uint32_t> const& text);
+    static std::shared_ptr<TextSpan> MakeFromCharGroups(const CharGroups& cgs);
 
     TextSpan() = default;
     virtual ~TextSpan() = default;
-    void AddUTF16Text(std::vector<uint16_t> const &text);
+    void AddUTF16Text(std::vector<uint16_t> const& text);
 
     double GetWidth() const;
     double GetHeight() const;
@@ -49,14 +49,14 @@ public:
     double GetPreBreak() const;
     bool IsRTL() const;
 
-    void PaintDecoration(TexgineCanvas &canvas, double offsetX, double offsetY, const TextStyle &xs);
-    void PaintDecorationStyle(TexgineCanvas &canvas, double left, double right, double y, const TextStyle &xs);
-    void Paint(TexgineCanvas &canvas, double offsetX, double offsetY, const TextStyle &xs, const RoundRectType &rType);
-    void PaintShadow(TexgineCanvas &canvas, double offsetX, double offsetY, const std::vector<TextShadow> &shadows);
+    void PaintDecoration(TexgineCanvas& canvas, double offsetX, double offsetY, const TextStyle& xs);
+    void PaintDecorationStyle(TexgineCanvas& canvas, double left, double right, double y, const TextStyle& xs);
+    void Paint(TexgineCanvas& canvas, double offsetX, double offsetY, const TextStyle& xs, const RoundRectType& rType);
+    void PaintShadow(TexgineCanvas& canvas, double offsetX, double offsetY, const std::vector<TextShadow>& shadows);
 
-    std::shared_ptr<TextSpan> CloneWithCharGroups(CharGroups const &cgs);
+    std::shared_ptr<TextSpan> CloneWithCharGroups(CharGroups const& cgs);
 
-    void operator+=(TextSpan const &textSpan)
+    void operator+=(TextSpan const& textSpan)
     {
         u16vect_.insert(u16vect_.end(), textSpan.u16vect_.begin(), textSpan.u16vect_.end());
     }
@@ -79,9 +79,8 @@ public:
 
     uint64_t symbolId_ = 0; // 0: text_span, > 0: symbol
 
-    void SetAnimation(
-        const std::function<bool(
-            const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
+    void SetAnimation(const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
+            animationFunc)
     {
         if (animationFunc) {
             animationFunc_ = animationFunc;
@@ -92,10 +91,10 @@ public:
     {
         symbolId_ = symbolId;
     }
-private:
 
-    std::function<bool(
-        const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ = nullptr;
+private:
+    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
+        nullptr;
 
     friend class TextBreaker;
     friend class BidiProcesser;
@@ -106,7 +105,7 @@ private:
     friend class VariantSpan;
     friend class TextShaper;
     friend class TextReverser;
-    friend void ReportMemoryUsage(std::string const &member, TextSpan const &that, bool needThis);
+    friend void ReportMemoryUsage(std::string const& member, TextSpan const& that, bool needThis);
 };
 } // namespace TextEngine
 } // namespace Rosen

@@ -16,45 +16,51 @@
 #ifndef AUDIO_STREAM_UNIT_TEST_H
 #define AUDIO_STREAM_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "audio_info.h"
 #include "audio_routing_manager.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace AudioStandard {
-class AudioManagerMicStateChangeCallbackTest : public AudioManagerMicStateChangeCallback {
+class AudioManagerMicStateChangeCallbackTest
+    : public AudioManagerMicStateChangeCallback {
 public:
-    virtual ~AudioManagerMicStateChangeCallbackTest() = default;
-    /**
-     * Called when the microphone state changes
-     *
-     * @param micStateChangeEvent Microphone Status Information.
-     */
-    virtual void OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent) {};
+  virtual ~AudioManagerMicStateChangeCallbackTest() = default;
+  /**
+   * Called when the microphone state changes
+   *
+   * @param micStateChangeEvent Microphone Status Information.
+   */
+  virtual void
+  OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent){};
 };
 
-class AudioPreferredOutputDeviceChangeCallbackTest : public AudioPreferredOutputDeviceChangeCallback {
+class AudioPreferredOutputDeviceChangeCallbackTest
+    : public AudioPreferredOutputDeviceChangeCallback {
 public:
-    virtual ~AudioPreferredOutputDeviceChangeCallbackTest() = default;
-    virtual void OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) {};
+  virtual ~AudioPreferredOutputDeviceChangeCallbackTest() = default;
+  virtual void OnPreferredOutputDeviceUpdated(
+      const std::vector<sptr<AudioDeviceDescriptor>> &desc){};
 };
 
-class AudioPreferredInputDeviceChangeCallbackTest : public AudioPreferredInputDeviceChangeCallback {
+class AudioPreferredInputDeviceChangeCallbackTest
+    : public AudioPreferredInputDeviceChangeCallback {
 public:
-    virtual ~AudioPreferredInputDeviceChangeCallbackTest() = default;
-    virtual void OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) {};
+  virtual ~AudioPreferredInputDeviceChangeCallbackTest() = default;
+  virtual void OnPreferredInputDeviceUpdated(
+      const std::vector<sptr<AudioDeviceDescriptor>> &desc){};
 };
 
 class AudioRoutingManagerUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 };
 } // namespace AudioStandard
 } // namespace OHOS

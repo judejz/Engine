@@ -81,7 +81,7 @@ public:
         const JSCallbackInfo& info, const JSRef<JSObject>& menuOptions, NG::SelectMenuParam& menuParam);
     static void JsClip(const JSCallbackInfo& info);
     static void SetForegroundColor(const JSCallbackInfo& info);
-    static void SetFontFeature(const JSCallbackInfo &info);
+    static void SetFontFeature(const JSCallbackInfo& info);
     static void EditMenuOptions(const JSCallbackInfo& info);
     static void JsResponseRegion(const JSCallbackInfo& info);
     static void SetHalfLeading(const JSCallbackInfo& info);
@@ -120,6 +120,7 @@ public:
 
     void SetStyledString(const JSCallbackInfo& info);
     void GetLayoutManager(const JSCallbackInfo& args);
+
 private:
     WeakPtr<TextControllerBase> controllerWeak_;
     ACE_DISALLOW_COPY_AND_MOVE(JSTextController);

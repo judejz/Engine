@@ -14,31 +14,22 @@
  */
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_span_ffi.h"
+
+#include "cj_lambda.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
 #include "core/components_ng/pattern/text/span_model.h"
-#include "cj_lambda.h"
 
 using namespace OHOS::Ace::Framework;
 using namespace OHOS::Ace;
 
 namespace {
-const std::vector<FontStyle> FONT_STYLES = {
-    FontStyle::NORMAL,
-    FontStyle::ITALIC
-};
-const std::vector<TextCase> TEXT_CASES = {
-    TextCase::NORMAL,
-    TextCase::LOWERCASE,
-    TextCase::UPPERCASE
-};
-const std::vector<TextDecoration> TEXT_DECRATIONS = {
-    TextDecoration::NONE,
-    TextDecoration::UNDERLINE,
-    TextDecoration::OVERLINE,
-    TextDecoration::LINE_THROUGH
-};
+const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
+const std::vector<TextCase> TEXT_CASES = { TextCase::NORMAL, TextCase::LOWERCASE, TextCase::UPPERCASE };
+const std::vector<TextDecoration> TEXT_DECRATIONS = { TextDecoration::NONE, TextDecoration::UNDERLINE,
+    TextDecoration::OVERLINE, TextDecoration::LINE_THROUGH };
 } // namespace
 
 extern "C" {

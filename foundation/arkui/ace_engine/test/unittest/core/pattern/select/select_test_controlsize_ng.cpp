@@ -45,10 +45,10 @@
 #include "core/components_ng/pattern/select/select_pattern.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "core/components_v2/inspector/inspector_constants.h"
 #include "core/components_ng/syntax/lazy_for_each_model.h"
 #include "core/components_ng/syntax/lazy_for_each_node.h"
 #include "core/components_ng/syntax/lazy_layout_wrapper_builder.h"
+#include "core/components_v2/inspector/inspector_constants.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -97,8 +97,8 @@ public:
     RefPtr<SelectPattern> selectPattern_;
 
 protected:
-    static RefPtr<FrameNode> SelectPropertyConfig(SelectModelNG instance, const std::vector<SelectParam>& value,
-        const TestProperty& test);
+    static RefPtr<FrameNode> SelectPropertyConfig(
+        SelectModelNG instance, const std::vector<SelectParam>& value, const TestProperty& test);
 };
 
 void SelectControlSizeNg::SetUpTestCase()
@@ -131,8 +131,8 @@ void SelectControlSizeNg::TearDown()
     selectPattern_ = nullptr;
 }
 
-RefPtr<FrameNode> SelectControlSizeNg::SelectPropertyConfig(SelectModelNG instance,
-    const std::vector<SelectParam>& value, const TestProperty& test)
+RefPtr<FrameNode> SelectControlSizeNg::SelectPropertyConfig(
+    SelectModelNG instance, const std::vector<SelectParam>& value, const TestProperty& test)
 {
     if (test.FontSize.has_value()) {
         instance.SetFontSize(test.FontSize.value());

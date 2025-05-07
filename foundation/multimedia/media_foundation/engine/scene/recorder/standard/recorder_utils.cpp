@@ -14,8 +14,8 @@
  */
 
 #include "recorder_utils.h"
-#include "media_errors.h"
 #include "foundation/log.h"
+#include "media_errors.h"
 #include "plugin/common/plugin_audio_tags.h"
 #include "plugin/common/plugin_video_tags.h"
 
@@ -36,169 +36,175 @@ const std::pair<ErrorCode, int32_t> g_errorCodePair[] = {
     {ErrorCode::ERROR_NO_MEMORY, MSERR_EXT_NO_MEMORY},
     {ErrorCode::ERROR_INVALID_STATE, MSERR_INVALID_STATE},
 };
-}  // namespace
+} // namespace
 namespace Record {
-int TransErrorCode(ErrorCode errorCode)
-{
-    for (const auto& errPair : g_errorCodePair) {
-        if (errPair.first == errorCode) {
-            return errPair.second;
-        }
+int TransErrorCode(ErrorCode errorCode) {
+  for (const auto &errPair : g_errorCodePair) {
+    if (errPair.first == errorCode) {
+      return errPair.second;
     }
-    return MSERR_UNKNOWN;
+  }
+  return MSERR_UNKNOWN;
 }
-Plugin::SrcInputType TransAudioInputType(OHOS::Media::AudioSourceType sourceType)
-{
-    const static std::pair<OHOS::Media::AudioSourceType, Plugin::SrcInputType> mapArray[] = {
-        {OHOS::Media::AudioSourceType::AUDIO_MIC, Plugin::SrcInputType::AUD_MIC},
-        {OHOS::Media::AudioSourceType::AUDIO_SOURCE_DEFAULT, Plugin::SrcInputType::AUD_MIC},
-    };
-    for (const auto& item : mapArray) {
-        if (item.first == sourceType) {
-            return item.second;
-        }
+Plugin::SrcInputType
+TransAudioInputType(OHOS::Media::AudioSourceType sourceType) {
+  const static std::pair<OHOS::Media::AudioSourceType, Plugin::SrcInputType>
+      mapArray[] = {
+          {OHOS::Media::AudioSourceType::AUDIO_MIC,
+           Plugin::SrcInputType::AUD_MIC},
+          {OHOS::Media::AudioSourceType::AUDIO_SOURCE_DEFAULT,
+           Plugin::SrcInputType::AUD_MIC},
+      };
+  for (const auto &item : mapArray) {
+    if (item.first == sourceType) {
+      return item.second;
     }
-    return Plugin::SrcInputType::UNKNOWN;
+  }
+  return Plugin::SrcInputType::UNKNOWN;
 }
-Plugin::SrcInputType TransVideoInputType(OHOS::Media::VideoSourceType sourceType)
-{
-    const static std::pair<OHOS::Media::VideoSourceType, Plugin::SrcInputType> mapArray[] = {
-        {OHOS::Media::VideoSourceType::VIDEO_SOURCE_SURFACE_YUV, Plugin::SrcInputType::VID_SURFACE_YUV},
-        {OHOS::Media::VideoSourceType::VIDEO_SOURCE_SURFACE_ES, Plugin::SrcInputType::VID_SURFACE_ES},
-    };
-    for (const auto& item : mapArray) {
-        if (item.first == sourceType) {
-            return item.second;
-        }
+Plugin::SrcInputType
+TransVideoInputType(OHOS::Media::VideoSourceType sourceType) {
+  const static std::pair<OHOS::Media::VideoSourceType, Plugin::SrcInputType>
+      mapArray[] = {
+          {OHOS::Media::VideoSourceType::VIDEO_SOURCE_SURFACE_YUV,
+           Plugin::SrcInputType::VID_SURFACE_YUV},
+          {OHOS::Media::VideoSourceType::VIDEO_SOURCE_SURFACE_ES,
+           Plugin::SrcInputType::VID_SURFACE_ES},
+      };
+  for (const auto &item : mapArray) {
+    if (item.first == sourceType) {
+      return item.second;
     }
-    return Plugin::SrcInputType::UNKNOWN;
+  }
+  return Plugin::SrcInputType::UNKNOWN;
 }
-bool TransAudioEncoderFmt(OHOS::Media::AudioCodecFormat aFormat, Plugin::Meta& encoderMeta)
-{
-    switch (aFormat) {
-        case OHOS::Media::AudioCodecFormat::AUDIO_DEFAULT:
-        case OHOS::Media::AudioCodecFormat::AAC_LC:
-            FALSE_LOG(encoderMeta.Set<Plugin::Tag::MIME>(MEDIA_MIME_AUDIO_AAC));
-            FALSE_LOG(encoderMeta.Set<Plugin::Tag::AUDIO_AAC_PROFILE>(Plugin::AudioAacProfile::LC));
-            return true;
-        default:
-            break;
-    }
-    return false;
+bool TransAudioEncoderFmt(OHOS::Media::AudioCodecFormat aFormat,
+                          Plugin::Meta &encoderMeta) {
+  switch (aFormat) {
+  case OHOS::Media::AudioCodecFormat::AUDIO_DEFAULT:
+  case OHOS::Media::AudioCodecFormat::AAC_LC:
+    FALSE_LOG(encoderMeta.Set<Plugin::Tag::MIME>(MEDIA_MIME_AUDIO_AAC));
+    FALSE_LOG(encoderMeta.Set<Plugin::Tag::AUDIO_AAC_PROFILE>(
+        Plugin::AudioAacProfile::LC));
+    return true;
+  default:
+    break;
+  }
+  return false;
 }
 
-bool TransVideoEncoderFmt(OHOS::Media::VideoCodecFormat vFormat, Plugin::Meta& encoderMeta)
-{
-    bool ret = true;
-    switch (vFormat) {
-        case OHOS::Media::VideoCodecFormat::H264:
-            FALSE_LOG(encoderMeta.Set<Plugin::Tag::MIME>(MEDIA_MIME_VIDEO_H264));
-            FALSE_LOG(encoderMeta.Set<Plugin::Tag::VIDEO_H264_PROFILE>(Plugin::VideoH264Profile::BASELINE));
-            FALSE_LOG(encoderMeta.Set<Plugin::Tag::VIDEO_H264_LEVEL>(32)); // 32: LEVEL 3.2
-            break;
-        case OHOS::Media::VideoCodecFormat::MPEG4:
-            FALSE_LOG(encoderMeta.Set<Plugin::Tag::MIME>(MEDIA_MIME_VIDEO_MPEG4));
-            break;
-        default:
-            ret = false;
-            break;
-    }
-    return ret;
+bool TransVideoEncoderFmt(OHOS::Media::VideoCodecFormat vFormat,
+                          Plugin::Meta &encoderMeta) {
+  bool ret = true;
+  switch (vFormat) {
+  case OHOS::Media::VideoCodecFormat::H264:
+    FALSE_LOG(encoderMeta.Set<Plugin::Tag::MIME>(MEDIA_MIME_VIDEO_H264));
+    FALSE_LOG(encoderMeta.Set<Plugin::Tag::VIDEO_H264_PROFILE>(
+        Plugin::VideoH264Profile::BASELINE));
+    FALSE_LOG(
+        encoderMeta.Set<Plugin::Tag::VIDEO_H264_LEVEL>(32)); // 32: LEVEL 3.2
+    break;
+  case OHOS::Media::VideoCodecFormat::MPEG4:
+    FALSE_LOG(encoderMeta.Set<Plugin::Tag::MIME>(MEDIA_MIME_VIDEO_MPEG4));
+    break;
+  default:
+    ret = false;
+    break;
+  }
+  return ret;
 }
 
 namespace {
-#define CAST_TO_ASSIGN(type, param, any) \
-(any) = static_cast<const type&>(param)
-bool CastAudRecorderParam(const RecorderParam& param, Plugin::ValueType& val)
-{
-    auto ret = true;
-    switch (param.type) {
-        case RecorderPublicParamType::AUD_SAMPLERATE:
-            CAST_TO_ASSIGN(AudSampleRate, param, val);
-            break;
-        case RecorderPublicParamType::AUD_CHANNEL:
-            CAST_TO_ASSIGN(AudChannel, param, val);
-            break;
-        case RecorderPublicParamType::AUD_BITRATE:
-            CAST_TO_ASSIGN(AudBitRate, param, val);
-            break;
-        case RecorderPublicParamType::AUD_ENC_FMT:
-            CAST_TO_ASSIGN(AudEnc, param, val);
-            break;
-        default:
-            ret = false;
-            break;
-    }
-    return ret;
+#define CAST_TO_ASSIGN(type, param, any)                                       \
+  (any) = static_cast<const type &>(param)
+bool CastAudRecorderParam(const RecorderParam &param, Plugin::ValueType &val) {
+  auto ret = true;
+  switch (param.type) {
+  case RecorderPublicParamType::AUD_SAMPLERATE:
+    CAST_TO_ASSIGN(AudSampleRate, param, val);
+    break;
+  case RecorderPublicParamType::AUD_CHANNEL:
+    CAST_TO_ASSIGN(AudChannel, param, val);
+    break;
+  case RecorderPublicParamType::AUD_BITRATE:
+    CAST_TO_ASSIGN(AudBitRate, param, val);
+    break;
+  case RecorderPublicParamType::AUD_ENC_FMT:
+    CAST_TO_ASSIGN(AudEnc, param, val);
+    break;
+  default:
+    ret = false;
+    break;
+  }
+  return ret;
 }
-bool CastVidRecorderParam(const RecorderParam& param, Plugin::ValueType& val)
-{
-    auto ret = true;
-    switch (param.type) {
-        case RecorderPublicParamType::VID_CAPTURERATE:
-            CAST_TO_ASSIGN(CaptureRate, param, val);
-            break;
-        case RecorderPublicParamType::VID_RECTANGLE:
-            CAST_TO_ASSIGN(VidRectangle, param, val);
-            break;
-        case RecorderPublicParamType::VID_BITRATE:
-            CAST_TO_ASSIGN(VidBitRate, param, val);
-            break;
-        case RecorderPublicParamType::VID_FRAMERATE:
-            CAST_TO_ASSIGN(VidFrameRate, param, val);
-            break;
-        case RecorderPublicParamType::VID_ENC_FMT:
-            CAST_TO_ASSIGN(VidEnc, param, val);
-            break;
-        default:
-            ret = false;
-            break;
-    }
-    return ret;
+bool CastVidRecorderParam(const RecorderParam &param, Plugin::ValueType &val) {
+  auto ret = true;
+  switch (param.type) {
+  case RecorderPublicParamType::VID_CAPTURERATE:
+    CAST_TO_ASSIGN(CaptureRate, param, val);
+    break;
+  case RecorderPublicParamType::VID_RECTANGLE:
+    CAST_TO_ASSIGN(VidRectangle, param, val);
+    break;
+  case RecorderPublicParamType::VID_BITRATE:
+    CAST_TO_ASSIGN(VidBitRate, param, val);
+    break;
+  case RecorderPublicParamType::VID_FRAMERATE:
+    CAST_TO_ASSIGN(VidFrameRate, param, val);
+    break;
+  case RecorderPublicParamType::VID_ENC_FMT:
+    CAST_TO_ASSIGN(VidEnc, param, val);
+    break;
+  default:
+    ret = false;
+    break;
+  }
+  return ret;
 }
 
-bool CastDummyRecorderParam(const RecorderParam& param, Plugin::ValueType& val)
-{
-    auto ret  = true;
-    switch (param.type) {
-        case RecorderPublicParamType::OUT_PATH:
-            CAST_TO_ASSIGN(OutFilePath, param, val);
-            break;
-        case RecorderPublicParamType::OUT_FD:
-            CAST_TO_ASSIGN(OutFd, param, val);
-            break;
-        case RecorderPublicParamType::VID_ORIENTATION_HINT:
-            CAST_TO_ASSIGN(RotationAngle, param, val);
-            break;
-        case RecorderPublicParamType::GEO_LOCATION:
-            CAST_TO_ASSIGN(GeoLocation, param, val);
-            break;
-        case RecorderPublicParamType::MAX_DURATION:
-            CAST_TO_ASSIGN(MaxDuration, param, val);
-            break;
-        case RecorderPublicParamType::MAX_SIZE:
-            CAST_TO_ASSIGN(MaxFileSize, param, val);
-            break;
-        default:
-            ret = false;
-            break;
-    }
-    return ret;
+bool CastDummyRecorderParam(const RecorderParam &param,
+                            Plugin::ValueType &val) {
+  auto ret = true;
+  switch (param.type) {
+  case RecorderPublicParamType::OUT_PATH:
+    CAST_TO_ASSIGN(OutFilePath, param, val);
+    break;
+  case RecorderPublicParamType::OUT_FD:
+    CAST_TO_ASSIGN(OutFd, param, val);
+    break;
+  case RecorderPublicParamType::VID_ORIENTATION_HINT:
+    CAST_TO_ASSIGN(RotationAngle, param, val);
+    break;
+  case RecorderPublicParamType::GEO_LOCATION:
+    CAST_TO_ASSIGN(GeoLocation, param, val);
+    break;
+  case RecorderPublicParamType::MAX_DURATION:
+    CAST_TO_ASSIGN(MaxDuration, param, val);
+    break;
+  case RecorderPublicParamType::MAX_SIZE:
+    CAST_TO_ASSIGN(MaxFileSize, param, val);
+    break;
+  default:
+    ret = false;
+    break;
+  }
+  return ret;
 }
 #undef CAST_TO_ASSIGN
+} // namespace
+bool CastRecorderParam(int32_t sourceId, const RecorderParam &param,
+                       HstRecParam &out) {
+  out.srcId = sourceId;
+  out.stdParamType = static_cast<RecorderPublicParamType>(param.type);
+  if (param.IsAudioParam()) {
+    return CastAudRecorderParam(param, out.val);
+  } else if (param.IsVideoParam()) {
+    return CastVidRecorderParam(param, out.val);
+  } else {
+    return CastDummyRecorderParam(param, out.val);
+  }
 }
-bool CastRecorderParam(int32_t sourceId, const RecorderParam& param, HstRecParam& out)
-{
-    out.srcId = sourceId;
-    out.stdParamType = static_cast<RecorderPublicParamType>(param.type);
-    if (param.IsAudioParam()) {
-        return CastAudRecorderParam(param, out.val);
-    } else if (param.IsVideoParam()) {
-        return CastVidRecorderParam(param, out.val);
-    } else {
-        return CastDummyRecorderParam(param, out.val);
-    }
-}
-}  // namespace Record
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Record
+} // namespace Media
+} // namespace OHOS

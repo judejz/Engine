@@ -21,11 +21,14 @@ namespace DistributedDB {
 const std::string KvDBProperties::FILE_NAME = "fileName";
 const std::string KvDBProperties::MEMORY_MODE = "memoryMode";
 const std::string KvDBProperties::ENCRYPTED_MODE = "isEncryptedDb";
-const std::string KvDBProperties::FIRST_OPEN_IS_READ_ONLY = "firstOpenIsReadOnly";
-const std::string KvDBProperties::CREATE_DIR_BY_STORE_ID_ONLY = "createDirByStoreIdOnly";
+const std::string KvDBProperties::FIRST_OPEN_IS_READ_ONLY =
+    "firstOpenIsReadOnly";
+const std::string KvDBProperties::CREATE_DIR_BY_STORE_ID_ONLY =
+    "createDirByStoreIdOnly";
 const std::string KvDBProperties::SECURITY_LABEL = "securityLabel";
 const std::string KvDBProperties::SECURITY_FLAG = "securityFlag";
-const std::string KvDBProperties::CONFLICT_RESOLVE_POLICY = "conflictResolvePolicy";
+const std::string KvDBProperties::CONFLICT_RESOLVE_POLICY =
+    "conflictResolvePolicy";
 const std::string KvDBProperties::CHECK_INTEGRITY = "checkIntegrity";
 const std::string KvDBProperties::RM_CORRUPTED_DB = "rmCorruptedDb";
 const std::string KvDBProperties::COMPRESS_ON_SYNC = "needCompressOnSync";
@@ -38,60 +41,48 @@ const std::string KvDBProperties::PAGE_SIZE = "pageSize";
 const std::string KvDBProperties::INDEX_TYPE = "indexType";
 const std::string KvDBProperties::CACHE_SIZE = "cacheSize";
 
-KvDBProperties::KvDBProperties()
-    : cipherType_(CipherType::AES_256_GCM)
-{}
+KvDBProperties::KvDBProperties() : cipherType_(CipherType::AES_256_GCM) {}
 
 KvDBProperties::~KvDBProperties() {}
 
-std::string KvDBProperties::GetStoreSubDirectory(int type)
-{
-    switch (type) {
-        case LOCAL_TYPE_SQLITE:
-            return DBConstant::LOCAL_SUB_DIR;
-        case MULTI_VER_TYPE_SQLITE:
-            return DBConstant::MULTI_SUB_DIR;
-        case SINGLE_VER_TYPE_SQLITE:
-            return DBConstant::SINGLE_SUB_DIR;
-        default:
-            return "unknown";
-    }
+std::string KvDBProperties::GetStoreSubDirectory(int type) {
+  switch (type) {
+  case LOCAL_TYPE_SQLITE:
+    return DBConstant::LOCAL_SUB_DIR;
+  case MULTI_VER_TYPE_SQLITE:
+    return DBConstant::MULTI_SUB_DIR;
+  case SINGLE_VER_TYPE_SQLITE:
+    return DBConstant::SINGLE_SUB_DIR;
+  default:
+    return "unknown";
+  }
 }
 
-void KvDBProperties::GetPassword(CipherType &type, CipherPassword &password) const
-{
-    type = cipherType_;
-    password = password_;
+void KvDBProperties::GetPassword(CipherType &type,
+                                 CipherPassword &password) const {
+  type = cipherType_;
+  password = password_;
 }
 
-void KvDBProperties::SetPassword(CipherType type, const CipherPassword &password)
-{
-    cipherType_ = type;
-    password_ = password;
+void KvDBProperties::SetPassword(CipherType type,
+                                 const CipherPassword &password) {
+  cipherType_ = type;
+  password_ = password;
 }
 
-void KvDBProperties::SetSchema(const SchemaObject &schema)
-{
-    schema_ = schema;
+void KvDBProperties::SetSchema(const SchemaObject &schema) { schema_ = schema; }
+
+SchemaObject KvDBProperties::GetSchema() const { return schema_; }
+
+int KvDBProperties::GetSecLabel() const {
+  return GetIntProp(KvDBProperties::SECURITY_LABEL, 0);
 }
 
-SchemaObject KvDBProperties::GetSchema() const
-{
-    return schema_;
+int KvDBProperties::GetSecFlag() const {
+  return GetIntProp(KvDBProperties::SECURITY_FLAG, 0);
 }
 
-int KvDBProperties::GetSecLabel() const
-{
-    return GetIntProp(KvDBProperties::SECURITY_LABEL, 0);
-}
-
-int KvDBProperties::GetSecFlag() const
-{
-    return GetIntProp(KvDBProperties::SECURITY_FLAG, 0);
-}
-
-const SchemaObject &KvDBProperties::GetSchemaConstRef() const
-{
-    return schema_;
+const SchemaObject &KvDBProperties::GetSchemaConstRef() const {
+  return schema_;
 }
 } // namespace DistributedDB

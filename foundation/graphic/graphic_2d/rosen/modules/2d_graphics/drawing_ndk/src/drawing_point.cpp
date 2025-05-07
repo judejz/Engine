@@ -15,9 +15,10 @@
 
 #include "drawing_point.h"
 
+#include "drawing_canvas_utils.h"
+
 #include "utils/point.h"
 #include "utils/point3.h"
-#include "drawing_canvas_utils.h"
 
 using namespace OHOS;
 using namespace Rosen;
@@ -75,4 +76,3 @@ OH_Drawing_ErrorCode OH_Drawing_PointSet(OH_Drawing_Point* cPoint, float x, floa
     point->Set(x, y);
     return OH_DRAWING_SUCCESS;
 }
-

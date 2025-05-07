@@ -23,13 +23,14 @@
 #include "base/memory/ace_type.h"
 #define private public
 #define protected public
-#include "core/components_ng/pattern/scroll/scroll_edge_effect.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/scrollable_event.h"
 #include "core/components_ng/pattern/pattern.h"
+#include "core/components_ng/pattern/scroll/scroll_edge_effect.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -219,9 +220,8 @@ HWTEST_F(ScrollableEventTestNg, ScrollableEventOnCollectTouchTargetTest003, Test
         result, LOCAL_POINT, frameNode, nullptr, responseLinkResult);
     EXPECT_EQ(result.size(), SCROLL_TEST_RESULT_SIZE_1);
     auto coordinateOffset = scrollableEvent->GetScrollable()->panRecognizerNG_->GetCoordinateOffset();
-    EXPECT_EQ(coordinateOffset, Offset(WIDTH, HEIGHT)) <<
-        "coordinateOffset: " << coordinateOffset.ToString() <<
-        "Offset(WIDTH, HEIGHT)" << Offset(WIDTH, HEIGHT).ToString();
+    EXPECT_EQ(coordinateOffset, Offset(WIDTH, HEIGHT)) << "coordinateOffset: " << coordinateOffset.ToString()
+                                                       << "Offset(WIDTH, HEIGHT)" << Offset(WIDTH, HEIGHT).ToString();
 
     /**
      * @tc.steps: step5. Add frameNode to gestureEventHub, and Add ScrollEdgeEffect whose axis is same with the

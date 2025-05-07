@@ -31,10 +31,10 @@ public:
     // Packs the 3 RGBA into a color int in the specified color space.
     uint64_t PackValue() const;
 
-    Color Convert(ColorSpaceConvertor &convertor) const;
-    Color Convert(const ColorSpace &dst) const;
+    Color Convert(ColorSpaceConvertor& convertor) const;
+    Color Convert(const ColorSpace& dst) const;
     Color Convert(ColorSpaceName colorSpaceName) const;
-    bool ColorEqual(const Color &val) const;
+    bool ColorEqual(const Color& val) const;
 
     float r = 0.0f;
     float g = 0.0f;
@@ -42,6 +42,6 @@ public:
     float a = 0.0f;
     ColorSpaceName srcName = ColorSpaceName::SRGB;
 };
-}  // namespace ColorManager
-}  // namespace OHOS
+} // namespace ColorManager
+} // namespace OHOS
 #endif

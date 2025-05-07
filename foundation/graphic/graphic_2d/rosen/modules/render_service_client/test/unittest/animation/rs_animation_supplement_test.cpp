@@ -20,19 +20,18 @@
 #include "animation/rs_animation_group.h"
 #include "animation/rs_animation_timing_protocol.h"
 #include "animation/rs_curve_animation.h"
+#include "animation/rs_implicit_animation_param.h"
 #include "animation/rs_keyframe_animation.h"
 #include "animation/rs_path_animation.h"
+#include "animation/rs_render_animation.h"
 #include "animation/rs_spring_animation.h"
 #include "animation/rs_transition.h"
-#include "animation/rs_implicit_animation_param.h"
-#include "animation/rs_render_animation.h"
-#include "animation/rs_keyframe_animation.h"
 #include "modifier/rs_modifier_manager.h"
-#include "transaction/rs_interfaces.h"
 #include "render/rs_blur_filter.h"
+#include "render/rs_light_up_effect_filter.h"
 #include "render/rs_material_filter.h"
 #include "render/rs_path.h"
-#include "render/rs_light_up_effect_filter.h"
+#include "transaction/rs_interfaces.h"
 #include "ui/rs_canvas_node.h"
 #include "ui/rs_display_node.h"
 #include "ui/rs_proxy_node.h"
@@ -44,8 +43,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSAnimationTest : public RSAnimationBaseTest {
-};
+class RSAnimationTest : public RSAnimationBaseTest {};
 
 class RSAnimationMock : public RSAnimation {
 public:
@@ -194,9 +192,7 @@ HWTEST_F(RSAnimationTest, AnimationSupplementTest001, TestSize.Level1)
     auto animation = std::make_shared<RSAnimationMock>();
     std::function<void()> callback = nullptr;
     animation->SetFinishCallback(callback);
-    callback = []() {
-        std::cout << "RSAnimationTest AnimationSupplementTest001 callback" << std::endl;
-    };
+    callback = []() { std::cout << "RSAnimationTest AnimationSupplementTest001 callback" << std::endl; };
     animation->SetFinishCallback(callback);
     EXPECT_TRUE(animation != nullptr);
     GTEST_LOG_(INFO) << "RSAnimationTest AnimationSupplementTest001 end";
@@ -337,9 +333,9 @@ public:
         : RSPathAnimation(property, animationPath)
     {}
     RSPathAnimationMock(std::shared_ptr<RSPropertyBase> property, const std::string& path,
-        const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue)
-        : RSPathAnimation(property, path, startValue, endValue) {}
+        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue)
+        : RSPathAnimation(property, path, startValue, endValue)
+    {}
     ~RSPathAnimationMock() = default;
 
     void OnStart()
@@ -503,8 +499,8 @@ HWTEST_F(RSAnimationTest, AnimationSupplementTest007, TestSize.Level1)
      */
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(100);
-    auto keyframeParam = std::make_shared<RSImplicitKeyframeAnimationParam>(
-        protocol, RSAnimationTimingCurve::LINEAR, 0.1f, 0);
+    auto keyframeParam =
+        std::make_shared<RSImplicitKeyframeAnimationParam>(protocol, RSAnimationTimingCurve::LINEAR, 0.1f, 0);
     EXPECT_TRUE(keyframeParam != nullptr);
     std::shared_ptr<RSAnimation> animation;
     Vector4f startData(0.f, 1.f, 2.f, 3.f);
@@ -531,8 +527,7 @@ HWTEST_F(RSAnimationTest, AnimationSupplementTest008, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(100);
     std::shared_ptr<RSMotionPathOption> option;
-    auto pathParam = std::make_shared<RSImplicitPathAnimationParam>(
-        protocol, RSAnimationTimingCurve::LINEAR, option);
+    auto pathParam = std::make_shared<RSImplicitPathAnimationParam>(protocol, RSAnimationTimingCurve::LINEAR, option);
     EXPECT_TRUE(pathParam != nullptr);
     Vector4f startData(0.f, 1.f, 2.f, 3.f);
     auto property = std::make_shared<RSAnimatableProperty<Vector4f>>(startData);
@@ -542,8 +537,7 @@ HWTEST_F(RSAnimationTest, AnimationSupplementTest008, TestSize.Level1)
     auto animation = pathParam->CreateAnimation(property, startValue, endValue);
 
     option = std::make_shared<RSMotionPathOption>("abc");
-    auto pathParam2 = std::make_shared<RSImplicitPathAnimationParam>(
-        protocol, RSAnimationTimingCurve::LINEAR, option);
+    auto pathParam2 = std::make_shared<RSImplicitPathAnimationParam>(protocol, RSAnimationTimingCurve::LINEAR, option);
     auto animation2 = pathParam->CreateAnimation(property, startValue, endValue);
 
     auto springParam = std::make_shared<RSImplicitSpringAnimationParam>(protocol, RSAnimationTimingCurve::LINEAR);
@@ -604,9 +598,7 @@ HWTEST_F(RSAnimationTest, AnimationSupplementTest010, TestSize.Level1)
     std::function<void()> callback;
     AnimationFinishCallback* finishCallback1 = new AnimationFinishCallback(callback);
     delete finishCallback1;
-    callback = []() {
-        std::cout << "RSAnimationTest AnimationSupplementTest010" << std::endl;
-    };
+    callback = []() { std::cout << "RSAnimationTest AnimationSupplementTest010" << std::endl; };
     EXPECT_TRUE(callback != nullptr);
     AnimationFinishCallback* finishCallback2 = new AnimationFinishCallback(callback);
     delete finishCallback2;
@@ -732,7 +724,7 @@ HWTEST_F(RSAnimationTest, AnimationSupplementTest014, TestSize.Level1)
     animation->OnStart();
     animation->SetIsCustom(false);
     std::shared_ptr<RSNode> node1 = RSCanvasNode::Create();
-    struct RSSurfaceNodeConfig surfaceNodeConfig = {.SurfaceNodeName = "test"};
+    struct RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = "test" };
     std::shared_ptr<RSNode> node2 = RSSurfaceNode::Create(surfaceNodeConfig, false);
     std::shared_ptr<RSNode> node3 = RSSurfaceNode::Create(surfaceNodeConfig, true);
     animation->Start(node1);
@@ -757,7 +749,7 @@ HWTEST_F(RSAnimationTest, AnimationSupplementTest015, TestSize.Level1)
     std::shared_ptr<RSKeyframeAnimationMock> animation2 = std::make_shared<RSKeyframeAnimationMock>(property);
     std::shared_ptr<RSKeyframeAnimationMock> animation3 = std::make_shared<RSKeyframeAnimationMock>(property);
     std::shared_ptr<RSNode> node1 = RSCanvasNode::Create();
-    struct RSSurfaceNodeConfig surfaceNodeConfig = {.SurfaceNodeName = "test"};
+    struct RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = "test" };
     std::shared_ptr<RSNode> node2 = RSSurfaceNode::Create(surfaceNodeConfig, false);
     std::shared_ptr<RSNode> node3 = RSSurfaceNode::Create(surfaceNodeConfig, true);
     animation1->Start(node1);
@@ -892,7 +884,7 @@ HWTEST_F(RSAnimationTest, AnimationSupplementTest018, TestSize.Level1)
         std::make_shared<RSPathAnimationMock>(property, "abc", startValue, endValue);
     std::shared_ptr<RSPathAnimationMock> animation2 =
         std::make_shared<RSPathAnimationMock>(property, "abc", startValue, endValue);
-    struct RSSurfaceNodeConfig surfaceNodeConfig = {.SurfaceNodeName = "test"};
+    struct RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = "test" };
     std::shared_ptr<RSNode> node1 = RSSurfaceNode::Create(surfaceNodeConfig, false);
     std::shared_ptr<RSNode> node2 = RSSurfaceNode::Create(surfaceNodeConfig, true);
     animation1->Start(node1);
@@ -905,11 +897,13 @@ HWTEST_F(RSAnimationTest, AnimationSupplementTest018, TestSize.Level1)
 class RSSpringAnimationMock : public RSSpringAnimation {
 public:
     RSSpringAnimationMock(std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& byValue)
-        : RSSpringAnimation(property, byValue) {}
+        : RSSpringAnimation(property, byValue)
+    {}
 
     RSSpringAnimationMock(std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& startValue,
         const std::shared_ptr<RSPropertyBase>& endValue)
-        : RSSpringAnimation(property, startValue, endValue) {}
+        : RSSpringAnimation(property, startValue, endValue)
+    {}
     ~RSSpringAnimationMock() = default;
 
     void OnStart() override
@@ -951,7 +945,7 @@ HWTEST_F(RSAnimationTest, AnimationSupplementTest019, TestSize.Level1)
 
     std::shared_ptr<RSSpringAnimationMock> animation3 =
         std::make_shared<RSSpringAnimationMock>(property, value1, value2);
-    struct RSSurfaceNodeConfig surfaceNodeConfig = {.SurfaceNodeName = "test"};
+    struct RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = "test" };
     std::shared_ptr<RSNode> node1 = RSSurfaceNode::Create(surfaceNodeConfig, false);
     std::shared_ptr<RSNode> node2 = RSSurfaceNode::Create(surfaceNodeConfig, true);
     animation2->Start(node1);
@@ -1129,8 +1123,7 @@ HWTEST_F(RSAnimationTest, AnimationSupplementTest022, TestSize.Level1)
     std::string nodeName = "nodeName";
     node->SetNodeName(nodeName);
     PropertyCallback callback;
-    callback = []() {
-    };
+    callback = []() {};
     node->AddDurationKeyFrame(100, timingCurve, callback); // 100 Set duration is 100ms
     NodeId id1 = 0;
     NodeId id2 = 1;

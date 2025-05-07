@@ -19,8 +19,8 @@
 #include "hilog.h"
 #include "js_ability.h"
 #include "runtime.h"
-#include "window_view_adapter.h"
 #include "stage_application_info_adapter.h"
+#include "window_view_adapter.h"
 
 using namespace OHOS::AppExecFwk;
 namespace OHOS {
@@ -84,7 +84,7 @@ void Ability::OnForeground(const Want& want)
     DispatchLifecycleOnForeground(want);
 }
 
-void Ability::DispatchLifecycleOnForeground(const Want &want)
+void Ability::DispatchLifecycleOnForeground(const Want& want)
 {
     if (abilityLifecycleExecutor_ == nullptr) {
         HILOG_ERROR("Ability::OnForeground error. abilityLifecycleExecutor_ == nullptr.");

@@ -22,83 +22,89 @@ namespace OHOS {
 namespace ImagePlugin {
 class HeifIinfBox : public HeifFullBox {
 public:
-    HeifIinfBox() : HeifFullBox(BOX_TYPE_IINF) {}
+  HeifIinfBox() : HeifFullBox(BOX_TYPE_IINF) {}
 
-    void InferFullBoxVersion() override;
+  void InferFullBoxVersion() override;
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
+
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 };
 
 class HeifInfeBox : public HeifFullBox {
 public:
-    HeifInfeBox() : HeifFullBox(BOX_TYPE_INFE) {}
+  HeifInfeBox() : HeifFullBox(BOX_TYPE_INFE) {}
 
-    HeifInfeBox(heif_item_id id, const char *itemType, bool isHidden) : HeifFullBox(BOX_TYPE_INFE),
-                                                                        itemId_(id), itemType_(itemType),
-                                                                        isHidden_(isHidden) {};
+  HeifInfeBox(heif_item_id id, const char *itemType, bool isHidden)
+      : HeifFullBox(BOX_TYPE_INFE), itemId_(id), itemType_(itemType),
+        isHidden_(isHidden){};
 
-    bool IsHidden() const { return isHidden_; }
+  bool IsHidden() const { return isHidden_; }
 
-    void SetHidden(bool hidden);
+  void SetHidden(bool hidden);
 
-    heif_item_id GetItemId() const { return itemId_; }
+  heif_item_id GetItemId() const { return itemId_; }
 
-    void SetItemId(heif_item_id id) { itemId_ = id; }
+  void SetItemId(heif_item_id id) { itemId_ = id; }
 
-    const std::string &GetItemType() const { return itemType_; }
+  const std::string &GetItemType() const { return itemType_; }
 
-    void SetItemType(const std::string &type) { itemType_ = type; }
+  void SetItemType(const std::string &type) { itemType_ = type; }
 
-    void SetItemName(const std::string &name) { itemName_ = name; }
+  void SetItemName(const std::string &name) { itemName_ = name; }
 
-    const std::string &GetContentType() const { return contentType_; }
+  const std::string &GetContentType() const { return contentType_; }
 
-    const std::string &GetContentEncoding() const { return contentEncoding_; }
+  const std::string &GetContentEncoding() const { return contentEncoding_; }
 
-    void SetContentType(const std::string &content_type) { contentType_ = content_type; }
+  void SetContentType(const std::string &content_type) {
+    contentType_ = content_type;
+  }
 
-    void SetContentEncoding(const std::string &content_encoding) { contentEncoding_ = content_encoding; }
+  void SetContentEncoding(const std::string &content_encoding) {
+    contentEncoding_ = content_encoding;
+  }
 
-    void InferFullBoxVersion() override;
+  void InferFullBoxVersion() override;
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
-    const std::string &GetItemUriType() const { return itemUriType_; }
+  const std::string &GetItemUriType() const { return itemUriType_; }
+
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
 private:
-    heif_item_id itemId_ = 0;
-    uint16_t itemProtectionIndex_ = 0;
+  heif_item_id itemId_ = 0;
+  uint16_t itemProtectionIndex_ = 0;
 
-    std::string itemType_;
-    std::string itemName_;
-    std::string contentType_;
-    std::string contentEncoding_;
-    std::string itemUriType_;
+  std::string itemType_;
+  std::string itemName_;
+  std::string contentType_;
+  std::string contentEncoding_;
+  std::string itemUriType_;
 
-    bool isHidden_ = false;
+  bool isHidden_ = false;
 };
 
 class HeifPtimBox : public HeifFullBox {
 public:
-    HeifPtimBox() : HeifFullBox(BOX_TYPE_PTIM) {}
+  HeifPtimBox() : HeifFullBox(BOX_TYPE_PTIM) {}
 
-    heif_item_id GetItemId() const { return itemId_; }
+  heif_item_id GetItemId() const { return itemId_; }
 
-    void SetItemId(heif_item_id id) { itemId_ = id; }
+  void SetItemId(heif_item_id id) { itemId_ = id; }
 
-    void InferFullBoxVersion() override;
+  void InferFullBoxVersion() override;
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
 private:
-    heif_item_id itemId_ = 0;
+  heif_item_id itemId_ = 0;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

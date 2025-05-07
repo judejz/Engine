@@ -15,6 +15,7 @@
 
 #include <arpa/inet.h>
 #include <cstdio>
+#include <ctime>
 #include <libbpf.h>
 #include <linux/bpf.h>
 #include <net/if.h>
@@ -23,14 +24,13 @@
 #include <sys/epoll.h>
 #include <sys/socket.h>
 #include <vector>
-#include <ctime>
 
 #include "bpf_loader.h"
 #include "bpf_netfirewall.h"
-#include "netnative_log_wrapper.h"
-#include "iservice_registry.h"
 #include "bpf_ring_buffer.h"
 #include "ffrt_inner.h"
+#include "iservice_registry.h"
+#include "netnative_log_wrapper.h"
 
 using namespace std;
 using namespace OHOS;
@@ -71,7 +71,7 @@ void NetsysBpfNetFirewall::ConntrackGcTask()
         return;
     }
 
-    timespec now = { 0 };
+    timespec now = {0};
     // bpf_ktime_get_ns: CLOCK_MONOTONIC
     if (!clock_gettime(CLOCK_MONOTONIC, &now)) {
         return;
@@ -137,7 +137,7 @@ int32_t NetsysBpfNetFirewall::StartListener()
     ctWrMap_ = std::make_unique<BpfMapper<CtKey, CtVaule>>(MAP_PATH(CT_MAP), BPF_F_WRONLY);
 
     ffrt::submit(RingBufferListenThread, {}, {}, ffrt::task_attr().name("RingBufferListen"));
-    ffrt::submit(StartConntrackGcThread, { &ctRdMap_ }, { &ctWrMap_ });
+    ffrt::submit(StartConntrackGcThread, {&ctRdMap_}, {&ctWrMap_});
     return 0;
 }
 
@@ -231,7 +231,7 @@ int32_t NetsysBpfNetFirewall::ClearFirewallRules()
 }
 
 int32_t NetsysBpfNetFirewall::SetBpfFirewallRules(const std::vector<sptr<NetFirewallIpRule>> &ruleList,
-    NetFirewallRuleDirection direction)
+                                                  NetFirewallRuleDirection direction)
 {
     BitmapManager manager;
     int32_t ret = manager.BuildBitmapMap(ruleList);
@@ -346,7 +346,7 @@ void NetsysBpfNetFirewall::WriteSrcIpv4BpfMap(BitmapManager &manager, NetFirewal
         RuleCode rule;
         memcpy_s(rule.val, sizeof(RuleCode), val.Get(), sizeof(RuleCode));
 
-        Ipv4LpmKey key = { 0 };
+        Ipv4LpmKey key = {0};
         key.prefixlen = node.mask;
         key.data = static_cast<Ip4Key>(node.data);
         WriteBpfMap(GET_MAP_PATH(ingress, saddr), key, rule);
@@ -366,7 +366,7 @@ void NetsysBpfNetFirewall::WriteSrcIpv6BpfMap(BitmapManager &manager, NetFirewal
         RuleCode rule;
         memcpy_s(rule.val, sizeof(RuleCode), val.Get(), sizeof(RuleCode));
 
-        Ipv6LpmKey key = { 0 };
+        Ipv6LpmKey key = {0};
         key.prefixlen = node.prefixlen;
         key.data = static_cast<Ip6Key>(node.data);
         WriteBpfMap(GET_MAP_PATH(ingress, saddr6), key, rule);
@@ -385,7 +385,7 @@ void NetsysBpfNetFirewall::WriteDstIpv4BpfMap(BitmapManager &manager, NetFirewal
             RuleCode rule;
             memcpy_s(rule.val, sizeof(RuleCode), val.Get(), sizeof(RuleCode));
 
-            Ipv4LpmKey key = { 0 };
+            Ipv4LpmKey key = {0};
             key.prefixlen = node.mask;
             key.data = static_cast<Ip4Key>(node.data);
             WriteBpfMap(GET_MAP_PATH(ingress, daddr), key, rule);
@@ -405,7 +405,7 @@ void NetsysBpfNetFirewall::WriteDstIpv6BpfMap(BitmapManager &manager, NetFirewal
             RuleCode rule;
             memcpy_s(rule.val, sizeof(RuleCode), val.Get(), sizeof(RuleCode));
 
-            Ipv6LpmKey key = { 0 };
+            Ipv6LpmKey key = {0};
             key.prefixlen = node.prefixlen;
             key.data = static_cast<Ip6Key>(node.data);
             WriteBpfMap(GET_MAP_PATH(ingress, daddr6), key, rule);
@@ -635,7 +635,8 @@ void NetsysBpfNetFirewall::HandleInterceptEvent(InterceptEvent *ev)
     GetInstance()->NotifyInterceptEvent(ev);
 
     NETNATIVE_LOGI("%{public}s intercept: sport=%{public}u dport=%{public}u protocol=%{public}u appuid=%{public}u",
-        (ev->dir == INGRESS) ? "ingress" : "egress", ntohs(ev->sport), ntohs(ev->dport), ev->protocol, ev->appuid);
+                   (ev->dir == INGRESS) ? "ingress" : "egress", ntohs(ev->sport), ntohs(ev->dport), ev->protocol,
+                   ev->appuid);
     if (ev->family == AF_INET) {
         in_addr in;
         in.s_addr = ev->ipv4.saddr;
@@ -728,7 +729,7 @@ int NetsysBpfNetFirewall::HandleEvent(void *ctx, void *data, size_t len)
 }
 
 void OnDemandLoadManagerCallback::OnLoadSystemAbilitySuccess(int32_t systemAbilityId,
-    const sptr<IRemoteObject> &remoteObject)
+                                                             const sptr<IRemoteObject> &remoteObject)
 {
     NETNATIVE_LOG_D("OnLoadSystemAbilitySuccess systemAbilityId: [%{public}d]", systemAbilityId);
 }

@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_ACE_PLATFORM_PLUGIN_N_H
 #define FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_ACE_PLATFORM_PLUGIN_N_H
 
-#include <memory>
 #include <map>
+#include <memory>
 
 #include "adapter/ios/entrance/ace_resource_register.h"
 #include "base/utils/noncopyable.h"

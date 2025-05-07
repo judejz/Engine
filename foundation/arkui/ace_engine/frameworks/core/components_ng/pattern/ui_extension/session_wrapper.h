@@ -80,8 +80,7 @@ public:
     virtual ~SessionWrapper() = default;
 
     // About session
-    virtual void CreateSession(
-        const AAFwk::Want& want, const SessionConfig& config) = 0;
+    virtual void CreateSession(const AAFwk::Want& want, const SessionConfig& config) = 0;
     virtual void DestroySession() = 0;
     virtual bool IsSessionValid() = 0;
     virtual int32_t GetSessionId() const = 0;
@@ -118,8 +117,8 @@ public:
     virtual void OnAccessibilityEvent(const Accessibility::AccessibilityEventInfo& info, int64_t offset) = 0;
 
     // The interface about the accessibility
-    virtual void TransferAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType, int32_t eventType,
-        int64_t timeMs) = 0;
+    virtual void TransferAccessibilityHoverEvent(
+        float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs) = 0;
     virtual void TransferAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId, int64_t accessibilityId) = 0;
     virtual void TransferAccessibilityChildTreeDeregister() = 0;
     virtual void TransferAccessibilityDumpChildInfo(

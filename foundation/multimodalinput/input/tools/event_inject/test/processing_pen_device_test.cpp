@@ -28,31 +28,30 @@ using namespace testing::ext;
 
 class ProcessingPenDeviceTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
-    static void CheckJsonData(const std::string path)
-    {
-        std::string startDeviceCmd = "vuinput start touchpad & ";
-        std::string closeDeviceCmd = "vuinput close all";
-        FILE* startDevice = popen(startDeviceCmd.c_str(), "rw");
-        if (!startDevice) {
-            ASSERT_TRUE(false) << "Start device failed";
-        }
-        pclose(startDevice);
-        std::string jsonBuf = ReadJsonFile(path);
-        if (jsonBuf.empty()) {
-            ASSERT_TRUE(false) << "Read file failed" << path;
-        }
-        ManageInjectDevice manageInjectDevice;
-        auto ret = manageInjectDevice.TransformJsonData(DataInit(jsonBuf, false));
-        FILE* closeDevice = popen(closeDeviceCmd.c_str(), "rw");
-        if (!closeDevice) {
-            ASSERT_TRUE(false) << "Close device failed";
-        }
-        pclose(closeDevice);
-        std::this_thread::sleep_for(std::chrono::seconds(1));
-        EXPECT_EQ(ret, RET_ERR);
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
+  static void CheckJsonData(const std::string path) {
+    std::string startDeviceCmd = "vuinput start touchpad & ";
+    std::string closeDeviceCmd = "vuinput close all";
+    FILE *startDevice = popen(startDeviceCmd.c_str(), "rw");
+    if (!startDevice) {
+      ASSERT_TRUE(false) << "Start device failed";
     }
+    pclose(startDevice);
+    std::string jsonBuf = ReadJsonFile(path);
+    if (jsonBuf.empty()) {
+      ASSERT_TRUE(false) << "Read file failed" << path;
+    }
+    ManageInjectDevice manageInjectDevice;
+    auto ret = manageInjectDevice.TransformJsonData(DataInit(jsonBuf, false));
+    FILE *closeDevice = popen(closeDeviceCmd.c_str(), "rw");
+    if (!closeDevice) {
+      ASSERT_TRUE(false) << "Close device failed";
+    }
+    pclose(closeDevice);
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+    EXPECT_EQ(ret, RET_ERR);
+  }
 };
 
 /**
@@ -61,30 +60,31 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputData, TestSize.Level1)
-{
-    const std::string path = "/data/json/Test_TransformPenJsonDataToInputData.json";
-    std::string startDeviceCmd = "vuinput start touchpad & ";
-    std::string closeDeviceCmd = "vuinput close all";
-    FILE* startDevice = popen(startDeviceCmd.c_str(), "rw");
-    if (!startDevice) {
-        ASSERT_TRUE(false) << "Start device failed";
-    }
-    pclose(startDevice);
-    std::this_thread::sleep_for(std::chrono::seconds(1));
-    std::string jsonBuf = ReadJsonFile(path);
-    if (jsonBuf.empty()) {
-        ASSERT_TRUE(false) << "Read file failed" << path;
-    }
-    ManageInjectDevice manageInjectDevice;
-    auto ret = manageInjectDevice.TransformJsonData(DataInit(jsonBuf, false));
-    FILE* closeDevice = popen(closeDeviceCmd.c_str(), "rw");
-    if (!closeDevice) {
-        ASSERT_TRUE(false) << "Close device failed";
-    }
-    pclose(closeDevice);
-    std::this_thread::sleep_for(std::chrono::seconds(1));
-    EXPECT_EQ(ret, RET_OK);
+HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputData,
+         TestSize.Level1) {
+  const std::string path =
+      "/data/json/Test_TransformPenJsonDataToInputData.json";
+  std::string startDeviceCmd = "vuinput start touchpad & ";
+  std::string closeDeviceCmd = "vuinput close all";
+  FILE *startDevice = popen(startDeviceCmd.c_str(), "rw");
+  if (!startDevice) {
+    ASSERT_TRUE(false) << "Start device failed";
+  }
+  pclose(startDevice);
+  std::this_thread::sleep_for(std::chrono::seconds(1));
+  std::string jsonBuf = ReadJsonFile(path);
+  if (jsonBuf.empty()) {
+    ASSERT_TRUE(false) << "Read file failed" << path;
+  }
+  ManageInjectDevice manageInjectDevice;
+  auto ret = manageInjectDevice.TransformJsonData(DataInit(jsonBuf, false));
+  FILE *closeDevice = popen(closeDeviceCmd.c_str(), "rw");
+  if (!closeDevice) {
+    ASSERT_TRUE(false) << "Close device failed";
+  }
+  pclose(closeDevice);
+  std::this_thread::sleep_for(std::chrono::seconds(1));
+  EXPECT_EQ(ret, RET_OK);
 }
 
 /**
@@ -93,10 +93,11 @@ HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputData, TestSize
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataNotfindEvents, TestSize.Level1)
-{
-    const std::string path = "/data/json/Test_TransformPenJsonDataToInputDataNotfindEvents.json";
-    CheckJsonData(path);
+HWTEST_F(ProcessingPenDeviceTest,
+         Test_TransformPenJsonDataToInputDataNotfindEvents, TestSize.Level1) {
+  const std::string path =
+      "/data/json/Test_TransformPenJsonDataToInputDataNotfindEvents.json";
+  CheckJsonData(path);
 }
 
 /**
@@ -105,10 +106,11 @@ HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataNotfindEve
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataEventsIsEmpty, TestSize.Level1)
-{
-    const std::string path = "/data/json/Test_TransformPenJsonDataToInputDataEventsIsEmpty.json";
-    CheckJsonData(path);
+HWTEST_F(ProcessingPenDeviceTest,
+         Test_TransformPenJsonDataToInputDataEventsIsEmpty, TestSize.Level1) {
+  const std::string path =
+      "/data/json/Test_TransformPenJsonDataToInputDataEventsIsEmpty.json";
+  CheckJsonData(path);
 }
 
 /**
@@ -117,10 +119,12 @@ HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataEventsIsEm
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataApproachEventError, TestSize.Level1)
-{
-    const std::string path = "/data/json/Test_TransformPenJsonDataToInputDataApprochEventError.json";
-    CheckJsonData(path);
+HWTEST_F(ProcessingPenDeviceTest,
+         Test_TransformPenJsonDataToInputDataApproachEventError,
+         TestSize.Level1) {
+  const std::string path =
+      "/data/json/Test_TransformPenJsonDataToInputDataApprochEventError.json";
+  CheckJsonData(path);
 }
 
 /**
@@ -129,10 +133,11 @@ HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataApproachEv
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataSlideEventError, TestSize.Level1)
-{
-    const std::string path = "/data/json/Test_TransformPenJsonDataToInputDataSlideEventError.json";
-    CheckJsonData(path);
+HWTEST_F(ProcessingPenDeviceTest,
+         Test_TransformPenJsonDataToInputDataSlideEventError, TestSize.Level1) {
+  const std::string path =
+      "/data/json/Test_TransformPenJsonDataToInputDataSlideEventError.json";
+  CheckJsonData(path);
 }
 
 /**
@@ -141,10 +146,11 @@ HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataSlideEvent
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataLeaveEventError, TestSize.Level1)
-{
-    const std::string path = "/data/json/Test_TransformPenJsonDataToInputDataLeaveEventError.json";
-    CheckJsonData(path);
+HWTEST_F(ProcessingPenDeviceTest,
+         Test_TransformPenJsonDataToInputDataLeaveEventError, TestSize.Level1) {
+  const std::string path =
+      "/data/json/Test_TransformPenJsonDataToInputDataLeaveEventError.json";
+  CheckJsonData(path);
 }
 
 /**
@@ -153,10 +159,13 @@ HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataLeaveEvent
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataApproachEventEventTypeError, TestSize.Level1)
-{
-    const std::string path = "/data/json/Test_TransformPenJsonDataToInputDataApprochEventEventTypeError.json";
-    CheckJsonData(path);
+HWTEST_F(ProcessingPenDeviceTest,
+         Test_TransformPenJsonDataToInputDataApproachEventEventTypeError,
+         TestSize.Level1) {
+  const std::string path =
+      "/data/json/"
+      "Test_TransformPenJsonDataToInputDataApprochEventEventTypeError.json";
+  CheckJsonData(path);
 }
 
 /**
@@ -165,10 +174,13 @@ HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataApproachEv
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(ProcessingPenDeviceTest, Test_TransformPenJsonDataToInputDataLeaveEventEventTypeError, TestSize.Level1)
-{
-    const std::string path = "/data/json/Test_TransformPenJsonDataToInputDataLeaveEventEventTypeError.json";
-    CheckJsonData(path);
+HWTEST_F(ProcessingPenDeviceTest,
+         Test_TransformPenJsonDataToInputDataLeaveEventEventTypeError,
+         TestSize.Level1) {
+  const std::string path =
+      "/data/json/"
+      "Test_TransformPenJsonDataToInputDataLeaveEventEventTypeError.json";
+  CheckJsonData(path);
 }
 } // namespace MMI
 } // namespace OHOS

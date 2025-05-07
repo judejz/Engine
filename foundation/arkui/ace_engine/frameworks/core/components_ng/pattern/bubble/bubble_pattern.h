@@ -261,8 +261,8 @@ private:
     // top right bottom left
     std::vector<float> arrowOffsetByClips_ = { 0.0f, 0.0f, 0.0f, 0.0f };
     std::optional<Placement> arrowPlacement_;
-    std::vector<std::vector<float>> arrowOffsetsFromClip_
-        = { {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f} };
+    std::vector<std::vector<float>> arrowOffsetsFromClip_ = { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f },
+        { 0.0f, 0.0f } };
     float arrowWidth_ = Dimension(16.0_vp).ConvertToPx();
     float arrowHeight_ = Dimension(8.0_vp).ConvertToPx();
 

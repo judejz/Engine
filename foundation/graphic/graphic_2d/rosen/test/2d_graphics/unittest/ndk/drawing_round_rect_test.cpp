@@ -188,7 +188,7 @@ HWTEST_F(NativeDrawingRoundRectTest, NativeDrawingRoundRectTest_RoundRectOffset0
 {
     OH_Drawing_Rect* rect = OH_Drawing_RectCreate(10, 100, 200, 300);
     OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, 25, 25); // 25: xRad, 25: yRad
-    float dx = 10.0f, dy = 10.0f; //10.0f: X-axis offset, 10.0f: Y-axis offset
+    float dx = 10.0f, dy = 10.0f; // 10.0f: X-axis offset, 10.0f: Y-axis offset
 
     EXPECT_EQ(OH_Drawing_RoundRectOffset(nullptr, dx, dy), OH_DRAWING_ERROR_INVALID_PARAMETER);
     EXPECT_EQ(OH_Drawing_RoundRectOffset(roundRect, dx, dy), OH_DRAWING_SUCCESS);

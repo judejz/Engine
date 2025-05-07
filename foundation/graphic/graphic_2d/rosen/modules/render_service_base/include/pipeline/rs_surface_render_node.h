@@ -19,8 +19,8 @@
 #include <functional>
 #include <limits>
 #include <memory>
-#include <tuple>
 #include <queue>
+#include <tuple>
 
 #include "surface_type.h"
 
@@ -124,7 +124,7 @@ public:
             return false;
         }
         return (nodeType_ == RSSurfaceNodeType::SELF_DRAWING_NODE && isHardwareEnabledNode_) ||
-            IsHardwareEnabledTopSurface();
+               IsHardwareEnabledTopSurface();
     }
 
     void SetHardwareEnabled(bool isEnabled, SelfDrawingNodeType selfDrawingType = SelfDrawingNodeType::DEFAULT)
@@ -146,7 +146,7 @@ public:
     bool NeedBilinearInterpolation() const
     {
         return nodeType_ == RSSurfaceNodeType::SELF_DRAWING_NODE && isHardwareEnabledNode_ &&
-            (name_ == "SceneViewer Model0" || name_ == "RosenWeb");
+               (name_ == "SceneViewer Model0" || name_ == "RosenWeb");
     }
 
     void SetSubNodeShouldPaint()
@@ -260,8 +260,8 @@ public:
         if (isProtectedLayer_ && IsOnTheTree()) {
             return false;
         }
-        return isHardwareForcedDisabled_ ||
-            GetDstRect().GetWidth() <= 1 || GetDstRect().GetHeight() <= 1; // avoid fallback by composer
+        return isHardwareForcedDisabled_ || GetDstRect().GetWidth() <= 1 ||
+               GetDstRect().GetHeight() <= 1; // avoid fallback by composer
     }
 
     bool IsLeashOrMainWindow() const
@@ -555,7 +555,8 @@ public:
         return containerRegion_;
     }
 
-    void OnAlphaChanged() override {
+    void OnAlphaChanged() override
+    {
         alphaChanged_ = true;
     }
 
@@ -593,8 +594,7 @@ public:
 
     void SetAbilityBGAlpha(uint8_t alpha)
     {
-        alphaChanged_ = (alpha == 255 && abilityBgAlpha_ != 255) ||
-            (alpha != 255 && abilityBgAlpha_ == 255);
+        alphaChanged_ = (alpha == 255 && abilityBgAlpha_ != 255) || (alpha != 255 && abilityBgAlpha_ == 255);
         abilityBgAlpha_ = alpha;
     }
 
@@ -617,13 +617,9 @@ public:
 
     WINDOW_LAYER_INFO_TYPE GetVisibleLevelForWMS(RSVisibleLevel visibleLevel);
 
-    void SetVisibleRegionRecursive(
-        const Occlusion::Region& region,
-        VisibleData& visibleVec,
-        std::map<NodeId, RSVisibleLevel>& pidVisMap,
-        bool needSetVisibleRegion = true,
-        RSVisibleLevel visibleLevel = RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL,
-        bool isSystemAnimatedScenes = false);
+    void SetVisibleRegionRecursive(const Occlusion::Region& region, VisibleData& visibleVec,
+        std::map<NodeId, RSVisibleLevel>& pidVisMap, bool needSetVisibleRegion = true,
+        RSVisibleLevel visibleLevel = RSVisibleLevel::RS_UNKNOW_VISIBLE_LEVEL, bool isSystemAnimatedScenes = false);
 
     void SetLeashWindowVisibleRegionEmpty(bool isLeashWindowVisibleRegionEmpty)
     {
@@ -750,7 +746,7 @@ public:
     {
         const uint8_t opacity = 255;
         return !(GetAbilityBgAlpha() == opacity && ROSEN_EQ(GetGlobalAlpha(), 1.0f)) ||
-            (IsEmptyAppWindow() && RSUniRenderJudgement::IsUniRender());
+               (IsEmptyAppWindow() && RSUniRenderJudgement::IsUniRender());
     }
 
     inline bool IsCurrentNodeInTransparentRegion(const Occlusion::Rect& nodeRect) const
@@ -830,8 +826,8 @@ public:
         return GetId() == focusedNodeId;
     }
 
-    void CheckAndUpdateOpaqueRegion(const RectI& screeninfo, const ScreenRotation screenRotation,
-        const bool isFocusWindow);
+    void CheckAndUpdateOpaqueRegion(
+        const RectI& screeninfo, const ScreenRotation screenRotation, const bool isFocusWindow);
 
     void ResetSurfaceOpaqueRegion(const RectI& screeninfo, const RectI& absRect, const ScreenRotation screenRotation,
         const bool isFocusWindow, const Vector4<int>& cornerRadius);
@@ -840,8 +836,8 @@ public:
     Occlusion::Region SetUnfocusedWindowOpaqueRegion(const RectI& absRect, const ScreenRotation screenRotation) const;
     Occlusion::Region SetFocusedWindowOpaqueRegion(const RectI& absRect, const ScreenRotation screenRotation) const;
     Occlusion::Region SetCornerRadiusOpaqueRegion(const RectI& absRect, const Vector4<int>& cornerRadius) const;
-    void ResetSurfaceContainerRegion(const RectI& screeninfo, const RectI& absRect,
-        const ScreenRotation screenRotation);
+    void ResetSurfaceContainerRegion(
+        const RectI& screeninfo, const RectI& absRect, const ScreenRotation screenRotation);
     bool CheckOpaqueRegionBaseInfo(const RectI& screeninfo, const RectI& absRect, const ScreenRotation screenRotation,
         const bool isFocusWindow, const Vector4<int>& cornerRadius);
     void SetOpaqueRegionBaseInfo(const RectI& screeninfo, const RectI& absRect, const ScreenRotation screenRotation,
@@ -869,10 +865,12 @@ public:
     }
 
     std::string DirtyRegionDump() const;
-    void SetAnimateState() {
+    void SetAnimateState()
+    {
         animateState_ = true;
     }
-    void ResetAnimateState() {
+    void ResetAnimateState()
+    {
         animateState_ = false;
     }
     bool GetAnimateState() const
@@ -883,11 +881,8 @@ public:
 
     Occlusion::Rect GetSurfaceOcclusionRect(bool isUniRender);
 
-    void AccumulateOcclusionRegion(Occlusion::Region& accumulatedRegion,
-        Occlusion::Region& curRegion,
-        bool& hasFilterCacheOcclusion,
-        bool isUniRender,
-        bool filterCacheOcclusionEnabled);
+    void AccumulateOcclusionRegion(Occlusion::Region& accumulatedRegion, Occlusion::Region& curRegion,
+        bool& hasFilterCacheOcclusion, bool isUniRender, bool filterCacheOcclusionEnabled);
 
     bool LeashWindowRelatedAppWindowOccluded(std::vector<std::shared_ptr<RSSurfaceRenderNode>>& appNode);
 
@@ -988,8 +983,7 @@ public:
 
     void UpdateSurfaceCacheContentStatic();
 
-    void UpdateSurfaceCacheContentStatic(
-        const std::unordered_map<NodeId, std::weak_ptr<RSRenderNode>>& activeNodeIds);
+    void UpdateSurfaceCacheContentStatic(const std::unordered_map<NodeId, std::weak_ptr<RSRenderNode>>& activeNodeIds);
     // temperory limit situation:
     // subtree no drawingcache and geodirty
     // contentdirty 1 specifically for buffer update
@@ -1032,8 +1026,14 @@ public:
     }
 
 #ifdef USE_SURFACE_TEXTURE
-    std::shared_ptr<RSSurfaceTexture> GetSurfaceTexture() const { return surfaceTexture_; };
-    void SetSurfaceTexture(const std::shared_ptr<RSSurfaceTexture> &texture) { surfaceTexture_ = texture; }
+    std::shared_ptr<RSSurfaceTexture> GetSurfaceTexture() const
+    {
+        return surfaceTexture_;
+    };
+    void SetSurfaceTexture(const std::shared_ptr<RSSurfaceTexture>& texture)
+    {
+        surfaceTexture_ = texture;
+    }
 #endif
 
     void SetForeground(bool isForeground)
@@ -1229,13 +1229,14 @@ public:
     {
         isIntersectWithRoundCorner_ = isIntersectWithRoundCorner;
     }
+
 protected:
     void OnSync() override;
     void OnSkipSync() override;
 
 private:
-    explicit RSSurfaceRenderNode(NodeId id, const std::weak_ptr<RSContext>& context = {},
-        bool isTextureExportNode = false);
+    explicit RSSurfaceRenderNode(
+        NodeId id, const std::weak_ptr<RSContext>& context = {}, bool isTextureExportNode = false);
     explicit RSSurfaceRenderNode(const RSSurfaceRenderNodeConfig& config, const std::weak_ptr<RSContext>& context = {});
     void OnResetParent() override;
     void ClearChildrenCache();
@@ -1268,9 +1269,9 @@ private:
     bool isSecurityLayer_ = false;
     bool isSkipLayer_ = false;
     bool isProtectedLayer_ = false;
-    std::set<NodeId> skipLayerIds_= {};
-    std::set<NodeId> securityLayerIds_= {};
-    std::set<NodeId> protectedLayerIds_= {};
+    std::set<NodeId> skipLayerIds_ = {};
+    std::set<NodeId> securityLayerIds_ = {};
+    std::set<NodeId> protectedLayerIds_ = {};
     bool specialLayerChanged_ = false;
 
     bool hasFingerprint_ = false;
@@ -1357,11 +1358,10 @@ private:
     std::unordered_map<NodeId, std::weak_ptr<RSRenderNode>> drawingCacheNodes_;
 
     // hdr
-    int32_t displayNit_ = 500; // default sdr luminance
+    int32_t displayNit_ = 500;     // default sdr luminance
     float brightnessRatio_ = 1.0f; // no ratio by default
 
-    struct OpaqueRegionBaseInfo
-    {
+    struct OpaqueRegionBaseInfo {
         RectI screenRect_;
         RectI absRect_;
         RectI oldDirty_;
@@ -1382,26 +1382,28 @@ private:
     class ContainerConfig {
     public:
         void Update(bool hasContainer, float density);
+
     private:
         inline int RoundFloor(float length)
         {
             // if a float value is very close to a integer (< 0.05f), return round value
             return std::abs(length - std::round(length)) < 0.05f ? std::round(length) : std::floor(length);
         }
+
     public:
         // temporary const value from ACE container_modal_constants.h, will be replaced by uniform interface
-        const static int CONTAINER_TITLE_HEIGHT = 37;   // container title height = 37 vp
-        const static int CONTENT_PADDING = 4;           // container <--> content distance 4 vp
-        const static int CONTAINER_BORDER_WIDTH = 1;    // container border width 2 vp
-        const static int CONTAINER_OUTER_RADIUS = 16;   // container outer radius 16 vp
-        const static int CONTAINER_INNER_RADIUS = 14;   // container inner radius 14 vp
+        const static int CONTAINER_TITLE_HEIGHT = 37; // container title height = 37 vp
+        const static int CONTENT_PADDING = 4;         // container <--> content distance 4 vp
+        const static int CONTAINER_BORDER_WIDTH = 1;  // container border width 2 vp
+        const static int CONTAINER_OUTER_RADIUS = 16; // container outer radius 16 vp
+        const static int CONTAINER_INNER_RADIUS = 14; // container inner radius 14 vp
 
-        bool hasContainerWindow_ = false;               // set to false as default, set by arkui
-        float density = 2.0f;                           // The density default value is 2
-        int outR = 32;                                  // outer radius (int value)
-        int inR = 28;                                   // inner radius (int value)
-        int bp = 10;                                    // border width + padding (int value)
-        int bt = 76;                                    // border width + title (int value)
+        bool hasContainerWindow_ = false; // set to false as default, set by arkui
+        float density = 2.0f;             // The density default value is 2
+        int outR = 32;                    // outer radius (int value)
+        int inR = 28;                     // inner radius (int value)
+        int bp = 10;                      // border width + padding (int value)
+        int bt = 76;                      // border width + title (int value)
     };
 
     ContainerConfig containerConfig_;

@@ -24,9 +24,9 @@ namespace OHOS {
 namespace DrmStandard {
 class IDrmListener : public IRemoteBroker {
 public:
-    virtual ~IDrmListener() = default;
-    DECLARE_INTERFACE_DESCRIPTOR(u"IDrmListener");
+  virtual ~IDrmListener() = default;
+  DECLARE_INTERFACE_DESCRIPTOR(u"IDrmListener");
 };
-} // namespace CameraStandard
+} // namespace DrmStandard
 } // namespace OHOS
 #endif // I_DRM_LISTENER_H

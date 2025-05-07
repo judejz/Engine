@@ -14,9 +14,9 @@
  */
 
 #define private public
-#include <gtest/gtest.h>
-#include "image_type.h"
 #include "basic_transformer.h"
+#include "image_type.h"
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS::Media;
@@ -25,8 +25,8 @@ namespace Multimedia {
 constexpr int32_t PIXEL_MAP_MAX_RAM_SIZE = 600 * 1024 * 1024;
 class BasicTransformerTest : public testing::Test {
 public:
-    BasicTransformerTest() {}
-    ~BasicTransformerTest() {}
+  BasicTransformerTest() {}
+  ~BasicTransformerTest() {}
 };
 
 /**
@@ -34,41 +34,40 @@ public:
  * @tc.desc: CheckAllocateBuffer
  * @tc.type: FUNC
  */
-HWTEST_F(BasicTransformerTest, CheckAllocateBufferTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "BasicTransformerTest: CheckAllocateBufferTest001 start";
-    BasicTransformer basicTransformer;
-    PixmapInfo outPixmap;
-    BasicTransformer::AllocateMem allocate = nullptr;
-    int fd = 0;
-    uint64_t bufferSize = 0;
-    Size dstSize;
-    bool ret = basicTransformer.CheckAllocateBuffer(outPixmap, allocate, fd, bufferSize, dstSize);
-    ASSERT_EQ(ret, false);
-    bufferSize = 128;
-    ret = basicTransformer.CheckAllocateBuffer(outPixmap, allocate, fd, bufferSize, dstSize);
-    ASSERT_EQ(ret, true);
-    GTEST_LOG_(INFO) << "BasicTransformerTest: CheckAllocateBufferTest001 end";
+HWTEST_F(BasicTransformerTest, CheckAllocateBufferTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "BasicTransformerTest: CheckAllocateBufferTest001 start";
+  BasicTransformer basicTransformer;
+  PixmapInfo outPixmap;
+  BasicTransformer::AllocateMem allocate = nullptr;
+  int fd = 0;
+  uint64_t bufferSize = 0;
+  Size dstSize;
+  bool ret = basicTransformer.CheckAllocateBuffer(outPixmap, allocate, fd,
+                                                  bufferSize, dstSize);
+  ASSERT_EQ(ret, false);
+  bufferSize = 128;
+  ret = basicTransformer.CheckAllocateBuffer(outPixmap, allocate, fd,
+                                             bufferSize, dstSize);
+  ASSERT_EQ(ret, true);
+  GTEST_LOG_(INFO) << "BasicTransformerTest: CheckAllocateBufferTest001 end";
 }
-
 
 /**
  * @tc.name: ReleaseBufferTest001
  * @tc.desc: ReleaseBuffer
  * @tc.type: FUNC
  */
-HWTEST_F(BasicTransformerTest, ReleaseBufferTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "BasicTransformerTest: ReleaseBufferTest001 start";
-    BasicTransformer basicTransformer;
-    AllocatorType allocatorType = AllocatorType::SHARE_MEM_ALLOC;
-    int fd = 0;
-    int dataSize = 2;
-    uint8_t *buffer = new uint8_t;
-    basicTransformer.ReleaseBuffer(allocatorType, fd, dataSize, buffer);
-    allocatorType = AllocatorType::HEAP_ALLOC;
-    basicTransformer.ReleaseBuffer(allocatorType, fd, dataSize, buffer);
-    GTEST_LOG_(INFO) << "BasicTransformerTest: ReleaseBufferTest001 end";
+HWTEST_F(BasicTransformerTest, ReleaseBufferTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "BasicTransformerTest: ReleaseBufferTest001 start";
+  BasicTransformer basicTransformer;
+  AllocatorType allocatorType = AllocatorType::SHARE_MEM_ALLOC;
+  int fd = 0;
+  int dataSize = 2;
+  uint8_t *buffer = new uint8_t;
+  basicTransformer.ReleaseBuffer(allocatorType, fd, dataSize, buffer);
+  allocatorType = AllocatorType::HEAP_ALLOC;
+  basicTransformer.ReleaseBuffer(allocatorType, fd, dataSize, buffer);
+  GTEST_LOG_(INFO) << "BasicTransformerTest: ReleaseBufferTest001 end";
 }
 
 /**
@@ -76,27 +75,27 @@ HWTEST_F(BasicTransformerTest, ReleaseBufferTest001, TestSize.Level3)
  * @tc.desc: TransformPixmap
  * @tc.type: FUNC
  */
-HWTEST_F(BasicTransformerTest, TransformPixmapTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "BasicTransformerTest: TransformPixmapTest001 start";
-    BasicTransformer basicTransformer;
-    PixmapInfo inPixmap;
-    PixmapInfo outPixmap;
-    BasicTransformer::AllocateMem allocate = nullptr;
-    uint32_t ret = basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
-    ASSERT_EQ(ret, ERR_IMAGE_GENERAL_ERROR);
-    inPixmap.data = new uint8_t;
-    ret = basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
-    ASSERT_EQ(ret, ERR_IMAGE_INVALID_PIXEL);
-    inPixmap.imageInfo.pixelFormat = PixelFormat::ARGB_8888;
-    basicTransformer.matrix_.operType_ = 0x02;
-    basicTransformer.matrix_.fMat_[IMAGE_SCALEX] = 1;
-    inPixmap.imageInfo.size.width = -FHALF;
-    basicTransformer.matrix_.fMat_[IMAGE_SCALEY] = 1;
-    inPixmap.imageInfo.size.height = -FHALF;
-    ret = basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
-    ASSERT_EQ(ret, ERR_IMAGE_ALLOC_MEMORY_FAILED);
-    GTEST_LOG_(INFO) << "BasicTransformerTest: TransformPixmapTest001 end";
+HWTEST_F(BasicTransformerTest, TransformPixmapTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "BasicTransformerTest: TransformPixmapTest001 start";
+  BasicTransformer basicTransformer;
+  PixmapInfo inPixmap;
+  PixmapInfo outPixmap;
+  BasicTransformer::AllocateMem allocate = nullptr;
+  uint32_t ret =
+      basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
+  ASSERT_EQ(ret, ERR_IMAGE_GENERAL_ERROR);
+  inPixmap.data = new uint8_t;
+  ret = basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
+  ASSERT_EQ(ret, ERR_IMAGE_INVALID_PIXEL);
+  inPixmap.imageInfo.pixelFormat = PixelFormat::ARGB_8888;
+  basicTransformer.matrix_.operType_ = 0x02;
+  basicTransformer.matrix_.fMat_[IMAGE_SCALEX] = 1;
+  inPixmap.imageInfo.size.width = -FHALF;
+  basicTransformer.matrix_.fMat_[IMAGE_SCALEY] = 1;
+  inPixmap.imageInfo.size.height = -FHALF;
+  ret = basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
+  ASSERT_EQ(ret, ERR_IMAGE_ALLOC_MEMORY_FAILED);
+  GTEST_LOG_(INFO) << "BasicTransformerTest: TransformPixmapTest001 end";
 }
 
 /**
@@ -104,31 +103,31 @@ HWTEST_F(BasicTransformerTest, TransformPixmapTest001, TestSize.Level3)
  * @tc.desc: TransformPixmap
  * @tc.type: FUNC
  */
-HWTEST_F(BasicTransformerTest, TransformPixmapTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "BasicTransformerTest: TransformPixmapTest002 start";
-    BasicTransformer basicTransformer;
-    PixmapInfo inPixmap;
-    PixmapInfo outPixmap;
-    BasicTransformer::AllocateMem allocate = nullptr;
-    inPixmap.data = new uint8_t;
-    inPixmap.imageInfo.pixelFormat = PixelFormat::ARGB_8888;
-    basicTransformer.matrix_.operType_ = 0x02;
-    basicTransformer.matrix_.fMat_[IMAGE_SCALEX] = 1;
-    inPixmap.imageInfo.size.width = PIXEL_MAP_MAX_RAM_SIZE;
-    basicTransformer.matrix_.fMat_[IMAGE_SCALEY] = 1;
-    inPixmap.imageInfo.size.height = 1;
-    uint32_t ret = basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
-    ASSERT_EQ(ret, ERR_IMAGE_ALLOC_MEMORY_FAILED);
-    inPixmap.imageInfo.size.width = -FHALF;
-    inPixmap.imageInfo.size.height = -FHALF;
-    ret = basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
-    ASSERT_EQ(ret, ERR_IMAGE_ALLOC_MEMORY_FAILED);
-    inPixmap.imageInfo.size.width = 1;
-    inPixmap.imageInfo.size.height = 1;
-    ret = basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
-    ASSERT_EQ(ret, IMAGE_SUCCESS);
-    GTEST_LOG_(INFO) << "BasicTransformerTest: TransformPixmapTest002 end";
+HWTEST_F(BasicTransformerTest, TransformPixmapTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "BasicTransformerTest: TransformPixmapTest002 start";
+  BasicTransformer basicTransformer;
+  PixmapInfo inPixmap;
+  PixmapInfo outPixmap;
+  BasicTransformer::AllocateMem allocate = nullptr;
+  inPixmap.data = new uint8_t;
+  inPixmap.imageInfo.pixelFormat = PixelFormat::ARGB_8888;
+  basicTransformer.matrix_.operType_ = 0x02;
+  basicTransformer.matrix_.fMat_[IMAGE_SCALEX] = 1;
+  inPixmap.imageInfo.size.width = PIXEL_MAP_MAX_RAM_SIZE;
+  basicTransformer.matrix_.fMat_[IMAGE_SCALEY] = 1;
+  inPixmap.imageInfo.size.height = 1;
+  uint32_t ret =
+      basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
+  ASSERT_EQ(ret, ERR_IMAGE_ALLOC_MEMORY_FAILED);
+  inPixmap.imageInfo.size.width = -FHALF;
+  inPixmap.imageInfo.size.height = -FHALF;
+  ret = basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
+  ASSERT_EQ(ret, ERR_IMAGE_ALLOC_MEMORY_FAILED);
+  inPixmap.imageInfo.size.width = 1;
+  inPixmap.imageInfo.size.height = 1;
+  ret = basicTransformer.TransformPixmap(inPixmap, outPixmap, allocate);
+  ASSERT_EQ(ret, IMAGE_SUCCESS);
+  GTEST_LOG_(INFO) << "BasicTransformerTest: TransformPixmapTest002 end";
 }
 
 /**
@@ -136,18 +135,17 @@ HWTEST_F(BasicTransformerTest, TransformPixmapTest002, TestSize.Level3)
  * @tc.desc: GetAroundPixelRGB565
  * @tc.type: FUNC
  */
-HWTEST_F(BasicTransformerTest, GetAroundPixelRGB565Test001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "BasicTransformerTest: GetAroundPixelRGB565Test001 start";
-    BasicTransformer basicTransformer;
-    Media::BasicTransformer::AroundPos aroundPos;
-    uint8_t *data = new uint8_t;
-    uint32_t rb = 2;
-    Media::BasicTransformer::AroundPixels aroundPixels;
-    basicTransformer.GetAroundPixelRGB565(aroundPos, data, rb, aroundPixels);
-    ASSERT_NE(aroundPixels.color11, 0);
-    delete data;
-    GTEST_LOG_(INFO) << "BasicTransformerTest: GetAroundPixelRGB565Test001 end";
+HWTEST_F(BasicTransformerTest, GetAroundPixelRGB565Test001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "BasicTransformerTest: GetAroundPixelRGB565Test001 start";
+  BasicTransformer basicTransformer;
+  Media::BasicTransformer::AroundPos aroundPos;
+  uint8_t *data = new uint8_t;
+  uint32_t rb = 2;
+  Media::BasicTransformer::AroundPixels aroundPixels;
+  basicTransformer.GetAroundPixelRGB565(aroundPos, data, rb, aroundPixels);
+  ASSERT_NE(aroundPixels.color11, 0);
+  delete data;
+  GTEST_LOG_(INFO) << "BasicTransformerTest: GetAroundPixelRGB565Test001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

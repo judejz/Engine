@@ -25,7 +25,7 @@ namespace Rosen {
 namespace TextEngine {
 class TraceContent {
 public:
-    static TraceContent &GetInstance()
+    static TraceContent& GetInstance()
     {
         static TraceContent tc;
         return tc;
@@ -39,9 +39,9 @@ public:
         }
 
         fprintf(fp, "# tracer: nop\n");
-        for (const auto &[timeUs, content] : contents_) {
-            fprintf(fp, "texgine-1 (1) [000] .... %.6lf: tracing_mark_write: %c|1|%s\n",
-                    timeUs / 1e6, content[0], content.substr(1).c_str());
+        for (const auto& [timeUs, content] : contents_) {
+            fprintf(fp, "texgine-1 (1) [000] .... %.6lf: tracing_mark_write: %c|1|%s\n", timeUs / 1e6, content[0],
+                content.substr(1).c_str());
         }
 
         fclose(fp);
@@ -52,14 +52,15 @@ public:
         enable_ = false;
     }
 
-    void AppendContent(char action, const std::string &content)
+    void AppendContent(char action, const std::string& content)
     {
         if (enable_ == false) {
             return;
         }
 
-        auto nowUs = std::chrono::duration_cast<std::chrono::microseconds>(
-            std::chrono::steady_clock::now().time_since_epoch()).count();
+        auto nowUs =
+            std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch())
+                .count();
         std::string c;
         c.push_back(action);
         c.insert(c.end(), content.begin(), content.end());
@@ -71,7 +72,7 @@ private:
     bool enable_ = true;
 };
 
-void Trace::Start(const std::string &proc)
+void Trace::Start(const std::string& proc)
 {
     TraceContent::GetInstance().AppendContent('B', proc);
 }
@@ -81,7 +82,7 @@ void Trace::Finish()
     TraceContent::GetInstance().AppendContent('E', "");
 }
 
-void Trace::Count(const std::string &key, int val)
+void Trace::Count(const std::string& key, int val)
 {
     TraceContent::GetInstance().AppendContent('C', key + "|" + std::to_string(val));
 }

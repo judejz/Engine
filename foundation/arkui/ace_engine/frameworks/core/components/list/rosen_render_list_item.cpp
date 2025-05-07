@@ -40,7 +40,6 @@ constexpr double SCALE_END1 = 0.1;
 
 } // namespace
 
-
 void RosenRenderListItem::Paint(RenderContext& context, const Offset& offset)
 {
     if (GetRedraw()) {
@@ -85,13 +84,13 @@ void RosenRenderListItem::OnPaintFinish()
     if (!NearEqual(scale_, 1.0)) {
         Size size = GetLayoutSize();
         Offset globalOffset = GetGlobalOffset();
-        Offset scaleCenter = Offset(globalOffset.GetX() + size.Width() / 2.0,
-                                    globalOffset.GetY() + size.Height() / 2.0);
+        Offset scaleCenter =
+            Offset(globalOffset.GetX() + size.Width() / 2.0, globalOffset.GetY() + size.Height() / 2.0);
         size = size * scale_;
         accessibilityNode->SetScaleToChild(scale_);
         accessibilityNode->SetScaleCenterToChild(scaleCenter);
-        globalOffset = Offset(size.Width() * (1 - scale_) / 2.0 +  globalOffset.GetX(),
-                              size.Height() * (1 - scale_) / 2.0 +  globalOffset.GetY());
+        globalOffset = Offset(size.Width() * (1 - scale_) / 2.0 + globalOffset.GetX(),
+            size.Height() * (1 - scale_) / 2.0 + globalOffset.GetY());
         for (const auto& item : GetChildren()) {
             item->NotifyPaintFinish();
         }
@@ -191,9 +190,8 @@ void RosenRenderListItem::PaintWithFocusEffect(RenderContext& context, const Off
         border.SetBottomLeftRadius(corner.bottomLeftRadius);
         border.SetBottomRightRadius(corner.bottomRightRadius);
         frontDecoration->SetBorder(border);
-        RefPtr<RosenDecorationPainter> decorationPainter =
-            AceType::MakeRefPtr<RosenDecorationPainter>(frontDecoration, GetPaintRect(), GetPaintSize(),
-                pipelineContext ? pipelineContext->GetDipScale() : 1.0);
+        RefPtr<RosenDecorationPainter> decorationPainter = AceType::MakeRefPtr<RosenDecorationPainter>(
+            frontDecoration, GetPaintRect(), GetPaintSize(), pipelineContext ? pipelineContext->GetDipScale() : 1.0);
         decorationPainter->SetMargin(GetMarginInPx());
         auto canvas = static_cast<RosenRenderContext&>(context).GetCanvas();
         decorationPainter->PaintDecoration(offset, canvas, context);
@@ -245,20 +243,20 @@ void RosenRenderListItem::PaintItemDivider(RenderContext& context)
     auto canvas = static_cast<RosenRenderContext&>(context).GetCanvas();
 #ifndef USE_ROSEN_DRAWING
     if (isVertical) {
-        canvas->drawLine(startPointX, startPointY + dividerWidth / 2.0,
-            endPointX, endPointY + dividerWidth / 2.0, paint);
+        canvas->drawLine(
+            startPointX, startPointY + dividerWidth / 2.0, endPointX, endPointY + dividerWidth / 2.0, paint);
     } else {
-        canvas->drawLine(startPointX + dividerWidth / 2.0, startPointY,
-            endPointX + dividerWidth / 2.0, endPointY, paint);
+        canvas->drawLine(
+            startPointX + dividerWidth / 2.0, startPointY, endPointX + dividerWidth / 2.0, endPointY, paint);
     }
 #else
     canvas->AttachPen(pen);
     if (isVertical) {
-        canvas->DrawLine(RSPoint(startPointX, startPointY + dividerWidth / 2.0),
-            RSPoint(endPointX, endPointY + dividerWidth / 2.0));
+        canvas->DrawLine(
+            RSPoint(startPointX, startPointY + dividerWidth / 2.0), RSPoint(endPointX, endPointY + dividerWidth / 2.0));
     } else {
-        canvas->DrawLine(RSPoint(startPointX + dividerWidth / 2.0, startPointY),
-            RSPoint(endPointX + dividerWidth / 2.0, endPointY));
+        canvas->DrawLine(
+            RSPoint(startPointX + dividerWidth / 2.0, startPointY), RSPoint(endPointX + dividerWidth / 2.0, endPointY));
     }
     canvas->DetachPen();
 #endif
@@ -309,8 +307,7 @@ void RosenRenderListItem::PaintStickyEffect(RenderContext& context, const Offset
         canvas->drawCircle(center.GetX(), center.GetY(), radius, paint);
 #else
         pen.SetColor(Color::FromRGBO(grey, grey, grey, opacity).GetValue());
-        canvas->ClipRect(
-            RSRect(offset.GetX(), offset.GetY(), width, height), RSClipOp::INTERSECT);
+        canvas->ClipRect(RSRect(offset.GetX(), offset.GetY(), width, height), RSClipOp::INTERSECT);
         canvas->AttachPen(pen);
         canvas->DrawCircle(RSPoint(center.GetX(), center.GetY()), radius);
 #endif

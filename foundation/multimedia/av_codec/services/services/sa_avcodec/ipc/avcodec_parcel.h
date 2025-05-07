@@ -16,17 +16,17 @@
 #ifndef AVCODEC_PARCEL_H
 #define AVCODEC_PARCEL_H
 
-#include "meta/format.h"
 #include "message_parcel.h"
+#include "meta/format.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVCodecParcel {
 public:
-    AVCodecParcel() = delete;
-    ~AVCodecParcel() = delete;
-    static bool Marshalling(MessageParcel &parcel, const Media::Format &format);
-    static bool Unmarshalling(MessageParcel &parcel, Media::Format &format);
+  AVCodecParcel() = delete;
+  ~AVCodecParcel() = delete;
+  static bool Marshalling(MessageParcel &parcel, const Media::Format &format);
+  static bool Unmarshalling(MessageParcel &parcel, Media::Format &format);
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

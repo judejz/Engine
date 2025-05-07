@@ -22,36 +22,39 @@ namespace OHOS {
 namespace Media {
 class SteadyClock {
 public:
-    static int64_t GetCurrentTimeMs();
-    static int64_t GetCurrentTimeNanoSec();
-    SteadyClock();
-    ~SteadyClock() = default;
-    void Reset();
-    int64_t ElapsedMilliseconds();
-    int64_t ElapsedMicroseconds();
-    int64_t ElapsedNanoseconds();
-    int64_t ElapsedSeconds();
+  static int64_t GetCurrentTimeMs();
+  static int64_t GetCurrentTimeNanoSec();
+  SteadyClock();
+  ~SteadyClock() = default;
+  void Reset();
+  int64_t ElapsedMilliseconds();
+  int64_t ElapsedMicroseconds();
+  int64_t ElapsedNanoseconds();
+  int64_t ElapsedSeconds();
 
 private:
-    std::chrono::time_point<std::chrono::high_resolution_clock> begin_;
+  std::chrono::time_point<std::chrono::high_resolution_clock> begin_;
 };
 } // namespace Media
 } // namespace OHOS
 
 #if defined(PROFILE)
 #include "foundation/log.h"
-#define PROFILE_BEGIN(message, ...)                                                                                    \
-    do {                                                                                                               \
-        MEDIA_LOG_I(message ", timestamp(ms): " PUBLIC_LOG_D64, ##__VA_ARGS__, SteadyClock::GetCurrentTimeMs());      \
-    } while (0);                                                                                                       \
-    OHOS::Media::SteadyClock _steadyClock;
+#define PROFILE_BEGIN(message, ...)                                            \
+  do {                                                                         \
+    MEDIA_LOG_I(message ", timestamp(ms): " PUBLIC_LOG_D64, ##__VA_ARGS__,     \
+                SteadyClock::GetCurrentTimeMs());                              \
+  } while (0);                                                                 \
+  OHOS::Media::SteadyClock _steadyClock;
 #define PROFILE_RESET() _steadyClock.Reset()
 
-#define PROFILE_END(message, ...)                                                                                      \
-    do {                                                                                                               \
-        MEDIA_LOG_I(message ", timestamp(ms): " PUBLIC_LOG_D64 ", duration(ms): " PUBLIC_LOG_D64,                    \
-                    ##__VA_ARGS__, SteadyClock::GetCurrentTimeMs(), _steadyClock.ElapsedMilliseconds());               \
-    } while (0)
+#define PROFILE_END(message, ...)                                              \
+  do {                                                                         \
+    MEDIA_LOG_I(message ", timestamp(ms): " PUBLIC_LOG_D64                     \
+                        ", duration(ms): " PUBLIC_LOG_D64,                     \
+                ##__VA_ARGS__, SteadyClock::GetCurrentTimeMs(),                \
+                _steadyClock.ElapsedMilliseconds());                           \
+  } while (0)
 
 #else
 #define PROFILE_BEGIN(message, ...)

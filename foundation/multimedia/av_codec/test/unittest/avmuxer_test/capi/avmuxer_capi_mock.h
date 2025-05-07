@@ -16,26 +16,30 @@
 #ifndef AVMUXER_CAPI_MOCK_H
 #define AVMUXER_CAPI_MOCK_H
 
-#include "avmuxer_mock.h"
 #include "avformat_capi_mock.h"
+#include "avmuxer_mock.h"
 #include "native_avmuxer.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVMuxerCapiMock : public AVMuxerMock {
 public:
-    explicit AVMuxerCapiMock(OH_AVMuxer *muxer) : muxer_(muxer) {}
-    ~AVMuxerCapiMock() = default;
-    int32_t Destroy() override;
-    int32_t Start() override;
-    int32_t Stop() override;
-    int32_t AddTrack(int32_t &trackIndex, std::shared_ptr<FormatMock> &trackFormat) override;
-    int32_t WriteSample(uint32_t trackIndex, const uint8_t *sample, const OH_AVCodecBufferAttr &info) override;
-    int32_t WriteSampleBuffer(uint32_t trackIndex, const OH_AVBuffer *sample) override;
-    int32_t SetRotation(int32_t rotation) override;
-    int32_t SetTimedMetadata() override;
+  explicit AVMuxerCapiMock(OH_AVMuxer *muxer) : muxer_(muxer) {}
+  ~AVMuxerCapiMock() = default;
+  int32_t Destroy() override;
+  int32_t Start() override;
+  int32_t Stop() override;
+  int32_t AddTrack(int32_t &trackIndex,
+                   std::shared_ptr<FormatMock> &trackFormat) override;
+  int32_t WriteSample(uint32_t trackIndex, const uint8_t *sample,
+                      const OH_AVCodecBufferAttr &info) override;
+  int32_t WriteSampleBuffer(uint32_t trackIndex,
+                            const OH_AVBuffer *sample) override;
+  int32_t SetRotation(int32_t rotation) override;
+  int32_t SetTimedMetadata() override;
+
 private:
-    OH_AVMuxer *muxer_ = nullptr;
+  OH_AVMuxer *muxer_ = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

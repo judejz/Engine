@@ -18,17 +18,18 @@
 
 #include <native_engine/native_engine.h>
 #include <native_engine/native_value.h>
+
 #include "napi_common.h"
 #include "text_line_base.h"
-#include "typography_style.h"
 #include "typography.h"
+#include "typography_style.h"
 
 namespace OHOS::Rosen {
 class JsStrutStyleManager final {
 public:
     JsStrutStyleManager() = default;
     ~JsStrutStyleManager() = default;
-    static void Destructor(napi_env env, void *data, void *hint);
+    static void Destructor(napi_env env, void* data, void* hint);
     static napi_value Init(napi_env env, napi_value exportObj);
     static napi_value IsStrutStyleEqual(napi_env env, napi_callback_info info);
 

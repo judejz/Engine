@@ -99,7 +99,7 @@ HWTEST_F(RSDrawableTest, UpdateSaveRestore, TestSize.Level1)
     RSDrawable::Vec drawableVec;
     auto& properties = node.GetMutableRenderProperties();
     properties.clipToBounds_ = true;
-    RectF rect = {1.0, 2.0, 3.0, 4.0};
+    RectF rect = { 1.0, 2.0, 3.0, 4.0 };
     properties.clipRRect_ = std::make_optional<RRect>(rect, 1.0, 2.0);
     auto path = std::make_shared<RSPath>();
     properties.SetClipBounds(path);

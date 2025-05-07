@@ -81,8 +81,8 @@ public:
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsClip(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsCreateImageData(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsCreateImageData(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsPutImageData(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsGetImageData(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
@@ -95,18 +95,18 @@ public:
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsCreatePath2D(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsIsPointInStroke(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsIsPointInStroke(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsIsPointInPath(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsResetTransform(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
 
     // priority of OffscreenCanvasContext
-    static shared_ptr<JsValue> JsFillStyleGetter(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsFillStyleSetter(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsFillStyleGetter(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsFillStyleSetter(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsStrokeStyleGetter(const shared_ptr<JsRuntime>& runtime,
         const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsStrokeStyleSetter(const shared_ptr<JsRuntime>& runtime,
@@ -123,14 +123,14 @@ public:
         const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsMiterLimitSetter(const shared_ptr<JsRuntime>& runtime,
         const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsLineWidthGetter(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsLineWidthSetter(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsTextAlignGetter(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsTextAlignSetter(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsLineWidthGetter(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsLineWidthSetter(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsTextAlignGetter(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsTextAlignSetter(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsTextBaselineGetter(const shared_ptr<JsRuntime>& runtime,
         const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsTextBaselineSetter(const shared_ptr<JsRuntime>& runtime,
@@ -234,8 +234,8 @@ public:
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsPath2DRect(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsPath2DClosePath(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsPath2DClosePath(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
 
 private:
     static Gradient GetGradient(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value);

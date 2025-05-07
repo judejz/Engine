@@ -22,12 +22,12 @@ namespace OHOS::Ace {
 struct FontMetrics {
     enum FontMetricsFlags {
         UNDERLINE_THICKNESS_IS_VALID_FLAG = 1 << 0,
-        UNDERLINE_POSITION_IS_VALID_FLAG  = 1 << 1,
+        UNDERLINE_POSITION_IS_VALID_FLAG = 1 << 1,
         STRIKEOUT_THICKNESS_IS_VALID_FLAG = 1 << 2,
-        STRIKEOUT_POSITION_IS_VALID_FLAG  = 1 << 3,
-        BOUNDS_INVALID_FLAG               = 1 << 4,
+        STRIKEOUT_POSITION_IS_VALID_FLAG = 1 << 3,
+        BOUNDS_INVALID_FLAG = 1 << 4,
     };
- 
+
     uint32_t fFlags;
     float fTop;
     float fAscent;
@@ -45,13 +45,13 @@ struct FontMetrics {
     float fStrikeoutThickness;
     float fStrikeoutPosition;
 };
- 
+
 class RunMetrics {
 public:
     TextStyle textStyle;
     FontMetrics fontMetrics;
 };
- 
+
 struct TextLineMetrics {
     /** Text ascender height */
     double ascender;
@@ -79,16 +79,16 @@ struct TextLineMetrics {
     size_t startIndex;
     /** End Index */
     size_t endIndex;
- 
+
     FontMetrics firstCharMetrics;
- 
+
     /** The y position of the baseline for this line from the top of the paragraph */
     double baseline;
     /** Zero indexed line number */
     size_t lineNumber;
- 
+
     std::map<size_t, RunMetrics> runMetrics;
 };
 } // namespace OHOS::Ace
- 
+
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_TEXT_LAYOUT_INFO_H

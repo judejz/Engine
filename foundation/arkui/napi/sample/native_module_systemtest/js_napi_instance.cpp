@@ -88,8 +88,8 @@ napi_value InstanceDataInit(napi_env env, napi_value exports)
 {
     HILOG_INFO("%{public}s,called", __func__);
     napi_property_descriptor descriptors[] = { DECLARE_NAPI_FUNCTION("testGetModuleName", GetModuleName),
-        DECLARE_NAPI_FUNCTION("testSetInstanceData", SetInstanceData),
-        DECLARE_NAPI_FUNCTION("testGetInstanceData", GetInstanceData) };
+                                               DECLARE_NAPI_FUNCTION("testSetInstanceData", SetInstanceData),
+                                               DECLARE_NAPI_FUNCTION("testGetInstanceData", GetInstanceData) };
 
     NAPI_CALL(env, napi_define_properties(env, exports, sizeof(descriptors) / sizeof(*descriptors), descriptors));
 

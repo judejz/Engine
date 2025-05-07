@@ -14,8 +14,8 @@
  */
 
 #include <cstddef>
-#include <optional>
 #include <memory>
+#include <optional>
 
 #include "gtest/gtest.h"
 
@@ -40,7 +40,6 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-
 using namespace testing;
 using namespace testing::ext;
 namespace OHOS::Ace::NG {
@@ -52,11 +51,12 @@ DirtySwapConfig config;
 const std::string INIT_VALUE_1 = "hello1";
 constexpr double ARC_RADIUS_TO_DIAMETER = 2.0;
 constexpr double TRANSPARENT_VAL = 0;
-}
+} // namespace
 class FormPatternTest : public testing::Test {
 public:
     static void SetUpTestSuite();
     static void TearDownTestSuite();
+
 protected:
     static RefPtr<FormNode> CreateFromNode();
 };
@@ -93,9 +93,9 @@ HWTEST_F(FormPatternTest, FormPatternTest_001, TestSize.Level1)
     RefPtr<FormNode> frameNode = CreateFromNode();
     auto pattern = frameNode->GetPattern<FormPattern>();
     EXPECT_NE(pattern, nullptr);
-    
+
     EXPECT_EQ(pattern->scopeId_, 0);
-    auto  host = pattern->GetHost();
+    auto host = pattern->GetHost();
     EXPECT_NE(host, nullptr);
     pattern->frameNode_ = nullptr;
     pattern->OnAttachToFrameNode();
@@ -114,14 +114,12 @@ HWTEST_F(FormPatternTest, FormPatternTest_001, TestSize.Level1)
     EXPECT_EQ(pattern->scopeId_, 0);
     pattern->frameNode_ = host;
 
-
     RefPtr<SubContainer> subContainer = pattern->subContainer_;
     pattern->subContainer_ = nullptr;
     pattern->OnAttachToFrameNode();
     EXPECT_EQ(pattern->scopeId_, 0);
     pattern->subContainer_ = subContainer;
 }
-
 
 /**
  * @tc.name: FormPatternTest_003
@@ -133,7 +131,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_003, TestSize.Level1)
     RefPtr<FormNode> frameNode = CreateFromNode();
     auto pattern = frameNode->GetPattern<FormPattern>();
     EXPECT_NE(pattern, nullptr);
-    
+
     auto host = pattern->GetHost();
     EXPECT_NE(host, nullptr);
     pattern->OnAttachToFrameNode();
@@ -166,7 +164,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_004, TestSize.Level1)
     RefPtr<FormNode> frameNode = CreateFromNode();
     auto pattern = frameNode->GetPattern<FormPattern>();
     EXPECT_NE(pattern, nullptr);
-    
+
     EXPECT_FALSE(pattern->shouldResponseClick_);
     auto host = pattern->GetHost();
     EXPECT_NE(host, nullptr);
@@ -176,8 +174,8 @@ HWTEST_F(FormPatternTest, FormPatternTest_004, TestSize.Level1)
     pattern->shouldResponseClick_ = true;
     TouchEventInfo event("onTouchUp");
     TimeStamp timeStamp = event.timeStamp_;
-    std::chrono::duration<long, std::ratio<1, 1000>> millisecondDuration(MAX_CLICK_DURATION/1000000 + 10);
-    event.timeStamp_ = pattern->touchDownTime_ +  millisecondDuration;
+    std::chrono::duration<long, std::ratio<1, 1000>> millisecondDuration(MAX_CLICK_DURATION / 1000000 + 10);
+    event.timeStamp_ = pattern->touchDownTime_ + millisecondDuration;
     TouchLocationInfo touchLocationInfo(1);
     touchLocationInfo.SetTouchType(TouchType::UP);
     event.AddTouchLocationInfo(std::move(touchLocationInfo));
@@ -216,7 +214,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_005, TestSize.Level1)
     RefPtr<FormNode> frameNode = CreateFromNode();
     auto pattern = frameNode->GetPattern<FormPattern>();
     EXPECT_NE(pattern, nullptr);
-    
+
     TouchEventInfo event("onTouchDown");
     TouchLocationInfo touchLocationInfo(1);
     touchLocationInfo.SetTouchType(TouchType::DOWN);
@@ -329,8 +327,8 @@ HWTEST_F(FormPatternTest, FormPatternTest_009, TestSize.Level1)
     pattern->SetFormLinkInfos(infos);
     pattern->HandleEnableForm(true);
 
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
+    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     EXPECT_NE(textNode, nullptr);
     RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<OHOS::Ace::NG::LinearLayoutPattern>(true));
@@ -341,8 +339,8 @@ HWTEST_F(FormPatternTest, FormPatternTest_009, TestSize.Level1)
     pattern->HandleEnableForm(true);
     EXPECT_EQ(pattern->formChildrenNodeMap_.size(), 0);
 
-    RefPtr<FrameNode> textNode2 = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
+    RefPtr<FrameNode> textNode2 = FrameNode::CreateFrameNode(
+        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     EXPECT_NE(textNode2, nullptr);
     RefPtr<FrameNode> columnNode2 = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<OHOS::Ace::NG::LinearLayoutPattern>(true));
@@ -394,7 +392,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_011, TestSize.Level1)
     RefPtr<FrameNode> frameNode = CreateFromNode();
     auto pattern = frameNode->GetPattern<FormPattern>();
     EXPECT_NE(pattern, nullptr);
-    
+
     auto host = pattern->GetHost();
     pattern->SnapshotSurfaceNode();
     EXPECT_NE(host, nullptr);
@@ -429,7 +427,6 @@ HWTEST_F(FormPatternTest, FormPatternTest_012, TestSize.Level1)
     EXPECT_EQ(pattern->isSnapshot_, false);
     weak.refCounter_ = refBak;
 }
-
 
 /**
  * @tc.name: FormPatternTest_014
@@ -508,7 +505,8 @@ HWTEST_F(FormPatternTest, FormPatternTest_016, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(true));
     pattern->AddFormChildNode(FormChildNodeType::FORM_STATIC_IMAGE_NODE, childNode);
     pattern->formManagerBridge_ = nullptr;
-    pattern->DeleteImageNodeAfterRecover(true);;
+    pattern->DeleteImageNodeAfterRecover(true);
+    ;
     EXPECT_EQ(formNode->GetTotalChildCount(), 0);
     EXPECT_FALSE(childNode->isPropertyDiffMarked_);
 
@@ -540,7 +538,8 @@ HWTEST_F(FormPatternTest, FormPatternTest_017, TestSize.Level1)
 
     pattern->frameNode_ = nullptr;
     RefPtr<FrameNode> result = pattern->CreateImageNode();
-    EXPECT_EQ(result, nullptr);result = pattern->CreateImageNode();
+    EXPECT_EQ(result, nullptr);
+    result = pattern->CreateImageNode();
     EXPECT_EQ(result, nullptr);
     pattern->AttachToFrameNode(formNode);
 
@@ -548,7 +547,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_017, TestSize.Level1)
     EXPECT_NE(result, nullptr);
     int32_t num = formNode->GetTotalChildCount();
     EXPECT_EQ(num, 1);
-    
+
     result = pattern->CreateImageNode();
     num = formNode->GetTotalChildCount();
     EXPECT_EQ(num, 2);
@@ -620,7 +619,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_020, TestSize.Level1)
     int32_t num = renderContext->GetHost()->GetChildren().size();
     pattern->OnRebuildFrame();
     EXPECT_EQ(num, 0);
-    
+
     pattern->isSnapshot_ = true;
     pattern->frameNode_ = nullptr;
     pattern->OnRebuildFrame();
@@ -692,7 +691,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_002, TestSize.Level1)
     EXPECT_EQ(formNode->eventHub_->gestureEventHub_->clickEventActuator_->userCallback_, nullptr);
     host->layoutProperty_ = layoutProperty;
 
-    auto &&layoutConstraint = layoutProperty->calcLayoutConstraint_;
+    auto&& layoutConstraint = layoutProperty->calcLayoutConstraint_;
     std::unique_ptr<MeasureProperty> calcLayoutConstraint = std::make_unique<MeasureProperty>();
     CalcSize idealSize = { CalcLength(ZERO), CalcLength(ZERO) };
     calcLayoutConstraint->minSize = idealSize;
@@ -729,7 +728,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_006, TestSize.Level1)
 
     auto host = pattern->GetHost();
     auto layoutProperty = host->layoutProperty_;
-    auto &&layoutConstraint = layoutProperty->calcLayoutConstraint_;
+    auto&& layoutConstraint = layoutProperty->calcLayoutConstraint_;
     layoutConstraint = std::make_unique<MeasureProperty>();
     auto size = layoutConstraint->selfIdealSize;
     auto sizeHeight = size->Height();
@@ -744,7 +743,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_006, TestSize.Level1)
     host->layoutProperty_->calcLayoutConstraint_->selfIdealSize->width_->dimension_.unit_ = DimensionUnit::PX;
 
     host->layoutProperty_->borderWidth_ = std::make_unique<BorderWidthProperty>();
-    std::unique_ptr<BorderWidthProperty>  &&borderWidthProperty = std::move(host->layoutProperty_->borderWidth_);
+    std::unique_ptr<BorderWidthProperty>&& borderWidthProperty = std::move(host->layoutProperty_->borderWidth_);
     EXPECT_NE(borderWidthProperty, nullptr);
     std::optional<Dimension> topDimen = borderWidthProperty->topDimen;
     borderWidthProperty->topDimen->Reset();
@@ -795,7 +794,8 @@ HWTEST_F(FormPatternTest, FormPatternTest_013, TestSize.Level1)
     EXPECT_EQ(isSwap, false);
     host->layoutProperty_ = layoutProperty;
 
-    auto borderWidthProperty = std::make_unique<BorderWidthProperty>();;
+    auto borderWidthProperty = std::make_unique<BorderWidthProperty>();
+    ;
     EXPECT_NE(borderWidthProperty, nullptr);
     borderWidthProperty->topDimen->SetValue(1.0);
     isSwap = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
@@ -837,7 +837,6 @@ HWTEST_F(FormPatternTest, FormPatternTest_022, TestSize.Level1)
     EXPECT_TRUE(pattern->isJsCard_);
     EXPECT_EQ(pattern->cardInfo_.allowUpdate, info.allowUpdate);
 }
-
 
 /**
  * @tc.name: FormPatternTest_023
@@ -943,8 +942,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_024, TestSize.Level1)
     pattern->UpdateFormComponent(info);
     EXPECT_NE(pattern->GetSubContainer()->allowUpdate_, pattern->cardInfo_.allowUpdate);
 
-
-    EXPECT_NE(pattern-> formManagerBridge_, nullptr);
+    EXPECT_NE(pattern->formManagerBridge_, nullptr);
     pattern->InitFormManagerDelegate();
     pattern->UpdateFormComponent(info);
     EXPECT_NE(pattern->subContainer_->allowUpdate_, pattern->cardInfo_.allowUpdate);
@@ -953,7 +951,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_024, TestSize.Level1)
     pattern->UpdateFormComponent(info);
     EXPECT_EQ(pattern->cardInfo_.width, info.width);
 
-    info.obscuredMode  = !pattern->cardInfo_.obscuredMode;
+    info.obscuredMode = !pattern->cardInfo_.obscuredMode;
     pattern->UpdateFormComponent(info);
     EXPECT_EQ(pattern->cardInfo_.obscuredMode, info.obscuredMode);
 
@@ -961,7 +959,6 @@ HWTEST_F(FormPatternTest, FormPatternTest_024, TestSize.Level1)
     pattern->UpdateFormComponent(info);
     EXPECT_EQ(pattern->cardInfo_.obscuredMode, info.obscuredMode);
 }
-
 
 /**
  * @tc.name: FormPatternTest_025
@@ -1061,8 +1058,8 @@ HWTEST_F(FormPatternTest, FormPatternTest_026, TestSize.Level1)
     num = host->GetTotalChildCount();
     EXPECT_EQ(num, 0);
 
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
+    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode);
     auto textLayoutProperty = textNode->GetLayoutProperty<TextLayoutProperty>();
     textNode->layoutProperty_ = nullptr;
@@ -1108,8 +1105,8 @@ HWTEST_F(FormPatternTest, FormPatternTest_027, TestSize.Level1)
     EXPECT_EQ(num, 0);
 
     info.shape = -1;
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
+    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(true));
     EXPECT_NE(columnNode, nullptr);
@@ -1154,8 +1151,8 @@ HWTEST_F(FormPatternTest, FormPatternTest_028, TestSize.Level1)
     pattern->frameNode_ = formNode;
     EXPECT_NE(pattern, nullptr);
 
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
+    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode);
     RequestFormInfo info;
     auto host = pattern->GetHost();
@@ -1176,7 +1173,6 @@ HWTEST_F(FormPatternTest, FormPatternTest_028, TestSize.Level1)
     num = host->GetTotalChildCount();
     EXPECT_EQ(num, 0);
 }
-
 
 /**
  * @tc.name: FormPatternTest_029
@@ -1264,7 +1260,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_031, TestSize.Level1)
     int32_t dimensionHeight = pattern->GetFormDimensionHeight(0);
     EXPECT_EQ(dimensionHeight, 0);
 
-        dimensionHeight = pattern->GetFormDimensionHeight(0xFFFFFFFF);
+    dimensionHeight = pattern->GetFormDimensionHeight(0xFFFFFFFF);
     EXPECT_EQ(dimensionHeight, 0);
 
     pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);

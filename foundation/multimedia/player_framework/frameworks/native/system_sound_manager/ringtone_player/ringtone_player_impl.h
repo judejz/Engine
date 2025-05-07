@@ -21,7 +21,6 @@
 #include "system_sound_manager_impl.h"
 #include "system_sound_vibrator.h"
 
-
 namespace OHOS {
 namespace Media {
 class RingtonePlayerCallback;
@@ -30,56 +29,60 @@ class RingtonePlayerInterruptCallback;
 
 class RingtonePlayerImpl : public RingtonePlayer {
 public:
-    RingtonePlayerImpl(const std::shared_ptr<AbilityRuntime::Context> &context,
-        SystemSoundManagerImpl &sysSoundMgr, RingtoneType type);
-    ~RingtonePlayerImpl();
-    void NotifyEndofStreamEvent();
-    void NotifyInterruptEvent(const AudioStandard::InterruptEvent &interruptEvent);
+  RingtonePlayerImpl(const std::shared_ptr<AbilityRuntime::Context> &context,
+                     SystemSoundManagerImpl &sysSoundMgr, RingtoneType type);
+  ~RingtonePlayerImpl();
+  void NotifyEndofStreamEvent();
+  void
+  NotifyInterruptEvent(const AudioStandard::InterruptEvent &interruptEvent);
 
-    // RingtonePlayer override
-    RingtoneState GetRingtoneState() override;
-    int32_t Configure(const float &volume, const bool &loop) override;
-    int32_t Start() override;
-    int32_t Stop() override;
-    int32_t Release() override;
-    int32_t GetAudioRendererInfo(AudioStandard::AudioRendererInfo &rendererInfo) const override;
-    std::string GetTitle() override;
-    int32_t SetRingtonePlayerInterruptCallback(
-        const std::shared_ptr<RingtonePlayerInterruptCallback> &interruptCallback) override;
+  // RingtonePlayer override
+  RingtoneState GetRingtoneState() override;
+  int32_t Configure(const float &volume, const bool &loop) override;
+  int32_t Start() override;
+  int32_t Stop() override;
+  int32_t Release() override;
+  int32_t GetAudioRendererInfo(
+      AudioStandard::AudioRendererInfo &rendererInfo) const override;
+  std::string GetTitle() override;
+  int32_t SetRingtonePlayerInterruptCallback(
+      const std::shared_ptr<RingtonePlayerInterruptCallback> &interruptCallback)
+      override;
 
 private:
-    void InitPlayer(std::string &audioUri);
-    std::string GetHapticUriForAudioUri(const std::string &audioUri);
-    bool IsFileExisting(const std::string &fileUri);
-    std::string ChangeUri(const std::string &audioUri);
+  void InitPlayer(std::string &audioUri);
+  std::string GetHapticUriForAudioUri(const std::string &audioUri);
+  bool IsFileExisting(const std::string &fileUri);
+  std::string ChangeUri(const std::string &audioUri);
 
-    float volume_ = 1.0f;
-    bool loop_ = false;
-    std::string configuredUri_ = "";
-    std::shared_ptr<AudioHapticManager> audioHapticManager_ = nullptr;
-    int32_t sourceId_ = -1;
-    std::shared_ptr<AudioHapticPlayer> player_ = nullptr;
-    std::shared_ptr<AbilityRuntime::Context> context_;
-    std::shared_ptr<AudioHapticPlayerCallback> callback_ = nullptr;
-    std::shared_ptr<RingtonePlayerInterruptCallback> interruptCallback_ = nullptr;
-    SystemSoundManagerImpl &systemSoundMgr_;
-    RingtoneType type_ = RINGTONE_TYPE_SIM_CARD_0;
-    RingtoneState ringtoneState_ = STATE_NEW;
+  float volume_ = 1.0f;
+  bool loop_ = false;
+  std::string configuredUri_ = "";
+  std::shared_ptr<AudioHapticManager> audioHapticManager_ = nullptr;
+  int32_t sourceId_ = -1;
+  std::shared_ptr<AudioHapticPlayer> player_ = nullptr;
+  std::shared_ptr<AbilityRuntime::Context> context_;
+  std::shared_ptr<AudioHapticPlayerCallback> callback_ = nullptr;
+  std::shared_ptr<RingtonePlayerInterruptCallback> interruptCallback_ = nullptr;
+  SystemSoundManagerImpl &systemSoundMgr_;
+  RingtoneType type_ = RINGTONE_TYPE_SIM_CARD_0;
+  RingtoneState ringtoneState_ = STATE_NEW;
 
-    std::mutex playerMutex_;
+  std::mutex playerMutex_;
 };
 
 class RingtonePlayerCallback : public AudioHapticPlayerCallback {
 public:
-    explicit RingtonePlayerCallback(RingtonePlayerImpl &ringtonePlayerImpl);
-    virtual ~RingtonePlayerCallback() = default;
+  explicit RingtonePlayerCallback(RingtonePlayerImpl &ringtonePlayerImpl);
+  virtual ~RingtonePlayerCallback() = default;
 
-    void OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) override;
-    void OnEndOfStream(void) override;
-    void OnError(int32_t errorCode) override;
+  void
+  OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) override;
+  void OnEndOfStream(void) override;
+  void OnError(int32_t errorCode) override;
 
 private:
-    RingtonePlayerImpl &ringtonePlayerImpl_;
+  RingtonePlayerImpl &ringtonePlayerImpl_;
 };
 } // namespace Media
 } // namespace OHOS

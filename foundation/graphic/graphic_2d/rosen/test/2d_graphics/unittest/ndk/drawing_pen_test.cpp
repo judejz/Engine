@@ -17,8 +17,11 @@
 #include "drawing_color_filter.h"
 #include "drawing_error_code.h"
 #include "drawing_filter.h"
+#include "drawing_matrix.h"
+#include "drawing_path.h"
 #include "drawing_pen.h"
 #include "drawing_point.h"
+#include "drawing_rect.h"
 #include "drawing_shader_effect.h"
 #include "drawing_shadow_layer.h"
 #include "drawing_types.h"
@@ -26,9 +29,6 @@
 
 #include "effect/color_filter.h"
 #include "effect/filter.h"
-#include "drawing_path.h"
-#include "drawing_rect.h"
-#include "drawing_matrix.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -287,14 +287,14 @@ HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenCopy012, TestSize.Level1)
  */
 HWTEST_F(NativeDrawingPenTest, NativeDrawingPenTest_PenGetFillPath013, TestSize.Level1)
 {
-    OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
     OH_Drawing_PenSetWidth(pen, 10); // 10: width of pen
-    OH_Drawing_Path *dst = OH_Drawing_PathCreate();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(10, 10, 20, 20); // rect left[10], top[10], right[20], bottom[20]
-    OH_Drawing_Matrix *matrix = OH_Drawing_MatrixCreate();
+    OH_Drawing_Path* dst = OH_Drawing_PathCreate();
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(10, 10, 20, 20); // rect left[10], top[10], right[20], bottom[20]
+    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     EXPECT_FALSE(OH_Drawing_PenGetFillPath(pen, nullptr, dst, rect, matrix));
 
-    OH_Drawing_Path *src = OH_Drawing_PathCreate();
+    OH_Drawing_Path* src = OH_Drawing_PathCreate();
     OH_Drawing_PathMoveTo(src, 10, 10); // 10: point's x, 10 point's y
     OH_Drawing_PathLineTo(src, 20, 20); // 20: point's x, 20 point's y
     EXPECT_TRUE(OH_Drawing_PenGetFillPath(pen, src, dst, rect, matrix));

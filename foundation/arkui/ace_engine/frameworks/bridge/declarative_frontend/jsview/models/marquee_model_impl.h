@@ -17,6 +17,7 @@
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_MARQUEE_MODEL_IMPL_H
 
 #include <optional>
+
 #include "bridge/declarative_frontend/jsview/js_container_base.h"
 #include "core/components/marquee/marquee_component.h"
 #include "core/components_ng/pattern/marquee/marquee_model.h"

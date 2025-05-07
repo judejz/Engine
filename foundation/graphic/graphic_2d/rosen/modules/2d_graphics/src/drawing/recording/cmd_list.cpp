@@ -94,7 +94,7 @@ CmdListData CmdList::GetAllImageData() const
 OpDataHandle CmdList::AddImage(const Image& image)
 {
     std::lock_guard<std::recursive_mutex> lock(mutex_);
-    OpDataHandle ret = {0, 0};
+    OpDataHandle ret = { 0, 0 };
     uint32_t uniqueId = image.GetUniqueID();
 
     for (auto iter = imageHandleVec_.begin(); iter != imageHandleVec_.end(); iter++) {
@@ -114,9 +114,9 @@ OpDataHandle CmdList::AddImage(const Image& image)
         return ret;
     }
     uint32_t offset = imageAllocator_.AddrToOffset(addr);
-    imageHandleVec_.push_back(std::pair<uint32_t, OpDataHandle>(uniqueId, {offset, data->GetSize()}));
+    imageHandleVec_.push_back(std::pair<uint32_t, OpDataHandle>(uniqueId, { offset, data->GetSize() }));
 
-    return {offset, data->GetSize()};
+    return { offset, data->GetSize() };
 }
 
 std::shared_ptr<Image> CmdList::GetImage(const OpDataHandle& imageHandle)
@@ -194,7 +194,7 @@ std::shared_ptr<ExtendObject> CmdList::GetExtendObject(uint32_t index)
 uint32_t CmdList::GetAllExtendObject(std::vector<std::shared_ptr<ExtendObject>>& objectList)
 {
     std::lock_guard<std::mutex> lock(extendObjectMutex_);
-    for (const auto &object : extendObjectVec_) {
+    for (const auto& object : extendObjectVec_) {
         objectList.emplace_back(object);
     }
     return objectList.size();
@@ -203,7 +203,7 @@ uint32_t CmdList::GetAllExtendObject(std::vector<std::shared_ptr<ExtendObject>>&
 uint32_t CmdList::SetupExtendObject(const std::vector<std::shared_ptr<ExtendObject>>& objectList)
 {
     std::lock_guard<std::mutex> lock(extendObjectMutex_);
-    for (const auto &object : objectList) {
+    for (const auto& object : objectList) {
         extendObjectVec_.emplace_back(object);
     }
     return extendObjectVec_.size();
@@ -228,7 +228,7 @@ std::shared_ptr<ExtendImageObject> CmdList::GetImageObject(uint32_t id)
 uint32_t CmdList::GetAllObject(std::vector<std::shared_ptr<ExtendImageObject>>& objectList)
 {
     std::lock_guard<std::mutex> lock(imageObjectMutex_);
-    for (const auto &object : imageObjectVec_) {
+    for (const auto& object : imageObjectVec_) {
         objectList.emplace_back(object);
     }
     return objectList.size();
@@ -237,7 +237,7 @@ uint32_t CmdList::GetAllObject(std::vector<std::shared_ptr<ExtendImageObject>>& 
 uint32_t CmdList::SetupObject(const std::vector<std::shared_ptr<ExtendImageObject>>& objectList)
 {
     std::lock_guard<std::mutex> lock(imageObjectMutex_);
-    for (const auto &object : objectList) {
+    for (const auto& object : objectList) {
         imageObjectVec_.emplace_back(object);
     }
     return imageObjectVec_.size();
@@ -262,7 +262,7 @@ std::shared_ptr<ExtendImageBaseObj> CmdList::GetImageBaseObj(uint32_t id)
 uint32_t CmdList::GetAllBaseObj(std::vector<std::shared_ptr<ExtendImageBaseObj>>& objectList)
 {
     std::lock_guard<std::mutex> lock(imageBaseObjMutex_);
-    for (const auto &object : imageBaseObjVec_) {
+    for (const auto& object : imageBaseObjVec_) {
         objectList.emplace_back(object);
     }
     return objectList.size();
@@ -271,7 +271,7 @@ uint32_t CmdList::GetAllBaseObj(std::vector<std::shared_ptr<ExtendImageBaseObj>>
 uint32_t CmdList::SetupBaseObj(const std::vector<std::shared_ptr<ExtendImageBaseObj>>& objectList)
 {
     std::lock_guard<std::mutex> lock(imageBaseObjMutex_);
-    for (const auto &object : objectList) {
+    for (const auto& object : objectList) {
         imageBaseObjVec_.emplace_back(object);
     }
     return imageBaseObjVec_.size();
@@ -310,7 +310,7 @@ sptr<SurfaceBuffer> CmdList::GetSurfaceBuffer(uint32_t id)
 uint32_t CmdList::GetAllSurfaceBuffer(std::vector<sptr<SurfaceBuffer>>& objectList)
 {
     std::lock_guard<std::mutex> lock(surfaceBufferMutex_);
-    for (const auto &object : surfaceBufferVec_) {
+    for (const auto& object : surfaceBufferVec_) {
         objectList.emplace_back(object);
     }
     return static_cast<uint32_t>(objectList.size());
@@ -319,14 +319,14 @@ uint32_t CmdList::GetAllSurfaceBuffer(std::vector<sptr<SurfaceBuffer>>& objectLi
 uint32_t CmdList::SetupSurfaceBuffer(const std::vector<sptr<SurfaceBuffer>>& objectList)
 {
     std::lock_guard<std::mutex> lock(surfaceBufferMutex_);
-    for (const auto &object : objectList) {
+    for (const auto& object : objectList) {
         surfaceBufferVec_.emplace_back(object);
     }
     return static_cast<uint32_t>(surfaceBufferVec_.size());
 }
 #endif
 
-uint32_t CmdList::AddDrawFuncOjb(const std::shared_ptr<ExtendDrawFuncObj> &object)
+uint32_t CmdList::AddDrawFuncOjb(const std::shared_ptr<ExtendDrawFuncObj>& object)
 {
     std::lock_guard<std::mutex> lock(drawFuncObjMutex_);
     drawFuncObjVec_.emplace_back(object);

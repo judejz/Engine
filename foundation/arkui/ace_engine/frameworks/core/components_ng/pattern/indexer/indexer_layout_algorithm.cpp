@@ -63,8 +63,8 @@ void IndexerLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     auto maxItemWidth = adaptiveWidth ? GetMaxItemWidth(layoutWrapper) : 0.0f;
     auto contentWidth = adaptiveWidth ? (GreatOrEqual(maxItemWidth, itemSize_) ? maxItemWidth : itemSize_) : itemSize_;
     auto frameWidth = selfIdealSize.Width().has_value()
-                           ? selfIdealSize.Width().value()
-                           : std::clamp(contentWidth + horizontalPadding, 0.0f, layoutConstraint.maxSize.Width());
+                          ? selfIdealSize.Width().value()
+                          : std::clamp(contentWidth + horizontalPadding, 0.0f, layoutConstraint.maxSize.Width());
     itemWidth_ = GreatNotEqual(frameWidth - horizontalPadding, 0.0f) ? frameWidth - horizontalPadding : 0.0f;
 
     auto contentHeight = childCount * itemSize_;
@@ -126,8 +126,7 @@ void IndexerLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     auto translate = Alignment::GetAlignPosition(size, contentSize, align);
     for (int32_t i = 0; i < childCount; i++) {
         const auto& child = layoutWrapper->GetChildByIndex(i);
-        child->GetGeometryNode()->SetMarginFrameOffset(
-            translate + paddingOffset + OffsetF(0, itemHeight_ * i));
+        child->GetGeometryNode()->SetMarginFrameOffset(translate + paddingOffset + OffsetF(0, itemHeight_ * i));
         child->Layout();
     }
 }
@@ -147,11 +146,13 @@ OffsetT<Dimension> IndexerLayoutAlgorithm::GetPositionOfPopupNode(
     auto top = padding.top.value_or(0);
     if (IsPopupAtLeft(layoutProperty, alignment)) {
         userDefinePositionX = (userDefineSpace ? userDefineSpace.value().ConvertToPx() + indexerWidth
-                                    : userDefinePositionX + indexerWidth / 2) - left;
+                                               : userDefinePositionX + indexerWidth / 2) -
+                              left;
     } else {
         auto bubbleSize = Dimension(BUBBLE_BOX_SIZE, DimensionUnit::VP).ConvertToPx();
-        userDefinePositionX = (userDefineSpace ? -userDefineSpace.value().ConvertToPx()
-                                    : -userDefinePositionX + indexerWidth / 2)  - left - bubbleSize;
+        userDefinePositionX =
+            (userDefineSpace ? -userDefineSpace.value().ConvertToPx() : -userDefinePositionX + indexerWidth / 2) -
+            left - bubbleSize;
     }
     userDefinePositionY -= top;
     return OffsetT<Dimension>(Dimension(userDefinePositionX), Dimension(userDefinePositionY));

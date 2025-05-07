@@ -27,7 +27,7 @@ void PageTransitionModelImpl::SetSlideEffect(SlideEffect effect)
     }
 }
 
-void PageTransitionModelImpl::SetTranslateEffect(const NG::TranslateOptions &option)
+void PageTransitionModelImpl::SetTranslateEffect(const NG::TranslateOptions& option)
 {
     const auto& pageTransition = GetPageTransition();
     if (pageTransition) {
@@ -35,7 +35,7 @@ void PageTransitionModelImpl::SetTranslateEffect(const NG::TranslateOptions &opt
     }
 }
 
-void PageTransitionModelImpl::SetScaleEffect(const NG::ScaleOptions &option)
+void PageTransitionModelImpl::SetScaleEffect(const NG::ScaleOptions& option)
 {
     const auto& pageTransition = GetPageTransition();
     if (pageTransition) {

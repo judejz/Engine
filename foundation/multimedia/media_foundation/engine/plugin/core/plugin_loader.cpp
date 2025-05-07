@@ -29,69 +29,68 @@
 
 using namespace OHOS::Media::Plugin;
 
-std::shared_ptr<PluginLoader> PluginLoader::Create(const std::string& name, const std::string& path)
-{
-    if (name.empty() || path.empty()) {
-        return {};
-    }
-    return CheckSymbol(LoadPluginFile(path), name);
-}
-
-RegisterFunc PluginLoader::FetchRegisterFunction()
-{
-    return registerFunc_;
-}
-
-UnregisterFunc PluginLoader::FetchUnregisterFunction()
-{
-    return unregisterFunc_;
-}
-
-void* PluginLoader::LoadPluginFile(const std::string& path)
-{
-#if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
-    return ::LoadLibraryA(path.c_str());
-#else
-    auto pathStr = path.c_str();
-    if (pathStr) {
-        auto ptr = ::dlopen(pathStr, RTLD_NOW);
-        if (ptr == nullptr) {
-            MEDIA_LOG_E("dlopen failed due to " PUBLIC_LOG_S, ::dlerror());
-        }
-        return ptr;
-    }
-    return nullptr;
-#endif
-}
-
-std::shared_ptr<PluginLoader> PluginLoader::CheckSymbol(void* handler, const std::string& name)
-{
-    if (handler) {
-        std::string registerFuncName = "register_" + name;
-        std::string unregisterFuncName = "unregister_" + name;
-        RegisterFunc registerFunc = nullptr;
-        UnregisterFunc unregisterFunc = nullptr;
-#if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
-        registerFunc = (RegisterFunc)(::GetProcAddress((HMODULE)handler, registerFuncName.c_str()));
-        unregisterFunc = (UnregisterFunc)(::GetProcAddress((HMODULE)handler, unregisterFuncName.c_str()));
-#else
-        registerFunc = (RegisterFunc)(::dlsym(handler, registerFuncName.c_str()));
-        unregisterFunc = (UnregisterFunc)(::dlsym(handler, unregisterFuncName.c_str()));
-#endif
-        if (registerFunc && unregisterFunc) {
-            std::shared_ptr<PluginLoader> loader(new PluginLoader(), [&] (void*) {
-                if (handler) {
-#if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
-                    ::FreeLibrary((HMODULE)handler);
-#endif
-                }
-            });
-            loader->registerFunc_ = registerFunc;
-            loader->unregisterFunc_ = unregisterFunc;
-            return loader;
-        } else {
-            MEDIA_LOG_W("register or unregister found is not found in " PUBLIC_LOG_S, name.c_str());
-        }
-    }
+std::shared_ptr<PluginLoader> PluginLoader::Create(const std::string &name,
+                                                   const std::string &path) {
+  if (name.empty() || path.empty()) {
     return {};
+  }
+  return CheckSymbol(LoadPluginFile(path), name);
+}
+
+RegisterFunc PluginLoader::FetchRegisterFunction() { return registerFunc_; }
+
+UnregisterFunc PluginLoader::FetchUnregisterFunction() {
+  return unregisterFunc_;
+}
+
+void *PluginLoader::LoadPluginFile(const std::string &path) {
+#if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
+  return ::LoadLibraryA(path.c_str());
+#else
+  auto pathStr = path.c_str();
+  if (pathStr) {
+    auto ptr = ::dlopen(pathStr, RTLD_NOW);
+    if (ptr == nullptr) {
+      MEDIA_LOG_E("dlopen failed due to " PUBLIC_LOG_S, ::dlerror());
+    }
+    return ptr;
+  }
+  return nullptr;
+#endif
+}
+
+std::shared_ptr<PluginLoader>
+PluginLoader::CheckSymbol(void *handler, const std::string &name) {
+  if (handler) {
+    std::string registerFuncName = "register_" + name;
+    std::string unregisterFuncName = "unregister_" + name;
+    RegisterFunc registerFunc = nullptr;
+    UnregisterFunc unregisterFunc = nullptr;
+#if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
+    registerFunc = (RegisterFunc)(::GetProcAddress((HMODULE)handler,
+                                                   registerFuncName.c_str()));
+    unregisterFunc = (UnregisterFunc)(::GetProcAddress(
+        (HMODULE)handler, unregisterFuncName.c_str()));
+#else
+    registerFunc = (RegisterFunc)(::dlsym(handler, registerFuncName.c_str()));
+    unregisterFunc =
+        (UnregisterFunc)(::dlsym(handler, unregisterFuncName.c_str()));
+#endif
+    if (registerFunc && unregisterFunc) {
+      std::shared_ptr<PluginLoader> loader(new PluginLoader(), [&](void *) {
+        if (handler) {
+#if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
+          ::FreeLibrary((HMODULE)handler);
+#endif
+        }
+      });
+      loader->registerFunc_ = registerFunc;
+      loader->unregisterFunc_ = unregisterFunc;
+      return loader;
+    } else {
+      MEDIA_LOG_W("register or unregister found is not found in " PUBLIC_LOG_S,
+                  name.c_str());
+    }
+  }
+  return {};
 }

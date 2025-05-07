@@ -63,5 +63,5 @@ public:
     }
 };
 
-}
+} // namespace OHOS::Ace::Framework
 #endif // OHOS_ACE_FRAMEWORK_UTILS_H

@@ -37,15 +37,14 @@
 #ifndef OHOS_DRM_NATIVE_MEDIA_KEY_SESSION_H
 #define OHOS_DRM_NATIVE_MEDIA_KEY_SESSION_H
 
-#include <stdint.h>
-#include <stdbool.h>
-#include <stdio.h>
-#include "native_drm_err.h"
 #include "native_drm_common.h"
+#include "native_drm_err.h"
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /**
@@ -58,33 +57,38 @@ extern "C"
  * @since 11
  * @version 1.0
  */
-typedef  Drm_ErrCode (*MediaKeySession_EventCallback)(DRM_EventType eventType, uint8_t *info,
-    int32_t infoLen, char *extra);
+typedef Drm_ErrCode (*MediaKeySession_EventCallback)(DRM_EventType eventType,
+                                                     uint8_t *info,
+                                                     int32_t infoLen,
+                                                     char *extra);
 
 /**
  * @brief Call back will be invoked when key changes.
  * @param keysInfo Key info gotten from media key system.
  * @param newKeysAvailable Whether new keys available.
- * @return DRM_ERR_INVALID_VAL when the params checked failure, return DRM_ERR_OK when function called successfully.
+ * @return DRM_ERR_INVALID_VAL when the params checked failure, return
+ * DRM_ERR_OK when function called successfully.
  * @since 11
  * @version 1.0
  */
-typedef  Drm_ErrCode (*MediaKeySession_KeyChangeCallback)(DRM_KeysInfo *keysInfo, bool newKeysAvailable);
+typedef Drm_ErrCode (*MediaKeySession_KeyChangeCallback)(DRM_KeysInfo *keysInfo,
+                                                         bool newKeysAvailable);
 
 /**
- * @brief MediaKeySession_Callback struct, used to listen event like key expired and key change etc..
+ * @brief MediaKeySession_Callback struct, used to listen event like key expired
+ * and key change etc..
  * @since 11
  * @version 1.0
  */
 typedef struct MediaKeySession_Callback {
-    /**
-     * Normal event callback like key expired etc..
-     */
-    MediaKeySession_EventCallback eventCallback;
-    /**
-     * Key change callback for keys change event.
-     */
-    MediaKeySession_KeyChangeCallback keyChangeCallback;
+  /**
+   * Normal event callback like key expired etc..
+   */
+  MediaKeySession_EventCallback eventCallback;
+  /**
+   * Key change callback for keys change event.
+   */
+  MediaKeySession_KeyChangeCallback keyChangeCallback;
 } MediaKeySession_Callback;
 
 /**
@@ -98,35 +102,39 @@ typedef struct MediaKeySession_Callback {
  * @since 12
  * @version 1.0
  */
-typedef Drm_ErrCode (*OH_MediaKeySession_EventCallback)(MediaKeySession *mediaKeySessoin, DRM_EventType eventType,
-    uint8_t *info, int32_t infoLen, char *extra);
+typedef Drm_ErrCode (*OH_MediaKeySession_EventCallback)(
+    MediaKeySession *mediaKeySessoin, DRM_EventType eventType, uint8_t *info,
+    int32_t infoLen, char *extra);
 
 /**
  * @brief Call back will be invoked when key changes.
  * @param mediaKeySessoin MediaKeySession instance.
  * @param keysInfo Key info gotten from media key system.
  * @param newKeysAvailable Whether new keys available.
- * @return DRM_ERR_INVALID_VAL when the params checked failure, return DRM_ERR_OK when function called successfully.
+ * @return DRM_ERR_INVALID_VAL when the params checked failure, return
+ * DRM_ERR_OK when function called successfully.
  * @since 12
  * @version 1.0
  */
-typedef Drm_ErrCode (*OH_MediaKeySession_KeyChangeCallback)(MediaKeySession *mediaKeySessoin, DRM_KeysInfo *keysInfo,
+typedef Drm_ErrCode (*OH_MediaKeySession_KeyChangeCallback)(
+    MediaKeySession *mediaKeySessoin, DRM_KeysInfo *keysInfo,
     bool newKeysAvailable);
 
 /**
- * @brief MediaKeySession_Callback struct, used to listen event like key expired and key change etc..
+ * @brief MediaKeySession_Callback struct, used to listen event like key expired
+ * and key change etc..
  * @since 12
  * @version 1.0
  */
 typedef struct OH_MediaKeySession_Callback {
-    /**
-     * Normal event callback like key expired etc..
-     */
-    OH_MediaKeySession_EventCallback eventCallback;
-    /**
-     * Key change callback for keys change event.
-     */
-    OH_MediaKeySession_KeyChangeCallback keyChangeCallback;
+  /**
+   * Normal event callback like key expired etc..
+   */
+  OH_MediaKeySession_EventCallback eventCallback;
+  /**
+   * Key change callback for keys change event.
+   */
+  OH_MediaKeySession_KeyChangeCallback keyChangeCallback;
 } OH_MediaKeySession_Callback;
 
 /**
@@ -136,13 +144,15 @@ typedef struct OH_MediaKeySession_Callback {
  * @param mediaKeyRequest Media key request.
  * @return {@link DRM_ERR_OK} 0 - Success.
  *         {@link DRM_ERR_NO_MEMORY} 24700501 - Memory errors.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_GenerateMediaKeyRequest(MediaKeySession *mediaKeySession,
-    DRM_MediaKeyRequestInfo *info, DRM_MediaKeyRequest *mediaKeyRequest);
+Drm_ErrCode OH_MediaKeySession_GenerateMediaKeyRequest(
+    MediaKeySession *mediaKeySession, DRM_MediaKeyRequestInfo *info,
+    DRM_MediaKeyRequest *mediaKeyRequest);
 
 /**
  * @brief Process media key response.
@@ -150,16 +160,19 @@ Drm_ErrCode OH_MediaKeySession_GenerateMediaKeyRequest(MediaKeySession *mediaKey
  * @param response Media Key resposne.
  * @param responseLen Media Key resposne len.
  * @param offlineMediaKeyId Offline media key identifier.
- * @param offlineMediaKeyIdLen Offline media key identifier len for in buffer and out data.
+ * @param offlineMediaKeyIdLen Offline media key identifier len for in buffer
+and out data.
  * @return {@link DRM_ERR_OK} 0 - Success.
  *         {@link DRM_ERR_NO_MEMORY} 24700501 - Memory errors.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_ProcessMediaKeyResponse(MediaKeySession *mediaKeySession,
-    uint8_t *response, int32_t responseLen, uint8_t *offlineMediaKeyId, int32_t *offlineMediaKeyIdLen);
+Drm_ErrCode OH_MediaKeySession_ProcessMediaKeyResponse(
+    MediaKeySession *mediaKeySession, uint8_t *response, int32_t responseLen,
+    uint8_t *offlineMediaKeyId, int32_t *offlineMediaKeyIdLen);
 
 /**
  * @brief Check media key status.
@@ -167,20 +180,23 @@ Drm_ErrCode OH_MediaKeySession_ProcessMediaKeyResponse(MediaKeySession *mediaKey
  * @param mediaKeyStatus Media key status.
  * @return {@link DRM_ERR_OK} 0 - Success.
  *         {@link DRM_ERR_NO_MEMORY} 24700501 - Memory errors.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_CheckMediaKeyStatus(MediaKeySession *mediaKeySessoin,
-    DRM_MediaKeyStatus *mediaKeyStatus);
+Drm_ErrCode
+OH_MediaKeySession_CheckMediaKeyStatus(MediaKeySession *mediaKeySessoin,
+                                       DRM_MediaKeyStatus *mediaKeyStatus);
 
 /**
  * @brief Clear media keys of the current session .
  * @param mediaKeySession Media key session instance.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
@@ -192,16 +208,19 @@ Drm_ErrCode OH_MediaKeySession_ClearMediaKeys(MediaKeySession *mediaKeySessoin);
  * @param offlineMediaKeyId Offline media key identifier.
  * @param offlineMediaKeyIdLen Offline media key identifier len.
  * @param releaseRequest Media Key release request.
- * @param releaseRequestLen Media Key release request len for in buffer and out data.
+ * @param releaseRequestLen Media Key release request len for in buffer and out
+data.
  * @return {@link DRM_ERR_OK} 0 - Success.
  *         {@link DRM_ERR_NO_MEMORY} 24700501 - Memory errors.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_GenerateOfflineReleaseRequest(MediaKeySession *mediaKeySessoin,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t *releaseRequest,
+Drm_ErrCode OH_MediaKeySession_GenerateOfflineReleaseRequest(
+    MediaKeySession *mediaKeySessoin, uint8_t *offlineMediaKeyId,
+    int32_t offlineMediaKeyIdLen, uint8_t *releaseRequest,
     int32_t *releaseRequestLen);
 
 /**
@@ -212,13 +231,15 @@ Drm_ErrCode OH_MediaKeySession_GenerateOfflineReleaseRequest(MediaKeySession *me
  * @param releaseReponse Media Key resposne.
  * @param releaseReponseLen Media Key resposne len.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_ProcessOfflineReleaseResponse(MediaKeySession *mediaKeySessoin,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t *releaseReponse,
+Drm_ErrCode OH_MediaKeySession_ProcessOfflineReleaseResponse(
+    MediaKeySession *mediaKeySessoin, uint8_t *offlineMediaKeyId,
+    int32_t offlineMediaKeyIdLen, uint8_t *releaseReponse,
     int32_t releaseReponseLen);
 
 /**
@@ -227,25 +248,30 @@ Drm_ErrCode OH_MediaKeySession_ProcessOfflineReleaseResponse(MediaKeySession *me
  * @param offlineMediaKeyId Offline media key identifier.
  * @param offlineMediaKeyIdLen Offline media key identifier len.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_RestoreOfflineMediaKeys(MediaKeySession *mediaKeySessoin,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen);
+Drm_ErrCode
+OH_MediaKeySession_RestoreOfflineMediaKeys(MediaKeySession *mediaKeySessoin,
+                                           uint8_t *offlineMediaKeyId,
+                                           int32_t offlineMediaKeyIdLen);
 
 /**
  * @brief Get content protection level of the session.
  * @param mediaKeySession Media key session instance.
  * @param contentProtectionLevel Content protection level.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(MediaKeySession *mediaKeySessoin,
+Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(
+    MediaKeySession *mediaKeySessoin,
     DRM_ContentProtectionLevel *contentProtectionLevel);
 
 /**
@@ -254,44 +280,49 @@ Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(MediaKeySession *mediaK
  * @param mimeType The media type.
  * @param status Whether secure decoder is required.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_RequireSecureDecoderModule(MediaKeySession *mediaKeySessoin,
-    const char *mimeType, bool *status);
+Drm_ErrCode OH_MediaKeySession_RequireSecureDecoderModule(
+    MediaKeySession *mediaKeySessoin, const char *mimeType, bool *status);
 
 /**
  * @brief Set media key session event callback.
  * @param mediaKeySession Media key session instance.
  * @param callback Callback to be set to the media key session.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_SetMediaKeySessionCallback(MediaKeySession *mediaKeySessoin,
-    MediaKeySession_Callback *callback);
+Drm_ErrCode OH_MediaKeySession_SetMediaKeySessionCallback(
+    MediaKeySession *mediaKeySessoin, MediaKeySession_Callback *callback);
 
 /**
  * @brief Set media key session event callback.
  * @param mediaKeySession Media key session instance.
  * @param callback Callback to be set to the media key session.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.
  * @since 12
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_SetCallback(MediaKeySession *mediaKeySessoin,
-    OH_MediaKeySession_Callback *callback);
+Drm_ErrCode
+OH_MediaKeySession_SetCallback(MediaKeySession *mediaKeySessoin,
+                               OH_MediaKeySession_Callback *callback);
 
 /**
  * @brief Release the resource before the session gonna be unused.
  * @param mediaKeySession Media key session instance.
  * @return {@link DRM_ERR_OK} 0 - Success.
- *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a null pointer or invalid.
- *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal error occurred, it is recommended to check the logs.
+ *         {@link DRM_ERR_INVALID_VAL} 24700503 - The parameter passed in is a
+null pointer or invalid.  *         {@link DRM_ERR_UNKNOWN} 24700506 - Internal
+error occurred, it is recommended to check the logs.
  * @since 11
  * @version 1.0
  */

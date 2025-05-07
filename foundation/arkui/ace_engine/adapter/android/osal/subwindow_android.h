@@ -67,8 +67,8 @@ public:
 
     void UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menuScale, bool isRedragStart) override;
 
-    void ContextMenuSwitchDragPreviewAnimationtNG(const RefPtr<NG::FrameNode>& dragPreviewNode,
-        const NG::OffsetF& offset) override {};
+    void ContextMenuSwitchDragPreviewAnimationtNG(
+        const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset) override {};
 
     void UpdatePreviewPosition() override {};
 
@@ -78,7 +78,7 @@ public:
     }
 
     void ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent = true) override {}
-    
+
     void ShowPopupNG(int32_t targetId, const NG::PopupInfo& popupInfo,
         const std::function<void(int32_t)>&& onWillDismiss = nullptr, bool interactiveDismiss = true) override;
 
@@ -100,7 +100,8 @@ public:
     // void ShowDialogNGPrepare() override {}
 
     RefPtr<NG::FrameNode> ShowDialogNGWithNode(
-        const DialogProperties& dialogProps, const RefPtr<NG::UINode>& customNode) override {}
+        const DialogProperties& dialogProps, const RefPtr<NG::UINode>& customNode) override
+    {}
 
     void ClearPopupNG() override;
 
@@ -129,13 +130,16 @@ public:
 
     void ShowDialog(const std::string& title, const std::string& message, const std::vector<ButtonInfo>& buttons,
         bool autoCancel, std::function<void(int32_t, int32_t)>&& callback,
-        const std::set<std::string>& callbacks) override {}
+        const std::set<std::string>& callbacks) override
+    {}
 
     void ShowDialog(const PromptDialogAttr& dialogAttr, const std::vector<ButtonInfo>& buttons,
-        std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks) override {}
+        std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks) override
+    {}
 
     void ShowActionMenu(const std::string& title, const std::vector<ButtonInfo>& button,
-        std::function<void(int32_t, int32_t)>&& callback) override {}
+        std::function<void(int32_t, int32_t)>&& callback) override
+    {}
 
     void CloseDialog(int32_t instanceId) override {}
 
@@ -143,7 +147,7 @@ public:
 
     void CloseCustomDialog(const int32_t dialogId) override {}
 
-    void CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)> &&callback) override {}
+    void CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback) override {}
 
     void OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback) override;
 
@@ -152,7 +156,8 @@ public:
     void CloseCustomDialogNG(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback) override {}
 
     void UpdateCustomDialogNG(const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps,
-        std::function<void(int32_t)>&& callback) override {}
+        std::function<void(int32_t)>&& callback) override
+    {}
 
     const RefPtr<NG::OverlayManager> GetOverlayManager() override;
 

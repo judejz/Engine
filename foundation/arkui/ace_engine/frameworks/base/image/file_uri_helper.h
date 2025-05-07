@@ -16,6 +16,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_BASE_IMAGE_ACE_FILE_URI_HELPER_H
 
 #include <string>
+
 #include "base/memory/ace_type.h"
 
 namespace OHOS::Ace {

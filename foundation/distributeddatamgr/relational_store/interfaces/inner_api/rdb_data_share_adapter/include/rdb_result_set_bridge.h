@@ -16,8 +16,8 @@
 #ifndef RDB_RESULT_SET_BRIDGE_H
 #define RDB_RESULT_SET_BRIDGE_H
 
-#include "result_set.h"
 #include "rdb_errno.h"
+#include "result_set.h"
 #include "result_set_bridge.h"
 #include "string.h"
 
@@ -28,20 +28,22 @@ class ResultSet;
 namespace RdbDataShareAdapter {
 class API_EXPORT RdbResultSetBridge : public DataShare::ResultSetBridge {
 public:
-    using ResultSet = NativeRdb::ResultSet;
-    using ColumnType = NativeRdb::ColumnType;
+  using ResultSet = NativeRdb::ResultSet;
+  using ColumnType = NativeRdb::ColumnType;
 
-    API_EXPORT RdbResultSetBridge(std::shared_ptr<ResultSet> resultSet);
-    API_EXPORT ~RdbResultSetBridge();
-    API_EXPORT int GetAllColumnNames(std::vector<std::string> &columnNames) override;
-    API_EXPORT int GetRowCount(int32_t &count) override;
-    API_EXPORT int OnGo(int32_t start, int32_t length, Writer &writer) override;
+  API_EXPORT RdbResultSetBridge(std::shared_ptr<ResultSet> resultSet);
+  API_EXPORT ~RdbResultSetBridge();
+  API_EXPORT int
+  GetAllColumnNames(std::vector<std::string> &columnNames) override;
+  API_EXPORT int GetRowCount(int32_t &count) override;
+  API_EXPORT int OnGo(int32_t start, int32_t length, Writer &writer) override;
 
 private:
-    int32_t WriteBlock(int32_t start, int32_t target, int columnCount, Writer &writer);
-    bool WriteBlobData(int column, Writer &writer);
-    void WriteColumn(int columnCount, Writer &writer, int row);
-    std::shared_ptr<ResultSet> rdbResultSet_;
+  int32_t WriteBlock(int32_t start, int32_t target, int columnCount,
+                     Writer &writer);
+  bool WriteBlobData(int column, Writer &writer);
+  void WriteColumn(int columnCount, Writer &writer, int row);
+  std::shared_ptr<ResultSet> rdbResultSet_;
 };
 } // namespace RdbDataShareAdapter
 } // namespace OHOS

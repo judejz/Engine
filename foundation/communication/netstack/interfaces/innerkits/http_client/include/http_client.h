@@ -36,43 +36,46 @@ namespace NetStack {
 namespace HttpClient {
 class HttpSession {
 public:
-    /**
-     * Gets the singleton instance of HttpSession.
-     * @return The singleton instance of HttpSession.
-     */
-    static HttpSession &GetInstance();
+  /**
+   * Gets the singleton instance of HttpSession.
+   * @return The singleton instance of HttpSession.
+   */
+  static HttpSession &GetInstance();
 
-    /**
-     * Creates an HTTP client task with the provided request.
-     * @param request The HTTP request to be executed.
-     * @return A shared pointer to the created HttpClientTask object.
-     */
-    [[nodiscard]] std::shared_ptr<HttpClientTask> CreateTask(const HttpClientRequest &request);
+  /**
+   * Creates an HTTP client task with the provided request.
+   * @param request The HTTP request to be executed.
+   * @return A shared pointer to the created HttpClientTask object.
+   */
+  [[nodiscard]] std::shared_ptr<HttpClientTask>
+  CreateTask(const HttpClientRequest &request);
 
-    /**
-     * Creates an HTTP client task with the provided request and file path.
-     * @param request The HTTP request to be executed.
-     * @param type The type of the task.
-     * @param filePath The file path to read the uploaded file (applicable for upload tasks).
-     * @return A shared pointer to the created HttpClientTask object.
-     */
-    [[nodiscard]] std::shared_ptr<HttpClientTask> CreateTask(const HttpClientRequest &request, TaskType type,
-                                                             const std::string &filePath);
+  /**
+   * Creates an HTTP client task with the provided request and file path.
+   * @param request The HTTP request to be executed.
+   * @param type The type of the task.
+   * @param filePath The file path to read the uploaded file (applicable for
+   * upload tasks).
+   * @return A shared pointer to the created HttpClientTask object.
+   */
+  [[nodiscard]] std::shared_ptr<HttpClientTask>
+  CreateTask(const HttpClientRequest &request, TaskType type,
+             const std::string &filePath);
 
 private:
-    friend class HttpClientTask;
+  friend class HttpClientTask;
 
-    /**
-     * Default constructor.
-     */
-    HttpSession();
-    ~HttpSession();
+  /**
+   * Default constructor.
+   */
+  HttpSession();
+  ~HttpSession();
 
-    /**
-     * Starts the specified HTTP client task.
-     * @param ptr A shared pointer to the HttpClientTask object.
-     */
-    void StartTask(const std::shared_ptr<HttpClientTask> &ptr);
+  /**
+   * Starts the specified HTTP client task.
+   * @param ptr A shared pointer to the HttpClientTask object.
+   */
+  void StartTask(const std::shared_ptr<HttpClientTask> &ptr);
 };
 } // namespace HttpClient
 } // namespace NetStack

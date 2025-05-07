@@ -25,91 +25,95 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-static tuple<bool, int, int, int> GetLseekArg(napi_env env, const NFuncArg &funcArg)
-{
-    auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
-    if (!resGetFirstArg) {
-        UniError(EINVAL).ThrowErr(env, "Invalid fd");
-        return { false, -1, -1, -1 };
-    }
+static tuple<bool, int, int, int> GetLseekArg(napi_env env,
+                                              const NFuncArg &funcArg) {
+  auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
+  if (!resGetFirstArg) {
+    UniError(EINVAL).ThrowErr(env, "Invalid fd");
+    return {false, -1, -1, -1};
+  }
 
-    auto [resGetSecondArg, offset] = NVal(env, funcArg[NARG_POS::SECOND]).ToInt32();
-    if (!resGetSecondArg) {
-        UniError(EINVAL).ThrowErr(env, "Invalid offset");
-        return { false, -1, -1, -1 };
-    }
+  auto [resGetSecondArg, offset] =
+      NVal(env, funcArg[NARG_POS::SECOND]).ToInt32();
+  if (!resGetSecondArg) {
+    UniError(EINVAL).ThrowErr(env, "Invalid offset");
+    return {false, -1, -1, -1};
+  }
 
-    auto [resGetThirdArg, whence] = NVal(env, funcArg[NARG_POS::THIRD]).ToInt32();
-    if (!resGetThirdArg) {
-        UniError(EINVAL).ThrowErr(env, "Invalid whence");
-        return { false, -1, -1, -1 };
-    }
+  auto [resGetThirdArg, whence] = NVal(env, funcArg[NARG_POS::THIRD]).ToInt32();
+  if (!resGetThirdArg) {
+    UniError(EINVAL).ThrowErr(env, "Invalid whence");
+    return {false, -1, -1, -1};
+  }
 
-    return { true, fd, offset, whence };
+  return {true, fd, offset, whence};
 }
 
-napi_value Lseek::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::THREE)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
+napi_value Lseek::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::THREE)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
 
-    auto [resGetLseekArg, fd, offset, whence] = GetLseekArg(env, funcArg);
-    if (!resGetLseekArg) {
-        return nullptr;
-    }
+  auto [resGetLseekArg, fd, offset, whence] = GetLseekArg(env, funcArg);
+  if (!resGetLseekArg) {
+    return nullptr;
+  }
 
+  int ret = lseek(fd, offset, whence);
+  if (ret == -1) {
+    UniError(errno).ThrowErr(env);
+    return nullptr;
+  }
+
+  return NVal::CreateInt64(env, ret).val_;
+}
+
+napi_value Lseek::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::THREE, NARG_CNT::FOUR)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
+
+  auto [resGetLseekArg, fd, offset, whence] = GetLseekArg(env, funcArg);
+  if (!resGetLseekArg) {
+    return nullptr;
+  }
+
+  auto arg = make_shared<int32_t>();
+  auto cbExec = [fd = fd, offset = offset, whence = whence,
+                 arg](napi_env env) -> UniError {
     int ret = lseek(fd, offset, whence);
+    *arg = ret;
     if (ret == -1) {
-        UniError(errno).ThrowErr(env);
-        return nullptr;
-    }
-
-    return NVal::CreateInt64(env, ret).val_;
-}
-
-napi_value Lseek::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::THREE, NARG_CNT::FOUR)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
-
-    auto [resGetLseekArg, fd, offset, whence] = GetLseekArg(env, funcArg);
-    if (!resGetLseekArg) {
-        return nullptr;
-    }
-
-    auto arg = make_shared<int32_t>();
-    auto cbExec = [fd = fd, offset = offset, whence = whence, arg](napi_env env) -> UniError {
-        int ret = lseek(fd, offset, whence);
-        *arg = ret;
-        if (ret == -1) {
-            return UniError(errno);
-        } else {
-            return UniError(ERRNO_NOERR);
-        }
-    };
-
-    auto cbComplCallback = [arg](napi_env env, UniError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        }
-        return { NVal::CreateInt64(env, *arg) };
-    };
-
-    size_t argc = funcArg.GetArgc();
-    const string procedureName = "FileIOLseek";
-    NVal thisVar(env, funcArg.GetThisVar());
-    if (argc == NARG_CNT::THREE) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(procedureName, cbExec, cbComplCallback).val_;
+      return UniError(errno);
     } else {
-        NVal cb(env, funcArg[NARG_POS::FOURTH]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(procedureName, cbExec, cbComplCallback).val_;
+      return UniError(ERRNO_NOERR);
     }
+  };
+
+  auto cbComplCallback = [arg](napi_env env, UniError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
+    }
+    return {NVal::CreateInt64(env, *arg)};
+  };
+
+  size_t argc = funcArg.GetArgc();
+  const string procedureName = "FileIOLseek";
+  NVal thisVar(env, funcArg.GetThisVar());
+  if (argc == NARG_CNT::THREE) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(procedureName, cbExec, cbComplCallback)
+        .val_;
+  } else {
+    NVal cb(env, funcArg[NARG_POS::FOURTH]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(procedureName, cbExec, cbComplCallback)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace DistributedFS

@@ -16,59 +16,62 @@
 #ifndef I_STANDARD_AVMETADATAHELPER_SERVICE_H
 #define I_STANDARD_AVMETADATAHELPER_SERVICE_H
 
+#include "buffer/avsharedmemory.h"
+#include "i_avmetadatahelper_service.h"
 #include "ipc_types.h"
 #include "iremote_broker.h"
 #include "iremote_proxy.h"
 #include "iremote_stub.h"
-#include "i_avmetadatahelper_service.h"
-#include "buffer/avsharedmemory.h"
 
 namespace OHOS {
 namespace Media {
 class IStandardAVMetadataHelperService : public IRemoteBroker {
 public:
-    virtual ~IStandardAVMetadataHelperService() = default;
-    virtual int32_t SetSource(const std::string &uri, int32_t usage) = 0;
-    virtual int32_t SetSource(int32_t fd, int64_t offset, int64_t size, int32_t usage) = 0;
-    virtual int32_t SetSource(const sptr<IRemoteObject> &object) = 0;
-    virtual std::string ResolveMetadata(int32_t key) = 0;
-    virtual std::unordered_map<int32_t, std::string> ResolveMetadataMap() = 0;
-    virtual std::shared_ptr<Meta> GetAVMetadata() = 0;
-    virtual std::shared_ptr<AVSharedMemory> FetchArtPicture() = 0;
-    virtual std::shared_ptr<AVSharedMemory> FetchFrameAtTime(
-        int64_t timeUs, int32_t option, const OutputConfiguration &param) = 0;
-    virtual std::shared_ptr<AVBuffer> FetchFrameYuv(
-        int64_t timeUs, int32_t option, const OutputConfiguration &param) = 0;
-    virtual void Release() = 0;
-    virtual int32_t DestroyStub() = 0;
-    virtual int32_t SetHelperCallback() = 0;
-    virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
-    virtual int32_t GetTimeByFrameIndex(uint32_t index, uint64_t &time) = 0;
-    virtual int32_t GetFrameIndexByTime(uint64_t time, uint32_t &index) = 0;
+  virtual ~IStandardAVMetadataHelperService() = default;
+  virtual int32_t SetSource(const std::string &uri, int32_t usage) = 0;
+  virtual int32_t SetSource(int32_t fd, int64_t offset, int64_t size,
+                            int32_t usage) = 0;
+  virtual int32_t SetSource(const sptr<IRemoteObject> &object) = 0;
+  virtual std::string ResolveMetadata(int32_t key) = 0;
+  virtual std::unordered_map<int32_t, std::string> ResolveMetadataMap() = 0;
+  virtual std::shared_ptr<Meta> GetAVMetadata() = 0;
+  virtual std::shared_ptr<AVSharedMemory> FetchArtPicture() = 0;
+  virtual std::shared_ptr<AVSharedMemory>
+  FetchFrameAtTime(int64_t timeUs, int32_t option,
+                   const OutputConfiguration &param) = 0;
+  virtual std::shared_ptr<AVBuffer>
+  FetchFrameYuv(int64_t timeUs, int32_t option,
+                const OutputConfiguration &param) = 0;
+  virtual void Release() = 0;
+  virtual int32_t DestroyStub() = 0;
+  virtual int32_t SetHelperCallback() = 0;
+  virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
+  virtual int32_t GetTimeByFrameIndex(uint32_t index, uint64_t &time) = 0;
+  virtual int32_t GetFrameIndexByTime(uint64_t time, uint32_t &index) = 0;
 
-    /**
-     * IPC code ID
-     */
-    enum AVMetadataHelperServiceMsg {
-        SET_URI_SOURCE = 0,
-        SET_FD_SOURCE,
-        SET_MEDIA_DATA_SRC_OBJ,
-        RESOLVE_METADATA,
-        RESOLVE_METADATA_MAP,
-        FETCH_ALBUM_COVER,
-        FETCH_FRAME_AT_TIME,
-        FETCH_FRAME_YUV,
-        RELEASE,
-        DESTROY,
-        SET_CALLBACK,
-        SET_LISTENER_OBJ,
-        GET_AVMETADATA,
-        GET_TIME_BY_FRAME_INDEX,
-        GET_FRAME_INDEX_BY_TIME,
-        MAX_IPC_ID,
-    };
+  /**
+   * IPC code ID
+   */
+  enum AVMetadataHelperServiceMsg {
+    SET_URI_SOURCE = 0,
+    SET_FD_SOURCE,
+    SET_MEDIA_DATA_SRC_OBJ,
+    RESOLVE_METADATA,
+    RESOLVE_METADATA_MAP,
+    FETCH_ALBUM_COVER,
+    FETCH_FRAME_AT_TIME,
+    FETCH_FRAME_YUV,
+    RELEASE,
+    DESTROY,
+    SET_CALLBACK,
+    SET_LISTENER_OBJ,
+    GET_AVMETADATA,
+    GET_TIME_BY_FRAME_INDEX,
+    GET_FRAME_INDEX_BY_TIME,
+    MAX_IPC_ID,
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVMetadataHelperService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVMetadataHelperService");
 };
 } // namespace Media
 } // namespace OHOS

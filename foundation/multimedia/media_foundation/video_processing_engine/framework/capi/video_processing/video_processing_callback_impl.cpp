@@ -19,47 +19,46 @@
 
 using namespace OHOS::Media::VideoProcessingEngine;
 
-VideoProcessing_ErrorCode VideoProcessing_Callback::Create(VideoProcessing_Callback** instance)
-{
-    if (instance == nullptr) {
-        VPE_LOGE("instance is null!");
-        return VIDEO_PROCESSING_ERROR_INVALID_PARAMETER;
-    }
+VideoProcessing_ErrorCode
+VideoProcessing_Callback::Create(VideoProcessing_Callback **instance) {
+  if (instance == nullptr) {
+    VPE_LOGE("instance is null!");
+    return VIDEO_PROCESSING_ERROR_INVALID_PARAMETER;
+  }
 
-    *instance = new(std::nothrow) VideoProcessing_Callback();
-    if (*instance == nullptr) {
-        VPE_LOGE("Out of memory!");
-        return VIDEO_PROCESSING_ERROR_NO_MEMORY;
-    }
-    return VIDEO_PROCESSING_SUCCESS;
+  *instance = new (std::nothrow) VideoProcessing_Callback();
+  if (*instance == nullptr) {
+    VPE_LOGE("Out of memory!");
+    return VIDEO_PROCESSING_ERROR_NO_MEMORY;
+  }
+  return VIDEO_PROCESSING_SUCCESS;
 }
 
-VideoProcessing_ErrorCode VideoProcessing_Callback::Destroy(VideoProcessing_Callback* instance)
-{
-    if (instance == nullptr || instance->GetObj() == nullptr) {
-        VPE_LOGE("instance is null or invalid!");
-        return VIDEO_PROCESSING_ERROR_INVALID_PARAMETER;
-    }
+VideoProcessing_ErrorCode
+VideoProcessing_Callback::Destroy(VideoProcessing_Callback *instance) {
+  if (instance == nullptr || instance->GetObj() == nullptr) {
+    VPE_LOGE("instance is null or invalid!");
+    return VIDEO_PROCESSING_ERROR_INVALID_PARAMETER;
+  }
 
-    if (!instance->GetObj()->IsModifiable()) {
-        VPE_LOGW("The callback is still in use. Stop using it before destroying it.");
-        return VIDEO_PROCESSING_ERROR_INVALID_INSTANCE;
-    }
-    delete instance;
-    return VIDEO_PROCESSING_SUCCESS;
+  if (!instance->GetObj()->IsModifiable()) {
+    VPE_LOGW(
+        "The callback is still in use. Stop using it before destroying it.");
+    return VIDEO_PROCESSING_ERROR_INVALID_INSTANCE;
+  }
+  delete instance;
+  return VIDEO_PROCESSING_SUCCESS;
 }
 
-VideoProcessing_Callback::VideoProcessing_Callback()
-{
-    videoProcessingCallback_ = std::make_shared<VideoProcessingCallbackNative>();
+VideoProcessing_Callback::VideoProcessing_Callback() {
+  videoProcessingCallback_ = std::make_shared<VideoProcessingCallbackNative>();
 }
 
-VideoProcessing_Callback::~VideoProcessing_Callback()
-{
-    videoProcessingCallback_ = nullptr;
+VideoProcessing_Callback::~VideoProcessing_Callback() {
+  videoProcessingCallback_ = nullptr;
 }
 
-std::shared_ptr<VideoProcessingCallbackNative> VideoProcessing_Callback::GetObj() const
-{
-    return videoProcessingCallback_;
+std::shared_ptr<VideoProcessingCallbackNative>
+VideoProcessing_Callback::GetObj() const {
+  return videoProcessingCallback_;
 }

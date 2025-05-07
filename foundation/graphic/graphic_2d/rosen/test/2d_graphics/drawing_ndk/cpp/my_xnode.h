@@ -18,25 +18,26 @@
 #include <ace/xcomponent/native_interface_xcomponent.h>
 #include <arpa/nameser.h>
 #include <bits/alltypes.h>
-#include <native_window/external_window.h>
-#include <native_drawing/drawing_bitmap.h>
-#include <native_drawing/drawing_color.h>
-#include <native_drawing/drawing_canvas.h>
-#include <native_drawing/drawing_pen.h>
-#include <native_drawing/drawing_brush.h>
-#include <native_drawing/drawing_path.h>
-#include <native_drawing/drawing_rect.h>
 #include <cstdint>
 #include <map>
-#include <sys/mman.h>
+#include <native_drawing/drawing_bitmap.h>
+#include <native_drawing/drawing_brush.h>
+#include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_color.h>
+#include <native_drawing/drawing_path.h>
+#include <native_drawing/drawing_pen.h>
+#include <native_drawing/drawing_rect.h>
+#include <native_window/external_window.h>
 #include <string>
+#include <sys/mman.h>
+
 #include "napi/native_api.h"
 
 class MyXNode {
 public:
     MyXNode() = default;
-    ~MyXNode(){};
-   
+    ~MyXNode() {};
+
     static void Export(napi_env env, napi_value exports);
     static napi_value NapiGetTestNames(napi_env env, napi_callback_info info);
     static napi_value NapiFunction(napi_env env, napi_callback_info info);

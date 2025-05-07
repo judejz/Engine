@@ -16,51 +16,63 @@
 #ifndef AVFORMAT_MOCK_H
 #define AVFORMAT_MOCK_H
 
-#include <string>
 #include "meta/format.h"
 #include "native_avcodec_base.h"
 #include "nocopyable.h"
+#include <string>
 
 namespace OHOS {
 namespace MediaAVCodec {
 using Format = OHOS::Media::Format;
 class FormatMock : public NoCopyable {
 public:
-    virtual ~FormatMock() = default;
-    virtual bool PutIntValue(const std::string_view &key, int32_t value) = 0;
-    virtual bool GetIntValue(const std::string_view &key, int32_t &value) = 0;
-    virtual bool PutLongValue(const std::string_view &key, int64_t value) = 0;
-    virtual bool GetLongValue(const std::string_view &key, int64_t &value) = 0;
-    virtual bool PutFloatValue(const std::string_view &key, float value) = 0;
-    virtual bool GetFloatValue(const std::string_view &key, float &value) = 0;
-    virtual bool PutDoubleValue(const std::string_view &key, double value) = 0;
-    virtual bool GetDoubleValue(const std::string_view &key, double &value) = 0;
-    virtual bool PutStringValue(const std::string_view &key, const std::string_view &value) = 0;
-    virtual bool GetStringValue(const std::string_view &key, std::string &value) = 0;
-    virtual bool GetBuffer(const std::string_view &key, uint8_t **addr, size_t &size) = 0;
-    virtual bool PutBuffer(const std::string_view &key, const uint8_t *addr, size_t size) = 0;
-    virtual void InitTrackFormat() = 0;
-    virtual void InitAudioTrackFormat(const std::string_view &mimeType, int32_t sampleRate, int32_t channelCount) = 0;
-    virtual void InitVideoTrackFormat(const std::string_view &mimeType, int32_t width, int32_t height) = 0;
-    virtual void InitMetadataTrackFormat(
-        const std::string_view &mimeType, const std::string_view &key, int32_t srcTrackID) = 0;
-    virtual const char *DumpInfo() = 0;
-    virtual void Destroy() = 0;
+  virtual ~FormatMock() = default;
+  virtual bool PutIntValue(const std::string_view &key, int32_t value) = 0;
+  virtual bool GetIntValue(const std::string_view &key, int32_t &value) = 0;
+  virtual bool PutLongValue(const std::string_view &key, int64_t value) = 0;
+  virtual bool GetLongValue(const std::string_view &key, int64_t &value) = 0;
+  virtual bool PutFloatValue(const std::string_view &key, float value) = 0;
+  virtual bool GetFloatValue(const std::string_view &key, float &value) = 0;
+  virtual bool PutDoubleValue(const std::string_view &key, double value) = 0;
+  virtual bool GetDoubleValue(const std::string_view &key, double &value) = 0;
+  virtual bool PutStringValue(const std::string_view &key,
+                              const std::string_view &value) = 0;
+  virtual bool GetStringValue(const std::string_view &key,
+                              std::string &value) = 0;
+  virtual bool GetBuffer(const std::string_view &key, uint8_t **addr,
+                         size_t &size) = 0;
+  virtual bool PutBuffer(const std::string_view &key, const uint8_t *addr,
+                         size_t size) = 0;
+  virtual void InitTrackFormat() = 0;
+  virtual void InitAudioTrackFormat(const std::string_view &mimeType,
+                                    int32_t sampleRate,
+                                    int32_t channelCount) = 0;
+  virtual void InitVideoTrackFormat(const std::string_view &mimeType,
+                                    int32_t width, int32_t height) = 0;
+  virtual void InitMetadataTrackFormat(const std::string_view &mimeType,
+                                       const std::string_view &key,
+                                       int32_t srcTrackID) = 0;
+  virtual const char *DumpInfo() = 0;
+  virtual void Destroy() = 0;
 };
 
 class __attribute__((visibility("default"))) FormatMockFactory {
 public:
-    static std::shared_ptr<FormatMock> CreateFormat();
-    static std::shared_ptr<FormatMock> CreateAudioFormat(const std::string_view &mimeType, int32_t sampleRate,
-                                                         int32_t channelCount);
-    static std::shared_ptr<FormatMock> CreateVideoFormat(const std::string_view &mimeType, int32_t width,
-                                                         int32_t height);
-    static std::shared_ptr<FormatMock> CreateTimedMetadataFormat(
-        const std::string_view &mimeType, const std::string_view &metadataKey, int32_t srcTrackID);
+  static std::shared_ptr<FormatMock> CreateFormat();
+  static std::shared_ptr<FormatMock>
+  CreateAudioFormat(const std::string_view &mimeType, int32_t sampleRate,
+                    int32_t channelCount);
+  static std::shared_ptr<FormatMock>
+  CreateVideoFormat(const std::string_view &mimeType, int32_t width,
+                    int32_t height);
+  static std::shared_ptr<FormatMock>
+  CreateTimedMetadataFormat(const std::string_view &mimeType,
+                            const std::string_view &metadataKey,
+                            int32_t srcTrackID);
 
 private:
-    FormatMockFactory() = delete;
-    ~FormatMockFactory() = delete;
+  FormatMockFactory() = delete;
+  ~FormatMockFactory() = delete;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

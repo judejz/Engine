@@ -21,16 +21,18 @@
 
 namespace OHOS {
 namespace Media {
-class MediaServiceProxy : public IRemoteProxy<IStandardMediaService>, public NoCopyable {
+class MediaServiceProxy : public IRemoteProxy<IStandardMediaService>,
+                          public NoCopyable {
 public:
-    explicit MediaServiceProxy(const sptr<IRemoteObject> &impl);
-    virtual ~MediaServiceProxy();
+  explicit MediaServiceProxy(const sptr<IRemoteObject> &impl);
+  virtual ~MediaServiceProxy();
 
-    sptr<IRemoteObject> GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
-        const sptr<IRemoteObject> &listener) override;
+  sptr<IRemoteObject>
+  GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
+                      const sptr<IRemoteObject> &listener) override;
 
 private:
-    static inline BrokerDelegator<MediaServiceProxy> delegator_;
+  static inline BrokerDelegator<MediaServiceProxy> delegator_;
 };
 } // namespace Media
 } // namespace OHOS

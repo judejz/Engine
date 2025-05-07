@@ -17,8 +17,8 @@
 #define JPEG_UTILS_H
 
 #include <csetjmp>
-#include <cstdio>
 #include <cstdint>
+#include <cstdio>
 #include <string>
 
 #include "input_data_stream.h"
@@ -36,31 +36,31 @@ static constexpr uint32_t PRINTF_SUCCESS = 0;
 
 // redefine jpeg error manager struct.
 struct ErrorMgr : jpeg_error_mgr {
-    struct jpeg_error_mgr pub;      // public fields
+  struct jpeg_error_mgr pub; // public fields
 
 #ifdef _WIN32
-    jmp_buf setjmp_buffer = {{0}};  // for return to caller
+  jmp_buf setjmp_buffer = {{ 0 }}; // for return to caller
 #else
-    jmp_buf setjmp_buffer;  // for return to caller
+  jmp_buf setjmp_buffer; // for return to caller
 #endif
 };
 
 // redefine jpeg source manager struct.
 struct JpegSrcMgr : jpeg_source_mgr {
-    explicit JpegSrcMgr(InputDataStream *stream);
+  explicit JpegSrcMgr(InputDataStream *stream);
 
-    InputDataStream *inputStream = nullptr;
-    uint16_t bufferSize = JPEG_BUFFER_SIZE;
-    ImagePlugin::DataStreamBuffer streamData;
+  InputDataStream *inputStream = nullptr;
+  uint16_t bufferSize = JPEG_BUFFER_SIZE;
+  ImagePlugin::DataStreamBuffer streamData;
 };
 
 // redefine jpeg destination manager struct.
 struct JpegDstMgr : jpeg_destination_mgr {
-    explicit JpegDstMgr(OutputDataStream *stream);
+  explicit JpegDstMgr(OutputDataStream *stream);
 
-    OutputDataStream *outputStream = nullptr;
-    uint16_t bufferSize = JPEG_BUFFER_SIZE;
-    uint8_t buffer[JPEG_BUFFER_SIZE] = { 0 };
+  OutputDataStream *outputStream = nullptr;
+  uint16_t bufferSize = JPEG_BUFFER_SIZE;
+  uint8_t buffer[JPEG_BUFFER_SIZE] = {0};
 };
 
 // for jpeg error manager

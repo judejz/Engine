@@ -22,9 +22,9 @@
 #include "iremote_stub.h"
 
 #include "i_net_supplier_callback.h"
-#include "net_supplier_callback_base.h"
 #include "net_all_capabilities.h"
 #include "net_manager_constants.h"
+#include "net_supplier_callback_base.h"
 namespace OHOS {
 namespace NetManagerStandard {
 class NetSupplierCallbackStub : public IRemoteStub<INetSupplierCallback> {
@@ -34,11 +34,10 @@ public:
 
     void RegisterSupplierCallbackImpl(const sptr<NetSupplierCallbackBase> &callback);
 
-    int32_t OnRemoteRequest(
-        uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
 
     int32_t RequestNetwork(const std::string &ident, const std::set<NetCap> &netCaps,
-        const NetRequest &netRequest = {}) override;
+                           const NetRequest &netRequest = {}) override;
     int32_t ReleaseNetwork(const std::string &ident, const std::set<NetCap> &netCaps) override;
 
 private:

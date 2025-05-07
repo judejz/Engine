@@ -103,21 +103,18 @@ RSPropertyDrawable::DrawablePtr RSBorderDrawable::Generate(const RSRenderContent
     pen.SetAntiAlias(true);
     brush.SetAntiAlias(true);
     if (border->ApplyFillStyle(brush)) {
-        return std::make_unique<RSBorderDRRectDrawable>(
-            std::move(brush), std::move(pen), properties, true);
+        return std::make_unique<RSBorderDRRectDrawable>(std::move(brush), std::move(pen), properties, true);
     } else if (properties.GetCornerRadius().IsZero() && border->ApplyFourLine(pen)) {
-        return std::make_unique<RSBorderFourLineDrawable>(
-            std::move(brush), std::move(pen), properties, true);
+        return std::make_unique<RSBorderFourLineDrawable>(std::move(brush), std::move(pen), properties, true);
     } else if (border->ApplyPathStyle(pen) && border->ApplySimpleBorder(properties.GetRRect())) {
-        return std::make_unique<RSBorderPathDrawable>(
-            std::move(brush), std::move(pen), properties, true);
+        return std::make_unique<RSBorderPathDrawable>(std::move(brush), std::move(pen), properties, true);
     } else {
         return std::make_unique<RSBorderFourLineRoundCornerDrawable>(
             std::move(brush), std::move(pen), properties, true);
     }
 }
-RSBorderDRRectDrawable::RSBorderDRRectDrawable(Drawing::Brush&& brush, Drawing::Pen&& pen,
-    const RSProperties& properties, const bool& drawBorder)
+RSBorderDRRectDrawable::RSBorderDRRectDrawable(
+    Drawing::Brush&& brush, Drawing::Pen&& pen, const RSProperties& properties, const bool& drawBorder)
     : RSBorderDrawable(std::move(brush), std::move(pen))
 {
     drawBorder_ = drawBorder;
@@ -142,8 +139,8 @@ void RSBorderDRRectDrawable::Draw(const RSRenderContent& content, RSPaintFilterC
     canvas.DetachBrush();
 }
 
-RSBorderFourLineDrawable::RSBorderFourLineDrawable(Drawing::Brush&& brush, Drawing::Pen&& pen,
-    const RSProperties& properties, const bool& drawBorder)
+RSBorderFourLineDrawable::RSBorderFourLineDrawable(
+    Drawing::Brush&& brush, Drawing::Pen&& pen, const RSProperties& properties, const bool& drawBorder)
     : RSBorderDrawable(std::move(brush), std::move(pen))
 {
     drawBorder_ = drawBorder;
@@ -168,8 +165,8 @@ void RSBorderFourLineDrawable::Draw(const RSRenderContent& content, RSPaintFilte
     }
 }
 
-RSBorderPathDrawable::RSBorderPathDrawable(Drawing::Brush&& brush, Drawing::Pen&& pen,
-    const RSProperties& properties, const bool& drawBorder)
+RSBorderPathDrawable::RSBorderPathDrawable(
+    Drawing::Brush&& brush, Drawing::Pen&& pen, const RSProperties& properties, const bool& drawBorder)
     : RSBorderDrawable(std::move(brush), std::move(pen))
 {
     drawBorder_ = drawBorder;
@@ -224,7 +221,7 @@ void RSBorderFourLineRoundCornerDrawable::Draw(const RSRenderContent& content, R
     auto pen = pen_;
     Drawing::AutoCanvasRestore acr(canvas, true);
     auto& properties = content.GetRenderProperties();
-    canvas.ClipRoundRect(rrect_,Drawing::ClipOp::INTERSECT, true);
+    canvas.ClipRoundRect(rrect_, Drawing::ClipOp::INTERSECT, true);
     canvas.ClipRoundRect(innerRrect_, Drawing::ClipOp::DIFFERENCE, true);
     Drawing::scalar centerX = innerRrect_.GetRect().GetLeft() + innerRrect_.GetRect().GetWidth() / 2;
     Drawing::scalar centerY = innerRrect_.GetRect().GetTop() + innerRrect_.GetRect().GetHeight() / 2;
@@ -507,8 +504,8 @@ void RSShadowDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas&
     matrix.Set(Drawing::Matrix::TRANS_Y, std::ceil(matrix.Get(Drawing::Matrix::TRANS_Y)));
     canvas.SetMatrix(matrix);
     Drawing::Brush brush;
-    brush.SetColor(Drawing::Color::ColorQuadSetARGB(
-        color_.GetAlpha(), color_.GetRed(), color_.GetGreen(), color_.GetBlue()));
+    brush.SetColor(
+        Drawing::Color::ColorQuadSetARGB(color_.GetAlpha(), color_.GetRed(), color_.GetGreen(), color_.GetBlue()));
     brush.SetAntiAlias(true);
     Drawing::Filter filter;
     filter.SetMaskFilter(Drawing::MaskFilter::CreateBlurMaskFilter(Drawing::BlurType::NORMAL, radius_));
@@ -542,10 +539,10 @@ void RSHardwareAccelerationShadowDrawable::Draw(const RSRenderContent& content, 
     matrix.Set(Drawing::Matrix::TRANS_Y, std::ceil(matrix.Get(Drawing::Matrix::TRANS_Y)));
     canvas.SetMatrix(matrix);
     Drawing::Point3 planeParams = { 0.0f, 0.0f, shadowElevation_ };
-    std::vector<Drawing::Point> pt{{path.GetBounds().GetLeft() + path.GetBounds().GetWidth() / 2,
-        path.GetBounds().GetTop() + path.GetBounds().GetHeight() / 2}};
+    std::vector<Drawing::Point> pt { { path.GetBounds().GetLeft() + path.GetBounds().GetWidth() / 2,
+        path.GetBounds().GetTop() + path.GetBounds().GetHeight() / 2 } };
     canvas.GetTotalMatrix().MapPoints(pt, pt, 1);
-    Drawing::Point3 lightPos = {pt[0].GetX(), pt[0].GetY(), DEFAULT_LIGHT_HEIGHT};
+    Drawing::Point3 lightPos = { pt[0].GetX(), pt[0].GetY(), DEFAULT_LIGHT_HEIGHT };
     Color ambientColor = Color::FromArgbInt(DEFAULT_AMBIENT_COLOR);
     ambientColor.MultiplyAlpha(canvas.GetAlpha());
     Color spotColor = color_;
@@ -624,7 +621,7 @@ bool RSLightUpEffectDrawable::Update(const RSRenderContent& content)
 }
 
 // ============================================================================
-//DynamicDim
+// DynamicDim
 RSPropertyDrawable::DrawablePtr RSDynamicDimDrawable::Generate(const RSRenderContent& context)
 {
     if (!context.GetRenderProperties().IsDynamicDimValid()) {
@@ -649,7 +646,7 @@ void RSBinarizationDrawable::Draw(const RSRenderContent& content, RSPaintFilterC
 {
     RSPropertiesPainter::DrawBinarizationShader(content.GetRenderProperties(), canvas);
 }
- 
+
 RSPropertyDrawable::DrawablePtr RSBinarizationDrawable::Generate(const RSRenderContent& content)
 {
     auto& aiInvert = content.GetRenderProperties().GetAiInvert();
@@ -1024,7 +1021,7 @@ void RSBackgroundImageDrawable::Draw(const RSRenderContent& content, RSPaintFilt
         std::shared_ptr<Drawing::Data> fileData = std::make_shared<Drawing::Data>();
         const int seekSize = 16;
         if (pixelMap->GetCapacity() > seekSize) {
-            fileData->BuildWithoutCopy((void*)((char*) data + seekSize), pixelMap->GetCapacity() - seekSize);
+            fileData->BuildWithoutCopy((void*)((char*)data + seekSize), pixelMap->GetCapacity() - seekSize);
         }
         image->SetCompressData(fileData);
     }

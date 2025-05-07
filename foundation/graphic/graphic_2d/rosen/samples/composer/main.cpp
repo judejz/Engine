@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include "hello_composer.h"
-
 #include <iostream>
 
-int32_t main(int32_t argc, const char *argv[])
+#include "hello_composer.h"
+
+int32_t main(int32_t argc, const char* argv[])
 {
     std::vector<std::string> runArgs;
     runArgs.resize(static_cast<uint32_t>(argc));

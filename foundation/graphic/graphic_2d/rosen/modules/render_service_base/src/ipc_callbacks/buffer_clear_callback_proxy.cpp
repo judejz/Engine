@@ -24,8 +24,7 @@ namespace OHOS {
 namespace Rosen {
 RSBufferClearCallbackProxy::RSBufferClearCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSIBufferClearCallback>(impl)
-{
-}
+{}
 
 void RSBufferClearCallbackProxy::OnBufferClear()
 {

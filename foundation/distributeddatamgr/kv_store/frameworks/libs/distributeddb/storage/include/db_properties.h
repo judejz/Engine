@@ -21,57 +21,58 @@
 namespace DistributedDB {
 class DBProperties {
 public:
-    DBProperties() = default;
-    virtual ~DBProperties() = default;
+  DBProperties() = default;
+  virtual ~DBProperties() = default;
 
-    // Get the string property according the name
-    std::string GetStringProp(const std::string &name, const std::string &defaultValue) const;
+  // Get the string property according the name
+  std::string GetStringProp(const std::string &name,
+                            const std::string &defaultValue) const;
 
-    // Set the string property for the name
-    void SetStringProp(const std::string &name, const std::string &value);
+  // Set the string property for the name
+  void SetStringProp(const std::string &name, const std::string &value);
 
-    // Get the bool property according the name
-    bool GetBoolProp(const std::string &name, bool defaultValue) const;
+  // Get the bool property according the name
+  bool GetBoolProp(const std::string &name, bool defaultValue) const;
 
-    // Set the bool property for the name
-    void SetBoolProp(const std::string &name, bool value);
+  // Set the bool property for the name
+  void SetBoolProp(const std::string &name, bool value);
 
-    // Get the integer property according the name
-    int GetIntProp(const std::string &name, int defaultValue) const;
+  // Get the integer property according the name
+  int GetIntProp(const std::string &name, int defaultValue) const;
 
-    // Set the integer property for the name
-    void SetIntProp(const std::string &name, int value);
+  // Set the integer property for the name
+  void SetIntProp(const std::string &name, int value);
 
-    // Get the unsigned integer property according the name
-    uint32_t GetUIntProp(const std::string &name, uint32_t defaultValue) const;
+  // Get the unsigned integer property according the name
+  uint32_t GetUIntProp(const std::string &name, uint32_t defaultValue) const;
 
-    // Set the unsigned integer property for the name
-    void SetUIntProp(const std::string &name, uint32_t value);
+  // Set the unsigned integer property for the name
+  void SetUIntProp(const std::string &name, uint32_t value);
 
-    // Set all indentifers
-    void SetIdentifier(const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &subUser = "", int32_t instanceId = 0);
+  // Set all indentifers
+  void SetIdentifier(const std::string &userId, const std::string &appId,
+                     const std::string &storeId,
+                     const std::string &subUser = "", int32_t instanceId = 0);
 
-    static const std::string CREATE_IF_NECESSARY;
-    static const std::string DATABASE_TYPE;
-    static const std::string DATA_DIR;
-    static const std::string USER_ID;
-    static const std::string APP_ID;
-    static const std::string STORE_ID;
-    static const std::string INSTANCE_ID;
-    static const std::string SUB_USER;
-    static const std::string IDENTIFIER_DATA;
-    static const std::string IDENTIFIER_DIR;
-    static const std::string DUAL_TUPLE_IDENTIFIER_DATA;
-    static const std::string SYNC_DUAL_TUPLE_MODE;
-    static const std::string AUTO_LAUNCH_ID;
+  static const std::string CREATE_IF_NECESSARY;
+  static const std::string DATABASE_TYPE;
+  static const std::string DATA_DIR;
+  static const std::string USER_ID;
+  static const std::string APP_ID;
+  static const std::string STORE_ID;
+  static const std::string INSTANCE_ID;
+  static const std::string SUB_USER;
+  static const std::string IDENTIFIER_DATA;
+  static const std::string IDENTIFIER_DIR;
+  static const std::string DUAL_TUPLE_IDENTIFIER_DATA;
+  static const std::string SYNC_DUAL_TUPLE_MODE;
+  static const std::string AUTO_LAUNCH_ID;
 
 protected:
-
-    std::map<std::string, std::string> stringProperties_;
-    std::map<std::string, bool> boolProperties_;
-    std::map<std::string, int> intProperties_;
-    std::map<std::string, uint32_t> uintProperties_;
+  std::map<std::string, std::string> stringProperties_;
+  std::map<std::string, bool> boolProperties_;
+  std::map<std::string, int> intProperties_;
+  std::map<std::string, uint32_t> uintProperties_;
 };
-}
+} // namespace DistributedDB
 #endif

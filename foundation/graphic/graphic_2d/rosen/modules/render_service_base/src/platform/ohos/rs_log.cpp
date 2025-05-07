@@ -17,8 +17,8 @@
 
 #include <cstdarg>
 #include <cstdio>
-#include <securec.h>
 #include <hilog/log.h>
+#include <securec.h>
 #ifdef NOT_BUILD_FOR_OHOS_SDK
 #include <parameters.h>
 #endif
@@ -30,7 +30,7 @@ inline const OHOS::HiviewDFX::HiLogLabel& GenerateLabel(RSLog::Tag tag)
 {
     return (tag == RSLog::Tag::RS) ? LABEL_RS : LABEL_ROSEN;
 }
-}
+} // namespace
 
 void RSLogOutput(RSLog::Tag tag, RSLog::Level level, const char* format, ...)
 {
@@ -92,8 +92,8 @@ bool RSLogManager::SetRSLogFlag(std::string& flag)
 
 bool RSLogManager::IsFlagValid(std::string& flag)
 {
-    if ((flag.length() > INPUT_FLAG_MIN_LENGTH) && (flag.length() <= INPUT_FLAG_MAX_LENGTH)
-        && (flag.substr(0, INPUT_FLAG_MIN_LENGTH) == "0x" || flag.substr(0, INPUT_FLAG_MIN_LENGTH) == "0X")) {
+    if ((flag.length() > INPUT_FLAG_MIN_LENGTH) && (flag.length() <= INPUT_FLAG_MAX_LENGTH) &&
+        (flag.substr(0, INPUT_FLAG_MIN_LENGTH) == "0x" || flag.substr(0, INPUT_FLAG_MIN_LENGTH) == "0X")) {
         return true;
     }
     return false;

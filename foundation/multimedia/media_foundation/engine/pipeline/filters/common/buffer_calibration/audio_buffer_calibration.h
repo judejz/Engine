@@ -22,23 +22,23 @@ namespace Media {
 namespace Pipeline {
 class AudioBufferCalibration : public BufferCalibration {
 public:
-    ~AudioBufferCalibration() override = default;
+  ~AudioBufferCalibration() override = default;
 
-    void SetParam(Plugin::Tag tag, const Plugin::Any& param) override;
+  void SetParam(Plugin::Tag tag, const Plugin::Any &param) override;
 
 protected:
-    void ResetImpl() override;
-    void CorrectBufferImpl(const AVBufferPtr& bufferPtr) override;
+  void ResetImpl() override;
+  void CorrectBufferImpl(const AVBufferPtr &bufferPtr) override;
 
 private:
-    void CorrectDuration(const AVBufferPtr& bufferPtr) const;
-    void CorrectPts(const AVBufferPtr& bufferPtr) const;
+  void CorrectDuration(const AVBufferPtr &bufferPtr) const;
+  void CorrectPts(const AVBufferPtr &bufferPtr) const;
 
-    Plugin::AudioSampleFormat sampleFormat_ {Plugin::AudioSampleFormat::NONE};
-    uint32_t bytesPerSample_ {0};
-    uint32_t channels_ {0};
-    uint32_t sampleRate_ {0};
-    int64_t startTime_ {-1};
+  Plugin::AudioSampleFormat sampleFormat_{Plugin::AudioSampleFormat::NONE};
+  uint32_t bytesPerSample_{0};
+  uint32_t channels_{0};
+  uint32_t sampleRate_{0};
+  int64_t startTime_{-1};
 };
 } // namespace Pipeline
 } // namespace Media

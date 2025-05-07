@@ -21,6 +21,6 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIFormComponentModifier* GetFormComponentModifier();
 const CJUIFormComponentModifier* GetCJUIFormComponentModifier();
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_FORM_COMPONENT_MODIFIER_H

@@ -251,7 +251,6 @@ HWTEST_F(RSCanvasDrawingRenderNodeTest, IsNeedResetSurfaceTest, TestSize.Level1)
     EXPECT_FALSE(rsCanvasDrawingRenderNode.IsNeedResetSurface());
 }
 
-
 /**
  * @tc.name: InitRenderParamsTest
  * @tc.desc: test results of InitRenderParams

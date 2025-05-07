@@ -16,9 +16,7 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_FOREACH_MODEL_IMPL_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_FOREACH_MODEL_IMPL_H
 
-
 #include "core/components_ng/syntax/for_each_model.h"
-
 
 namespace OHOS::Ace::Framework {
 
@@ -30,7 +28,7 @@ public:
 
     // full update / classic code path
     void Create(const std::string& compilerGenId, const OHOS::Ace::ForEachFunc& ForEachFunc) override;
-   
+
     // only supported by NG, unimplemented here
     void Create() override;
     std::list<std::string> GetCurrentIdList(int32_t nodeId) override;
@@ -40,6 +38,6 @@ public:
     void OnMove(std::function<void(int32_t, int32_t)>&& onMove) override {};
     void SetRemovedElmtIds(std::list<int32_t>& removedElmtId) override {};
 };
-}  // namespace OHOS::Ace::Framework
+} // namespace OHOS::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_FOREACH_MODEL_IMPL_H

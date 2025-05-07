@@ -44,7 +44,7 @@ ScrollBarModel* ScrollBarModel::GetInstance()
     }
     return instance_.get();
 }
-}
+} // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 void JSScrollBar::JSBind(BindingTarget globalObj)

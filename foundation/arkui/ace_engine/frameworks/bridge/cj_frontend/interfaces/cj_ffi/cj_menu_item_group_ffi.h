@@ -21,6 +21,6 @@
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkMenuItemGroupCreateByString(const char* header, const char* footer);
-CJ_EXPORT void FfiOHOSAceFrameworkMenuItemGroupCreateByBuilder(void(*header)(), void(*footer)());
+CJ_EXPORT void FfiOHOSAceFrameworkMenuItemGroupCreateByBuilder(void (*header)(), void (*footer)());
 }
 #endif // OHOS_ACE_FRAMEWORK_CJ_MENU_ITEM_GROUP_FFI_H

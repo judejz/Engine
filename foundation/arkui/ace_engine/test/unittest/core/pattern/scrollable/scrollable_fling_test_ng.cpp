@@ -74,7 +74,6 @@ void ScrollableFlingTestNg::InitNestedScrolls()
     scrollPn->SetEdgeEffect();
 }
 
-
 /**
  * @tc.name: Fling001
  * @tc.desc: Test nested Fling
@@ -144,8 +143,7 @@ HWTEST_F(ScrollableFlingTestNg, Fling002, TestSize.Level1)
      */
     EXPECT_CALL(*scrollPn, IsAtBottom).WillRepeatedly(Return(false));
     scrollPn->scrollableEvent_ = AceType::MakeRefPtr<ScrollableEvent>(Axis::VERTICAL);
-    scrollable =
-        AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
+    scrollable = AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
     scrollPn->scrollableEvent_->SetScrollable(scrollable);
     EXPECT_NE(scrollPn->scrollableEvent_->GetScrollable(), nullptr);
 
@@ -168,8 +166,7 @@ HWTEST_F(ScrollableFlingTestNg, Fling002, TestSize.Level1)
      * @tc.steps: step6. Call the GetCanOverScroll method, Set the parameter scrollable is true
      * @tc.expected: The result is true
      */
-    scrollable =
-        AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
+    scrollable = AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
     scrollPn->scrollableEvent_->SetScrollable(scrollable);
     result = scrollPn->GetCanOverScroll();
     EXPECT_TRUE(result);
@@ -590,8 +587,7 @@ HWTEST_F(ScrollableFlingTestNg, Fling007, TestSize.Level1)
      */
     EXPECT_CALL(*scrollPn, IsAtBottom).WillRepeatedly(Return(false));
     scrollPn->scrollableEvent_ = AceType::MakeRefPtr<ScrollableEvent>(Axis::VERTICAL);
-    scrollable =
-        AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
+    scrollable = AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
     scrollPn->scrollableEvent_->SetScrollable(scrollable);
     EXPECT_NE(scrollPn->scrollableEvent_->GetScrollable(), nullptr);
 
@@ -607,8 +603,7 @@ HWTEST_F(ScrollableFlingTestNg, Fling007, TestSize.Level1)
      * @tc.steps: step6. Call the GetCanOverScroll method, Set the parameter scrollable is true
      * @tc.expected: The result is true
      */
-    scrollable =
-        AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
+    scrollable = AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
     scrollPn->scrollableEvent_->SetScrollable(scrollable);
     result = scrollPn->GetCanOverScroll();
     EXPECT_TRUE(result);
@@ -938,8 +933,7 @@ HWTEST_F(ScrollableFlingTestNg, Fling011, TestSize.Level1)
      */
     EXPECT_CALL(*scrollPn, IsAtBottom).WillRepeatedly(Return(false));
     scrollPn->scrollableEvent_ = AceType::MakeRefPtr<ScrollableEvent>(Axis::VERTICAL);
-    scrollable =
-        AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
+    scrollable = AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
     scrollPn->scrollableEvent_->SetScrollable(scrollable);
     EXPECT_NE(scrollPn->scrollableEvent_->GetScrollable(), nullptr);
 
@@ -962,8 +956,7 @@ HWTEST_F(ScrollableFlingTestNg, Fling011, TestSize.Level1)
      * @tc.steps: step6. Call the GetCanOverScroll method, Set the parameter scrollable is true
      * @tc.expected: The result is true
      */
-    scrollable =
-        AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
+    scrollable = AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
     scrollPn->scrollableEvent_->SetScrollable(scrollable);
     result = scrollPn->GetCanOverScroll();
     EXPECT_TRUE(result);
@@ -1059,8 +1052,7 @@ HWTEST_F(ScrollableFlingTestNg, Fling013, TestSize.Level1)
      */
     EXPECT_CALL(*scrollPn, IsAtBottom).WillRepeatedly(Return(false));
     scrollPn->scrollableEvent_ = AceType::MakeRefPtr<ScrollableEvent>(Axis::VERTICAL);
-    scrollable =
-        AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
+    scrollable = AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
     scrollPn->scrollableEvent_->SetScrollable(scrollable);
     EXPECT_NE(scrollPn->scrollableEvent_->GetScrollable(), nullptr);
 
@@ -1083,8 +1075,7 @@ HWTEST_F(ScrollableFlingTestNg, Fling013, TestSize.Level1)
      * @tc.steps: step6. Call the GetCanOverScroll method, Set the parameter scrollable is true
      * @tc.expected: The result is true
      */
-    scrollable =
-        AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
+    scrollable = AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
     scrollPn->scrollableEvent_->SetScrollable(scrollable);
     result = scrollPn->GetCanOverScroll();
     EXPECT_TRUE(result);
@@ -1505,8 +1496,7 @@ HWTEST_F(ScrollableFlingTestNg, Fling018, TestSize.Level1)
      */
     EXPECT_CALL(*scrollPn, IsAtBottom).WillRepeatedly(Return(false));
     scrollPn->scrollableEvent_ = AceType::MakeRefPtr<ScrollableEvent>(Axis::VERTICAL);
-    scrollable =
-        AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
+    scrollable = AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
     scrollPn->scrollableEvent_->SetScrollable(scrollable);
     EXPECT_NE(scrollPn->scrollableEvent_->GetScrollable(), nullptr);
 
@@ -1522,8 +1512,7 @@ HWTEST_F(ScrollableFlingTestNg, Fling018, TestSize.Level1)
      * @tc.steps: step6. Call the GetCanOverScroll method, Set the parameter scrollable is true
      * @tc.expected: The result is true
      */
-    scrollable =
-        AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
+    scrollable = AceType::MakeRefPtr<Scrollable>([](double, int32_t source) -> bool { return true; }, Axis::VERTICAL);
     scrollPn->scrollableEvent_->SetScrollable(scrollable);
     result = scrollPn->GetCanOverScroll();
     EXPECT_TRUE(result);

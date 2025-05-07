@@ -56,7 +56,7 @@ LayoutConstraintF GridItemLayoutAlgorithm::CreateChildConstraint(LayoutWrapper* 
 
     auto childConstraint = childLayoutProperty->GetLayoutConstraint();
     if (props->GetStretchChild() || (!childConstraint->selfIdealSize.MainSize(props->GetAxis()).has_value() &&
-        layoutConstraint.parentIdealSize.MainSize(props->GetAxis()).has_value())) {
+                                        layoutConstraint.parentIdealSize.MainSize(props->GetAxis()).has_value())) {
         layoutConstraint.selfIdealSize.SetMainSize(
             layoutConstraint.parentIdealSize.MainSize(props->GetAxis()), props->GetAxis());
         child->GetHostNode()->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);

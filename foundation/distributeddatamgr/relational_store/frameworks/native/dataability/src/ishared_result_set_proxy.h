@@ -17,26 +17,26 @@
 #define DATAABILITY_I_SHARED_RESULT_SET_PROXY_H
 #include <abs_shared_result_set.h>
 
-#include "ishared_result_set.h"
 #include "iremote_proxy.h"
+#include "ishared_result_set.h"
 #include "rdb_errno.h"
 
 namespace OHOS::NativeRdb {
 class ISharedResultSetProxy : public IRemoteProxy<ISharedResultSet> {
 public:
-    static std::shared_ptr<AbsSharedResultSet> CreateProxy(MessageParcel &parcel);
-    explicit ISharedResultSetProxy(const sptr<IRemoteObject> &impl);
-    virtual ~ISharedResultSetProxy() = default;
-    int GetRowCount(int &count) override;
-    int OnGo(int oldRowIndex, int newRowIndex) override;
-    int Close() override;
+  static std::shared_ptr<AbsSharedResultSet> CreateProxy(MessageParcel &parcel);
+  explicit ISharedResultSetProxy(const sptr<IRemoteObject> &impl);
+  virtual ~ISharedResultSetProxy() = default;
+  int GetRowCount(int &count) override;
+  int OnGo(int oldRowIndex, int newRowIndex) override;
+  int Close() override;
 
 protected:
-    std::pair<int, std::vector<std::string>> GetColumnNames() override;
+  std::pair<int, std::vector<std::string>> GetColumnNames() override;
 
 private:
-    static BrokerDelegator<ISharedResultSetProxy> delegator_;
-    int32_t rowCount_ = -1;
+  static BrokerDelegator<ISharedResultSetProxy> delegator_;
+  int32_t rowCount_ = -1;
 };
-}
+} // namespace OHOS::NativeRdb
 #endif // DATAABILITY_I_SHARED_RESULT_SET_PROXY_H

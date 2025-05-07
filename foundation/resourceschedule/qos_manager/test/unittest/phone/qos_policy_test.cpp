@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "qos_policy.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace FFRT_TEST {
@@ -24,40 +24,30 @@ using namespace OHOS::FFRT_TEST;
 using namespace ConcurrentTask;
 using namespace std;
 
-
 class QosPolicyTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
-void QosPolicyTest::SetUpTestCase()
-{
-}
+void QosPolicyTest::SetUpTestCase() {}
 
-void QosPolicyTest::TearDownTestCase()
-{
-}
+void QosPolicyTest::TearDownTestCase() {}
 
-void QosPolicyTest::SetUp()
-{
-}
+void QosPolicyTest::SetUp() {}
 
-void QosPolicyTest::TearDown()
-{
-}
+void QosPolicyTest::TearDown() {}
 
 /**
  * @tc.name: DecDepRefTest
  * @tc.desc: Confirm the test binary can execute in root priv.
  * @tc.type: FUNC
  */
-HWTEST_F(QosPolicyTest, TaskHandleTest, TestSize.Level1)
-{
-    QosPolicy qosPolicy;
-    qosPolicy.Init();
+HWTEST_F(QosPolicyTest, TaskHandleTest, TestSize.Level1) {
+  QosPolicy qosPolicy;
+  qosPolicy.Init();
 }
-}
-}
+} // namespace FFRT_TEST
+} // namespace OHOS

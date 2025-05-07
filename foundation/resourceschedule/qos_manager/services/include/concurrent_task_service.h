@@ -16,22 +16,25 @@
 #ifndef CONCURRENT_TASK_SERVICES_CONCURRENTSEVICE_INCLUDE_CONCURRENT_TASK_SEVICE_H
 #define CONCURRENT_TASK_SERVICES_CONCURRENTSEVICE_INCLUDE_CONCURRENT_TASK_SEVICE_H
 
-#include "concurrent_task_service_stub.h"
 #include "concurrent_task_log.h"
+#include "concurrent_task_service_stub.h"
 
 namespace OHOS {
 namespace ConcurrentTask {
 class ConcurrentTaskService : public ConcurrentTaskServiceStub {
 public:
-    ConcurrentTaskService() {}
-    ~ConcurrentTaskService() override = default;
+  ConcurrentTaskService() {}
+  ~ConcurrentTaskService() override = default;
 
-    void ReportData(uint32_t resType, int64_t value, const Json::Value& payload) override;
-    void QueryInterval(int queryItem, IntervalReply& queryRs) override;
-    void QueryDeadline(int queryItem, DeadlineReply& ddlReply, const Json::Value& payload) override;
-    void RequestAuth(const Json::Value& payload) override;
+  void ReportData(uint32_t resType, int64_t value,
+                  const Json::Value &payload) override;
+  void QueryInterval(int queryItem, IntervalReply &queryRs) override;
+  void QueryDeadline(int queryItem, DeadlineReply &ddlReply,
+                     const Json::Value &payload) override;
+  void RequestAuth(const Json::Value &payload) override;
+
 private:
-    DISALLOW_COPY_AND_MOVE(ConcurrentTaskService);
+  DISALLOW_COPY_AND_MOVE(ConcurrentTaskService);
 };
 } // namespace ConcurrentTask
 } // namespace OHOS

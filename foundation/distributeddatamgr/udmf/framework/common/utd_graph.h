@@ -16,34 +16,36 @@
 #ifndef UDMF_UTD_GRAPH_H
 #define UDMF_UTD_GRAPH_H
 
-#include <vector>
+#include "graph.h"
+#include "preset_type_descriptors.h"
+#include "utd_common.h"
 #include <map>
+#include <shared_mutex>
 #include <stack>
 #include <string>
-#include <shared_mutex>
-#include "graph.h"
-#include "utd_common.h"
-#include "preset_type_descriptors.h"
+#include <vector>
 
 namespace OHOS {
 namespace UDMF {
 class UtdGraph {
 public:
-    static UtdGraph &GetInstance();
-    bool IsValidType(const std::string &node);
-    void InitUtdGraph(const std::vector<TypeDescriptorCfg> &descriptorCfgs);
-    bool IsLowerLevelType(const std::string &lowerLevelType, const std::string &heigitLevelType);
-    bool IsDAG();
+  static UtdGraph &GetInstance();
+  bool IsValidType(const std::string &node);
+  void InitUtdGraph(const std::vector<TypeDescriptorCfg> &descriptorCfgs);
+  bool IsLowerLevelType(const std::string &lowerLevelType,
+                        const std::string &heigitLevelType);
+  bool IsDAG();
+
 private:
-    UtdGraph();
-    ~UtdGraph();
-    UtdGraph(const UtdGraph &obj) = delete;
-    UtdGraph &operator=(const UtdGraph &obj) = delete;
-    int32_t GetIndex(const std::string &node);
-    void AddEdge(const std::string &startNode, const std::string &endNode);
-    std::mutex graphMutex_;
-    Graph *graph_ = nullptr;
-    std::map<std::string, uint32_t> typeIdIndex_;
+  UtdGraph();
+  ~UtdGraph();
+  UtdGraph(const UtdGraph &obj) = delete;
+  UtdGraph &operator=(const UtdGraph &obj) = delete;
+  int32_t GetIndex(const std::string &node);
+  void AddEdge(const std::string &startNode, const std::string &endNode);
+  std::mutex graphMutex_;
+  Graph *graph_ = nullptr;
+  std::map<std::string, uint32_t> typeIdIndex_;
 };
 } // namespace UDMF
 } // namespace OHOS

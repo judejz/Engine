@@ -14,8 +14,7 @@
  */
 
 #include "modifier/rs_render_modifier.h"
-#include "draw/color.h"
-#include "image/bitmap.h"
+
 #include <memory>
 #include <unordered_map>
 
@@ -24,6 +23,8 @@
 #include "common/rs_obj_abs_geometry.h"
 #include "common/rs_vector2.h"
 #include "common/rs_vector4.h"
+#include "draw/color.h"
+#include "image/bitmap.h"
 #include "modifier/rs_modifier_type.h"
 #include "pipeline/rs_draw_cmd_list.h"
 #include "pipeline/rs_paint_filter_canvas.h"
@@ -43,7 +44,9 @@ namespace {
 using ModifierUnmarshallingFunc = RSRenderModifier* (*)(Parcel& parcel);
 
 #define DECLARE_ANIMATABLE_MODIFIER(MODIFIER_NAME, TYPE, MODIFIER_TYPE, DELTA_OP, MODIFIER_TIER, THRESHOLD_TYPE) \
-    { RSModifierType::MODIFIER_TYPE, [](Parcel& parcel) -> RSRenderModifier* {                                   \
+    {                                                                                                            \
+        RSModifierType::MODIFIER_TYPE,                                                                           \
+        [](Parcel& parcel) -> RSRenderModifier* {                                                                \
             std::shared_ptr<RSRenderAnimatableProperty<TYPE>> prop;                                              \
             if (!RSMarshallingHelper::Unmarshalling(parcel, prop)) {                                             \
                 return nullptr;                                                                                  \
@@ -53,20 +56,24 @@ using ModifierUnmarshallingFunc = RSRenderModifier* (*)(Parcel& parcel);
         },                                                                                                       \
     },
 
-#define DECLARE_NOANIMATABLE_MODIFIER(MODIFIER_NAME, TYPE, MODIFIER_TYPE, MODIFIER_TIER)                \
-    { RSModifierType::MODIFIER_TYPE, [](Parcel& parcel) -> RSRenderModifier* {                          \
-            std::shared_ptr<RSRenderProperty<TYPE>> prop;                                               \
-            if (!RSMarshallingHelper::Unmarshalling(parcel, prop)) {                                    \
-                return nullptr;                                                                         \
-            }                                                                                           \
-            auto modifier = new RS##MODIFIER_NAME##RenderModifier(prop);                                \
-            return ((!modifier) ? nullptr : modifier);                                                  \
-        },                                                                                              \
+#define DECLARE_NOANIMATABLE_MODIFIER(MODIFIER_NAME, TYPE, MODIFIER_TYPE, MODIFIER_TIER) \
+    {                                                                                    \
+        RSModifierType::MODIFIER_TYPE,                                                   \
+        [](Parcel& parcel) -> RSRenderModifier* {                                        \
+            std::shared_ptr<RSRenderProperty<TYPE>> prop;                                \
+            if (!RSMarshallingHelper::Unmarshalling(parcel, prop)) {                     \
+                return nullptr;                                                          \
+            }                                                                            \
+            auto modifier = new RS##MODIFIER_NAME##RenderModifier(prop);                 \
+            return ((!modifier) ? nullptr : modifier);                                   \
+        },                                                                               \
     },
 
 static std::unordered_map<RSModifierType, ModifierUnmarshallingFunc> funcLUT = {
 #include "modifier/rs_modifiers_def.in"
-    { RSModifierType::EXTENDED, [](Parcel& parcel) -> RSRenderModifier* {
+    {
+        RSModifierType::EXTENDED,
+        [](Parcel& parcel) -> RSRenderModifier* {
             std::shared_ptr<RSRenderProperty<std::shared_ptr<Drawing::DrawCmdList>>> prop;
             int16_t type;
             if (!RSMarshallingHelper::Unmarshalling(parcel, prop) || !parcel.ReadInt16(type)) {
@@ -77,7 +84,9 @@ static std::unordered_map<RSModifierType, ModifierUnmarshallingFunc> funcLUT = {
             return modifier;
         },
     },
-    { RSModifierType::ENV_FOREGROUND_COLOR, [](Parcel& parcel) -> RSRenderModifier* {
+    {
+        RSModifierType::ENV_FOREGROUND_COLOR,
+        [](Parcel& parcel) -> RSRenderModifier* {
             std::shared_ptr<RSRenderAnimatableProperty<Color>> prop;
             if (!RSMarshallingHelper::Unmarshalling(parcel, prop)) {
                 return nullptr;
@@ -86,7 +95,9 @@ static std::unordered_map<RSModifierType, ModifierUnmarshallingFunc> funcLUT = {
             return modifier;
         },
     },
-    { RSModifierType::ENV_FOREGROUND_COLOR_STRATEGY, [](Parcel& parcel) -> RSRenderModifier* {
+    {
+        RSModifierType::ENV_FOREGROUND_COLOR_STRATEGY,
+        [](Parcel& parcel) -> RSRenderModifier* {
             std::shared_ptr<RSRenderProperty<ForegroundColorStrategyType>> prop;
             if (!RSMarshallingHelper::Unmarshalling(parcel, prop)) {
                 return nullptr;
@@ -95,7 +106,9 @@ static std::unordered_map<RSModifierType, ModifierUnmarshallingFunc> funcLUT = {
             return modifier;
         },
     },
-    { RSModifierType::GEOMETRYTRANS, [](Parcel& parcel) -> RSRenderModifier* {
+    {
+        RSModifierType::GEOMETRYTRANS,
+        [](Parcel& parcel) -> RSRenderModifier* {
             std::shared_ptr<RSRenderProperty<Drawing::Matrix>> prop;
             int16_t type;
             if (!RSMarshallingHelper::Unmarshalling(parcel, prop) || !parcel.ReadInt16(type)) {
@@ -110,7 +123,7 @@ static std::unordered_map<RSModifierType, ModifierUnmarshallingFunc> funcLUT = {
 
 #undef DECLARE_ANIMATABLE_MODIFIER
 #undef DECLARE_NOANIMATABLE_MODIFIER
-}
+} // namespace
 
 void RSDrawCmdListRenderModifier::Apply(RSModifierContext& context) const
 {
@@ -130,14 +143,14 @@ void RSDrawCmdListRenderModifier::Update(const std::shared_ptr<RSRenderPropertyB
 bool RSDrawCmdListRenderModifier::Marshalling(Parcel& parcel)
 {
     return parcel.WriteInt16(static_cast<int16_t>(RSModifierType::EXTENDED)) &&
-        RSMarshallingHelper::Marshalling(parcel, property_) && parcel.WriteInt16(static_cast<int16_t>(GetType()));
+           RSMarshallingHelper::Marshalling(parcel, property_) && parcel.WriteInt16(static_cast<int16_t>(GetType()));
 }
 
 bool RSEnvForegroundColorRenderModifier::Marshalling(Parcel& parcel)
 {
     auto renderProperty = std::static_pointer_cast<RSRenderAnimatableProperty<Color>>(property_);
     return parcel.WriteInt16(static_cast<int16_t>(RSModifierType::ENV_FOREGROUND_COLOR)) &&
-            RSMarshallingHelper::Marshalling(parcel, renderProperty);
+           RSMarshallingHelper::Marshalling(parcel, renderProperty);
 }
 
 void RSEnvForegroundColorRenderModifier::Apply(RSModifierContext& context) const
@@ -158,9 +171,8 @@ bool RSEnvForegroundColorStrategyRenderModifier::Marshalling(Parcel& parcel)
 {
     auto renderProperty = std::static_pointer_cast<RSRenderProperty<ForegroundColorStrategyType>>(property_);
     return parcel.WriteInt16(static_cast<short>(RSModifierType::ENV_FOREGROUND_COLOR_STRATEGY)) &&
-            RSMarshallingHelper::Marshalling(parcel, renderProperty);
+           RSMarshallingHelper::Marshalling(parcel, renderProperty);
 }
-
 
 void RSEnvForegroundColorStrategyRenderModifier::Apply(RSModifierContext& context) const
 {
@@ -207,15 +219,15 @@ Color RSEnvForegroundColorStrategyRenderModifier::GetInvertBackgroundColor(RSMod
         return Color(0);
     }
     auto colorPicker = RSPropertiesPainter::CalcAverageColor(imageSnapshot);
-    return CalculateInvertColor(Color(
-        Drawing::Color::ColorQuadGetR(colorPicker), Drawing::Color::ColorQuadGetG(colorPicker),
-        Drawing::Color::ColorQuadGetB(colorPicker), Drawing::Color::ColorQuadGetA(colorPicker)));
+    return CalculateInvertColor(
+        Color(Drawing::Color::ColorQuadGetR(colorPicker), Drawing::Color::ColorQuadGetG(colorPicker),
+            Drawing::Color::ColorQuadGetB(colorPicker), Drawing::Color::ColorQuadGetA(colorPicker)));
 }
 
 void RSEnvForegroundColorStrategyRenderModifier::Update(const std::shared_ptr<RSRenderPropertyBase>& prop, bool isDelta)
 {
-    if (auto property = std::static_pointer_cast<RSRenderProperty<ForegroundColorStrategyType >>(prop)) {
-        auto renderProperty = std::static_pointer_cast<RSRenderProperty<ForegroundColorStrategyType >>(property_);
+    if (auto property = std::static_pointer_cast<RSRenderProperty<ForegroundColorStrategyType>>(prop)) {
+        auto renderProperty = std::static_pointer_cast<RSRenderProperty<ForegroundColorStrategyType>>(property_);
         renderProperty->Set(property->Get());
     }
 }
@@ -319,13 +331,13 @@ const T& Replace(const std::optional<T>& a, T&& b)
     void RS##MODIFIER_NAME##RenderModifier::Apply(RSModifierContext& context) const                                 \
     {                                                                                                               \
         auto renderProperty = std::static_pointer_cast<RSRenderProperty<TYPE>>(property_);                          \
-        context.properties_.Set##MODIFIER_NAME(renderProperty->GetRef());                                              \
+        context.properties_.Set##MODIFIER_NAME(renderProperty->GetRef());                                           \
     }                                                                                                               \
     void RS##MODIFIER_NAME##RenderModifier::Update(const std::shared_ptr<RSRenderPropertyBase>& prop, bool isDelta) \
     {                                                                                                               \
         if (auto property = std::static_pointer_cast<RSRenderProperty<TYPE>>(prop)) {                               \
             auto renderProperty = std::static_pointer_cast<RSRenderProperty<TYPE>>(property_);                      \
-            renderProperty->Set(property->GetRef());                                                                   \
+            renderProperty->Set(property->GetRef());                                                                \
         }                                                                                                           \
     }
 

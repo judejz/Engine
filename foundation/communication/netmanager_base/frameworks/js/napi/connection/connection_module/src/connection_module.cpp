@@ -19,23 +19,23 @@
 #include "connection_async_work.h"
 #include "connection_exec.h"
 #include "constant.h"
+#include "deletecustomdnsrule_context.h"
+#include "deletecustomdnsrules_context.h"
 #include "getaddressbyname_context.h"
 #include "getappnet_context.h"
 #include "getdefaultnet_context.h"
 #include "gethttpproxy_context.h"
+#include "module_template.h"
 #include "napi_constant.h"
 #include "net_all_capabilities.h"
 #include "netconnection.h"
 #include "netmanager_base_log.h"
 #include "none_params_context.h"
-#include "module_template.h"
 #include "parse_nethandle_context.h"
 #include "register_context.h"
 #include "setappnet_context.h"
-#include "setglobalhttpproxy_context.h"
 #include "setcustomdnsrule_context.h"
-#include "deletecustomdnsrule_context.h"
-#include "deletecustomdnsrules_context.h"
+#include "setglobalhttpproxy_context.h"
 
 static constexpr const char *CONNECTION_MODULE_NAME = "net.connection";
 
@@ -270,7 +270,8 @@ napi_value ConnectionModule::IsDefaultNetMetered(napi_env env, napi_callback_inf
 napi_value ConnectionModule::IsDefaultNetMeteredSync(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::InterfaceSync<IsDefaultNetMeteredContext>(env, info, FUNCTION_IS_DEFAULT_NET_METERED,
-        nullptr, ConnectionExec::ExecIsDefaultNetMetered, ConnectionExec::IsDefaultNetMeteredCallback);
+                                                                     nullptr, ConnectionExec::ExecIsDefaultNetMetered,
+                                                                     ConnectionExec::IsDefaultNetMeteredCallback);
 }
 
 napi_value ConnectionModule::GetNetCapabilities(napi_env env, napi_callback_info info)
@@ -336,9 +337,8 @@ napi_value ConnectionModule::GetAllNets(napi_env env, napi_callback_info info)
 
 napi_value ConnectionModule::GetAllNetsSync(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::InterfaceSync<GetAllNetsContext>(env, info, FUNCTION_GET_ALL_NETS, nullptr,
-                                                            ConnectionExec::ExecGetAllNets,
-                                                            ConnectionExec::GetAllNetsCallback);
+    return ModuleTemplate::InterfaceSync<GetAllNetsContext>(
+        env, info, FUNCTION_GET_ALL_NETS, nullptr, ConnectionExec::ExecGetAllNets, ConnectionExec::GetAllNetsCallback);
 }
 
 napi_value ConnectionModule::EnableAirplaneMode(napi_env env, napi_callback_info info)
@@ -406,9 +406,8 @@ napi_value ConnectionModule::GetAppNet(napi_env env, napi_callback_info info)
 
 napi_value ConnectionModule::GetAppNetSync(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::InterfaceSync<GetAppNetContext>(env, info, FUNCTION_GET_APP_NET, nullptr,
-                                                           ConnectionExec::ExecGetAppNet,
-                                                           ConnectionExec::GetAppNetCallback);
+    return ModuleTemplate::InterfaceSync<GetAppNetContext>(
+        env, info, FUNCTION_GET_APP_NET, nullptr, ConnectionExec::ExecGetAppNet, ConnectionExec::GetAppNetCallback);
 }
 
 napi_value ConnectionModule::SetAppNet(napi_env env, napi_callback_info info)
@@ -435,8 +434,8 @@ napi_value ConnectionModule::RemoveCustomDnsRule(napi_env env, napi_callback_inf
 napi_value ConnectionModule::ClearCustomDnsRules(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<DeleteCustomDNSRulesContext>(env, info, FUNCTION_DELETE_CUSTOM_DNS_RULES, nullptr,
-                                                                 ConnectionAsyncWork::ExecDeleteCustomDNSRules,
-                                                                 ConnectionAsyncWork::DeleteCustomDNSRulesCallback);
+                                                                  ConnectionAsyncWork::ExecDeleteCustomDNSRules,
+                                                                  ConnectionAsyncWork::DeleteCustomDNSRulesCallback);
 }
 
 napi_value ConnectionModule::FactoryResetNetwork(napi_env env, napi_callback_info info)

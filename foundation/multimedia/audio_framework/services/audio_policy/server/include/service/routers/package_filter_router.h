@@ -22,25 +22,24 @@ namespace OHOS {
 namespace AudioStandard {
 class PackageFilterRouter : public RouterBase {
 public:
-    std::string name_ = "package_filter_router";
-    PackageFilterRouter() {};
-    ~PackageFilterRouter() {};
-    std::string GetClassName() override
-    {
-        return name_;
-    }
+  std::string name_ = "package_filter_router";
+  PackageFilterRouter(){};
+  ~PackageFilterRouter(){};
+  std::string GetClassName() override { return name_; }
 
-    RouterType GetRouterType() override
-    {
-        return ROUTER_TYPE_PACKAGE_FILTER;
-    }
-    std::unique_ptr<AudioDeviceDescriptor> GetMediaRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetCallCaptureDevice(SourceType sourceType, int32_t clientUID) override;
-    vector<std::unique_ptr<AudioDeviceDescriptor>> GetRingRenderDevices(StreamUsage streamUsage,
-        int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  RouterType GetRouterType() override { return ROUTER_TYPE_PACKAGE_FILTER; }
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetMediaRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetCallCaptureDevice(SourceType sourceType, int32_t clientUID) override;
+  vector<std::unique_ptr<AudioDeviceDescriptor>>
+  GetRingRenderDevices(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
 };
 } // namespace AudioStandard
 } // namespace OHOS

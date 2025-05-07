@@ -23,34 +23,27 @@ namespace Media {
 namespace Pipeline {
 class PtsCalibrationStrategy {
 public:
-    PtsCalibrationStrategy() = default;
-    virtual ~PtsCalibrationStrategy() = default;
-    void Reset()
-    {
-        startTime_ = HST_TIME_NONE;
-        ResetImpl();
-    }
-    virtual void CorrectPts(const AVBufferPtr& ptr) = 0;
+  PtsCalibrationStrategy() = default;
+  virtual ~PtsCalibrationStrategy() = default;
+  void Reset() {
+    startTime_ = HST_TIME_NONE;
+    ResetImpl();
+  }
+  virtual void CorrectPts(const AVBufferPtr &ptr) = 0;
 
-    void SetStartTimeDiffThreshold(int64_t delta)
-    {
-        startTimeDiffThreshold_ = delta;
-    }
+  void SetStartTimeDiffThreshold(int64_t delta) {
+    startTimeDiffThreshold_ = delta;
+  }
 
-    void SetPtsDiffThreshold(int64_t delta)
-    {
-        ptsDiffThreshold_ = delta;
-    }
+  void SetPtsDiffThreshold(int64_t delta) { ptsDiffThreshold_ = delta; }
 
-    void SetStartTime(int64_t startTime)
-    {
-        startTime_ = startTime;
-    }
+  void SetStartTime(int64_t startTime) { startTime_ = startTime; }
+
 protected:
-    virtual void ResetImpl() {}
-    int64_t startTime_ {HST_TIME_NONE};
-    int64_t startTimeDiffThreshold_ {5 * HST_MSECOND};
-    int64_t ptsDiffThreshold_ {10 * HST_MSECOND};
+  virtual void ResetImpl() {}
+  int64_t startTime_{HST_TIME_NONE};
+  int64_t startTimeDiffThreshold_{5 * HST_MSECOND};
+  int64_t ptsDiffThreshold_{10 * HST_MSECOND};
 };
 } // namespace Pipeline
 } // namespace Media

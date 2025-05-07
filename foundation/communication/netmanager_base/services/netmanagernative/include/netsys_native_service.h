@@ -25,6 +25,7 @@
 #ifdef FEATURE_NET_FIREWALL_ENABLE
 #include "bpf_netfirewall.h"
 #endif
+#include "clat_manager.h"
 #include "dhcp_controller.h"
 #include "fwmark_network.h"
 #include "i_netsys_service.h"
@@ -32,10 +33,9 @@
 #include "net_diag_wrapper.h"
 #include "net_manager_native.h"
 #include "netlink_manager.h"
+#include "netsys_access_policy.h"
 #include "netsys_native_service_stub.h"
 #include "sharing_manager.h"
-#include "netsys_access_policy.h"
-#include "clat_manager.h"
 #include "vnic_manager.h"
 
 namespace OHOS {
@@ -90,8 +90,8 @@ public:
                                 int32_t prefixLength) override;
     int32_t DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString,
                                 int32_t prefixLength) override;
-    int32_t DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString,
-                                int32_t prefixLength, const std::string &netCapabilities) override;
+    int32_t DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString, int32_t prefixLength,
+                                const std::string &netCapabilities) override;
     int32_t InterfaceSetIpAddress(const std::string &ifaceName, const std::string &ipAddress) override;
     int32_t InterfaceSetIffUp(const std::string &ifaceName) override;
     int32_t NetworkAddInterface(int32_t netId, const std::string &iface, NetBearType netBearerType) override;
@@ -145,16 +145,14 @@ public:
     int32_t NetDiagUpdateInterfaceConfig(const NetDiagIfaceConfig &config, const std::string &ifaceName,
                                          bool add) override;
     int32_t NetDiagSetInterfaceActiveState(const std::string &ifaceName, bool up) override;
-    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                         const std::string &ifName) override;
-    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                         const std::string &ifName) override;
+    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override;
+    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override;
     int32_t RegisterDnsResultCallback(const sptr<INetDnsResultCallback> &callback, uint32_t timeStep) override;
     int32_t UnregisterDnsResultCallback(const sptr<INetDnsResultCallback> &callback) override;
     int32_t RegisterDnsHealthCallback(const sptr<INetDnsHealthCallback> &callback) override;
     int32_t UnregisterDnsHealthCallback(const sptr<INetDnsHealthCallback> &callback) override;
     int32_t GetCookieStats(uint64_t &stats, uint32_t type, uint64_t cookie) override;
-    int32_t GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn) override;
+    int32_t GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn) override;
     int32_t UpdateNetworkSharingType(uint32_t type, bool isOpen) override;
 
 #ifdef FEATURE_NET_FIREWALL_ENABLE
@@ -178,6 +176,7 @@ public:
     int32_t StopClat(const std::string &interfaceName) override;
     int32_t ClearFirewallAllRules() override;
     int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status) override;
+
 protected:
     void OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId) override;
     void OnRemoveSystemAbility(int32_t systemAbilityId, const std::string &deviceId) override;

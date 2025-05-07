@@ -20,22 +20,27 @@
 namespace DistributedDB {
 class CollaborationLogTableManager : public SqliteLogTableManager {
 public:
-    CollaborationLogTableManager() = default;
-    ~CollaborationLogTableManager() override = default;
+  CollaborationLogTableManager() = default;
+  ~CollaborationLogTableManager() override = default;
 
-    std::string CalcPrimaryKeyHash(const std::string &references, const TableInfo &table,
-        const std::string &identity) override;
+  std::string CalcPrimaryKeyHash(const std::string &references,
+                                 const TableInfo &table,
+                                 const std::string &identity) override;
 
 private:
-    bool IsCollaborationWithoutKey(const TableInfo &table);
+  bool IsCollaborationWithoutKey(const TableInfo &table);
 
-    std::string GetPrimaryKeySql(const TableInfo &table) override;
-    void GetIndexSql(const TableInfo &table, std::vector<std::string> &schema) override;
+  std::string GetPrimaryKeySql(const TableInfo &table) override;
+  void GetIndexSql(const TableInfo &table,
+                   std::vector<std::string> &schema) override;
 
-    std::string GetInsertTrigger(const TableInfo &table, const std::string &identity) override;
-    std::string GetUpdateTrigger(const TableInfo &table, const std::string &identity) override;
-    std::string GetDeleteTrigger(const TableInfo &table, const std::string &identity) override;
-    std::vector<std::string> GetDropTriggers(const TableInfo &table) override;
+  std::string GetInsertTrigger(const TableInfo &table,
+                               const std::string &identity) override;
+  std::string GetUpdateTrigger(const TableInfo &table,
+                               const std::string &identity) override;
+  std::string GetDeleteTrigger(const TableInfo &table,
+                               const std::string &identity) override;
+  std::vector<std::string> GetDropTriggers(const TableInfo &table) override;
 };
-}
+} // namespace DistributedDB
 #endif // COLLABORATION_LOG_TABLE_MANAGER_H

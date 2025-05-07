@@ -401,8 +401,7 @@ void NetDiagWrapper::ExtractPingHeader(const std::smatch &match, NetDiagPingResu
 {
     if (match.size() < PING_HEADER_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       PING_HEADER_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), PING_HEADER_MATCH_SIZE);
         return;
     }
     constexpr int32_t hostPos = 1;
@@ -420,8 +419,7 @@ void NetDiagWrapper::ExtractIcmpSeqInfo(const std::smatch &match, NetDiagPingRes
 {
     if (match.size() < PING_ICMP_SEQ_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       PING_ICMP_SEQ_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), PING_ICMP_SEQ_MATCH_SIZE);
         return;
     }
 
@@ -444,8 +442,7 @@ void NetDiagWrapper::ExtractPingStatistics(const std::smatch &match, NetDiagPing
 {
     if (match.size() < PING_STATISTICS_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       PING_STATISTICS_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), PING_STATISTICS_MATCH_SIZE);
         return;
     }
     constexpr int32_t transPos = 1;
@@ -458,8 +455,7 @@ void NetDiagWrapper::ExtractRouteTableInfo(const std::smatch &match, std::list<N
 {
     if (match.size() < NETSTAT_ROUTE_TABLE_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       NETSTAT_ROUTE_TABLE_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), NETSTAT_ROUTE_TABLE_MATCH_SIZE);
         return;
     }
     constexpr int32_t dstPos = 1;
@@ -488,8 +484,7 @@ void NetDiagWrapper::ExtractNetProtoSocketsInfo(const std::smatch &match, NetDia
 {
     if (match.size() < NETSTAT_NET_PROTOCOL_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       NETSTAT_NET_PROTOCOL_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), NETSTAT_NET_PROTOCOL_MATCH_SIZE);
         return;
     }
     constexpr int32_t protoPos = 1;
@@ -519,8 +514,7 @@ void NetDiagWrapper::ExtractUnixSocketsInfo(const std::smatch &match, NetDiagSoc
 {
     if (match.size() < NETSTAT_UNIX_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       NETSTAT_UNIX_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), NETSTAT_UNIX_MATCH_SIZE);
         return;
     }
     constexpr int32_t protoPos = 1;
@@ -546,8 +540,7 @@ void NetDiagWrapper::ExtractIfaceName(const std::smatch &match, NetDiagIfaceConf
 {
     if (match.size() < IFCONFIG_NAME_INFO_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_NAME_INFO_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), IFCONFIG_NAME_INFO_MATCH_SIZE);
         return;
     }
     constexpr int32_t iFaceNamePos = 1;
@@ -570,8 +563,7 @@ void NetDiagWrapper::ExtractIfaceInet(const std::smatch &match, NetDiagIfaceConf
 {
     if (match.size() < IFCONFIG_INET_INFO_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_INET_INFO_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), IFCONFIG_INET_INFO_MATCH_SIZE);
         return;
     }
 
@@ -590,8 +582,7 @@ void NetDiagWrapper::ExtractIfaceInet6(const std::smatch &match, NetDiagIfaceCon
 {
     if (match.size() < IFCONFIG_INET6_INFO_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_INET6_INFO_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), IFCONFIG_INET6_INFO_MATCH_SIZE);
         return;
     }
 }
@@ -600,8 +591,7 @@ void NetDiagWrapper::ExtractIfaceMtu(const std::smatch &match, NetDiagIfaceConfi
 {
     if (match.size() < IFCONFIG_MTU_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_MTU_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), IFCONFIG_MTU_MATCH_SIZE);
         return;
     }
     constexpr int32_t IFACE_MTU_POS = 0;
@@ -612,8 +602,7 @@ void NetDiagWrapper::ExtractIfaceTxQueueLen(const std::smatch &match, NetDiagIfa
 {
     if (match.size() < IFCONFIG_TX_QUEUE_LEN_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_TX_QUEUE_LEN_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), IFCONFIG_TX_QUEUE_LEN_MATCH_SIZE);
         return;
     }
 
@@ -625,8 +614,7 @@ void NetDiagWrapper::ExtractIfaceTransDataBytes(const std::smatch &match, NetDia
 {
     if (match.size() < IFCONFIG_TRANS_BYTES_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_TRANS_BYTES_MATCH_SIZE);
+                       static_cast<uint32_t>(match.size()), IFCONFIG_TRANS_BYTES_MATCH_SIZE);
         return;
     }
     constexpr int32_t ifaceRxPos = 0;

@@ -16,10 +16,11 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_RENDER_RS_SHADER_FILTER_H
 #define RENDER_SERVICE_CLIENT_CORE_RENDER_RS_SHADER_FILTER_H
 
-#include "draw/canvas.h"
-#include "effect/runtime_shader_builder.h"
 #include "ge_visual_effect.h"
 #include "ge_visual_effect_container.h"
+
+#include "draw/canvas.h"
+#include "effect/runtime_shader_builder.h"
 #include "render/rs_filter.h"
 
 namespace OHOS {
@@ -54,7 +55,7 @@ public:
     {
         return image;
     }
-    
+
     virtual void GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer) {};
     virtual void PostProcess(Drawing::Canvas& canvas) {};
 

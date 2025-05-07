@@ -111,7 +111,7 @@ HWTEST_F(RSDisplayRenderNodeTest, SkipFrameTest003, TestSize.Level1)
 HWTEST_F(RSDisplayRenderNodeTest, SkipFrameTest004, TestSize.Level1)
 {
     auto node = std::make_shared<RSDisplayRenderNode>(id, config, context);
-    uint32_t refreshRate = 60; // 60hz
+    uint32_t refreshRate = 60;      // 60hz
     uint32_t skipFrameInterval = 2; // skipFrameInterval 2
     node->SkipFrame(refreshRate, skipFrameInterval);
     ASSERT_TRUE(node->SkipFrame(refreshRate, skipFrameInterval));
@@ -126,7 +126,7 @@ HWTEST_F(RSDisplayRenderNodeTest, SkipFrameTest004, TestSize.Level1)
 HWTEST_F(RSDisplayRenderNodeTest, SkipFrameTest005, TestSize.Level1)
 {
     auto node = std::make_shared<RSDisplayRenderNode>(id, config, context);
-    uint32_t refreshRate = 60; // 60hz
+    uint32_t refreshRate = 60;      // 60hz
     uint32_t skipFrameInterval = 2; // skipFrameInterval 2
     node->SkipFrame(refreshRate, skipFrameInterval);
     usleep(50000); // 50000us == 50ms
@@ -142,7 +142,7 @@ HWTEST_F(RSDisplayRenderNodeTest, SkipFrameTest005, TestSize.Level1)
 HWTEST_F(RSDisplayRenderNodeTest, SkipFrameTest006, TestSize.Level1)
 {
     auto node = std::make_shared<RSDisplayRenderNode>(id, config, context);
-    uint32_t refreshRate = 60; // 60hz
+    uint32_t refreshRate = 60;      // 60hz
     uint32_t skipFrameInterval = 6; // skipFrameInterval 6
     node->SkipFrame(refreshRate, skipFrameInterval);
     usleep(50000); // 50000us == 50ms
@@ -158,7 +158,7 @@ HWTEST_F(RSDisplayRenderNodeTest, SkipFrameTest006, TestSize.Level1)
 HWTEST_F(RSDisplayRenderNodeTest, SkipFrameTest007, TestSize.Level1)
 {
     auto node = std::make_shared<RSDisplayRenderNode>(id, config, context);
-    uint32_t refreshRate = 60; // 60hz
+    uint32_t refreshRate = 60;      // 60hz
     uint32_t skipFrameInterval = 6; // skipFrameInterval 6
     node->SkipFrame(refreshRate, skipFrameInterval);
     usleep(150000); // 150000us == 150ms
@@ -429,10 +429,10 @@ HWTEST_F(RSDisplayRenderNodeTest, GetDisappearedSurfaceRegionBelowCurrent002, Te
 
     constexpr NodeId bottomSurfaceNodeId = 1;
     const RectI bottomSurfacePos(0, 0, 1, 1);
-    const std::pair<NodeId, RectI> bottomSurface{ bottomSurfaceNodeId, bottomSurfacePos };
+    const std::pair<NodeId, RectI> bottomSurface { bottomSurfaceNodeId, bottomSurfacePos };
     constexpr NodeId topSurfaceNodeId = 2;
     const RectI topSurfacePos(0, 0, 2, 2);
-    const std::pair<NodeId, RectI> topSurface{ topSurfaceNodeId, topSurfacePos };
+    const std::pair<NodeId, RectI> topSurface { topSurfaceNodeId, topSurfacePos };
 
     displayNode->UpdateSurfaceNodePos(topSurface.first, topSurface.second);
     displayNode->AddSurfaceNodePosByDescZOrder(topSurface.first, topSurface.second);
@@ -473,7 +473,7 @@ HWTEST_F(RSDisplayRenderNodeTest, HandleCurMainAndLeashSurfaceNodes001, TestSize
 {
     auto displayNode = std::make_shared<RSDisplayRenderNode>(id, config, context);
     ASSERT_NE(displayNode, nullptr);
-    
+
     displayNode->HandleCurMainAndLeashSurfaceNodes();
     ASSERT_EQ(displayNode->GetSurfaceCountForMultiLayersPerf(), 0);
 }
@@ -490,7 +490,7 @@ HWTEST_F(RSDisplayRenderNodeTest, HandleCurMainAndLeashSurfaceNodes002, TestSize
     ASSERT_NE(displayNode, nullptr);
     auto canvasNode = std::make_shared<RSCanvasRenderNode>(id + 1);
     ASSERT_NE(canvasNode, nullptr);
-    
+
     displayNode->RecordMainAndLeashSurfaces(canvasNode);
     displayNode->HandleCurMainAndLeashSurfaceNodes();
     ASSERT_EQ(displayNode->GetSurfaceCountForMultiLayersPerf(), 0);
@@ -509,7 +509,7 @@ HWTEST_F(RSDisplayRenderNodeTest, HandleCurMainAndLeashSurfaceNodes003, TestSize
     auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(id + 1, context);
     ASSERT_NE(surfaceNode, nullptr);
     surfaceNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
-    
+
     displayNode->RecordMainAndLeashSurfaces(surfaceNode);
     displayNode->HandleCurMainAndLeashSurfaceNodes();
     ASSERT_EQ(displayNode->GetSurfaceCountForMultiLayersPerf(), 0);
@@ -527,7 +527,7 @@ HWTEST_F(RSDisplayRenderNodeTest, HandleCurMainAndLeashSurfaceNodes004, TestSize
     ASSERT_NE(displayNode, nullptr);
     auto surfaceNode = std::make_shared<RSSurfaceRenderNode>(id + 1, context);
     ASSERT_NE(surfaceNode, nullptr);
-    
+
     displayNode->RecordMainAndLeashSurfaces(surfaceNode);
     displayNode->HandleCurMainAndLeashSurfaceNodes();
     ASSERT_EQ(displayNode->GetSurfaceCountForMultiLayersPerf(), 1);

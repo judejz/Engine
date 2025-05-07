@@ -15,19 +15,21 @@
 
 #ifndef CLOUD_LOCKER_H
 #define CLOUD_LOCKER_H
-#include <memory>
 #include "icloud_syncer.h"
+#include <memory>
 namespace DistributedDB {
 using AfterBuildAction = std::function<int()>;
 using BeforeFinalize = std::function<void()>;
 class CloudLocker final {
 public:
-    static int BuildCloudLock(const AfterBuildAction &buildAction, const BeforeFinalize &finalize,
-        std::shared_ptr<CloudLocker> &locker);
-    CloudLocker() = default;
-    ~CloudLocker();
+  static int BuildCloudLock(const AfterBuildAction &buildAction,
+                            const BeforeFinalize &finalize,
+                            std::shared_ptr<CloudLocker> &locker);
+  CloudLocker() = default;
+  ~CloudLocker();
+
 private:
-    BeforeFinalize finalize_;
+  BeforeFinalize finalize_;
 };
-}
+} // namespace DistributedDB
 #endif // CLOUD_LOCKER_H

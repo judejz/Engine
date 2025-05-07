@@ -199,11 +199,10 @@ void ForEachNode::FinishRepeatRender(std::list<int32_t>& removedElmtId)
     // includes "newly-added" and "reused" children
     const auto& children = GetChildren();
 
-    std::unordered_set<RefPtr<UINode>, Hash>
-        newNodeSet(children.begin(), children.end());
+    std::unordered_set<RefPtr<UINode>, Hash> newNodeSet(children.begin(), children.end());
 
     // remove "unused" children
-    for (const auto& oldNode: tempChildrenOfRepeat_) {
+    for (const auto& oldNode : tempChildrenOfRepeat_) {
         if (newNodeSet.find(oldNode) == newNodeSet.end()) {
             // Adding silently, so that upon removal node is a part the tree.
             AddChild(oldNode, DEFAULT_NODE_SLOT, true);

@@ -16,18 +16,19 @@
 #include "gtest/gtest.h"
 
 #define private public
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/size_t.h"
-#include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_ng/property/calc_length.h"
-#include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components/common/layout/constants.h"
-#include "core/components_ng/pattern/stack/stack_pattern.h"
-#include "core/components_ng/pattern/stack/stack_model_ng.h"
+#include "core/components_ng/base/view_stack_processor.h"
+#include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 #include "core/components_ng/pattern/stack/stack_layout_property.h"
+#include "core/components_ng/pattern/stack/stack_model_ng.h"
+#include "core/components_ng/pattern/stack/stack_pattern.h"
+#include "core/components_ng/property/calc_length.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -75,7 +76,6 @@ PaddingProperty StackTestNg::CreatePadding(float left, float top, float right, f
     return padding;
 }
 
-
 std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> StackTestNg::CreateSmallChild(
     const LayoutConstraintF& childLayoutConstraint)
 {
@@ -109,7 +109,7 @@ HWTEST_F(StackTestNg, StackTestNgTest001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. create stack and get frameNode.
-    */
+     */
     StackModelNG stackModelNG;
     stackModelNG.Create();
     stackModelNG.SetAlignment(Alignment::TOP_LEFT);
@@ -179,7 +179,7 @@ HWTEST_F(StackTestNg, StackTestNgTest002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. create stack and get frameNode.
-    */
+     */
     StackModelNG stackModelNG;
     stackModelNG.Create();
     stackModelNG.SetAlignment(Alignment::TOP_LEFT);
@@ -239,7 +239,7 @@ HWTEST_F(StackTestNg, StackTestNgTest003, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. create stack and get frameNode.
-    */
+     */
     StackModelNG stackModelNG;
     stackModelNG.Create();
     stackModelNG.SetAlignment(Alignment::TOP_LEFT);
@@ -272,7 +272,7 @@ HWTEST_F(StackTestNg, StackTestNgTest003, TestSize.Level1)
     auto childLayoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
     childLayoutConstraint.maxSize = SizeF(HALF_PERCENT_WIDTH, STACK_HEIGHT);
     childLayoutConstraint.minSize = SizeF(ZERO, ZERO);
-    
+
     /**
      * @tc.steps: step4. create child node
      */

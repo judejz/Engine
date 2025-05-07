@@ -17,10 +17,10 @@
 #define COLOR_FILTER_H
 
 #include "color_matrix.h"
+#include "drawing/engine_adapter/impl_interface/color_filter_impl.h"
 
 #include "draw/blend_mode.h"
 #include "draw/color.h"
-#include "drawing/engine_adapter/impl_interface/color_filter_impl.h"
 #include "utils/drawing_macros.h"
 
 namespace OHOS {

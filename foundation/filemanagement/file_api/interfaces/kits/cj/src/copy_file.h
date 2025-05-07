@@ -18,8 +18,8 @@
 
 #include <string>
 
-#include "file_utils.h"
 #include "fd_guard.h"
+#include "file_utils.h"
 #include "utils.h"
 #include "uv.h"
 
@@ -27,14 +27,14 @@ namespace OHOS {
 namespace CJSystemapi {
 class CopyFileImpl {
 public:
-    static int CopyFile(const std::string& src, const std::string& dest, int mode);
-    static int CopyFile(const std::string& src, int32_t dest, int mode);
-    static int CopyFile(int32_t src, const std::string& dest, int mode);
-    static int CopyFile(int32_t src, int32_t dest, int mode);
+  static int CopyFile(const std::string &src, const std::string &dest,
+                      int mode);
+  static int CopyFile(const std::string &src, int32_t dest, int mode);
+  static int CopyFile(int32_t src, const std::string &dest, int mode);
+  static int CopyFile(int32_t src, int32_t dest, int mode);
 };
 constexpr size_t MAX_SIZE = 0x7ffff000;
-}
-}
-
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_COPY_FILE_H

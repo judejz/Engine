@@ -26,7 +26,7 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 class Hash final {
 public:
-    static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

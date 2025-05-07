@@ -22,36 +22,37 @@ namespace OHOS {
 namespace ImagePlugin {
 class HeifIrotBox : public HeifBox {
 public:
-    HeifIrotBox() : HeifBox(BOX_TYPE_IROT) {}
+  HeifIrotBox() : HeifBox(BOX_TYPE_IROT) {}
 
-    int GetRotDegree() const { return rotDegree_; }
+  int GetRotDegree() const { return rotDegree_; }
 
-    void SetRotDegree(int rot) { rotDegree_ = rot; }
+  void SetRotDegree(int rot) { rotDegree_ = rot; }
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
 private:
-    int rotDegree_ = 0;
+  int rotDegree_ = 0;
 };
 
 class HeifImirBox : public HeifBox {
 public:
-    HeifImirBox() : HeifBox(BOX_TYPE_IMIR) {}
+  HeifImirBox() : HeifBox(BOX_TYPE_IMIR) {}
 
-    HeifTransformMirrorDirection GetDirection() const { return direction_; }
+  HeifTransformMirrorDirection GetDirection() const { return direction_; }
 
-    void SetDirection(HeifTransformMirrorDirection dir) { direction_ = dir; }
+  void SetDirection(HeifTransformMirrorDirection dir) { direction_ = dir; }
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
 private:
-    HeifTransformMirrorDirection direction_ = HeifTransformMirrorDirection::VERTICAL;
+  HeifTransformMirrorDirection direction_ =
+      HeifTransformMirrorDirection::VERTICAL;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

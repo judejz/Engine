@@ -17,6 +17,7 @@
 #define RENDER_SERVICE_PIPELINE_RS_UNI_RENDER_LISTENER_H
 
 #include <ibuffer_consumer_listener.h>
+
 #include "common/rs_common_def.h"
 #include "pipeline/rs_surface_handler.h"
 

@@ -14,9 +14,10 @@
  */
 
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_calendar_picker_bridge.h"
-#include "core/components/calendar/calendar_theme.h"
-#include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
+
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_common_bridge.h"
+#include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
+#include "core/components/calendar/calendar_theme.h"
 
 namespace OHOS::Ace::NG {
 constexpr int NUM_0 = 0;

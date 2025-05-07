@@ -25,40 +25,41 @@ namespace OHOS {
 namespace Media {
 class IStandardMediaService : public IRemoteBroker {
 public:
-    /**
-     * sub system ability ID
-     */
-    enum MediaSystemAbility : int32_t {
-        MEDIA_PLAYER = 0,
-        MEDIA_RECORDER = 1,
-        MEDIA_CODEC = 2,
-        MEDIA_AVMETADATAHELPER = 3,
-        MEDIA_CODECLIST = 4,
-        MEDIA_AVCODEC = 5,
-        RECORDER_PROFILES = 6,
-        MEDIA_MONITOR = 7,
-        MEDIA_SCREEN_CAPTURE = 8,
-        MEDIA_SCREEN_CAPTURE_CONTROLLER = 9,
-        MEDIA_TRANSCODER = 10,
-        MEDIA_SCREEN_CAPTURE_MONITOR = 11
-    };
+  /**
+   * sub system ability ID
+   */
+  enum MediaSystemAbility : int32_t {
+    MEDIA_PLAYER = 0,
+    MEDIA_RECORDER = 1,
+    MEDIA_CODEC = 2,
+    MEDIA_AVMETADATAHELPER = 3,
+    MEDIA_CODECLIST = 4,
+    MEDIA_AVCODEC = 5,
+    RECORDER_PROFILES = 6,
+    MEDIA_MONITOR = 7,
+    MEDIA_SCREEN_CAPTURE = 8,
+    MEDIA_SCREEN_CAPTURE_CONTROLLER = 9,
+    MEDIA_TRANSCODER = 10,
+    MEDIA_SCREEN_CAPTURE_MONITOR = 11
+  };
 
-    /**
-     * Create Player/Recorder/AVCodec/Codeclist/Split/AVmetadata Service Ability
-     *
-     * @return Returns remote object sptr, nullptr on failure.
-     */
-    virtual sptr<IRemoteObject> GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
-        const sptr<IRemoteObject> &listener) = 0;
+  /**
+   * Create Player/Recorder/AVCodec/Codeclist/Split/AVmetadata Service Ability
+   *
+   * @return Returns remote object sptr, nullptr on failure.
+   */
+  virtual sptr<IRemoteObject>
+  GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
+                      const sptr<IRemoteObject> &listener) = 0;
 
-    /**
-     * IPC code ID
-     */
-    enum MediaServiceMsg : int32_t {
-        GET_SUBSYSTEM = 0,
-    };
+  /**
+   * IPC code ID
+   */
+  enum MediaServiceMsg : int32_t {
+    GET_SUBSYSTEM = 0,
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardMediaService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardMediaService");
 };
 } // namespace Media
 } // namespace OHOS

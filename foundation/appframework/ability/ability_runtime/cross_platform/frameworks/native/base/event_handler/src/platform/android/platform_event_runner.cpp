@@ -381,7 +381,7 @@ public:
         }
 
         if (ALooperFun::GetInstance().AddFd(looper_, fileDescriptor, static_cast<int32_t>(aLooperEvents),
-            OnFileDescriptorEvent, reinterpret_cast<uintptr_t>(this)) < 0) {
+                OnFileDescriptorEvent, reinterpret_cast<uintptr_t>(this)) < 0) {
             HILOG_ERROR("Failed to add file descriptor to android looper");
             return false;
         }

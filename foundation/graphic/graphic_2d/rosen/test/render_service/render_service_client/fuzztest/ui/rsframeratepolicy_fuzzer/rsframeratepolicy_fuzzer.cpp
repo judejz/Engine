@@ -19,9 +19,9 @@
 #include <cstdint>
 #include <securec.h>
 
-#include "ui/rs_frame_rate_policy.h"
-#include "transaction/rs_hgm_config_data.h"
 #include "modifier/rs_modifier_type.h"
+#include "transaction/rs_hgm_config_data.h"
+#include "ui/rs_frame_rate_policy.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -270,4 +270,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::DoHgmRefreshRateModeChangeCallback(data, size);
     return 0;
 }
-

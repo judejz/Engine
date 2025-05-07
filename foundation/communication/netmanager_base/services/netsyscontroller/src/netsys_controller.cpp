@@ -14,13 +14,13 @@
  */
 #include "netsys_controller.h"
 
+#include "i_net_dns_health_callback.h"
+#include "i_net_dns_result_callback.h"
 #include "net_conn_constants.h"
 #include "net_conn_types.h"
 #include "net_mgr_log_wrapper.h"
 #include "netmanager_base_common_utils.h"
 #include "netsys_controller_service_impl.h"
-#include "i_net_dns_result_callback.h"
-#include "i_net_dns_health_callback.h"
 
 using namespace OHOS::NetManagerStandard::CommonUtils;
 namespace OHOS {
@@ -278,8 +278,8 @@ int32_t NetsysController::SetTcpBufferSizes(const std::string &tcpBufferSizes)
 int32_t NetsysController::AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
                                               int32_t prefixLength)
 {
-    NETMGR_LOG_I("Add address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]",
-        ifName.c_str(), ToAnonymousIp(ipAddr).c_str(), prefixLength);
+    NETMGR_LOG_I("Add address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]", ifName.c_str(),
+                 ToAnonymousIp(ipAddr).c_str(), prefixLength);
     if (netsysService_ == nullptr) {
         NETMGR_LOG_E("netsysService_ is null");
         return NETSYS_NETSYSSERVICE_NULL;
@@ -290,8 +290,8 @@ int32_t NetsysController::AddInterfaceAddress(const std::string &ifName, const s
 int32_t NetsysController::DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
                                               int32_t prefixLength)
 {
-    NETMGR_LOG_I("Delete address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]",
-        ifName.c_str(), ToAnonymousIp(ipAddr).c_str(), prefixLength);
+    NETMGR_LOG_I("Delete address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]", ifName.c_str(),
+                 ToAnonymousIp(ipAddr).c_str(), prefixLength);
     if (netsysService_ == nullptr) {
         NETMGR_LOG_E("netsysService_ is null");
         return NETSYS_NETSYSSERVICE_NULL;
@@ -302,8 +302,8 @@ int32_t NetsysController::DelInterfaceAddress(const std::string &ifName, const s
 int32_t NetsysController::DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
                                               int32_t prefixLength, const std::string &netCapabilities)
 {
-    NETMGR_LOG_I("Delete address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]",
-        ifName.c_str(), ToAnonymousIp(ipAddr).c_str(), prefixLength);
+    NETMGR_LOG_I("Delete address: ifName[%{public}s], ipAddr[%{public}s], prefixLength[%{public}d]", ifName.c_str(),
+                 ToAnonymousIp(ipAddr).c_str(), prefixLength);
     if (netsysService_ == nullptr) {
         NETMGR_LOG_E("netsysService_ is null");
         return NETSYS_NETSYSSERVICE_NULL;
@@ -599,8 +599,8 @@ int32_t NetsysController::EnableNat(const std::string &downstreamIface, const st
 
 int32_t NetsysController::DisableNat(const std::string &downstreamIface, const std::string &upstreamIface)
 {
-    NETMGR_LOG_I("DisableNat: intIface[%{public}s] intIface[%{public}s]",
-                 downstreamIface.c_str(), upstreamIface.c_str());
+    NETMGR_LOG_I("DisableNat: intIface[%{public}s] intIface[%{public}s]", downstreamIface.c_str(),
+                 upstreamIface.c_str());
     if (netsysService_ == nullptr) {
         NETMGR_LOG_E("netsysService_ is null");
         return NETSYS_NETSYSSERVICE_NULL;
@@ -702,7 +702,7 @@ int32_t NetsysController::SetIpAddress(int32_t socketFd, const std::string &ipAd
 {
     NETMGR_LOG_D("NetsysController::set addr");
     if ((socketFd <= 0) || (ipAddress.length() == 0) || (static_cast<uint32_t>(ipAddress.length()) > IPV4_MAX_LENGTH) ||
-	    (prefixLen <= 0) || (static_cast<uint32_t>(prefixLen) > IPV4_MAX_LENGTH)) {
+        (prefixLen <= 0) || (static_cast<uint32_t>(prefixLen) > IPV4_MAX_LENGTH)) {
         NETMGR_LOG_E(
             "The paramemters of SetIpAddress is failed, socketFd[%{public}d], "
             "ipAddress[%{public}s], prefixLen[%{public}d].",
@@ -754,8 +754,8 @@ int32_t NetsysController::RegisterCallback(sptr<NetsysControllerCallback> callba
 
 int32_t NetsysController::StartDhcpService(const std::string &iface, const std::string &ipv4addr)
 {
-    NETMGR_LOG_I("StartDhcpService: iface[%{public}s], ipv4addr[%{public}s]",
-        iface.c_str(), ToAnonymousIp(ipv4addr).c_str());
+    NETMGR_LOG_I("StartDhcpService: iface[%{public}s], ipv4addr[%{public}s]", iface.c_str(),
+                 ToAnonymousIp(ipv4addr).c_str());
     if (netsysService_ == nullptr) {
         NETMGR_LOG_E("netsysService_ is null");
         return NETSYS_NETSYSSERVICE_NULL;
@@ -963,7 +963,7 @@ int32_t NetsysController::DeleteStatsInfo(uint32_t uid)
 }
 
 int32_t NetsysController::SetIptablesCommandForRes(const std::string &cmd, std::string &respond,
-    NetsysNative::IptablesType ipType)
+                                                   NetsysNative::IptablesType ipType)
 {
     if (cmd.empty()) {
         NETMGR_LOG_E("SetIptablesCommandForRes cmd is empty");
@@ -1035,8 +1035,7 @@ int32_t NetsysController::NetDiagSetInterfaceActiveState(const std::string &ifac
     return netsysService_->NetDiagSetInterfaceActiveState(ifaceName, up);
 }
 
-int32_t NetsysController::AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                       const std::string &ifName)
+int32_t NetsysController::AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName)
 {
     if (netsysService_ == nullptr) {
         NETMGR_LOG_E("AddStaticArp netsysService is null");
@@ -1045,8 +1044,7 @@ int32_t NetsysController::AddStaticArp(const std::string &ipAddr, const std::str
     return netsysService_->AddStaticArp(ipAddr, macAddr, ifName);
 }
 
-int32_t NetsysController::DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                       const std::string &ifName)
+int32_t NetsysController::DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName)
 {
     if (netsysService_ == nullptr) {
         NETMGR_LOG_E("DelStaticArp netsysService is null");
@@ -1102,7 +1100,7 @@ int32_t NetsysController::GetCookieStats(uint64_t &stats, uint32_t type, uint64_
     return netsysService_->GetCookieStats(stats, type, cookie);
 }
 
-int32_t NetsysController::GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn)
+int32_t NetsysController::GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn)
 {
     if (netsysService_ == nullptr) {
         NETMGR_LOG_E("GetNetworkSharingType netsysService is null");

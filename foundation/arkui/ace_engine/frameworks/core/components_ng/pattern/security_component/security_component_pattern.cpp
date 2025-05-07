@@ -14,6 +14,7 @@
  */
 
 #include "core/components_ng/pattern/security_component/security_component_pattern.h"
+
 #include "base/log/ace_scoring_log.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/pattern/button/button_layout_property.h"
@@ -22,9 +23,9 @@
 #ifdef SECURITY_COMPONENT_ENABLE
 #include "core/components_ng/pattern/security_component/security_component_handler.h"
 #endif
+#include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/security_component/security_component_theme.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
-#include "core/components/common/layout/constants.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #ifdef SECURITY_COMPONENT_ENABLE
 #include "pointer_event.h"
@@ -35,7 +36,7 @@ namespace {
 #ifdef SECURITY_COMPONENT_ENABLE
 const int32_t DELAY_RELEASE_MILLSEC = 10;
 #endif
-}
+} // namespace
 SecurityComponentPattern::SecurityComponentPattern()
 {
 #ifdef SECURITY_COMPONENT_ENABLE
@@ -50,8 +51,8 @@ SecurityComponentPattern::~SecurityComponentPattern()
 #endif
 }
 
-bool SecurityComponentPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty,
-    const DirtySwapConfig& config)
+bool SecurityComponentPattern::OnDirtyLayoutWrapperSwap(
+    const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config)
 {
     return !(config.skipMeasure || dirty->SkipMeasureContent());
 }
@@ -200,8 +201,8 @@ void SecurityComponentPattern::InitOnTouch(RefPtr<FrameNode>& secCompNode)
     gestureHub->AddTouchEvent(onTouchListener_);
 }
 
-void SecurityComponentPattern::InitOnClick(RefPtr<FrameNode>& secCompNode, RefPtr<FrameNode>& icon,
-    RefPtr<FrameNode>& text, RefPtr<FrameNode>& button)
+void SecurityComponentPattern::InitOnClick(
+    RefPtr<FrameNode>& secCompNode, RefPtr<FrameNode>& icon, RefPtr<FrameNode>& text, RefPtr<FrameNode>& button)
 {
     if (clickListener_ != nullptr) {
         return;
@@ -259,8 +260,10 @@ void SecurityComponentPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, con
     json->PutExtAttr("text", layoutProperty->GetSecurityComponentDescription().value_or(0), filter);
     json->PutExtAttr("icon", layoutProperty->GetIconStyle().value_or(0), filter);
     json->PutExtAttr("buttonType", layoutProperty->GetBackgroundType().value_or(0), filter);
-    json->PutExtAttr("layoutDirection", static_cast<int64_t>(
-        layoutProperty->GetTextIconLayoutDirection().value_or(SecurityComponentLayoutDirection::VERTICAL)), filter);
+    json->PutExtAttr("layoutDirection",
+        static_cast<int64_t>(
+            layoutProperty->GetTextIconLayoutDirection().value_or(SecurityComponentLayoutDirection::VERTICAL)),
+        filter);
     json->PutExtAttr("type", node->GetTag().c_str(), filter);
 
     RefPtr<FrameNode> iconNode = GetSecCompChildNode(node, V2::IMAGE_ETS_TAG);
@@ -269,30 +272,31 @@ void SecurityComponentPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, con
         CHECK_NULL_VOID(iconProp);
         json->PutExtAttr("iconSize",
             iconProp->GetCalcLayoutConstraint()->selfIdealSize->Width()->GetDimension().ToString().c_str(), filter);
-        json->PutExtAttr("iconColor", iconProp->GetImageSourceInfo().value().GetFillColor().
-            value_or(Color::WHITE).ColorToString().c_str(), filter);
+        json->PutExtAttr("iconColor",
+            iconProp->GetImageSourceInfo().value().GetFillColor().value_or(Color::WHITE).ColorToString().c_str(),
+            filter);
     }
     RefPtr<FrameNode> textNode = GetSecCompChildNode(node, V2::TEXT_ETS_TAG);
     if (textNode != nullptr) {
         auto textProp = textNode->GetLayoutProperty<TextLayoutProperty>();
         CHECK_NULL_VOID(textProp);
         json->PutExtAttr("fontSize", textProp->GetFontSize().value_or(Dimension(0.0)).ToString().c_str(), filter);
-        json->PutExtAttr("fontWeight", V2::ConvertWrapFontWeightToStirng(
-            textProp->GetFontWeight().value_or(FontWeight::NORMAL)).c_str(), filter);
+        json->PutExtAttr("fontWeight",
+            V2::ConvertWrapFontWeightToStirng(textProp->GetFontWeight().value_or(FontWeight::NORMAL)).c_str(), filter);
         json->PutExtAttr("fontFamily", "HarmonyOS Sans", filter);
-        json->PutExtAttr("fontStyle",
-            static_cast<int64_t>(textProp->GetItalicFontStyle().value_or(Ace::FontStyle::NORMAL)), filter);
+        json->PutExtAttr(
+            "fontStyle", static_cast<int64_t>(textProp->GetItalicFontStyle().value_or(Ace::FontStyle::NORMAL)), filter);
         json->PutExtAttr("fontColor", textProp->GetTextColor().value_or(Color::WHITE).ColorToString().c_str(), filter);
     }
     auto paddingJson = JsonUtil::Create(true);
     paddingJson->Put("top", layoutProperty->GetBackgroundTopPadding().value_or(Dimension(0.0)).ToString().c_str());
-    paddingJson->Put("bottom",
-        layoutProperty->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ToString().c_str());
+    paddingJson->Put(
+        "bottom", layoutProperty->GetBackgroundBottomPadding().value_or(Dimension(0.0)).ToString().c_str());
     paddingJson->Put("left", layoutProperty->GetBackgroundLeftPadding().value_or(Dimension(0.0)).ToString().c_str());
     paddingJson->Put("right", layoutProperty->GetBackgroundRightPadding().value_or(Dimension(0.0)).ToString().c_str());
     json->PutExtAttr("padding", paddingJson, filter);
-    json->PutExtAttr("textIconSpace",
-        layoutProperty->GetTextIconSpace().value_or(Dimension(0.0)).ToString().c_str(), filter);
+    json->PutExtAttr(
+        "textIconSpace", layoutProperty->GetTextIconSpace().value_or(Dimension(0.0)).ToString().c_str(), filter);
     ToJsonValueRect(json, filter);
 }
 
@@ -309,8 +313,8 @@ void SecurityComponentPattern::ToJsonValueRect(std::unique_ptr<JsonValue>& json,
     if (buttonNode != nullptr) {
         const auto& renderContext = buttonNode->GetRenderContext();
         CHECK_NULL_VOID(renderContext);
-        json->PutExtAttr("backgroundColor",
-            renderContext->GetBackgroundColor().value().ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "backgroundColor", renderContext->GetBackgroundColor().value().ColorToString().c_str(), filter);
         json->PutExtAttr("borderColor",
             renderContext->GetBorderColor()->leftColor.value_or(Color::BLACK).ColorToString().c_str(), filter);
         json->PutExtAttr("borderStyle",
@@ -319,13 +323,12 @@ void SecurityComponentPattern::ToJsonValueRect(std::unique_ptr<JsonValue>& json,
         CHECK_NULL_VOID(bgProp);
         const auto& borderWidth = bgProp->GetBorderWidthProperty();
         if (borderWidth != nullptr) {
-            json->PutExtAttr("borderWidth",
-                borderWidth->leftDimen.value_or(Dimension(0.0)).ToString().c_str(), filter);
+            json->PutExtAttr("borderWidth", borderWidth->leftDimen.value_or(Dimension(0.0)).ToString().c_str(), filter);
         }
         auto borderRadius = bgProp->GetBorderRadius();
         if (borderRadius.has_value()) {
-            json->PutExtAttr("borderRadius", borderRadius->radiusTopLeft.value_or(Dimension(0.0, DimensionUnit::VP)).
-                ToString().c_str(), filter);
+            json->PutExtAttr("borderRadius",
+                borderRadius->radiusTopLeft.value_or(Dimension(0.0, DimensionUnit::VP)).ToString().c_str(), filter);
         } else {
             json->PutExtAttr("borderRadius", "0.00vp", filter);
         }
@@ -405,8 +408,7 @@ void SecurityComponentPattern::UpdateButtonProperty(RefPtr<FrameNode>& scNode, R
         buttonRender->UpdateBorderStyle(style);
     }
     if (scLayoutProp->GetBackgroundBorderRadius().has_value()) {
-        buttonLayoutProp->UpdateBorderRadius(
-            BorderRadiusProperty(scLayoutProp->GetBackgroundBorderRadius().value()));
+        buttonLayoutProp->UpdateBorderRadius(BorderRadiusProperty(scLayoutProp->GetBackgroundBorderRadius().value()));
     }
     if (scPaintProp->GetBackgroundColor().has_value()) {
         buttonRender->UpdateBackgroundColor(scPaintProp->GetBackgroundColor().value());
@@ -599,16 +601,14 @@ void SecurityComponentPattern::DelayReleaseNode(RefPtr<FrameNode>& node)
         TAG_LOGW(AceLogTag::ACE_SECURITY_COMPONENT, "UIEventHandler invalid");
         return;
     }
-    uiEventHandler_->PostTask(
-        [nodeInner = std::move(node)]() { return; },
-        DELAY_RELEASE_MILLSEC);
+    uiEventHandler_->PostTask([nodeInner = std::move(node)]() { return; }, DELAY_RELEASE_MILLSEC);
 }
 
 std::function<int32_t(int32_t)> SecurityComponentPattern::CreateFirstUseDialogCloseFunc(
     RefPtr<FrameNode>& frameNode, RefPtr<PipelineContext>& pipeline, const std::string& taskName)
 {
-    return [weak = WeakClaim(this), weakContext = WeakPtr(pipeline),
-        node = frameNode, taskName = taskName](int32_t result) mutable {
+    return [weak = WeakClaim(this), weakContext = WeakPtr(pipeline), node = frameNode, taskName = taskName](
+               int32_t result) mutable {
         auto pattern = weak.Upgrade();
         if (pattern == nullptr) {
             return -1;
@@ -658,18 +658,18 @@ int32_t SecurityComponentPattern::ReportSecurityComponentClickEvent(GestureEvent
 
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(pipeline, -1);
-    std::function<void (int32_t)> OnClickAfterFirstUseDialog;
+    std::function<void(int32_t)> OnClickAfterFirstUseDialog;
     if (frameNode->GetTag() == V2::PASTE_BUTTON_ETS_TAG) {
-        OnClickAfterFirstUseDialog = [] (int32_t) {};
-        return SecurityComponentHandler::ReportSecurityComponentClickEvent(scId_,
-            frameNode, event, std::move(OnClickAfterFirstUseDialog));
+        OnClickAfterFirstUseDialog = [](int32_t) {};
+        return SecurityComponentHandler::ReportSecurityComponentClickEvent(
+            scId_, frameNode, event, std::move(OnClickAfterFirstUseDialog));
     }
 
-    OnClickAfterFirstUseDialog = CreateFirstUseDialogCloseFunc(
-        frameNode, pipeline, "ArkUISecurityComponentGestureTriggerOnClick");
+    OnClickAfterFirstUseDialog =
+        CreateFirstUseDialogCloseFunc(frameNode, pipeline, "ArkUISecurityComponentGestureTriggerOnClick");
 
-    return SecurityComponentHandler::ReportSecurityComponentClickEvent(scId_,
-        frameNode, event, std::move(OnClickAfterFirstUseDialog));
+    return SecurityComponentHandler::ReportSecurityComponentClickEvent(
+        scId_, frameNode, event, std::move(OnClickAfterFirstUseDialog));
 }
 
 int32_t SecurityComponentPattern::ReportSecurityComponentClickEvent(const KeyEvent& event)
@@ -692,18 +692,18 @@ int32_t SecurityComponentPattern::ReportSecurityComponentClickEvent(const KeyEve
 
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(pipeline, -1);
-    std::function<void (int32_t)> OnClickAfterFirstUseDialog;
+    std::function<void(int32_t)> OnClickAfterFirstUseDialog;
     if (frameNode->GetTag() == V2::PASTE_BUTTON_ETS_TAG) {
-        OnClickAfterFirstUseDialog = [] (int32_t) {};
-        return SecurityComponentHandler::ReportSecurityComponentClickEvent(scId_,
-            frameNode, event, std::move(OnClickAfterFirstUseDialog));
+        OnClickAfterFirstUseDialog = [](int32_t) {};
+        return SecurityComponentHandler::ReportSecurityComponentClickEvent(
+            scId_, frameNode, event, std::move(OnClickAfterFirstUseDialog));
     }
 
-    OnClickAfterFirstUseDialog = CreateFirstUseDialogCloseFunc(
-        frameNode, pipeline, "ArkUISecurityComponentKeyTriggerOnClick");
+    OnClickAfterFirstUseDialog =
+        CreateFirstUseDialogCloseFunc(frameNode, pipeline, "ArkUISecurityComponentKeyTriggerOnClick");
 
-    return SecurityComponentHandler::ReportSecurityComponentClickEvent(scId_,
-        frameNode, event, std::move(OnClickAfterFirstUseDialog));
+    return SecurityComponentHandler::ReportSecurityComponentClickEvent(
+        scId_, frameNode, event, std::move(OnClickAfterFirstUseDialog));
 }
 #endif
 } // namespace OHOS::Ace::NG

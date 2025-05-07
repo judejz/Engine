@@ -118,7 +118,7 @@ public:
     {
         return stepperComponent_;
     }
-    
+
 protected:
     void OnTouchTestHit(
         const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;

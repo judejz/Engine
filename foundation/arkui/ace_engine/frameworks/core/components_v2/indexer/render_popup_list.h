@@ -27,10 +27,10 @@
 namespace OHOS::Ace::V2 {
 inline constexpr size_t INVALID_POPUP_INDEX = std::numeric_limits<size_t>::max();
 inline constexpr int32_t INVALID_POPUP_SELECTED = -1;
-inline constexpr size_t POPUP_ITEM_VIEW_MAX_COUNT = 5;                // not support scroll now.
+inline constexpr size_t POPUP_ITEM_VIEW_MAX_COUNT = 5; // not support scroll now.
 inline constexpr int32_t POPUP_ITEM_VIEW_LAST_POS = POPUP_ITEM_VIEW_MAX_COUNT - 1;
 inline constexpr int32_t POPUP_ITEM_VIEW_CONTENT_MAX_COUNT = 7;
-inline constexpr int32_t POPUP_ITEM_DATA_MAX_COUNT = 50;               // the part which over 50 abandoned immediate
+inline constexpr int32_t POPUP_ITEM_DATA_MAX_COUNT = 50; // the part which over 50 abandoned immediate
 
 class RenderPopupList : public RenderNode {
     DECLARE_ACE_TYPE(V2::RenderPopupList, RenderNode);
@@ -65,7 +65,7 @@ private:
     void SetItemsPosition();
     double GetCurrentPosition() const;
     bool IsOutOfBoundary() const;
-    
+
     // receive callback of srcoll and update position
     void AdjustOffset(Offset& delta, int32_t source);
     bool UpdateScrollPosition(double offset, int32_t source);

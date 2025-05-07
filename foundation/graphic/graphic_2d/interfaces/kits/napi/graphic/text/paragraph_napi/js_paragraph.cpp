@@ -12,17 +12,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "canvas_napi/js_canvas.h"
-#include "draw/canvas.h"
-#include "recording/recording_canvas.h"
-#include "log_wrapper.h"
 #include "js_paragraph.h"
+
+#include "canvas_napi/js_canvas.h"
+#include "log_wrapper.h"
 #include "napi_async_work.h"
 #include "napi_common.h"
 #include "paragraph_builder_napi/js_paragraph_builder.h"
 #include "path_napi/js_path.h"
-#include "utils/log.h"
+#include "recording/recording_canvas.h"
 #include "text_line_napi/js_text_line.h"
+
+#include "draw/canvas.h"
+#include "utils/log.h"
 
 namespace OHOS::Rosen {
 std::unique_ptr<Typography> g_Typography = nullptr;
@@ -44,13 +46,12 @@ napi_value JsParagraph::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsParagraph *jsParagraph = new(std::nothrow) JsParagraph(std::move(g_Typography));
+    JsParagraph* jsParagraph = new (std::nothrow) JsParagraph(std::move(g_Typography));
     if (jsParagraph == nullptr) {
         return nullptr;
     }
 
-    status = napi_wrap(env, jsThis, jsParagraph,
-        JsParagraph::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, jsParagraph, JsParagraph::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsParagraph;
         TEXT_LOGE("JsParagraph::Constructor failed to wrap native instance");
@@ -109,12 +110,11 @@ napi_value JsParagraph::Init(napi_env env, napi_value exportObj)
     return exportObj;
 }
 
-
-void JsParagraph::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsParagraph::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsParagraph *napi = reinterpret_cast<JsParagraph *>(nativeObject);
+        JsParagraph* napi = reinterpret_cast<JsParagraph*>(nativeObject);
         delete napi;
     }
 }
@@ -132,7 +132,7 @@ napi_value JsParagraph::OnLayout(napi_env env, napi_callback_info info)
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_ONE) {
         TEXT_LOGE("JsParagraph::OnLayout Argc is invalid: %{public}zu", argc);
@@ -160,7 +160,7 @@ napi_value JsParagraph::OnPaint(napi_env env, napi_callback_info info)
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_THREE;
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_THREE) {
         TEXT_LOGE("JsParagraph::OnPaint Argc is invalid: %{public}zu", argc);
@@ -169,7 +169,7 @@ napi_value JsParagraph::OnPaint(napi_env env, napi_callback_info info)
     Drawing::JsCanvas* jsCanvas = nullptr;
     double x = 0.0;
     double y = 0.0;
-    napi_unwrap(env, argv[0], reinterpret_cast<void **>(&jsCanvas));
+    napi_unwrap(env, argv[0], reinterpret_cast<void**>(&jsCanvas));
     if (!jsCanvas || !jsCanvas->GetCanvas() ||
         !(ConvertFromJsValue(env, argv[ARGC_ONE], x) && ConvertFromJsValue(env, argv[ARGC_TWO], y))) {
         TEXT_LOGE("JsParagraph::OnPaint Argv is invalid");
@@ -340,7 +340,7 @@ napi_value JsParagraph::OnGetRectsForRange(napi_env env, napi_callback_info info
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_THREE;
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_THREE) {
         TEXT_LOGE("JsParagraph::OnGetRectsForRange Argc is invalid: %{public}zu", argc);
@@ -361,7 +361,7 @@ napi_value JsParagraph::OnGetRectsForRange(napi_env env, napi_callback_info info
     napi_get_named_property(env, argv[0], "end", &tempValue);
     bool isEndOk = ConvertFromJsValue(env, tempValue, end);
     if (!(isStartOk && isEndOk && ConvertFromJsValue(env, argv[ARGC_ONE], wstyle) &&
-        ConvertFromJsValue(env, argv[ARGC_TWO], hstyle))) {
+            ConvertFromJsValue(env, argv[ARGC_TWO], hstyle))) {
         TEXT_LOGE("JsParagraph::OnGetRectsForRange Argv is invalid");
         return NapiGetUndefined(env);
     }
@@ -412,7 +412,7 @@ napi_value JsParagraph::OnGetGlyphPositionAtCoordinate(napi_env env, napi_callba
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_TWO;
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_TWO) {
         TEXT_LOGE("JsParagraph::OnGetGlyphPositionAtCoordinate Argc is invalid: %{public}zu", argc);
@@ -441,7 +441,7 @@ napi_value JsParagraph::OnGetWordBoundary(napi_env env, napi_callback_info info)
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_ONE) {
         TEXT_LOGE("JsParagraph::OnGetWordBoundary Argc is invalid: %{public}zu", argc);
@@ -485,7 +485,7 @@ napi_value JsParagraph::OnGetLineHeight(napi_env env, napi_callback_info info)
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_ONE) {
         TEXT_LOGE("JsParagraph::OnGetLineHeight Argc is invalid: %{public}zu", argc);
@@ -513,7 +513,7 @@ napi_value JsParagraph::OnGetLineWidth(napi_env env, napi_callback_info info)
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_ONE) {
         TEXT_LOGE("JsParagraph::OnGetLineWidth Argc is invalid: %{public}zu", argc);
@@ -558,7 +558,7 @@ napi_value JsParagraph::OnGetActualTextRange(napi_env env, napi_callback_info in
     }
 
     size_t argc = ARGC_TWO;
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_TWO) {
         TEXT_LOGE("JsParagraph::OnGetActualTextRange Argc is invalid: %{public}zu", argc);
@@ -581,7 +581,7 @@ napi_value JsParagraph::OnGetActualTextRange(napi_env env, napi_callback_info in
 napi_value JsParagraph::GetLineMetrics(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     JsParagraph* me = CheckParamsAndGetThis<JsParagraph>(env, info);
     if (status == napi_ok && argc < ARGC_ONE) {
@@ -614,7 +614,7 @@ napi_value JsParagraph::OnGetLineMetricsAt(napi_env env, napi_callback_info info
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_ONE) {
         TEXT_LOGE("JsParagraph::OnLayout Argc is invalid: %{public}zu", argc);
@@ -645,7 +645,7 @@ napi_value JsParagraph::OnGetFontMetricsByTextStyle(napi_env env, napi_callback_
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_ONE) {
         TEXT_LOGE("JsParagraph::OnGetFontMetricsByTextStyle Argc is invalid: %{public}zu", argc);
@@ -674,7 +674,7 @@ napi_value JsParagraph::OnGetLineFontMetrics(napi_env env, napi_callback_info in
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_ONE) {
         TEXT_LOGE("JsParagraph::OnGetLineFontMetrics Argc is invalid: %{public}zu", argc);
@@ -703,14 +703,9 @@ napi_value JsParagraph::OnGetLineFontMetrics(napi_env env, napi_callback_info in
     return returnFontMetrics;
 }
 
-JsParagraph::JsParagraph(std::shared_ptr<Typography> typography)
-    : paragraph_(typography)
-{
-}
+JsParagraph::JsParagraph(std::shared_ptr<Typography> typography) : paragraph_(typography) {}
 
-JsParagraph::~JsParagraph()
-{
-}
+JsParagraph::~JsParagraph() {}
 
 std::shared_ptr<Typography> JsParagraph::GetParagraph()
 {
@@ -786,15 +781,15 @@ napi_value JsParagraph::LayoutAsync(napi_env env, napi_callback_info info)
 
 napi_value JsParagraph::OnLayoutAsync(napi_env env, napi_callback_info info)
 {
-    NAPI_CHECK_AND_THROW_ERROR(paragraph_ != nullptr, TextErrorCode::ERROR_INVALID_PARAM,
-        "JsParagraph::OnLayoutAsync paragraph_ is nullptr");
+    NAPI_CHECK_AND_THROW_ERROR(
+        paragraph_ != nullptr, TextErrorCode::ERROR_INVALID_PARAM, "JsParagraph::OnLayoutAsync paragraph_ is nullptr");
 
     struct ConcreteContext : public ContextBase {
         double width = 0.0;
     };
     auto context = std::make_shared<ConcreteContext>();
-    NAPI_CHECK_AND_THROW_ERROR(context != nullptr, TextErrorCode::ERR_NO_MEMORY,
-        "JsParagraph::OnLayoutAsync failed, no memory");
+    NAPI_CHECK_AND_THROW_ERROR(
+        context != nullptr, TextErrorCode::ERR_NO_MEMORY, "JsParagraph::OnLayoutAsync failed, no memory");
 
     auto inputParser = [env, context](size_t argc, napi_value* argv) {
         TEXT_ERROR_CHECK(argv, return, "JsParagraph::OnLayoutAsync inputParser context or argv is nullptr");
@@ -819,9 +814,7 @@ napi_value JsParagraph::OnLayoutAsync(napi_env env, napi_callback_info info)
         jsParagraph->paragraph_->Layout(context->width);
     };
 
-    auto complete = [env](napi_value& output) {
-        output = NapiGetUndefined(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiGetUndefined(env); };
     return NapiAsyncWork::Enqueue(env, context, "onLayoutAsync", executor, complete);
 }
 } // namespace OHOS::Rosen

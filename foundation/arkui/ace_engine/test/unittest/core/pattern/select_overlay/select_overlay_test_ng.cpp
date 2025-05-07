@@ -435,9 +435,7 @@ HWTEST_F(SelectOverlayTestNg, HandleOperator001, TestSize.Level1)
     infoPtr->menuInfo.menuIsShow = true;
     pattern->firstHandleDrag_ = true;
     callBackFlag = 0;
-    infoPtr->onHandleMoveDone = [&](const RectF& tmp, bool isFirst) {
-        callBackFlag = 1;
-    };
+    infoPtr->onHandleMoveDone = [&](const RectF& tmp, bool isFirst) { callBackFlag = 1; };
     pattern->HandlePanEnd(info);
     EXPECT_EQ(callBackFlag, 1);
     pattern->firstHandleDrag_ = false;
@@ -536,9 +534,7 @@ HWTEST_F(SelectOverlayTestNg, HandleOperator002, TestSize.Level1)
     info4.localLocation_ = Offset(1, 1);
     pattern->info_->isSingleHandle = false;
     callBackFlag = 0;
-    pattern->info_->onHandleMoveStart = [&](const GestureEvent& event, bool isFirst) {
-        callBackFlag = 1;
-    };
+    pattern->info_->onHandleMoveStart = [&](const GestureEvent& event, bool isFirst) { callBackFlag = 1; };
     pattern->isFirstHandleTouchDown_ = true;
     pattern->HandlePanStart(info4);
     EXPECT_EQ(callBackFlag, 1);
@@ -592,11 +588,11 @@ HWTEST_F(SelectOverlayTestNg, HandleOperator003, TestSize.Level1)
     TouchEventInfo touchInfo("touchDown");
     infoPtr->onTouchDown = [](const TouchEventInfo& info) {
         callBackFlag = 1;
-        return ;
+        return;
     };
     infoPtr->onTouchUp = [](const TouchEventInfo& info) {
         callBackFlag = 2;
-        return ;
+        return;
     };
     TouchLocationInfo touchLocationInfo(1);
     touchLocationInfo.SetTouchType(TouchType::DOWN);
@@ -1368,7 +1364,7 @@ HWTEST_F(SelectOverlayTestNg, ContentModifierOnDraw002, TestSize.Level1)
     /**
      * @tc.steps: step1. Create selectOverlayNode, pattern, canvas, context
      * and initialize properties.
-    */
+     */
     SelectOverlayInfo selectInfo;
     selectInfo.menuInfo.menuDisable = true;
     selectInfo.menuInfo.showCut = false;
@@ -1508,7 +1504,7 @@ HWTEST_F(SelectOverlayTestNg, ContentModifierOnDraw004, TestSize.Level1)
 
     /**
      * @tc.steps: step2. set param and call PaintSingleHandle function
-    */
+     */
     contentModifier->isPaintHandleUsePoints_ = true;
     contentModifier->SetIsSingleHandle(true);
     contentModifier->firstHandleIsShow_->Set(true);
@@ -1518,7 +1514,7 @@ HWTEST_F(SelectOverlayTestNg, ContentModifierOnDraw004, TestSize.Level1)
 
     /**
      * @tc.steps: step3. set param and call PaintSingleHandle function
-    */
+     */
     contentModifier->isPaintHandleUsePoints_ = true;
     contentModifier->SetIsSingleHandle(false);
     contentModifier->SetFirstHandleIsShow(true);
@@ -2092,9 +2088,9 @@ HWTEST_F(SelectOverlayTestNg, UpdateToolBar002, TestSize.Level1)
     };
 
     /**
-    * @tc.steps: step3. call UpdateToolBar for call the other function.
-    * @tc.expected: the isExtensionMenu_ value was successfully changed.
-    */
+     * @tc.steps: step3. call UpdateToolBar for call the other function.
+     * @tc.expected: the isExtensionMenu_ value was successfully changed.
+     */
     selectOverlayNode->UpdateToolBar(false);
     EXPECT_TRUE(selectOverlayNode->isExtensionMenu_);
     selectOverlayNode->UpdateToolBar(true);
@@ -2121,7 +2117,7 @@ HWTEST_F(SelectOverlayTestNg, ExecuteOverlayStatus001, TestSize.Level1)
      * @tc.steps: step2. Create invalid type and call ExecuteOverlayStatus function.
      */
 
-    FrameNodeType type = (FrameNodeType) 4;
+    FrameNodeType type = (FrameNodeType)4;
     selectOverlayNode->ExecuteOverlayStatus(type, FrameNodeTrigger::HIDDEN);
     ASSERT_NE(selectOverlayNode, nullptr);
 }
@@ -2146,7 +2142,7 @@ HWTEST_F(SelectOverlayTestNg, SetFrameNodeOpacity002, TestSize.Level1)
      * @tc.steps: step2. Create invalid type and call SetFrameNodeOpacity function.
      */
 
-    FrameNodeType type = (FrameNodeType) 4;
+    FrameNodeType type = (FrameNodeType)4;
     selectOverlayNode->SetFrameNodeOpacity(type, 0.0);
     ASSERT_NE(selectOverlayNode, nullptr);
 }
@@ -2171,7 +2167,7 @@ HWTEST_F(SelectOverlayTestNg, SetFrameNodeVisibility002, TestSize.Level1)
      * @tc.steps: step2. Create invalid type and call SetFrameNodeVisibility function.
      */
 
-    FrameNodeType type = (FrameNodeType) 4;
+    FrameNodeType type = (FrameNodeType)4;
     selectOverlayNode->SetFrameNodeVisibility(type, VisibleType::INVISIBLE);
     ASSERT_NE(selectOverlayNode, nullptr);
 }
@@ -2196,7 +2192,7 @@ HWTEST_F(SelectOverlayTestNg, SetFrameNodeStatus002, TestSize.Level1)
      * @tc.steps: step2. Create invalid type and call SetFrameNodeStatus function.
      */
 
-    FrameNodeType type = (FrameNodeType) 4;
+    FrameNodeType type = (FrameNodeType)4;
     selectOverlayNode->SetFrameNodeStatus(type, FrameNodeStatus::VISIBLE);
     ASSERT_NE(selectOverlayNode, nullptr);
 }
@@ -2234,9 +2230,7 @@ HWTEST_F(SelectOverlayTestNg, SelectOverlayNodeTest003, TestSize.Level1)
      * @tc.steps: step3. Construct Point and Call IsInSelectedOrSelectOverlayArea.
      * @tc.expected: return false
      */
-    pattern->info_->menuInfo.menuBuilder = []() {
-        return ;
-    };
+    pattern->info_->menuInfo.menuBuilder = []() { return; };
     frameNode->geometryNode_ = nullptr;
     selectOverlayNode->selectMenu_ = nullptr;
     selectOverlayNode->extensionMenu_ = nullptr;
@@ -2273,7 +2267,7 @@ HWTEST_F(SelectOverlayTestNg, DispatchGoneToVisibleState001, TestSize.Level1)
      * @tc.steps: step2. Create invalid type and call DispatchGoneToVisibleState function.
      */
     FrameNodeType type = FrameNodeType::BACKBUTTON;
-    FrameNodeTrigger trigger = (FrameNodeTrigger) 4;
+    FrameNodeTrigger trigger = (FrameNodeTrigger)4;
     selectOverlayNode->DispatchGoneToVisibleState(type, trigger);
     ASSERT_NE(selectOverlayNode, nullptr);
 }
@@ -2298,7 +2292,7 @@ HWTEST_F(SelectOverlayTestNg, DispatchGoneState001, TestSize.Level1)
      * @tc.steps: step2. Create invalid type and call DispatchGoneState function.
      */
     FrameNodeType type = FrameNodeType::BACKBUTTON;
-    FrameNodeTrigger trigger = (FrameNodeTrigger) 4;
+    FrameNodeTrigger trigger = (FrameNodeTrigger)4;
     selectOverlayNode->DispatchGoneState(type, trigger);
     ASSERT_NE(selectOverlayNode, nullptr);
 }
@@ -2317,8 +2311,8 @@ HWTEST_F(SelectOverlayTestNg, IsTextAreaSelectAll001, TestSize.Level1)
     selectInfo.singleLineHeight = NODE_ID;
 
     /**
-    * @tc.steps: step2. Get layoutWrapper and layoutAlgorithm.
-    */
+     * @tc.steps: step2. Get layoutWrapper and layoutAlgorithm.
+     */
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<SelectTheme>()));
@@ -2335,8 +2329,8 @@ HWTEST_F(SelectOverlayTestNg, IsTextAreaSelectAll001, TestSize.Level1)
     ASSERT_NE(selectOverlayLayoutAlgorithm, nullptr);
 
     /**
-    * @tc.steps: step3. Test cases.
-    */
+     * @tc.steps: step3. Test cases.
+     */
     auto newNode = AceType::DynamicCast<SelectOverlayLayoutAlgorithm>(selectOverlayLayoutAlgorithm);
     for (int i = 0; i < 2; ++i) {
         infoPtr->firstHandle.isShow = i;
@@ -2346,7 +2340,7 @@ HWTEST_F(SelectOverlayTestNg, IsTextAreaSelectAll001, TestSize.Level1)
         }
     }
 
-    infoPtr->menuInfo.menuOffset = {0, 0};
+    infoPtr->menuInfo.menuOffset = { 0, 0 };
     for (int i = 0; i < 2; ++i) {
         infoPtr->firstHandle.isShow = i;
         for (int j = 0; j < 2; ++j) {
@@ -2370,8 +2364,8 @@ HWTEST_F(SelectOverlayTestNg, ComputeExtensionMenuPosition001, TestSize.Level1)
     selectInfo.singleLineHeight = NODE_ID;
 
     /**
-    * @tc.steps: step2. Get layoutWrapper and layoutAlgorithm.
-    */
+     * @tc.steps: step2. Get layoutWrapper and layoutAlgorithm.
+     */
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<SelectTheme>()));
@@ -2388,8 +2382,8 @@ HWTEST_F(SelectOverlayTestNg, ComputeExtensionMenuPosition001, TestSize.Level1)
     ASSERT_NE(selectOverlayLayoutAlgorithm, nullptr);
 
     /**
-    * @tc.steps: step3. Test Case.
-    */
+     * @tc.steps: step3. Test Case.
+     */
     auto newNode = AceType::DynamicCast<SelectOverlayLayoutAlgorithm>(selectOverlayLayoutAlgorithm);
     newNode->ComputeSelectMenuPosition(AccessibilityManager::RawPtr(layoutWrapper));
 }
@@ -2408,8 +2402,8 @@ HWTEST_F(SelectOverlayTestNg, CheckInShowArea001, TestSize.Level1)
     selectInfo.singleLineHeight = NODE_ID;
 
     /**
-    * @tc.steps: step2. Get layoutWrapper and layoutAlgorithm.
-    */
+     * @tc.steps: step2. Get layoutWrapper and layoutAlgorithm.
+     */
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<SelectTheme>()));
@@ -2426,16 +2420,14 @@ HWTEST_F(SelectOverlayTestNg, CheckInShowArea001, TestSize.Level1)
     ASSERT_NE(selectOverlayLayoutAlgorithm, nullptr);
 
     /**
-    * @tc.steps: step3. Test cases.
-    */
-    std::vector<RectF> handlePaintRect = {
-        {1, 1, 1, 1}, {3, 3, 1, 1}
-    };
+     * @tc.steps: step3. Test cases.
+     */
+    std::vector<RectF> handlePaintRect = { { 1, 1, 1, 1 }, { 3, 3, 1, 1 } };
     auto newNode = AceType::DynamicCast<SelectOverlayLayoutAlgorithm>(selectOverlayLayoutAlgorithm);
     SelectOverlayInfo selectInfo1;
     selectInfo1.useFullScreen = false;
     selectInfo1.isSingleHandle = false;
-    selectInfo1.showArea = {1, 1, 1, 1};
+    selectInfo1.showArea = { 1, 1, 1, 1 };
 
     for (uint32_t first = 0; first < handlePaintRect.size(); ++first) {
         selectInfo1.firstHandle.paintRect = handlePaintRect[first];
@@ -2471,17 +2463,17 @@ HWTEST_F(SelectOverlayTestNg, ComputeSelectMenuPosition001, TestSize.Level1)
     ASSERT_NE(selectOverlayNode, nullptr);
 
     /**
-    * @tc.steps: step2. Create pattern and geometryNode.
-    */
+     * @tc.steps: step2. Create pattern and geometryNode.
+     */
     auto pattern = selectOverlayNode->GetPattern<SelectOverlayPattern>();
     ASSERT_NE(pattern, nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     geometryNode->SetFrameSize({ 300, 150 });
 
     /**
-    * @tc.steps: step3. Get layoutWrapper and layoutAlgorithm.
-    * @tc.expected: layoutWrapper and layoutAlgorithm are created successfully
-    */
+     * @tc.steps: step3. Get layoutWrapper and layoutAlgorithm.
+     * @tc.expected: layoutWrapper and layoutAlgorithm are created successfully
+     */
     auto layoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode, frameNode->GetLayoutProperty());
     auto selectOverlayLayoutAlgorithm = pattern->CreateLayoutAlgorithm();
@@ -2519,16 +2511,12 @@ HWTEST_F(SelectOverlayTestNg, ComputeSelectMenuPosition001, TestSize.Level1)
     layoutWrapper->AppendChild(firstLayoutWrapper);
 
     /**
-    * @tc.steps: step4. Test cases.
-    */
+     * @tc.steps: step4. Test cases.
+     */
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<TextOverlayTheme>()));
 
-    infoPtr->firstHandle.paintRect = {
-        1, 1, 1, 1
-    };
-    infoPtr->secondHandle.paintRect = {
-        3, 3, 1, 1
-    };
+    infoPtr->firstHandle.paintRect = { 1, 1, 1, 1 };
+    infoPtr->secondHandle.paintRect = { 3, 3, 1, 1 };
 
     auto ret1 = newNode->ComputeSelectMenuPosition(AccessibilityManager::RawPtr(layoutWrapper));
     OffsetF expectRet1(16.0, 2.0);
@@ -2536,7 +2524,7 @@ HWTEST_F(SelectOverlayTestNg, ComputeSelectMenuPosition001, TestSize.Level1)
     EXPECT_TRUE(equal1);
 
     infoPtr->firstHandle.isShow = false;
-    infoPtr->menuInfo.menuOffset = {1, 1};
+    infoPtr->menuInfo.menuOffset = { 1, 1 };
     infoPtr->secondHandle.isShow = false;
     infoPtr->isSingleHandle = true;
     auto ret2 = newNode->ComputeSelectMenuPosition(AccessibilityManager::RawPtr(layoutWrapper));
@@ -2570,16 +2558,16 @@ HWTEST_F(SelectOverlayTestNg, NewMenuAvoidStrategy001, TestSize.Level1)
     ASSERT_NE(selectOverlayNode, nullptr);
 
     /**
-    * @tc.steps: step2. Create pattern and geometryNode.
-    */
+     * @tc.steps: step2. Create pattern and geometryNode.
+     */
     auto pattern = selectOverlayNode->GetPattern<SelectOverlayPattern>();
     ASSERT_NE(pattern, nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
 
     /**
-    * @tc.steps: step3. Get layoutWrapper and layoutAlgorithm.
-    * @tc.expected: layoutWrapper and layoutAlgorithm are created successfully
-    */
+     * @tc.steps: step3. Get layoutWrapper and layoutAlgorithm.
+     * @tc.expected: layoutWrapper and layoutAlgorithm are created successfully
+     */
     auto layoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode, frameNode->GetLayoutProperty());
     auto selectOverlayLayoutAlgorithm = pattern->CreateLayoutAlgorithm();
@@ -2587,8 +2575,8 @@ HWTEST_F(SelectOverlayTestNg, NewMenuAvoidStrategy001, TestSize.Level1)
     auto newNode = AceType::DynamicCast<SelectOverlayLayoutAlgorithm>(selectOverlayLayoutAlgorithm);
 
     /**
-    * @tc.steps: step4. Test cases.
-    */
+     * @tc.steps: step4. Test cases.
+     */
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<TextOverlayTheme>()));
 
     auto menuWidth = 200;
@@ -2639,16 +2627,16 @@ HWTEST_F(SelectOverlayTestNg, NewMenuAvoidStrategy002, TestSize.Level1)
     ASSERT_NE(selectOverlayNode, nullptr);
 
     /**
-    * @tc.steps: step2. Create pattern and geometryNode.
-    */
+     * @tc.steps: step2. Create pattern and geometryNode.
+     */
     auto pattern = selectOverlayNode->GetPattern<SelectOverlayPattern>();
     ASSERT_NE(pattern, nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
 
     /**
-    * @tc.steps: step3. Get layoutWrapper and layoutAlgorithm.
-    * @tc.expected: layoutWrapper and layoutAlgorithm are created successfully
-    */
+     * @tc.steps: step3. Get layoutWrapper and layoutAlgorithm.
+     * @tc.expected: layoutWrapper and layoutAlgorithm are created successfully
+     */
     auto layoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode, frameNode->GetLayoutProperty());
     auto selectOverlayLayoutAlgorithm = pattern->CreateLayoutAlgorithm();
@@ -2656,8 +2644,8 @@ HWTEST_F(SelectOverlayTestNg, NewMenuAvoidStrategy002, TestSize.Level1)
     auto newNode = AceType::DynamicCast<SelectOverlayLayoutAlgorithm>(selectOverlayLayoutAlgorithm);
 
     /**
-    * @tc.steps: step4. set keyboardInset_ to button.
-    */
+     * @tc.steps: step4. set keyboardInset_ to button.
+     */
     SafeAreaInsets::Inset insetBottom;
     insetBottom.start = RK356_HEIGHT - 1;
     insetBottom.end = RK356_HEIGHT;
@@ -2669,8 +2657,8 @@ HWTEST_F(SelectOverlayTestNg, NewMenuAvoidStrategy002, TestSize.Level1)
     pipeline->safeAreaManager_ = safeAreamanager;
 
     /**
-    * @tc.steps: step5. Test cases.
-    */
+     * @tc.steps: step5. Test cases.
+     */
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<TextOverlayTheme>()));
 
     auto menuWidth = 200;
@@ -2836,8 +2824,7 @@ HWTEST_F(SelectOverlayTestNg, Measure001, TestSize.Level1)
     auto layoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode, frameNode->GetLayoutProperty());
     auto selectOverlayLayoutAlgorithm = pattern->CreateLayoutAlgorithm();
-    layoutWrapper->SetLayoutAlgorithm(
-        AceType::MakeRefPtr<LayoutAlgorithmWrapper>(selectOverlayLayoutAlgorithm));
+    layoutWrapper->SetLayoutAlgorithm(AceType::MakeRefPtr<LayoutAlgorithmWrapper>(selectOverlayLayoutAlgorithm));
     auto childLayoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
     childLayoutConstraint.selfIdealSize = OptionalSizeF(FIRST_ITEM_SIZE);
     auto menu = layoutWrapper->GetOrCreateChildByIndex(0);
@@ -2881,8 +2868,7 @@ HWTEST_F(SelectOverlayTestNg, Measure002, TestSize.Level1)
     auto layoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode, frameNode->GetLayoutProperty());
     auto selectOverlayLayoutAlgorithm = pattern->CreateLayoutAlgorithm();
-    layoutWrapper->SetLayoutAlgorithm(
-        AceType::MakeRefPtr<LayoutAlgorithmWrapper>(selectOverlayLayoutAlgorithm));
+    layoutWrapper->SetLayoutAlgorithm(AceType::MakeRefPtr<LayoutAlgorithmWrapper>(selectOverlayLayoutAlgorithm));
     auto childLayoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
     childLayoutConstraint.selfIdealSize = OptionalSizeF(FIRST_ITEM_SIZE);
     auto menu = layoutWrapper->GetOrCreateChildByIndex(0);
@@ -2914,8 +2900,7 @@ HWTEST_F(SelectOverlayTestNg, CalculateCustomMenuByMouseOffset, TestSize.Level1)
     auto layoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geometryNode, frameNode->GetLayoutProperty());
     auto selectOverlayLayoutAlgorithm = pattern->CreateLayoutAlgorithm();
-    layoutWrapper->SetLayoutAlgorithm(
-        AceType::MakeRefPtr<LayoutAlgorithmWrapper>(selectOverlayLayoutAlgorithm));
+    layoutWrapper->SetLayoutAlgorithm(AceType::MakeRefPtr<LayoutAlgorithmWrapper>(selectOverlayLayoutAlgorithm));
     SelectMenuInfo infoMenu;
     OffsetF testCase(4, 5);
     infoMenu.menuOffset = testCase;
@@ -3275,7 +3260,7 @@ HWTEST_F(SelectOverlayTestNg, AddSystemDefaultOptions006, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Create selectOverlayNode and initialize properties.
-    */
+     */
     SelectOverlayInfo selectInfo;
     selectInfo.menuInfo.showCut = true;
     selectInfo.menuInfo.showCopy = false;
@@ -3307,7 +3292,7 @@ HWTEST_F(SelectOverlayTestNg, BuildButton001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Create selectOverlayNode and initialize properties.
-    */
+     */
     SelectOverlayInfo selectInfo;
     selectInfo.menuInfo.showCut = true;
     selectInfo.menuInfo.showCopy = false;
@@ -3319,7 +3304,7 @@ HWTEST_F(SelectOverlayTestNg, BuildButton001, TestSize.Level1)
     auto infoPtr = std::make_shared<SelectOverlayInfo>(selectInfo);
     infoPtr->menuCallback.onCut = []() {
         callBackFlag = 1;
-        return ;
+        return;
     };
     auto frameNode = SelectOverlayNode::CreateSelectOverlayNode(infoPtr);
     auto selectOverlayNode = AceType::DynamicCast<SelectOverlayNode>(frameNode);
@@ -3358,7 +3343,7 @@ HWTEST_F(SelectOverlayTestNg, CreateSelectOverlayNode001, TestSize.Level1)
     /**
      * @tc.steps: step1. Create selectOverlayNode, pattern, canvas, context
      * and initialize properties.
-    */
+     */
     SelectOverlayInfo selectInfo;
     selectInfo.menuInfo.menuDisable = true;
     selectInfo.menuInfo.showCut = false;
@@ -3396,7 +3381,7 @@ HWTEST_F(SelectOverlayTestNg, DispatchVisibleToGoneState001, TestSize.Level1)
     /**
      * @tc.steps: step1. Create selectOverlayNode, pattern, canvas, context
      * and initialize properties.
-    */
+     */
     SelectOverlayInfo selectInfo;
     selectInfo.menuInfo.menuDisable = true;
     selectInfo.menuInfo.showCut = false;
@@ -3488,11 +3473,9 @@ HWTEST_F(SelectOverlayTestNg, UpdateSelectMenuInfo003, TestSize.Level1)
     auto frameNode = SelectOverlayNode::CreateSelectOverlayNode(infoPtr);
     auto selectOverlayNode = AceType::DynamicCast<SelectOverlayNode>(frameNode);
     auto pattern = selectOverlayNode->GetPattern<SelectOverlayPattern>();
-    auto updateAction = [](SelectMenuInfo& infoMenu) {
-        return;
-    };
+    auto updateAction = [](SelectMenuInfo& infoMenu) { return; };
     pattern->UpdateSelectMenuInfo(updateAction);
-    std::function<void(SelectMenuInfo& infoMenu)> updateAction1 = nullptr;
+    std::function<void(SelectMenuInfo & infoMenu)> updateAction1 = nullptr;
     pattern->UpdateSelectMenuInfo(updateAction1);
     EXPECT_FALSE(selectInfo.menuInfo.menuDisable);
 }
@@ -3508,9 +3491,7 @@ HWTEST_F(SelectOverlayTestNg, CreateCustomSelectOverlay, TestSize.Level1)
     selectInfo.menuInfo.menuIsShow = true;
     selectInfo.menuOptionItems = GetMenuOptionItems();
     auto infoPtr = std::make_shared<SelectOverlayInfo>(selectInfo);
-    infoPtr->menuInfo.menuBuilder = []() {
-        return ;
-    };
+    infoPtr->menuInfo.menuBuilder = []() { return; };
     auto frameNode = SelectOverlayNode::CreateSelectOverlayNode(infoPtr);
     auto selectOverlayNode = AceType::DynamicCast<SelectOverlayNode>(frameNode);
     selectOverlayNode->CreateCustomSelectOverlay(infoPtr);
@@ -3796,7 +3777,6 @@ HWTEST_F(SelectOverlayTestNg, ExecuteOverlayStatus002, TestSize.Level1)
     selectOverlayNode->ExecuteOverlayStatus(FrameNodeType::EXTENSIONMENU, FrameNodeTrigger::HIDDEN);
     ASSERT_NE(selectOverlayNode, nullptr);
 }
-
 
 /**
  * @tc.name: AddSystemDefaultOptions007
@@ -4180,9 +4160,7 @@ HWTEST_F(SelectOverlayTestNg, GetCreateMenuOptionsParams001, TestSize.Level1)
         menuParams.emplace_back(menuItem2);
         return menuParams;
     };
-    auto onMenuItemClick = [](NG::MenuItemParam menuOptionsParam) -> bool {
-        return false;
-    };
+    auto onMenuItemClick = [](NG::MenuItemParam menuOptionsParam) -> bool { return false; };
     SelectOverlayInfo selectInfo;
     selectInfo.menuInfo.menuIsShow = true;
     selectInfo.menuInfo.showCameraInput = true;
@@ -4206,7 +4184,7 @@ HWTEST_F(SelectOverlayTestNg, GetCreateMenuOptionsParams001, TestSize.Level1)
         item.content = std::to_string(i);
         menuOptionItems.push_back(item);
     }
-    auto menuWrapper =  selectOverlayNode->CreateMenuNode(info_);
+    auto menuWrapper = selectOverlayNode->CreateMenuNode(info_);
     EXPECT_NE(menuWrapper, nullptr);
 }
 

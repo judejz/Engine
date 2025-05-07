@@ -17,12 +17,12 @@
 
 namespace OHOS {
 namespace MMI {
-VirtualFingerprintMouse::VirtualFingerprintMouse() : VirtualDevice("FingerprintMouse", BUS_USB, 0x12d1, 0x10a5)
-{
-    eventTypes_ = { EV_KEY, EV_REL, EV_MSC };
-    keys_ = { BTN_LEFT, BTN_RIGHT, BTN_MIDDLE };
-    relBits_ = { REL_X, REL_Y, REL_WHEEL };
-    miscellaneous_ = { MSC_SCAN };
+VirtualFingerprintMouse::VirtualFingerprintMouse()
+    : VirtualDevice("FingerprintMouse", BUS_USB, 0x12d1, 0x10a5) {
+  eventTypes_ = {EV_KEY, EV_REL, EV_MSC};
+  keys_ = {BTN_LEFT, BTN_RIGHT, BTN_MIDDLE};
+  relBits_ = {REL_X, REL_Y, REL_WHEEL};
+  miscellaneous_ = {MSC_SCAN};
 }
 } // namespace MMI
 } // namespace OHOS

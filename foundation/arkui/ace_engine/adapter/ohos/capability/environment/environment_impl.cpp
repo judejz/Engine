@@ -14,6 +14,7 @@
  */
 
 #include "adapter/ohos/capability/environment/environment_impl.h"
+
 #include "core/common/ace_application_info.h"
 
 namespace OHOS::Ace {

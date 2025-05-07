@@ -26,27 +26,27 @@
 namespace OHOS::NetStack::Socket {
 class TcpServerSetExtraOptionsContext : public BaseContext {
 public:
-    DISALLOW_COPY_AND_MOVE(TcpServerSetExtraOptionsContext);
+  DISALLOW_COPY_AND_MOVE(TcpServerSetExtraOptionsContext);
 
-    TcpServerSetExtraOptionsContext() = delete;
+  TcpServerSetExtraOptionsContext() = delete;
 
-    explicit TcpServerSetExtraOptionsContext(napi_env env, EventManager *manager);
+  explicit TcpServerSetExtraOptionsContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+  void ParseParams(napi_value *params, size_t paramsCount) override;
 
-    void ParseContextKey(napi_value *params);
+  void ParseContextKey(napi_value *params);
 
-    [[nodiscard]] int GetSocketFd() const;
+  [[nodiscard]] int GetSocketFd() const;
 
-    [[nodiscard]] int32_t GetErrorCode() const override;
+  [[nodiscard]] int32_t GetErrorCode() const override;
 
-    [[nodiscard]] std::string GetErrorMessage() const override;
+  [[nodiscard]] std::string GetErrorMessage() const override;
 
-    TCPExtraOptions options_;
-    int32_t errorNumber_ = 0;
+  TCPExtraOptions options_;
+  int32_t errorNumber_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace OHOS::NetStack::Socket
 

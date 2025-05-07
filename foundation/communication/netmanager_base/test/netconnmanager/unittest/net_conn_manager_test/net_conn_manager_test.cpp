@@ -21,13 +21,13 @@
 #include "net_conn_callback_test.h"
 #include "net_conn_client.h"
 #include "net_conn_constants.h"
+#include "net_detection_callback_stub.h"
 #include "net_detection_callback_test.h"
 #include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
 #include "netmanager_base_test_security.h"
-#include "system_ability_definition.h"
-#include "net_detection_callback_stub.h"
 #include "network.h"
+#include "system_ability_definition.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -306,17 +306,17 @@ HWTEST_F(NetConnManagerTest, NetConnManager007, TestSize.Level1)
     NetHandle netHandle;
     int32_t result = NetConnClient::GetInstance().GetDefaultNet(netHandle);
     if (result != NETMANAGER_SUCCESS) {
-        return ;
+        return;
     }
     sptr<NetDetectionCallbackStub> callback = new NetDetectionCallbackStub();
     int32_t netId = netHandle.GetNetId();
-    std::cout << "RegisterNetDetectionCallback netId:"<< netId << std::endl;
+    std::cout << "RegisterNetDetectionCallback netId:" << netId << std::endl;
     result = NetConnClient::GetInstance().RegisterNetDetectionCallback(netId, callback);
     if (result == 0) {
         std::cout << "RegisterNetDetectionCallback register success" << std::endl;
         return;
     }
-    std::cout << "RegisterNetDetectionCallback failed ret = %{public}d"<< result << std::endl;
+    std::cout << "RegisterNetDetectionCallback failed ret = %{public}d" << result << std::endl;
 
     result = NetConnClient::GetInstance().UnRegisterNetDetectionCallback(netId, callback);
     ASSERT_EQ(result, NETMANAGER_SUCCESS);
@@ -786,8 +786,8 @@ HWTEST_F(NetConnManagerTest, NetConnManager022, TestSize.Level1)
     uint32_t supplierId = 0;
     std::string testString = "test";
     std::set<NetCap> netCaps{NetCap::NET_CAPABILITY_INTERNAL_DEFAULT};
-    auto netSupplierRet = NetConnClient::GetInstance().RegisterNetSupplier(
-        NetBearType::BEARER_CELLULAR, testString, netCaps, supplierId);
+    auto netSupplierRet =
+        NetConnClient::GetInstance().RegisterNetSupplier(NetBearType::BEARER_CELLULAR, testString, netCaps, supplierId);
     EXPECT_EQ(netSupplierRet, NETMANAGER_SUCCESS);
     sptr<NetSupplierInfo> netSupplierInfo = std::make_unique<NetSupplierInfo>().release();
     netSupplierInfo->isAvailable_ = true;

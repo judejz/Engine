@@ -14,9 +14,10 @@
  */
 #include "rs_transaction.h"
 
-#include "platform/common/rs_log.h"
 #include "rs_trace.h"
 #include "sandbox_utils.h"
+
+#include "platform/common/rs_log.h"
 #include "transaction/rs_interfaces.h"
 #include "transaction/rs_transaction_proxy.h"
 

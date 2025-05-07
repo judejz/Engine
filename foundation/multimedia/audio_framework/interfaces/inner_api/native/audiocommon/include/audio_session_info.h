@@ -18,35 +18,35 @@
 namespace OHOS {
 namespace AudioStandard {
 enum class AudioConcurrencyMode {
-    DEFAULT = 0,
-    MIX_WITH_OTHERS = 1,
-    DUCK_OTHERS = 2,
-    PAUSE_OTHERS = 3,
+  DEFAULT = 0,
+  MIX_WITH_OTHERS = 1,
+  DUCK_OTHERS = 2,
+  PAUSE_OTHERS = 3,
 };
 
 struct AudioSessionStrategy {
-    AudioConcurrencyMode concurrencyMode;
+  AudioConcurrencyMode concurrencyMode;
 };
 
 enum class AudioSessionDeactiveReason {
-    LOW_PRIORITY = 0, // All audio streams have been interrupted.
-    TIMEOUT = 1, // The audio session remains empty for one minute.
+  LOW_PRIORITY = 0, // All audio streams have been interrupted.
+  TIMEOUT = 1,      // The audio session remains empty for one minute.
 };
 
 struct AudioSessionDeactiveEvent {
-    AudioSessionDeactiveReason deactiveReason;
+  AudioSessionDeactiveReason deactiveReason;
 };
 
 enum class AudioSessionType {
-    DEFAULT = 0,
-    MEDIA = 1,
-    SONIFICATION = 2,
-    CALL = 3,
-    VOIP = 4,
-    SYSTEM = 5,
-    NOTIFICATION = 6,
-    DTMF = 7,
-    VOICE_ASSISTANT = 8,
+  DEFAULT = 0,
+  MEDIA = 1,
+  SONIFICATION = 2,
+  CALL = 3,
+  VOIP = 4,
+  SYSTEM = 5,
+  NOTIFICATION = 6,
+  DTMF = 7,
+  VOICE_ASSISTANT = 8,
 };
 } // namespace AudioStandard
 } // namespace OHOS

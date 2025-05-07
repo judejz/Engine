@@ -14,7 +14,6 @@
  */
 
 #include "context/webgl_rendering_context.h"
-
 #include "napi/n_class.h"
 #include "napi/n_func_arg.h"
 #include "util/egl_manager.h"
@@ -1507,7 +1506,7 @@ static napi_value GetBrowserDefaultWebgl(napi_env env, napi_callback_info info)
     return NVal::CreateInt64(env, WebGLRenderingContextBase::BROWSER_DEFAULT_WEBGL).val_;
 }
 
-void WebGLRenderingContextBase::GetRenderingContextBasePropertyDesc(std::vector<napi_property_descriptor> &props)
+void WebGLRenderingContextBase::GetRenderingContextBasePropertyDesc(std::vector<napi_property_descriptor>& props)
 {
     props = {
         NVal::DeclareNapiFunction("getContextAttributes", WebGLRenderingContextBase::GetContextAttributes),
@@ -1906,8 +1905,7 @@ void WebGLRenderingContextBase::GetRenderingContextBasePropertyDesc(std::vector<
         NVal::DeclareNapiGetter("NONE", GetNone),
         NVal::DeclareNapiGetter("FRAMEBUFFER_COMPLETE", GetFramebufferComplete),
         NVal::DeclareNapiGetter("FRAMEBUFFER_INCOMPLETE_ATTACHMENT", GetFramebufferIncompleteAttachment),
-        NVal::DeclareNapiGetter("FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT",
-            GetFramebufferIncompleteMissingAttachment),
+        NVal::DeclareNapiGetter("FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT", GetFramebufferIncompleteMissingAttachment),
         NVal::DeclareNapiGetter("FRAMEBUFFER_INCOMPLETE_DIMENSIONS", GetFramebufferIncompleteDimensions),
         NVal::DeclareNapiGetter("FRAMEBUFFER_UNSUPPORTED", GetFramebufferUnsupported),
         NVal::DeclareNapiGetter("FRAMEBUFFER_BINDING", GetFramebufferBinging),

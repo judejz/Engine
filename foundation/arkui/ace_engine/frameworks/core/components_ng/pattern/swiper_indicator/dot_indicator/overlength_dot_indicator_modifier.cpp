@@ -14,9 +14,10 @@
  */
 
 #include "core/components_ng/pattern/swiper_indicator/dot_indicator/overlength_dot_indicator_modifier.h"
-#include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_indicator_utils.h"
+
 #include "base/utils/utils.h"
 #include "core/components/swiper/swiper_indicator_theme.h"
+#include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_indicator_utils.h"
 #include "core/components_ng/render/animation_utils.h"
 #include "core/components_ng/render/drawing.h"
 
@@ -255,26 +256,29 @@ void OverlengthDotIndicatorModifier::PlayBlackPointsAnimation(const LinearVector
     isTouchBottomLoop_ = true;
     auto longPointEndCenterX = CalcLongPointEndCenterXWithBlack(targetSelectedIndex_, itemHalfSizes);
     blackPointsAnimEnd_ = false;
-    AnimationUtils::StartAnimation(blackPointOption, [&]() {
-        vectorBlackPointCenterX_->Set(animationEndCenterX_);
-        unselectedIndicatorWidth_->Set(animationEndIndicatorWidth_);
-        unselectedIndicatorHeight_->Set(animationEndIndicatorHeight_);
+    AnimationUtils::StartAnimation(
+        blackPointOption,
+        [&]() {
+            vectorBlackPointCenterX_->Set(animationEndCenterX_);
+            unselectedIndicatorWidth_->Set(animationEndIndicatorWidth_);
+            unselectedIndicatorHeight_->Set(animationEndIndicatorHeight_);
 
-        if (moveDirection_ != OverlongIndicatorMove::NONE) {
-            firstPointOpacity_->Set(0);
-            newPointOpacity_->Set(UINT8_MAX);
-            longPointLeftCenterX_->Set(longPointEndCenterX.first);
-            longPointRightCenterX_->Set(longPointEndCenterX.second);
-        }
-    }, [weak = WeakClaim(this)]() {
-        auto modifier = weak.Upgrade();
-        CHECK_NULL_VOID(modifier);
-        if (!modifier->blackPointsAnimEnd_) {
-            modifier->currentSelectedIndex_ = modifier->targetSelectedIndex_;
-            modifier->currentOverlongType_ = modifier->targetOverlongType_;
-            modifier->blackPointsAnimEnd_ = true;
-        }
-    });
+            if (moveDirection_ != OverlongIndicatorMove::NONE) {
+                firstPointOpacity_->Set(0);
+                newPointOpacity_->Set(UINT8_MAX);
+                longPointLeftCenterX_->Set(longPointEndCenterX.first);
+                longPointRightCenterX_->Set(longPointEndCenterX.second);
+            }
+        },
+        [weak = WeakClaim(this)]() {
+            auto modifier = weak.Upgrade();
+            CHECK_NULL_VOID(modifier);
+            if (!modifier->blackPointsAnimEnd_) {
+                modifier->currentSelectedIndex_ = modifier->targetSelectedIndex_;
+                modifier->currentOverlongType_ = modifier->targetOverlongType_;
+                modifier->blackPointsAnimEnd_ = true;
+            }
+        });
 }
 
 OverlongType OverlengthDotIndicatorModifier::RevertOverlongType(OverlongType overlongType) const

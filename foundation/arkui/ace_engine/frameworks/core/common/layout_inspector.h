@@ -21,8 +21,7 @@
 namespace OHOS::Ace {
 
 class LayoutInspector {
-
-using ProfilerStatusCallback = std::function<void(bool)>&&;
+    using ProfilerStatusCallback = std::function<void(bool)>&&;
 
 public:
     static void SupportInspector();

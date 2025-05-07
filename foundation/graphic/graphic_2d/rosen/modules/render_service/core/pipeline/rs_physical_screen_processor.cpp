@@ -22,17 +22,12 @@
 
 namespace OHOS {
 namespace Rosen {
-RSPhysicalScreenProcessor::RSPhysicalScreenProcessor()
-    : composerAdapter_(std::make_unique<RSComposerAdapter>())
-{
-}
+RSPhysicalScreenProcessor::RSPhysicalScreenProcessor() : composerAdapter_(std::make_unique<RSComposerAdapter>()) {}
 
-RSPhysicalScreenProcessor::~RSPhysicalScreenProcessor() noexcept
-{
-}
+RSPhysicalScreenProcessor::~RSPhysicalScreenProcessor() noexcept {}
 
 bool RSPhysicalScreenProcessor::Init(RSDisplayRenderNode& node, int32_t offsetX, int32_t offsetY, ScreenId mirroredId,
-                                     std::shared_ptr<RSBaseRenderEngine> renderEngine)
+    std::shared_ptr<RSBaseRenderEngine> renderEngine)
 {
     // planning: adapt isRenderThread
     if (!RSProcessor::Init(node, offsetX, offsetY, mirroredId, renderEngine)) {
@@ -49,7 +44,7 @@ void RSPhysicalScreenProcessor::PostProcess()
     MultiLayersPerf(layers_.size());
 }
 
-void RSPhysicalScreenProcessor::ProcessSurface(RSSurfaceRenderNode &node)
+void RSPhysicalScreenProcessor::ProcessSurface(RSSurfaceRenderNode& node)
 {
     if (renderEngine_) {
         composerAdapter_->SetColorFilterMode(renderEngine_->GetColorFilterMode());
@@ -57,7 +52,8 @@ void RSPhysicalScreenProcessor::ProcessSurface(RSSurfaceRenderNode &node)
     auto layer = composerAdapter_->CreateLayer(node);
     if (layer == nullptr) {
         RS_LOGD("RSPhysicalScreenProcessor::ProcessSurface: failed to createLayer for"
-            " node(id: %{public}" PRIu64 ")", node.GetId());
+                " node(id: %{public}" PRIu64 ")",
+            node.GetId());
         return;
     }
 

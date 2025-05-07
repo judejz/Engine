@@ -193,7 +193,7 @@ bool AceResourceRegister::ReleaseResource(const std::string& resourceHash)
     if (jResrouceHash == nullptr) {
         return false;
     }
-    
+
     bool hasException = false;
     env->CallBooleanMethod(object_.get(), releaseResourceMethod_, jResrouceHash);
     if (env->ExceptionCheck()) {

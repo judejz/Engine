@@ -15,58 +15,68 @@
 #ifndef FILTERS_AUDIO_DATA_SOURCE_FILTER_H
 #define FILTERS_AUDIO_DATA_SOURCE_FILTER_H
 
-#include "filter/filter.h"
-#include "common/status.h"
-#include "osal/task/task.h"
 #include "audio_capturer.h"
+#include "common/status.h"
+#include "filter/filter.h"
 #include "media_data_source.h"
+#include "osal/task/task.h"
 
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
 
-class AudioDataSourceFilter : public Filter, public std::enable_shared_from_this<AudioDataSourceFilter> {
+class AudioDataSourceFilter
+    : public Filter,
+      public std::enable_shared_from_this<AudioDataSourceFilter> {
 public:
-    explicit AudioDataSourceFilter(std::string name, FilterType type);
-    ~AudioDataSourceFilter() override;
-    void Init(const std::shared_ptr<EventReceiver>& receiver,
-        const std::shared_ptr<FilterCallback>& callback) override;
-    Status DoPrepare() override;
-    Status DoStart() override;
-    Status DoPause() override;
-    Status DoResume() override;
-    Status DoStop() override;
-    Status DoFlush() override;
-    Status DoRelease() override;
-    void SetParameter(const std::shared_ptr<Meta>& meta) override;
-    void GetParameter(std::shared_ptr<Meta>& meta) override;
-    Status LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
-    Status UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
-    Status UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
-    Status SendEos();
-    FilterType GetFilterType();
-    void SetAudioDataSource(const std::shared_ptr<IAudioDataSource>& audioSource);
-    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta);
-    Status OnLinked(StreamType inType, const std::shared_ptr<Meta>& meta,
-        const std::shared_ptr<FilterLinkCallback>& callback) override;
-    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
-        const std::shared_ptr<FilterLinkCallback>& callback) override;
-    Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback) override;
-    void OnUnlinkedResult(const std::shared_ptr<Meta>& meta);
-    void OnUpdatedResult(const std::shared_ptr<Meta>& meta);
+  explicit AudioDataSourceFilter(std::string name, FilterType type);
+  ~AudioDataSourceFilter() override;
+  void Init(const std::shared_ptr<EventReceiver> &receiver,
+            const std::shared_ptr<FilterCallback> &callback) override;
+  Status DoPrepare() override;
+  Status DoStart() override;
+  Status DoPause() override;
+  Status DoResume() override;
+  Status DoStop() override;
+  Status DoFlush() override;
+  Status DoRelease() override;
+  void SetParameter(const std::shared_ptr<Meta> &meta) override;
+  void GetParameter(std::shared_ptr<Meta> &meta) override;
+  Status LinkNext(const std::shared_ptr<Filter> &nextFilter,
+                  StreamType outType) override;
+  Status UpdateNext(const std::shared_ptr<Filter> &nextFilter,
+                    StreamType outType) override;
+  Status UnLinkNext(const std::shared_ptr<Filter> &nextFilter,
+                    StreamType outType) override;
+  Status SendEos();
+  FilterType GetFilterType();
+  void SetAudioDataSource(const std::shared_ptr<IAudioDataSource> &audioSource);
+  void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue,
+                      std::shared_ptr<Meta> &meta);
+  Status OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
+                  const std::shared_ptr<FilterLinkCallback> &callback) override;
+  Status
+  OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
+            const std::shared_ptr<FilterLinkCallback> &callback) override;
+  Status
+  OnUnLinked(StreamType inType,
+             const std::shared_ptr<FilterLinkCallback> &callback) override;
+  void OnUnlinkedResult(const std::shared_ptr<Meta> &meta);
+  void OnUpdatedResult(const std::shared_ptr<Meta> &meta);
+
 private:
-    void ReadLoop();
-    std::shared_ptr<Task> taskPtr_{ nullptr };
-    sptr<AVBufferQueueProducer> outputBufferQueue_;
-    std::shared_ptr<IAudioDataSource> audioDataSource_{ nullptr };
+  void ReadLoop();
+  std::shared_ptr<Task> taskPtr_{nullptr};
+  sptr<AVBufferQueueProducer> outputBufferQueue_;
+  std::shared_ptr<IAudioDataSource> audioDataSource_{nullptr};
 
-    std::shared_ptr<EventReceiver> receiver_;
-    std::shared_ptr<FilterCallback> callback_;
+  std::shared_ptr<EventReceiver> receiver_;
+  std::shared_ptr<FilterCallback> callback_;
 
-    std::shared_ptr<Filter> nextFilter_;
-    std::atomic<bool> eos_{ false };
+  std::shared_ptr<Filter> nextFilter_;
+  std::atomic<bool> eos_{false};
 
-    Mutex captureMutex_{};
+  Mutex captureMutex_{};
 };
 } // namespace Pipeline
 } // namespace Media

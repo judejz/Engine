@@ -89,8 +89,8 @@ void RenderIndexer::Update(const RefPtr<Component>& component)
         }
     }
     MarkNeedLayout();
-    selectedEventFun_ = AceSyncEvent<void(const std::shared_ptr<IndexerEventInfo>&)>::
-        Create(indexerComponent->GetSelectedEvent(), context_);
+    selectedEventFun_ = AceSyncEvent<void(const std::shared_ptr<IndexerEventInfo>&)>::Create(
+        indexerComponent->GetSelectedEvent(), context_);
     requestPopupDataEventFun_ = indexerComponent->GetRequestPopupDataFunc();
 }
 
@@ -548,7 +548,7 @@ void RenderIndexer::HandleFocusAnimation(const Size& size, const Offset& offset)
 
     double focusPadding = NormalizeToPx(FOCUS_PADDING);
     context->ShowFocusAnimation(RRect::MakeRRect(Rect(Offset(), size - Size(focusPadding, focusPadding) * PADDING_SIZE),
-        focusPadding, focusPadding),
+                                    focusPadding, focusPadding),
         Color::BLUE, offset + Offset(focusPadding, focusPadding));
 }
 

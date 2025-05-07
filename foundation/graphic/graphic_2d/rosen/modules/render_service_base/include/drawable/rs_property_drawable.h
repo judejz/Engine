@@ -18,12 +18,12 @@
 
 #include <memory>
 
-#include "common/rs_common_def.h"
-#include "common/rs_rect.h"
-#include "render/rs_filter.h"
 #include "recording/draw_cmd_list.h"
 
+#include "common/rs_common_def.h"
+#include "common/rs_rect.h"
 #include "drawable/rs_drawable.h"
+#include "render/rs_filter.h"
 
 namespace OHOS::Rosen {
 class RSRenderNode;
@@ -112,12 +112,12 @@ class RSFilterDrawable : public RSDrawable {
 public:
     RSFilterDrawable();
     ~RSFilterDrawable() override = default;
- 
+
     virtual bool IsForeground() const
     {
         return false;
     }
- 
+
     // set flags for clearing filter cache
     void MarkFilterRegionChanged();
     void MarkFilterRegionInteractWithDirty();
@@ -137,7 +137,7 @@ public:
     bool NeedPendingPurge() const;
     bool IsSkippingFrame() const;
     bool IsAIBarCacheValid();
- 
+
     void OnSync() override;
     Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
     const RectI GetFilterCachedRegion() const;
@@ -145,7 +145,7 @@ public:
 private:
     void ClearFilterCache();
     void UpdateFlags(FilterCacheType type, bool cacheValid);
- 
+
 protected:
     void RecordFilterInfos(const std::shared_ptr<RSFilter>& rsFilter);
 
@@ -167,24 +167,24 @@ protected:
     bool renderIsSkipFrame_ = false;
     bool stagingIntersectWithDRM_ = false;
     bool stagingIsDarkColorMode_ = false;
- 
+
     // clear one of snapshot cache and filtered cache after drawing
     bool renderClearFilteredCacheAfterDrawing_ = false;
     bool renderFilterHashChanged_ = false;
     bool renderForceClearCacheForLastFrame_ = false;
     bool renderIsEffectNode_ = false;
-    bool renderIntersectWithDRM_  = false;
-    bool renderIsDarkColorMode_  = false;
+    bool renderIntersectWithDRM_ = false;
+    bool renderIsDarkColorMode_ = false;
 
     // the type cache needed clear before drawing
     FilterCacheType clearType_ = FilterCacheType::NONE;
     FilterCacheType lastCacheType_ = FilterCacheType::NONE;
     bool isOccluded_ = false;
- 
+
     // force cache with cacheUpdateInterval_
     bool isLargeArea_ = false;
     bool canSkipFrame_ = false;
-    bool isSkipFrame_  = false;
+    bool isSkipFrame_ = false;
     RSFilter::FilterType filterType_ = RSFilter::NONE;
     int cacheUpdateInterval_ = 0;
     bool isFilterCacheValid_ = false; // catch status in current frame

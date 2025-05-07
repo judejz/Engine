@@ -45,7 +45,7 @@ public:
         ViewStackModel::GetInstance()->ClearVisualState();
     }
 
-    static bool ObtainQRCodeColor(Color &qrcodeColor)
+    static bool ObtainQRCodeColor(Color& qrcodeColor)
     {
         auto themeColors = JSThemeUtils::GetThemeColors();
         if (!themeColors) {
@@ -55,7 +55,7 @@ public:
         return true;
     }
 
-    static bool ObtainBackgroundColor(Color &bgColor)
+    static bool ObtainBackgroundColor(Color& bgColor)
     {
         auto themeColors = JSThemeUtils::GetThemeColors();
         if (!themeColors) {

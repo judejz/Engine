@@ -53,8 +53,8 @@ void RowModelNG::SetSpace(FrameNode* frameNode, const std::optional<Dimension>& 
 
 RefPtr<FrameNode> RowModelNG::CreateFrameNode(int32_t nodeId)
 {
-    auto frameNode = FrameNode::CreateFrameNode(
-        V2::ROW_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(false));
+    auto frameNode =
+        FrameNode::CreateFrameNode(V2::ROW_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(false));
     auto castLinearLayoutProperty = frameNode->GetLayoutProperty<LinearLayoutProperty>();
     if (castLinearLayoutProperty) {
         castLinearLayoutProperty->UpdateFlexDirection(FlexDirection::ROW);

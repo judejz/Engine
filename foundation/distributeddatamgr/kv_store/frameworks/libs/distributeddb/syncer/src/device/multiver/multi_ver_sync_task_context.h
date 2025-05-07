@@ -23,82 +23,86 @@
 namespace DistributedDB {
 class MultiVerSyncTaskContext final : public SyncTaskContext {
 public:
-    MultiVerSyncTaskContext() {};
+  MultiVerSyncTaskContext(){};
 
-    DISABLE_COPY_ASSIGN_MOVE(MultiVerSyncTaskContext);
+  DISABLE_COPY_ASSIGN_MOVE(MultiVerSyncTaskContext);
 
-    // Init the MultiVerSyncTaskContext
-    int Initialize(const std::string &deviceId, ISyncInterface *syncInterface,
-        const std::shared_ptr<Metadata> &metadata, ICommunicator *communicator) override;
+  // Init the MultiVerSyncTaskContext
+  int Initialize(const std::string &deviceId, ISyncInterface *syncInterface,
+                 const std::shared_ptr<Metadata> &metadata,
+                 ICommunicator *communicator) override;
 
-    // Add a sync task target with the operation to the queue
-    int AddSyncOperation(SyncOperation *operation) override;
+  // Add a sync task target with the operation to the queue
+  int AddSyncOperation(SyncOperation *operation) override;
 
-    int GetCommitIndex() const;
+  int GetCommitIndex() const;
 
-    void SetCommitIndex(int index);
+  void SetCommitIndex(int index);
 
-    int GetEntriesIndex() const;
+  int GetEntriesIndex() const;
 
-    void SetEntriesIndex(int index);
+  void SetEntriesIndex(int index);
 
-    int GetValueSlicesIndex() const;
+  int GetValueSlicesIndex() const;
 
-    void SetValueSlicesIndex(int index);
+  void SetValueSlicesIndex(int index);
 
-    void GetCommits(std::vector<MultiVerCommitNode> &commits);
+  void GetCommits(std::vector<MultiVerCommitNode> &commits);
 
-    void SetCommits(const std::vector<MultiVerCommitNode> &commits);
+  void SetCommits(const std::vector<MultiVerCommitNode> &commits);
 
-    void GetCommit(int index, MultiVerCommitNode &commit) const;
+  void GetCommit(int index, MultiVerCommitNode &commit) const;
 
-    void SetCommit(int index, const MultiVerCommitNode &commit);
+  void SetCommit(int index, const MultiVerCommitNode &commit);
 
-    void SetEntries(const std::vector<MultiVerKvEntry *> &entries);
+  void SetEntries(const std::vector<MultiVerKvEntry *> &entries);
 
-    void ReleaseEntries(void);
+  void ReleaseEntries(void);
 
-    void GetEntries(std::vector<MultiVerKvEntry *> &entries) const;
+  void GetEntries(std::vector<MultiVerKvEntry *> &entries) const;
 
-    void GetEntry(int index, MultiVerKvEntry *&entry);
+  void GetEntry(int index, MultiVerKvEntry *&entry);
 
-    void SetCommitsSize(int commitsSize);
+  void SetCommitsSize(int commitsSize);
 
-    int GetCommitsSize() const;
+  int GetCommitsSize() const;
 
-    void SetEntriesSize(int entriesSize);
+  void SetEntriesSize(int entriesSize);
 
-    int GetEntriesSize() const;
+  int GetEntriesSize() const;
 
-    void SetValueSlicesSize(int valueSlicesSize);
+  void SetValueSlicesSize(int valueSlicesSize);
 
-    int GetValueSlicesSize() const;
+  int GetValueSlicesSize() const;
 
-    void GetValueSliceHashNode(int index, ValueSliceHash &hashNode) const;
+  void GetValueSliceHashNode(int index, ValueSliceHash &hashNode) const;
 
-    void SetValueSliceHashNodes(const std::vector<ValueSliceHash> &valueSliceHashNodes);
+  void SetValueSliceHashNodes(
+      const std::vector<ValueSliceHash> &valueSliceHashNodes);
 
-    void GetValueSliceHashNodes(std::vector<ValueSliceHash> &valueSliceHashNodes) const;
+  void GetValueSliceHashNodes(
+      std::vector<ValueSliceHash> &valueSliceHashNodes) const;
 
-    void Clear() override;
+  void Clear() override;
 
 protected:
-    ~MultiVerSyncTaskContext() override;
+  ~MultiVerSyncTaskContext() override;
 
-    void CopyTargetData(const ISyncTarget *target, const TaskParam &taskParam) override;
+  void CopyTargetData(const ISyncTarget *target,
+                      const TaskParam &taskParam) override;
 
 private:
-    DECLARE_OBJECT_TAG(MultiVerSyncTaskContext);
+  DECLARE_OBJECT_TAG(MultiVerSyncTaskContext);
 
-    std::vector<MultiVerCommitNode> commits_;
-    std::vector<MultiVerKvEntry *> entries_;
-    std::vector<ValueSliceHash> valueSliceHashNodes_;
-    int commitsIndex_ = 0;
-    int commitsSize_ = 0;
-    int entriesIndex_ = 0;
-    int entriesSize_ = 0;
-    int valueSlicesIndex_ = 0;
-    int valueSlicesSize_ = 0;
+  std::vector<MultiVerCommitNode> commits_;
+  std::vector<MultiVerKvEntry *> entries_;
+  std::vector<ValueSliceHash> valueSliceHashNodes_;
+  int commitsIndex_ = 0;
+  int commitsSize_ = 0;
+  int entriesIndex_ = 0;
+  int entriesSize_ = 0;
+  int valueSlicesIndex_ = 0;
+  int valueSlicesSize_ = 0;
 };
 } // namespace DistributedDB
 

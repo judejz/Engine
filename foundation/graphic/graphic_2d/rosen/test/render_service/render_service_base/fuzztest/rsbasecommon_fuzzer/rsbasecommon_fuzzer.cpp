@@ -15,9 +15,9 @@
 
 #include "rsbasecommon_fuzzer.h"
 
-#include <securec.h>
 #include <cstddef>
 #include <cstdint>
+#include <securec.h>
 
 #ifdef NEW_SKIA
 #include "include/core/SkM44.h"

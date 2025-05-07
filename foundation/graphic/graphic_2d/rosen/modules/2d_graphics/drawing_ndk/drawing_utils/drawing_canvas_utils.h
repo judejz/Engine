@@ -15,21 +15,22 @@
 
 #ifndef DRAWING_CANVAS_H
 #define DRAWING_CANVAS_H
-#include "draw/canvas.h"
 #include "drawing_error_code.h"
+
+#include "draw/canvas.h"
 #include "utils/rect.h"
 #include "utils/sampling_options.h"
 
 namespace {
 // Default typeface does not support chinese characters, needs to load chinese character ttf file.
 static constexpr char ZH_CN_TTF[] = "/system/fonts/HarmonyOS_Sans_SC.ttf";
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
 class PixelMap;
 }
-}
+} // namespace OHOS
 
 class DrawingCanvasUtils {
 public:

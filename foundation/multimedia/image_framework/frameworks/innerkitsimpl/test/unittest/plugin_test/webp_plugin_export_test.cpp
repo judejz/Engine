@@ -13,17 +13,17 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include <fstream>
 #include "plugin_export.h"
+#include <fstream>
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 namespace OHOS {
 namespace Multimedia {
 class WebpPluginExportTest : public testing::Test {
 public:
-    WebpPluginExportTest() {}
-    ~WebpPluginExportTest() {}
+  WebpPluginExportTest() {}
+  ~WebpPluginExportTest() {}
 };
 
 /**
@@ -31,14 +31,13 @@ public:
  * @tc.desc: test PluginExternalCreate
  * @tc.type: FUNC
  */
-HWTEST_F(WebpPluginExportTest, PluginExternalCreate001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "WebpPluginExportTest: PluginExternalCreate001 start";
-    string testStr = "";
-    auto test = PluginExternalCreate(testStr);
-    bool result = (test == nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "WebpPluginExportTest: PluginExternalCreate001 end";
+HWTEST_F(WebpPluginExportTest, PluginExternalCreate001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "WebpPluginExportTest: PluginExternalCreate001 start";
+  string testStr = "";
+  auto test = PluginExternalCreate(testStr);
+  bool result = (test == nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "WebpPluginExportTest: PluginExternalCreate001 end";
 }
 } // namespace Multimedia
 } // namespace OHOS

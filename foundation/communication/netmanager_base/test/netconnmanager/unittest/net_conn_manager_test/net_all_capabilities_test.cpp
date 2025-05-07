@@ -47,27 +47,20 @@ HWTEST_F(NetAllCapabilitiesTest, ToStringTest, TestSize.Level1)
     EXPECT_FALSE(result.empty());
     bool ret = allCap->CapsIsValid();
     EXPECT_TRUE(allCap->CapsIsNull());
-    std::set<NetCap> caps = {
-        NetCap::NET_CAPABILITY_MMS,
-        NetCap::NET_CAPABILITY_NOT_METERED,
-        NetCap::NET_CAPABILITY_INTERNET,
-        NetCap::NET_CAPABILITY_NOT_VPN,
-        NetCap::NET_CAPABILITY_VALIDATED,
-        NetCap::NET_CAPABILITY_PORTAL,
-        NetCap::NET_CAPABILITY_INTERNAL_DEFAULT,
-        NetCap::NET_CAPABILITY_END
-    };
+    std::set<NetCap> caps = {NetCap::NET_CAPABILITY_MMS,
+                             NetCap::NET_CAPABILITY_NOT_METERED,
+                             NetCap::NET_CAPABILITY_INTERNET,
+                             NetCap::NET_CAPABILITY_NOT_VPN,
+                             NetCap::NET_CAPABILITY_VALIDATED,
+                             NetCap::NET_CAPABILITY_PORTAL,
+                             NetCap::NET_CAPABILITY_INTERNAL_DEFAULT,
+                             NetCap::NET_CAPABILITY_END};
     allCap->netCaps_ = caps;
     EXPECT_FALSE(allCap->CapsIsNull());
-    std::set<NetBearType> bearType = {
-        NetBearType::BEARER_CELLULAR,
-        NetBearType::BEARER_WIFI,
-        NetBearType::BEARER_BLUETOOTH,
-        NetBearType::BEARER_ETHERNET,
-        NetBearType::BEARER_VPN,
-        NetBearType::BEARER_WIFI_AWARE,
-        NetBearType::BEARER_DEFAULT
-    };
+    std::set<NetBearType> bearType = {NetBearType::BEARER_CELLULAR,  NetBearType::BEARER_WIFI,
+                                      NetBearType::BEARER_BLUETOOTH, NetBearType::BEARER_ETHERNET,
+                                      NetBearType::BEARER_VPN,       NetBearType::BEARER_WIFI_AWARE,
+                                      NetBearType::BEARER_DEFAULT};
     allCap->bearerTypes_ = bearType;
     result = allCap->ToString(tab);
     EXPECT_FALSE(result.empty());
@@ -86,26 +79,19 @@ HWTEST_F(NetAllCapabilitiesTest, ToStringTest, TestSize.Level1)
 HWTEST_F(NetAllCapabilitiesTest, ParcelTest, TestSize.Level1)
 {
     auto allCap = std::make_shared<NetAllCapabilities>();
-    std::set<NetCap> caps = {
-        NetCap::NET_CAPABILITY_MMS,
-        NetCap::NET_CAPABILITY_NOT_METERED,
-        NetCap::NET_CAPABILITY_INTERNET,
-        NetCap::NET_CAPABILITY_NOT_VPN,
-        NetCap::NET_CAPABILITY_VALIDATED,
-        NetCap::NET_CAPABILITY_PORTAL,
-        NetCap::NET_CAPABILITY_INTERNAL_DEFAULT,
-        NetCap::NET_CAPABILITY_END
-    };
+    std::set<NetCap> caps = {NetCap::NET_CAPABILITY_MMS,
+                             NetCap::NET_CAPABILITY_NOT_METERED,
+                             NetCap::NET_CAPABILITY_INTERNET,
+                             NetCap::NET_CAPABILITY_NOT_VPN,
+                             NetCap::NET_CAPABILITY_VALIDATED,
+                             NetCap::NET_CAPABILITY_PORTAL,
+                             NetCap::NET_CAPABILITY_INTERNAL_DEFAULT,
+                             NetCap::NET_CAPABILITY_END};
     allCap->netCaps_ = caps;
-    std::set<NetBearType> bearType = {
-        NetBearType::BEARER_CELLULAR,
-        NetBearType::BEARER_WIFI,
-        NetBearType::BEARER_BLUETOOTH,
-        NetBearType::BEARER_ETHERNET,
-        NetBearType::BEARER_VPN,
-        NetBearType::BEARER_WIFI_AWARE,
-        NetBearType::BEARER_DEFAULT
-    };
+    std::set<NetBearType> bearType = {NetBearType::BEARER_CELLULAR,  NetBearType::BEARER_WIFI,
+                                      NetBearType::BEARER_BLUETOOTH, NetBearType::BEARER_ETHERNET,
+                                      NetBearType::BEARER_VPN,       NetBearType::BEARER_WIFI_AWARE,
+                                      NetBearType::BEARER_DEFAULT};
     allCap->bearerTypes_ = bearType;
     allCap->linkUpBandwidthKbps_ = allCap->linkDownBandwidthKbps_ = 1;
     Parcel other1;

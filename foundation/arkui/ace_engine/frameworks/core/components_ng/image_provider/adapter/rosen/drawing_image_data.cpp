@@ -15,10 +15,9 @@
 
 #include "core/components_ng/image_provider/adapter/rosen/drawing_image_data.h"
 
+#include "drawing/engine_adapter/skia_adapter/skia_data.h"
 #include "include/codec/SkCodec.h"
 #include "include/core/SkGraphics.h"
-
-#include "drawing/engine_adapter/skia_adapter/skia_data.h"
 
 #include "base/image/image_source.h"
 #include "base/utils/system_properties.h"
@@ -79,7 +78,7 @@ std::shared_ptr<RSData> DrawingImageData::GetRSData() const
 RefPtr<SvgDomBase> DrawingImageData::MakeSvgDom(const ImageSourceInfo& src)
 {
     CHECK_NULL_RETURN(rsData_, nullptr);
-    RSDataWrapper* wrapper = new RSDataWrapper{rsData_};
+    RSDataWrapper* wrapper = new RSDataWrapper { rsData_ };
     auto skData = SkData::MakeWithProc(rsData_->GetData(), rsData_->GetSize(), RSDataWrapperReleaseProc, wrapper);
     const auto svgStream = std::make_unique<SkMemoryStream>(skData);
     CHECK_NULL_RETURN(svgStream, nullptr);
@@ -108,13 +107,13 @@ std::pair<SizeF, int32_t> DrawingImageData::Parse() const
     CHECK_NULL_RETURN(rsData, {});
     SizeF imageSize;
     if (ImageSource::IsAstc(static_cast<const uint8_t*>(rsData->GetData()), rsData->GetSize())) {
-        ImageSource::Size astcSize = ImageSource::GetASTCInfo(
-            static_cast<const uint8_t*>(rsData->GetData()), rsData->GetSize());
+        ImageSource::Size astcSize =
+            ImageSource::GetASTCInfo(static_cast<const uint8_t*>(rsData->GetData()), rsData->GetSize());
         imageSize.SetSizeT(SizeF(astcSize.first, astcSize.second));
         return { imageSize, ASTC_FRAME_COUNT };
     }
 
-    RSDataWrapper* wrapper = new RSDataWrapper{rsData};
+    RSDataWrapper* wrapper = new RSDataWrapper { rsData };
     auto skData = SkData::MakeWithProc(rsData->GetData(), rsData->GetSize(), RSDataWrapperReleaseProc, wrapper);
     auto codec = SkCodec::MakeFromData(skData);
     CHECK_NULL_RETURN(codec, {});

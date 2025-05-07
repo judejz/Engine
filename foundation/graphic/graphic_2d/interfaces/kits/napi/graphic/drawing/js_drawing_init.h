@@ -18,10 +18,9 @@
 
 #include <map>
 
+#include "js_drawing_utils.h"
 #include "native_engine/native_engine.h"
 #include "native_engine/native_value.h"
-
-#include "js_drawing_utils.h"
 
 namespace OHOS::Rosen {
 namespace Drawing {
@@ -30,6 +29,7 @@ napi_value CreateFont(napi_env env);
 class JsDraw final {
 public:
     static napi_value CreateFont(napi_env env, napi_callback_info info);
+
 private:
     napi_value OnCreateFont(napi_env env, napi_callback_info info);
 };

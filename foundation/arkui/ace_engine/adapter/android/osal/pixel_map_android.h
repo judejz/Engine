@@ -16,6 +16,7 @@
 #define FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_PIXEL_MAP_ANDROID_H
 #include "pixel_map.h"
 #include "pixel_map_manager.h"
+
 #include "base/image/pixel_map.h"
 namespace OHOS::Ace {
 class PixelMapAndroid : public PixelMap {
@@ -41,10 +42,11 @@ public:
     std::shared_ptr<Media::PixelMap> GetPixelMapSharedPtr() override;
     void* GetWritablePixels() const override;
     void Scale(float xAxis, float yAxis) override;
-    void Scale(float xAxis, float yAxis, const AceAntiAliasingOption &option) override;
+    void Scale(float xAxis, float yAxis, const AceAntiAliasingOption& option) override;
     void SavePixelMapToFile(const std::string& dst) const override;
     RefPtr<PixelMap> GetCropPixelMap(const Rect& srcRect) override;
     bool EncodeTlv(std::vector<uint8_t>& buff) override;
+
 private:
     std::shared_ptr<Media::PixelMap> pixmap_;
 };

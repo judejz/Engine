@@ -29,19 +29,20 @@ const uint32_t usleepTime = 1000;
 } // namespace
 
 class SurfaceCaptureFuture : public SurfaceCaptureCallback {
-    public:
-         SurfaceCaptureFuture() = default;
-        ~SurfaceCaptureFuture() {};
-        void OnSurfaceCapture(std::shared_ptr<Media::PixelMap> pixelmap) override
-        {
-            pixelMap_ = pixelmap;
-        }
-        std::shared_ptr<Media::PixelMap> GetPixelMap()
-        {
-            return pixelMap_;
-        }
-    private:
-        std::shared_ptr<Media::PixelMap> pixelMap_ = nullptr;
+public:
+    SurfaceCaptureFuture() = default;
+    ~SurfaceCaptureFuture() {};
+    void OnSurfaceCapture(std::shared_ptr<Media::PixelMap> pixelmap) override
+    {
+        pixelMap_ = pixelmap;
+    }
+    std::shared_ptr<Media::PixelMap> GetPixelMap()
+    {
+        return pixelMap_;
+    }
+
+private:
+    std::shared_ptr<Media::PixelMap> pixelMap_ = nullptr;
 };
 
 /*
@@ -96,7 +97,7 @@ bool RSPhysicalScreenFuzzTest(const uint8_t* data, size_t size)
     ScreenGamutMap mapMode = ScreenGamutMap::GAMUT_MAP_CONSTANT;
     rsInterfaces.SetScreenGamutMap(static_cast<ScreenId>(id), mapMode);
     rsInterfaces.SetScreenSkipFrameInterval(static_cast<ScreenId>(id), skipFrameInterval);
-    
+
     rsInterfaces.GetScreenActiveMode(static_cast<ScreenId>(id));
     rsInterfaces.GetScreenSupportedModes(static_cast<ScreenId>(id));
     rsInterfaces.GetScreenCapability(static_cast<ScreenId>(id));
@@ -105,7 +106,7 @@ bool RSPhysicalScreenFuzzTest(const uint8_t* data, size_t size)
     rsInterfaces.GetScreenBacklight(static_cast<ScreenId>(id));
     std::vector<ScreenColorGamut> modes = { ScreenColorGamut::COLOR_GAMUT_INVALID };
     rsInterfaces.GetScreenSupportedColorGamuts(static_cast<ScreenId>(id), modes);
-    std::vector<ScreenHDRMetadataKey> keys = {ScreenHDRMetadataKey::MATAKEY_RED_PRIMARY_X};
+    std::vector<ScreenHDRMetadataKey> keys = { ScreenHDRMetadataKey::MATAKEY_RED_PRIMARY_X };
     rsInterfaces.GetScreenSupportedMetaDataKeys(static_cast<ScreenId>(id), keys);
     ScreenColorGamut mode = ScreenColorGamut::COLOR_GAMUT_INVALID;
     rsInterfaces.GetScreenColorGamut(static_cast<ScreenId>(id), mode);
@@ -133,8 +134,8 @@ bool RSPhysicalScreenFuzzTest(const uint8_t* data, size_t size)
     rsInterfaces.TakeSurfaceCapture(static_cast<NodeId>(GetData<uint64_t>()), callback1);
 
     auto callback2 = std::make_shared<SurfaceCaptureFuture>();
-    RSDisplayNodeConfig displayConfig = {
-        static_cast<ScreenId>(GetData<uint64_t>()), GetData<bool>(), static_cast<NodeId>(GetData<uint64_t>())};
+    RSDisplayNodeConfig displayConfig = { static_cast<ScreenId>(GetData<uint64_t>()), GetData<bool>(),
+        static_cast<NodeId>(GetData<uint64_t>()) };
     auto displayNode = RSDisplayNode::Create(displayConfig);
     rsInterfaces.TakeSurfaceCapture(displayNode, callback2);
 

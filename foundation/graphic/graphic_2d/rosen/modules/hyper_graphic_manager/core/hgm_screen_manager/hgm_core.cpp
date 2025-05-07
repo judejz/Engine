@@ -21,14 +21,15 @@
 #include <string>
 #include <unistd.h>
 
-#include "hgm_frame_rate_manager.h"
-#include "hgm_config_callback_manager.h"
-#include "hgm_log.h"
-#include "vsync_generator.h"
-#include "platform/common/rs_system_properties.h"
-#include "parameters.h"
 #include "frame_rate_report.h"
+#include "hgm_config_callback_manager.h"
+#include "hgm_frame_rate_manager.h"
+#include "hgm_log.h"
+#include "parameters.h"
 #include "sandbox_utils.h"
+#include "vsync_generator.h"
+
+#include "platform/common/rs_system_properties.h"
 
 namespace OHOS::Rosen {
 static std::map<uint32_t, int64_t> IDEAL_PERIOD = {
@@ -61,7 +62,7 @@ HgmCore& HgmCore::Instance()
     if (instance.IsInit()) {
         return instance;
     }
-    
+
     if (instance.Init() == false) {
         HGM_LOGI("HgmCore initialization failed");
     }
@@ -100,8 +101,8 @@ bool HgmCore::Init()
     } else {
         HGM_LOGI("HgmCore No customer refreshrate mode found: %{public}d", newRateMode);
         customFrameRateMode_ = newRateMode;
-        if (customFrameRateMode_ != HGM_REFRESHRATE_MODE_AUTO &&
-            mPolicyConfigData_ != nullptr && mPolicyConfigData_->xmlCompatibleMode_) {
+        if (customFrameRateMode_ != HGM_REFRESHRATE_MODE_AUTO && mPolicyConfigData_ != nullptr &&
+            mPolicyConfigData_->xmlCompatibleMode_) {
             customFrameRateMode_ = mPolicyConfigData_->SettingModeId2XmlModeId(customFrameRateMode_);
         }
         CheckCustomFrameRateModeValid();
@@ -121,19 +122,19 @@ void HgmCore::CheckCustomFrameRateModeValid()
     }
 
     auto curScreenStrategyId = hgmFrameRateMgr_->GetCurScreenStrategyId();
-    auto &screenConfigs = mPolicyConfigData_->screenConfigs_;
+    auto& screenConfigs = mPolicyConfigData_->screenConfigs_;
     if (screenConfigs.find(curScreenStrategyId) == screenConfigs.end()) {
         return;
     }
 
-    auto &screenConfig = screenConfigs[curScreenStrategyId];
+    auto& screenConfig = screenConfigs[curScreenStrategyId];
     auto modeStr = std::to_string(customFrameRateMode_);
     if (screenConfig.find(modeStr) != screenConfig.end() || screenConfig.empty()) {
         return;
     }
 
     int32_t maxMode = HGM_REFRESHRATE_MODE_AUTO;
-    for (auto &[modeStr, _] : screenConfig) {
+    for (auto& [modeStr, _] : screenConfig) {
         if (!XMLParser::IsNumber(modeStr)) {
             continue;
         }
@@ -211,7 +212,8 @@ void HgmCore::SetLtpoConfig()
     }
 
     SetScreenConstraintConfig();
-    HGM_LOGI("HgmCore LTPO strategy ltpoEnabled: %{public}d, maxTE: %{public}d, alignRate: %{public}d, " \
+    HGM_LOGI(
+        "HgmCore LTPO strategy ltpoEnabled: %{public}d, maxTE: %{public}d, alignRate: %{public}d, "
         "pipelineOffsetPulseNum: %{public}d, vBlankIdleCorrectSwitch: %{public}d, lowRateToHighQuickSwitch: %{public}d",
         ltpoEnabled_, maxTE_, alignRate_, pipelineOffsetPulseNum_, vBlankIdleCorrectSwitch_, lowRateToHighQuickSwitch_);
 }
@@ -227,7 +229,7 @@ void HgmCore::SetScreenConstraintConfig()
         mPolicyConfigData_->screenConfigs_[curScreenStrategyId][std::to_string(customFrameRateMode_)];
     if (curScreenSetting.ltpoConfig.find("vBlankIdleCorrectSwitch") != curScreenSetting.ltpoConfig.end() &&
         XMLParser::IsNumber(curScreenSetting.ltpoConfig["vBlankIdleCorrectSwitch"])) {
-        vBlankIdleCorrectSwitch_ =  std::stoi(curScreenSetting.ltpoConfig["vBlankIdleCorrectSwitch"]);
+        vBlankIdleCorrectSwitch_ = std::stoi(curScreenSetting.ltpoConfig["vBlankIdleCorrectSwitch"]);
     } else {
         vBlankIdleCorrectSwitch_ = 0;
         HGM_LOGW("HgmCore failed to find vBlankIdleCorrectSwitch strategy for LTPO");
@@ -235,7 +237,7 @@ void HgmCore::SetScreenConstraintConfig()
 
     if (curScreenSetting.ltpoConfig.find("lowRateToHighQuickSwitch") != curScreenSetting.ltpoConfig.end() &&
         XMLParser::IsNumber(curScreenSetting.ltpoConfig["lowRateToHighQuickSwitch"])) {
-        lowRateToHighQuickSwitch_ =  std::stoi(curScreenSetting.ltpoConfig["lowRateToHighQuickSwitch"]);
+        lowRateToHighQuickSwitch_ = std::stoi(curScreenSetting.ltpoConfig["lowRateToHighQuickSwitch"]);
     } else {
         lowRateToHighQuickSwitch_ = 0;
         HGM_LOGW("HgmCore failed to find lowRateToHighQuickSwitch strategy for LTPO");
@@ -314,8 +316,8 @@ int32_t HgmCore::SetRateAndResolution(ScreenId id, int32_t sceneId, int32_t rate
 int32_t HgmCore::SetRefreshRateMode(int32_t refreshRateMode)
 {
     // setting mode to xml modeid
-    if (refreshRateMode != HGM_REFRESHRATE_MODE_AUTO
-        && mPolicyConfigData_ != nullptr && mPolicyConfigData_->xmlCompatibleMode_) {
+    if (refreshRateMode != HGM_REFRESHRATE_MODE_AUTO && mPolicyConfigData_ != nullptr &&
+        mPolicyConfigData_->xmlCompatibleMode_) {
         refreshRateMode = mPolicyConfigData_->SettingModeId2XmlModeId(refreshRateMode);
     }
     HGM_LOGD("HgmCore set refreshrate mode to : %{public}d", refreshRateMode);
@@ -348,8 +350,8 @@ int32_t HgmCore::AddScreen(ScreenId id, int32_t defaultMode, ScreenSize& screenS
 {
     // add a physical screen to hgm during hotplug event
     HGM_LOGI("HgmCore adding screen : " PUBI64 "", id);
-    bool removeId = std::any_of(screenIds_.begin(), screenIds_.end(),
-        [id](const ScreenId screen) { return screen == id; });
+    bool removeId =
+        std::any_of(screenIds_.begin(), screenIds_.end(), [id](const ScreenId screen) { return screen == id; });
     if (removeId) {
         if (RemoveScreen(id) != EXEC_SUCCESS) {
             HGM_LOGW("HgmCore failed to remove the existing screen, not adding : " PUBI64 "", id);
@@ -438,8 +440,8 @@ uint32_t HgmCore::GetScreenCurrentRefreshRate(ScreenId id) const
 
 int32_t HgmCore::GetCurrentRefreshRateMode() const
 {
-    if (customFrameRateMode_ != HGM_REFRESHRATE_MODE_AUTO
-        && mPolicyConfigData_ != nullptr && mPolicyConfigData_->xmlCompatibleMode_) {
+    if (customFrameRateMode_ != HGM_REFRESHRATE_MODE_AUTO && mPolicyConfigData_ != nullptr &&
+        mPolicyConfigData_->xmlCompatibleMode_) {
         return mPolicyConfigData_->XmlModeId2SettingModeId(customFrameRateMode_);
     }
     return customFrameRateMode_;
@@ -450,7 +452,7 @@ int32_t HgmCore::GetCurrentRefreshRateModeName() const
     if (mPolicyConfigData_ != nullptr && mPolicyConfigData_->xmlCompatibleMode_) {
         return mPolicyConfigData_->GetRefreshRateModeName(customFrameRateMode_);
     }
-    std::map<int32_t, int32_t> modeIdRateMap = {{-1, -1}, {1, 60}, {2, 90}, {3, 120}};
+    std::map<int32_t, int32_t> modeIdRateMap = { { -1, -1 }, { 1, 60 }, { 2, 90 }, { 3, 120 } };
     if (modeIdRateMap.find(customFrameRateMode_) != modeIdRateMap.end()) {
         return modeIdRateMap[customFrameRateMode_];
     }

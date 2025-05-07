@@ -39,33 +39,21 @@ struct TexgineException {
     std::string message = "";
 };
 
-static inline const TexgineException TEXGINE_EXCEPTION(INVALID_ARGUMENT) = {
-    .code = ExceptionType::INVALID_ARGUMENT,
-    .message = "Invalid Argument"
-};
-static inline const TexgineException TEXGINE_EXCEPTION(API_FAILED) = {
-    .code = ExceptionType::API_FAILED,
-    .message = "API Failed"
-};
-static inline const TexgineException TEXGINE_EXCEPTION(ERROR_STATUS) = {
-    .code = ExceptionType::ERROR_STATUS,
-    .message = "Error Status"
-};
-static inline const TexgineException TEXGINE_EXCEPTION(OUT_OF_RANGE) = {
-    .code = ExceptionType::OUT_OF_RANGE,
-    .message = "Out Of Range"
-};
-static inline const TexgineException TEXGINE_EXCEPTION(INVALID_CHAR_GROUPS) = {
-    .code = ExceptionType::INVALID_CHAR_GROUPS,
-    .message = "Invalid CharGroups"
-};
-static inline const TexgineException TEXGINE_EXCEPTION(NULLPTR) = {
-    .code = ExceptionType::NULLPTR,
-    .message = "Null Pointer"
-};
+static inline const TexgineException TEXGINE_EXCEPTION(
+    INVALID_ARGUMENT) = { .code = ExceptionType::INVALID_ARGUMENT, .message = "Invalid Argument" };
+static inline const TexgineException TEXGINE_EXCEPTION(
+    API_FAILED) = { .code = ExceptionType::API_FAILED, .message = "API Failed" };
+static inline const TexgineException TEXGINE_EXCEPTION(
+    ERROR_STATUS) = { .code = ExceptionType::ERROR_STATUS, .message = "Error Status" };
+static inline const TexgineException TEXGINE_EXCEPTION(
+    OUT_OF_RANGE) = { .code = ExceptionType::OUT_OF_RANGE, .message = "Out Of Range" };
+static inline const TexgineException TEXGINE_EXCEPTION(
+    INVALID_CHAR_GROUPS) = { .code = ExceptionType::INVALID_CHAR_GROUPS, .message = "Invalid CharGroups" };
+static inline const TexgineException TEXGINE_EXCEPTION(
+    NULLPTR) = { .code = ExceptionType::NULLPTR, .message = "Null Pointer" };
 
-TexgineException CustomException(const char *msg);
-TexgineException APIFailedException(const char *msg);
+TexgineException CustomException(const char* msg);
+TexgineException APIFailedException(const char* msg);
 } // namespace TextEngine
 } // namespace Rosen
 } // namespace OHOS

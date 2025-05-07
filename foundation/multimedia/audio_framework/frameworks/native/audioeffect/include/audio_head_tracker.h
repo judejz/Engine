@@ -33,23 +33,24 @@ const uint32_t DSP_SPATIALIZER_ENGINE = 2;
 
 class HeadTracker {
 public:
-    HeadTracker();
-    ~HeadTracker();
-    int32_t SensorInit();
-    int32_t SensorSetConfig(int32_t spatializerEngineState);
-    int32_t SensorActive();
-    int32_t SensorDeactive();
-    int32_t SensorUnsubscribe();
-    HeadPostureData GetHeadPostureData();
-    void SetHeadPostureData(HeadPostureData headPostureData);
+  HeadTracker();
+  ~HeadTracker();
+  int32_t SensorInit();
+  int32_t SensorSetConfig(int32_t spatializerEngineState);
+  int32_t SensorActive();
+  int32_t SensorDeactive();
+  int32_t SensorUnsubscribe();
+  HeadPostureData GetHeadPostureData();
+  void SetHeadPostureData(HeadPostureData headPostureData);
+
 private:
-    static void HeadPostureDataProcCb(SensorEvent *event);
-    static HeadPostureData headPostureData_;
-    SensorUser sensorUser_ = {};
-    int64_t sensorSamplingInterval_ = 30000000; // 30000000 ns = 30 ms
-    static std::mutex headTrackerMutex_;
+  static void HeadPostureDataProcCb(SensorEvent *event);
+  static HeadPostureData headPostureData_;
+  SensorUser sensorUser_ = {};
+  int64_t sensorSamplingInterval_ = 30000000; // 30000000 ns = 30 ms
+  static std::mutex headTrackerMutex_;
 };
 #endif
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_HEAD_TRACKER_H

@@ -23,12 +23,12 @@
 #include "previewer/include/window.h"
 
 #include "adapter/preview/entrance/ace_ability.h"
+#include "adapter/preview/entrance/ace_preview_helper.h"
 #include "adapter/preview/entrance/ace_run_args.h"
 #include "adapter/preview/entrance/samples/event_adapter.h"
 #include "base/log/log.h"
 #include "base/utils/device_config.h"
 #include "base/utils/utils.h"
-#include "adapter/preview/entrance/ace_preview_helper.h"
 
 namespace {
 
@@ -46,8 +46,8 @@ const std::string assetPathJs = "/home/ubuntu/demo/preview/js/default";
 const std::string assetPathEts = "/home/ubuntu/demo/preview/js/default_2.0";
 #endif
 
-auto&& renderCallback = [](
-    const void*, const size_t bufferSize, const int32_t width, const int32_t height, const uint64_t timestamp) -> bool {
+auto&& renderCallback = [](const void*, const size_t bufferSize, const int32_t width, const int32_t height,
+                            const uint64_t timestamp) -> bool {
     LOGI("OnRender: bufferSize = %{public}zu, [width, height] = [%{public}d, %{public}d],
     timestamp = %{public}llu", bufferSize, width, height, timestamp);
     return true;
@@ -87,10 +87,10 @@ int main(int argc, const char* argv[])
     }
     ctx->CreateGlfwWindow(args.deviceWidth, args.deviceHeight, true);
     OHOS::Ace::Sample::EventAdapter::GetInstance().Initialize(ctx);
-    OHOS::Ace::Platform::AcePreviewHelper::GetInstance()->
-        SetCallbackOfPostTask(OHOS::AppExecFwk::EventHandler::PostTask);
-    OHOS::Ace::Platform::AcePreviewHelper::GetInstance()->
-        SetCallbackOfIsCurrentRunnerThread(OHOS::AppExecFwk::EventHandler::IsCurrentRunnerThread);
+    OHOS::Ace::Platform::AcePreviewHelper::GetInstance()->SetCallbackOfPostTask(
+        OHOS::AppExecFwk::EventHandler::PostTask);
+    OHOS::Ace::Platform::AcePreviewHelper::GetInstance()->SetCallbackOfIsCurrentRunnerThread(
+        OHOS::AppExecFwk::EventHandler::IsCurrentRunnerThread);
 
     // Create the ace ability
     auto ability = OHOS::Ace::Platform::AceAbility::CreateInstance(args);

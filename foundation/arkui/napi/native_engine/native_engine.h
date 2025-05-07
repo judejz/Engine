@@ -23,11 +23,12 @@
 #include <unordered_set>
 #include <vector>
 #ifdef LINUX_PLATFORM
-#include<atomic>
+#include <atomic>
 #endif
 
 #include "callback_scope_manager/native_callback_scope_manager.h"
 #include "ecmascript/napi/include/jsnapi.h"
+#include "libpandafile/data_protect.h"
 #include "module_manager/native_module_manager.h"
 #include "native_engine/native_async_work.h"
 #include "native_engine/native_deferred.h"
@@ -37,10 +38,9 @@
 #include "native_property.h"
 #include "reference_manager/native_reference_manager.h"
 #include "utils/macros.h"
-#include "libpandafile/data_protect.h"
 
 namespace panda::ecmascript {
-    class EcmaVM;
+class EcmaVM;
 }
 
 typedef int32_t (*GetContainerScopeIdCallback)(void);
@@ -54,17 +54,11 @@ struct NativeErrorExtendedInfo {
     int errorCode = 0;
 };
 
-enum LoopMode {
-    LOOP_DEFAULT, LOOP_ONCE, LOOP_NOWAIT
-};
+enum LoopMode { LOOP_DEFAULT, LOOP_ONCE, LOOP_NOWAIT };
 
-enum class DumpFormat {
-    JSON, BINARY, OTHER
-};
+enum class DumpFormat { JSON, BINARY, OTHER };
 
-enum class WorkerVersion {
-    NONE, OLD, NEW
-};
+enum class WorkerVersion { NONE, OLD, NEW };
 
 using CleanupCallback = void (*)(void*);
 using ThreadId = uint32_t;
@@ -72,8 +66,13 @@ using ThreadId = uint32_t;
 using PostTask = std::function<void(bool needSync)>;
 using CleanEnv = std::function<void()>;
 using InitWorkerFunc = std::function<void(NativeEngine* engine)>;
-using GetAssetFunc = std::function<void(const std::string& uri, uint8_t **buff, size_t *buffSize,
-    std::vector<uint8_t>& content, std::string& ami, bool &useSecureMem, bool isRestricted)>;
+using GetAssetFunc = std::function<void(const std::string& uri,
+                                        uint8_t** buff,
+                                        size_t* buffSize,
+                                        std::vector<uint8_t>& content,
+                                        std::string& ami,
+                                        bool& useSecureMem,
+                                        bool isRestricted)>;
 using OffWorkerFunc = std::function<void(NativeEngine* engine)>;
 using DebuggerPostTask = std::function<void(std::function<void()>&&)>;
 using NapiUncaughtExceptionCallback = std::function<void(napi_value value)>;
@@ -109,12 +108,18 @@ public:
     virtual void* GetJsEngine();
 
     virtual const EcmaVM* GetEcmaVm() const = 0;
-    virtual bool NapiNewTypedArray(const EcmaVM* vm, NativeTypedArrayType typedArrayType,
-                                   panda::Local<panda::ArrayBufferRef> arrayBuf, size_t byte_offset,
-                                   size_t length, napi_value* result) = 0;
-    virtual bool NapiNewSendableTypedArray(const EcmaVM* vm, NativeTypedArrayType typedArrayType,
-                                           panda::Local<panda::SendableArrayBufferRef> arrayBuf, size_t byte_offset,
-                                           size_t length, napi_value* result) = 0;
+    virtual bool NapiNewTypedArray(const EcmaVM* vm,
+                                   NativeTypedArrayType typedArrayType,
+                                   panda::Local<panda::ArrayBufferRef> arrayBuf,
+                                   size_t byte_offset,
+                                   size_t length,
+                                   napi_value* result) = 0;
+    virtual bool NapiNewSendableTypedArray(const EcmaVM* vm,
+                                           NativeTypedArrayType typedArrayType,
+                                           panda::Local<panda::SendableArrayBufferRef> arrayBuf,
+                                           size_t byte_offset,
+                                           size_t length,
+                                           napi_value* result) = 0;
     virtual NativeTypedArrayType GetTypedArrayType(panda::Local<panda::TypedArrayRef> typedArray) = 0;
     virtual NativeTypedArrayType GetSendableTypedArrayType(panda::Local<panda::SendableTypedArrayRef> typedArray) = 0;
     virtual void SetPromiseRejectCallback(NativeReference* rejectCallbackRef, NativeReference* checkCallbackRef) = 0;
@@ -131,25 +136,33 @@ public:
     virtual void NotifyTaskBegin() const = 0;
     virtual void NotifyTaskFinished() const = 0;
 
-    virtual napi_value CallFunction(napi_value thisVar,
-                                    napi_value function,
-                                    napi_value const *argv,
-                                    size_t argc) = 0;
+    virtual napi_value CallFunction(napi_value thisVar, napi_value function, napi_value const* argv, size_t argc) = 0;
     virtual bool RunScriptPath(const char* path, bool checkPath = false) = 0;
     virtual napi_value RunScriptBuffer(const char* path, std::vector<uint8_t>& buffer, bool isBundle) = 0;
-    virtual bool RunScriptBuffer(const std::string &path, uint8_t* buffer, size_t size, bool isBundle) = 0;
+    virtual bool RunScriptBuffer(const std::string& path, uint8_t* buffer, size_t size, bool isBundle) = 0;
     virtual napi_value RunBufferScript(std::vector<uint8_t>& buffer) = 0;
-    virtual napi_value RunActor(uint8_t* buffer, size_t bufferSize,
-        const char* descriptor, char* entryPoint = nullptr, bool checkPath = false) = 0;
+    virtual napi_value RunActor(uint8_t* buffer,
+                                size_t bufferSize,
+                                const char* descriptor,
+                                char* entryPoint = nullptr,
+                                bool checkPath = false) = 0;
 
-    virtual napi_value CreateInstance(napi_value constructor, napi_value const *argv, size_t argc) = 0;
+    virtual napi_value CreateInstance(napi_value constructor, napi_value const* argv, size_t argc) = 0;
 
-    virtual NativeReference* CreateReference(napi_value value, uint32_t initialRefcount,
-        bool flag = false, NapiNativeFinalize callback = nullptr, void* data = nullptr, void* hint = nullptr,
-        size_t nativeBindingSize = 0) = 0;
+    virtual NativeReference* CreateReference(napi_value value,
+                                             uint32_t initialRefcount,
+                                             bool flag = false,
+                                             NapiNativeFinalize callback = nullptr,
+                                             void* data = nullptr,
+                                             void* hint = nullptr,
+                                             size_t nativeBindingSize = 0) = 0;
 
-    virtual NativeReference* CreateAsyncReference(napi_value value, uint32_t initialRefcount,
-        bool flag = false, NapiNativeFinalize callback = nullptr, void* data = nullptr, void* hint = nullptr) = 0;
+    virtual NativeReference* CreateAsyncReference(napi_value value,
+                                                  uint32_t initialRefcount,
+                                                  bool flag = false,
+                                                  NapiNativeFinalize callback = nullptr,
+                                                  void* data = nullptr,
+                                                  void* hint = nullptr) = 0;
 
     virtual NativeAsyncWork* CreateAsyncWork(napi_value asyncResource,
                                              napi_value asyncResourceName,
@@ -157,13 +170,19 @@ public:
                                              NativeAsyncCompleteCallback complete,
                                              void* data);
 
-    virtual NativeAsyncWork* CreateAsyncWork(const std::string &asyncResourceName,
+    virtual NativeAsyncWork* CreateAsyncWork(const std::string& asyncResourceName,
                                              NativeAsyncExecuteCallback execute,
                                              NativeAsyncCompleteCallback complete,
                                              void* data);
-    virtual NativeSafeAsyncWork* CreateSafeAsyncWork(napi_value func, napi_value asyncResource,
-        napi_value asyncResourceName, size_t maxQueueSize, size_t threadCount, void* finalizeData,
-        NativeFinalize finalizeCallback, void* context, NativeThreadSafeFunctionCallJs callJsCallback);
+    virtual NativeSafeAsyncWork* CreateSafeAsyncWork(napi_value func,
+                                                     napi_value asyncResource,
+                                                     napi_value asyncResourceName,
+                                                     size_t maxQueueSize,
+                                                     size_t threadCount,
+                                                     void* finalizeData,
+                                                     NativeFinalize finalizeCallback,
+                                                     void* context,
+                                                     NativeThreadSafeFunctionCallJs callJsCallback);
 
     virtual void* CreateRuntime(bool isLimitedWorker = false) = 0;
     virtual napi_value CreatePromise(NativeDeferred** deferred) = 0;
@@ -181,18 +200,22 @@ public:
     virtual bool SuspendVMById(uint32_t tid) = 0;
     virtual void ResumeVMById(uint32_t tid) = 0;
 
-    virtual void DumpHeapSnapshot(const std::string &path, bool isVmMode = true,
-        DumpFormat dumpFormat = DumpFormat::JSON, bool isPrivate = false, bool captureNumericValue = false) = 0;
+    virtual void DumpHeapSnapshot(const std::string& path,
+                                  bool isVmMode = true,
+                                  DumpFormat dumpFormat = DumpFormat::JSON,
+                                  bool isPrivate = false,
+                                  bool captureNumericValue = false) = 0;
     virtual void DumpCpuProfile() = 0;
-    virtual void DumpHeapSnapshot(bool isVmMode = true, DumpFormat dumpFormat = DumpFormat::JSON,
-        bool isPrivate = false, bool isFullGC = true) = 0;
-    virtual bool BuildNativeAndJsStackTrace(std::string &stackTraceStr) = 0;
-    virtual bool BuildJsStackTrace(std::string &stackTraceStr) = 0;
-    virtual bool BuildJsStackInfoListWithCustomDepth(std::vector<JsFrameInfo>& jsFrames)
-        = 0;
+    virtual void DumpHeapSnapshot(bool isVmMode = true,
+                                  DumpFormat dumpFormat = DumpFormat::JSON,
+                                  bool isPrivate = false,
+                                  bool isFullGC = true) = 0;
+    virtual bool BuildNativeAndJsStackTrace(std::string& stackTraceStr) = 0;
+    virtual bool BuildJsStackTrace(std::string& stackTraceStr) = 0;
+    virtual bool BuildJsStackInfoListWithCustomDepth(std::vector<JsFrameInfo>& jsFrames) = 0;
     virtual bool DeleteWorker(NativeEngine* workerEngine) = 0;
     virtual bool StartHeapTracking(double timeInterval, bool isVmMode = true) = 0;
-    virtual bool StopHeapTracking(const std::string &filePath) = 0;
+    virtual bool StopHeapTracking(const std::string& filePath) = 0;
 
     virtual void AllowCrossThreadExecution() const = 0;
 
@@ -290,8 +313,13 @@ public:
 
     // call init worker func
     virtual bool CallInitWorkerFunc(NativeEngine* engine);
-    virtual bool CallGetAssetFunc(const std::string& uri, uint8_t **buff, size_t *buffSize,
-        std::vector<uint8_t>& content, std::string& ami, bool &useSecureMem, bool isRestricted);
+    virtual bool CallGetAssetFunc(const std::string& uri,
+                                  uint8_t** buff,
+                                  size_t* buffSize,
+                                  std::vector<uint8_t>& content,
+                                  std::string& ami,
+                                  bool& useSecureMem,
+                                  bool isRestricted);
     virtual bool CallOffWorkerFunc(NativeEngine* engine);
 
     // adapt worker to ace container
@@ -376,7 +404,7 @@ public:
     virtual void NotifyIdleTime(int idleMicroSec) = 0;
     virtual void NotifyMemoryPressure(bool inHighMemoryPressure = false) = 0;
     virtual void NotifyForceExpandState(int32_t value) = 0;
-    virtual void SetMockModuleList(const std::map<std::string, std::string> &list) = 0;
+    virtual void SetMockModuleList(const std::map<std::string, std::string>& list) = 0;
     virtual int32_t GetObjectHash(napi_env env, napi_value src) = 0;
 
     void RegisterWorkerFunction(const NativeEngine* engine);
@@ -407,13 +435,17 @@ public:
     napi_value RunScriptForAbc(const char* path, char* entryPoint = nullptr);
     napi_value RunScript(const char* path, char* entryPoint = nullptr);
     napi_value RunScriptInRestrictedThread(const char* path);
-    bool GetAbcBuffer(const char* path, uint8_t **buffer, size_t* bufferSize, std::vector<uint8_t>& content,
-        std::string& ami, bool isRestrictedWorker = false);
+    bool GetAbcBuffer(const char* path,
+                      uint8_t** buffer,
+                      size_t* bufferSize,
+                      std::vector<uint8_t>& content,
+                      std::string& ami,
+                      bool isRestrictedWorker = false);
 
     const char* GetModuleFileName();
 
-    void SetModuleName(std::string &moduleName);
-    void SetModuleFileName(std::string &moduleFileName);
+    void SetModuleName(std::string& moduleName);
+    void SetModuleFileName(std::string& moduleFileName);
 
     void SetInstanceData(void* data, NativeFinalize finalize_cb, void* hint);
     void GetInstanceData(void** data);
@@ -448,7 +480,7 @@ public:
 
     virtual napi_value NapiLoadModule(const char* path, const char* module_info) = 0;
     virtual napi_value NapiLoadModuleWithInfo(const char* path, const char* module_info) = 0;
-    virtual std::string GetPkgName(const std::string &moduleName) = 0;
+    virtual std::string GetPkgName(const std::string& moduleName) = 0;
 
     double NewAsyncId()
     {
@@ -472,7 +504,7 @@ public:
      */
     napi_status StopEventLoop();
 
-    napi_status SendEvent(const std::function<void()> &cb, napi_event_priority priority = napi_eprio_high);
+    napi_status SendEvent(const std::function<void()>& cb, napi_event_priority priority = napi_eprio_high);
 
     bool IsInDestructor() const
     {
@@ -485,7 +517,7 @@ private:
     void DestoryDefaultFunction(bool release);
 
 protected:
-    void *jsEngine_ = nullptr;
+    void* jsEngine_ = nullptr;
 
     void Init();
     void Deinit();
@@ -499,13 +531,13 @@ protected:
     NativeErrorExtendedInfo lastError_;
 
     // register for worker
-    InitWorkerFunc initWorkerFunc_ {nullptr};
-    GetAssetFunc getAssetFunc_ {nullptr};
-    OffWorkerFunc offWorkerFunc_ {nullptr};
+    InitWorkerFunc initWorkerFunc_ { nullptr };
+    GetAssetFunc getAssetFunc_ { nullptr };
+    OffWorkerFunc offWorkerFunc_ { nullptr };
 #if !defined(PREVIEW)
-    DebuggerPostTask debuggerPostTaskFunc_ {nullptr};
+    DebuggerPostTask debuggerPostTaskFunc_ { nullptr };
 #endif
-    NativeEngine* hostEngine_ {nullptr};
+    NativeEngine* hostEngine_ { nullptr };
     bool isAppModule_ = false;
 
 public:
@@ -526,7 +558,8 @@ private:
 
     // the old worker api use before api9, the new worker api start with api9
     enum JSThreadType { MAIN_THREAD, WORKER_THREAD, TASKPOOL_THREAD, RESTRICTEDWORKER_THREAD, NATIVE_THREAD };
-    panda::panda_file::DataProtect jsThreadType_ {panda::panda_file::DataProtect(uintptr_t(JSThreadType::MAIN_THREAD))};
+    panda::panda_file::DataProtect jsThreadType_ { panda::panda_file::DataProtect(
+        uintptr_t(JSThreadType::MAIN_THREAD)) };
     // current is hostengine, can create old worker, new worker, or no workers on hostengine
     std::atomic<WorkerVersion> workerVersion_ { WorkerVersion::NONE };
 
@@ -551,7 +584,7 @@ private:
 
     std::mutex loopRunningMutex_;
     bool isLoopRunning_ = false;
-    bool isInDestructor_ {false};
+    bool isInDestructor_ { false };
 
     static std::mutex g_alivedEngineMutex_;
     static std::unordered_set<NativeEngine*> g_alivedEngine_;
@@ -561,7 +594,8 @@ class TryCatch : public panda::TryCatch {
 public:
     explicit TryCatch(napi_env env)
         : panda::TryCatch(reinterpret_cast<NativeEngine*>(env)->GetEcmaVm()),
-          engine_(reinterpret_cast<NativeEngine*>(env)) {}
+          engine_(reinterpret_cast<NativeEngine*>(env))
+    {}
 
     ~TryCatch()
     {
@@ -569,7 +603,8 @@ public:
             engine_->lastException_ = GetException();
         }
     }
+
 private:
-   NativeEngine* engine_ = nullptr;
+    NativeEngine* engine_ = nullptr;
 };
 #endif /* FOUNDATION_ACE_NAPI_NATIVE_ENGINE_NATIVE_ENGINE_H */

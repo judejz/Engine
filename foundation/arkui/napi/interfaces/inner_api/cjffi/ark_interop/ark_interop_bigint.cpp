@@ -1,28 +1,28 @@
 /*
-* Copyright (c) 2024 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
-#include "ark_interop_napi.h"
 #include "ark_interop_external.h"
 #include "ark_interop_internal.h"
-#include "ark_interop_macro.h"
 #include "ark_interop_log.h"
+#include "ark_interop_macro.h"
+#include "ark_interop_napi.h"
 
 ARKTS_Value ARKTS_CreateBigInt(ARKTS_Env env, int64_t value)
 {
     ARKTS_ASSERT_P(env, "env is null");
-    
+
     auto vm = P_CAST(env, panda::EcmaVM*);
     auto result = panda::BigIntRef::New(vm, value);
     return BIT_CAST(result, ARKTS_Value);
@@ -35,7 +35,7 @@ static bool ReverseBytes(uint8_t dst[], size_t size)
         return false;
     }
     auto half = size >> 1;
-    for (size_t i = 0;i < half; ++i) {
+    for (size_t i = 0; i < half; ++i) {
         auto temp = dst[i];
         dst[i] = dst[size - i - 1];
         dst[size - i - 1] = temp;
@@ -51,25 +51,25 @@ ARKTS_Value ARKTS_CreateBigIntWithBytes(ARKTS_Env env, bool isNegative, int64_t 
     ARKTS_ASSERT_P(env, "env is null");
     ARKTS_ASSERT_P(size != 0 && size <= int64_t(0xFFFF'FFFF) * WORD_BYTES, "size is invalid");
     ARKTS_ASSERT_P(bytes, "bytes is null");
-    
+
     auto vm = P_CAST(env, panda::EcmaVM*);
-    
+
     auto firstBytes = size % WORD_BYTES;
     auto wholeU64Cnt = size / WORD_BYTES;
     auto totalCnt = firstBytes ? wholeU64Cnt + 1 : wholeU64Cnt;
-    
+
     std::vector<uint64_t> u64v;
     u64v.resize(totalCnt);
-    
+
     int64_t wordStart = 0;
     int64_t wordEnd = firstBytes;
-    for (int64_t index = totalCnt - 1;index >= 0; --index) {
+    for (int64_t index = totalCnt - 1; index >= 0; --index) {
         uint64_t value = 0;
-        for (auto i = wordStart;i < wordEnd; ++i) {
+        for (auto i = wordStart; i < wordEnd; ++i) {
             value = (value << BYTE_BITS) | bytes[i];
         }
         u64v[index] = value;
-        
+
         wordStart = wordEnd;
         wordEnd += WORD_BYTES;
     }

@@ -23,8 +23,7 @@
 
 namespace OHOS::Ace::NG {
 
-void RepeatVirtualScrollModelNG::Create(
-    uint32_t totalCount,
+void RepeatVirtualScrollModelNG::Create(uint32_t totalCount,
     const std::map<std::string, std::pair<bool, uint32_t>>& templateCachedCountMap,
     const std::function<void(uint32_t forIndex)>& onCreateNode,
     const std::function<void(const std::string& fromKey, uint32_t forIndex)>& onUpdateNode,
@@ -35,15 +34,8 @@ void RepeatVirtualScrollModelNG::Create(
     ACE_SCOPED_TRACE("RepeatVirtualScrollModelNG::Create");
     auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
-    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(
-        nodeId,
-        totalCount,
-        templateCachedCountMap,
-        onCreateNode,
-        onUpdateNode,
-        onGetKeys4Range,
-        onGetTypes4Range,
-        onSetActiveRange);
+    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(nodeId, totalCount, templateCachedCountMap,
+        onCreateNode, onUpdateNode, onGetKeys4Range, onGetTypes4Range, onSetActiveRange);
     stack->Push(repeatNode);
     stack->PopContainer();
 }
@@ -65,6 +57,5 @@ void RepeatVirtualScrollModelNG::OnMove(std::function<void(int32_t, int32_t)>&& 
     CHECK_NULL_VOID(node);
     node->SetOnMove(std::move(onMove));
 }
-
 
 } // namespace OHOS::Ace::NG

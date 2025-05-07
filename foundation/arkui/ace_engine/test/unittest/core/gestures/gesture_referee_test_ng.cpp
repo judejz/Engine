@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "test/unittest/core/gestures/gestures_common_test_ng.h"
 #include "test/mock/core/common/mock_container.h"
+#include "test/unittest/core/gestures/gestures_common_test_ng.h"
 
 using namespace testing;
 using namespace testing::ext;

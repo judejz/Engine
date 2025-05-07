@@ -15,9 +15,10 @@
 
 #include "rs_frame_rate_policy.h"
 
+#include "rs_trace.h"
+
 #include "modifier/rs_modifier_type.h"
 #include "platform/common/rs_log.h"
-#include "rs_trace.h"
 #include "transaction/rs_interfaces.h"
 #include "ui/rs_ui_director.h"
 
@@ -33,14 +34,13 @@ RSFrameRatePolicy* RSFrameRatePolicy::GetInstance()
     return &instance;
 }
 
-RSFrameRatePolicy::~RSFrameRatePolicy()
-{
-}
+RSFrameRatePolicy::~RSFrameRatePolicy() {}
 
 void RSFrameRatePolicy::RegisterHgmConfigChangeCallback()
 {
-    auto callback =
-        [this](std::shared_ptr<RSHgmConfigData> data) { this->RSFrameRatePolicy::HgmConfigChangeCallback(data); };
+    auto callback = [this](std::shared_ptr<RSHgmConfigData> data) {
+        this->RSFrameRatePolicy::HgmConfigChangeCallback(data);
+    };
     if (RSInterfaces::GetInstance().RegisterHgmConfigChangeCallback(callback) != NO_ERROR) {
         ROSEN_LOGE("RegisterHgmConfigChangeCallback failed");
     }
@@ -66,9 +66,9 @@ void RSFrameRatePolicy::HgmConfigChangeCallback(std::shared_ptr<RSHgmConfigData>
             if (item.animType.empty() || item.animName.empty()) {
                 return;
             }
-            animAttributes_[item.animType][item.animName] = {item.minSpeed, item.maxSpeed, item.preferredFps};
-            ROSEN_LOGD("RSFrameRatePolicy: config item type = %{public}s, name = %{public}s, "\
-                "minSpeed = %{public}d, maxSpeed = %{public}d, preferredFps = %{public}d",
+            animAttributes_[item.animType][item.animName] = { item.minSpeed, item.maxSpeed, item.preferredFps };
+            ROSEN_LOGD("RSFrameRatePolicy: config item type = %{public}s, name = %{public}s, "
+                       "minSpeed = %{public}d, maxSpeed = %{public}d, preferredFps = %{public}d",
                 item.animType.c_str(), item.animName.c_str(), static_cast<int>(item.minSpeed),
                 static_cast<int>(item.maxSpeed), static_cast<int>(item.preferredFps));
         }
@@ -97,12 +97,11 @@ int32_t RSFrameRatePolicy::GetPreferredFps(const std::string& scene, float speed
     float speedMM = speed / ppi_ * INCH_2_MM;
     const auto& attributes = animAttributes_[scene];
     auto iter = std::find_if(attributes.begin(), attributes.end(), [&speedMM](const auto& pair) {
-        return speedMM >= pair.second.minSpeed && (speedMM < pair.second.maxSpeed ||
-            pair.second.maxSpeed == -1);
+        return speedMM >= pair.second.minSpeed && (speedMM < pair.second.maxSpeed || pair.second.maxSpeed == -1);
     });
     if (iter != attributes.end()) {
-        RS_TRACE_NAME_FMT("GetPreferredFps: scene: %s, speed: %f, rate: %d",
-            scene.c_str(), speedMM, iter->second.preferredFps);
+        RS_TRACE_NAME_FMT(
+            "GetPreferredFps: scene: %s, speed: %f, rate: %d", scene.c_str(), speedMM, iter->second.preferredFps);
         return iter->second.preferredFps;
     }
     return 0;

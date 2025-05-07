@@ -21,7 +21,7 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgPattern::Update(const RefPtr<Component> &component)
+void RenderSvgPattern::Update(const RefPtr<Component>& component)
 {
     const RefPtr<SvgPatternComponent> patternComponent = AceType::DynamicCast<SvgPatternComponent>(component);
     if (!patternComponent) {
@@ -61,7 +61,7 @@ double RenderSvgPattern::ParseUnitsAttr(const Dimension& attr, double value) con
     return attr.Value();
 }
 
-void RenderSvgPattern::PrepareAnimations(const RefPtr<Component> &component)
+void RenderSvgPattern::PrepareAnimations(const RefPtr<Component>& component)
 {
     const RefPtr<SvgPatternComponent> patternComponent = AceType::DynamicCast<SvgPatternComponent>(component);
     if (!patternComponent) {
@@ -79,7 +79,7 @@ bool RenderSvgPattern::PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate
         return false;
     }
     std::function<void(double)> callback = [weak = AceType::WeakClaim(this),
-        attributeName = svgAnimate->GetAttributeName()](double value) {
+                                               attributeName = svgAnimate->GetAttributeName()](double value) {
         auto mask = weak.Upgrade();
         if (!mask) {
             LOGE("svg mask is null");

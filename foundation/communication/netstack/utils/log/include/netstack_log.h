@@ -29,11 +29,12 @@
 
 #include "hilog/log.h"
 
-#define NETSTACK_HILOG_PRINT(Level, fmt, ...) \
-    (void)HILOG_##Level(LOG_CORE, "[%{public}s:%{public}d] " fmt, MAKE_FILE_NAME, __LINE__, ##__VA_ARGS__)
+#define NETSTACK_HILOG_PRINT(Level, fmt, ...)                                  \
+  (void)HILOG_##Level(LOG_CORE, "[%{public}s:%{public}d] " fmt,                \
+                      MAKE_FILE_NAME, __LINE__, ##__VA_ARGS__)
 
-#define NETSTACK_CORE_HILOG_PRINT(Level, fmt, ...) \
-    (void)HILOG_##Level(LOG_CORE, fmt, ##__VA_ARGS__)
+#define NETSTACK_CORE_HILOG_PRINT(Level, fmt, ...)                             \
+  (void)HILOG_##Level(LOG_CORE, fmt, ##__VA_ARGS__)
 
 #else
 
@@ -43,38 +44,41 @@
 
 static constexpr uint32_t NETSTACK_MAX_BUFFER_SIZE = 4096;
 
-static void NetStackStripFormatString(const std::string &prefix, std::string &str)
-{
-    for (auto pos = str.find(prefix, 0); pos != std::string::npos; pos = str.find(prefix, pos)) {
-        str.erase(pos, prefix.size());
-    }
+static void NetStackStripFormatString(const std::string &prefix,
+                                      std::string &str) {
+  for (auto pos = str.find(prefix, 0); pos != std::string::npos;
+       pos = str.find(prefix, pos)) {
+    str.erase(pos, prefix.size());
+  }
 }
 
-static void NetStackPrintLog(const char *fmt, ...)
-{
-    std::string newFmt(fmt);
-    NetStackStripFormatString("{public}", newFmt);
-    NetStackStripFormatString("{private}", newFmt);
+static void NetStackPrintLog(const char *fmt, ...) {
+  std::string newFmt(fmt);
+  NetStackStripFormatString("{public}", newFmt);
+  NetStackStripFormatString("{private}", newFmt);
 
-    va_list args;
-    va_start(args, fmt);
+  va_list args;
+  va_start(args, fmt);
 
-    char buf[NETSTACK_MAX_BUFFER_SIZE] = {0};
-    int ret = vsnprintf_s(buf, sizeof(buf), sizeof(buf) - 1, newFmt.c_str(), args);
-    if (ret < 0) {
-        va_end(args);
-        return;
-    }
+  char buf[NETSTACK_MAX_BUFFER_SIZE] = {0};
+  int ret =
+      vsnprintf_s(buf, sizeof(buf), sizeof(buf) - 1, newFmt.c_str(), args);
+  if (ret < 0) {
     va_end(args);
+    return;
+  }
+  va_end(args);
 
-    printf("%s\r\n", buf);
-    fflush(stdout);
+  printf("%s\r\n", buf);
+  fflush(stdout);
 }
 
-#define NETSTACK_HILOG_PRINT(Level, fmt, ...) \
-    NetStackPrintLog("NETSTACK %s [%s:%d] " fmt, #Level, MAKE_FILE_NAME, __LINE__, ##__VA_ARGS__)
+#define NETSTACK_HILOG_PRINT(Level, fmt, ...)                                  \
+  NetStackPrintLog("NETSTACK %s [%s:%d] " fmt, #Level, MAKE_FILE_NAME,         \
+                   __LINE__, ##__VA_ARGS__)
 
-#define NETSTACK_CORE_HILOG_PRINT(Level, fmt, ...) NetStackPrintLog("NETSTACK %s " fmt, #Level, ##__VA_ARGS__)
+#define NETSTACK_CORE_HILOG_PRINT(Level, fmt, ...)                             \
+  NetStackPrintLog("NETSTACK %s " fmt, #Level, ##__VA_ARGS__)
 
 #endif /* !defined(_WIN32) && !defined(__APPLE__) */
 
@@ -84,6 +88,7 @@ static void NetStackPrintLog(const char *fmt, ...)
 
 #define NETSTACK_LOGD(fmt, ...) NETSTACK_HILOG_PRINT(DEBUG, fmt, ##__VA_ARGS__)
 
-#define NETSTACK_CORE_LOGI(fmt, ...) NETSTACK_CORE_HILOG_PRINT(INFO, fmt, ##__VA_ARGS__)
+#define NETSTACK_CORE_LOGI(fmt, ...)                                           \
+  NETSTACK_CORE_HILOG_PRINT(INFO, fmt, ##__VA_ARGS__)
 
 #endif /* COMMUNICATIONNETSTACK_NETSTACK_LOG */

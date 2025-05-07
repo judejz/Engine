@@ -25,8 +25,8 @@ namespace OHOS::Ace {
 class MockTaskExecutor : public TaskExecutor {
 public:
     MockTaskExecutor() = default;
-    MockTaskExecutor(bool delayRun): delayRun_(delayRun) {}
-    
+    MockTaskExecutor(bool delayRun) : delayRun_(delayRun) {}
+
     bool OnPostTask(Task&& task, TaskType type, uint32_t delayTime, const std::string& name,
         PriorityType priorityType = PriorityType::LOW) const override
     {
@@ -43,7 +43,7 @@ public:
         return true;
     }
 
-    Task WrapTaskWithTraceId(Task&&  /*task*/, int32_t  /*id*/) const override
+    Task WrapTaskWithTraceId(Task&& /*task*/, int32_t /*id*/) const override
     {
         return nullptr;
     }
@@ -52,7 +52,7 @@ public:
 
     void RemoveTaskObserver() override {}
 
-    void RemoveTask(TaskType type, const std::string &name) override {}
+    void RemoveTask(TaskType type, const std::string& name) override {}
 
     bool OnPostTaskWithoutTraceId(Task&& task, TaskType type, uint32_t delayTime, const std::string& name,
         PriorityType priorityType = PriorityType::LOW) const override

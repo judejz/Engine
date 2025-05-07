@@ -14,10 +14,11 @@
  */
 
 #include "gtest/gtest.h"
+#include "recording/draw_cmd_list.h"
+
 #include "drawable/rs_canvas_drawing_render_node_drawable.h"
 #include "pipeline/rs_canvas_drawing_render_node.h"
 #include "pipeline/rs_context.h"
-#include "recording/draw_cmd_list.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -554,4 +555,4 @@ HWTEST_F(RSCanvasDrawingRenderNodeDrawableTest, GetCurrentContextAndImageTest, T
     ASSERT_TRUE(res);
 }
 #endif
-}
+} // namespace OHOS::Rosen

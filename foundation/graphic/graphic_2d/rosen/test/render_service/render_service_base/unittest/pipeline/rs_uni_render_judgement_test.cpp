@@ -14,8 +14,10 @@
  */
 
 #include <fstream>
+
 #include "gtest/gtest.h"
 #include "limit_number.h"
+
 #include "pipeline/rs_uni_render_judgement.h"
 
 using namespace testing;

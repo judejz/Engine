@@ -14,12 +14,12 @@
  */
 #ifndef GRAPHICS_EFFECT_GE_WATER_RIPPLE_FILTER_H
 #define GRAPHICS_EFFECT_GE_WATER_RIPPLE_FILTER_H
- 
+
 #include <memory>
- 
+
 #include "ge_shader_filter.h"
 #include "ge_visual_effect.h"
- 
+
 #include "draw/canvas.h"
 #include "effect/color_filter.h"
 #include "effect/runtime_effect.h"
@@ -27,17 +27,17 @@
 #include "image/image.h"
 #include "utils/matrix.h"
 #include "utils/rect.h"
- 
+
 namespace OHOS {
 namespace Rosen {
 class GEWaterRippleFilter : public GEShaderFilter {
 public:
     GEWaterRippleFilter(const Drawing::GEWaterRippleFilterParams& params);
     ~GEWaterRippleFilter() override = default;
- 
+
     std::shared_ptr<Drawing::Image> ProcessImage(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image> image,
         const Drawing::Rect& src, const Drawing::Rect& dst) override;
- 
+
 private:
     std::shared_ptr<Drawing::RuntimeEffect> GetWaterRippleEffectSM(const int rippleMode);
     std::shared_ptr<Drawing::RuntimeEffect> GetWaterRippleEffectSS();
@@ -108,7 +108,7 @@ private:
             return half4(color, 1.0);
         }
     )";
-    
+
     inline static const std::string shaderStringSSmutual = R"(
         uniform shader image;
         uniform vec2 iResolution;
@@ -297,8 +297,8 @@ private:
         }
     )";
 };
- 
+
 } // namespace Rosen
 } // namespace OHOS
- 
+
 #endif // GRAPHICS_EFFECT_GE_WATER_RIPPLE_FILTER_H

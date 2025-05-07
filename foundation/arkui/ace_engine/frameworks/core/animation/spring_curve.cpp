@@ -14,6 +14,7 @@
  */
 
 #include "core/animation/spring_curve.h"
+
 #include "core/common/container.h"
 
 namespace OHOS::Ace {
@@ -104,8 +105,7 @@ float SpringCurve::MoveInternal(float time)
         currentPosition_ = endPosition_ + solution_->Position(time * estimateDuration_);
     }
     currentVelocity_ = solution_->Velocity(time * estimateDuration_);
-    if (NearEqual(currentPosition_, endPosition_, valueThreshold_) &&
-        NearZero(currentVelocity_, velocityThreshold_)) {
+    if (NearEqual(currentPosition_, endPosition_, valueThreshold_) && NearZero(currentVelocity_, velocityThreshold_)) {
         currentPosition_ = endPosition_;
         currentVelocity_ = 0.0f;
     }
@@ -116,8 +116,8 @@ const std::string SpringCurve::ToString()
 {
     std::string curveString("spring");
     std::string comma(",");
-    curveString.append(std::string("(") + std::to_string(velocity_) + comma + std::to_string(mass_)
-        + comma + std::to_string(stiffness_) + comma + std::to_string(damping_) + std::string(")"));
+    curveString.append(std::string("(") + std::to_string(velocity_) + comma + std::to_string(mass_) + comma +
+                       std::to_string(stiffness_) + comma + std::to_string(damping_) + std::string(")"));
     return curveString;
 }
 

@@ -71,5 +71,5 @@ protected:
 private:
     Color unTrustBackgroundColor_ = Color::BLUE;
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FORM_FORM_THEME_H

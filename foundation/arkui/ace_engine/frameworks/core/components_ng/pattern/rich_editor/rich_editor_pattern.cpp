@@ -378,8 +378,8 @@ void RichEditorPattern::DeleteValueInStyledString(int32_t start, int32_t length,
     start = range.startIndex;
     length = range.endIndex - range.startIndex;
     bool isPreventChange = isIME && !BeforeStyledStringChange(start, length, "");
-    TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "start=%{public}d, length=%{public}d, isPreventChange=%{public}d",
-        start, length, isPreventChange);
+    TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "start=%{public}d, length=%{public}d, isPreventChange=%{public}d", start, length,
+        isPreventChange);
     CHECK_NULL_VOID(!isPreventChange);
     if (textSelector_.IsValid()) {
         CloseSelectOverlay();
@@ -415,7 +415,7 @@ bool RichEditorPattern::BeforeStyledStringChange(int32_t start, int32_t length, 
     auto changeStart = std::clamp(start, 0, GetTextContentLength());
     if (stringLength != 0) {
         auto lastStyles = styledString_->GetSpans(changeStart - 1, 1);
-        for (auto && style : lastStyles) {
+        for (auto&& style : lastStyles) {
             if (!style) {
                 continue;
             }
@@ -690,26 +690,25 @@ void RichEditorPattern::DisableDrag(RefPtr<ImageSpanNode> imageNode)
     CHECK_NULL_VOID(gesture);
     gesture->SetDragEvent(nullptr, { PanDirection::DOWN }, 0, Dimension(0));
 }
- 
+
 void RichEditorPattern::SetGestureOptions(UserGestureOptions userGestureOptions, RefPtr<SpanItem> spanItem)
 {
     if (userGestureOptions.onClick) {
         spanItem->SetOnClickEvent(std::move(userGestureOptions.onClick));
     }
- 
+
     if (userGestureOptions.onLongPress) {
         spanItem->SetLongPressEvent(std::move(userGestureOptions.onLongPress));
     }
 }
 
-int32_t RichEditorPattern::AddImageSpan(const ImageSpanOptions& options, bool isPaste, int32_t index,
-    bool updateCaret)
+int32_t RichEditorPattern::AddImageSpan(const ImageSpanOptions& options, bool isPaste, int32_t index, bool updateCaret)
 {
     auto host = GetHost();
     CHECK_NULL_RETURN(host, -1);
     TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "options=%{public}s", options.ToString().c_str());
-    TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "isPaste=%{public}d, index=%{public}d, updateCaret=%{public}d",
-        isPaste, index, updateCaret);
+    TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "isPaste=%{public}d, index=%{public}d, updateCaret=%{public}d", isPaste, index,
+        updateCaret);
     auto imageNode = ImageSpanNode::GetOrCreateSpanNode(V2::IMAGE_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
     auto pattern = imageNode->GetPattern<ImagePattern>();
@@ -792,7 +791,6 @@ void RichEditorPattern::OnAttachToFrameNode()
     frameId_ = frameNode->GetId();
     StylusDetectorMgr::GetInstance()->AddTextFieldFrameNode(frameNode);
 }
-
 
 int32_t RichEditorPattern::AddPlaceholderSpan(const RefPtr<UINode>& customNode, const SpanOptionBase& options)
 {
@@ -963,8 +961,8 @@ int32_t RichEditorPattern::AddSymbolSpan(const SymbolSpanOptions& options, bool 
     record.beforeCaretPosition = options.offset.value_or(static_cast<int32_t>(GetTextContentLength()));
     record.addText = " ";
     ClearRedoOperationRecords();
-    record.afterCaretPosition = record.beforeCaretPosition +
-	    static_cast<int32_t>(std::to_string(options.symbolId).length());
+    record.afterCaretPosition =
+        record.beforeCaretPosition + static_cast<int32_t>(std::to_string(options.symbolId).length());
     AddOperationRecord(record);
     auto ret = AddSymbolSpanOperation(options, isPaste, index);
     AfterAddSymbol(changeValue);
@@ -1530,8 +1528,8 @@ void RichEditorPattern::SetCaretPositionWithAffinity(PositionWithAffinity positi
     auto currentPosition = static_cast<int32_t>(positionWithAffinity.position_);
     SetCaretPosition(currentPosition);
     caretAffinityPolicy_ = (positionWithAffinity.affinity_ == TextAffinity::UPSTREAM)
-                                ? CaretAffinityPolicy::UPSTREAM_FIRST
-                                : CaretAffinityPolicy::DOWNSTREAM_FIRST;
+                               ? CaretAffinityPolicy::UPSTREAM_FIRST
+                               : CaretAffinityPolicy::DOWNSTREAM_FIRST;
 }
 
 bool RichEditorPattern::SetCaretPosition(int32_t pos, bool needNotifyImf)
@@ -1619,8 +1617,8 @@ void RichEditorPattern::SetUpdateSpanStyle(struct UpdateSpanStyle updateSpanStyl
     updateSpanStyle_ = updateSpanStyle;
 }
 
-void RichEditorPattern::SetTypingStyle(std::optional<struct UpdateSpanStyle> typingStyle,
-    std::optional<TextStyle> textStyle)
+void RichEditorPattern::SetTypingStyle(
+    std::optional<struct UpdateSpanStyle> typingStyle, std::optional<TextStyle> textStyle)
 {
     typingStyle_ = typingStyle;
     typingTextStyle_ = textStyle;
@@ -1813,8 +1811,8 @@ void RichEditorPattern::UpdateSpanStyle(
     int32_t start, int32_t end, const TextStyle& textStyle, const ImageSpanAttribute& imageStyle)
 {
     TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "range=[%{public}d,%{public}d]", start, end);
-    TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "textStyle=%{public}s, imageStyle=%{public}s",
-        textStyle.ToString().c_str(), imageStyle.ToString().c_str());
+    TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "textStyle=%{public}s, imageStyle=%{public}s", textStyle.ToString().c_str(),
+        imageStyle.ToString().c_str());
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     AdjustSelector(start, end);
@@ -1972,8 +1970,7 @@ std::vector<ParagraphInfo> RichEditorPattern::GetParagraphInfo(int32_t start, in
 
             res.emplace_back(ParagraphInfo {
                 .leadingMarginPixmap = lm.pixmap,
-                .leadingMarginSize = { lm.size.Width().ToString(),
-                    lm.size.Height().ToString() },
+                .leadingMarginSize = { lm.size.Width().ToString(), lm.size.Height().ToString() },
                 .textAlign = static_cast<int32_t>((*it)->GetTextAlignValue(TextAlign::START)),
                 .wordBreak = static_cast<int32_t>((*it)->GetWordBreakValue(WordBreak::BREAK_WORD)),
                 .lineBreakStrategy = static_cast<int32_t>((*it)->GetLineBreakStrategyValue(LineBreakStrategy::GREEDY)),
@@ -2204,7 +2201,7 @@ bool RichEditorPattern::HandleClickSelection(const OHOS::Ace::GestureEvent& info
         selectOverlay_->ToggleMenu();
     } else {
         CalculateHandleOffsetAndShowOverlay();
-        selectOverlay_->ProcessOverlay({.animation = true, .requestCode = REQUEST_RECREATE});
+        selectOverlay_->ProcessOverlay({ .animation = true, .requestCode = REQUEST_RECREATE });
     }
     return true;
 }
@@ -2288,8 +2285,8 @@ bool RichEditorPattern::RepeatClickCaret(const Offset& offset, int32_t lastCaret
     Offset textOffset = ConvertTouchOffsetToTextOffset(offset);
     auto position = paragraphs_.GetIndex(textOffset);
     if (position != lastCaretPosition) {
-        TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "clickCaretPosition=%{public}d but lastCaretPosition=%{public}d",
-            position, lastCaretPosition);
+        TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "clickCaretPosition=%{public}d but lastCaretPosition=%{public}d", position,
+            lastCaretPosition);
         return false;
     }
     return RepeatClickCaret(offset, lastCaretRect);
@@ -2407,8 +2404,8 @@ void RichEditorPattern::HandleOnlyImageSelected(const Offset& globalOffset, bool
     AdjustPlaceholderSelection(currentPosition, nextPosition, textOffset);
     auto textSelectInfo = GetSpansInfo(currentPosition, nextPosition, GetSpansMethod::ONSELECT);
     auto results = textSelectInfo.GetSelection().resultObjects;
-    if (results.size() == 1 && results.front().type == SelectSpanType::TYPEIMAGE && results.front().valueString != " "
-        && !isOnlyImageDrag_) {
+    if (results.size() == 1 && results.front().type == SelectSpanType::TYPEIMAGE &&
+        results.front().valueString != " " && !isOnlyImageDrag_) {
         textSelector_.Update(currentPosition, nextPosition);
         isOnlyImageDrag_ = true;
         showSelect_ = false;
@@ -2488,8 +2485,8 @@ std::pair<OffsetF, float> RichEditorPattern::CalcAndRecordLastClickCaretInfo(con
     auto position = static_cast<int32_t>(positionWithAffinity.position_);
     // get the caret offset when click
     float caretHeight = 0.0f;
-    auto lastClickOffset = paragraphs_.ComputeCursorInfoByClick(position, caretHeight,
-        OffsetF(static_cast<float>(textOffset.GetX()), static_cast<float>(textOffset.GetY())));
+    auto lastClickOffset = paragraphs_.ComputeCursorInfoByClick(
+        position, caretHeight, OffsetF(static_cast<float>(textOffset.GetX()), static_cast<float>(textOffset.GetY())));
 
     lastClickOffset += richTextRect_.GetOffset();
     if (isShowPlaceholder_) {
@@ -2498,8 +2495,8 @@ std::pair<OffsetF, float> RichEditorPattern::CalcAndRecordLastClickCaretInfo(con
     }
     SetLastClickOffset(lastClickOffset);
     caretAffinityPolicy_ = (positionWithAffinity.affinity_ == TextAffinity::UPSTREAM)
-                                ? CaretAffinityPolicy::UPSTREAM_FIRST
-                                : CaretAffinityPolicy::DOWNSTREAM_FIRST;
+                               ? CaretAffinityPolicy::UPSTREAM_FIRST
+                               : CaretAffinityPolicy::DOWNSTREAM_FIRST;
     return std::make_pair(lastClickOffset, caretHeight);
 }
 
@@ -2689,7 +2686,7 @@ void RichEditorPattern::SetIsTextDraggable(bool isTextDraggable)
 bool RichEditorPattern::JudgeContentDraggable()
 {
     if (!IsSelected() || copyOption_ == CopyOptions::None) {
-        return false ;
+        return false;
     }
     auto selectInfo = GetSpansInfo(textSelector_.GetTextStart(), textSelector_.GetTextEnd(), GetSpansMethod::ONSELECT);
     auto selResult = selectInfo.GetSelection().resultObjects;
@@ -2710,8 +2707,9 @@ std::pair<OffsetF, float> RichEditorPattern::CalculateCaretOffsetAndHeight()
     if (GetTextContentLength() <= 0) {
         constexpr float DEFAULT_CARET_HEIGHT = 18.5f;
         auto [caretOffset, preferredHeight] = CalculateEmptyValueCaretRect();
-        caretHeight = typingTextStyle_.has_value() ? preferredHeight
-            : static_cast<float>(Dimension(DEFAULT_CARET_HEIGHT, DimensionUnit::VP).ConvertToPx());
+        caretHeight = typingTextStyle_.has_value()
+                          ? preferredHeight
+                          : static_cast<float>(Dimension(DEFAULT_CARET_HEIGHT, DimensionUnit::VP).ConvertToPx());
         return { caretOffset, caretHeight };
     }
     float caretHeightDown = 0.0f;
@@ -2809,7 +2807,7 @@ void RichEditorPattern::HandleDoubleClickOrLongPress(GestureEvent& info)
     if (caretUpdateType_ == CaretUpdateType::LONG_PRESSED) {
         HandleUserLongPressEvent(info);
     }
-    bool isDoubleClick = caretUpdateType_== CaretUpdateType::DOUBLE_CLICK;
+    bool isDoubleClick = caretUpdateType_ == CaretUpdateType::DOUBLE_CLICK;
     if (isDoubleClick && info.GetSourceTool() == SourceTool::FINGER && IsSelected()) {
         showSelect_ = true;
         host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
@@ -2817,7 +2815,7 @@ void RichEditorPattern::HandleDoubleClickOrLongPress(GestureEvent& info)
     }
     bool isLongPressSelectArea = BetweenSelection(info.GetGlobalLocation()) && !isDoubleClick;
     HandleDraggableFlag(isLongPressSelectArea);
-    bool isLongPressByMouse = isMousePressed_ && caretUpdateType_== CaretUpdateType::LONG_PRESSED;
+    bool isLongPressByMouse = isMousePressed_ && caretUpdateType_ == CaretUpdateType::LONG_PRESSED;
     bool isInterceptEvent = isLongPressSelectArea || isLongPressByMouse;
     if (isInterceptEvent) {
         TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "intercept when longPressSelectArea=%{public}d longPressByMouse=%{public}d",
@@ -2975,7 +2973,7 @@ void RichEditorPattern::AdjustSelector(int32_t& start, int32_t& end, SelectorAdj
     AdjustSelector(end, HandleType::SECOND, policy);
 }
 
-void RichEditorPattern::AdjustSelector(int32_t& index, HandleType handleType,  SelectorAdjustPolicy policy)
+void RichEditorPattern::AdjustSelector(int32_t& index, HandleType handleType, SelectorAdjustPolicy policy)
 {
     bool isAdjust = AdjustSelectorForSymbol(index, handleType, policy);
     CHECK_NULL_VOID(!isAdjust);
@@ -3007,8 +3005,8 @@ EmojiRelation RichEditorPattern::GetEmojiRelation(int index)
     CHECK_NULL_RETURN(spanItem, EmojiRelation::NO_EMOJI);
     int32_t emojiStartIndex;
     int32_t emojiEndIndex;
-    return TextEmojiProcessor::GetIndexRelationToEmoji(index - spanItem->rangeStart, spanItem->content,
-        emojiStartIndex, emojiEndIndex);
+    return TextEmojiProcessor::GetIndexRelationToEmoji(
+        index - spanItem->rangeStart, spanItem->content, emojiStartIndex, emojiEndIndex);
 }
 
 bool RichEditorPattern::AdjustSelectorForEmoji(int& index, HandleType handleType, SelectorAdjustPolicy policy)
@@ -3021,8 +3019,8 @@ bool RichEditorPattern::AdjustSelectorForEmoji(int& index, HandleType handleType
     int32_t emojiStartIndex;
     int32_t emojiEndIndex;
     int32_t spanStart = spanItem->rangeStart;
-    EmojiRelation relation = TextEmojiProcessor::GetIndexRelationToEmoji(index - spanStart, spanItem->content,
-        emojiStartIndex, emojiEndIndex);
+    EmojiRelation relation = TextEmojiProcessor::GetIndexRelationToEmoji(
+        index - spanStart, spanItem->content, emojiStartIndex, emojiEndIndex);
     if (relation != EmojiRelation::IN_EMOJI && relation != EmojiRelation::MIDDLE_EMOJI) {
         // no need adjusting when index is not warpped in emojis
         return false;
@@ -3046,7 +3044,7 @@ bool RichEditorPattern::AdjustSelectorForEmoji(int& index, HandleType handleType
         }
     }
     TAG_LOGD(AceLogTag::ACE_RICH_TEXT,
-        "index=%{public}d, handleType=%{public}d, emojiRange=[%{public}d,%{public}d] isBoundaryGet=%{public}d "\
+        "index=%{public}d, handleType=%{public}d, emojiRange=[%{public}d,%{public}d] isBoundaryGet=%{public}d "
         "boundary=[%{public}d, %{public}d]",
         index, handleType, emojiStartIndex, emojiEndIndex, isBoundaryGet, start, end);
     return true;
@@ -3202,7 +3200,7 @@ void RichEditorPattern::OnDragMove(const RefPtr<OHOS::Ace::DragEvent>& event)
     textRect.SetTop(textRect.GetY() - std::min(baselineOffset_, 0.0f));
     Offset textOffset = { touchX - textRect.GetX() - GetParentGlobalOffset().GetX(),
         touchY - textRect.GetY() - GetParentGlobalOffset().GetY() - theme->GetInsertCursorOffset().ConvertToPx() };
-    auto position = isShowPlaceholder_? 0 : paragraphs_.GetIndex(textOffset);
+    auto position = isShowPlaceholder_ ? 0 : paragraphs_.GetIndex(textOffset);
     ResetSelection();
     CloseSelectOverlay();
     SetCaretPosition(position);
@@ -3263,8 +3261,8 @@ SelectionInfo RichEditorPattern::FromStyledString(const RefPtr<SpanString>& span
     if (spanString && !spanString->GetSpanItems().empty()) {
         auto spans = spanString->GetSpanItems();
         int32_t index = 0;
-        std::for_each(spans.begin(), spans.end(),
-            [&index, &resultObjects, weak = WeakClaim(this)](RefPtr<SpanItem>& item) {
+        std::for_each(
+            spans.begin(), spans.end(), [&index, &resultObjects, weak = WeakClaim(this)](RefPtr<SpanItem>& item) {
                 CHECK_NULL_VOID(item);
                 auto pattern = weak.Upgrade();
                 CHECK_NULL_VOID(pattern);
@@ -3279,7 +3277,7 @@ SelectionInfo RichEditorPattern::FromStyledString(const RefPtr<SpanString>& span
                 if (obj.isInit) {
                     resultObjects.emplace_back(obj);
                 }
-        });
+            });
         if (spans.back()) {
             end = spans.back()->interval.second;
         }
@@ -3387,7 +3385,7 @@ void RichEditorPattern::SetSubSpans(RefPtr<SpanString>& spanString, int32_t star
             auto spanStart = oldStart <= start ? 0 : oldStart - start;
             auto spanEnd = oldEnd < end ? oldEnd - start : end - start;
             auto newSpanItem = spanItem->GetSameStyleSpanItem();
-            newSpanItem->interval = {spanStart, spanEnd};
+            newSpanItem->interval = { spanStart, spanEnd };
             newSpanItem->position = spanStart;
             newSpanItem->rangeStart = spanEnd;
             newSpanItem->content = StringUtils::ToString(
@@ -3947,8 +3945,7 @@ void RichEditorPattern::UpdateCaretInfoToController()
     CHECK_NULL_VOID(miscTextConfig.has_value());
     MiscServices::CursorInfo cursorInfo = miscTextConfig.value().cursorInfo;
     MiscServices::InputMethodController::GetInstance()->OnCursorUpdate(cursorInfo);
-    MiscServices::InputMethodController::GetInstance()->OnSelectionChange(
-        StringUtils::Str8ToStr16(text), start, end);
+    MiscServices::InputMethodController::GetInstance()->OnSelectionChange(StringUtils::Str8ToStr16(text), start, end);
     TAG_LOGD(AceLogTag::ACE_RICH_TEXT,
         "CursorInfo: pos=[%{public}.2f,%{public}.2f], size=[%{public}.2f,%{public}.2f], caret=%{public}d;"
         "OnSelectionChange: textLen=%{public}zu, range=[%{public}d,%{public}d]",
@@ -4104,8 +4101,7 @@ bool RichEditorPattern::UpdatePreviewText(const std::string& previewTextValue, c
         ProcessInsertValue(previewTextValue, true, false);
         record.previewContent = record.newPreviewContent;
         record.newPreviewContent.clear();
-        record.endOffset =
-            record.startOffset + static_cast<int32_t>(StringUtils::ToWstring(previewTextValue).length());
+        record.endOffset = record.startOffset + static_cast<int32_t>(StringUtils::ToWstring(previewTextValue).length());
     } else {
         if (range.start < record.startOffset || range.end > record.endOffset || range.end < range.start) {
             TAG_LOGW(AceLogTag::ACE_RICH_TEXT, "bad PreviewRange");
@@ -4131,8 +4127,7 @@ bool RichEditorPattern::UpdatePreviewText(const std::string& previewTextValue, c
         ProcessInsertValue(previewTextValue, true, false);
         record.previewContent = record.newPreviewContent;
         record.newPreviewContent.clear();
-        record.endOffset =
-            record.startOffset + static_cast<int32_t>(StringUtils::ToWstring(newContent).length());
+        record.endOffset = record.startOffset + static_cast<int32_t>(StringUtils::ToWstring(newContent).length());
     }
     return true;
 }
@@ -4181,8 +4176,8 @@ void RichEditorPattern::NotifyExitTextPreview()
 
 std::vector<RectF> RichEditorPattern::GetPreviewTextRects()
 {
-    auto rects = paragraphs_.GetRects(previewTextRecord_.startOffset, previewTextRecord_.endOffset,
-        RectHeightPolicy::COVER_TEXT);
+    auto rects = paragraphs_.GetRects(
+        previewTextRecord_.startOffset, previewTextRecord_.endOffset, RectHeightPolicy::COVER_TEXT);
     auto offset = GetTextRect().GetOffset() - OffsetF(0.0f, std::min(baselineOffset_, 0.0f));
     for (RectF& rect : rects) {
         rect += offset;
@@ -4201,8 +4196,7 @@ PreviewTextStyle RichEditorPattern::GetPreviewTextStyle() const
         } else if (style == PREVIEW_STYLE_UNDERLINE) {
             previewTextStyle = PreviewTextStyle::UNDERLINE;
         } else {
-            TAG_LOGW(
-                AceLogTag::ACE_RICH_TEXT, "invalid previewTextStyle of RichEditorLayoutProperty");
+            TAG_LOGW(AceLogTag::ACE_RICH_TEXT, "invalid previewTextStyle of RichEditorLayoutProperty");
         }
     }
     return previewTextStyle;
@@ -4304,8 +4298,8 @@ void RichEditorPattern::InsertValueOperation(const std::string& insertValue, Ope
     }
     if (info.GetOffsetInSpan() == 0) {
         auto spanNodeBefore = DynamicCast<SpanNode>(host->GetChildAtIndex(info.GetSpanIndex() - 1));
-        bool beforeSpanCanInsert = spanNodeBefore && spanNodeBefore->GetTag() == V2::SPAN_ETS_TAG
-            && !IsLineSeparatorInLast(spanNodeBefore);
+        bool beforeSpanCanInsert =
+            spanNodeBefore && spanNodeBefore->GetTag() == V2::SPAN_ETS_TAG && !IsLineSeparatorInLast(spanNodeBefore);
         if (beforeSpanCanInsert) {
             InsertValueAfterBeforeSpan(spanNodeBefore, spanNode, info, insertValue, isIME);
             return;
@@ -4374,7 +4368,7 @@ void RichEditorPattern::InsertDiffStyleValueInSpan(
     options.style = typingTextStyle_;
     options.useThemeFontColor = typingStyle_->useThemeFontColor;
     options.useThemeDecorationColor = typingStyle_->useThemeDecorationColor;
-    auto newSpanIndex = AddTextSpanOperation(options, false, -1,  true, false);
+    auto newSpanIndex = AddTextSpanOperation(options, false, -1, true, false);
     auto newSpanNode = DynamicCast<SpanNode>(host->GetChildAtIndex(newSpanIndex));
     CopyTextSpanLineStyle(spanNode, newSpanNode, true);
     AfterInsertValue(newSpanNode, static_cast<int32_t>(StringUtils::ToWstring(insertValue).length()), true, isIME);
@@ -4396,8 +4390,10 @@ void RichEditorPattern::InsertValueToSpanNode(
     std::wstring textTemp = StringUtils::ToWstring(text);
     auto textTempSize = static_cast<int32_t>(textTemp.size());
     if (textTempSize < info.GetOffsetInSpan()) {
-        TAG_LOGW(AceLogTag::ACE_RICH_TEXT, "InsertValue error, offsetInSpan is greater than the size of spanItem, "
-            "spanItemSize = %{public}d, offsetInSpan = %{public}d", textTempSize, info.GetOffsetInSpan());
+        TAG_LOGW(AceLogTag::ACE_RICH_TEXT,
+            "InsertValue error, offsetInSpan is greater than the size of spanItem, "
+            "spanItemSize = %{public}d, offsetInSpan = %{public}d",
+            textTempSize, info.GetOffsetInSpan());
         return;
     }
     std::wstring insertValueTemp = StringUtils::ToWstring(insertValue);
@@ -4600,7 +4596,7 @@ bool RichEditorPattern::AfterIMEInsertValue(const RefPtr<SpanNode>& spanNode, in
     retInfo.SetFontFeature(spanNode->GetFontFeatureValue(ParseFontFeatureSettings("\"pnum\" 1")));
     retInfo.SetColor(spanNode->GetTextDecorationColorValue(Color::BLACK).ColorToString());
     retInfo.SetTextStyle(GetTextStyleObject(spanNode));
-    TextRange onDidIMEInputRange{ caretPosition_, caretPosition_ + insertValueLength };
+    TextRange onDidIMEInputRange { caretPosition_, caretPosition_ + insertValueLength };
     MoveCaretAfterTextChange();
     eventHub->FireOnIMEInputComplete(retInfo);
     eventHub->FireOnDidIMEInput(onDidIMEInputRange);
@@ -5263,8 +5259,9 @@ void RichEditorPattern::HandleSelect(CaretMoveIntent direction)
             float caretHeight = 0.0f;
             OffsetF caretOffset = CalcCursorOffsetByPosition(caretPosition_, caretHeight);
             auto minDet = paragraphs_.minParagraphFontSize.value() / 2.0;
-            newPos = paragraphs_.GetIndex(Offset(caretOffset.GetX() - GetTextRect().GetX(),
-                caretOffset.GetY() - GetTextRect().GetY() - minDet), true);
+            newPos = paragraphs_.GetIndex(
+                Offset(caretOffset.GetX() - GetTextRect().GetX(), caretOffset.GetY() - GetTextRect().GetY() - minDet),
+                true);
             break;
         }
         case CaretMoveIntent::Down: {
@@ -5272,7 +5269,8 @@ void RichEditorPattern::HandleSelect(CaretMoveIntent direction)
             OffsetF caretOffset = CalcCursorOffsetByPosition(caretPosition_, caretHeight);
             auto minDet = paragraphs_.minParagraphFontSize.value() / 2.0;
             newPos = paragraphs_.GetIndex(Offset(caretOffset.GetX() - GetTextRect().GetX(),
-                caretOffset.GetY() - GetTextRect().GetY() + caretHeight + minDet / 2.0), true);
+                                              caretOffset.GetY() - GetTextRect().GetY() + caretHeight + minDet / 2.0),
+                true);
             break;
         }
         default:
@@ -5574,8 +5572,8 @@ int32_t RichEditorPattern::DeleteValueSetTextSpan(
     const RefPtr<SpanItem>& spanItem, int32_t currentPosition, int32_t length, RichEditorAbstractSpanResult& spanResult)
 {
     spanResult.SetSpanType(SpanResultType::TEXT);
-    auto contentStartPosition
-        = spanItem->position - static_cast<int32_t>(StringUtils::ToWstring(spanItem->content).length());
+    auto contentStartPosition =
+        spanItem->position - static_cast<int32_t>(StringUtils::ToWstring(spanItem->content).length());
     spanResult.SetSpanRangeStart(contentStartPosition);
     int32_t eraseLength = 0;
     if (spanItem->position - currentPosition >= length) {
@@ -5654,7 +5652,8 @@ int32_t RichEditorPattern::ProcessDeleteNodes(std::list<RichEditorAbstractSpanRe
                 std::wstring textTemp = StringUtils::ToWstring(text);
                 auto textTempSize = static_cast<int32_t>(textTemp.size());
                 if (textTempSize < it.OffsetInSpan()) {
-                    TAG_LOGW(AceLogTag::ACE_RICH_TEXT, "ProcessDeleteNodes failed, "
+                    TAG_LOGW(AceLogTag::ACE_RICH_TEXT,
+                        "ProcessDeleteNodes failed, "
                         "content = %{private}s, spanItemSize = %{public}d, offsetInSpan = %{public}d",
                         text.c_str(), textTempSize, it.OffsetInSpan());
                     continue;
@@ -5696,7 +5695,8 @@ void RichEditorPattern::RemoveEmptySpan(std::set<int32_t, std::greater<int32_t>>
     }
 }
 
-RefPtr<GestureEventHub> RichEditorPattern::GetGestureEventHub() {
+RefPtr<GestureEventHub> RichEditorPattern::GetGestureEventHub()
+{
     auto host = GetHost();
     CHECK_NULL_RETURN(host, nullptr);
     return host->GetOrCreateGestureEventHub();
@@ -6021,7 +6021,7 @@ void RichEditorPattern::HandleMouseLeftButtonRelease(const MouseInfo& info)
     }
     isMousePressed_ = false;
     if (HasFocus()) {
-    HandleOnEditChanged(true);
+        HandleOnEditChanged(true);
     }
 }
 
@@ -6099,8 +6099,8 @@ void RichEditorPattern::MouseRightFocus(const MouseInfo& info)
     TextInsertValueInfo spanInfo;
     CalcInsertValueObj(spanInfo);
     auto spanNode = DynamicCast<FrameNode>(GetChildByIndex(spanInfo.GetSpanIndex() - 1));
-    auto isNeedSelected = spanNode && (spanNode->GetTag() == V2::IMAGE_ETS_TAG ||
-        spanNode->GetTag() == V2::PLACEHOLDER_SPAN_ETS_TAG);
+    auto isNeedSelected =
+        spanNode && (spanNode->GetTag() == V2::IMAGE_ETS_TAG || spanNode->GetTag() == V2::PLACEHOLDER_SPAN_ETS_TAG);
     if (isNeedSelected && BetweenSelectedPosition(info.GetGlobalLocation())) {
         selectedType_ = TextSpanType::IMAGE;
         FireOnSelect(selectStart, selectEnd);
@@ -6204,13 +6204,12 @@ void RichEditorPattern::ShowSelectOverlay(const RectF& firstHandle, const RectF&
 {
     CHECK_NULL_VOID(!IsPreviewTextInputting());
     textResponseType_ = responseType;
-    selectOverlay_->ProcessOverlay({.animation = true});
+    selectOverlay_->ProcessOverlay({ .animation = true });
 }
 
 void RichEditorPattern::OnCopyOperationExt(RefPtr<PasteDataMix>& pasteData)
 {
-    auto subSpanString =
-        ToStyledString(textSelector_.GetTextStart(), textSelector_.GetTextEnd());
+    auto subSpanString = ToStyledString(textSelector_.GetTextStart(), textSelector_.GetTextEnd());
     std::vector<uint8_t> tlvData;
     subSpanString->EncodeTlv(tlvData);
     auto text = subSpanString->GetString();
@@ -6220,8 +6219,8 @@ void RichEditorPattern::OnCopyOperationExt(RefPtr<PasteDataMix>& pasteData)
 void RichEditorPattern::HandleOnCopyStyledString()
 {
     RefPtr<PasteDataMix> pasteData = clipboard_->CreatePasteDataMix();
-    auto subSpanString = styledString_->GetSubSpanString(textSelector_.GetTextStart(),
-        textSelector_.GetTextEnd() - textSelector_.GetTextStart());
+    auto subSpanString = styledString_->GetSubSpanString(
+        textSelector_.GetTextStart(), textSelector_.GetTextEnd() - textSelector_.GetTextStart());
     std::vector<uint8_t> tlvData;
     subSpanString->EncodeTlv(tlvData);
     clipboard_->AddSpanStringRecord(pasteData, tlvData);
@@ -6372,8 +6371,8 @@ void RichEditorPattern::SetCaretSpanIndex(int32_t index)
 
 void RichEditorPattern::HandleOnCut()
 {
-    TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "copyOption=%{public}d, textSelector_.IsValid()=%{public}d",
-        copyOption_, textSelector_.IsValid());
+    TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "copyOption=%{public}d, textSelector_.IsValid()=%{public}d", copyOption_,
+        textSelector_.IsValid());
     if (copyOption_ == CopyOptions::None) {
         return;
     }
@@ -6448,8 +6447,8 @@ std::function<void(Offset)> RichEditorPattern::GetThumbnailCallback()
         auto textDragPattern = pattern->dragNode_->GetPattern<TextDragPattern>();
         auto option = host->GetDragPreviewOption();
         option.options.shadowPath = textDragPattern->GetBackgroundPath()->ConvertToSVGString();
-        option.options.shadow = Shadow(RICH_DEFAULT_ELEVATION, {0.0, 0.0}, Color(RICH_DEFAULT_SHADOW_COLOR),
-            ShadowStyle::OuterFloatingSM);
+        option.options.shadow = Shadow(
+            RICH_DEFAULT_ELEVATION, { 0.0, 0.0 }, Color(RICH_DEFAULT_SHADOW_COLOR), ShadowStyle::OuterFloatingSM);
         host->SetDragPreviewOptions(option);
         FrameNode::ProcessOffscreenNode(pattern->dragNode_);
         auto gestureHub = host->GetOrCreateGestureEventHub();
@@ -6494,7 +6493,7 @@ void RichEditorPattern::ShowHandles()
     if (!selectOverlay_->IsBothHandlesShow() && !selectOverlay_->SelectOverlayIsCreating()) {
         showSelect_ = true;
         host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
-        selectOverlay_->ProcessOverlay({.animation = false});
+        selectOverlay_->ProcessOverlay({ .animation = false });
     }
 }
 
@@ -6565,8 +6564,8 @@ void RichEditorPattern::CalculateHandleOffsetAndShowOverlay(bool isUsingMouse)
     textSelector_.selectionBaseOffset = firstHandleOffset;
     secondHandleOffset.SetX(secondHandleOffset.GetX() - secondHandlePaintSize.Width() / 2.0f);
     textSelector_.selectionDestinationOffset = secondHandleOffset;
-    textSelector_.firstHandle = RectF{ firstHandleOffset, firstHandlePaintSize };
-    textSelector_.secondHandle = RectF{ secondHandleOffset, secondHandlePaintSize };
+    textSelector_.firstHandle = RectF { firstHandleOffset, firstHandlePaintSize };
+    textSelector_.secondHandle = RectF { secondHandleOffset, secondHandlePaintSize };
 }
 
 void RichEditorPattern::CalculateDefaultHandleHeight(float& height)
@@ -6684,9 +6683,9 @@ void RichEditorPattern::DumpInfo()
     CHECK_NULL_VOID(richEditorTheme);
     dumpLog.AddDesc(std::string("caret offset: ").append(GetCaretRect().GetOffset().ToString()));
     dumpLog.AddDesc(std::string("caret height: ")
-            .append(std::to_string(NearZero(GetCaretRect().Height())
-                                       ? richEditorTheme->GetDefaultCaretHeight().ConvertToPx()
-                                       : GetCaretRect().Height())));
+                        .append(std::to_string(NearZero(GetCaretRect().Height())
+                                                   ? richEditorTheme->GetDefaultCaretHeight().ConvertToPx()
+                                                   : GetCaretRect().Height())));
     dumpLog.AddDesc(std::string("text rect: ").append(richTextRect_.ToString()));
     dumpLog.AddDesc(std::string("content rect: ").append(contentRect_.ToString()));
     auto richEditorPaintOffset = host->GetPaintRectOffset();
@@ -6721,9 +6720,8 @@ void RichEditorPattern::UpdateTextFieldManager(const Offset& offset, float heigh
     CHECK_NULL_VOID(textFieldManager);
     auto [caretOffset, caretHeight] = CalculateCaretOffsetAndHeight();
     textFieldManager->SetClickPosition({ offset.GetX() + caretOffset.GetX(), offset.GetY() + caretOffset.GetY() });
-    textFieldManager->SetHeight(NearZero(caretHeight)
-                                    ? richEditorTheme->GetDefaultCaretHeight().ConvertToPx()
-                                    : caretHeight);
+    textFieldManager->SetHeight(
+        NearZero(caretHeight) ? richEditorTheme->GetDefaultCaretHeight().ConvertToPx() : caretHeight);
     textFieldManager->SetOnFocusTextField(WeakClaim(this));
 
     if (!isTextChange_) {
@@ -6818,8 +6816,8 @@ std::pair<int32_t, SelectType> RichEditorPattern::JudgeSelectType(const Offset& 
         TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "touchLineEnd select nothing currentAffinity=%{public}d", currentAffinity);
         return std::make_pair(currentPosition, selectType);
     }
-    TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "currentPosition=%{public}d, currentAffinity=%{public}d",
-        currentPosition, currentAffinity);
+    TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "currentPosition=%{public}d, currentAffinity=%{public}d", currentPosition,
+        currentAffinity);
     selectType = (currentAffinity == TextAffinity::UPSTREAM) ? SelectType::SELECT_BACKWARD : SelectType::SELECT_FORWARD;
     return std::make_pair(currentPosition, selectType);
 }
@@ -6860,7 +6858,7 @@ void RichEditorPattern::HandleSelectOverlayWithOptions(const SelectionOptions& o
             selectionMenuOffsetByMouse_ = selectionMenuOffsetClick_;
         }
         if (SelectOverlayIsOn()) {
-            selectOverlay_->ProcessOverlay({.animation = true, .requestCode = REQUEST_RECREATE});
+            selectOverlay_->ProcessOverlay({ .animation = true, .requestCode = REQUEST_RECREATE });
         } else {
             ShowSelectOverlay(textSelector_.firstHandle, textSelector_.secondHandle, IsSelectAll());
         }
@@ -6908,8 +6906,8 @@ void RichEditorPattern::UpdateSelectionInfo(int32_t start, int32_t end)
     UpdateSelectionType(GetSpansInfo(start, end, GetSpansMethod::ONSELECT));
     auto selectOverlayInfo = selectOverlay_->GetSelectOverlayInfo();
     textResponseType_ = selectOverlayInfo
-                        ? static_cast<TextResponseType>(selectOverlayInfo->menuInfo.responseType.value_or(0))
-                        : TextResponseType::LONG_PRESS;
+                            ? static_cast<TextResponseType>(selectOverlayInfo->menuInfo.responseType.value_or(0))
+                            : TextResponseType::LONG_PRESS;
     if (IsShowHandle() && !selectOverlay_->IsUsingMouse()) {
         ResetIsMousePressed();
         sourceType_ = SourceType::TOUCH;
@@ -6918,8 +6916,8 @@ void RichEditorPattern::UpdateSelectionInfo(int32_t start, int32_t end)
     }
 }
 
-void RichEditorPattern::SetSelection(int32_t start, int32_t end, const std::optional<SelectionOptions>& options,
-    bool isForward)
+void RichEditorPattern::SetSelection(
+    int32_t start, int32_t end, const std::optional<SelectionOptions>& options, bool isForward)
 {
     bool hasFocus = HasFocus();
     TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "range=[%{public}d,%{public}d], hasFocus=%{public}d, isForward=%{public}d",
@@ -6963,7 +6961,8 @@ void RichEditorPattern::ProcessOverlayOnSetSelection(const std::optional<Selecti
         CloseSelectOverlay();
     } else if (!options.has_value() || options.value().menuPolicy == MenuPolicy::DEFAULT) {
         selectOverlay_->ProcessOverlay({ .menuIsShow = selectOverlay_->IsCurrentMenuVisibile(),
-            .animation = true, .requestCode = REQUEST_RECREATE });
+            .animation = true,
+            .requestCode = REQUEST_RECREATE });
     } else if (options.value().menuPolicy == MenuPolicy::HIDE) {
         if (selectOverlay_->IsUsingMouse()) {
             CloseSelectOverlay();
@@ -7048,8 +7047,8 @@ size_t RichEditorPattern::GetLineCount() const
 TextLineMetrics RichEditorPattern::GetLineMetrics(int32_t lineNumber)
 {
     if (lineNumber < 0 || static_cast<uint32_t>(lineNumber) > GetLineCount() - 1) {
-        TAG_LOGE(AceLogTag::ACE_RICH_TEXT,
-                "GetLineMetrics failed, lineNumber not between 0 and max lines:%{public}d", lineNumber);
+        TAG_LOGE(AceLogTag::ACE_RICH_TEXT, "GetLineMetrics failed, lineNumber not between 0 and max lines:%{public}d",
+            lineNumber);
         return TextLineMetrics();
     }
     auto lineMetrics = paragraphs_.GetLineMetrics(lineNumber);
@@ -7072,8 +7071,7 @@ void RichEditorPattern::UpdateSelectMenuInfo(SelectMenuInfo& menuInfo)
     bool isSupportCameraInput = false;
 #if defined(ENABLE_STANDARD_INPUT)
     auto inputMethod = MiscServices::InputMethodController::GetInstance();
-    isSupportCameraInput =
-        inputMethod && inputMethod->IsInputTypeSupported(MiscServices::InputType::CAMERA_INPUT);
+    isSupportCameraInput = inputMethod && inputMethod->IsInputTypeSupported(MiscServices::InputType::CAMERA_INPUT);
 #endif
     menuInfo.showCameraInput = !IsSelected() && isSupportCameraInput && !customKeyboardBuilder_;
 }
@@ -7326,7 +7324,7 @@ void RichEditorPattern::MoveCaretToContentRect(const OffsetF& caretOffset, float
         }
     } else if (GreatNotEqual(caretOffset.GetY() + caretHeight, contentRect.Bottom() - keyboardOffset)) {
         auto distance = contentRect.Bottom() - keyboardOffset - caretOffset.GetY() - caretHeight -
-            CARET_BOTTOM_DISTANCE.ConvertToPx();
+                        CARET_BOTTOM_DISTANCE.ConvertToPx();
         OnScrollCallback(distance, SCROLL_FROM_NONE);
     }
 }
@@ -7347,8 +7345,8 @@ bool RichEditorPattern::IsCaretInContentArea()
     auto caretOffset = CalcCursorOffsetByPosition(caretPosition_, caretHeight);
     auto keyboardOffset = GetCrossOverHeight();
     auto contentRect = GetTextContentRect();
-    return GreatNotEqual(caretOffset.GetY() + caretHeight, contentRect.GetY())
-        && LessNotEqual(caretOffset.GetY(), contentRect.Bottom() - keyboardOffset);
+    return GreatNotEqual(caretOffset.GetY() + caretHeight, contentRect.GetY()) &&
+           LessNotEqual(caretOffset.GetY(), contentRect.Bottom() - keyboardOffset);
 }
 
 void RichEditorPattern::UpdateScrollBarOffset()
@@ -7467,8 +7465,8 @@ void RichEditorPattern::AutoScrollByEdgeDetection(AutoScrollParam param, OffsetF
     prevAutoScrollOffset_ = offset;
     auto contentRect = GetTextContentRect();
     auto isDragging = param.autoScrollEvent == AutoScrollEvent::DRAG;
-    float edgeThreshold = isDragging ? AUTO_SCROLL_DRAG_EDGE_DISTANCE.ConvertToPx()
-                                     : AUTO_SCROLL_EDGE_DISTANCE.ConvertToPx();
+    float edgeThreshold =
+        isDragging ? AUTO_SCROLL_DRAG_EDGE_DISTANCE.ConvertToPx() : AUTO_SCROLL_EDGE_DISTANCE.ConvertToPx();
     auto maxHeight = isDragging ? frameRect_.Height() : contentRect.Height();
     if (GreatNotEqual(edgeThreshold * 2, maxHeight)) {
         TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "AutoScrollByEdgeDetection: hot area height is great than max height.");
@@ -7496,8 +7494,8 @@ void RichEditorPattern::AutoScrollByEdgeDetection(AutoScrollParam param, OffsetF
                                   : bottomThreshold - offset.GetY();
         ScheduleAutoScroll(param);
     } else if (LessNotEqual(offset.GetY(), topEdgeThreshold)) {
-        param.offset = isDragging ? CalcDragSpeed(topEdgeThreshold, 0, offset.GetY())
-                                  : topEdgeThreshold - offset.GetY();
+        param.offset =
+            isDragging ? CalcDragSpeed(topEdgeThreshold, 0, offset.GetY()) : topEdgeThreshold - offset.GetY();
         ScheduleAutoScroll(param);
     } else {
         StopAutoScroll();
@@ -7539,8 +7537,8 @@ void RichEditorPattern::ScheduleAutoScroll(AutoScrollParam param)
         }
     });
     isAutoScrollRunning_ = true;
-    taskExecutor->PostDelayedTask(autoScrollTask_, TaskExecutor::TaskType::UI, AUTO_SCROLL_INTERVAL,
-        "ArkUIRichEditorScheduleAutoScroll");
+    taskExecutor->PostDelayedTask(
+        autoScrollTask_, TaskExecutor::TaskType::UI, AUTO_SCROLL_INTERVAL, "ArkUIRichEditorScheduleAutoScroll");
 }
 
 void RichEditorPattern::OnAutoScroll(AutoScrollParam param)
@@ -7673,15 +7671,14 @@ void RichEditorPattern::AdjustPlaceholderSelection(int32_t& start, int32_t& end,
     if (!IsTouchBeforeCaret(start, touchPos)) {
         return;
     }
-    auto it = std::find_if(spans_.begin(), spans_.end(), [start](const RefPtr<SpanItem>& spanItem) {
-        return spanItem->position == start;
-    });
+    auto it = std::find_if(spans_.begin(), spans_.end(),
+        [start](const RefPtr<SpanItem>& spanItem) { return spanItem->position == start; });
     if (it != spans_.end()) {
         // adjust selection if touch right of image or placeholder
         auto spanIndex = std::distance(spans_.begin(), it);
         auto spanNodeBefore = DynamicCast<FrameNode>(GetChildByIndex(spanIndex));
         if (spanNodeBefore && (spanNodeBefore->GetTag() == V2::IMAGE_ETS_TAG ||
-            spanNodeBefore->GetTag() == V2::PLACEHOLDER_SPAN_ETS_TAG)) {
+                                  spanNodeBefore->GetTag() == V2::PLACEHOLDER_SPAN_ETS_TAG)) {
             end = start;
             --start;
             TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "get placeholder selector [%{public}d--%{public}d]", start, end);
@@ -7696,12 +7693,13 @@ bool RichEditorPattern::IsTouchAtLineEnd(int32_t caretPos, const Offset& textOff
     return currentAffinity == TextAffinity::UPSTREAM && !IsTouchBeforeCaret(caretPos, textOffset);
 }
 
-bool RichEditorPattern::IsTouchBeforeCaret(int32_t caretPos, const Offset& textOffset) {
+bool RichEditorPattern::IsTouchBeforeCaret(int32_t caretPos, const Offset& textOffset)
+{
     CHECK_NULL_RETURN(!spans_.empty(), false);
     float selectLineHeight = 0.0f;
     OffsetF caretOffsetUp = paragraphs_.ComputeCursorOffset(caretPos, selectLineHeight);
-    auto needAdjustRect = RectF{ 0, caretOffsetUp.GetY(), caretOffsetUp.GetX(), selectLineHeight };
-    return needAdjustRect.IsInRegion(PointF{ textOffset.GetX(), textOffset.GetY() });
+    auto needAdjustRect = RectF { 0, caretOffsetUp.GetY(), caretOffsetUp.GetX(), selectLineHeight };
+    return needAdjustRect.IsInRegion(PointF { textOffset.GetX(), textOffset.GetY() });
 }
 
 bool RichEditorPattern::IsClickBoundary(const int32_t position)
@@ -7788,8 +7786,8 @@ void RichEditorPattern::HandleOnCameraInput()
         auto optionalTextConfig = GetMiscTextConfig();
         CHECK_NULL_VOID(optionalTextConfig.has_value());
         MiscServices::TextConfig textConfig = optionalTextConfig.value();
-        TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "HandleOnCameraInput set calling window id is : %{public}u",
-            textConfig.windowId);
+        TAG_LOGI(
+            AceLogTag::ACE_RICH_TEXT, "HandleOnCameraInput set calling window id is : %{public}u", textConfig.windowId);
 #ifdef WINDOW_SCENE_SUPPORTED
         auto systemWindowId = GetSCBSystemWindowId();
         if (systemWindowId) {
@@ -7826,8 +7824,8 @@ void RichEditorPattern::HandleCursorOnDragMoved(const RefPtr<NotifyDragEvent>& n
         }
         return;
     }
-    TAG_LOGI(AceLogTag::ACE_RICH_TEXT,
-        "In OnDragMoved, the dragging node is moving in the richEditor, id:%{public}d", host->GetId());
+    TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "In OnDragMoved, the dragging node is moving in the richEditor, id:%{public}d",
+        host->GetId());
     auto focusHub = GetFocusHub();
     CHECK_NULL_VOID(focusHub);
     focusHub->RequestFocusImmediately();
@@ -7840,8 +7838,8 @@ void RichEditorPattern::HandleCursorOnDragLeaved(const RefPtr<NotifyDragEvent>& 
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);
-    TAG_LOGI(AceLogTag::ACE_RICH_TEXT,
-        "In OnDragLeaved, the dragging node has left from richEditor, id:%{public}d", host->GetId());
+    TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "In OnDragLeaved, the dragging node has left from richEditor, id:%{public}d",
+        host->GetId());
     auto focusHub = GetFocusHub();
     CHECK_NULL_VOID(focusHub);
     focusHub->LostFocusToViewRoot();
@@ -7856,8 +7854,10 @@ void RichEditorPattern::HandleCursorOnDragEnded(const RefPtr<NotifyDragEvent>& n
     CHECK_NULL_VOID(focusHub);
     StopAutoScroll();
     if (!isCursorAlwaysDisplayed_) {
-        TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "In OnDragEnded,"
-            " the released location is not in the current richEditor, id:%{public}d", host->GetId());
+        TAG_LOGI(AceLogTag::ACE_RICH_TEXT,
+            "In OnDragEnded,"
+            " the released location is not in the current richEditor, id:%{public}d",
+            host->GetId());
         focusHub->LostFocus();
         StopTwinkling();
         return;
@@ -7917,8 +7917,8 @@ std::string RichEditorPattern::GetPlaceHolderInJson() const
     auto host = GetHost();
     CHECK_NULL_RETURN(host, "");
     auto layoutProperty = host->GetLayoutProperty<TextLayoutProperty>();
-    bool hasPlaceHolder = layoutProperty && layoutProperty->HasPlaceholder()
-        && !layoutProperty->GetPlaceholder().value().empty();
+    bool hasPlaceHolder =
+        layoutProperty && layoutProperty->HasPlaceholder() && !layoutProperty->GetPlaceholder().value().empty();
     CHECK_NULL_RETURN(hasPlaceHolder, "");
     auto jsonValue = JsonUtil::Create(true);
     jsonValue->Put("value", layoutProperty->GetPlaceholderValue("").c_str());
@@ -8071,7 +8071,7 @@ void RichEditorPattern::SetPlaceholder(std::vector<std::list<RefPtr<SpanItem>>>&
     CHECK_NULL_VOID(spanItem);
     spanItem->content = placeholderValue;
     spanItemList.clear();
-    spanItemList.push_back({ { {spanItem} } });
+    spanItemList.push_back({ { { spanItem } } });
     isShowPlaceholder_ = true;
 }
 
@@ -8283,7 +8283,7 @@ bool RichEditorPattern::IsEditing()
 {
     return isEditing_;
 }
- 
+
 void RichEditorPattern::HandleOnEditChanged(bool isEditing)
 {
     if (isEditing_ == isEditing) {
@@ -8352,8 +8352,8 @@ void RichEditorPattern::PerformAction(TextInputAction action, bool forceCloseKey
     CHECK_NULL_VOID(host);
     // When the Enter key is triggered, perform a line feed operation.
     if (action == TextInputAction::NEW_LINE) {
-        TAG_LOGI(AceLogTag::ACE_RICH_TEXT, "action=%{public}d, forceCloseKeyboard=%{public}d", action,
-            forceCloseKeyboard);
+        TAG_LOGI(
+            AceLogTag::ACE_RICH_TEXT, "action=%{public}d, forceCloseKeyboard=%{public}d", action, forceCloseKeyboard);
         InsertValue("\n", true);
     }
     // Enter key type callback
@@ -8446,7 +8446,7 @@ void RichEditorPattern::GetReplacedSpan(RichEditorChangeValue& changeValue, int3
     }
 
     auto wInsertValue = StringUtils::ToWstring(insertValue);
-    changeValue.SetRangeAfter({ innerPosition, innerPosition + wInsertValue.length()});
+    changeValue.SetRangeAfter({ innerPosition, innerPosition + wInsertValue.length() });
     std::wstring textTemp = wInsertValue;
     if (!textStyle && !isCreate && spanNode) {
         if (typingStyle_ && !HasSameTypingStyle(spanNode)) {
@@ -8582,14 +8582,13 @@ void RichEditorPattern::CalcInsertValueObj(TextInsertValueInfo& info, int textIn
         info.SetOffsetInSpan(0);
         return;
     }
-    auto it = std::find_if(
-        spans_.begin(), spans_.end(), [caretPosition = textIndex](const RefPtr<SpanItem>& spanItem) {
-            auto spanLength = static_cast<int32_t>(StringUtils::ToWstring(spanItem->content).length());
-            if (spanLength == 0) {
-                return spanItem->position == caretPosition;
-            }
-            return (spanItem->position - spanLength <= caretPosition) && (caretPosition <= spanItem->position);
-        });
+    auto it = std::find_if(spans_.begin(), spans_.end(), [caretPosition = textIndex](const RefPtr<SpanItem>& spanItem) {
+        auto spanLength = static_cast<int32_t>(StringUtils::ToWstring(spanItem->content).length());
+        if (spanLength == 0) {
+            return spanItem->position == caretPosition;
+        }
+        return (spanItem->position - spanLength <= caretPosition) && (caretPosition <= spanItem->position);
+    });
     if (it == spans_.end()) {
         info.SetSpanIndex(static_cast<int32_t>(spans_.size()) - 1);
         info.SetOffsetInSpan(StringUtils::ToWstring((*spans_.rbegin())->content).length());
@@ -8610,8 +8609,8 @@ void RichEditorPattern::CalcInsertValueObj(TextInsertValueInfo& info, int textIn
     }
 }
 
-void RichEditorPattern::GetDeletedSpan(RichEditorChangeValue& changeValue, int32_t& innerPosition,
-    int32_t length, RichEditorDeleteDirection direction, bool isResetSelection)
+void RichEditorPattern::GetDeletedSpan(RichEditorChangeValue& changeValue, int32_t& innerPosition, int32_t length,
+    RichEditorDeleteDirection direction, bool isResetSelection)
 {
     RichEditorDeleteValue info;
     if (!textSelector_.SelectNothing()) {
@@ -8647,7 +8646,7 @@ void RichEditorPattern::GetDeletedSpan(RichEditorChangeValue& changeValue, int32
         if (it.GetType() == SpanResultType::TEXT) {
             changeValue.SetRichEditorOriginalSpans(it);
         } else if (it.GetType() == SpanResultType::SYMBOL && textSelector_.SelectNothing() &&
-            previewTextRecord_.previewContent.empty()) {
+                   previewTextRecord_.previewContent.empty()) {
             int32_t symbolStart = innerPosition - 1;
             changeValue.SetRangeBefore({ symbolStart, symbolStart + SYMBOL_SPAN_LENGTH });
             changeValue.SetRangeAfter({ symbolStart, symbolStart });
@@ -8676,7 +8675,7 @@ RefPtr<SpanItem> RichEditorPattern::GetDelPartiallySpanItem(
     if (firstResult.GetEraseLength() != static_cast<int32_t>(StringUtils::ToWstring(firstResult.GetValue()).length())) {
         return retItem;
     }
- 
+
     if (firstResult.GetSpanIndex() == 0) {
         int32_t spanIndex = 0;
         for (auto& orgIt : originalSpans) {
@@ -8715,7 +8714,7 @@ bool RichEditorPattern::BeforeChangeText(RichEditorChangeValue& changeValue, con
     }
     int32_t innerPosition = caretPosition_;
 
-   // AddTextSpan
+    // AddTextSpan
     std::optional<TextStyle> textStyle = std::nullopt;
     if (options.style.has_value()) {
         textStyle = options.style;
@@ -8739,8 +8738,8 @@ bool RichEditorPattern::BeforeChangeText(RichEditorChangeValue& changeValue, con
     return ret;
 }
 
-bool RichEditorPattern::BeforeAddImage(RichEditorChangeValue& changeValue,
-    const ImageSpanOptions& options, int32_t insertIndex)
+bool RichEditorPattern::BeforeAddImage(
+    RichEditorChangeValue& changeValue, const ImageSpanOptions& options, int32_t insertIndex)
 {
     auto eventHub = GetEventHub<RichEditorEventHub>();
     CHECK_NULL_RETURN(eventHub, false);
@@ -8857,8 +8856,8 @@ void RichEditorPattern::BeforeRedo(
     } else if (record.addText.has_value()) {
         innerPosition = std::min(innerPosition, record.afterCaretPosition);
         int32_t innerAddPosition = record.afterCaretPosition - static_cast<int32_t>(record.addText.value().length());
-        GetReplacedSpan(changeValue, innerAddPosition, record.addText.value(), innerPosition,
-            std::nullopt, std::nullopt);
+        GetReplacedSpan(
+            changeValue, innerAddPosition, record.addText.value(), innerPosition, std::nullopt, std::nullopt);
     }
 }
 
@@ -8972,7 +8971,7 @@ const std::list<RefPtr<UINode>>& RichEditorPattern::GetAllChildren() const
     auto host = GetHost();
     CHECK_NULL_RETURN(host, childNodes_);
     auto children = host->GetChildren();
-    for (const auto& child: children) {
+    for (const auto& child : children) {
         childNodes_.push_back(child);
     }
     return childNodes_;
@@ -8989,7 +8988,7 @@ int32_t RichEditorPattern::CalcLineBeginPosition()
     auto newPos = paragraphs_.GetIndex(textOffset);
     return newPos;
 }
- 
+
 float RichEditorPattern::GetTextThemeFontSize()
 {
     auto context = PipelineContext::GetCurrentContext();
@@ -8999,7 +8998,7 @@ float RichEditorPattern::GetTextThemeFontSize()
     auto textStyle = theme->GetTextStyle();
     return textStyle.GetFontSize().ConvertToPx();
 }
- 
+
 int32_t RichEditorPattern::CalcLineEndPosition()
 {
     float caretHeightUp = 0.0f;
@@ -9082,12 +9081,12 @@ bool RichEditorPattern::CheckTripClickEvent(GestureEvent& info)
         clickInfo_.erase(clickInfo_.begin());
     }
     if (clickInfo_.size() == MAX_CLICK) {
-        std::chrono::duration<float, std::ratio<1, InputAIChecker::SECONDS_TO_MILLISECONDS>>
-            clickTimeIntervalOne = clickInfo_[1] - clickInfo_[0];
-        std::chrono::duration<float, std::ratio<1, InputAIChecker::SECONDS_TO_MILLISECONDS>>
-            clickTimeIntervalTwo = clickInfo_[2] - clickInfo_[1];
-        if (clickTimeIntervalOne.count() < DOUBLE_CLICK_INTERVAL_MS
-            && clickTimeIntervalTwo.count() < DOUBLE_CLICK_INTERVAL_MS) {
+        std::chrono::duration<float, std::ratio<1, InputAIChecker::SECONDS_TO_MILLISECONDS>> clickTimeIntervalOne =
+            clickInfo_[1] - clickInfo_[0];
+        std::chrono::duration<float, std::ratio<1, InputAIChecker::SECONDS_TO_MILLISECONDS>> clickTimeIntervalTwo =
+            clickInfo_[2] - clickInfo_[1];
+        if (clickTimeIntervalOne.count() < DOUBLE_CLICK_INTERVAL_MS &&
+            clickTimeIntervalTwo.count() < DOUBLE_CLICK_INTERVAL_MS) {
             return true;
         }
     }
@@ -9105,8 +9104,7 @@ void RichEditorPattern::PreferredParagraph()
     textContent = "a";
     TextStyle textStyle;
     textStyle = typingTextStyle_.value();
-    ParagraphStyle paraStyle {
-        .align = textStyle.GetTextAlign(),
+    ParagraphStyle paraStyle { .align = textStyle.GetTextAlign(),
         .maxLines = textStyle.GetMaxLines(),
         .fontLocale = Localization::GetInstance()->GetFontLocale(),
         .wordBreak = textStyle.GetWordBreak(),
@@ -9156,9 +9154,8 @@ void RichEditorPattern::UpdateSelectionByTouchMove(const Offset& touchOffset)
     auto positionWithAffinity = paragraphs_.GetGlyphPositionAtCoordinate(textOffset);
     SetCaretPositionWithAffinity(positionWithAffinity);
     MoveCaretToContentRect();
-    int32_t currentPosition = GreatNotEqual(textOffset.GetY(), paragraphs_.GetHeight())
-                                ? GetTextContentLength()
-                                : caretPosition_;
+    int32_t currentPosition =
+        GreatNotEqual(textOffset.GetY(), paragraphs_.GetHeight()) ? GetTextContentLength() : caretPosition_;
     auto localOffset = OffsetF(touchOffset.GetX(), touchOffset.GetY());
     if (magnifierController_ && GetTextContentLength() > 0) {
         magnifierController_->SetLocalOffset(localOffset);

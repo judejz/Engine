@@ -59,6 +59,7 @@ public:
     int32_t GetRegisterType() const;
     std::set<NetBearType> GetBearType() const;
     void StartTimeOutNetAvailable();
+
 private:
     bool CompareByNetworkIdent(const std::string &ident, NetBearType bearerType, bool skipCheckIdent);
     bool CompareByNetworkCapabilities(const NetCaps &netCaps);

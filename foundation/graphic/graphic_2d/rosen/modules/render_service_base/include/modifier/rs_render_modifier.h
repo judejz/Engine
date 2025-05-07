@@ -19,14 +19,13 @@
 #include <memory>
 
 #include "parcel.h"
+#include "recording/draw_cmd_list.h"
 #include "rs_modifier_type.h"
 
 #include "common/rs_color.h"
 #include "common/rs_macros.h"
 #include "modifier/rs_modifier_type.h"
 #include "modifier/rs_render_property.h"
-
-#include "recording/draw_cmd_list.h"
 #include "utils/matrix.h"
 
 namespace OHOS {
@@ -86,7 +85,10 @@ public:
     {
         return 0;
     }
-    virtual void SetSingleFrameModifier(bool value) { (void)value; }
+    virtual void SetSingleFrameModifier(bool value)
+    {
+        (void)value;
+    }
     virtual bool GetSingleFrameModifier() const
     {
         return false;
@@ -96,7 +98,8 @@ public:
 class RSB_EXPORT RSGeometryTransRenderModifier : public RSRenderModifier {
 public:
     RSGeometryTransRenderModifier(const std::shared_ptr<RSRenderProperty<Drawing::Matrix>>& property)
-        : property_(property ? property : std::make_shared<RSRenderProperty<Drawing::Matrix>>()) {}
+        : property_(property ? property : std::make_shared<RSRenderProperty<Drawing::Matrix>>())
+    {}
     ~RSGeometryTransRenderModifier() override = default;
     void Apply(RSModifierContext& context) const override;
     void Update(const std::shared_ptr<RSRenderPropertyBase>& prop, bool isDelta) override;
@@ -256,7 +259,6 @@ public:
     ~RSAppearanceRenderModifier() override = default;
 };
 
-
 class RSB_EXPORT RSEnvForegroundColorRenderModifier : public RSForegroundRenderModifier {
 public:
     RSEnvForegroundColorRenderModifier(const std::shared_ptr<RSRenderPropertyBase>& property)
@@ -306,7 +308,10 @@ public:
         void Apply(RSModifierContext& context) const override;                                                   \
         void Update(const std::shared_ptr<RSRenderPropertyBase>& prop, bool isDelta) override;                   \
         bool Marshalling(Parcel& parcel) override;                                                               \
-        RSModifierType GetType() override { return (RSModifierType::MODIFIER_TYPE); }                            \
+        RSModifierType GetType() override                                                                        \
+        {                                                                                                        \
+            return (RSModifierType::MODIFIER_TYPE);                                                              \
+        }                                                                                                        \
     };
 
 #define DECLARE_NOANIMATABLE_MODIFIER(MODIFIER_NAME, TYPE, MODIFIER_TYPE, MODIFIER_TIER) \

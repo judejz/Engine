@@ -16,12 +16,12 @@
 #ifndef RS_PROFILER_MESSAGE_HELPER_H
 #define RS_PROFILER_MESSAGE_HELPER_H
 
-#include "rs_profiler_utils.h"
-
 #include <bitset>
 #include <iterator>
 #include <type_traits>
 #include <vector>
+
+#include "rs_profiler_utils.h"
 
 #ifndef REPLAY_TOOL_CLIENT
 #include <securec.h>

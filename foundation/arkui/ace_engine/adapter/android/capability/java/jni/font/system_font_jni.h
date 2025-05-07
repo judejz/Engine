@@ -18,7 +18,9 @@
 
 #include <memory>
 #include <string>
+
 #include "jni.h"
+
 #include "base/utils/noncopyable.h"
 
 namespace OHOS::Ace::Platform {
@@ -37,6 +39,7 @@ public:
     static void NativeInit(JNIEnv* env, jobject jobj);
     // Called by C++
     static void GetSystemFontInfo(std::vector<FontInfoAndroid>& fontInfos);
+
 private:
     static void OnJniRegistered();
     static void InitFontInfo(JNIEnv* env);

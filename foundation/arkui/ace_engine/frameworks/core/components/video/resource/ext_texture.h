@@ -23,9 +23,11 @@
 namespace OHOS::Ace {
 class ACE_EXPORT ExtTexture : public Resource {
     DECLARE_ACE_TYPE(ExtTexture, Resource);
+
 public:
     ExtTexture(const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : Resource("texture", context, std::move(onError)) {}
+        : Resource("texture", context, std::move(onError))
+    {}
     ~ExtTexture() override;
 
     void Create(const std::function<void(int64_t)>& onCreate);
@@ -55,7 +57,7 @@ private:
 
     int64_t textureId_ = INVALID_ID;
     int64_t instanceId_ = INVALID_ID;
-    
+
     std::function<void(int32_t, int64_t)> onTextureRefresh_;
     std::function<void()> onSurfaceCreated_;
     std::function<void(int32_t, int32_t)> onSurfaceChanged_;

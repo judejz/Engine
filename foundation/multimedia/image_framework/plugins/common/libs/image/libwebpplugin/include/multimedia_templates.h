@@ -24,31 +24,29 @@ namespace MultiMedia {
 /* call a function when this goes out of scope. The template uses two
  * parameters, the object, and a function that is to be called in the destructor
  */
-template<typename T>
+template <typename T>
 using remove_pointer_t = typename std::remove_pointer<T>::type;
 
-template<typename T, T *P>
-struct FunctionWrapper {
-    template<typename... Args>
-    __attribute__((no_sanitize("cfi"))) auto operator()(Args &&... args)
-        const -> decltype(P(std::forward<Args>(args)...))
-    {
-        return P(std::forward<Args>(args)...);
-    }
+template <typename T, T *P> struct FunctionWrapper {
+  template <typename... Args>
+  __attribute__((no_sanitize("cfi"))) auto operator()(Args &&...args) const
+      -> decltype(P(std::forward<Args>(args)...)) {
+    return P(std::forward<Args>(args)...);
+  }
 };
 
-template<typename T, void (*P)(T *)>
-class TAutoCallProc : public std::unique_ptr<T, FunctionWrapper<remove_pointer_t<decltype(P)>, P>> {
+template <typename T, void (*P)(T *)>
+class TAutoCallProc
+    : public std::unique_ptr<
+          T, FunctionWrapper<remove_pointer_t<decltype(P)>, P>> {
 public:
-    explicit TAutoCallProc(T *obj) : std::unique_ptr<T, FunctionWrapper<remove_pointer_t<decltype(P)>, P>>(obj)
-    {}
+  explicit TAutoCallProc(T *obj)
+      : std::unique_ptr<T, FunctionWrapper<remove_pointer_t<decltype(P)>, P>>(
+            obj) {}
 
-    operator T *() const
-    {
-        return this->get();
-    }
-    ~TAutoCallProc() = default;
+  operator T *() const { return this->get(); }
+  ~TAutoCallProc() = default;
 };
-}  // namespace MultiMedia
-}  // namespace OHOS
-#endif  // MULTIMEDIA_TEMPLATES_H
+} // namespace MultiMedia
+} // namespace OHOS
+#endif // MULTIMEDIA_TEMPLATES_H

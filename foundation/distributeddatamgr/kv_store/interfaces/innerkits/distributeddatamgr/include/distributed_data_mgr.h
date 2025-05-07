@@ -15,30 +15,32 @@
 
 #ifndef DISTRIBUTED_DATA_MGR_H
 #define DISTRIBUTED_DATA_MGR_H
+#include "visibility.h"
 #include <cstdio>
 #include <string>
-#include "visibility.h"
 namespace OHOS::DistributedKv {
 class DistributedDataMgr {
 public:
-    /**
-     * @brief Constructor.
-     */
-    API_EXPORT DistributedDataMgr();
+  /**
+   * @brief Constructor.
+   */
+  API_EXPORT DistributedDataMgr();
 
-    /**
-     * @brief Destructor.
-     */
-    API_EXPORT ~DistributedDataMgr();
-    /**
-     * @brief Clear the data of given bundleName, userID and appIndex in datamgr_service.
-     * @param bundleName The bundle name.
-     * @param userId The user ID.
-     * @param appIndex The app index in sandbox.
-     * @param tokenId The token id to clear.
-    */
-    API_EXPORT int32_t ClearAppStorage(const std::string &bundleName, int32_t userId, int32_t appIndex,
-        int32_t tokenId);
+  /**
+   * @brief Destructor.
+   */
+  API_EXPORT ~DistributedDataMgr();
+  /**
+   * @brief Clear the data of given bundleName, userID and appIndex in
+   * datamgr_service.
+   * @param bundleName The bundle name.
+   * @param userId The user ID.
+   * @param appIndex The app index in sandbox.
+   * @param tokenId The token id to clear.
+   */
+  API_EXPORT int32_t ClearAppStorage(const std::string &bundleName,
+                                     int32_t userId, int32_t appIndex,
+                                     int32_t tokenId);
 };
-}  // namespace OHOS
+} // namespace OHOS::DistributedKv
 #endif // DISTRIBUTED_DATA_MGR_H

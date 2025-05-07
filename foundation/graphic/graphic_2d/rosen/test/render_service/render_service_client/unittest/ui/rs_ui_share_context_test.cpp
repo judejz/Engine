@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "ui/rs_ui_share_context.h"
 using namespace testing;
 using namespace testing::ext;

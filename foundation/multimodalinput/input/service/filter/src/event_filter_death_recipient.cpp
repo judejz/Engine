@@ -21,11 +21,11 @@ EventFilterDeathRecipient::EventFilterDeathRecipient(
     const std::function<void(const wptr<IRemoteObject> &object)> &deathCallback)
     : deathCallback_(deathCallback) {}
 
-void EventFilterDeathRecipient::OnRemoteDied(const OHOS::wptr<OHOS::IRemoteObject> &object)
-{
-    if (deathCallback_) {
-        deathCallback_(object);
-    }
+void EventFilterDeathRecipient::OnRemoteDied(
+    const OHOS::wptr<OHOS::IRemoteObject> &object) {
+  if (deathCallback_) {
+    deathCallback_(object);
+  }
 }
 } // namespace MMI
 } // namespace OHOS

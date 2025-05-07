@@ -19,8 +19,9 @@
 #include "platform/ohos/rs_render_service_connect_hub.h"
 #endif
 #include "rs_trace.h"
-#include "ui/rs_ui_director.h"
 #include "sandbox_utils.h"
+
+#include "ui/rs_ui_director.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -68,5 +69,5 @@ void RSApplicationAgentImpl::OnTransaction(std::shared_ptr<RSTransactionData> tr
     RSUIDirector::RecvMessages(transactionData);
 }
 #endif
-}
-}
+} // namespace Rosen
+} // namespace OHOS

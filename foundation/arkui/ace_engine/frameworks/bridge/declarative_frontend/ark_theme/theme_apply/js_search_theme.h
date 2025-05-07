@@ -17,8 +17,8 @@
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_SEARCH_THEME_H
 
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_theme_utils.h"
-#include "core/components_ng/pattern/search/search_model.h"
 #include "core/components_ng/base/view_abstract_model.h"
+#include "core/components_ng/pattern/search/search_model.h"
 
 namespace OHOS::Ace::Framework {
 class JSSeacrhTheme {
@@ -47,7 +47,7 @@ public:
         ViewAbstractModel::GetInstance()->SetBackgroundColor(themeColors.value().CompBackgroundTertiary());
     }
 
-    static bool ObtainCancelIconColor(Color &color)
+    static bool ObtainCancelIconColor(Color& color)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             color = themeColors->IconSecondary();
@@ -56,7 +56,7 @@ public:
         return false;
     }
 
-    static bool ObtainSearchButtonFontColor(Color &color)
+    static bool ObtainSearchButtonFontColor(Color& color)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             color = themeColors->FontEmphasize();

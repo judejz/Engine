@@ -15,11 +15,11 @@
 #include "core/interfaces/native/node/alphabet_indexer_modifier.h"
 
 #include "core/components/common/properties/text_style.h"
+#include "core/components/indexer/indexer_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/indexer/indexer_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 #include "frameworks/bridge/common/utils/utils.h"
-#include "core/components/indexer/indexer_theme.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -180,8 +180,8 @@ void ResetPopupItemBackgroundColor(ArkUINodeHandle node)
     auto indexerTheme = pipeline->GetTheme<IndexerTheme>();
     CHECK_NULL_VOID(indexerTheme);
     Color color = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)
-                        ? indexerTheme->GetPopupUnclickedBgAreaColor()
-                        : indexerTheme->GetPopupBackgroundColor();
+                      ? indexerTheme->GetPopupUnclickedBgAreaColor()
+                      : indexerTheme->GetPopupBackgroundColor();
     IndexerModelNG::SetPopupItemBackground(frameNode, color);
 }
 
@@ -670,5 +670,5 @@ void SetIndexerCreatChangeEvent(ArkUINodeHandle node, void* extraParam)
     };
     IndexerModelNG::SetCreatChangeEvent(frameNode, std::move(onEvent));
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

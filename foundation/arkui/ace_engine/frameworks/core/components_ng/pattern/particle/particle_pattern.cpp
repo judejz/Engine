@@ -21,10 +21,8 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-std::unordered_map<ParticleDisturbanceShapeType, std::string> shapes = {
-    { ParticleDisturbanceShapeType::RECT, "RECT" },
-    { ParticleDisturbanceShapeType::CIRCLE, "CIRCLE" },
-    { ParticleDisturbanceShapeType::ELLIPSE, "ELLIPSE" } };
+std::unordered_map<ParticleDisturbanceShapeType, std::string> shapes = { { ParticleDisturbanceShapeType::RECT, "RECT" },
+    { ParticleDisturbanceShapeType::CIRCLE, "CIRCLE" }, { ParticleDisturbanceShapeType::ELLIPSE, "ELLIPSE" } };
 std::string ShapeTypeToString(ParticleDisturbanceShapeType type)
 {
     auto it = shapes.find(type);

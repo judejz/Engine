@@ -14,21 +14,22 @@
  */
 
 #include <iostream>
-#include <surface.h>
 #include <parameters.h>
+#include <surface.h>
 
 #include "gtest/gtest.h"
 #include "limit_number.h"
 #include "surface.h"
+#include "wm/window.h"
+
+#include "draw/color.h"
 #include "pipeline/rs_base_render_util.h"
 #include "pipeline/rs_render_service_listener.h"
-#include "wm/window.h"
-#include "draw/color.h"
 #include "platform/common/rs_system_properties.h"
 #include "render/rs_filter.h"
 #include "transaction/rs_transaction.h"
-#include "ui/rs_root_node.h"
 #include "ui/rs_display_node.h"
+#include "ui/rs_root_node.h"
 #include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
 
@@ -60,7 +61,7 @@ void RSUniRenderTest::Init(std::shared_ptr<RSUIDirector> rsUiDirector, int width
 
     canvasNode = RSCanvasNode::Create();
     canvasNode->SetBounds(100, 100, 300, 200); // canvasnode bounds: {L: 100, T:100, W: 300, H: 200}
-    canvasNode->SetFrame(100, 100, 300, 200); // canvasnode Framebounds: {L: 100, T:100, W: 300, H: 200}
+    canvasNode->SetFrame(100, 100, 300, 200);  // canvasnode Framebounds: {L: 100, T:100, W: 300, H: 200}
     canvasNode->SetBackgroundColor(0x6600ff00);
 
     rootNode->AddChild(canvasNode, -1);
@@ -98,7 +99,7 @@ HWTEST_F(RSUniRenderTest, RSUniRenderTest001, TestSize.Level2)
     option->SetWindowRect({ 0, 0, 500, 800 });
     auto window = Window::Create("uni_render_demo1", option);
     ASSERT_NE(nullptr, window);
-    
+
     window->Show();
     usleep(SLEEP_TIME_US);
     auto rect = window->GetRect();
@@ -116,7 +117,6 @@ HWTEST_F(RSUniRenderTest, RSUniRenderTest001, TestSize.Level2)
         usleep(SLEEP_TIME_US);
         rect = window->GetRect();
     }
-
 
     std::cout << "rs uni render demo create window " << rect.width_ << " " << rect.height_ << std::endl;
     auto surfaceNode = window->GetSurfaceNode();

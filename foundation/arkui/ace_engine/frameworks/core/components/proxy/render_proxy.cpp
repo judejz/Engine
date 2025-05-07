@@ -17,7 +17,6 @@
 
 #include "core/components/proxy/proxy_component.h"
 
-
 namespace OHOS::Ace {
 
 void RenderProxy::Update(const RefPtr<Component>& component)

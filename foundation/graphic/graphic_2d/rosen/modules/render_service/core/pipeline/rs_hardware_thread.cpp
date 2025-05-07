@@ -45,8 +45,9 @@
 #endif
 
 #ifdef RS_ENABLE_VK
-#include "platform/ohos/backend/rs_surface_ohos_vulkan.h"
 #include "rs_vk_image_manager.h"
+
+#include "platform/ohos/backend/rs_surface_ohos_vulkan.h"
 #endif
 
 #ifdef RS_ENABLE_EGLIMAGE
@@ -58,9 +59,10 @@
 #endif
 
 #ifdef RES_SCHED_ENABLE
-#include "system_ability_definition.h"
-#include "if_system_ability_manager.h"
 #include <iservice_registry.h>
+
+#include "if_system_ability_manager.h"
+#include "system_ability_definition.h"
 #endif
 
 namespace OHOS::Rosen {
@@ -84,26 +86,25 @@ void RSHardwareThread::Start()
         return this->Redraw(surface, layers, screenId);
     };
     if (handler_) {
-        ScheduleTask(
-            [this]() {
-                auto screenManager = CreateOrGetScreenManager();
-                if (screenManager == nullptr || !screenManager->Init()) {
-                    RS_LOGE("RSHardwareThread CreateOrGetScreenManager or init fail.");
-                    return;
-                }
+        ScheduleTask([this]() {
+            auto screenManager = CreateOrGetScreenManager();
+            if (screenManager == nullptr || !screenManager->Init()) {
+                RS_LOGE("RSHardwareThread CreateOrGetScreenManager or init fail.");
+                return;
+            }
 #ifdef RES_SCHED_ENABLE
-                SubScribeSystemAbility();
+            SubScribeSystemAbility();
 #endif
-                uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
+            uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
 #ifdef RS_ENABLE_VK
-                if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-                    RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-                    RsVulkanContext::GetSingleton().SetIsProtected(true);
-                }
+            if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+                RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+                RsVulkanContext::GetSingleton().SetIsProtected(true);
+            }
 #endif
-                uniRenderEngine_->Init(true);
-                hardwareTid_ = gettid();
-            }).wait();
+            uniRenderEngine_->Init(true);
+            hardwareTid_ = gettid();
+        }).wait();
     }
     auto onPrepareCompleteFunc = [this](auto& surface, const auto& param, void* data) {
         OnPrepareComplete(surface, param, data);
@@ -178,11 +179,12 @@ void RSHardwareThread::CommitAndReleaseLayers(OutputPtr output, const std::vecto
         bool hasGameScene = FrameReport::GetInstance().HasGameScene();
         if (hasGameScene) {
             startTimeNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                std::chrono::steady_clock::now().time_since_epoch()).count();
+                std::chrono::steady_clock::now().time_since_epoch())
+                              .count();
         }
         uint32_t currentRate = HgmCore::Instance().GetScreenCurrentRefreshRate(HgmCore::Instance().GetActiveScreenId());
-        RS_TRACE_NAME_FMT("RSHardwareThread::CommitAndReleaseLayers rate: %d, now: %lu, size: %lu",
-            currentRate, param.frameTimestamp, layers.size());
+        RS_TRACE_NAME_FMT("RSHardwareThread::CommitAndReleaseLayers rate: %d, now: %lu, size: %lu", currentRate,
+            param.frameTimestamp, layers.size());
         RS_LOGI("RSHardwareThread::CommitAndReleaseLayers rate:%{public}d, now:%{public}" PRIu64 ", size:%{public}zu",
             currentRate, param.frameTimestamp, layers.size());
         ExecuteSwitchRefreshRate(param.rate);
@@ -197,7 +199,8 @@ void RSHardwareThread::CommitAndReleaseLayers(OutputPtr output, const std::vecto
         RSUniRenderThread::Instance().NotifyDisplayNodeBufferReleased();
         if (hasGameScene) {
             endTimeNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
-                std::chrono::steady_clock::now().time_since_epoch()).count();
+                std::chrono::steady_clock::now().time_since_epoch())
+                            .count();
             FrameReport::GetInstance().SetLastSwapBufferTime(endTimeNs - startTimeNs);
             FrameReport::GetInstance().ReportCommitTime(endTimeNs);
         }
@@ -214,16 +217,16 @@ void RSHardwareThread::CommitAndReleaseLayers(OutputPtr output, const std::vecto
     if (!hgmCore.GetLtpoEnabled()) {
         PostTask(task);
     } else {
-        auto period  = CreateVSyncSampler()->GetHardwarePeriod();
+        auto period = CreateVSyncSampler()->GetHardwarePeriod();
         int64_t pipelineOffset = hgmCore.GetPipelineOffset();
-        uint64_t expectCommitTime = static_cast<uint64_t>(param.frameTimestamp +
-            static_cast<uint64_t>(pipelineOffset) - static_cast<uint64_t>(period));
+        uint64_t expectCommitTime = static_cast<uint64_t>(
+            param.frameTimestamp + static_cast<uint64_t>(pipelineOffset) - static_cast<uint64_t>(period));
         uint64_t currTime = static_cast<uint64_t>(
-            std::chrono::duration_cast<std::chrono::nanoseconds>(
-                std::chrono::steady_clock::now().time_since_epoch()).count());
+            std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+                .count());
         delayTime_ = std::round((static_cast<int64_t>(expectCommitTime - currTime)) / 1000000);
-        RS_TRACE_NAME_FMT("RSHardwareThread::CommitAndReleaseLayers " \
-            "expectCommitTime: %lu, currTime: %lu, delayTime: %ld, pipelineOffset: %ld, period: %ld",
+        RS_TRACE_NAME_FMT("RSHardwareThread::CommitAndReleaseLayers "
+                          "expectCommitTime: %lu, currTime: %lu, delayTime: %ld, pipelineOffset: %ld, period: %ld",
             expectCommitTime, currTime, delayTime_, pipelineOffset, period);
         if (period == 0 || delayTime_ <= 0) {
             PostTask(task);
@@ -314,7 +317,7 @@ void RSHardwareThread::ExecuteSwitchRefreshRate(uint32_t refreshRate)
 
 void RSHardwareThread::PerformSetActiveMode(OutputPtr output, uint64_t timestamp, uint64_t constraintRelativeTime)
 {
-    auto &hgmCore = OHOS::Rosen::HgmCore::Instance();
+    auto& hgmCore = OHOS::Rosen::HgmCore::Instance();
     auto screenManager = CreateOrGetScreenManager();
     if (screenManager == nullptr) {
         RS_LOGE("RSHardwareThread CreateOrGetScreenManager fail.");
@@ -355,8 +358,7 @@ void RSHardwareThread::PerformSetActiveMode(OutputPtr output, uint64_t timestamp
     }
 }
 
-void RSHardwareThread::OnPrepareComplete(sptr<Surface>& surface,
-    const PrepareCompleteParam& param, void* data)
+void RSHardwareThread::OnPrepareComplete(sptr<Surface>& surface, const PrepareCompleteParam& param, void* data)
 {
     // unused data.
     (void)(data);
@@ -448,8 +450,8 @@ void RSHardwareThread::Redraw(const sptr<Surface>& surface, const std::vector<La
 #ifdef USE_VIDEO_PROCESSING_ENGINE
     GraphicColorGamut colorGamut = ComputeTargetColorGamut(layers);
     GraphicPixelFormat pixelFormat = ComputeTargetPixelFormat(layers);
-    auto renderFrameConfig = RSBaseRenderUtil::GetFrameBufferRequestConfig(screenInfo,
-        true, isProtected, colorGamut, pixelFormat);
+    auto renderFrameConfig =
+        RSBaseRenderUtil::GetFrameBufferRequestConfig(screenInfo, true, isProtected, colorGamut, pixelFormat);
     drawingColorSpace = RSBaseRenderEngine::ConvertColorGamutToDrawingColorSpace(colorGamut);
     // set color space to surface buffer metadata
     using namespace HDI::Display::Graphic::Common::V1_0;
@@ -468,12 +470,12 @@ void RSHardwareThread::Redraw(const sptr<Surface>& surface, const std::vector<La
     if (frameBufferSurfaceOhos_ == nullptr) {
         frameBufferSurfaceOhos_ = CreateFrameBufferSurfaceOhos(surface);
     }
-    FrameContextConfig frameContextConfig = {isProtected, false};
+    FrameContextConfig frameContextConfig = { isProtected, false };
     if (RSSystemProperties::GetVkQueueDividedEnable()) {
         frameContextConfig.independentContext = true;
     }
-    auto renderFrame = uniRenderEngine_->RequestFrame(frameBufferSurfaceOhos_, renderFrameConfig,
-        forceCPU, true, frameContextConfig);
+    auto renderFrame =
+        uniRenderEngine_->RequestFrame(frameBufferSurfaceOhos_, renderFrameConfig, forceCPU, true, frameContextConfig);
     if (renderFrame == nullptr) {
         RS_LOGE("RsDebug RSHardwareThread::Redraw failed to request frame.");
         return;
@@ -532,7 +534,7 @@ void RSHardwareThread::SubScribeSystemAbility()
     std::string strPid = std::to_string(getpid());
     std::string strTid = std::to_string(gettid());
 
-    saStatusChangeListener_ = new (std::nothrow)VSyncSystemAbilityListener(threadName, strUid, strPid, strTid);
+    saStatusChangeListener_ = new (std::nothrow) VSyncSystemAbilityListener(threadName, strUid, strPid, strTid);
     int32_t ret = systemAbilityManager->SubscribeSystemAbility(RES_SCHED_SYS_ABILITY_ID, saStatusChangeListener_);
     if (ret != ERR_OK) {
         RS_LOGE("%{public}s subscribe system ability %{public}d failed.", __func__, RES_SCHED_SYS_ABILITY_ID);
@@ -582,8 +584,7 @@ GraphicPixelFormat RSHardwareThread::ComputeTargetPixelFormat(const std::vector<
         }
 
         auto bufferPixelFormat = buffer->GetFormat();
-        if (bufferPixelFormat == GRAPHIC_PIXEL_FMT_RGBA_1010102 ||
-            bufferPixelFormat == GRAPHIC_PIXEL_FMT_YCBCR_P010 ||
+        if (bufferPixelFormat == GRAPHIC_PIXEL_FMT_RGBA_1010102 || bufferPixelFormat == GRAPHIC_PIXEL_FMT_YCBCR_P010 ||
             bufferPixelFormat == GRAPHIC_PIXEL_FMT_YCRCB_P010) {
             pixelFormat = GRAPHIC_PIXEL_FMT_RGBA_1010102;
             RS_LOGD("RSHardwareThread::ComputeTargetPixelFormat pixelformat is set to 1010102 for 10bit buffer");
@@ -594,20 +595,20 @@ GraphicPixelFormat RSHardwareThread::ComputeTargetPixelFormat(const std::vector<
     return pixelFormat;
 }
 
-bool RSHardwareThread::ConvertColorGamutToSpaceType(const GraphicColorGamut& colorGamut,
-    HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType& colorSpaceType)
+bool RSHardwareThread::ConvertColorGamutToSpaceType(
+    const GraphicColorGamut& colorGamut, HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType& colorSpaceType)
 {
     using namespace HDI::Display::Graphic::Common::V1_0;
     static const std::map<GraphicColorGamut, CM_ColorSpaceType> RS_TO_COMMON_COLOR_SPACE_TYPE_MAP {
-        {GRAPHIC_COLOR_GAMUT_STANDARD_BT601, CM_BT601_EBU_FULL},
-        {GRAPHIC_COLOR_GAMUT_STANDARD_BT709, CM_BT709_FULL},
-        {GRAPHIC_COLOR_GAMUT_SRGB, CM_SRGB_FULL},
-        {GRAPHIC_COLOR_GAMUT_ADOBE_RGB, CM_ADOBERGB_FULL},
-        {GRAPHIC_COLOR_GAMUT_DISPLAY_P3, CM_P3_FULL},
-        {GRAPHIC_COLOR_GAMUT_BT2020, CM_DISPLAY_BT2020_SRGB},
-        {GRAPHIC_COLOR_GAMUT_BT2100_PQ, CM_BT2020_PQ_FULL},
-        {GRAPHIC_COLOR_GAMUT_BT2100_HLG, CM_BT2020_HLG_FULL},
-        {GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020, CM_DISPLAY_BT2020_SRGB},
+        { GRAPHIC_COLOR_GAMUT_STANDARD_BT601, CM_BT601_EBU_FULL },
+        { GRAPHIC_COLOR_GAMUT_STANDARD_BT709, CM_BT709_FULL },
+        { GRAPHIC_COLOR_GAMUT_SRGB, CM_SRGB_FULL },
+        { GRAPHIC_COLOR_GAMUT_ADOBE_RGB, CM_ADOBERGB_FULL },
+        { GRAPHIC_COLOR_GAMUT_DISPLAY_P3, CM_P3_FULL },
+        { GRAPHIC_COLOR_GAMUT_BT2020, CM_DISPLAY_BT2020_SRGB },
+        { GRAPHIC_COLOR_GAMUT_BT2100_PQ, CM_BT2020_PQ_FULL },
+        { GRAPHIC_COLOR_GAMUT_BT2100_HLG, CM_BT2020_HLG_FULL },
+        { GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020, CM_DISPLAY_BT2020_SRGB },
     };
 
     if (RS_TO_COMMON_COLOR_SPACE_TYPE_MAP.find(colorGamut) == RS_TO_COMMON_COLOR_SPACE_TYPE_MAP.end()) {
@@ -618,4 +619,4 @@ bool RSHardwareThread::ConvertColorGamutToSpaceType(const GraphicColorGamut& col
     return true;
 }
 #endif
-}
+} // namespace OHOS::Rosen

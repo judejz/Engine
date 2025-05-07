@@ -23,93 +23,84 @@ using namespace OHOS::NativeRdb;
 namespace Test {
 class RdbBigIntTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 
 protected:
-    class RdbCallback : public RdbOpenCallback {
-    public:
-        int OnCreate(RdbStore &store) override
-        {
-            return E_OK;
-        }
-        int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override
-        {
-            return E_OK;
-        }
-    };
-    using Floats = ValueObject::FloatVector;
-    static constexpr const char* PATH_NAME = "/data/test/bigint_test.db";
-    static constexpr const char* DATABASE_NAME = "bigint_test.db";
-    static constexpr const char* CREATE_TABLE =
-        "CREATE TABLE IF NOT EXISTS bigint_table(id INTEGER PRIMARY KEY AUTOINCREMENT, "
-        "value1 UNLIMITED INT NOT NULL, value2 UNLIMITED INT, value3 VECS)";
-    static constexpr const char* DROP_TABLE = "DROP TABLE IF EXISTS bigint_table";
-    static std::shared_ptr<RdbStore> rdbStore_;
+  class RdbCallback : public RdbOpenCallback {
+  public:
+    int OnCreate(RdbStore &store) override { return E_OK; }
+    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override {
+      return E_OK;
+    }
+  };
+  using Floats = ValueObject::FloatVector;
+  static constexpr const char *PATH_NAME = "/data/test/bigint_test.db";
+  static constexpr const char *DATABASE_NAME = "bigint_test.db";
+  static constexpr const char *CREATE_TABLE =
+      "CREATE TABLE IF NOT EXISTS bigint_table(id INTEGER PRIMARY KEY "
+      "AUTOINCREMENT, "
+      "value1 UNLIMITED INT NOT NULL, value2 UNLIMITED INT, value3 VECS)";
+  static constexpr const char *DROP_TABLE = "DROP TABLE IF EXISTS bigint_table";
+  static std::shared_ptr<RdbStore> rdbStore_;
 };
 std::shared_ptr<RdbStore> RdbBigIntTest::rdbStore_;
-void RdbBigIntTest::SetUpTestCase(void)
-{
-    int errCode = E_OK;
-    RdbCallback callback;
-    RdbStoreConfig config(PATH_NAME);
-    config.SetName(DATABASE_NAME);
-    RdbHelper::DeleteRdbStore(PATH_NAME);
-    rdbStore_ = RdbHelper::GetRdbStore(config, 1, callback, errCode);
-    EXPECT_NE(rdbStore_, nullptr);
+void RdbBigIntTest::SetUpTestCase(void) {
+  int errCode = E_OK;
+  RdbCallback callback;
+  RdbStoreConfig config(PATH_NAME);
+  config.SetName(DATABASE_NAME);
+  RdbHelper::DeleteRdbStore(PATH_NAME);
+  rdbStore_ = RdbHelper::GetRdbStore(config, 1, callback, errCode);
+  EXPECT_NE(rdbStore_, nullptr);
 }
 
-void RdbBigIntTest::TearDownTestCase(void)
-{
-    rdbStore_ = nullptr;
-    RdbHelper::DeleteRdbStore(PATH_NAME);
+void RdbBigIntTest::TearDownTestCase(void) {
+  rdbStore_ = nullptr;
+  RdbHelper::DeleteRdbStore(PATH_NAME);
 }
 
-void RdbBigIntTest::SetUp(void)
-{
-    rdbStore_->ExecuteSql(DROP_TABLE);
-    rdbStore_->ExecuteSql(CREATE_TABLE);
+void RdbBigIntTest::SetUp(void) {
+  rdbStore_->ExecuteSql(DROP_TABLE);
+  rdbStore_->ExecuteSql(CREATE_TABLE);
 }
 
-void RdbBigIntTest::TearDown(void)
-{
-    rdbStore_->ExecuteSql(DROP_TABLE);
-}
+void RdbBigIntTest::TearDown(void) { rdbStore_->ExecuteSql(DROP_TABLE); }
 
 /**
  * @tc.name: Insert_BigInt_INT64
  * @tc.desc: test insert bigint to rdb store
  * @tc.type: FUNC
  */
-HWTEST_F(RdbBigIntTest, Insert_BigInt_INT64, TestSize.Level1)
-{
-    int64_t outRowId = -1;
-    ValuesBucket bucket;
-    bucket.Put("value1", BigInteger(158));
-    bucket.Put("value2", BigInteger(-158));
-    auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+HWTEST_F(RdbBigIntTest, Insert_BigInt_INT64, TestSize.Level1) {
+  int64_t outRowId = -1;
+  ValuesBucket bucket;
+  bucket.Put("value1", BigInteger(158));
+  bucket.Put("value2", BigInteger(-158));
+  auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+  EXPECT_EQ(status, E_OK);
+  auto resultSet =
+      rdbStore_->QuerySql("select value1, value2 from bigint_table");
+  EXPECT_NE(resultSet, nullptr);
+  while (resultSet->GoToNextRow() == E_OK) {
+    RowEntity entity;
+    status = resultSet->GetRow(entity);
     EXPECT_EQ(status, E_OK);
-    auto resultSet = rdbStore_->QuerySql("select value1, value2 from bigint_table");
-    EXPECT_NE(resultSet, nullptr);
-    while (resultSet->GoToNextRow() == E_OK) {
-        RowEntity entity;
-        status = resultSet->GetRow(entity);
-        EXPECT_EQ(status, E_OK);
-        auto value = entity.Get("value1");
-        auto val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == BigInteger(158));
-        }
-        value = entity.Get("value2");
-        val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == BigInteger(-158));
-        }
+    auto value = entity.Get("value1");
+    auto val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == BigInteger(158));
     }
+    value = entity.Get("value2");
+    val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == BigInteger(-158));
+    }
+  }
 }
 
 /**
@@ -117,33 +108,33 @@ HWTEST_F(RdbBigIntTest, Insert_BigInt_INT64, TestSize.Level1)
  * @tc.desc: test insert bigint to rdb store
  * @tc.type: FUNC
  */
-HWTEST_F(RdbBigIntTest, Insert_Step_BigInt_INT64, TestSize.Level1)
-{
-    int64_t outRowId = -1;
-    ValuesBucket bucket;
-    bucket.Put("value1", BigInteger(158));
-    bucket.Put("value2", BigInteger(-158));
-    auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+HWTEST_F(RdbBigIntTest, Insert_Step_BigInt_INT64, TestSize.Level1) {
+  int64_t outRowId = -1;
+  ValuesBucket bucket;
+  bucket.Put("value1", BigInteger(158));
+  bucket.Put("value2", BigInteger(-158));
+  auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+  EXPECT_EQ(status, E_OK);
+  auto resultSet =
+      rdbStore_->QueryByStep("select value1, value2 from bigint_table");
+  EXPECT_NE(resultSet, nullptr);
+  while (resultSet->GoToNextRow() == E_OK) {
+    RowEntity entity;
+    status = resultSet->GetRow(entity);
     EXPECT_EQ(status, E_OK);
-    auto resultSet = rdbStore_->QueryByStep("select value1, value2 from bigint_table");
-    EXPECT_NE(resultSet, nullptr);
-    while (resultSet->GoToNextRow() == E_OK) {
-        RowEntity entity;
-        status = resultSet->GetRow(entity);
-        EXPECT_EQ(status, E_OK);
-        auto value = entity.Get("value1");
-        auto val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == BigInteger(158));
-        }
-        value = entity.Get("value2");
-        val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == BigInteger(-158));
-        }
+    auto value = entity.Get("value1");
+    auto val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == BigInteger(158));
     }
+    value = entity.Get("value2");
+    val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == BigInteger(-158));
+    }
+  }
 }
 
 /**
@@ -151,35 +142,37 @@ HWTEST_F(RdbBigIntTest, Insert_Step_BigInt_INT64, TestSize.Level1)
  * @tc.desc: test insert bigint to rdb store
  * @tc.type: FUNC
  */
-HWTEST_F(RdbBigIntTest, Insert_BigInt_INT128, TestSize.Level1)
-{
-    int64_t outRowId = -1;
-    BigInteger value1 = BigInteger(0, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
-    BigInteger value2 = BigInteger(1, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
-    ValuesBucket bucket;
-    bucket.Put("value1", value1);
-    bucket.Put("value2", value2);
-    auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+HWTEST_F(RdbBigIntTest, Insert_BigInt_INT128, TestSize.Level1) {
+  int64_t outRowId = -1;
+  BigInteger value1 =
+      BigInteger(0, std::vector<uint64_t>{158, 0xDEADDEADDEADDEAD});
+  BigInteger value2 =
+      BigInteger(1, std::vector<uint64_t>{158, 0xDEADDEADDEADDEAD});
+  ValuesBucket bucket;
+  bucket.Put("value1", value1);
+  bucket.Put("value2", value2);
+  auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+  EXPECT_EQ(status, E_OK);
+  auto resultSet =
+      rdbStore_->QuerySql("select value1, value2 from bigint_table");
+  EXPECT_NE(resultSet, nullptr);
+  while (resultSet->GoToNextRow() == E_OK) {
+    RowEntity entity;
+    status = resultSet->GetRow(entity);
     EXPECT_EQ(status, E_OK);
-    auto resultSet = rdbStore_->QuerySql("select value1, value2 from bigint_table");
-    EXPECT_NE(resultSet, nullptr);
-    while (resultSet->GoToNextRow() == E_OK) {
-        RowEntity entity;
-        status = resultSet->GetRow(entity);
-        EXPECT_EQ(status, E_OK);
-        auto value = entity.Get("value1");
-        auto val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == value1);
-        }
-        value = entity.Get("value2");
-        val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == value2);
-        }
+    auto value = entity.Get("value1");
+    auto val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == value1);
     }
+    value = entity.Get("value2");
+    val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == value2);
+    }
+  }
 }
 
 /**
@@ -187,35 +180,37 @@ HWTEST_F(RdbBigIntTest, Insert_BigInt_INT128, TestSize.Level1)
  * @tc.desc: test insert bigint to rdb store
  * @tc.type: FUNC
  */
-HWTEST_F(RdbBigIntTest, GetValue_BigInt_INT128, TestSize.Level1)
-{
-    int64_t outRowId = -1;
-    BigInteger value1 = BigInteger(0, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
-    BigInteger value2 = BigInteger(1, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
-    ValuesBucket bucket;
-    bucket.Put("value1", value1);
-    bucket.Put("value2", value2);
-    auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+HWTEST_F(RdbBigIntTest, GetValue_BigInt_INT128, TestSize.Level1) {
+  int64_t outRowId = -1;
+  BigInteger value1 =
+      BigInteger(0, std::vector<uint64_t>{158, 0xDEADDEADDEADDEAD});
+  BigInteger value2 =
+      BigInteger(1, std::vector<uint64_t>{158, 0xDEADDEADDEADDEAD});
+  ValuesBucket bucket;
+  bucket.Put("value1", value1);
+  bucket.Put("value2", value2);
+  auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+  EXPECT_EQ(status, E_OK);
+  auto resultSet =
+      rdbStore_->QuerySql("select value1, value2 from bigint_table");
+  EXPECT_NE(resultSet, nullptr);
+  while (resultSet->GoToNextRow() == E_OK) {
+    ValueObject object;
+    status = resultSet->Get(0, object);
     EXPECT_EQ(status, E_OK);
-    auto resultSet = rdbStore_->QuerySql("select value1, value2 from bigint_table");
-    EXPECT_NE(resultSet, nullptr);
-    while (resultSet->GoToNextRow() == E_OK) {
-        ValueObject object;
-        status = resultSet->Get(0, object);
-        EXPECT_EQ(status, E_OK);
-        auto val = std::get_if<BigInteger>(&object.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == value1);
-        }
-        status = resultSet->Get(1, object);
-        EXPECT_EQ(status, E_OK);
-        val = std::get_if<BigInteger>(&object.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == value2);
-        }
+    auto val = std::get_if<BigInteger>(&object.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == value1);
     }
+    status = resultSet->Get(1, object);
+    EXPECT_EQ(status, E_OK);
+    val = std::get_if<BigInteger>(&object.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == value2);
+    }
+  }
 }
 
 /**
@@ -223,35 +218,37 @@ HWTEST_F(RdbBigIntTest, GetValue_BigInt_INT128, TestSize.Level1)
  * @tc.desc: test insert bigint to rdb store
  * @tc.type: FUNC
  */
-HWTEST_F(RdbBigIntTest, Insert_Step_BigInt_INT128, TestSize.Level1)
-{
-    int64_t outRowId = -1;
-    BigInteger value1 = BigInteger(0, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
-    BigInteger value2 = BigInteger(1, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
-    ValuesBucket bucket;
-    bucket.Put("value1", value1);
-    bucket.Put("value2", value2);
-    auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+HWTEST_F(RdbBigIntTest, Insert_Step_BigInt_INT128, TestSize.Level1) {
+  int64_t outRowId = -1;
+  BigInteger value1 =
+      BigInteger(0, std::vector<uint64_t>{158, 0xDEADDEADDEADDEAD});
+  BigInteger value2 =
+      BigInteger(1, std::vector<uint64_t>{158, 0xDEADDEADDEADDEAD});
+  ValuesBucket bucket;
+  bucket.Put("value1", value1);
+  bucket.Put("value2", value2);
+  auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+  EXPECT_EQ(status, E_OK);
+  auto resultSet =
+      rdbStore_->QueryByStep("select value1, value2 from bigint_table");
+  EXPECT_NE(resultSet, nullptr);
+  while (resultSet->GoToNextRow() == E_OK) {
+    RowEntity entity;
+    status = resultSet->GetRow(entity);
     EXPECT_EQ(status, E_OK);
-    auto resultSet = rdbStore_->QueryByStep("select value1, value2 from bigint_table");
-    EXPECT_NE(resultSet, nullptr);
-    while (resultSet->GoToNextRow() == E_OK) {
-        RowEntity entity;
-        status = resultSet->GetRow(entity);
-        EXPECT_EQ(status, E_OK);
-        auto value = entity.Get("value1");
-        auto val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == value1);
-        }
-        value = entity.Get("value2");
-        val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == value2);
-        }
+    auto value = entity.Get("value1");
+    auto val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == value1);
     }
+    value = entity.Get("value2");
+    val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == value2);
+    }
+  }
 }
 
 /**
@@ -259,41 +256,41 @@ HWTEST_F(RdbBigIntTest, Insert_Step_BigInt_INT128, TestSize.Level1)
  * @tc.desc: test insert bigint to rdb store
  * @tc.type: FUNC
  */
-HWTEST_F(RdbBigIntTest, Insert_BigInt_INTRand, TestSize.Level1)
-{
-    int64_t outRowId = -1;
-    std::vector<uint64_t> u64Val(2 + rand() % 100, 0);
-    for (int i = 0; i < u64Val.size(); ++i) {
-        uint64_t high = uint64_t(rand());
-        uint64_t low = uint64_t(rand());
-        u64Val[i] = (high << 32) | low;
-    }
-    BigInteger value1 = BigInteger(0, std::vector<uint64_t>(u64Val));
-    BigInteger value2 = BigInteger(1, std::vector<uint64_t>(u64Val));
-    ValuesBucket bucket;
-    bucket.Put("value1", value1);
-    bucket.Put("value2", value2);
-    auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+HWTEST_F(RdbBigIntTest, Insert_BigInt_INTRand, TestSize.Level1) {
+  int64_t outRowId = -1;
+  std::vector<uint64_t> u64Val(2 + rand() % 100, 0);
+  for (int i = 0; i < u64Val.size(); ++i) {
+    uint64_t high = uint64_t(rand());
+    uint64_t low = uint64_t(rand());
+    u64Val[i] = (high << 32) | low;
+  }
+  BigInteger value1 = BigInteger(0, std::vector<uint64_t>(u64Val));
+  BigInteger value2 = BigInteger(1, std::vector<uint64_t>(u64Val));
+  ValuesBucket bucket;
+  bucket.Put("value1", value1);
+  bucket.Put("value2", value2);
+  auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+  EXPECT_EQ(status, E_OK);
+  auto resultSet =
+      rdbStore_->QuerySql("select value1, value2 from bigint_table");
+  EXPECT_NE(resultSet, nullptr);
+  while (resultSet->GoToNextRow() == E_OK) {
+    RowEntity entity;
+    status = resultSet->GetRow(entity);
     EXPECT_EQ(status, E_OK);
-    auto resultSet = rdbStore_->QuerySql("select value1, value2 from bigint_table");
-    EXPECT_NE(resultSet, nullptr);
-    while (resultSet->GoToNextRow() == E_OK) {
-        RowEntity entity;
-        status = resultSet->GetRow(entity);
-        EXPECT_EQ(status, E_OK);
-        auto value = entity.Get("value1");
-        auto val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == value1);
-        }
-        value = entity.Get("value2");
-        val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == value2);
-        }
+    auto value = entity.Get("value1");
+    auto val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == value1);
     }
+    value = entity.Get("value2");
+    val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == value2);
+    }
+  }
 }
 
 /**
@@ -301,41 +298,41 @@ HWTEST_F(RdbBigIntTest, Insert_BigInt_INTRand, TestSize.Level1)
  * @tc.desc: test insert bigint to rdb store
  * @tc.type: FUNC
  */
-HWTEST_F(RdbBigIntTest, Insert_Step_BigInt_INTRand, TestSize.Level1)
-{
-    int64_t outRowId = -1;
-    std::vector<uint64_t> u64Val(2 + rand() % 100, 0);
-    for (int i = 0; i < u64Val.size(); ++i) {
-        uint64_t high = uint64_t(rand());
-        uint64_t low = uint64_t(rand());
-        u64Val[i] = (high << 32) | low;
-    }
-    BigInteger value1 = BigInteger(0, std::vector<uint64_t>(u64Val));
-    BigInteger value2 = BigInteger(1, std::vector<uint64_t>(u64Val));
-    ValuesBucket bucket;
-    bucket.Put("value1", value1);
-    bucket.Put("value2", value2);
-    auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+HWTEST_F(RdbBigIntTest, Insert_Step_BigInt_INTRand, TestSize.Level1) {
+  int64_t outRowId = -1;
+  std::vector<uint64_t> u64Val(2 + rand() % 100, 0);
+  for (int i = 0; i < u64Val.size(); ++i) {
+    uint64_t high = uint64_t(rand());
+    uint64_t low = uint64_t(rand());
+    u64Val[i] = (high << 32) | low;
+  }
+  BigInteger value1 = BigInteger(0, std::vector<uint64_t>(u64Val));
+  BigInteger value2 = BigInteger(1, std::vector<uint64_t>(u64Val));
+  ValuesBucket bucket;
+  bucket.Put("value1", value1);
+  bucket.Put("value2", value2);
+  auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+  EXPECT_EQ(status, E_OK);
+  auto resultSet =
+      rdbStore_->QueryByStep("select value1, value2 from bigint_table");
+  EXPECT_NE(resultSet, nullptr);
+  while (resultSet->GoToNextRow() == E_OK) {
+    RowEntity entity;
+    status = resultSet->GetRow(entity);
     EXPECT_EQ(status, E_OK);
-    auto resultSet = rdbStore_->QueryByStep("select value1, value2 from bigint_table");
-    EXPECT_NE(resultSet, nullptr);
-    while (resultSet->GoToNextRow() == E_OK) {
-        RowEntity entity;
-        status = resultSet->GetRow(entity);
-        EXPECT_EQ(status, E_OK);
-        auto value = entity.Get("value1");
-        auto val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == value1);
-        }
-        value = entity.Get("value2");
-        val = std::get_if<BigInteger>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_TRUE(*val == value2);
-        }
+    auto value = entity.Get("value1");
+    auto val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == value1);
     }
+    value = entity.Get("value2");
+    val = std::get_if<BigInteger>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_TRUE(*val == value2);
+    }
+  }
 }
 
 /**
@@ -343,37 +340,36 @@ HWTEST_F(RdbBigIntTest, Insert_Step_BigInt_INTRand, TestSize.Level1)
  * @tc.desc: test insert bigint to rdb store
  * @tc.type: FUNC
  */
-HWTEST_F(RdbBigIntTest, Insert_Floats, TestSize.Level1)
-{
-    int64_t outRowId = -1;
-    std::vector<uint64_t> u64Val(2 + rand() % 100, 0);
-    for (int i = 0; i < u64Val.size(); ++i) {
-        uint64_t high = uint64_t(rand());
-        uint64_t low = uint64_t(rand());
-        u64Val[i] = (high << 32) | low;
-    }
-    BigInteger value1 = BigInteger(0, std::vector<uint64_t>(u64Val));
-    BigInteger value2 = BigInteger(1, std::vector<uint64_t>(u64Val));
-    Floats value3 = { 0.1, 2.2, 3.3, 0.5 };
-    ValuesBucket bucket;
-    bucket.Put("value1", value1);
-    bucket.Put("value2", value2);
-    bucket.Put("value3", value3);
-    auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+HWTEST_F(RdbBigIntTest, Insert_Floats, TestSize.Level1) {
+  int64_t outRowId = -1;
+  std::vector<uint64_t> u64Val(2 + rand() % 100, 0);
+  for (int i = 0; i < u64Val.size(); ++i) {
+    uint64_t high = uint64_t(rand());
+    uint64_t low = uint64_t(rand());
+    u64Val[i] = (high << 32) | low;
+  }
+  BigInteger value1 = BigInteger(0, std::vector<uint64_t>(u64Val));
+  BigInteger value2 = BigInteger(1, std::vector<uint64_t>(u64Val));
+  Floats value3 = {0.1, 2.2, 3.3, 0.5};
+  ValuesBucket bucket;
+  bucket.Put("value1", value1);
+  bucket.Put("value2", value2);
+  bucket.Put("value3", value3);
+  auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+  EXPECT_EQ(status, E_OK);
+  auto resultSet = rdbStore_->QuerySql("select * from bigint_table");
+  EXPECT_NE(resultSet, nullptr);
+  while (resultSet->GoToNextRow() == E_OK) {
+    RowEntity entity;
+    status = resultSet->GetRow(entity);
     EXPECT_EQ(status, E_OK);
-    auto resultSet = rdbStore_->QuerySql("select * from bigint_table");
-    EXPECT_NE(resultSet, nullptr);
-    while (resultSet->GoToNextRow() == E_OK) {
-        RowEntity entity;
-        status = resultSet->GetRow(entity);
-        EXPECT_EQ(status, E_OK);
-        auto value = entity.Get("value3");
-        auto val = std::get_if<Floats>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_EQ(*val, value3);
-        }
+    auto value = entity.Get("value3");
+    auto val = std::get_if<Floats>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_EQ(*val, value3);
     }
+  }
 }
 
 /**
@@ -381,36 +377,35 @@ HWTEST_F(RdbBigIntTest, Insert_Floats, TestSize.Level1)
  * @tc.desc: test insert bigint to rdb store
  * @tc.type: FUNC
  */
-HWTEST_F(RdbBigIntTest, Insert_Step_Floats, TestSize.Level1)
-{
-    int64_t outRowId = -1;
-    std::vector<uint64_t> u64Val(2 + rand() % 100, 0);
-    for (int i = 0; i < u64Val.size(); ++i) {
-        uint64_t high = uint64_t(rand());
-        uint64_t low = uint64_t(rand());
-        u64Val[i] = (high << 32) | low;
-    }
-    BigInteger value1 = BigInteger(0, std::vector<uint64_t>(u64Val));
-    BigInteger value2 = BigInteger(1, std::vector<uint64_t>(u64Val));
-    Floats value3 = { 0.1, 2.2, 3.3, 0.5 };
-    ValuesBucket bucket;
-    bucket.Put("value1", value1);
-    bucket.Put("value2", value2);
-    bucket.Put("value3", value3);
-    auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+HWTEST_F(RdbBigIntTest, Insert_Step_Floats, TestSize.Level1) {
+  int64_t outRowId = -1;
+  std::vector<uint64_t> u64Val(2 + rand() % 100, 0);
+  for (int i = 0; i < u64Val.size(); ++i) {
+    uint64_t high = uint64_t(rand());
+    uint64_t low = uint64_t(rand());
+    u64Val[i] = (high << 32) | low;
+  }
+  BigInteger value1 = BigInteger(0, std::vector<uint64_t>(u64Val));
+  BigInteger value2 = BigInteger(1, std::vector<uint64_t>(u64Val));
+  Floats value3 = {0.1, 2.2, 3.3, 0.5};
+  ValuesBucket bucket;
+  bucket.Put("value1", value1);
+  bucket.Put("value2", value2);
+  bucket.Put("value3", value3);
+  auto status = rdbStore_->Insert(outRowId, "bigint_table", bucket);
+  EXPECT_EQ(status, E_OK);
+  auto resultSet = rdbStore_->QueryByStep("select * from bigint_table");
+  EXPECT_NE(resultSet, nullptr);
+  while (resultSet->GoToNextRow() == E_OK) {
+    RowEntity entity;
+    status = resultSet->GetRow(entity);
     EXPECT_EQ(status, E_OK);
-    auto resultSet = rdbStore_->QueryByStep("select * from bigint_table");
-    EXPECT_NE(resultSet, nullptr);
-    while (resultSet->GoToNextRow() == E_OK) {
-        RowEntity entity;
-        status = resultSet->GetRow(entity);
-        EXPECT_EQ(status, E_OK);
-        auto value = entity.Get("value3");
-        auto val = std::get_if<Floats>(&value.value);
-        EXPECT_NE(val, nullptr);
-        if (val != nullptr) {
-            EXPECT_EQ(*val, value3);
-        }
+    auto value = entity.Get("value3");
+    auto val = std::get_if<Floats>(&value.value);
+    EXPECT_NE(val, nullptr);
+    if (val != nullptr) {
+      EXPECT_EQ(*val, value3);
     }
+  }
 }
 } // namespace Test

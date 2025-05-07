@@ -16,91 +16,92 @@
 #ifndef AUDIO_RENDERER_UNIT_TEST_H
 #define AUDIO_RENDERER_UNIT_TEST_H
 
-#include <functional>
-#include "gtest/gtest.h"
 #include "audio_renderer.h"
+#include "gtest/gtest.h"
+#include <functional>
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioRendererCallbackTest : public AudioRendererCallback {
 public:
-    void OnInterrupt(const InterruptEvent &interruptEvent) override;
-    void OnStateChange(const RendererState state, const StateChangeCmdType cmdType) override {}
+  void OnInterrupt(const InterruptEvent &interruptEvent) override;
+  void OnStateChange(const RendererState state,
+                     const StateChangeCmdType cmdType) override {}
 };
 
-class AudioRendererDeviceChangeCallbackTest : public AudioRendererDeviceChangeCallback {
+class AudioRendererDeviceChangeCallbackTest
+    : public AudioRendererDeviceChangeCallback {
 public:
-    virtual void OnStateChange(const DeviceInfo &deviceInfo) override {}
-    virtual void RemoveAllCallbacks() override {}
+  virtual void OnStateChange(const DeviceInfo &deviceInfo) override {}
+  virtual void RemoveAllCallbacks() override {}
 };
 
-class AudioRendererPolicyServiceDiedCallbackTest : public AudioRendererPolicyServiceDiedCallback {
+class AudioRendererPolicyServiceDiedCallbackTest
+    : public AudioRendererPolicyServiceDiedCallback {
 public:
-    virtual void OnAudioPolicyServiceDied() override {}
+  virtual void OnAudioPolicyServiceDied() override {}
 };
 
 class RendererPositionCallbackTest : public RendererPositionCallback {
 public:
-    void OnMarkReached(const int64_t &framePosition) override {}
+  void OnMarkReached(const int64_t &framePosition) override {}
 };
 
-class RendererPeriodPositionCallbackTest : public RendererPeriodPositionCallback {
+class RendererPeriodPositionCallbackTest
+    : public RendererPeriodPositionCallback {
 public:
-    void OnPeriodReached(const int64_t &frameNumber) override {}
+  void OnPeriodReached(const int64_t &frameNumber) override {}
 };
 
 class AudioRenderModeCallbackTest : public AudioRendererWriteCallback {
 public:
-    void OnWriteData(size_t length) override;
+  void OnWriteData(size_t length) override;
 };
 
 class AudioRendererWriteCallbackMock : public AudioRendererWriteCallback {
 public:
-    void OnWriteData(size_t length)
-    {
-        exeCount_++;
-        if (executor_) {
-            executor_(length);
-        }
+  void OnWriteData(size_t length) {
+    exeCount_++;
+    if (executor_) {
+      executor_(length);
     }
+  }
 
-    void Install(std::function<void(size_t)> executor)
-    {
-        executor_ = executor;
-    }
+  void Install(std::function<void(size_t)> executor) { executor_ = executor; }
 
-    uint32_t GetExeCount()
-    {
-        return exeCount_;
-    }
+  uint32_t GetExeCount() { return exeCount_; }
+
 private:
-    std::function<void(size_t)> executor_;
-    std::atomic<uint32_t> exeCount_ = 0;
+  std::function<void(size_t)> executor_;
+  std::atomic<uint32_t> exeCount_ = 0;
 };
 
 class AudioRendererUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
-    // Init Renderer
-    static int32_t InitializeRenderer(std::unique_ptr<AudioRenderer> &audioRenderer);
-    // Init Renderer Options
-    static void InitializeRendererOptions(AudioRendererOptions &rendererOptions);
-    // Init 3DRenderer Options
-    static void InitializeRendererSpatialOptions(AudioRendererOptions &rendererOptions);
-    // Allocate memory
-    static void GetBuffersAndLen(std::unique_ptr<AudioRenderer> &audioRenderer,
-        uint8_t *&buffer, uint8_t *&metaBuffer, size_t &bufferLen);
-    // Release memory
-    static void ReleaseBufferAndFiles(uint8_t *&buffer, uint8_t *&metaBuffer,
-        FILE *&wavFile, FILE *&metaFile);
-    static InterruptEvent interruptEventTest_;
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
+  // Init Renderer
+  static int32_t
+  InitializeRenderer(std::unique_ptr<AudioRenderer> &audioRenderer);
+  // Init Renderer Options
+  static void InitializeRendererOptions(AudioRendererOptions &rendererOptions);
+  // Init 3DRenderer Options
+  static void
+  InitializeRendererSpatialOptions(AudioRendererOptions &rendererOptions);
+  // Allocate memory
+  static void GetBuffersAndLen(std::unique_ptr<AudioRenderer> &audioRenderer,
+                               uint8_t *&buffer, uint8_t *&metaBuffer,
+                               size_t &bufferLen);
+  // Release memory
+  static void ReleaseBufferAndFiles(uint8_t *&buffer, uint8_t *&metaBuffer,
+                                    FILE *&wavFile, FILE *&metaFile);
+  static InterruptEvent interruptEventTest_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

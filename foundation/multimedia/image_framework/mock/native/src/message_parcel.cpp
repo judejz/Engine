@@ -16,14 +16,10 @@
 #include "message_parcel.h"
 
 namespace OHOS {
-bool WriteFileDescriptor(int fd)
-{
-    (void)fd;
-    return false;
+bool WriteFileDescriptor(int fd) {
+  (void)fd;
+  return false;
 }
 
-int ReadFileDescriptor()
-{
-    return 0;
-}
+int ReadFileDescriptor() { return 0; }
 } // namespace OHOS

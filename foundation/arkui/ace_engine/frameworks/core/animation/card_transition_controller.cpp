@@ -98,8 +98,8 @@ void CardTransitionController::PrepareTransition()
     CreateExternalAnimation(cardRender->GetLayoutSize().Height(), cardRender->GetGlobalOffset().GetY());
 }
 
-void CardTransitionController::CreateCardAnimation(const RefPtr<Element>& cardComposeElement,
-    const Offset& globalOffset, const RRect& rrect)
+void CardTransitionController::CreateCardAnimation(
+    const RefPtr<Element>& cardComposeElement, const Offset& globalOffset, const RRect& rrect)
 {
     auto listItemElement = cardComposeElement->GetFirstChild();
     if (!listItemElement) {
@@ -134,8 +134,8 @@ void CardTransitionController::CreateCardAnimation(const RefPtr<Element>& cardCo
     AddStopListener(weakTransform);
 }
 
-void CardTransitionController::CreateCardTranslateAnimation(const WeakPtr<RenderTransform>& weakTransform,
-    const Offset& globalOffset, const Offset& marginOffset)
+void CardTransitionController::CreateCardTranslateAnimation(
+    const WeakPtr<RenderTransform>& weakTransform, const Offset& globalOffset, const Offset& marginOffset)
 {
     auto pipelineContext = context_.Upgrade();
     if (!pipelineContext) {
@@ -154,8 +154,8 @@ void CardTransitionController::CreateCardTranslateAnimation(const WeakPtr<Render
     controller_->AddInterpolator(offsetAnimation);
 }
 
-void CardTransitionController::CreateCardScaleAnimation(const WeakPtr<RenderTransform>& weakTransform,
-    const RRect& rrect)
+void CardTransitionController::CreateCardScaleAnimation(
+    const WeakPtr<RenderTransform>& weakTransform, const RRect& rrect)
 {
     auto pipelineContext = context_.Upgrade();
     if (!pipelineContext) {
@@ -324,11 +324,11 @@ RefPtr<Element> CardTransitionController::GetCardTransformElement(const RefPtr<E
 {
     auto childElement = element->GetFirstChild();
     while (childElement) {
-        auto composedElement =  AceType::DynamicCast<ComposedElement>(childElement);
+        auto composedElement = AceType::DynamicCast<ComposedElement>(childElement);
         if (composedElement) {
             return nullptr;
         }
-        auto transformElement =  AceType::DynamicCast<TransformElement>(childElement);
+        auto transformElement = AceType::DynamicCast<TransformElement>(childElement);
         if (transformElement) {
             return transformElement;
         }

@@ -33,12 +33,13 @@ struct KawaseParameter {
 
     KawaseParameter(const Drawing::Rect& s, const Drawing::Rect& d, int r,
         std::shared_ptr<Drawing::ColorFilter> color = nullptr, float a = 0.f)
-        : src(s), dst(d), radius(r), colorFilter(color), alpha(a) {}
+        : src(s), dst(d), radius(r), colorFilter(color), alpha(a)
+    {}
 };
 class KawaseBlurFilter {
 public:
-    bool ApplyKawaseBlur(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const KawaseParameter& param);
+    bool ApplyKawaseBlur(
+        Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const KawaseParameter& param);
     static KawaseBlurFilter* GetKawaseBlurFilter()
     {
         static thread_local KawaseBlurFilter* filter;
@@ -59,13 +60,13 @@ private:
     KawaseBlurFilter();
     ~KawaseBlurFilter();
     KawaseBlurFilter(const KawaseBlurFilter& filter);
-    const KawaseBlurFilter &operator=(const KawaseBlurFilter& filter);
-    static Drawing::Matrix GetShaderTransform(const Drawing::Canvas* canvas, const Drawing::Rect& blurRect,
-        float scaleW = 1.0f, float scaleH = 1.0f);
+    const KawaseBlurFilter& operator=(const KawaseBlurFilter& filter);
+    static Drawing::Matrix GetShaderTransform(
+        const Drawing::Canvas* canvas, const Drawing::Rect& blurRect, float scaleW = 1.0f, float scaleH = 1.0f);
     void CheckInputImage(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
         const KawaseParameter& param, std::shared_ptr<Drawing::Image>& checkedImage);
-    void OutputOriginalImage(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const KawaseParameter& param);
+    void OutputOriginalImage(
+        Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const KawaseParameter& param);
     std::shared_ptr<Drawing::ShaderEffect> ApplySimpleFilter(Drawing::Canvas& canvas,
         const std::shared_ptr<Drawing::Image>& input, const Drawing::Matrix& blurMatrix,
         const Drawing::ImageInfo& scaledInfo, const Drawing::SamplingOptions& linear) const;
@@ -79,7 +80,7 @@ private:
     void SetupSimpleFilter();
 
     static constexpr float baseBlurScale = 0.5f; // base downSample radio
-    static constexpr uint32_t kMaxPasses = 4; // Maximum number of render passes
+    static constexpr uint32_t kMaxPasses = 4;    // Maximum number of render passes
     static constexpr uint32_t kMaxPassesLargeRadius = 7;
     static constexpr float kDilatedConvolution = 2.0f;
     static constexpr float kDilatedConvolutionLargeRadius = 4.6f;

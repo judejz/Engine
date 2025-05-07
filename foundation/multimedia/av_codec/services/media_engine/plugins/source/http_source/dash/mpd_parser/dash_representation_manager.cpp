@@ -20,109 +20,110 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
-DashRepresentationManager::DashRepresentationManager(DashRepresentationInfo *rep)
-{
-    SetRepresentationInfo(rep);
+DashRepresentationManager::DashRepresentationManager(
+    DashRepresentationInfo *rep) {
+  SetRepresentationInfo(rep);
 }
 
-DashRepresentationManager::~DashRepresentationManager()
-{
-    Clear();
+DashRepresentationManager::~DashRepresentationManager() { Clear(); }
+
+void DashRepresentationManager::Reset() {
+  this->representationInfo_ = nullptr;
+  this->previousRepresentationInfo_ = nullptr;
+  Clear();
 }
 
-void DashRepresentationManager::Reset()
-{
-    this->representationInfo_ = nullptr;
-    this->previousRepresentationInfo_ = nullptr;
-    Clear();
+void DashRepresentationManager::SetRepresentationInfo(
+    DashRepresentationInfo *rep) {
+  representationInfo_ = rep;
+  // if representationInfo changed, update it
+  if (previousRepresentationInfo_ == nullptr ||
+      previousRepresentationInfo_ != rep) {
+    Init();
+    previousRepresentationInfo_ = rep;
+  }
 }
 
-void DashRepresentationManager::SetRepresentationInfo(DashRepresentationInfo *rep)
-{
-    representationInfo_ = rep;
-    // if representationInfo changed, update it
-    if (previousRepresentationInfo_ == nullptr || previousRepresentationInfo_ != rep) {
-        Init();
-        previousRepresentationInfo_ = rep;
-    }
+void DashRepresentationManager::Init() {
+  if (this->representationInfo_ == nullptr) {
+    return;
+  }
+
+  // before init, clear initSegment
+  Clear();
+
+  // ----------  init initial segment -------------------
+  ParseInitSegment();
 }
 
-void DashRepresentationManager::Init()
-{
-    if (this->representationInfo_ == nullptr) {
-        return;
-    }
+void DashRepresentationManager::Clear() {
+  if (initSegment_ != nullptr) {
+    delete initSegment_;
+    initSegment_ = nullptr;
+  }
 
-    // before init, clear initSegment
-    Clear();
-
-    // ----------  init initial segment -------------------
-    ParseInitSegment();
+  this->segTmpltFlag_ = 0;
 }
 
-void DashRepresentationManager::Clear()
-{
+void DashRepresentationManager::ParseInitSegment() {
+  if (representationInfo_->representationSegBase_ &&
+      representationInfo_->representationSegBase_->initialization_) {
+    // first get initSegment from <Representation> <SegmentBase> <Initialization
+    // /> </SegmentBase> </Representation>
+    initSegment_ = CloneUrlType(
+        representationInfo_->representationSegBase_->initialization_);
+  } else if (representationInfo_->representationSegList_ &&
+             representationInfo_->representationSegList_->multSegBaseInfo_
+                 .segBaseInfo_.initialization_) {
+    // Second get initSegment from <SegmentList> <Initialization
+    // sourceURL="seg-m-init.mp4"/> </SegmentList>
+    initSegment_ =
+        CloneUrlType(representationInfo_->representationSegList_
+                         ->multSegBaseInfo_.segBaseInfo_.initialization_);
+  } else if (representationInfo_->representationSegTmplt_) {
+    ParseInitSegmentBySegTmplt();
+  } else if (initSegment_ != nullptr) {
+    delete initSegment_;
+    initSegment_ = nullptr;
+  }
+
+  // if sourceUrl is not present, use BaseURL, use BaseURL in mpd
+}
+
+void DashRepresentationManager::ParseInitSegmentBySegTmplt() {
+  if (representationInfo_->representationSegTmplt_->multSegBaseInfo_
+          .segBaseInfo_.initialization_) {
+    initSegment_ =
+        CloneUrlType(representationInfo_->representationSegTmplt_
+                         ->multSegBaseInfo_.segBaseInfo_.initialization_);
+  } else if (representationInfo_->representationSegTmplt_
+                 ->segTmpltInitialization_.length() > 0) {
+    initSegment_ = new DashUrlType;
     if (initSegment_ != nullptr) {
-        delete initSegment_;
-        initSegment_ = nullptr;
+      initSegment_->sourceUrl_ =
+          representationInfo_->representationSegTmplt_->segTmpltInitialization_;
+      this->segTmpltFlag_ = 1;
     }
-
-    this->segTmpltFlag_ = 0;
+  } else if (initSegment_ != nullptr) {
+    delete initSegment_;
+    initSegment_ = nullptr;
+  }
 }
 
-void DashRepresentationManager::ParseInitSegment()
-{
-    if (representationInfo_->representationSegBase_ && representationInfo_->representationSegBase_->initialization_) {
-        // first get initSegment from <Representation> <SegmentBase> <Initialization /> </SegmentBase> </Representation>
-        initSegment_ = CloneUrlType(representationInfo_->representationSegBase_->initialization_);
-    } else if (representationInfo_->representationSegList_ &&
-               representationInfo_->representationSegList_->multSegBaseInfo_.segBaseInfo_.initialization_) {
-        // Second get initSegment from <SegmentList> <Initialization sourceURL="seg-m-init.mp4"/> </SegmentList>
-        initSegment_ =
-            CloneUrlType(representationInfo_->representationSegList_->multSegBaseInfo_.segBaseInfo_.initialization_);
-    } else if (representationInfo_->representationSegTmplt_) {
-        ParseInitSegmentBySegTmplt();
-    } else if (initSegment_ != nullptr) {
-        delete initSegment_;
-        initSegment_ = nullptr;
-    }
-
-    // if sourceUrl is not present, use BaseURL, use BaseURL in mpd
+DashUrlType *DashRepresentationManager::GetInitSegment(int32_t &flag) {
+  flag = this->segTmpltFlag_;
+  return this->initSegment_;
 }
 
-void DashRepresentationManager::ParseInitSegmentBySegTmplt()
-{
-    if (representationInfo_->representationSegTmplt_->multSegBaseInfo_.segBaseInfo_.initialization_) {
-        initSegment_ =
-            CloneUrlType(representationInfo_->representationSegTmplt_->multSegBaseInfo_.segBaseInfo_.initialization_);
-    } else if (representationInfo_->representationSegTmplt_->segTmpltInitialization_.length() > 0) {
-        initSegment_ = new DashUrlType;
-        if (initSegment_ != nullptr) {
-            initSegment_->sourceUrl_ = representationInfo_->representationSegTmplt_->segTmpltInitialization_;
-            this->segTmpltFlag_ = 1;
-        }
-    } else if (initSegment_ != nullptr) {
-        delete initSegment_;
-        initSegment_ = nullptr;
-    }
+DashRepresentationInfo *DashRepresentationManager::GetRepresentationInfo() {
+  return this->representationInfo_;
 }
 
-DashUrlType *DashRepresentationManager::GetInitSegment(int32_t &flag)
-{
-    flag = this->segTmpltFlag_;
-    return this->initSegment_;
+DashRepresentationInfo *
+DashRepresentationManager::GetPreviousRepresentationInfo() {
+  return this->previousRepresentationInfo_;
 }
-
-DashRepresentationInfo *DashRepresentationManager::GetRepresentationInfo()
-{
-    return this->representationInfo_;
-}
-
-DashRepresentationInfo *DashRepresentationManager::GetPreviousRepresentationInfo()
-{
-    return this->previousRepresentationInfo_;
-}
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

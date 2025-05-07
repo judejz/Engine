@@ -159,8 +159,8 @@ HWTEST_F(RelativeContainerTestTwoNg, BarrierTest001, TestSize.Level1)
         ViewStackProcessor::GetInstance()->Pop();
 
         /**
-        * add first child
-        */
+         * add first child
+         */
         TextModelNG textModelSecond;
         textModelSecond.Create("text2");
         ViewAbstract::SetWidth(CalcLength(100.0f));
@@ -169,8 +169,8 @@ HWTEST_F(RelativeContainerTestTwoNg, BarrierTest001, TestSize.Level1)
         ViewStackProcessor::GetInstance()->Pop();
 
         /**
-        * add second child
-        */
+         * add second child
+         */
         TextModelNG textModelThird;
         textModelThird.Create("text3");
         ViewAbstract::SetWidth(CalcLength(100.0f));
@@ -178,8 +178,8 @@ HWTEST_F(RelativeContainerTestTwoNg, BarrierTest001, TestSize.Level1)
         ViewAbstract::SetInspectorId("text3");
 
         /**
-        * add third child, set align rules
-        */
+         * add third child, set align rules
+         */
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
         RelativeContainerTestUtilsNG::AddAlignRule(
             "barrier1", AlignDirection::LEFT, HorizontalAlign::START, thirdTextAlignRules);
@@ -471,8 +471,8 @@ HWTEST_F(RelativeContainerTestTwoNg, BarrierTest006, TestSize.Level1)
         ViewStackProcessor::GetInstance()->Pop();
 
         /**
-        * no referenceId.
-        */
+         * no referenceId.
+         */
         BarrierInfo firstBarrierInfo;
         firstBarrierInfo.id = "barrier1";
         firstBarrierInfo.direction = BarrierDirection::LEFT;
@@ -532,8 +532,8 @@ HWTEST_F(RelativeContainerTestTwoNg, BarrierTest007, TestSize.Level1)
         ViewStackProcessor::GetInstance()->Pop();
 
         /**
-        * use reference id text4, and text4 not exist, test barrier.
-        */
+         * use reference id text4, and text4 not exist, test barrier.
+         */
         BarrierInfo firstBarrierInfo;
         firstBarrierInfo.id = "barrier1";
         firstBarrierInfo.direction = BarrierDirection::LEFT;
@@ -1024,12 +1024,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest001, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ChainInfo chainInfo;
         chainInfo.direction = LineDirection::HORIZONTAL;
@@ -1040,24 +1040,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest001, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1083,12 +1083,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest002, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ChainInfo chainInfo;
         chainInfo.direction = LineDirection::HORIZONTAL;
@@ -1099,24 +1099,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest002, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1142,12 +1142,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest003, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ChainInfo chainInfo;
         chainInfo.direction = LineDirection::HORIZONTAL;
@@ -1158,24 +1158,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest003, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1201,12 +1201,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest004, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ViewAbstract::SetBias(std::make_pair(0.0f, 0.0f));
         ChainInfo chainInfo;
@@ -1218,24 +1218,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest004, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1261,12 +1261,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest005, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ChainInfo chainInfo;
         chainInfo.direction = LineDirection::VERTICAL;
@@ -1277,24 +1277,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest005, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1320,12 +1320,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest006, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ChainInfo chainInfo;
         chainInfo.direction = LineDirection::VERTICAL;
@@ -1336,24 +1336,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest006, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1379,12 +1379,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest007, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ChainInfo chainInfo;
         chainInfo.direction = LineDirection::VERTICAL;
@@ -1395,24 +1395,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest007, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1438,12 +1438,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest008, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ViewAbstract::SetBias(std::make_pair(0.0f, 0.0f));
         ChainInfo chainInfo;
@@ -1455,24 +1455,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest008, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1498,8 +1498,8 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest009, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ViewAbstract::SetBias(std::make_pair(0.0f, 0.0f));
         ChainInfo chainInfo;
@@ -1511,16 +1511,16 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest009, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1546,10 +1546,10 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest010, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ViewAbstract::SetBias(std::make_pair(0.0f, 0.0f));
         ChainInfo chainInfo;
@@ -1561,24 +1561,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest010, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1604,12 +1604,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest011, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ViewAbstract::SetBias(std::make_pair(0.0f, 0.0f));
         ChainInfo chainInfo;
@@ -1621,22 +1621,22 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest011, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1662,12 +1662,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest012, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ViewAbstract::SetBias(std::make_pair(0.0f, 0.0f));
         ChainInfo chainInfo;
@@ -1679,22 +1679,22 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest012, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::BOTTOM, VerticalAlign::TOP, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 80.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::TOP, VerticalAlign::BOTTOM, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::BOTTOM, VerticalAlign::BOTTOM, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1720,12 +1720,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest0013, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ChainInfo chainInfo;
         chainInfo.direction = LineDirection::HORIZONTAL;
@@ -1736,24 +1736,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest0013, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1779,12 +1779,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest0014, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ChainInfo chainInfo;
         chainInfo.direction = LineDirection::HORIZONTAL;
@@ -1795,24 +1795,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest0014, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1838,12 +1838,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest0015, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ChainInfo chainInfo;
         chainInfo.direction = LineDirection::HORIZONTAL;
@@ -1854,24 +1854,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest0015, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });
@@ -1897,12 +1897,12 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest0016, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ViewAbstract::SetBias(std::make_pair(0.0f, 0.0f));
         ChainInfo chainInfo;
@@ -1914,24 +1914,24 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest0016, TestSize.Level1)
         TextModelNG textModelSecond;
         SetComponentParam(textModelSecond, SECOND_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 110.0f, 50.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });

@@ -17,9 +17,10 @@
 
 #include <unicode/uchar.h>
 
+#include "unicode/unistr.h"
+
 #include "base/utils/string_utils.h"
 #include "base/utils/utils.h"
-#include "unicode/unistr.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -91,12 +92,12 @@ int32_t TextEmojiProcessor::Delete(int32_t startIndex, int32_t length, std::stri
         content = StringUtils::Str16ToStr8(remainString) + StringUtils::U32StringToString(u32ContentToDelete);
     }
     int32_t deletedLength = static_cast<int32_t>(u16.length() - StringUtils::Str8ToStr16(content).length());
-    //we need length to update the cursor
+    // we need length to update the cursor
     return deletedLength;
 }
 
-bool TextEmojiProcessor::IsIndexInEmoji(int32_t index,
-    const std::string& content, int32_t& startIndex, int32_t& endIndex)
+bool TextEmojiProcessor::IsIndexInEmoji(
+    int32_t index, const std::string& content, int32_t& startIndex, int32_t& endIndex)
 {
     int32_t emojiStartIndex;
     int32_t emojiEndIndex;
@@ -134,8 +135,8 @@ int32_t TextEmojiProcessor::GetCharacterNum(const std::string& content)
     return charNum;
 }
 
-EmojiRelation TextEmojiProcessor::GetIndexRelationToEmoji(int32_t index,
-    const std::string& content, int32_t& startIndex, int32_t& endIndex)
+EmojiRelation TextEmojiProcessor::GetIndexRelationToEmoji(
+    int32_t index, const std::string& content, int32_t& startIndex, int32_t& endIndex)
 {
     endIndex = index;
     startIndex = index;
@@ -193,8 +194,8 @@ bool TextEmojiProcessor::IsIndexBeforeOrInEmoji(int32_t index, const std::string
     int32_t emojiStartIndex;
     int32_t emojiEndIndex;
     EmojiRelation relation = GetIndexRelationToEmoji(index, content, emojiStartIndex, emojiEndIndex);
-    return relation == EmojiRelation::IN_EMOJI || relation == EmojiRelation::BEFORE_EMOJI
-        || relation == EmojiRelation::MIDDLE_EMOJI;
+    return relation == EmojiRelation::IN_EMOJI || relation == EmojiRelation::BEFORE_EMOJI ||
+           relation == EmojiRelation::MIDDLE_EMOJI;
 }
 
 bool TextEmojiProcessor::IsIndexAfterOrInEmoji(int32_t index, const std::string& content)
@@ -202,18 +203,18 @@ bool TextEmojiProcessor::IsIndexAfterOrInEmoji(int32_t index, const std::string&
     int32_t emojiStartIndex;
     int32_t emojiEndIndex;
     EmojiRelation relation = GetIndexRelationToEmoji(index, content, emojiStartIndex, emojiEndIndex);
-    return relation == EmojiRelation::IN_EMOJI || relation == EmojiRelation::AFTER_EMOJI
-        || relation == EmojiRelation::MIDDLE_EMOJI;
+    return relation == EmojiRelation::IN_EMOJI || relation == EmojiRelation::AFTER_EMOJI ||
+           relation == EmojiRelation::MIDDLE_EMOJI;
 }
 
-bool TextEmojiProcessor::IsIndexBeforeOrInEmoji(int32_t index, const std::string& content,
-    int32_t& startIndex, int32_t& endIndex)
+bool TextEmojiProcessor::IsIndexBeforeOrInEmoji(
+    int32_t index, const std::string& content, int32_t& startIndex, int32_t& endIndex)
 {
     int32_t emojiStartIndex;
     int32_t emojiEndIndex;
     EmojiRelation relation = GetIndexRelationToEmoji(index, content, emojiStartIndex, emojiEndIndex);
-    if (relation == EmojiRelation::IN_EMOJI || relation == EmojiRelation::BEFORE_EMOJI
-        || relation == EmojiRelation::MIDDLE_EMOJI) {
+    if (relation == EmojiRelation::IN_EMOJI || relation == EmojiRelation::BEFORE_EMOJI ||
+        relation == EmojiRelation::MIDDLE_EMOJI) {
         startIndex = emojiStartIndex;
         endIndex = emojiEndIndex;
         return true;
@@ -223,14 +224,14 @@ bool TextEmojiProcessor::IsIndexBeforeOrInEmoji(int32_t index, const std::string
     return false;
 }
 
-bool TextEmojiProcessor::IsIndexAfterOrInEmoji(int32_t index, const std::string& content,
-    int32_t& startIndex, int32_t& endIndex)
+bool TextEmojiProcessor::IsIndexAfterOrInEmoji(
+    int32_t index, const std::string& content, int32_t& startIndex, int32_t& endIndex)
 {
     int32_t emojiStartIndex;
     int32_t emojiEndIndex;
     EmojiRelation relation = GetIndexRelationToEmoji(index, content, emojiStartIndex, emojiEndIndex);
-    if (relation == EmojiRelation::IN_EMOJI || relation == EmojiRelation::AFTER_EMOJI
-        || relation == EmojiRelation::MIDDLE_EMOJI) {
+    if (relation == EmojiRelation::IN_EMOJI || relation == EmojiRelation::AFTER_EMOJI ||
+        relation == EmojiRelation::MIDDLE_EMOJI) {
         startIndex = emojiStartIndex;
         endIndex = emojiEndIndex;
         return true;
@@ -256,7 +257,7 @@ TextEmojiSubStringRange TextEmojiProcessor::CalSubWstringRange(
 {
     int32_t startIndex = index;
     int32_t endIndex = index + length;
-    int32_t emojiStartIndex = index;   // [emojiStartIndex, emojiEndIndex)
+    int32_t emojiStartIndex = index; // [emojiStartIndex, emojiEndIndex)
     int32_t emojiEndIndex = index;
     // need to be converted to string for processing
     // IsIndexBeforeOrInEmoji and IsIndexAfterOrInEmoji is working for string
@@ -307,8 +308,8 @@ std::u16string TextEmojiProcessor::U32ToU16string(const std::u32string& u32str)
     return u8ToU16converter.from_bytes(u32ToU8converter.to_bytes(u32str));
 }
 
-int32_t TextEmojiProcessor::GetEmojiLengthBackward(std::u32string& u32Content,
-    int32_t& startIndex, const std::u16string& u16Content)
+int32_t TextEmojiProcessor::GetEmojiLengthBackward(
+    std::u32string& u32Content, int32_t& startIndex, const std::u16string& u16Content)
 {
     if (startIndex <= 0 || startIndex > static_cast<int32_t>(u16Content.length())) {
         return 0;
@@ -320,8 +321,7 @@ int32_t TextEmojiProcessor::GetEmojiLengthBackward(std::u32string& u32Content,
         if (static_cast<int32_t>(u32Content.length()) == 0) {
             ++startIndex;
         }
-    } while (static_cast<int32_t>(u32Content.length()) == 0 &&
-            startIndex <= static_cast<int32_t>(u16Content.length()));
+    } while (static_cast<int32_t>(u32Content.length()) == 0 && startIndex <= static_cast<int32_t>(u16Content.length()));
     if (u32Content.length() == 0) {
         TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "GetEmojiLengthBackward u32Content is 0");
         return 0;
@@ -329,15 +329,15 @@ int32_t TextEmojiProcessor::GetEmojiLengthBackward(std::u32string& u32Content,
     return GetEmojiLengthAtEnd(u32Content, false);
 }
 
-int32_t TextEmojiProcessor::GetEmojiLengthU16Forward(std::u32string& u32Content,
-    int32_t& startIndex, const std::u16string& u16Content)
+int32_t TextEmojiProcessor::GetEmojiLengthU16Forward(
+    std::u32string& u32Content, int32_t& startIndex, const std::u16string& u16Content)
 {
     int32_t forwardLen = GetEmojiLengthForward(u32Content, startIndex, u16Content);
     return U32ToU16string(u32Content.substr(0, forwardLen)).length();
 }
 
-int32_t TextEmojiProcessor::GetEmojiLengthForward(std::u32string& u32Content,
-    int32_t& startIndex, const std::u16string& u16Content)
+int32_t TextEmojiProcessor::GetEmojiLengthForward(
+    std::u32string& u32Content, int32_t& startIndex, const std::u16string& u16Content)
 {
     if (startIndex >= static_cast<int32_t>(u16Content.length())) {
         return 0;
@@ -482,8 +482,8 @@ void TextEmojiProcessor::OnCRLFState(uint32_t codePoint, int32_t& state, int32_t
     }
 }
 
-void TextEmojiProcessor::OnZWJState(uint32_t codePoint, int32_t& state, int32_t& deleteCount, int32_t& lastVSCount,
-    bool isBackward)
+void TextEmojiProcessor::OnZWJState(
+    uint32_t codePoint, int32_t& state, int32_t& deleteCount, int32_t& lastVSCount, bool isBackward)
 {
     if (isBackward) {
         switch (state) {
@@ -529,8 +529,7 @@ void TextEmojiProcessor::OnVSState(uint32_t codePoint, int32_t& state, int32_t& 
             state = STATE_EMOJI;
             return;
         }
-        if (!IsVariationSelector(codePoint) &&
-            u_getCombiningClass(codePoint) == 0) {
+        if (!IsVariationSelector(codePoint) && u_getCombiningClass(codePoint) == 0) {
             ++deleteCount;
         }
         state = STATE_FINISHED;
@@ -548,8 +547,8 @@ void TextEmojiProcessor::OnVSState(uint32_t codePoint, int32_t& state, int32_t& 
     }
 }
 
-void TextEmojiProcessor::OnKeyCapState(uint32_t codePoint, int32_t& state, int32_t& deleteCount, int32_t& lastVSCount,
-    bool isBackward)
+void TextEmojiProcessor::OnKeyCapState(
+    uint32_t codePoint, int32_t& state, int32_t& deleteCount, int32_t& lastVSCount, bool isBackward)
 {
     if (isBackward) {
         switch (state) {
@@ -576,8 +575,8 @@ void TextEmojiProcessor::OnKeyCapState(uint32_t codePoint, int32_t& state, int32
     }
 }
 
-void TextEmojiProcessor::OnEMState(uint32_t codePoint, int32_t& state, int32_t& deleteCount, int32_t& lastVSCount,
-    bool isBackward)
+void TextEmojiProcessor::OnEMState(
+    uint32_t codePoint, int32_t& state, int32_t& deleteCount, int32_t& lastVSCount, bool isBackward)
 {
     if (isBackward) {
         switch (state) {

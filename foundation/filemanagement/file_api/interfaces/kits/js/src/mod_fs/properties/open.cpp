@@ -22,20 +22,20 @@
 #include "class_file/file_entity.h"
 #include "class_file/file_n_exporter.h"
 #include "common_func.h"
-#include "filemgmt_libhilog.h"
 #include "file_utils.h"
+#include "filemgmt_libhilog.h"
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
 #include "ability.h"
 #include "ability_manager_client.h"
 #include "bundle_info.h"
 #include "bundle_mgr_proxy.h"
 #include "datashare_helper.h"
+#include "file_uri.h"
 #include "ipc_skeleton.h"
 #include "iservice_registry.h"
 #include "remote_uri.h"
 #include "status_receiver_host.h"
 #include "system_ability_definition.h"
-#include "file_uri.h"
 #endif
 
 #ifdef FILE_API_TRACE
@@ -66,280 +66,284 @@ const std::string SCHEME_BROKER = "content";
 constexpr uint32_t MAX_WANT_FLAG = 4;
 #endif
 
-static tuple<bool, unsigned int> GetJsFlags(napi_env env, const NFuncArg &funcArg)
-{
-    unsigned int flags = O_RDONLY;
-    if (funcArg.GetArgc() >= NARG_CNT::TWO) {
-        auto [succ, mode] = NVal(env, funcArg[NARG_POS::SECOND]).ToInt32(O_RDONLY);
-        int32_t invalidMode = (O_WRONLY | O_RDWR);
-        if (!succ || mode < 0 || ((mode & invalidMode) == invalidMode)) {
-            HILOGE("Invalid mode");
-            NError(EINVAL).ThrowErr(env);
-            return { false, flags };
-        }
-        flags = static_cast<unsigned int>(mode);
-        (void)CommonFunc::ConvertJsFlags(flags);
+static tuple<bool, unsigned int> GetJsFlags(napi_env env,
+                                            const NFuncArg &funcArg) {
+  unsigned int flags = O_RDONLY;
+  if (funcArg.GetArgc() >= NARG_CNT::TWO) {
+    auto [succ, mode] = NVal(env, funcArg[NARG_POS::SECOND]).ToInt32(O_RDONLY);
+    int32_t invalidMode = (O_WRONLY | O_RDWR);
+    if (!succ || mode < 0 || ((mode & invalidMode) == invalidMode)) {
+      HILOGE("Invalid mode");
+      NError(EINVAL).ThrowErr(env);
+      return {false, flags};
     }
-    return { true, flags };
+    flags = static_cast<unsigned int>(mode);
+    (void)CommonFunc::ConvertJsFlags(flags);
+  }
+  return {true, flags};
 }
 
-static NVal InstantiateFile(napi_env env, int fd, string pathOrUri, bool isUri)
-{
-    napi_value objFile = NClass::InstantiateClass(env, FileNExporter::className_, {});
-    if (!objFile) {
-        HILOGE("Failed to instantiate class");
-        NError(EIO).ThrowErr(env);
-        int ret = close(fd);
-        if (ret < 0) {
-            HILOGE("Failed to close fd");
-        }
-        return NVal();
+static NVal InstantiateFile(napi_env env, int fd, string pathOrUri,
+                            bool isUri) {
+  napi_value objFile =
+      NClass::InstantiateClass(env, FileNExporter::className_, {});
+  if (!objFile) {
+    HILOGE("Failed to instantiate class");
+    NError(EIO).ThrowErr(env);
+    int ret = close(fd);
+    if (ret < 0) {
+      HILOGE("Failed to close fd");
     }
+    return NVal();
+  }
 
-    auto fileEntity = NClass::GetEntityOf<FileEntity>(env, objFile);
-    if (!fileEntity) {
-        HILOGE("Failed to get fileEntity");
-        NError(EIO).ThrowErr(env);
-        int ret = close(fd);
-        if (ret < 0) {
-            HILOGE("Failed to close fd");
-        }
-        return NVal();
+  auto fileEntity = NClass::GetEntityOf<FileEntity>(env, objFile);
+  if (!fileEntity) {
+    HILOGE("Failed to get fileEntity");
+    NError(EIO).ThrowErr(env);
+    int ret = close(fd);
+    if (ret < 0) {
+      HILOGE("Failed to close fd");
     }
-    auto fdg = CreateUniquePtr<DistributedFS::FDGuard>(fd, false);
-    if (fdg == nullptr) {
-        HILOGE("Failed to request heap memory.");
-        close(fd);
-        NError(ENOMEM).ThrowErr(env);
-        return NVal();
-    }
-    fileEntity->fd_.swap(fdg);
-    if (isUri) {
-        fileEntity->path_ = "";
-        fileEntity->uri_ = pathOrUri;
-    } else {
-        fileEntity->path_ = pathOrUri;
-        fileEntity->uri_ = "";
-    }
-    return { env, objFile };
+    return NVal();
+  }
+  auto fdg = CreateUniquePtr<DistributedFS::FDGuard>(fd, false);
+  if (fdg == nullptr) {
+    HILOGE("Failed to request heap memory.");
+    close(fd);
+    NError(ENOMEM).ThrowErr(env);
+    return NVal();
+  }
+  fileEntity->fd_.swap(fdg);
+  if (isUri) {
+    fileEntity->path_ = "";
+    fileEntity->uri_ = pathOrUri;
+  } else {
+    fileEntity->path_ = pathOrUri;
+    fileEntity->uri_ = "";
+  }
+  return {env, objFile};
 }
 
-static int OpenFileByPath(const string &path, unsigned int mode)
-{
-    unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
-    if (!open_req) {
-        HILOGE("Failed to request heap memory.");
-        return -ENOMEM;
-    }
-    int ret = uv_fs_open(nullptr, open_req.get(), path.c_str(), mode, S_IRUSR |
-        S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
-    return ret;
+static int OpenFileByPath(const string &path, unsigned int mode) {
+  unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup) *> open_req = {
+      new uv_fs_t, CommonFunc::fs_req_cleanup};
+  if (!open_req) {
+    HILOGE("Failed to request heap memory.");
+    return -ENOMEM;
+  }
+  int ret = uv_fs_open(nullptr, open_req.get(), path.c_str(), mode,
+                       S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
+  return ret;
 }
 
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
 
-static int OpenFileByDatashare(const string &path, unsigned int flags)
-{
-    std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = nullptr;
-    sptr<FileIoToken> remote = new (std::nothrow) IRemoteStub<FileIoToken>();
-    if (!remote) {
-        HILOGE("Failed to get remote object");
-        return -ENOMEM;
-    }
+static int OpenFileByDatashare(const string &path, unsigned int flags) {
+  std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = nullptr;
+  sptr<FileIoToken> remote = new (std::nothrow) IRemoteStub<FileIoToken>();
+  if (!remote) {
+    HILOGE("Failed to get remote object");
+    return -ENOMEM;
+  }
 
-    dataShareHelper = DataShare::DataShareHelper::Creator(remote->AsObject(), MEDIALIBRARY_DATA_URI);
-    if (!dataShareHelper) {
-        HILOGE("Failed to connect to datashare");
-        return -E_PERMISSION;
-    }
-    Uri uri(path);
-    int fd = dataShareHelper->OpenFile(uri, CommonFunc::GetModeFromFlags(flags));
-    return fd;
+  dataShareHelper = DataShare::DataShareHelper::Creator(remote->AsObject(),
+                                                        MEDIALIBRARY_DATA_URI);
+  if (!dataShareHelper) {
+    HILOGE("Failed to connect to datashare");
+    return -E_PERMISSION;
+  }
+  Uri uri(path);
+  int fd = dataShareHelper->OpenFile(uri, CommonFunc::GetModeFromFlags(flags));
+  return fd;
 }
 
-static tuple<int, string> OpenByFileDataUri(Uri &uri, const string &uriStr, unsigned int mode)
-{
-    string bundleName = uri.GetAuthority();
-    AppFileService::ModuleFileUri::FileUri fileUri(uriStr);
-    string realPath = fileUri.GetRealPath();
-    if (bundleName == MEDIA) {
-        int res = OpenFileByDatashare(uri.ToString(), mode);
-        if (res < 0) {
-            HILOGE("Failed to open file by Datashare error %{public}d", res);
-        }
-        return { res, uri.ToString() };
-    } else if (bundleName == DOCS && access(realPath.c_str(), F_OK) != 0) {
-        int res = OpenFileByDatashare(uri.ToString(), mode);
-        if (res < 0) {
-            HILOGE("Failed to open file by Datashare error %{public}d", res);
-            return { -ENOENT, uri.ToString() };
-        }
-        return { res, uri.ToString() };
+static tuple<int, string> OpenByFileDataUri(Uri &uri, const string &uriStr,
+                                            unsigned int mode) {
+  string bundleName = uri.GetAuthority();
+  AppFileService::ModuleFileUri::FileUri fileUri(uriStr);
+  string realPath = fileUri.GetRealPath();
+  if (bundleName == MEDIA) {
+    int res = OpenFileByDatashare(uri.ToString(), mode);
+    if (res < 0) {
+      HILOGE("Failed to open file by Datashare error %{public}d", res);
     }
-    int ret = OpenFileByPath(realPath, mode);
-    if (ret < 0) {
-        HILOGE("Failed to open file for libuv error %{public}d", ret);
+    return {res, uri.ToString()};
+  } else if (bundleName == DOCS && access(realPath.c_str(), F_OK) != 0) {
+    int res = OpenFileByDatashare(uri.ToString(), mode);
+    if (res < 0) {
+      HILOGE("Failed to open file by Datashare error %{public}d", res);
+      return {-ENOENT, uri.ToString()};
     }
-    return { ret, uriStr };
+    return {res, uri.ToString()};
+  }
+  int ret = OpenFileByPath(realPath, mode);
+  if (ret < 0) {
+    HILOGE("Failed to open file for libuv error %{public}d", ret);
+  }
+  return {ret, uriStr};
 }
 
-static tuple<int, string> OpenFileByBroker(const Uri &uri, uint32_t mode)
-{
-    uint32_t flag = (mode % MAX_WANT_FLAG) > 0 ?
-        AAFwk::Want::FLAG_AUTH_WRITE_URI_PERMISSION :
-        AAFwk::Want::FLAG_AUTH_READ_URI_PERMISSION;
-    int ret = AAFwk::AbilityManagerClient::GetInstance()->OpenFile(uri, flag);
-    if (ret < 0) {
-        HILOGE("Failed to open file by Broker error %{public}d", ret);
-    }
-    return { ret, uri.ToString() };
+static tuple<int, string> OpenFileByBroker(const Uri &uri, uint32_t mode) {
+  uint32_t flag = (mode % MAX_WANT_FLAG) > 0
+                      ? AAFwk::Want::FLAG_AUTH_WRITE_URI_PERMISSION
+                      : AAFwk::Want::FLAG_AUTH_READ_URI_PERMISSION;
+  int ret = AAFwk::AbilityManagerClient::GetInstance()->OpenFile(uri, flag);
+  if (ret < 0) {
+    HILOGE("Failed to open file by Broker error %{public}d", ret);
+  }
+  return {ret, uri.ToString()};
 }
 
-static tuple<int, string> OpenFileByUri(const string &path, unsigned int mode)
-{
-    Uri uri(path);
-    string uriType = uri.GetScheme();
-    if (uriType == SCHEME_FILE) {
-        return OpenByFileDataUri(uri, path, mode);
-    } else if (uriType == SCHEME_BROKER) {
-        return OpenFileByBroker(uri, mode);
-    } else if (uriType == DATASHARE) {
-        // datashare:////#fdFromBinder=xx
-        int fd = -1;
-        if (RemoteUri::IsRemoteUri(path, fd, mode)) {
-            if (fd >= 0) {
-                return { fd, path };
-            }
-            HILOGE("Failed to open file by RemoteUri");
-        }
+static tuple<int, string> OpenFileByUri(const string &path, unsigned int mode) {
+  Uri uri(path);
+  string uriType = uri.GetScheme();
+  if (uriType == SCHEME_FILE) {
+    return OpenByFileDataUri(uri, path, mode);
+  } else if (uriType == SCHEME_BROKER) {
+    return OpenFileByBroker(uri, mode);
+  } else if (uriType == DATASHARE) {
+    // datashare:////#fdFromBinder=xx
+    int fd = -1;
+    if (RemoteUri::IsRemoteUri(path, fd, mode)) {
+      if (fd >= 0) {
+        return {fd, path};
+      }
+      HILOGE("Failed to open file by RemoteUri");
     }
-    HILOGE("Failed to open file by invalid uri");
-    return { -EINVAL, path };
+  }
+  HILOGE("Failed to open file by invalid uri");
+  return {-EINVAL, path};
 }
 #endif
 
-napi_value Open::Sync(napi_env env, napi_callback_info info)
-{
+napi_value Open::Sync(napi_env env, napi_callback_info info) {
 #ifdef FILE_API_TRACE
-    HITRACE_METER_NAME(HITRACE_TAG_FILEMANAGEMENT, __PRETTY_FUNCTION__);
+  HITRACE_METER_NAME(HITRACE_TAG_FILEMANAGEMENT, __PRETTY_FUNCTION__);
 #endif
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
-        HILOGE("Number of arguments unmatched");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
-    auto [succPath, path, ignore] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
-    if (!succPath) {
-        HILOGE("Invalid path");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
-    auto [succMode, mode] = GetJsFlags(env, funcArg);
-    if (!succMode) {
-        return nullptr;
-    }
-    string pathStr(path.get());
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
+    HILOGE("Number of arguments unmatched");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
+  auto [succPath, path, ignore] =
+      NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
+  if (!succPath) {
+    HILOGE("Invalid path");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
+  auto [succMode, mode] = GetJsFlags(env, funcArg);
+  if (!succMode) {
+    return nullptr;
+  }
+  string pathStr(path.get());
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-    if (pathStr.find("://") != string::npos) {
-        auto [res, uriStr] = OpenFileByUri(pathStr, mode);
-        if (res < 0) {
-            NError(res).ThrowErr(env);
-            return nullptr;
-        }
-        return InstantiateFile(env, res, uriStr, true).val_;
+  if (pathStr.find("://") != string::npos) {
+    auto [res, uriStr] = OpenFileByUri(pathStr, mode);
+    if (res < 0) {
+      NError(res).ThrowErr(env);
+      return nullptr;
     }
+    return InstantiateFile(env, res, uriStr, true).val_;
+  }
 #endif
-    int ret = OpenFileByPath(pathStr, mode);
-    if (ret < 0) {
-        HILOGD("Failed to open file for libuv error %{public}d", ret);
-        NError(ret).ThrowErr(env);
-        return nullptr;
-    }
-    return InstantiateFile(env, ret, pathStr, false).val_;
+  int ret = OpenFileByPath(pathStr, mode);
+  if (ret < 0) {
+    HILOGD("Failed to open file for libuv error %{public}d", ret);
+    NError(ret).ThrowErr(env);
+    return nullptr;
+  }
+  return InstantiateFile(env, ret, pathStr, false).val_;
 }
 
 struct AsyncOpenFileArg {
-    int fd;
-    string path;
-    string uri;
+  int fd;
+  string path;
+  string uri;
 };
 
-static NError AsyncCbExec(shared_ptr<AsyncOpenFileArg> arg, const string &path, unsigned int mode)
-{
-    string pathStr(path);
+static NError AsyncCbExec(shared_ptr<AsyncOpenFileArg> arg, const string &path,
+                          unsigned int mode) {
+  string pathStr(path);
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-    if (pathStr.find("://") != string::npos) {
-        auto [res, uriStr] = OpenFileByUri(pathStr, mode);
-        if (res < 0) {
-            return NError(res);
-        }
-        arg->fd = res;
-        arg->path = "";
-        arg->uri = uriStr;
-        return NError(ERRNO_NOERR);
+  if (pathStr.find("://") != string::npos) {
+    auto [res, uriStr] = OpenFileByUri(pathStr, mode);
+    if (res < 0) {
+      return NError(res);
     }
-#endif
-    int ret = OpenFileByPath(pathStr, mode);
-    if (ret < 0) {
-        HILOGD("Failed to open file for libuv error %{public}d", ret);
-        return NError(ret);
-    }
-    arg->fd = ret;
-    arg->path = pathStr;
-    arg->uri = "";
+    arg->fd = res;
+    arg->path = "";
+    arg->uri = uriStr;
     return NError(ERRNO_NOERR);
+  }
+#endif
+  int ret = OpenFileByPath(pathStr, mode);
+  if (ret < 0) {
+    HILOGD("Failed to open file for libuv error %{public}d", ret);
+    return NError(ret);
+  }
+  arg->fd = ret;
+  arg->path = pathStr;
+  arg->uri = "";
+  return NError(ERRNO_NOERR);
 }
 
-napi_value Open::Async(napi_env env, napi_callback_info info)
-{
+napi_value Open::Async(napi_env env, napi_callback_info info) {
 #ifdef FILE_API_TRACE
-    HITRACE_METER_NAME(HITRACE_TAG_FILEMANAGEMENT, __PRETTY_FUNCTION__);
+  HITRACE_METER_NAME(HITRACE_TAG_FILEMANAGEMENT, __PRETTY_FUNCTION__);
 #endif
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::THREE)) {
-        HILOGE("Number of arguments unmatched");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::THREE)) {
+    HILOGE("Number of arguments unmatched");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
+  auto [succPath, path, ignore] =
+      NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
+  if (!succPath) {
+    HILOGE("Invalid path");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
+  auto [succMode, mode] = GetJsFlags(env, funcArg);
+  if (!succMode) {
+    return nullptr;
+  }
+  auto arg = CreateSharedPtr<AsyncOpenFileArg>();
+  if (arg == nullptr) {
+    HILOGE("Failed to request heap memory.");
+    NError(ENOMEM).ThrowErr(env);
+    return nullptr;
+  }
+  auto cbExec = [arg, path = string(path.get()), mode = mode]() -> NError {
+    return AsyncCbExec(arg, path, mode);
+  };
+  auto cbCompl = [arg](napi_env env, NError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
     }
-    auto [succPath, path, ignore] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
-    if (!succPath) {
-        HILOGE("Invalid path");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
+    if (arg->path.empty() && arg->uri.size()) {
+      return InstantiateFile(env, arg->fd, arg->uri, true);
     }
-    auto [succMode, mode] = GetJsFlags(env, funcArg);
-    if (!succMode) {
-        return nullptr;
-    }
-    auto arg = CreateSharedPtr<AsyncOpenFileArg>();
-    if (arg == nullptr) {
-        HILOGE("Failed to request heap memory.");
-        NError(ENOMEM).ThrowErr(env);
-        return nullptr;
-    }
-    auto cbExec = [arg, path = string(path.get()), mode = mode]() -> NError {
-        return AsyncCbExec(arg, path, mode);
-    };
-    auto cbCompl = [arg](napi_env env, NError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        }
-        if (arg->path.empty() && arg->uri.size()) {
-            return InstantiateFile(env, arg->fd, arg->uri, true);
-        }
-        return InstantiateFile(env, arg->fd, arg->path, false);
-    };
-    NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_OPEN_NAME, cbExec, cbCompl).val_;
-    } else {
-        int cbIdx = ((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::SECOND);
-        NVal cb(env, funcArg[cbIdx]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(PROCEDURE_OPEN_NAME, cbExec, cbCompl).val_;
-    }
+    return InstantiateFile(env, arg->fd, arg->path, false);
+  };
+  NVal thisVar(env, funcArg.GetThisVar());
+  if (funcArg.GetArgc() == NARG_CNT::ONE ||
+      (funcArg.GetArgc() == NARG_CNT::TWO &&
+       !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(PROCEDURE_OPEN_NAME, cbExec, cbCompl)
+        .val_;
+  } else {
+    int cbIdx = ((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD
+                                                        : NARG_POS::SECOND);
+    NVal cb(env, funcArg[cbIdx]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(PROCEDURE_OPEN_NAME, cbExec, cbCompl)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace FileManagement

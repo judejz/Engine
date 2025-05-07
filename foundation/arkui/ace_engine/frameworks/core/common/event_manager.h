@@ -72,16 +72,14 @@ public:
     ~EventManager() override = default;
     // After the touch down event is triggered, the touch test is performed to collect the corresponding
     // touch event target list.
-    void TouchTest(const TouchEvent& touchPoint, const RefPtr<RenderNode>& renderNode,
-        TouchRestrict& touchRestrict, const Offset& offset = Offset(),
-        float viewScale = 1.0f, bool needAppend = false);
+    void TouchTest(const TouchEvent& touchPoint, const RefPtr<RenderNode>& renderNode, TouchRestrict& touchRestrict,
+        const Offset& offset = Offset(), float viewScale = 1.0f, bool needAppend = false);
 
-    void TouchTest(const TouchEvent& touchPoint, const RefPtr<NG::FrameNode>& frameNode,
-        TouchRestrict& touchRestrict, const Offset& offset = Offset(),
-        float viewScale = 1.0f, bool needAppend = false);
+    void TouchTest(const TouchEvent& touchPoint, const RefPtr<NG::FrameNode>& frameNode, TouchRestrict& touchRestrict,
+        const Offset& offset = Offset(), float viewScale = 1.0f, bool needAppend = false);
 
-    bool PostEventTouchTest(const TouchEvent& touchPoint, const RefPtr<NG::UINode>& uiNode,
-        TouchRestrict& touchRestrict);
+    bool PostEventTouchTest(
+        const TouchEvent& touchPoint, const RefPtr<NG::UINode>& uiNode, TouchRestrict& touchRestrict);
 
     void TouchTest(const AxisEvent& event, const RefPtr<RenderNode>& renderNode, TouchRestrict& touchRestrict);
 
@@ -286,8 +284,8 @@ public:
 
 #if defined(SUPPORT_TOUCH_TARGET_TEST)
     bool TouchTargetHitTest(const TouchEvent& touchPoint, const RefPtr<NG::FrameNode>& frameNode,
-        TouchRestrict& touchRestrict, const Offset& offset = Offset(), float viewScale = 1.0f,
-        bool needAppend = false, const std::string& target = "");
+        TouchRestrict& touchRestrict, const Offset& offset = Offset(), float viewScale = 1.0f, bool needAppend = false,
+        const std::string& target = "");
 #endif
 private:
     void SetHittedFrameNode(const std::list<RefPtr<NG::NGGestureRecognizer>>& touchTestResults);
@@ -296,8 +294,7 @@ private:
         bool& isMousePressAtSelectedNode, int32_t selectedNodeId);
     void CheckMouseTestResults(bool& isMousePressAtSelectedNode, int32_t selectedNodeId);
     void LogTouchTestResultRecognizers(const TouchTestResult& result, int32_t touchEventId);
-    void DispatchTouchEventToTouchTestResult(TouchEvent touchEvent, TouchTestResult touchTestResult,
-        bool sendOnTouch);
+    void DispatchTouchEventToTouchTestResult(TouchEvent touchEvent, TouchTestResult touchTestResult, bool sendOnTouch);
     void CleanRecognizersForDragBegin(TouchEvent& touchEvent);
     void SetResponseLinkRecognizers(const TouchTestResult& result, const ResponseLinkResult& responseLinkRecognizers);
     void MockCancelEventAndDispatch(const TouchEvent& touchPoint);

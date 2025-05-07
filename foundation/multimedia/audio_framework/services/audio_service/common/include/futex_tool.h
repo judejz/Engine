@@ -24,22 +24,24 @@ namespace {
 const uint32_t IS_READY = 0;
 const uint32_t IS_NOT_READY = 1;
 const uint32_t IS_PRE_EXIT = 2;
-}
+} // namespace
 enum FutexCode : int32_t {
-    FUTEX_SUCCESS = 0,
-    FUTEX_TIMEOUT,
-    FUTEX_INVALID_PARAMS,
-    FUTEX_OPERATION_FAILED,
-    FUTEX_PRE_EXIT,
+  FUTEX_SUCCESS = 0,
+  FUTEX_TIMEOUT,
+  FUTEX_INVALID_PARAMS,
+  FUTEX_OPERATION_FAILED,
+  FUTEX_PRE_EXIT,
 };
 class FutexTool {
 public:
-    /**
-     * FutexWait will first try change futexPtr from IS_READY to IS_NOT_READY, then acomicly wait on IS_NOT_READY.
-     * After Waked up, will check futexPtr == IS_NOT_READY
-     */
-    static FutexCode FutexWait(std::atomic<uint32_t> *futexPtr, int64_t timeout);
-    static FutexCode FutexWake(std::atomic<uint32_t> *futexPtr, uint32_t wakeVal = IS_READY);
+  /**
+   * FutexWait will first try change futexPtr from IS_READY to IS_NOT_READY,
+   * then acomicly wait on IS_NOT_READY. After Waked up, will check futexPtr ==
+   * IS_NOT_READY
+   */
+  static FutexCode FutexWait(std::atomic<uint32_t> *futexPtr, int64_t timeout);
+  static FutexCode FutexWake(std::atomic<uint32_t> *futexPtr,
+                             uint32_t wakeVal = IS_READY);
 };
 } // namespace AudioStandard
 } // namespace OHOS

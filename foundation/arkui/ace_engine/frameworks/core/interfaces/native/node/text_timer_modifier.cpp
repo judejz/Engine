@@ -32,14 +32,14 @@ constexpr Ace::FontWeight DEFAULT_FONT_WEIGHT = Ace::FontWeight::NORMAL;
 namespace TextTimerModifier {
 void SetFontColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontColor(frameNode, Color(color));
 }
 
 void ResetFontColor(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto pipelineContext = PipelineBase::GetCurrentContext();
     CHECK_NULL_VOID(pipelineContext);
@@ -50,35 +50,35 @@ void ResetFontColor(ArkUINodeHandle node)
 
 void SetFontSize(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontSize(frameNode, Dimension(value, static_cast<DimensionUnit>(unit)));
 }
 
 void ResetFontSize(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontSize(frameNode, DEFAULT_FONT_SIZE);
 }
 
 void SetFontStyle(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontStyle(frameNode, static_cast<Ace::FontStyle>(value));
 }
 
 void ResetFontStyle(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontStyle(frameNode, OHOS::Ace::FontStyle::NORMAL);
 }
 
 void SetFontWeight(ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::string fontWeightStr = fontWeight;
     TextTimerModelNG::SetFontWeight(frameNode, Framework::ConvertStrToFontWeight(fontWeightStr));
@@ -86,7 +86,7 @@ void SetFontWeight(ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
 
 void ResetFontWeight(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontWeight(frameNode, DEFAULT_FONT_WEIGHT);
 }
@@ -102,7 +102,7 @@ void SetFontFamily(ArkUINodeHandle node, ArkUI_CharPtr fontFamily)
 
 void ResetFontFamily(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontFamily(frameNode, DEFAULT_FONT_FAMILY);
 }
@@ -175,44 +175,22 @@ void ResetTextShadow(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUITextTimerModifier* GetTextTimerModifier()
 {
-    static const ArkUITextTimerModifier modifier = {
-        TextTimerModifier::SetFontColor,
-        TextTimerModifier::ResetFontColor,
-        TextTimerModifier::SetFontSize,
-        TextTimerModifier::ResetFontSize,
-        TextTimerModifier::SetFontStyle,
-        TextTimerModifier::ResetFontStyle,
-        TextTimerModifier::SetFontWeight,
-        TextTimerModifier::ResetFontWeight,
-        TextTimerModifier::SetFontFamily,
-        TextTimerModifier::ResetFontFamily,
-        TextTimerModifier::SetFormat,
-        TextTimerModifier::ResetFormat,
-        TextTimerModifier::SetTextShadow,
-        TextTimerModifier::ResetTextShadow
-    };
+    static const ArkUITextTimerModifier modifier = { TextTimerModifier::SetFontColor, TextTimerModifier::ResetFontColor,
+        TextTimerModifier::SetFontSize, TextTimerModifier::ResetFontSize, TextTimerModifier::SetFontStyle,
+        TextTimerModifier::ResetFontStyle, TextTimerModifier::SetFontWeight, TextTimerModifier::ResetFontWeight,
+        TextTimerModifier::SetFontFamily, TextTimerModifier::ResetFontFamily, TextTimerModifier::SetFormat,
+        TextTimerModifier::ResetFormat, TextTimerModifier::SetTextShadow, TextTimerModifier::ResetTextShadow };
 
     return &modifier;
 }
 
 const CJUITextTimerModifier* GetCJUITextTimerModifier()
 {
-    static const CJUITextTimerModifier modifier = {
-        TextTimerModifier::SetFontColor,
-        TextTimerModifier::ResetFontColor,
-        TextTimerModifier::SetFontSize,
-        TextTimerModifier::ResetFontSize,
-        TextTimerModifier::SetFontStyle,
-        TextTimerModifier::ResetFontStyle,
-        TextTimerModifier::SetFontWeight,
-        TextTimerModifier::ResetFontWeight,
-        TextTimerModifier::SetFontFamily,
-        TextTimerModifier::ResetFontFamily,
-        TextTimerModifier::SetFormat,
-        TextTimerModifier::ResetFormat,
-        TextTimerModifier::SetTextShadow,
-        TextTimerModifier::ResetTextShadow
-    };
+    static const CJUITextTimerModifier modifier = { TextTimerModifier::SetFontColor, TextTimerModifier::ResetFontColor,
+        TextTimerModifier::SetFontSize, TextTimerModifier::ResetFontSize, TextTimerModifier::SetFontStyle,
+        TextTimerModifier::ResetFontStyle, TextTimerModifier::SetFontWeight, TextTimerModifier::ResetFontWeight,
+        TextTimerModifier::SetFontFamily, TextTimerModifier::ResetFontFamily, TextTimerModifier::SetFormat,
+        TextTimerModifier::ResetFormat, TextTimerModifier::SetTextShadow, TextTimerModifier::ResetTextShadow };
 
     return &modifier;
 }

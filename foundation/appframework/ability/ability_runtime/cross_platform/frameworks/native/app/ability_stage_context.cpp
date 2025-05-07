@@ -76,20 +76,18 @@ std::string AbilityStageContext::GetPreferencesDir()
     return applicationContext_ ? applicationContext_->GetPreferencesDir() : "";
 }
 
-int AbilityStageContext::GetSystemDatabaseDir(const std::string &groupId, bool checkExist, std::string &databaseDir)
+int AbilityStageContext::GetSystemDatabaseDir(const std::string& groupId, bool checkExist, std::string& databaseDir)
 {
-    return applicationContext_ ?
-        applicationContext_->GetSystemDatabaseDir(groupId, checkExist, databaseDir) : -1;
+    return applicationContext_ ? applicationContext_->GetSystemDatabaseDir(groupId, checkExist, databaseDir) : -1;
 }
 
 int AbilityStageContext::GetSystemPreferencesDir(
-    const std::string &groupId, bool checkExist, std::string &preferencesDir)
+    const std::string& groupId, bool checkExist, std::string& preferencesDir)
 {
-    return applicationContext_ ?
-        applicationContext_->GetSystemPreferencesDir(groupId, checkExist, preferencesDir) : -1;
+    return applicationContext_ ? applicationContext_->GetSystemPreferencesDir(groupId, checkExist, preferencesDir) : -1;
 }
 
-std::shared_ptr<Context> AbilityStageContext::CreateModuleContext(const std::string &moduleName)
+std::shared_ptr<Context> AbilityStageContext::CreateModuleContext(const std::string& moduleName)
 {
     return applicationContext_ ? applicationContext_->CreateModuleContext(moduleName) : nullptr;
 }
@@ -122,8 +120,8 @@ std::shared_ptr<Configuration> AbilityStageContext::GetConfiguration()
 void AbilityStageContext::InitResourceManeger()
 {
     if (resourceManager_ == nullptr) {
-        resourceManager_ = std::shared_ptr<Global::Resource::ResourceManager>(
-            Global::Resource::CreateResourceManager());
+        resourceManager_ =
+            std::shared_ptr<Global::Resource::ResourceManager>(Global::Resource::CreateResourceManager());
     }
     if (resourceManager_ == nullptr) {
         HILOG_ERROR("resourceManager_ is nullptr");
@@ -170,8 +168,8 @@ void AbilityStageContext::InitResourceManeger()
         } else if (direction == ConfigurationInner::DIRECTION_HORIZONTAL) {
             resConfig->SetDirection(Global::Resource::Direction::DIRECTION_HORIZONTAL);
         }
-        auto densityDpi = configuration_->GetItem(
-            OHOS::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
+        auto densityDpi =
+            configuration_->GetItem(OHOS::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
         if (!densityDpi.empty()) {
             double density = std::stoi(densityDpi) / 160.0f;
             resConfig->SetScreenDensity(density);

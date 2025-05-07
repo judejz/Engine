@@ -16,12 +16,12 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_GESTURE_LISTENER_RENDER_GESTURE_LISTENER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_GESTURE_LISTENER_RENDER_GESTURE_LISTENER_H
 
+#include "base/window/drag_window.h"
 #include "core/components/proxy/render_proxy.h"
 #include "core/gestures/click_recognizer.h"
 #include "core/gestures/drag_recognizer.h"
 #include "core/gestures/long_press_recognizer.h"
 #include "core/gestures/pinch_recognizer.h"
-#include "base/window/drag_window.h"
 
 namespace OHOS::Ace {
 
@@ -46,6 +46,7 @@ public:
     void SetOnPinchEndCallback(const GestureEventFunc& callback);
     void SetOnPinchCancelCallback(const GestureEventNoParameter& callback);
     RefPtr<DragWindow> dragWindow_;
+
 protected:
     void OnTouchTestHit(
         const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;

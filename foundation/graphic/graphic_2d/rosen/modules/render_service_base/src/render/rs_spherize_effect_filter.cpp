@@ -14,10 +14,11 @@
  */
 #include "render/rs_spherize_effect_filter.h"
 
+#include "src/core/SkOpts.h"
+
 #include "common/rs_common_def.h"
 #include "common/rs_optional_trace.h"
 #include "platform/common/rs_log.h"
-#include "src/core/SkOpts.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -85,30 +86,29 @@ void RSSpherizeEffectFilter::DrawImageRect(Drawing::Canvas& canvas, const std::s
         height = height - (height - width) * spherizeDegree_;
     }
 
-    float segmentWidthOne = width / 3.0; // Anchor point of 1 is located at one-third of the image width.
-    float segmentWidthTwo = width / 3.0 * 2.0; // Anchor point 2 is located at two-thirds of the image width.
-    float segmentHeightOne = height / 3.0; // Anchor point 1 is located at one-third of the height of the image.
+    float segmentWidthOne = width / 3.0;         // Anchor point of 1 is located at one-third of the image width.
+    float segmentWidthTwo = width / 3.0 * 2.0;   // Anchor point 2 is located at two-thirds of the image width.
+    float segmentHeightOne = height / 3.0;       // Anchor point 1 is located at one-third of the height of the image.
     float segmentHeightTwo = height / 3.0 * 2.0; // Anchor point 2 is located at a height of two-thirds of the image.
     // The width moving distance of the four corner anchor points of the image.
     float offsetSphereWidth = width / 6.0 * spherizeDegree_;
     // The high moving distance of the four corner anchor points of the image.
     float offsetSphereHeight = height / 6.0 * spherizeDegree_;
 
-    const int PointNum = 12; // 12 anchor points
-    Drawing::Point ctrlPoints[PointNum] = {
-        // top edge control points
-        {0.0f, 0.0f}, {segmentWidthOne, 0.0f}, {segmentWidthTwo, 0.0f}, {width, 0.0f},
+    const int PointNum = 12;                // 12 anchor points
+    Drawing::Point ctrlPoints[PointNum] = { // top edge control points
+        { 0.0f, 0.0f }, { segmentWidthOne, 0.0f }, { segmentWidthTwo, 0.0f }, { width, 0.0f },
         // right edge control points
-        {width, segmentHeightOne}, {width, segmentHeightTwo},
+        { width, segmentHeightOne }, { width, segmentHeightTwo },
         // bottom edge control points
-        {width, height}, {segmentWidthTwo, height}, {segmentWidthOne, height}, {0.0f, height},
+        { width, height }, { segmentWidthTwo, height }, { segmentWidthOne, height }, { 0.0f, height },
         // left edge control points
-        {0.0f, segmentHeightTwo}, {0.0f, segmentHeightOne}
+        { 0.0f, segmentHeightTwo }, { 0.0f, segmentHeightOne }
     };
-    ctrlPoints[0].Offset(offsetSphereWidth, offsetSphereHeight); // Point 0 express top left control point
-    ctrlPoints[3].Offset(-offsetSphereWidth, offsetSphereHeight); // Point 3 express top right control point
+    ctrlPoints[0].Offset(offsetSphereWidth, offsetSphereHeight);   // Point 0 express top left control point
+    ctrlPoints[3].Offset(-offsetSphereWidth, offsetSphereHeight);  // Point 3 express top right control point
     ctrlPoints[6].Offset(-offsetSphereWidth, -offsetSphereHeight); // Point 6 express bottom right control point
-    ctrlPoints[9].Offset(offsetSphereWidth, -offsetSphereHeight); // Point 9 express bottom left control point
+    ctrlPoints[9].Offset(offsetSphereWidth, -offsetSphereHeight);  // Point 9 express bottom left control point
     if (isWidthGreater) {
         for (int i = 0; i < PointNum; ++i) {
             ctrlPoints[i].Offset(offsetSquare, 0);

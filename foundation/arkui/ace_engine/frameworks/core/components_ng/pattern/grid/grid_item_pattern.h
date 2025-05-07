@@ -63,7 +63,6 @@ public:
         return MakeRefPtr<GridItemAccessibilityProperty>();
     }
 
-
     void BeforeCreateLayoutWrapper() override;
 
     bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override

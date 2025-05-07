@@ -16,14 +16,13 @@
 #include "text_breaker.h"
 
 #include <cassert>
-
 #include <unicode/uchar.h>
 
 #include "measurer.h"
 #include "texgine/any_span.h"
+#include "texgine/utils/exlog.h"
 #include "texgine_exception.h"
 #include "text_span.h"
-#include "texgine/utils/exlog.h"
 #ifdef LOGGER_ENABLE_SCOPE
 #include "texgine/utils/trace.h"
 #endif
@@ -43,12 +42,12 @@ void TextBreaker::SetWidthLimit(const double widthLimit)
     widthLimit_ = widthLimit;
 }
 
-void TextBreaker::SetIndents(const std::vector<float> &indents)
+void TextBreaker::SetIndents(const std::vector<float>& indents)
 {
     indents_ = indents;
 }
 
-static double GetIndent(const int index, const std::vector<float> &indents)
+static double GetIndent(const int index, const std::vector<float>& indents)
 {
     double indent = 0.0;
     if (indents.size() > 0 && index < static_cast<int>(indents.size())) {
@@ -60,8 +59,8 @@ static double GetIndent(const int index, const std::vector<float> &indents)
     return indent;
 }
 
-void TextBreaker::CreateNewBoundary(const CharGroups &cgs, std::vector<Boundary> &boundaries,
-    const TypographyStyle &ys, const double& originWidthLimit, int& index)
+void TextBreaker::CreateNewBoundary(const CharGroups& cgs, std::vector<Boundary>& boundaries, const TypographyStyle& ys,
+    const double& originWidthLimit, int& index)
 {
     GenNewBoundryByHardBreak(cgs, boundaries);
     if (ys.wordBreakType != WordBreakType::NORMAL) {
@@ -73,8 +72,8 @@ void TextBreaker::CreateNewBoundary(const CharGroups &cgs, std::vector<Boundary>
     postBreak_ = 0;
 }
 
-int TextBreaker::WordBreak(std::vector<VariantSpan> &spans, const TypographyStyle &ys,
-    const std::shared_ptr<FontProviders> &fontProviders)
+int TextBreaker::WordBreak(
+    std::vector<VariantSpan>& spans, const TypographyStyle& ys, const std::shared_ptr<FontProviders>& fontProviders)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     ScopedTrace scope("TextBreaker::WordBreak");
@@ -83,7 +82,7 @@ int TextBreaker::WordBreak(std::vector<VariantSpan> &spans, const TypographyStyl
     std::swap(visitingSpans, spans);
     int index = 0;
     double widthLimit = widthLimit_;
-    for (const auto &vspan : visitingSpans) {
+    for (const auto& vspan : visitingSpans) {
         auto span = vspan.TryToTextSpan();
         if (span == nullptr) {
             widthLimit_ -= GetIndent(index, indents_);
@@ -94,14 +93,14 @@ int TextBreaker::WordBreak(std::vector<VariantSpan> &spans, const TypographyStyl
             continue;
         }
 
-        std::vector<uint16_t> &u16vect = span->u16vect_;
+        std::vector<uint16_t>& u16vect = span->u16vect_;
         if (!u16vect.size()) {
             continue;
         }
         widthLimit_ -= GetIndent(index, indents_);
         if (ys.ellipsis.length() && ys.maxLines == std::numeric_limits<size_t>::max() &&
             widthLimit_ != CUSTOM_MAX_WIDTH_LIMIT && widthLimit_ && u16vect.size() > widthLimit_) {
-            u16vect.erase(u16vect.begin()+widthLimit_-1, u16vect.end()); // Textoverflow status
+            u16vect.erase(u16vect.begin() + widthLimit_ - 1, u16vect.end()); // Textoverflow status
         }
         auto xs = vspan.GetTextStyle();
         auto fontCollection = GenerateFontCollection(ys, xs, fontProviders);
@@ -117,8 +116,8 @@ int TextBreaker::WordBreak(std::vector<VariantSpan> &spans, const TypographyStyl
         }
 
         CreateNewBoundary(cgs, boundaries, ys, widthLimit, index);
-        for (auto &[start, end] : boundaries) {
-            const auto &wordcgs = cgs.GetSubFromU16RangeAll(start, end);
+        for (auto& [start, end] : boundaries) {
+            const auto& wordcgs = cgs.GetSubFromU16RangeAll(start, end);
             BreakWord(wordcgs, ys, xs, spans);
         }
         widthLimit_ = widthLimit;
@@ -128,8 +127,8 @@ int TextBreaker::WordBreak(std::vector<VariantSpan> &spans, const TypographyStyl
     return 0;
 }
 
-std::shared_ptr<FontCollection> TextBreaker::GenerateFontCollection(const TypographyStyle &ys,
-    const TextStyle &xs, const std::shared_ptr<FontProviders> &fontProviders) noexcept(false)
+std::shared_ptr<FontCollection> TextBreaker::GenerateFontCollection(
+    const TypographyStyle& ys, const TextStyle& xs, const std::shared_ptr<FontProviders>& fontProviders) noexcept(false)
 {
     LOGSCOPED(sl, LOGEX_FUNC_LINE_DEBUG(), "TextBreaker::GenerateFontCollection");
     auto families = xs.fontFamilies;
@@ -145,8 +144,8 @@ std::shared_ptr<FontCollection> TextBreaker::GenerateFontCollection(const Typogr
     return fontProviders->GenerateFontCollection(families);
 }
 
-int TextBreaker::Measure(const TextStyle &xs, const std::vector<uint16_t> &u16vect,
-    const FontCollection &fontCollection, CharGroups &cgs, std::vector<Boundary> &boundaries) noexcept(false)
+int TextBreaker::Measure(const TextStyle& xs, const std::vector<uint16_t>& u16vect,
+    const FontCollection& fontCollection, CharGroups& cgs, std::vector<Boundary>& boundaries) noexcept(false)
 {
     LOGSCOPED(sl, LOGEX_FUNC_LINE_DEBUG(), "TextBreaker::doMeasure");
     auto measurer = Measurer::Create(u16vect, fontCollection);
@@ -175,13 +174,13 @@ int TextBreaker::Measure(const TextStyle &xs, const std::vector<uint16_t> &u16ve
     return 0;
 }
 
-void TextBreaker::GenNewBoundryByTypeface(CharGroups cgs, std::vector<Boundary> &boundaries)
+void TextBreaker::GenNewBoundryByTypeface(CharGroups cgs, std::vector<Boundary>& boundaries)
 {
     std::vector<Boundary> newBoundary;
-    for (auto &[start, end] : boundaries) {
+    for (auto& [start, end] : boundaries) {
         size_t newStart = start;
         size_t newEnd = start;
-        const auto &wordCgs = cgs.GetSubFromU16RangeAll(start, end);
+        const auto& wordCgs = cgs.GetSubFromU16RangeAll(start, end);
         auto typeface = wordCgs.Get(0).typeface;
         for (auto cg = wordCgs.begin(); cg != wordCgs.end(); cg++) {
             if (typeface == cg->typeface) {
@@ -189,12 +188,12 @@ void TextBreaker::GenNewBoundryByTypeface(CharGroups cgs, std::vector<Boundary> 
                 continue;
             }
 
-            newBoundary.push_back({newStart, newEnd});
+            newBoundary.push_back({ newStart, newEnd });
             newStart = newEnd++;
             typeface = cg->typeface;
         }
 
-        newBoundary.push_back({newStart, end});
+        newBoundary.push_back({ newStart, end });
     }
 
     boundaries = newBoundary;
@@ -205,23 +204,23 @@ bool TextBreaker::IsQuote(const uint16_t c)
     return ((c == EN_QUOTE) || (c == CN_LEFT_QUOTE) || (c == CN_RIGHT_QUOTE));
 }
 
-void TextBreaker::GenNewBoundryByQuote(CharGroups cgs, std::vector<Boundary> &boundaries)
+void TextBreaker::GenNewBoundryByQuote(CharGroups cgs, std::vector<Boundary>& boundaries)
 {
-    std::vector<Boundary> newBoundary = {{0, 0}};
+    std::vector<Boundary> newBoundary = { { 0, 0 } };
     auto boundary = boundaries.begin();
     bool isEndQuote = false;
     for (; boundary < boundaries.end() - 1; boundary++) {
-        const auto &prevWordCgs = cgs.GetSubFromU16RangeAll(boundary->leftIndex, boundary->rightIndex);
+        const auto& prevWordCgs = cgs.GetSubFromU16RangeAll(boundary->leftIndex, boundary->rightIndex);
         bool isQuote = IsQuote(prevWordCgs.GetBack().chars[0]);
         if (isQuote && newBoundary.back().rightIndex == boundary->rightIndex) {
             isEndQuote = false;
         }
 
         if (isQuote && !isEndQuote) {
-            newBoundary.push_back({boundary->leftIndex,
-                boundary->rightIndex - 1 >= 0 ? boundary->rightIndex - 1 : 0});
-            newBoundary.push_back({boundary->rightIndex -1 >= 0 ? boundary->rightIndex -1 : 0,
-                (boundary + 1)->rightIndex});
+            newBoundary.push_back(
+                { boundary->leftIndex, boundary->rightIndex - 1 >= 0 ? boundary->rightIndex - 1 : 0 });
+            newBoundary.push_back(
+                { boundary->rightIndex - 1 >= 0 ? boundary->rightIndex - 1 : 0, (boundary + 1)->rightIndex });
             isEndQuote = true;
             boundary++;
         }
@@ -235,27 +234,27 @@ void TextBreaker::GenNewBoundryByQuote(CharGroups cgs, std::vector<Boundary> &bo
             isEndQuote = false;
             continue;
         } else {
-            newBoundary.push_back({boundary->leftIndex, boundary->rightIndex});
+            newBoundary.push_back({ boundary->leftIndex, boundary->rightIndex });
         }
     }
 
     if (boundary != boundaries.end()) {
-        newBoundary.push_back({boundary->leftIndex, boundary->rightIndex});
+        newBoundary.push_back({ boundary->leftIndex, boundary->rightIndex });
     }
     newBoundary.erase(newBoundary.begin());
     boundaries = newBoundary;
 }
 
-void TextBreaker::GenNewBoundryByWidth(CharGroups cgs, std::vector<Boundary> &boundaries,
-    const double& originWidthLimit, int& index)
+void TextBreaker::GenNewBoundryByWidth(
+    CharGroups cgs, std::vector<Boundary>& boundaries, const double& originWidthLimit, int& index)
 {
     std::vector<Boundary> newBoundary;
-    for (auto &[start, end] : boundaries) {
+    for (auto& [start, end] : boundaries) {
         size_t newStart = start;
         size_t newEnd = start;
-        const auto &wordCgs = cgs.GetSubFromU16RangeAll(start, end);
+        const auto& wordCgs = cgs.GetSubFromU16RangeAll(start, end);
         double wordWidth = 0;
-        for (auto &cg : wordCgs) {
+        for (auto& cg : wordCgs) {
             wordWidth += cg.GetWidth();
         }
 
@@ -270,7 +269,7 @@ void TextBreaker::GenNewBoundryByWidth(CharGroups cgs, std::vector<Boundary> &bo
         for (auto cg = wordCgs.begin() + 1; cg != wordCgs.end(); cg++) {
             if (currentWidth_ + cg->GetWidth() >= widthLimit_) {
                 newEnd += prevCg->chars.size();
-                newBoundary.push_back({newStart, newEnd});
+                newBoundary.push_back({ newStart, newEnd });
                 currentWidth_ = cg->GetWidth();
                 newStart = newEnd;
                 ++index;
@@ -283,27 +282,27 @@ void TextBreaker::GenNewBoundryByWidth(CharGroups cgs, std::vector<Boundary> &bo
         }
 
         if (newEnd != end) {
-            newBoundary.push_back({newStart, end});
+            newBoundary.push_back({ newStart, end });
         }
     }
 
     boundaries = newBoundary;
 }
 
-void TextBreaker::GenNewBoundryByHardBreak(CharGroups cgs, std::vector<Boundary> &boundaries)
+void TextBreaker::GenNewBoundryByHardBreak(CharGroups cgs, std::vector<Boundary>& boundaries)
 {
     std::vector<Boundary> newBoundary;
-    for (auto &[start, end] : boundaries) {
+    for (auto& [start, end] : boundaries) {
         size_t newStart = start;
         size_t newEnd = start;
-        const auto &wordCgs = cgs.GetSubFromU16RangeAll(start, end);
+        const auto& wordCgs = cgs.GetSubFromU16RangeAll(start, end);
         for (auto cg = wordCgs.begin(); cg != wordCgs.end(); cg++) {
             if (cg->IsHardBreak() && newStart != newEnd) {
-                newBoundary.push_back({newStart, newEnd});
+                newBoundary.push_back({ newStart, newEnd });
             }
 
             if (cg->IsHardBreak()) {
-                newBoundary.push_back({newEnd, newEnd + cg->chars.size()});
+                newBoundary.push_back({ newEnd, newEnd + cg->chars.size() });
                 newStart = newEnd + cg->chars.size();
             }
 
@@ -311,27 +310,27 @@ void TextBreaker::GenNewBoundryByHardBreak(CharGroups cgs, std::vector<Boundary>
         }
 
         if (newStart == start) {
-            newBoundary.push_back({newStart, end});
+            newBoundary.push_back({ newStart, end });
         }
     }
 
     boundaries = newBoundary;
 }
 
-void TextBreaker::BreakWord(const CharGroups &wordcgs, const TypographyStyle &ys,
-    const TextStyle &xs, std::vector<VariantSpan> &spans)
+void TextBreaker::BreakWord(
+    const CharGroups& wordcgs, const TypographyStyle& ys, const TextStyle& xs, std::vector<VariantSpan>& spans)
 {
     size_t rangeOffset = 0;
     for (size_t i = 0; i < wordcgs.GetNumberOfCharGroup(); i++) {
-        auto &cg = wordcgs.Get(i);
+        auto& cg = wordcgs.Get(i);
         postBreak_ += cg.GetWidth();
         if (u_isWhitespace(cg.chars[0]) == 0 || cg.IsHardBreak()) {
             // not white space
             preBreak_ = postBreak_;
         }
 
-        const auto &breakType = ys.wordBreakType == WordBreakType::NORMAL ?
-            WordBreakType::BREAK_WORD : ys.wordBreakType;
+        const auto& breakType =
+            ys.wordBreakType == WordBreakType::NORMAL ? WordBreakType::BREAK_WORD : ys.wordBreakType;
         bool isBreakAll = (breakType == WordBreakType::BREAK_ALL);
         bool isBreakWord = (breakType == WordBreakType::BREAK_WORD);
         bool isFinalCharGroup = (i == static_cast<int>(wordcgs.GetNumberOfCharGroup()) - 1);
@@ -347,15 +346,15 @@ void TextBreaker::BreakWord(const CharGroups &wordcgs, const TypographyStyle &ys
     }
 }
 
-void TextBreaker::GenerateSpan(const CharGroups &currentCgs, const TypographyStyle &ys,
-    const TextStyle &xs, std::vector<VariantSpan> &spans)
+void TextBreaker::GenerateSpan(
+    const CharGroups& currentCgs, const TypographyStyle& ys, const TextStyle& xs, std::vector<VariantSpan>& spans)
 {
     if (!currentCgs.IsValid() || currentCgs.GetSize() == 0) {
         throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
     }
 
-    LOGEX_FUNC_LINE_DEBUG(Logger::SetToNoReturn) << "AddWord " << spans.size()
-        << " " << currentCgs.GetRange() << ": \033[40m'";
+    LOGEX_FUNC_LINE_DEBUG(Logger::SetToNoReturn)
+        << "AddWord " << spans.size() << " " << currentCgs.GetRange() << ": \033[40m'";
     LOGCEX_DEBUG() << TextConverter::ToStr(currentCgs.ToUTF16()) << "'\033[0m";
     auto newSpan = std::make_shared<TextSpan>();
     newSpan->cgs_ = currentCgs;
@@ -363,7 +362,7 @@ void TextBreaker::GenerateSpan(const CharGroups &currentCgs, const TypographySty
     newSpan->preBreak_ = preBreak_;
     newSpan->typeface_ = currentCgs.Get(0).typeface;
     double spanWidth = 0.0;
-    for (const auto &cg : currentCgs) {
+    for (const auto& cg : currentCgs) {
         spanWidth += cg.GetWidth();
     }
     newSpan->width_ = spanWidth;

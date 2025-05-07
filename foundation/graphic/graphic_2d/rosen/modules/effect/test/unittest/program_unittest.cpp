@@ -14,10 +14,11 @@
  */
 
 #include "program_unittest.h"
-#include "program.h"
+
 #include "horizontal_blur_filter.h"
-#include "vertical_blur_filter.h"
+#include "program.h"
 #include "saturation_filter.h"
+#include "vertical_blur_filter.h"
 
 using namespace testing;
 using namespace testing::ext;

@@ -125,7 +125,7 @@ HWTEST_F(TextAdjustObject, AdjustWordCursorAndSelect01, TestSize.Level1)
  */
 HWTEST_F(TextFieldResponseAreaTest, TextFieldResponseArea001, TestSize.Level1)
 {
-    PasswordIcon myIcon =  {
+    PasswordIcon myIcon = {
         .showResult = "1",
         .hideResult = "2",
         .showBundleName = "1",
@@ -154,7 +154,7 @@ HWTEST_F(TextFieldResponseAreaTest, TextFieldResponseArea001, TestSize.Level1)
  */
 HWTEST_F(TextFieldResponseAreaTest, TextFieldResponseArea002, TestSize.Level1)
 {
-    PasswordIcon myIcon =  {
+    PasswordIcon myIcon = {
         .showResult = "1",
         .hideResult = "2",
         .showBundleName = "1",
@@ -178,7 +178,6 @@ HWTEST_F(TextFieldResponseAreaTest, TextFieldResponseArea002, TestSize.Level1)
     passwordArea->InitResponseArea();
     EXPECT_EQ(passwordArea->GetCurrentSourceInfo()->GetSrc(), "2");
 }
-
 
 /**
  * @tc.name: LayoutProperty001
@@ -771,9 +770,7 @@ HWTEST_F(TextFieldControllerTest, HandleOnDeleteAction001, TestSize.Level1)
      * @tc.steps: Create Text field node
      */
     std::string txt = "😄😌😎😭😄😌😎😭😄😌😎😭";
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
     /**
      * @tc.step: step2. Set caretPosition and call Delete
@@ -814,11 +811,17 @@ HWTEST_F(TextFieldControllerTest, HandleOnDeleteAction002, TestSize.Level1)
      * @tc.steps: Create Text field node
      */
     // change line to aviod the line length exceed 120
-    const std::string txt = std::string("👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦")
-        .append("👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦");
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    const std::string txt = std::string("👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩"
+                                        "‍"
+                                        "👦"
+                                        "‍"
+                                        "👦")
+                                .append("👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩"
+                                        "‍"
+                                        "👦"
+                                        "‍"
+                                        "👦");
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -829,18 +832,34 @@ HWTEST_F(TextFieldControllerTest, HandleOnDeleteAction002, TestSize.Level1)
     pattern_->DeleteBackward(2);
     FlushLayoutTask(frameNode_);
     // change line to aviod the line length exceed 120
-    std::string result = std::string("👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦")
-        .append("👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦");
+    std::string result = std::string("👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩"
+                                     "‍"
+                                     "👦"
+                                     "‍"
+                                     "👦")
+                             .append("👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩"
+                                     "‍"
+                                     "👦"
+                                     "‍"
+                                     "👦");
 
     pattern_->SetCaretPosition(88);
     pattern_->DeleteBackward(2);
     FlushLayoutTask(frameNode_);
-    result = "👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦";
+    result = "👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩"
+             "‍"
+             "👦"
+             "‍"
+             "👦";
 
     pattern_->SetCaretPosition(0);
     pattern_->DeleteForward(2);
     FlushLayoutTask(frameNode_);
-    result = "👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦";
+    result = "👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩‍👦‍👦👨‍👩"
+             "‍"
+             "👦"
+             "‍"
+             "👦";
 
     pattern_->SetCaretPosition(44);
     pattern_->DeleteForward(2);
@@ -859,9 +878,7 @@ HWTEST_F(TextFieldControllerTest, HandleOnDeleteAction003, TestSize.Level1)
      * @tc.steps: Create Text field node
      */
     const std::string txt = "👁️👁️👁️👁️👁️👁️👁️👁️👁️👁️👁️👁️";
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -903,9 +920,7 @@ HWTEST_F(TextFieldControllerTest, HandleOnDeleteAction004, TestSize.Level1)
      * @tc.steps: Create Text field node
      */
     const std::string txt = "🇨🇳🇨🇳🇨🇳🇨🇳🇨🇳🇨🇳🇨🇳🇨🇳🇨🇳🇨🇳🇨🇳🇨🇳";
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -947,9 +962,7 @@ HWTEST_F(TextFieldControllerTest, HandleOnDeleteAction005, TestSize.Level1)
      * @tc.steps: Create Text field node
      */
     const std::string txt = "3️⃣3️⃣3️⃣3️⃣3️⃣3️⃣3️⃣3️⃣3️⃣3️⃣3️⃣3️⃣";
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -990,10 +1003,10 @@ HWTEST_F(TextFieldControllerTest, HandleOnDeleteAction006, TestSize.Level1)
     /**
      * @tc.steps: Create Text field node
      */
-    const std::string txt = "👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️";
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    const std::string txt =
+        "👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️"
+        "‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️";
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1002,12 +1015,14 @@ HWTEST_F(TextFieldControllerTest, HandleOnDeleteAction006, TestSize.Level1)
     pattern_->SetCaretPosition(84);
     pattern_->DeleteBackward(2);
     FlushLayoutTask(frameNode_);
-    std::string result = "👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️";
+    std::string result = "👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️"
+                         "‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️";
 
     pattern_->SetCaretPosition(77);
     pattern_->DeleteBackward(2);
     FlushLayoutTask(frameNode_);
-    result = "👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️";
+    result = "👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️👁️‍🗨️"
+             "👁️‍🗨️👁️‍🗨️";
 
     pattern_->SetCaretPosition(0);
     pattern_->DeleteForward(2);
@@ -1026,9 +1041,7 @@ HWTEST_F(TextFieldControllerTest, HandleOnDeleteAction007, TestSize.Level1)
      * @tc.steps: Create Text field node
      */
     const std::string txt = "1\n23\n45\r\n6\n78\n9";
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1070,9 +1083,7 @@ HWTEST_F(TextFieldControllerTest, HandleOnDeleteAction008, TestSize.Level1)
      * @tc.steps: Create Text field node
      */
     const std::string txt = "12345📡👨‍👩‍👧‍👦👁️\n🇨🇳3️⃣👁️‍🗨️\n67890";
-    CreateTextField(txt, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::TEXT);
-    });
+    CreateTextField(txt, "", [](TextFieldModelNG model) { model.SetType(TextInputType::TEXT); });
     GetFocus();
 
     /**
@@ -1259,4 +1270,4 @@ HWTEST_F(TextFieldControllerTest, IsPointInRect, TestSize.Level1)
     ret = pattern_->selectOverlay_->IsPointInRect(point, leftBottom, rightBottom, rightTop, leftTop);
     EXPECT_FALSE(ret);
 }
-}
+} // namespace OHOS::Ace::NG

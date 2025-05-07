@@ -18,9 +18,9 @@
 
 #include <string>
 
+#include "drawing/engine_adapter/impl_interface/color_space_impl.h"
 #include "include/core/SkColorSpace.h"
 
-#include "drawing/engine_adapter/impl_interface/color_space_impl.h"
 #include "utils/drawing_macros.h"
 
 namespace OHOS {

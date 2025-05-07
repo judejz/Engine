@@ -19,7 +19,7 @@ namespace OHOS {
 namespace AAFwk {
 IINTERFACE_IMPL_1(String, Object, IString);
 
-ErrCode String::GetString(std::string &str) /* [out] */
+ErrCode String::GetString(std::string& str) /* [out] */
 {
     VALIDATE_NOT_NULL(&str);
 
@@ -27,9 +27,9 @@ ErrCode String::GetString(std::string &str) /* [out] */
     return ERR_OK;
 }
 
-bool String::Equals(IObject &other) /* [in] */
+bool String::Equals(IObject& other) /* [in] */
 {
-    String *otherObj = static_cast<String *>(IString::Query(&other));
+    String* otherObj = static_cast<String*>(IString::Query(&other));
     return otherObj != nullptr && otherObj->string_ == string_;
 }
 
@@ -38,23 +38,23 @@ std::string String::ToString()
     return string_;
 }
 
-sptr<IString> String::Box(const std::string &str) /* [in] */
+sptr<IString> String::Box(const std::string& str) /* [in] */
 {
     sptr<IString> object = new String(str);
     return object;
 }
 
-std::string String::Unbox(IString *object) /* [in] */
+std::string String::Unbox(IString* object) /* [in] */
 {
     std::string str;
     object->GetString(str);
     return str;
 }
 
-sptr<IString> String::Parse(const std::string &str) /* [in] */
+sptr<IString> String::Parse(const std::string& str) /* [in] */
 {
     sptr<IString> object = new String(str);
     return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

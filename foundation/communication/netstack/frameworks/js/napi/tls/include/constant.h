@@ -29,18 +29,18 @@ constexpr int PARAM_DOUBLE_OPTIONS_AND_CALLBACK = 3;
 constexpr int PARAM_TRIPLE_OPTIONS_AND_CALLBACK = 4;
 
 enum {
-    ARG_NUM_0,
-    ARG_NUM_1,
-    ARG_NUM_2,
+  ARG_NUM_0,
+  ARG_NUM_1,
+  ARG_NUM_2,
 };
 
 enum {
-    ARG_INDEX_0 = 0,
-    ARG_INDEX_1,
-    ARG_INDEX_2,
-    ARG_INDEX_3,
+  ARG_INDEX_0 = 0,
+  ARG_INDEX_1,
+  ARG_INDEX_2,
+  ARG_INDEX_3,
 };
-} //namespace TlsSocket
+} // namespace TlsSocket
 } // namespace NetStack
 } // namespace OHOS
 #endif // TLS_CONSTANT_H

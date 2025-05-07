@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "event_bean.h"
+#include <gtest/gtest.h>
 
 using namespace std;
 using namespace testing::ext;
@@ -25,41 +25,36 @@ namespace Media {
 namespace EventBeanUT {
 class EventBeanInnerUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp(void);
+  void SetUp(void);
 
-    void TearDown(void);
+  void TearDown(void);
 
-    std::shared_ptr<MediaMonitor::EventBean> eventBean_;
-    const std::string strKey = "invalidKey";
-    std::string strValue = "invalidValue";
+  std::shared_ptr<MediaMonitor::EventBean> eventBean_;
+  const std::string strKey = "invalidKey";
+  std::string strValue = "invalidValue";
 };
 
 void EventBeanInnerUnitTest::SetUpTestCase(void) {}
 
 void EventBeanInnerUnitTest::TearDownTestCase(void) {}
 
-void EventBeanInnerUnitTest::SetUp(void)
-{
-    eventBean_ = std::make_shared<MediaMonitor::EventBean>();
+void EventBeanInnerUnitTest::SetUp(void) {
+  eventBean_ = std::make_shared<MediaMonitor::EventBean>();
 }
 
-void EventBeanInnerUnitTest::TearDown(void)
-{
-    eventBean_ = nullptr;
-}
+void EventBeanInnerUnitTest::TearDown(void) { eventBean_ = nullptr; }
 
 /**
  * @tc.name: GetIntValue_001
  * @tc.desc: Test GetIntValue interface
  * @tc.type: FUNC
  */
-HWTEST_F(EventBeanInnerUnitTest, GetIntValue_001, TestSize.Level1)
-{
-    EXPECT_EQ(-1, eventBean_->GetIntValue(strKey));
+HWTEST_F(EventBeanInnerUnitTest, GetIntValue_001, TestSize.Level1) {
+  EXPECT_EQ(-1, eventBean_->GetIntValue(strKey));
 }
 
 /**
@@ -67,9 +62,8 @@ HWTEST_F(EventBeanInnerUnitTest, GetIntValue_001, TestSize.Level1)
  * @tc.desc: Test GetStringValue interface
  * @tc.type: FUNC
  */
-HWTEST_F(EventBeanInnerUnitTest, GetStringValue_001, TestSize.Level1)
-{
-    EXPECT_EQ("UNKNOWN", eventBean_->GetStringValue(strKey));
+HWTEST_F(EventBeanInnerUnitTest, GetStringValue_001, TestSize.Level1) {
+  EXPECT_EQ("UNKNOWN", eventBean_->GetStringValue(strKey));
 }
 
 /**
@@ -77,9 +71,8 @@ HWTEST_F(EventBeanInnerUnitTest, GetStringValue_001, TestSize.Level1)
  * @tc.desc: Test GetUint64Value interface
  * @tc.type: FUNC
  */
-HWTEST_F(EventBeanInnerUnitTest, GetUint64Value_001, TestSize.Level1)
-{
-    EXPECT_EQ(0, eventBean_->GetUint64Value(strKey));
+HWTEST_F(EventBeanInnerUnitTest, GetUint64Value_001, TestSize.Level1) {
+  EXPECT_EQ(0, eventBean_->GetUint64Value(strKey));
 }
 
 /**
@@ -87,9 +80,8 @@ HWTEST_F(EventBeanInnerUnitTest, GetUint64Value_001, TestSize.Level1)
  * @tc.desc: Test GetFloatValue interface
  * @tc.type: FUNC
  */
-HWTEST_F(EventBeanInnerUnitTest, GetFloatValue_001, TestSize.Level1)
-{
-    EXPECT_EQ(0, eventBean_->GetFloatValue(strKey));
+HWTEST_F(EventBeanInnerUnitTest, GetFloatValue_001, TestSize.Level1) {
+  EXPECT_EQ(0, eventBean_->GetFloatValue(strKey));
 }
 
 /**
@@ -97,10 +89,9 @@ HWTEST_F(EventBeanInnerUnitTest, GetFloatValue_001, TestSize.Level1)
  * @tc.desc: Test UpdateIntMap interface
  * @tc.type: FUNC
  */
-HWTEST_F(EventBeanInnerUnitTest, UpdateIntMap_001, TestSize.Level1)
-{
-    eventBean_->UpdateIntMap(strKey, 0);
-    EXPECT_EQ(-1, eventBean_->GetIntValue(strKey));
+HWTEST_F(EventBeanInnerUnitTest, UpdateIntMap_001, TestSize.Level1) {
+  eventBean_->UpdateIntMap(strKey, 0);
+  EXPECT_EQ(-1, eventBean_->GetIntValue(strKey));
 }
 
 /**
@@ -108,10 +99,9 @@ HWTEST_F(EventBeanInnerUnitTest, UpdateIntMap_001, TestSize.Level1)
  * @tc.desc: Test UpdateStringMap interface
  * @tc.type: FUNC
  */
-HWTEST_F(EventBeanInnerUnitTest, UpdateStringMap_001, TestSize.Level1)
-{
-    eventBean_->UpdateStringMap(strKey, strValue);
-    EXPECT_EQ("UNKNOWN", eventBean_->GetStringValue(strKey));
+HWTEST_F(EventBeanInnerUnitTest, UpdateStringMap_001, TestSize.Level1) {
+  eventBean_->UpdateStringMap(strKey, strValue);
+  EXPECT_EQ("UNKNOWN", eventBean_->GetStringValue(strKey));
 }
 
 /**
@@ -119,10 +109,9 @@ HWTEST_F(EventBeanInnerUnitTest, UpdateStringMap_001, TestSize.Level1)
  * @tc.desc: Test UpdateUint64Map interface
  * @tc.type: FUNC
  */
-HWTEST_F(EventBeanInnerUnitTest, UpdateUint64Map_001, TestSize.Level1)
-{
-    eventBean_->UpdateUint64Map(strKey, 1);
-    EXPECT_EQ(0, eventBean_->GetUint64Value(strKey));
+HWTEST_F(EventBeanInnerUnitTest, UpdateUint64Map_001, TestSize.Level1) {
+  eventBean_->UpdateUint64Map(strKey, 1);
+  EXPECT_EQ(0, eventBean_->GetUint64Value(strKey));
 }
 
 /**
@@ -130,10 +119,9 @@ HWTEST_F(EventBeanInnerUnitTest, UpdateUint64Map_001, TestSize.Level1)
  * @tc.desc: Test UpdateFloatMap interface
  * @tc.type: FUNC
  */
-HWTEST_F(EventBeanInnerUnitTest, UpdateFloatMap_001, TestSize.Level1)
-{
-    eventBean_->UpdateFloatMap(strKey, 1);
-    EXPECT_EQ(0, eventBean_->GetFloatValue(strKey));
+HWTEST_F(EventBeanInnerUnitTest, UpdateFloatMap_001, TestSize.Level1) {
+  eventBean_->UpdateFloatMap(strKey, 1);
+  EXPECT_EQ(0, eventBean_->GetFloatValue(strKey));
 }
 } // namespace EventBeanUT
 } // namespace Media

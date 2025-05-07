@@ -24,9 +24,9 @@ namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFileIO {
 struct FileEntity {
-    std::unique_ptr<FDGuard> fd_ = { nullptr };
-    std::string path_;
-    std::string uri_;
+  std::unique_ptr<FDGuard> fd_ = {nullptr};
+  std::string path_;
+  std::string uri_;
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

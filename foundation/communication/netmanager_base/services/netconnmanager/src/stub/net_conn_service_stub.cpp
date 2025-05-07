@@ -39,8 +39,8 @@ const std::vector<uint32_t> PERMISSION_NEED_CACHE_CODES{
 } // namespace
 NetConnServiceStub::NetConnServiceStub()
 {
-    memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SYSTEM_READY)] = {
-        &NetConnServiceStub::OnSystemReady, {}};
+    memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SYSTEM_READY)] = {&NetConnServiceStub::OnSystemReady,
+                                                                                     {}};
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_CONN_CALLBACK)] = {
         &NetConnServiceStub::OnRegisterNetConnCallback, {Permission::GET_NETWORK_INFO}};
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_CONN_CALLBACK_BY_SPECIFIER)] = {
@@ -223,7 +223,7 @@ int32_t NetConnServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, 
 
     int32_t ret = OnRequestCheck(code, itFunc->second.second);
     if (ret == NETMANAGER_SUCCESS) {
-        ret =(this->*requestFunc)(data, reply);
+        ret = (this->*requestFunc)(data, reply);
         NETMGR_LOG_D("stub call end, code = [%{public}d]", code);
         return ret;
     }
@@ -1256,7 +1256,6 @@ int32_t NetConnServiceStub::OnAddNetworkRoute(MessageParcel &data, MessageParcel
     return NETMANAGER_SUCCESS;
 }
 
-
 int32_t NetConnServiceStub::OnRemoveNetworkRoute(MessageParcel &data, MessageParcel &reply)
 {
     int32_t netId = 0;
@@ -1457,7 +1456,7 @@ int32_t NetConnServiceStub::OnRegisterNetFactoryResetCallback(MessageParcel &dat
 
     return NETMANAGER_SUCCESS;
 }
- 
+
 int32_t NetConnServiceStub::OnIsPreferCellularUrl(MessageParcel &data, MessageParcel &reply)
 {
     std::string url;
@@ -1472,7 +1471,7 @@ int32_t NetConnServiceStub::OnIsPreferCellularUrl(MessageParcel &data, MessagePa
     if (!reply.WriteBool(preferCellular)) {
         return NETMANAGER_ERR_WRITE_REPLY_FAIL;
     }
- 
+
     return NETMANAGER_SUCCESS;
 }
 
@@ -1559,7 +1558,7 @@ int32_t NetConnServiceStub::OnUnregisterPreAirplaneCallback(MessageParcel &data,
     if (!reply.WriteInt32(result)) {
         return NETMANAGER_ERR_WRITE_REPLY_FAIL;
     }
-    
+
     return NETMANAGER_SUCCESS;
 }
 } // namespace NetManagerStandard

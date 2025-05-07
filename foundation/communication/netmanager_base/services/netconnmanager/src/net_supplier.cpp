@@ -26,7 +26,7 @@ namespace NetManagerStandard {
 namespace {
 constexpr int32_t REG_OK = 0;
 constexpr const char *SIMID_IDENT_PREFIX = "simId";
-}
+} // namespace
 static std::atomic<uint32_t> g_nextNetSupplierId = 0x03EB;
 
 NetSupplier::NetSupplier(NetBearType bearerType, const std::string &netSupplierIdent, const std::set<NetCap> &netCaps)
@@ -59,8 +59,8 @@ void NetSupplier::InitNetScore()
         NETMGR_LOG_E("Can not find net bearer type[%{public}d] for this net service", netSupplierType_);
         return;
     }
-    NETMGR_LOG_D("Net type[%{public}d],default score[%{public}d]",
-                 static_cast<int32_t>(iter->first), static_cast<int32_t>(iter->second));
+    NETMGR_LOG_D("Net type[%{public}d],default score[%{public}d]", static_cast<int32_t>(iter->first),
+                 static_cast<int32_t>(iter->second));
     netScore = static_cast<int32_t>(iter->second);
     netScore_ = netScore;
     NETMGR_LOG_D("netScore_ = %{public}d", netScore_);

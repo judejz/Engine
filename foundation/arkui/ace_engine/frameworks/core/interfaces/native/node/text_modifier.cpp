@@ -118,7 +118,7 @@ void ResetFontColor(NodeHandle node)
     textColor = theme->GetTextStyle().GetTextColor();
     TextModelNG::SetTextColor(frameNode, textColor);
 }
-void SetFontSize(NodeHandle node,  double fontSize, int unit)
+void SetFontSize(NodeHandle node, double fontSize, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -416,10 +416,10 @@ void ResetTextLetterSpacing(NodeHandle node)
     TextModelNG::SetLetterSpacing(frameNode, letterSpacing);
 }
 
-void SetTextFont(NodeHandle node, const struct ArkUIFontStruct *fontInfo)
+void SetTextFont(NodeHandle node, const struct ArkUIFontStruct* fontInfo)
 {
     CHECK_NULL_VOID(fontInfo);
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     Font font;
     font.fontSize = Dimension(fontInfo->fontSizeNumber, static_cast<DimensionUnit>(fontInfo->fontSizeUnit));

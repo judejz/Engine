@@ -16,21 +16,14 @@
 
 using namespace DistributedDB;
 
-void DelegateCallback::Callback(DBStatus status, KvStoreSnapshotDelegate *kvStoreSnapshotDelegate)
-{
-    this->status_ = status;
-    this->kvStoreSnapshotDelegate_ = kvStoreSnapshotDelegate;
+void DelegateCallback::Callback(
+    DBStatus status, KvStoreSnapshotDelegate *kvStoreSnapshotDelegate) {
+  this->status_ = status;
+  this->kvStoreSnapshotDelegate_ = kvStoreSnapshotDelegate;
 }
-void DelegateCallback::CallbackKv(DBStatus status, const Value &value)
-{
-    this->status_ = status;
-    this->value_ = value;
+void DelegateCallback::CallbackKv(DBStatus status, const Value &value) {
+  this->status_ = status;
+  this->value_ = value;
 }
-DBStatus DelegateCallback::GetStatus()
-{
-    return status_;
-}
-const Value &DelegateCallback::GetValue()
-{
-    return value_;
-}
+DBStatus DelegateCallback::GetStatus() { return status_; }
+const Value &DelegateCallback::GetValue() { return value_; }

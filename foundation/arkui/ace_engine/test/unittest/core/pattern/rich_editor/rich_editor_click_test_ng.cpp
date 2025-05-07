@@ -359,7 +359,8 @@ HWTEST_F(RichEditorClickTestNg, DoubleHandleClickEvent002, TestSize.Level1)
     AddSpan(TEST_INSERT_VALUE);
 
     TestParagraphRect paragraphRect = { .start = 0, .end = 1, .rects = { { -400.0, -400.0, 200.0, 200.0 } } };
-    TestParagraphItem paragraphItem = { .start = 0, .end = 1,
+    TestParagraphItem paragraphItem = { .start = 0,
+        .end = 1,
         .indexOffsetMap = { { 0, Offset(0, 0) }, { 6, Offset(50, 0) } },
         .testParagraphRects = { paragraphRect } };
     AddParagraph(paragraphItem);

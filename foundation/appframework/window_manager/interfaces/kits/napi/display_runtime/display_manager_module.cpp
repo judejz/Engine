@@ -13,16 +13,16 @@
  * limitations under the License.
  */
 
+#include "js_display_manager.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
-#include "js_display_manager.h"
 
 static napi_module g_displayModule = {
     .nm_filename = "module/libdisplaymanager_napi.so/display.js",
     .nm_register_func = OHOS::Rosen::JsDisplayManagerInit,
     .nm_modname = "display",
 };
-extern "C" __attribute__((constructor)) void NAPI_application_displaymanager_AutoRegister()
-{
-    napi_module_register(&g_displayModule);
+extern "C" __attribute__((constructor)) void
+NAPI_application_displaymanager_AutoRegister() {
+  napi_module_register(&g_displayModule);
 }

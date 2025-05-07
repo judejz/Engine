@@ -24,47 +24,41 @@ namespace MediaAVCodec {
 template <typename I, typename Identity, typename... Args>
 class AVCodecBaseFactory {
 public:
-    using self = AVCodecBaseFactory<I, Identity, Args...>;
+  using self = AVCodecBaseFactory<I, Identity, Args...>;
 
-    template <typename... TS>
-    static std::shared_ptr<I> make_sharePtr(const Identity &k, TS &&...args)
-    {
-        auto it = builders().find(k);
-        if (it == builders().end())
-            return nullptr;
-        return it->second(std::forward<TS>(args)...);
+  template <typename... TS>
+  static std::shared_ptr<I> make_sharePtr(const Identity &k, TS &&...args) {
+    auto it = builders().find(k);
+    if (it == builders().end())
+      return nullptr;
+    return it->second(std::forward<TS>(args)...);
+  }
+
+  template <typename T> struct CodecRegister : public I {
+    friend T;
+    static bool avRegister() {
+      const auto r = T::Identify();
+      AVCodecBaseFactory::builders()[r] =
+          [](Args &&...args) -> std::shared_ptr<I> {
+        return std::make_shared<T>(std::forward<Args>(args)...);
+      };
+      return true;
     }
+    static bool registered;
 
-    template <typename T>
-    struct CodecRegister : public I {
-        friend T;
-        static bool avRegister()
-        {
-            const auto r = T::Identify();
-            AVCodecBaseFactory::builders()[r] = [](Args &&...args) -> std::shared_ptr<I> {
-                return std::make_shared<T>(std::forward<Args>(args)...);
-            };
-            return true;
-        }
-        static bool registered;
-
-    private:
-        CodecRegister() : I()
-        {
-            (void)registered;
-        }
-    };
+  private:
+    CodecRegister() : I() { (void)registered; }
+  };
 
 private:
-    friend I;
-    AVCodecBaseFactory() = default;
-    using builder = std::function<std::shared_ptr<I>(Args...)>;
+  friend I;
+  AVCodecBaseFactory() = default;
+  using builder = std::function<std::shared_ptr<I>(Args...)>;
 
-    static auto &builders()
-    {
-        static std::unordered_map<Identity, builder> box;
-        return box;
-    }
+  static auto &builders() {
+    static std::unordered_map<Identity, builder> box;
+    return box;
+  }
 };
 
 template <typename I, typename Identify, typename... Args>

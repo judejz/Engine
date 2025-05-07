@@ -118,8 +118,8 @@ static void TestComplexType(ARKTS_Env env)
     auto arrv2 = ARKTS_CreateArrayWithInit(env, 3, elements);
     EXPECT_EQ(ARKTS_GetArrayLength(env, arrv), ARKTS_GetArrayLength(env, arrv2));
     ARKTS_SetElement(env, arrv, 1, numv);
-    EXPECT_EQ(
-        ARKTS_GetValueNumber(ARKTS_GetElement(env, arrv, 1)), ARKTS_GetValueNumber(ARKTS_GetElement(env, arrv2, 1)));
+    EXPECT_EQ(ARKTS_GetValueNumber(ARKTS_GetElement(env, arrv, 1)),
+              ARKTS_GetValueNumber(ARKTS_GetElement(env, arrv2, 1)));
 
     // Recreate the engine to clear the exception.
     ARKTS_DestroyEngine(engine_);
@@ -250,7 +250,7 @@ HWTEST_F(ArkInteropTest, ArkTSInteropNapi006, TestSize.Level1)
     auto key = ARKTS_CreateUtf8(env, origeStr, strlen(origeStr));
     ARKTS_Value get = ARKTS_CreateFunc(env, 0);
     ARKTS_Value set = ARKTS_CreateFunc(env, 0);
-    ARKTS_DefineAccessors(env, objv, key, {get, set, ARKTS_PropertyFlag::N_ENUMERABLE});
+    ARKTS_DefineAccessors(env, objv, key, { get, set, ARKTS_PropertyFlag::N_ENUMERABLE });
 }
 
 HWTEST_F(ArkInteropTest, ArkTSInteropNapi007, TestSize.Level1)

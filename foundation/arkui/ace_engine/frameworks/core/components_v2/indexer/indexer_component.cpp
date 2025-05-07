@@ -18,8 +18,8 @@
 #include "core/components/arc/arc_component.h"
 #include "core/components/text/text_component.h"
 #include "core/components_v2/indexer/indexer_element.h"
-#include "core/components_v2/indexer/render_indexer.h"
 #include "core/components_v2/indexer/popup_list_component.h"
+#include "core/components_v2/indexer/render_indexer.h"
 
 namespace OHOS::Ace::V2 {
 RefPtr<Element> IndexerComponent::CreateElement()
@@ -29,7 +29,7 @@ RefPtr<Element> IndexerComponent::CreateElement()
 
 RefPtr<RenderNode> IndexerComponent::CreateRenderNode()
 {
-    RefPtr<RenderIndexer> renderNode =  AceType::MakeRefPtr<RenderIndexer>();
+    RefPtr<RenderIndexer> renderNode = AceType::MakeRefPtr<RenderIndexer>();
     renderNode->SetFocusIndex(selectedIndex_);
     return renderNode;
 }

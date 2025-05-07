@@ -13,9 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-
 #include "drawing_pixel_map.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -44,7 +43,7 @@ void NativeDrawingPixelMapTest::TearDown() {}
  */
 HWTEST_F(NativeDrawingPixelMapTest, NativeDrawingPixelMapTest_PixelMapGetFromOhPixelMapNative001, TestSize.Level1)
 {
-    OH_PixelmapNative *native = nullptr;
+    OH_PixelmapNative* native = nullptr;
     OH_Drawing_PixelMap* pixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(native);
     EXPECT_EQ(pixelMap, nullptr);
 }
@@ -58,7 +57,7 @@ HWTEST_F(NativeDrawingPixelMapTest, NativeDrawingPixelMapTest_PixelMapGetFromOhP
  */
 HWTEST_F(NativeDrawingPixelMapTest, NativeDrawingPixelMapTest_PixelMapDissolve002, TestSize.Level1)
 {
-    OH_PixelmapNative *native = nullptr;
+    OH_PixelmapNative* native = nullptr;
     OH_Drawing_PixelMap* pixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(native);
     OH_Drawing_PixelMapDissolve(pixelMap);
     EXPECT_EQ(pixelMap, nullptr);

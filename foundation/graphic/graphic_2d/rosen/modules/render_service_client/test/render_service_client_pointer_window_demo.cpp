@@ -20,10 +20,9 @@
 
 #include "draw/canvas.h"
 #include "image/bitmap.h"
-
+#include "transaction/rs_interfaces.h"
 #include "transaction/rs_transaction.h"
 #include "ui/rs_surface_node.h"
-#include "transaction/rs_interfaces.h"
 
 using namespace OHOS;
 using namespace OHOS::Rosen;
@@ -105,12 +104,10 @@ void InitSurfaceStyle(std::shared_ptr<RSSurfaceNode> surfaceNode)
     }
     auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
     DoDraw(addr, buffer->GetWidth(), buffer->GetHeight());
-    BufferFlushConfig flushConfig = {
-        .damage = {
-            .w = buffer->GetWidth(),
-            .h = buffer->GetHeight(),
-        }
-    };
+    BufferFlushConfig flushConfig = { .damage = {
+                                          .w = buffer->GetWidth(),
+                                          .h = buffer->GetHeight(),
+                                      } };
     ohosSurface->FlushBuffer(buffer, -1, flushConfig);
 }
 
@@ -121,14 +118,14 @@ bool InitSurface()
     RSSurfaceNodeConfig surfaceNodeConfig;
     surfaceNodeConfig.SurfaceNodeName = "pointer window";
     RSSurfaceNodeType surfaceNodeType = RSSurfaceNodeType::SELF_DRAWING_WINDOW_NODE;
-    std::cout << "RSSurfaceNode::Create" <<std::endl;
+    std::cout << "RSSurfaceNode::Create" << std::endl;
     surfaceNode = RSSurfaceNode::Create(surfaceNodeConfig, surfaceNodeType);
 
     if (!surfaceNode) {
         return false;
     }
 
-    std::cout << "SetFrameGravity" <<std::endl;
+    std::cout << "SetFrameGravity" << std::endl;
     surfaceNode->SetFrameGravity(Gravity::RESIZE_ASPECT_FILL);
     surfaceNode->SetPositionZ(RSSurfaceNode::POINTER_WINDOW_POSITION_Z);
     int width = (POINTER_WIDTH / POINTER_WINDOW_INIT_SIZE + 1) * POINTER_WINDOW_INIT_SIZE;
@@ -158,7 +155,7 @@ void PrintCallback()
     std::cout << "OnRemoteDied Callback" << std::endl;
     isRemote = false;
 }
-}
+} // namespace
 
 int main()
 {
@@ -204,7 +201,7 @@ int main()
 
     std::cout << "rs pointer window demo stage MoveTo" << std::endl;
     while (isRemote) {
-    // while (true) {
+        // while (true) {
         // MoveTo
         MoveTo(surfaceNode, 0, 0);
         RSTransaction::FlushImplicitTransaction();

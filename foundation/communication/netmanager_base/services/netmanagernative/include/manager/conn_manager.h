@@ -21,15 +21,15 @@
 #include <mutex>
 #include <set>
 #include <sys/types.h>
-#include <vector>
 #include <thread>
+#include <vector>
 
+#include "net_all_capabilities.h"
+#include "netsys_access_policy.h"
 #include "netsys_network.h"
 #include "network_permission.h"
 #include "route_manager.h"
 #include "safe_map.h"
-#include "netsys_access_policy.h"
-#include "net_all_capabilities.h"
 
 namespace OHOS {
 namespace nmd {

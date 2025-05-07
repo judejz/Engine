@@ -16,24 +16,24 @@
 #ifndef AUDIO_OH_AUDIO_RENDER_UNIT_TEST_H
 #define AUDIO_OH_AUDIO_RENDER_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "audio_errors.h"
-#include "native_audiostreambuilder.h"
 #include "native_audiorenderer.h"
+#include "native_audiostreambuilder.h"
+#include "gtest/gtest.h"
 namespace OHOS {
 namespace AudioStandard {
 class OHAudioRenderUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
-    // create a renderer type builder
-    static OH_AudioStreamBuilder* CreateRenderBuilder();
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
+  // create a renderer type builder
+  static OH_AudioStreamBuilder *CreateRenderBuilder();
 };
 } // namespace AudioStandard
 } // namespace OHOS

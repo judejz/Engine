@@ -22,6 +22,8 @@
 
 #define private public
 #define protected public
+#include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "test/mock/core/rosen/mock_canvas.h"
@@ -45,8 +47,6 @@
 #include "core/components_ng/pattern/button/button_pattern.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/mock/core/common/mock_container.h"
-#include "test/mock/base/mock_task_executor.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -2034,12 +2034,12 @@ HWTEST_F(BubbleTestNg, BubbleLayoutTest010, TestSize.Level1)
      * @tc.steps: step1. create targetNode and get frameNode.
      */
     auto targetNode = FrameNode::GetOrCreateFrameNode(V2::TEXTAREA_ETS_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
+        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto frameNode = FrameNode::CreateFrameNode(
-        V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto frameNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
 
     /**
      * @tc.steps: step2. get pattern and layoutAlgorithm.
@@ -2050,9 +2050,7 @@ HWTEST_F(BubbleTestNg, BubbleLayoutTest010, TestSize.Level1)
     bubblePattern->targetOffset_ = OffsetF(0.0f, 0.0f);
     bubblePattern->targetSize_ = SizeF(0.0f, 0.0f);
     auto bubbleLayoutProperty = bubblePattern->GetLayoutProperty<BubbleLayoutProperty>();
-    auto bubbleLayoutAlgorithm =
-        AceType::DynamicCast<BubbleLayoutAlgorithm>(bubblePattern->CreateLayoutAlgorithm());
-    
+    auto bubbleLayoutAlgorithm = AceType::DynamicCast<BubbleLayoutAlgorithm>(bubblePattern->CreateLayoutAlgorithm());
 
     auto childSize = SizeF(0.0f, 0.0f);
     auto topPosition = OffsetF(0.0f, 0.0f);
@@ -2077,7 +2075,7 @@ HWTEST_F(BubbleTestNg, BubbleLayoutTest010, TestSize.Level1)
     bubbleLayoutAlgorithm->showArrow_ = true;
     bubbleLayoutAlgorithm->enableArrow_ = true;
     std::vector<Placement> curPlaceStates = { Placement::LEFT, Placement::RIGHT, Placement::TOP, Placement::NONE };
-    for (auto placement: curPlaceStates) {
+    for (auto placement : curPlaceStates) {
         bubbleLayoutAlgorithm->placement_ = placement;
         bubbleLayoutAlgorithm->UpdateChildPosition(position);
     }
@@ -2152,12 +2150,11 @@ HWTEST_F(BubbleTestNg, BubbleAlgorithmTest001, TestSize.Level1)
     layoutAlgorithm->bCaretMode_ = layoutAlgorithm->bVertical_ = layoutAlgorithm->bHorizontal_ = true;
     OffsetF bottomPosition = OffsetF(targetOffset.GetX() + (targetSize.Width() - childSize.Width()) / 2.0,
         targetOffset.GetY() + targetSize.Height());
-    OffsetF topPosition = OffsetF(targetOffset.GetX() + (targetSize.Width() - childSize.Width()) / 2.0,
-        targetOffset.GetY() - childSize.Height());
+    OffsetF topPosition = OffsetF(
+        targetOffset.GetX() + (targetSize.Width() - childSize.Width()) / 2.0, targetOffset.GetY() - childSize.Height());
     auto offsetPos = OffsetF(ZERO, ZERO);
     layoutAlgorithm->showArrow_ = true;
-    auto pos = layoutAlgorithm->GetAdjustPosition(
-        curPlaceStates, 1, childSize, topPosition, bottomPosition, offsetPos);
+    auto pos = layoutAlgorithm->GetAdjustPosition(curPlaceStates, 1, childSize, topPosition, bottomPosition, offsetPos);
     EXPECT_EQ(pos.GetX(), ZERO);
     EXPECT_EQ(pos.GetY(), ZERO);
 }
@@ -2183,13 +2180,13 @@ HWTEST_F(BubbleTestNg, BubbleAlgorithmTest002, TestSize.Level1)
     auto bubbleLayoutAlgorithm = AceType::DynamicCast<BubbleLayoutAlgorithm>(bubblePattern->CreateLayoutAlgorithm());
     bubbleLayoutAlgorithm->targetSecurity_ = 0;
     OffsetF position(TARGET_X, TARGET_Y);
-    std::vector<Placement> curPlaceStates = { Placement::LEFT, Placement::RIGHT, Placement::TOP,
-        Placement::BOTTOM, Placement::NONE };
+    std::vector<Placement> curPlaceStates = { Placement::LEFT, Placement::RIGHT, Placement::TOP, Placement::BOTTOM,
+        Placement::NONE };
     /**
      * @tc.steps: step2. excute AddTargetSpace
      * @tc.expected: step2. check whether the result is correct.
      */
-    for (auto &placement : curPlaceStates) {
+    for (auto& placement : curPlaceStates) {
         bubbleLayoutAlgorithm->placement_ = placement;
         auto pos = bubbleLayoutAlgorithm->AddTargetSpace(position);
         EXPECT_EQ(pos.GetY(), TARGET_Y);
@@ -2220,13 +2217,13 @@ HWTEST_F(BubbleTestNg, BubbleAlgorithmTest003, TestSize.Level1)
     OffsetF position(ZERO, ZERO);
     size_t i = 1;
     SizeF childSize(CHILD_SIZE_X, CHILD_SIZE_Y);
-    std::vector<Placement> curPlaceStates = { Placement::LEFT, Placement::RIGHT, Placement::TOP,
-        Placement::BOTTOM, Placement::NONE };
+    std::vector<Placement> curPlaceStates = { Placement::LEFT, Placement::RIGHT, Placement::TOP, Placement::BOTTOM,
+        Placement::NONE };
     /**
      * @tc.steps: step2. excute CheckPosition
      * @tc.expected: step2. check whether the result is correct.
      */
-    for (auto &placement : curPlaceStates) {
+    for (auto& placement : curPlaceStates) {
         bubbleLayoutAlgorithm->placement_ = placement;
         auto ret = bubbleLayoutAlgorithm->CheckPosition(position, childSize, 1, i);
         if (placement == Placement::NONE)
@@ -2253,16 +2250,16 @@ HWTEST_F(BubbleTestNg, BubbleAlgorithmTest004, TestSize.Level1)
     auto bubblePattern = frameNode->GetPattern<BubblePattern>();
     auto bubbleLayoutProperty = bubblePattern->GetLayoutProperty<BubbleLayoutProperty>();
     auto bubbleLayoutAlgorithm = AceType::DynamicCast<BubbleLayoutAlgorithm>(bubblePattern->CreateLayoutAlgorithm());
-    std::vector<Placement> curPlaceStates = { Placement::LEFT, Placement::RIGHT, Placement::TOP,
-        Placement::BOTTOM, Placement::NONE };
+    std::vector<Placement> curPlaceStates = { Placement::LEFT, Placement::RIGHT, Placement::TOP, Placement::BOTTOM,
+        Placement::NONE };
     std::vector<ArrowOfTargetOffset> curOffsets = { ArrowOfTargetOffset::START, ArrowOfTargetOffset::CENTER,
         ArrowOfTargetOffset::END };
     /**
      * @tc.steps: step2. excute GetArrowOffset
      * @tc.expected: step2. check whether the result is correct.
      */
-    for (auto &placement : curPlaceStates) {
-        for (auto &offset : curOffsets) {
+    for (auto& placement : curPlaceStates) {
+        for (auto& offset : curOffsets) {
             bubbleLayoutAlgorithm->arrowOfTargetOffset_ = offset;
             auto arrowOffset = bubbleLayoutAlgorithm->GetArrowOffset(placement);
             if (placement == Placement::NONE && offset == ArrowOfTargetOffset::END) {
@@ -2299,7 +2296,6 @@ HWTEST_F(BubbleTestNg, BubbleAlgorithmTest005, TestSize.Level1)
      * @tc.expected: step2. check whether the properties is correct.
      */
     for (int i = 0; i < curPlaceStates.size(); i++) {
-
         bubbleLayoutAlgorithm->UpdateArrowOffset(offset, curPlaceStates[i]);
     }
     offset = 20.0_px;
@@ -2379,7 +2375,7 @@ HWTEST_F(BubbleTestNg, BubblePaintMethod004, TestSize.Level1)
     /**
      * @tc.steps: step2. Call the function PaintOuterBorder and PaintInnerBorder.
      */
-    
+
     bubblePaintMethod.GetInnerBorderOffset();
     int32_t settingApiVersion = 12;
     int32_t backupApiVersion = MockContainer::Current()->GetApiTargetVersion();

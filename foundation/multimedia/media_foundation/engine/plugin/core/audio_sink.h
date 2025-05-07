@@ -19,9 +19,9 @@
 #include <cstddef>
 #include <memory>
 
-#include "plugin/common/plugin_types.h"
-#include "plugin/common/plugin_tags.h"
 #include "plugin/common/plugin_buffer.h"
+#include "plugin/common/plugin_tags.h"
+#include "plugin/common/plugin_types.h"
 #include "plugin/core/base.h"
 
 namespace OHOS {
@@ -31,30 +31,32 @@ struct AudioSinkPlugin;
 
 class AudioSink : public Base {
 public:
-    AudioSink(const AudioSink &) = delete;
-    AudioSink operator=(const AudioSink &) = delete;
-    ~AudioSink() override = default;
+  AudioSink(const AudioSink &) = delete;
+  AudioSink operator=(const AudioSink &) = delete;
+  ~AudioSink() override = default;
 
-    Status Pause();
+  Status Pause();
 
-    Status Resume();
+  Status Resume();
 
-    Status Flush();
+  Status Flush();
 
-    Status Drain();
+  Status Drain();
 
-    Status Write(const std::shared_ptr<Buffer> &input);
+  Status Write(const std::shared_ptr<Buffer> &input);
 
-    Status SetVolume(float volume);
+  Status SetVolume(float volume);
 
-    Status GetLatency(uint64_t& hstTime);
-private:
-    friend class PluginManager;
-
-    AudioSink(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<AudioSinkPlugin> plugin);
+  Status GetLatency(uint64_t &hstTime);
 
 private:
-    std::shared_ptr<AudioSinkPlugin> audioSink;
+  friend class PluginManager;
+
+  AudioSink(uint32_t pkgVer, uint32_t apiVer,
+            std::shared_ptr<AudioSinkPlugin> plugin);
+
+private:
+  std::shared_ptr<AudioSinkPlugin> audioSink;
 };
 } // namespace Plugin
 } // namespace Media

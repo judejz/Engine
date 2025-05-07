@@ -450,8 +450,7 @@ const std::vector<std::string> META_DATA = {
             }
           ]
         }
-    )"
-};
+    )"};
 } // namespace MultimediaPlugin
 } // namespace OHOS
 

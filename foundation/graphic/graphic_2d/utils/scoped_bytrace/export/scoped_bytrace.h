@@ -20,7 +20,7 @@
 
 class ScopedBytrace {
 public:
-    ScopedBytrace(const std::string &proc);
+    ScopedBytrace(const std::string& proc);
     ~ScopedBytrace();
 
     void End();
@@ -32,7 +32,7 @@ private:
 
 class ScopedDebugTrace {
 public:
-    ScopedDebugTrace(const std::string &traceStr);
+    ScopedDebugTrace(const std::string& traceStr);
     ~ScopedDebugTrace();
 
     static bool isEnabled()

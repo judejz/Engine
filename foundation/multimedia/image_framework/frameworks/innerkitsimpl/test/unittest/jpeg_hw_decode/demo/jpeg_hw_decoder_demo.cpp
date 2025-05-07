@@ -17,15 +17,14 @@
 
 namespace OHOS::ImagePlugin {
 extern "C" {
-int main(int argc, char *argv[])
-{
-    CommandOpt opt = Parse(argc, argv);
-    if (opt.width > 0 && opt.height > 0) {
-        opt.Print();
-        JpegHwDecoderFlow demo;
-        (void)demo.Run(opt, true);
-    }
-    return 0;
+int main(int argc, char *argv[]) {
+  CommandOpt opt = Parse(argc, argv);
+  if (opt.width > 0 && opt.height > 0) {
+    opt.Print();
+    JpegHwDecoderFlow demo;
+    (void)demo.Run(opt, true);
+  }
+  return 0;
 }
 }
-}
+} // namespace OHOS::ImagePlugin

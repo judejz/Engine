@@ -16,9 +16,9 @@
 #ifndef RENDER_CONTEXT_FACTORY_H
 #define RENDER_CONTEXT_FACTORY_H
 
-#include "render_context_base.h"
-
 #include <memory>
+
+#include "render_context_base.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -26,6 +26,6 @@ class RenderContextBaseFactory {
 public:
     static std::shared_ptr<RenderContextBase> CreateRenderContext(RenderType renderType = RenderType::GLES);
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

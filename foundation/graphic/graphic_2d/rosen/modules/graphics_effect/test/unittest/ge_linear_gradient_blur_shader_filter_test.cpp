@@ -66,8 +66,8 @@ void GELinearGradientBlurShaderFilterTest::TearDown() {}
  */
 HWTEST_F(GELinearGradientBlurShaderFilterTest, GetDescription001, TestSize.Level1)
 {
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -83,12 +83,12 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, GetDescription001, TestSize.Level
 HWTEST_F(GELinearGradientBlurShaderFilterTest, GetDetailedDescription001, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
-    std::string expectStr = "GELinearGradientBlurShaderFilterBlur, radius: " +std::to_string(params.blurRadius);
+    std::string expectStr = "GELinearGradientBlurShaderFilterBlur, radius: " + std::to_string(params.blurRadius);
     EXPECT_EQ(filter->GetDetailedDescription(), expectStr);
 }
 
@@ -100,8 +100,8 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, GetDetailedDescription001, TestSi
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage001, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -117,8 +117,8 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage001, TestSize.Level1)
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage002, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -133,8 +133,8 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage002, TestSize.Level1)
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage004, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -152,8 +152,8 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage004, TestSize.Level1)
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage005, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 0 direction LEFT, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 0, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 0, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter0 = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter0 != nullptr);
     EXPECT_NE(filter0->ProcessImage(canvas_, image_, src_, dst_), image_);
@@ -197,8 +197,8 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage005, TestSize.Level1)
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage006, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -214,16 +214,16 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage006, TestSize.Level1)
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage007, TestSize.Level1)
 {
     // blur params: -1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{-1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { -1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
     std::shared_ptr<Drawing::Image> image = std::make_shared<Drawing::Image>();
     // test para's blurRadius <= 0
     EXPECT_EQ(filter->ProcessImage(canvas_, image, src_, dst_), image);
-    
-        // test ProcessImage with para being nullptr
+
+    // test ProcessImage with para being nullptr
     filter->linearGradientBlurPara_ = nullptr;
     EXPECT_EQ(filter->ProcessImage(canvas_, image, src_, dst_), image);
 }
@@ -236,8 +236,8 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage007, TestSize.Level1)
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage008, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -255,14 +255,14 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImage008, TestSize.Level1)
 HWTEST_F(GELinearGradientBlurShaderFilterTest, CalcDirectionBias001, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
     Drawing::Matrix mat;
-    mat.Set(Drawing::Matrix::SKEW_X, 0.002f); // 0.002f skew x
-    mat.Set(Drawing::Matrix::SKEW_Y, -0.002f); // -0.002f skew y
+    mat.Set(Drawing::Matrix::SKEW_X, 0.002f);     // 0.002f skew x
+    mat.Set(Drawing::Matrix::SKEW_Y, -0.002f);    // -0.002f skew y
     EXPECT_EQ(filter->CalcDirectionBias(mat), 1); // 1 Bias
 }
 
@@ -274,15 +274,15 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, CalcDirectionBias001, TestSize.Le
 HWTEST_F(GELinearGradientBlurShaderFilterTest, CalcDirectionBias002, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
     Drawing::Matrix mat;
-    mat.Set(Drawing::Matrix::SKEW_X, 0.0005f); // 0.0005f skew x
-    mat.Set(Drawing::Matrix::SCALE_X, -0.002f); // -0.002f scale x
-    mat.Set(Drawing::Matrix::SCALE_Y, -0.002f); // -0.002f scale y
+    mat.Set(Drawing::Matrix::SKEW_X, 0.0005f);    // 0.0005f skew x
+    mat.Set(Drawing::Matrix::SCALE_X, -0.002f);   // -0.002f scale x
+    mat.Set(Drawing::Matrix::SCALE_Y, -0.002f);   // -0.002f scale y
     EXPECT_EQ(filter->CalcDirectionBias(mat), 2); // 2 Bias
 }
 
@@ -294,15 +294,15 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, CalcDirectionBias002, TestSize.Le
 HWTEST_F(GELinearGradientBlurShaderFilterTest, CalcDirectionBias003, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
     Drawing::Matrix mat;
-    mat.Set(Drawing::Matrix::SKEW_X, -0.002f); // 0.002f skew x
-    mat.Set(Drawing::Matrix::SKEW_Y, 0.002f); // 0.002f skew y
-    mat.Set(Drawing::Matrix::SCALE_X, 0.02f); // 0.02f scale x
+    mat.Set(Drawing::Matrix::SKEW_X, -0.002f);    // 0.002f skew x
+    mat.Set(Drawing::Matrix::SKEW_Y, 0.002f);     // 0.002f skew y
+    mat.Set(Drawing::Matrix::SCALE_X, 0.02f);     // 0.02f scale x
     EXPECT_EQ(filter->CalcDirectionBias(mat), 3); // 2 Bias
 }
 
@@ -314,15 +314,15 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, CalcDirectionBias003, TestSize.Le
 HWTEST_F(GELinearGradientBlurShaderFilterTest, CalcDirectionBias004, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
     Drawing::Matrix mat;
-    mat.Set(Drawing::Matrix::SKEW_X, 0.0005f); // 0.0005f skew x
-    mat.Set(Drawing::Matrix::SKEW_Y, 0.0005f); // 0.0005f skew y
-    mat.Set(Drawing::Matrix::SCALE_X, 0.02f); // 0.02f scale x
+    mat.Set(Drawing::Matrix::SKEW_X, 0.0005f);    // 0.0005f skew x
+    mat.Set(Drawing::Matrix::SKEW_Y, 0.0005f);    // 0.0005f skew y
+    mat.Set(Drawing::Matrix::SCALE_X, 0.02f);     // 0.02f scale x
     EXPECT_EQ(filter->CalcDirectionBias(mat), 0); // 0 no Bias
 }
 
@@ -334,14 +334,14 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, CalcDirectionBias004, TestSize.Le
 HWTEST_F(GELinearGradientBlurShaderFilterTest, CalcDirectionBias005, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
     Drawing::Matrix mat;
-    mat.Set(Drawing::Matrix::SKEW_X, 0.002f); // 0.002f skew x
-    mat.Set(Drawing::Matrix::SKEW_Y, 0.002f); // 0.002f skew y
+    mat.Set(Drawing::Matrix::SKEW_X, 0.002f);     // 0.002f skew x
+    mat.Set(Drawing::Matrix::SKEW_Y, 0.002f);     // 0.002f skew y
     EXPECT_EQ(filter->CalcDirectionBias(mat), 0); // 0 Bias
 }
 
@@ -353,8 +353,8 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, CalcDirectionBias005, TestSize.Le
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImageDDGR001, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -370,8 +370,8 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImageDDGR001, TestSize.Lev
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImageDDGR002, TestSize.Level1)
 {
     // blur params: 1001.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{1001.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 1001.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -387,8 +387,8 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImageDDGR002, TestSize.Lev
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImageDDGR003, TestSize.Level1)
 {
     // blur params: 1001.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1001.1f, {{0.1, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, false};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1001.1f, { { 0.1, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, false };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -404,8 +404,8 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ProcessImageDDGR003, TestSize.Lev
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ComputeScale001, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -424,8 +424,8 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ComputeScale001, TestSize.Level1)
 HWTEST_F(GELinearGradientBlurShaderFilterTest, ComputeScale002, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
@@ -444,34 +444,34 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, ComputeScale002, TestSize.Level1)
 HWTEST_F(GELinearGradientBlurShaderFilterTest, TransformGradientBlurDirection001, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
-    uint8_t direction = 5; // 5 direction value
+    uint8_t direction = 5;                                // 5 direction value
     filter->TransformGradientBlurDirection(direction, 4); // 4 bias
-    EXPECT_EQ(direction, 5); // 5 value after ransform
+    EXPECT_EQ(direction, 5);                              // 5 value after ransform
 
-    direction = 5; // 5 direction value
+    direction = 5;                                        // 5 direction value
     filter->TransformGradientBlurDirection(direction, 2); // 2 bias
-    EXPECT_EQ(direction, 6); // 6 value after ransform
+    EXPECT_EQ(direction, 6);                              // 6 value after ransform
 
-    direction = 6; // 6 direction value
+    direction = 6;                                        // 6 direction value
     filter->TransformGradientBlurDirection(direction, 2); // 2 bias
-    EXPECT_EQ(direction, 5); // 5 value after ransform
+    EXPECT_EQ(direction, 5);                              // 5 value after ransform
 
-    direction = 6; // 6 direction value
+    direction = 6;                                        // 6 direction value
     filter->TransformGradientBlurDirection(direction, 0); // 0 bias
-    EXPECT_EQ(direction, 6); // 6 value after ransform
+    EXPECT_EQ(direction, 6);                              // 6 value after ransform
 
-    direction = 8; // 8 direction value
+    direction = 8;                                        // 8 direction value
     filter->TransformGradientBlurDirection(direction, 2); // 2 bias
-    EXPECT_EQ(direction, 7); // 7 value after transform
+    EXPECT_EQ(direction, 7);                              // 7 value after transform
 
-    direction = 3; // 3 direction value
+    direction = 3;                                        // 3 direction value
     filter->TransformGradientBlurDirection(direction, 0); // 4 bias
-    EXPECT_EQ(direction, 3); // 3 value after transform
+    EXPECT_EQ(direction, 3);                              // 3 value after transform
 }
 
 /**
@@ -482,16 +482,16 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, TransformGradientBlurDirection001
 HWTEST_F(GELinearGradientBlurShaderFilterTest, DrawMeanLinearGradientBlur001, TestSize.Level1)
 {
     // blur params: 1.f blurRadius, {0.1f, 0.1f} fractionStops, 1 direction, 1.f geoWidth, geoHeight, tranX, tranY
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
     // test DrawMeanLinearGradientBlur with invalid imageScale
     GELinearGradientBlurShaderFilter::imageScale_ = 0.f;
     float radius = filter->linearGradientBlurPara_->blurRadius_ - GELinearGradientBlurPara::ORIGINAL_BASE;
-    radius = std::clamp(radius, 0.0f, 60.0f); // 60.0 represents largest blur radius
-    radius = radius / 2 * GELinearGradientBlurShaderFilter::imageScale_;        // 2 half blur radius
-    
+    radius = std::clamp(radius, 0.0f, 60.0f);                            // 60.0 represents largest blur radius
+    radius = radius / 2 * GELinearGradientBlurShaderFilter::imageScale_; // 2 half blur radius
+
     std::shared_ptr<Drawing::Image> originalImage = image_;
     // without HorizontalMeanBlurEffect and VerticalMeanBlurEffect
     filter->DrawMeanLinearGradientBlur(image_, canvas_, radius, nullptr, dst_);
@@ -520,18 +520,18 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, DrawMeanLinearGradientBlur001, Te
  */
 HWTEST_F(GELinearGradientBlurShaderFilterTest, MakeAlphaGradientShader001, TestSize.Level1)
 {
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.005f}, {0.1f, 1.f}}, 7, 1.f, 1.f,
-    Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.005f }, { 0.1f, 1.f } }, 7, 1.f, 1.f,
+        Drawing::Matrix(), 1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
     filter->isOffscreenCanvas_ = false;
     filter->ComputeScale(dst_.GetWidth(), dst_.GetHeight(), filter->linearGradientBlurPara_->useMaskAlgorithm_);
-    auto clipIPadding = Drawing::Rect(0, 0, filter->geoWidth_ * filter->imageScale_,
-        filter->geoHeight_ * filter->imageScale_);
+    auto clipIPadding =
+        Drawing::Rect(0, 0, filter->geoWidth_ * filter->imageScale_, filter->geoHeight_ * filter->imageScale_);
     uint8_t directionBias = 1;
-    auto alphaGradientShader = filter->MakeAlphaGradientShader(clipIPadding, filter->linearGradientBlurPara_,
-        directionBias);
+    auto alphaGradientShader =
+        filter->MakeAlphaGradientShader(clipIPadding, filter->linearGradientBlurPara_, directionBias);
     EXPECT_NE(alphaGradientShader, nullptr);
 }
 
@@ -542,14 +542,15 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, MakeAlphaGradientShader001, TestS
  */
 HWTEST_F(GELinearGradientBlurShaderFilterTest, DrawMaskLinearGradientBlur001, TestSize.Level1)
 {
-    Drawing::GELinearGradientBlurShaderFilterParams params{1.f, {{0.1f, 0.1f}}, 1, 1.f, 1.f,
-        Drawing::Matrix(), 1.f, 1.f, true};
+    Drawing::GELinearGradientBlurShaderFilterParams params { 1.f, { { 0.1f, 0.1f } }, 1, 1.f, 1.f, Drawing::Matrix(),
+        1.f, 1.f, true };
     auto filter = std::make_shared<GELinearGradientBlurShaderFilter>(params);
     ASSERT_TRUE(filter != nullptr);
 
     // image is null
-    EXPECT_EQ(filter->DrawMaskLinearGradientBlur(nullptr, canvas_,
-        filter->linearGradientBlurPara_->LinearGradientBlurFilter_, nullptr, dst_), nullptr);
+    EXPECT_EQ(filter->DrawMaskLinearGradientBlur(
+                  nullptr, canvas_, filter->linearGradientBlurPara_->LinearGradientBlurFilter_, nullptr, dst_),
+        nullptr);
 }
 
 } // namespace GraphicsEffectEngine

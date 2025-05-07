@@ -16,8 +16,8 @@
 #ifndef ROUTE_H
 #define ROUTE_H
 
-#include <iosfwd>
 #include <cstdint>
+#include <iosfwd>
 #include <string>
 
 #include "parcel.h"
@@ -27,13 +27,9 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-enum {
-    RTN_UNICAST = 1,
-    RTN_UNREACHABLE = 7,
-    RTN_THROW = 9
-};
+enum { RTN_UNICAST = 1, RTN_UNREACHABLE = 7, RTN_THROW = 9 };
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE Route final : public Parcelable {
     std::string iface_;
     INetAddr destination_;

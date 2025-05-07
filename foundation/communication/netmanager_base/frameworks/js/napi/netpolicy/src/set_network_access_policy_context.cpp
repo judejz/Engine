@@ -46,7 +46,7 @@ void SetNetworkAccessPolicyContext::ParseParams(napi_value *params, size_t param
     }
 
     if (paramsCount == PARAM_TRIPLE_OPTIONS) {
-        isReconfirmFlag_ =  NapiUtils::GetBooleanValue(GetEnv(), params[ARG_INDEX_2]);
+        isReconfirmFlag_ = NapiUtils::GetBooleanValue(GetEnv(), params[ARG_INDEX_2]);
     }
 
     SetParseOK(true);

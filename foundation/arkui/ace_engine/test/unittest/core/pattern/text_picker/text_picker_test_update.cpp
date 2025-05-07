@@ -20,11 +20,11 @@
 
 #define private public
 #define protected public
+#include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/common/mock_theme_default.h"
 #include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "test/mock/base/mock_task_executor.h"
-#include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/rosen/mock_canvas.h"
 
 #include "base/geometry/dimension.h"
@@ -216,7 +216,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles002, TestSi
     info1.fontWeight = FontWeight::W100;
     info2.fontWeight = FontWeight::W200;
     info3.fontWeight = FontWeight::W400;
-    
+
     buttonInfos.push_back(info1);
     buttonInfos.push_back(info2);
     buttonInfos.push_back(info3);
@@ -234,7 +234,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles002, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -283,7 +283,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles003, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -322,7 +322,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles004, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -362,7 +362,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles005, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -371,7 +371,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles005, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetFontStyleValue();
     EXPECT_EQ(testval, Ace::FontStyle::ITALIC);
 }
@@ -403,7 +403,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles006, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -412,7 +412,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles006, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetTypeValue();
     EXPECT_EQ(testval, ButtonType::CIRCLE);
 }
@@ -444,7 +444,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles007, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -453,7 +453,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles007, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetButtonStyleValue();
     EXPECT_EQ(testval, ButtonStyleMode::EMPHASIZE);
 }
@@ -485,7 +485,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles008, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -494,7 +494,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles008, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetButtonRoleValue();
     EXPECT_EQ(testval, ButtonRole::ERROR);
 }
@@ -529,7 +529,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles009, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -540,7 +540,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles009, TestSi
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval = layoutProperty->GetButtonRoleValue();
     EXPECT_EQ(testval, ButtonRole::ERROR);
-    
+
     sizet++;
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval2 = layoutProperty->GetButtonRoleValue();
@@ -577,7 +577,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles010, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -588,7 +588,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles010, TestSi
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval = layoutProperty->GetButtonStyleValue();
     EXPECT_EQ(testval, ButtonStyleMode::EMPHASIZE);
-    
+
     sizet++;
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval2 = layoutProperty->GetButtonStyleValue();
@@ -625,7 +625,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles011, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -634,13 +634,13 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles011, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetTypeValue();
     EXPECT_EQ(testval, ButtonType::CIRCLE);
 
     sizet++;
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval2 = layoutProperty->GetTypeValue();
     EXPECT_EQ(testval2, ButtonType::CAPSULE);
 }
@@ -675,7 +675,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles012, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -684,13 +684,13 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles012, TestSi
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetFontStyleValue();
     EXPECT_EQ(testval, Ace::FontStyle::ITALIC);
 
     sizet++;
     TextPickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval2 = layoutProperty->GetFontStyleValue();
     EXPECT_EQ(testval2, Ace::FontStyle::NONE);
 }
@@ -724,7 +724,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles013, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -772,7 +772,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles014, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -818,7 +818,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles015, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -857,7 +857,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles016, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -896,7 +896,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles017, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -937,7 +937,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles018, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -983,7 +983,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles019, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1032,7 +1032,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles020, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1081,7 +1081,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles021, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1124,7 +1124,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles022, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1167,7 +1167,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles023, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1214,7 +1214,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles024, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1266,7 +1266,7 @@ HWTEST_F(TextPickerTestUpdate, TextPickerDialogViewUpdateButtonStyles025, TestSi
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);

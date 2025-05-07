@@ -21,109 +21,97 @@
 namespace OHOS {
 namespace DistributedKv {
 using namespace DistributedDB;
-ProcessCommunicationImpl::ProcessCommunicationImpl(std::shared_ptr<Endpoint> endpoint)
-    : endpoint_(endpoint)
-{
+ProcessCommunicationImpl::ProcessCommunicationImpl(
+    std::shared_ptr<Endpoint> endpoint)
+    : endpoint_(endpoint) {}
+
+ProcessCommunicationImpl::~ProcessCommunicationImpl() {}
+
+DBStatus ProcessCommunicationImpl::Start(const std::string &processLabel) {
+  Status errCode = endpoint_->Start();
+  if (errCode != Status::SUCCESS) {
+    ZLOGE("endpoint Start Fail: %{public}d", errCode);
+    return DBStatus::DB_ERROR;
+  }
+  isCreateSessionServer_ = true;
+  return DBStatus::OK;
 }
 
-ProcessCommunicationImpl::~ProcessCommunicationImpl()
-{
+DBStatus ProcessCommunicationImpl::Stop() {
+  Status errCode = endpoint_->Stop();
+  if (errCode != Status::SUCCESS) {
+    ZLOGE("endpoint Stop Fail: %{public}d", errCode);
+    return DBStatus::DB_ERROR;
+  }
+  isCreateSessionServer_ = false;
+  return DBStatus::OK;
 }
 
-DBStatus ProcessCommunicationImpl::Start(const std::string &processLabel)
-{
-    Status errCode = endpoint_->Start();
-    if (errCode != Status::SUCCESS) {
-        ZLOGE("endpoint Start Fail: %{public}d", errCode);
-        return DBStatus::DB_ERROR;
-    }
-    isCreateSessionServer_ = true;
-    return DBStatus::OK;
+DBStatus
+ProcessCommunicationImpl::RegOnDeviceChange(const OnDeviceChange &callback) {
+  return DBStatus::OK;
 }
 
-DBStatus ProcessCommunicationImpl::Stop()
-{
-    Status errCode = endpoint_->Stop();
-    if (errCode != Status::SUCCESS) {
-        ZLOGE("endpoint Stop Fail: %{public}d", errCode);
-        return DBStatus::DB_ERROR;
-    }
-    isCreateSessionServer_ = false;
-    return DBStatus::OK;
+DBStatus
+ProcessCommunicationImpl::RegOnDataReceive(const OnDataReceive &callback) {
+  auto dataReciveCallback = [callback](const std::string &identifier,
+                                       const uint8_t *data, uint32_t length) {
+    DistributedDB::DeviceInfos devInfo = {identifier};
+    callback(devInfo, data, length);
+  };
+
+  Status errCode = endpoint_->RegOnDataReceive(dataReciveCallback);
+  if (errCode != Status::SUCCESS) {
+    ZLOGE("RegOnDataReceive Fail.");
+    return DBStatus::DB_ERROR;
+  }
+
+  return DBStatus::OK;
 }
 
-DBStatus ProcessCommunicationImpl::RegOnDeviceChange(const OnDeviceChange &callback)
-{
-    return DBStatus::OK;
+DBStatus
+ProcessCommunicationImpl::SendData(const DistributedDB::DeviceInfos &dstDevInfo,
+                                   const uint8_t *data, uint32_t length) {
+  std::string dtsIdentifier = dstDevInfo.identifier;
+  Status errCode = endpoint_->SendData(dtsIdentifier, data, length);
+  if (errCode != Status::SUCCESS) {
+    ZLOGE("SendData Fail.");
+    return DBStatus::DB_ERROR;
+  }
+
+  return DBStatus::OK;
 }
 
-DBStatus ProcessCommunicationImpl::RegOnDataReceive(const OnDataReceive &callback)
-{
-    auto dataReciveCallback = [callback](const std::string &identifier, const uint8_t *data, uint32_t length) {
-        DistributedDB::DeviceInfos devInfo = {
-            identifier
-        };
-        callback(devInfo, data, length);
-    };
-    
-    Status errCode = endpoint_->RegOnDataReceive(dataReciveCallback);
-    if (errCode != Status::SUCCESS) {
-        ZLOGE("RegOnDataReceive Fail.");
-        return DBStatus::DB_ERROR;
-    }
-
-    return DBStatus::OK;
+uint32_t ProcessCommunicationImpl::GetMtuSize() {
+  return endpoint_->GetMtuSize({""});
 }
 
-DBStatus ProcessCommunicationImpl::SendData(const DistributedDB::DeviceInfos &dstDevInfo, const uint8_t *data,
-    uint32_t length)
-{
-    std::string dtsIdentifier = dstDevInfo.identifier;
-    Status errCode = endpoint_->SendData(dtsIdentifier, data, length);
-    if (errCode != Status::SUCCESS) {
-        ZLOGE("SendData Fail.");
-        return DBStatus::DB_ERROR;
-    }
-
-    return DBStatus::OK;
+uint32_t ProcessCommunicationImpl::GetMtuSize(
+    const DistributedDB::DeviceInfos &devInfo) {
+  std::string identifier = devInfo.identifier;
+  return endpoint_->GetMtuSize(identifier);
 }
 
-uint32_t ProcessCommunicationImpl::GetMtuSize()
-{
-    return endpoint_->GetMtuSize({""});
+DistributedDB::DeviceInfos ProcessCommunicationImpl::GetLocalDeviceInfos() {
+  std::string identifier = endpoint_->GetLocalDeviceInfos();
+  DistributedDB::DeviceInfos devInfos = {identifier};
+  return devInfos;
 }
 
-uint32_t ProcessCommunicationImpl::GetMtuSize(const DistributedDB::DeviceInfos &devInfo)
-{
-    std::string identifier = devInfo.identifier;
-    return endpoint_->GetMtuSize(identifier);
+std::vector<DistributedDB::DeviceInfos>
+ProcessCommunicationImpl::GetRemoteOnlineDeviceInfosList() {
+  return {};
 }
 
-DistributedDB::DeviceInfos ProcessCommunicationImpl::GetLocalDeviceInfos()
-{
-    std::string identifier = endpoint_->GetLocalDeviceInfos();
-    DistributedDB::DeviceInfos devInfos = {
-        identifier
-    };
-    return devInfos;
+bool ProcessCommunicationImpl::IsSameProcessLabelStartedOnPeerDevice(
+    __attribute__((unused)) const DistributedDB::DeviceInfos &peerDevInfo) {
+  return isCreateSessionServer_;
 }
 
-std::vector<DistributedDB::DeviceInfos> ProcessCommunicationImpl::GetRemoteOnlineDeviceInfosList()
-{
-    return {};
+std::shared_ptr<DistributedDB::ExtendHeaderHandle>
+ProcessCommunicationImpl::GetExtendHeaderHandle(
+    __attribute__((unused)) const DistributedDB::ExtendInfo &paramInfo) {
+  return std::make_shared<DistributedDB::ExtendHeaderHandle>();
 }
-
-bool ProcessCommunicationImpl::IsSameProcessLabelStartedOnPeerDevice(__attribute__((unused))
-    const DistributedDB::DeviceInfos &peerDevInfo)
-{
-    return isCreateSessionServer_;
-}
-
-std::shared_ptr<DistributedDB::ExtendHeaderHandle> ProcessCommunicationImpl::GetExtendHeaderHandle(
-    __attribute__((unused)) const DistributedDB::ExtendInfo &paramInfo)
-{
-    return std::make_shared<DistributedDB::ExtendHeaderHandle>();
-}
-} // namespace AppDistributedKv
+} // namespace DistributedKv
 } // namespace OHOS
-

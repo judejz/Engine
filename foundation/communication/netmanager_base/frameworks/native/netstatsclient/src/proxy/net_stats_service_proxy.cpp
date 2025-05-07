@@ -24,8 +24,7 @@ namespace NetManagerStandard {
 NetStatsServiceProxy::NetStatsServiceProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<INetStatsService>(impl) {}
 
 NetStatsServiceProxy::~NetStatsServiceProxy() = default;
-int32_t NetStatsServiceProxy::SendRequest(uint32_t code, MessageParcel &data,
-                                          MessageParcel &reply)
+int32_t NetStatsServiceProxy::SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply)
 {
     sptr<IRemoteObject> remote = Remote();
     if (remote == nullptr) {
@@ -70,8 +69,8 @@ int32_t NetStatsServiceProxy::RegisterNetStatsCallback(const sptr<INetStatsCallb
     dataParcel.WriteRemoteObject(callback->AsObject().GetRefPtr());
 
     MessageParcel replyParcel;
-    return SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_REGISTER_NET_STATS_CALLBACK),
-                       dataParcel, replyParcel);
+    return SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_REGISTER_NET_STATS_CALLBACK), dataParcel,
+                       replyParcel);
 }
 
 int32_t NetStatsServiceProxy::UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback)
@@ -89,8 +88,8 @@ int32_t NetStatsServiceProxy::UnregisterNetStatsCallback(const sptr<INetStatsCal
     dataParcel.WriteRemoteObject(callback->AsObject().GetRefPtr());
 
     MessageParcel replyParcel;
-    return SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_UNREGISTER_NET_STATS_CALLBACK),
-                       dataParcel, replyParcel);
+    return SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_UNREGISTER_NET_STATS_CALLBACK), dataParcel,
+                       replyParcel);
 }
 
 int32_t NetStatsServiceProxy::GetIfaceRxBytes(uint64_t &stats, const std::string &interfaceName)
@@ -106,8 +105,7 @@ int32_t NetStatsServiceProxy::GetIfaceRxBytes(uint64_t &stats, const std::string
     }
 
     MessageParcel reply;
-    int32_t error =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_RXBYTES), data, reply);
+    int32_t error = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_RXBYTES), data, reply);
     if (error != 0) {
         if (error != STATS_ERR_READ_BPF_FAIL) {
             NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", error);
@@ -134,8 +132,7 @@ int32_t NetStatsServiceProxy::GetIfaceTxBytes(uint64_t &stats, const std::string
     }
 
     MessageParcel reply;
-    int32_t error =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_TXBYTES), data, reply);
+    int32_t error = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_TXBYTES), data, reply);
     if (error != 0) {
         if (error != STATS_ERR_READ_BPF_FAIL) {
             NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", error);
@@ -158,8 +155,7 @@ int32_t NetStatsServiceProxy::GetCellularRxBytes(uint64_t &stats)
     }
 
     MessageParcel reply;
-    int32_t error =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_CELLULAR_RXBYTES), data, reply);
+    int32_t error = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_CELLULAR_RXBYTES), data, reply);
     if (error != 0) {
         if (error != STATS_ERR_GET_IFACE_NAME_FAILED) {
             NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", error);
@@ -182,8 +178,7 @@ int32_t NetStatsServiceProxy::GetCellularTxBytes(uint64_t &stats)
     }
 
     MessageParcel reply;
-    int32_t error =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_CELLULAR_TXBYTES), data, reply);
+    int32_t error = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_CELLULAR_TXBYTES), data, reply);
     if (error != 0) {
         if (error != STATS_ERR_GET_IFACE_NAME_FAILED) {
             NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", error);
@@ -206,8 +201,7 @@ int32_t NetStatsServiceProxy::GetAllRxBytes(uint64_t &stats)
     }
 
     MessageParcel reply;
-    int32_t error =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_RXBYTES), data, reply);
+    int32_t error = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_RXBYTES), data, reply);
     if (error != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", error);
         return error;
@@ -229,8 +223,7 @@ int32_t NetStatsServiceProxy::GetAllTxBytes(uint64_t &stats)
 
     MessageParcel reply;
     MessageOption option;
-    int32_t error =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_TXBYTES), data, reply);
+    int32_t error = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_TXBYTES), data, reply);
     if (error != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", error);
         return error;
@@ -255,8 +248,7 @@ int32_t NetStatsServiceProxy::GetUidRxBytes(uint64_t &stats, uint32_t uid)
     }
 
     MessageParcel reply;
-    int32_t error =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_UID_RXBYTES), data, reply);
+    int32_t error = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_UID_RXBYTES), data, reply);
     if (error != 0) {
         if (error != STATS_ERR_READ_BPF_FAIL) {
             NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", error);
@@ -283,8 +275,7 @@ int32_t NetStatsServiceProxy::GetUidTxBytes(uint64_t &stats, uint32_t uid)
     }
 
     MessageParcel reply;
-    int32_t error =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_UID_TXBYTES), data, reply);
+    int32_t error = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_UID_TXBYTES), data, reply);
     if (error != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", error);
         return error;
@@ -336,8 +327,7 @@ int32_t NetStatsServiceProxy::GetUidStatsDetail(const std::string &iface, uint32
     }
 
     MessageParcel reply;
-    int32_t sendResult =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_UID_STATS_DETAIL), data, reply);
+    int32_t sendResult = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_UID_STATS_DETAIL), data, reply);
     if (sendResult != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", sendResult);
         return sendResult;
@@ -401,8 +391,7 @@ int32_t NetStatsServiceProxy::GetAllStatsInfo(std::vector<NetStatsInfo> &infos)
     }
 
     MessageParcel reply;
-    int32_t result =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_STATS_INFO), data, reply);
+    int32_t result = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_STATS_INFO), data, reply);
     if (result != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", result);
         return result;
@@ -423,8 +412,7 @@ int32_t NetStatsServiceProxy::GetAllSimStatsInfo(std::vector<NetStatsInfo> &info
     }
 
     MessageParcel reply;
-    int32_t result =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_SIM_STATS_INFO), data, reply);
+    int32_t result = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_SIM_STATS_INFO), data, reply);
     if (result != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", result);
         return result;
@@ -536,8 +524,7 @@ int32_t NetStatsServiceProxy::GetCookieRxBytes(uint64_t &stats, uint64_t cookie)
     }
 
     MessageParcel reply;
-    int32_t error =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_RXBYTES), data, reply);
+    int32_t error = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_RXBYTES), data, reply);
     if (error != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", error);
         return error;
@@ -562,8 +549,7 @@ int32_t NetStatsServiceProxy::GetCookieTxBytes(uint64_t &stats, uint64_t cookie)
     }
 
     MessageParcel reply;
-    int32_t error =
-        SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_TXBYTES), data, reply);
+    int32_t error = SendRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_TXBYTES), data, reply);
     if (error != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", error);
         return error;

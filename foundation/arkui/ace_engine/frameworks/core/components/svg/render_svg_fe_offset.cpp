@@ -19,7 +19,7 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgFeOffset::Update(const RefPtr<Component> &component)
+void RenderSvgFeOffset::Update(const RefPtr<Component>& component)
 {
     const RefPtr<SvgFeOffsetComponent> feComponent = AceType::DynamicCast<SvgFeOffsetComponent>(component);
     if (!feComponent) {

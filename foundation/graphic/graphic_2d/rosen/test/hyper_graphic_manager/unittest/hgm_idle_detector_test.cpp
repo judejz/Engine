@@ -24,19 +24,19 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace {
-    const std::string bufferName = "frameBuffer";
-    const std::string aceAnimator = "AceAnimato";
-    const std::string rosenWeb = "RosenWeb";
-    const std::string flutterBuffer = "oh_flutter";
-    const std::string otherSurface = "Other_SF";
-    constexpr uint64_t  currTime = 100000000;
-    constexpr uint64_t  lastTime = 200000000;
-    constexpr uint32_t  fps30HZ = 30;
-    constexpr uint32_t  fps60HZ = 60;
-    constexpr uint32_t  fps90HZ = 90;
-    constexpr uint32_t  fps120HZ = 120;
-    constexpr pid_t Pid = 0;
-}
+const std::string bufferName = "frameBuffer";
+const std::string aceAnimator = "AceAnimato";
+const std::string rosenWeb = "RosenWeb";
+const std::string flutterBuffer = "oh_flutter";
+const std::string otherSurface = "Other_SF";
+constexpr uint64_t currTime = 100000000;
+constexpr uint64_t lastTime = 200000000;
+constexpr uint32_t fps30HZ = 30;
+constexpr uint32_t fps60HZ = 60;
+constexpr uint32_t fps90HZ = 90;
+constexpr uint32_t fps120HZ = 120;
+constexpr pid_t Pid = 0;
+} // namespace
 class HgmIdleDetectorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -60,14 +60,18 @@ HWTEST_F(HgmIdleDetectorTest, SetAndGetAppSupportState, Function | SmallTest | L
 {
     std::unique_ptr<HgmIdleDetector> idleDetector = std::make_unique<HgmIdleDetector>();
 
-    PART("CaseDescription") {
-        STEP("1. get an idleDetector") {
+    PART("CaseDescription")
+    {
+        STEP("1. get an idleDetector")
+        {
             STEP_ASSERT_NE(idleDetector, nullptr);
         }
-        STEP("2. set app support status") {
+        STEP("2. set app support status")
+        {
             idleDetector->SetAppSupportedState(false);
         }
-        STEP("3. get app support status") {
+        STEP("3. get app support status")
+        {
             bool ret = idleDetector->GetAppSupportedState();
             STEP_ASSERT_EQ(ret, false);
         }
@@ -84,14 +88,18 @@ HWTEST_F(HgmIdleDetectorTest, SetAndGetAceAnimatorIdleState, Function | SmallTes
 {
     std::unique_ptr<HgmIdleDetector> idleDetector = std::make_unique<HgmIdleDetector>();
 
-    PART("CaseDescription") {
-        STEP("1. get an idleDetector") {
+    PART("CaseDescription")
+    {
+        STEP("1. get an idleDetector")
+        {
             STEP_ASSERT_NE(idleDetector, nullptr);
         }
-        STEP("2. set aceAnimator idle status") {
+        STEP("2. set aceAnimator idle status")
+        {
             idleDetector->SetAceAnimatorIdleState(false);
         }
-        STEP("3. get aceAnimator idle status") {
+        STEP("3. get aceAnimator idle status")
+        {
             bool ret = idleDetector->GetAceAnimatorIdleState();
             STEP_ASSERT_EQ(ret, false);
         }
@@ -108,18 +116,23 @@ HWTEST_F(HgmIdleDetectorTest, SetAndGetSurfaceTimeState, Function | SmallTest | 
 {
     std::unique_ptr<HgmIdleDetector> idleDetector = std::make_unique<HgmIdleDetector>();
 
-    PART("CaseDescription") {
-        STEP("1. get an idleDetector") {
+    PART("CaseDescription")
+    {
+        STEP("1. get an idleDetector")
+        {
             STEP_ASSERT_NE(idleDetector, nullptr);
         }
-        STEP("2. set app support status") {
+        STEP("2. set app support status")
+        {
             idleDetector->SetAppSupportedState(true);
             idleDetector->supportAppBufferList_.insert(idleDetector->supportAppBufferList_.begin(), otherSurface);
         }
-        STEP("3. set buffer renew time") {
+        STEP("3. set buffer renew time")
+        {
             idleDetector->UpdateSurfaceTime(bufferName, currTime, Pid);
         }
-        STEP("4. get buffer idle state") {
+        STEP("4. get buffer idle state")
+        {
             bool ret = idleDetector->GetSurfaceIdleState(lastTime);
             STEP_ASSERT_EQ(ret, false);
         }
@@ -136,11 +149,14 @@ HWTEST_F(HgmIdleDetectorTest, ThirdFrameNeedHighRefresh, Function | SmallTest | 
 {
     std::unique_ptr<HgmIdleDetector> idleDetector = std::make_unique<HgmIdleDetector>();
 
-    PART("CaseDescription") {
-        STEP("1. get an idleDetector") {
+    PART("CaseDescription")
+    {
+        STEP("1. get an idleDetector")
+        {
             STEP_ASSERT_NE(idleDetector, nullptr);
         }
-        STEP("2. set surface date") {
+        STEP("2. set surface date")
+        {
             idleDetector->SetAppSupportedState(true);
             idleDetector->ClearAppBufferBlackList();
             bool ret = idleDetector->ThirdFrameNeedHighRefresh();
@@ -175,11 +191,14 @@ HWTEST_F(HgmIdleDetectorTest, GetTouchUpExpectedFPS001, Function | SmallTest | L
 {
     std::unique_ptr<HgmIdleDetector> idleDetector = std::make_unique<HgmIdleDetector>();
 
-    PART("CaseDescription") {
-        STEP("1. get an idleDetector") {
+    PART("CaseDescription")
+    {
+        STEP("1. get an idleDetector")
+        {
             STEP_ASSERT_NE(idleDetector, nullptr);
         }
-        STEP("2. get surface up expect fps") {
+        STEP("2. get surface up expect fps")
+        {
             idleDetector->SetAppSupportedState(true);
             idleDetector->ClearAppBufferList();
             int32_t ret = idleDetector->GetTouchUpExpectedFPS();
@@ -219,11 +238,14 @@ HWTEST_F(HgmIdleDetectorTest, GetTouchUpExpectFPS002, Function | SmallTest | Lev
 {
     std::unique_ptr<HgmIdleDetector> idleDetector = std::make_unique<HgmIdleDetector>();
 
-    PART("CaseDescription") {
-        STEP("1. get an idleDetector") {
+    PART("CaseDescription")
+    {
+        STEP("1. get an idleDetector")
+        {
             STEP_ASSERT_NE(idleDetector, nullptr);
         }
-        STEP("2. get surface up expect fps") {
+        STEP("2. get surface up expect fps")
+        {
             idleDetector->SetAppSupportedState(true);
 
             idleDetector->frameTimeMap_[rosenWeb] = currTime;

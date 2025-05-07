@@ -21,39 +21,39 @@
 namespace DistributedDB {
 class SyncTarget : public ISyncTarget {
 public:
-    SyncTarget() : operation_(nullptr), taskType_(0), mode_(0) {};
-    ~SyncTarget() override;
+  SyncTarget() : operation_(nullptr), taskType_(0), mode_(0){};
+  ~SyncTarget() override;
 
-    // Get the Sync Id of this task
-    int GetSyncId() const override;
+  // Get the Sync Id of this task
+  int GetSyncId() const override;
 
-    // Set the type of this task request or response
-    void SetTaskType(int taskType) override;
+  // Set the type of this task request or response
+  void SetTaskType(int taskType) override;
 
-    // Get the type of this task request or response
-    int GetTaskType() const override;
+  // Get the type of this task request or response
+  int GetTaskType() const override;
 
-    // Set the mode of this task request or response
-    void SetMode(int mode) override;
+  // Set the mode of this task request or response
+  void SetMode(int mode) override;
 
-    // Get the mode of this task request or response
-    int GetMode() const override;
+  // Get the mode of this task request or response
+  int GetMode() const override;
 
-    // Set a SyncOperation
-    void SetSyncOperation(SyncOperation *operation) override;
+  // Set a SyncOperation
+  void SetSyncOperation(SyncOperation *operation) override;
 
-    // Get a SyncOperation
-    void GetSyncOperation(SyncOperation *&operation) const override;
+  // Get a SyncOperation
+  void GetSyncOperation(SyncOperation *&operation) const override;
 
-    // Is this target is an auto sync
-    bool IsAutoSync() const override;
+  // Is this target is an auto sync
+  bool IsAutoSync() const override;
 
-    uint32_t GetResponseSessionId() const override;
+  uint32_t GetResponseSessionId() const override;
 
 protected:
-    SyncOperation *operation_;
-    int taskType_; // sync task or response task;
-    int mode_;
+  SyncOperation *operation_;
+  int taskType_; // sync task or response task;
+  int mode_;
 };
 } // namespace DistributedDB
 

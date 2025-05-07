@@ -14,13 +14,13 @@
  */
 
 #include "remote_uri.h"
-#include <string>
+#include "accesstoken_kit.h"
+#include "hap_token_info.h"
+#include "ipc_skeleton.h"
 #include <fcntl.h>
+#include <string>
 #include <tuple>
 #include <unistd.h>
-#include "accesstoken_kit.h"
-#include "ipc_skeleton.h"
-#include "hap_token_info.h"
 
 namespace OHOS {
 namespace DistributedFS {
@@ -28,109 +28,102 @@ namespace ModuleRemoteUri {
 
 using namespace std;
 
-bool RemoteUri::IsMediaUri(const string &uriString)
-{
-    if (uriString.find(MEDIALIBRARY_FILE_URI_PREFIX) != string::npos) {
-        return true;
-    }
-    RemoteUri remoteUri = RemoteUri(uriString);
-    string scheme = remoteUri.GetScheme();
-    string path = remoteUri.GetPath();
-    std::size_t len = MEDIA.length();
-    if (path.length() > len) {
-        string media = path.substr(0, len);
-        return scheme == SCHEME && media == MEDIA;
-    }
-    return false;
-}
-
-bool RemoteUri::IsFileUri(const string &uriString)
-{
-    return RemoteUri(uriString).GetScheme() == SCHEME_FILE;
-}
-
-static bool IsAllDigits(string fdStr)
-{
-    for (size_t i = 0; i < fdStr.size(); i++) {
-        if (!isdigit(fdStr[i])) {
-            return false;
-        }
-    }
+bool RemoteUri::IsMediaUri(const string &uriString) {
+  if (uriString.find(MEDIALIBRARY_FILE_URI_PREFIX) != string::npos) {
     return true;
+  }
+  RemoteUri remoteUri = RemoteUri(uriString);
+  string scheme = remoteUri.GetScheme();
+  string path = remoteUri.GetPath();
+  std::size_t len = MEDIA.length();
+  if (path.length() > len) {
+    string media = path.substr(0, len);
+    return scheme == SCHEME && media == MEDIA;
+  }
+  return false;
 }
 
-static string GetCallingPkgName()
-{
-    uint32_t pid = IPCSkeleton::GetCallingTokenID();
-    Security::AccessToken::HapTokenInfo tokenInfo = Security::AccessToken::HapTokenInfo();
-    Security::AccessToken::AccessTokenKit::GetHapTokenInfo(pid, tokenInfo);
-    return tokenInfo.bundleName;
+bool RemoteUri::IsFileUri(const string &uriString) {
+  return RemoteUri(uriString).GetScheme() == SCHEME_FILE;
 }
 
-void RemoteUri::RemoveFd(int fd)
-{
-    auto iter = fdFromBinder.find(fd);
-    if (iter != fdFromBinder.end()) {
-        fdFromBinder.erase(iter);
+static bool IsAllDigits(string fdStr) {
+  for (size_t i = 0; i < fdStr.size(); i++) {
+    if (!isdigit(fdStr[i])) {
+      return false;
     }
+  }
+  return true;
 }
 
-bool RemoteUri::IsRemoteUri(const string& path, int &fd, const int& flags)
-{
-    string::size_type posDatashare = path.find(SCHEME_TAG);
-    string::size_type posFragment = path.find(FRAGMENT_TAG);
-    string::size_type posFd = path.find(FD_TAG);
-    if (posDatashare == string::npos || posFragment == string::npos ||
-        posFd == string::npos) {
-        return false;
-    }
-   
-    string scheme = path.substr(0, posDatashare);
-    if (scheme != SCHEME) {
-        return false;
-    }
+static string GetCallingPkgName() {
+  uint32_t pid = IPCSkeleton::GetCallingTokenID();
+  Security::AccessToken::HapTokenInfo tokenInfo =
+      Security::AccessToken::HapTokenInfo();
+  Security::AccessToken::AccessTokenKit::GetHapTokenInfo(pid, tokenInfo);
+  return tokenInfo.bundleName;
+}
 
-    string fragment = path.substr(posFragment + 1, REMOTE_URI_TAG.size());
-    if (fragment == REMOTE_URI_TAG) {
-        string fdStr = path.substr(posFd + 1);
-        if (IsAllDigits(fdStr)) {
-            fd = stoi(fdStr.c_str());
-            if (fd < 0 || flags != O_RDONLY) {
-                fd = -1;
-            }
-            RemoveFd(fd);
-            return true;
-        }
-        fd = -1;
-        return true;
-    }
+void RemoteUri::RemoveFd(int fd) {
+  auto iter = fdFromBinder.find(fd);
+  if (iter != fdFromBinder.end()) {
+    fdFromBinder.erase(iter);
+  }
+}
+
+bool RemoteUri::IsRemoteUri(const string &path, int &fd, const int &flags) {
+  string::size_type posDatashare = path.find(SCHEME_TAG);
+  string::size_type posFragment = path.find(FRAGMENT_TAG);
+  string::size_type posFd = path.find(FD_TAG);
+  if (posDatashare == string::npos || posFragment == string::npos ||
+      posFd == string::npos) {
     return false;
+  }
+
+  string scheme = path.substr(0, posDatashare);
+  if (scheme != SCHEME) {
+    return false;
+  }
+
+  string fragment = path.substr(posFragment + 1, REMOTE_URI_TAG.size());
+  if (fragment == REMOTE_URI_TAG) {
+    string fdStr = path.substr(posFd + 1);
+    if (IsAllDigits(fdStr)) {
+      fd = stoi(fdStr.c_str());
+      if (fd < 0 || flags != O_RDONLY) {
+        fd = -1;
+      }
+      RemoveFd(fd);
+      return true;
+    }
+    fd = -1;
+    return true;
+  }
+  return false;
 }
 
-int RemoteUri::ConvertUri(const int &fd, string &remoteUri)
-{
-    if (fd < 0) {
-        return -EINVAL;
-    }
+int RemoteUri::ConvertUri(const int &fd, string &remoteUri) {
+  if (fd < 0) {
+    return -EINVAL;
+  }
 
-    if (fdFromBinder.size() == MAX_URI_SIZE) {
-        close(*fdFromBinder.begin());
-        fdFromBinder.erase(fdFromBinder.begin());
-    }
-    fdFromBinder.emplace(fd);
-    
-    string pkgName = GetCallingPkgName();
-    remoteUri = SCHEME + ":///" + pkgName + "/" + FRAGMENT_TAG +
-                            REMOTE_URI_TAG + FD_TAG + to_string(fd);
-    return 0;
+  if (fdFromBinder.size() == MAX_URI_SIZE) {
+    close(*fdFromBinder.begin());
+    fdFromBinder.erase(fdFromBinder.begin());
+  }
+  fdFromBinder.emplace(fd);
+
+  string pkgName = GetCallingPkgName();
+  remoteUri = SCHEME + ":///" + pkgName + "/" + FRAGMENT_TAG + REMOTE_URI_TAG +
+              FD_TAG + to_string(fd);
+  return 0;
 }
 
-int RemoteUri::OpenRemoteUri(const string &remoteUri)
-{
-    int fd = -1;
-    (void)IsRemoteUri(remoteUri, fd);
-    
-    return fd;
+int RemoteUri::OpenRemoteUri(const string &remoteUri) {
+  int fd = -1;
+  (void)IsRemoteUri(remoteUri, fd);
+
+  return fd;
 }
 } // namespace ModuleRemoteUri
 } // namespace DistributedFS

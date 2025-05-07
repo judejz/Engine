@@ -16,6 +16,7 @@
 #ifndef DRAWING_PROXY_H
 #define DRAWING_PROXY_H
 #include "canvas_context.h"
+
 #include "draw/canvas.h"
 
 namespace OHOS {
@@ -32,9 +33,10 @@ public:
     void SwapBuffers();
     void Destroy();
     void RenderFrame();
+
 private:
     CanvasContext* canvasContext_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

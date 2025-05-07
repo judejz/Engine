@@ -16,20 +16,20 @@
 #ifndef NATIVE_MODULE_OHOS_MEDIA_H_
 #define NATIVE_MODULE_OHOS_MEDIA_H_
 
-#include "napi/native_node_api.h"
-#include "avplayer_napi.h"
 #include "audio_player_napi.h"
-#include "video_player_napi.h"
-#include "avrecorder_napi.h"
 #include "audio_recorder_napi.h"
-#include "video_recorder_napi.h"
+#include "avimagegenerator_napi.h"
+#include "avmetadataextractor_napi.h"
+#include "avplayer_napi.h"
+#include "avrecorder_napi.h"
+#include "avscreen_capture_napi.h"
+#include "avtranscoder_napi.h"
 #include "media_capability_napi.h"
 #include "media_enum_napi.h"
-#include "soundpool_napi.h"
-#include "avmetadataextractor_napi.h"
-#include "avimagegenerator_napi.h"
-#include "avscreen_capture_napi.h"
 #include "media_source_napi.h"
-#include "avtranscoder_napi.h"
+#include "napi/native_node_api.h"
+#include "soundpool_napi.h"
+#include "video_player_napi.h"
+#include "video_recorder_napi.h"
 
 #endif /* NATIVE_MODULE_OHOS_MEDIA_H_ */
