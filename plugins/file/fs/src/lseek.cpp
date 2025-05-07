@@ -29,55 +29,55 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static tuple<bool, int, int, int> GetLseekArg(napi_env env, const NFuncArg &funcArg)
-{
-    auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
-    if (!resGetFirstArg) {
-        HILOGE("Invalid fd");
-        NError(EINVAL).ThrowErr(env);
-        return { false, -1, -1, -1 };
-    }
+static tuple<bool, int, int, int> GetLseekArg(napi_env env,
+                                              const NFuncArg &funcArg) {
+  auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
+  if (!resGetFirstArg) {
+    HILOGE("Invalid fd");
+    NError(EINVAL).ThrowErr(env);
+    return {false, -1, -1, -1};
+  }
 
-    auto [resGetSecondArg, offset] = NVal(env, funcArg[NARG_POS::SECOND]).ToInt32();
-    if (!resGetSecondArg) {
-        HILOGE("Invalid offset");
-        NError(EINVAL).ThrowErr(env);
-        return { false, -1, -1, -1 };
-    }
+  auto [resGetSecondArg, offset] =
+      NVal(env, funcArg[NARG_POS::SECOND]).ToInt32();
+  if (!resGetSecondArg) {
+    HILOGE("Invalid offset");
+    NError(EINVAL).ThrowErr(env);
+    return {false, -1, -1, -1};
+  }
 
-    auto [resGetThirdArg, whence] = NVal(env, funcArg[NARG_POS::THIRD]).ToInt32();
-    if (!resGetThirdArg) {
-        HILOGE("Invalid whence");
-        NError(EINVAL).ThrowErr(env);
-        return { false, -1, -1, -1 };
-    }
+  auto [resGetThirdArg, whence] = NVal(env, funcArg[NARG_POS::THIRD]).ToInt32();
+  if (!resGetThirdArg) {
+    HILOGE("Invalid whence");
+    NError(EINVAL).ThrowErr(env);
+    return {false, -1, -1, -1};
+  }
 
-    return { true, fd, offset, whence };
+  return {true, fd, offset, whence};
 }
 
-napi_value Lseek::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::THREE)) {
-        HILOGE("Number of arguments unmatched");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
+napi_value Lseek::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::THREE)) {
+    HILOGE("Number of arguments unmatched");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
 
-    auto [resGetLseekArg, fd, offset, whence] = GetLseekArg(env, funcArg);
-    if (!resGetLseekArg) {
-        return nullptr;
-    }
+  auto [resGetLseekArg, fd, offset, whence] = GetLseekArg(env, funcArg);
+  if (!resGetLseekArg) {
+    return nullptr;
+  }
 
-    int ret = lseek(fd, offset, whence);
-    if (ret < 0) {
-        HILOGE("Failed to lseek error %{public}d", ret);
-        NError(errno).ThrowErr(env);
-        return nullptr;
-    }
+  int ret = lseek(fd, offset, whence);
+  if (ret < 0) {
+    HILOGE("Failed to lseek error %{public}d", ret);
+    NError(errno).ThrowErr(env);
+    return nullptr;
+  }
 
-    return NVal::CreateInt64(env, ret).val_;
+  return NVal::CreateInt64(env, ret).val_;
 }
 } // namespace ModuleFileIO
-} // namespace DistributedFS
+} // namespace FileManagement
 } // namespace OHOS

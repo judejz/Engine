@@ -21,10 +21,10 @@
 namespace OHOS::Plugin::Request {
 class TaskNotifyInterface {
 public:
-    TaskNotifyInterface() = default;
-    virtual ~TaskNotifyInterface() = default;
+  TaskNotifyInterface() = default;
+  virtual ~TaskNotifyInterface() = default;
 
-    virtual void OnCallback(const std::string &params) = 0;
+  virtual void OnCallback(const std::string &params) = 0;
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_I_TASK_NOTIFY_H

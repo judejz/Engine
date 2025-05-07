@@ -15,8 +15,8 @@
 
 #include <cstddef>
 
-#include "log.h"
 #include "inner_api/plugin_utils_napi.h"
+#include "log.h"
 #include "plugin_utils.h"
 
 #include "plugins/i18n/i18n.h"
@@ -26,30 +26,30 @@
 #endif
 
 namespace OHOS::Plugin {
-static napi_value JSI18NPluginIs24HourClock(napi_env env, napi_callback_info info)
-{
-    auto plugin = I18N::Create();
-    if (!plugin) {
-        LOGW("JSI18NPluginIs24HourClock: i18nPlugin null return");
-        return nullptr;
-    }
-    bool is24Hour = plugin->Is24HourClock();
-    napi_value result = nullptr;
-    napi_status status = napi_get_boolean(env, is24Hour, &result);
-    if (status != napi_ok) {
-        LOGW("JSI18NPluginIs24HourClock failed to create boolean item");
-        return nullptr;
-    }
-    return result;
+static napi_value JSI18NPluginIs24HourClock(napi_env env,
+                                            napi_callback_info info) {
+  auto plugin = I18N::Create();
+  if (!plugin) {
+    LOGW("JSI18NPluginIs24HourClock: i18nPlugin null return");
+    return nullptr;
+  }
+  bool is24Hour = plugin->Is24HourClock();
+  napi_value result = nullptr;
+  napi_status status = napi_get_boolean(env, is24Hour, &result);
+  if (status != napi_ok) {
+    LOGW("JSI18NPluginIs24HourClock failed to create boolean item");
+    return nullptr;
+  }
+  return result;
 }
 
-static napi_value I18NPluginExport(napi_env env, napi_value exports)
-{
-    static napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("is24HourClock", JSI18NPluginIs24HourClock),
-    };
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
-    return exports;
+static napi_value I18NPluginExport(napi_env env, napi_value exports) {
+  static napi_property_descriptor desc[] = {
+      DECLARE_NAPI_FUNCTION("is24HourClock", JSI18NPluginIs24HourClock),
+  };
+  NAPI_CALL(env, napi_define_properties(env, exports,
+                                        sizeof(desc) / sizeof(desc[0]), desc));
+  return exports;
 }
 
 static napi_module i18nPluginModule = {
@@ -58,23 +58,21 @@ static napi_module i18nPluginModule = {
     .nm_filename = nullptr,
     .nm_register_func = I18NPluginExport,
     .nm_modname = "i18n",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
 #ifdef ANDROID_PLATFORM
-static void I18NPluginJniRegister()
-{
-    const char className[] = "ohos.ace.plugin.i18nplugin.I18NPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&I18NPluginJni::Register, className);
+static void I18NPluginJniRegister() {
+  const char className[] = "ohos.ace.plugin.i18nplugin.I18NPlugin";
+  ARKUI_X_Plugin_RegisterJavaPlugin(&I18NPluginJni::Register, className);
 }
 #endif
 
-extern "C" __attribute__((constructor)) void I18NPluginRegister()
-{
+extern "C" __attribute__((constructor)) void I18NPluginRegister() {
 #ifdef ANDROID_PLATFORM
-    I18NPluginJniRegister();
+  I18NPluginJniRegister();
 #endif
-    napi_module_register(&i18nPluginModule);
+  napi_module_register(&i18nPluginModule);
 }
 } // namespace OHOS::Plugin

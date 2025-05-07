@@ -18,63 +18,60 @@
 #include "log.h"
 
 namespace OHOS::Plugin::Request {
-TaskNotifyProxy::TaskNotifyProxy(std::shared_ptr<TaskNotifyInterface> listener)
-{
-    listenerList_.emplace_back(listener);
+TaskNotifyProxy::TaskNotifyProxy(
+    std::shared_ptr<TaskNotifyInterface> listener) {
+  listenerList_.emplace_back(listener);
 }
 
-TaskNotifyProxy::~TaskNotifyProxy()
-{
-    std::lock_guard<std::recursive_mutex> autoLock(mutex_);
-    listenerList_.clear();
+TaskNotifyProxy::~TaskNotifyProxy() {
+  std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+  listenerList_.clear();
 }
 
-int32_t TaskNotifyProxy::AddSubListener(std::shared_ptr<TaskNotifyInterface> listener)
-{
-    if (listener == nullptr) {
-        REQUEST_HILOGE("invalid listener");
-        return E_PARAMETER_CHECK;
-    }
-
-    std::lock_guard<std::recursive_mutex> autoLock(mutex_);
-
-    listenerList_.emplace_back(listener);
-    return E_OK;
-}
-
-int32_t TaskNotifyProxy::RemoveSubListener(std::shared_ptr<TaskNotifyInterface> listener)
-{
-    if (listener == nullptr) {
-        REQUEST_HILOGE("invalid listener");
-        return E_PARAMETER_CHECK;
-    }
-
-    std::lock_guard<std::recursive_mutex> autoLock(mutex_);
-    auto it = listenerList_.begin();
-    while (it != listenerList_.end()) {
-        if (*it == listener) {
-            it = listenerList_.erase(it);
-            return E_OK;
-        }
-        it++;
-    }
+int32_t
+TaskNotifyProxy::AddSubListener(std::shared_ptr<TaskNotifyInterface> listener) {
+  if (listener == nullptr) {
     REQUEST_HILOGE("invalid listener");
     return E_PARAMETER_CHECK;
+  }
+
+  std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+
+  listenerList_.emplace_back(listener);
+  return E_OK;
 }
 
-size_t TaskNotifyProxy::Size()
-{
-    std::lock_guard<std::recursive_mutex> autoLock(mutex_);
-    return listenerList_.size();
-}
+int32_t TaskNotifyProxy::RemoveSubListener(
+    std::shared_ptr<TaskNotifyInterface> listener) {
+  if (listener == nullptr) {
+    REQUEST_HILOGE("invalid listener");
+    return E_PARAMETER_CHECK;
+  }
 
-void TaskNotifyProxy::OnCallback(const std::string &params)
-{
-    std::lock_guard<std::recursive_mutex> autoLock(mutex_);
-    for (auto &listener : listenerList_) {
-        if (listener != nullptr) {
-            listener->OnCallback(params);
-        }
+  std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+  auto it = listenerList_.begin();
+  while (it != listenerList_.end()) {
+    if (*it == listener) {
+      it = listenerList_.erase(it);
+      return E_OK;
     }
+    it++;
+  }
+  REQUEST_HILOGE("invalid listener");
+  return E_PARAMETER_CHECK;
+}
+
+size_t TaskNotifyProxy::Size() {
+  std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+  return listenerList_.size();
+}
+
+void TaskNotifyProxy::OnCallback(const std::string &params) {
+  std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+  for (auto &listener : listenerList_) {
+    if (listener != nullptr) {
+      listener->OnCallback(params);
+    }
+  }
 }
 } // namespace OHOS::Plugin::Request

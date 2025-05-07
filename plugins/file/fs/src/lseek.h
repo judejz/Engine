@@ -23,7 +23,7 @@ namespace FileManagement {
 namespace ModuleFileIO {
 class Lseek final {
 public:
-    static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
 };
 
 const std::string PROCEDURE_LSEEK_NAME = "FileIOLseek";

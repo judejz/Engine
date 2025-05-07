@@ -14,27 +14,26 @@
  */
 
 #include "avmetadatahelper.h"
-#include "nocopyable.h"
 #include "i_avmetadatahelper_service.h"
+#include "nocopyable.h"
 
 #import <Foundation/Foundation.h>
 #import <Photos/Photos.h>
 
-@interface AVMetadataHelperAdapter : NSObject
-{
-    std::shared_ptr<OHOS::Media::HelperCallback> helperCallbacks_;
-    NSURL *url_;
+@interface AVMetadataHelperAdapter : NSObject {
+  std::shared_ptr<OHOS::Media::HelperCallback> helperCallbacks_;
+  NSURL *url_;
 }
 
 #define FIRST_FRAME_TIME 0.0
 #define TRANSFORM_1 1.0
 enum {
-    FIRST_FRAME_TIME_SCALE = 600,
-    MICROSECOND_CONVERSION = 1000,
-    ORIENTAION_0 = 0,
-    ORIENTAION_90 = 90,
-    ORIENTAION_180 = 180,
-    ORIENTAION_270 = 270,
+  FIRST_FRAME_TIME_SCALE = 600,
+  MICROSECOND_CONVERSION = 1000,
+  ORIENTAION_0 = 0,
+  ORIENTAION_90 = 90,
+  ORIENTAION_180 = 180,
+  ORIENTAION_270 = 270,
 };
 
 - (void)setSource:(int32_t)fd;
@@ -44,10 +43,13 @@ enum {
 
 - (void)notifyStateChange:(id)state;
 
-- (void)setHelperCallback:(const std::shared_ptr<OHOS::Media::HelperCallback> &)callback;
+- (void)setHelperCallback:
+    (const std::shared_ptr<OHOS::Media::HelperCallback> &)callback;
 
 - (NSString *)mimeTypeOfURL;
-- (void)getVideoMetadata:(std::unordered_map<int32_t, std::string> &)videoMetadata;
-- (void)getAudioMetadata:(std::unordered_map<int32_t, std::string> &)audioMetadata;
+- (void)getVideoMetadata:
+    (std::unordered_map<int32_t, std::string> &)videoMetadata;
+- (void)getAudioMetadata:
+    (std::unordered_map<int32_t, std::string> &)audioMetadata;
 - (int)getVideoOrientation:(AVAssetTrack *)track;
 @end

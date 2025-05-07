@@ -27,21 +27,26 @@
 namespace OHOS::Plugin {
 class PhotoPluginJni final {
 public:
-    PhotoPluginJni() = delete;
-    ~PhotoPluginJni() = delete;
-    static bool Register(void* env);
+  PhotoPluginJni() = delete;
+  ~PhotoPluginJni() = delete;
+  static bool Register(void *env);
 
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    static void onPickerResult(JNIEnv* env, jobject thiz, jobject rst, jint errCode);
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  static void onPickerResult(JNIEnv *env, jobject thiz, jobject rst,
+                             jint errCode);
 
-    // Called by C++
-    static void startPhotoPicker(std::string &type);
-    static std::shared_ptr<Media::ResultSet> queryPhoto(const NativeRdb::RdbPredicates &queryArgs,
-        std::vector<std::string> &selectionArgs, std::vector<std::string> &projection);
-    static std::shared_ptr<Media::ResultSet> queryAlbum(const NativeRdb::RdbPredicates &queryArgs,
-        std::vector<std::string> &selectionArgs, std::vector<std::string> &projection);
-    static bool checkPermission();
+  // Called by C++
+  static void startPhotoPicker(std::string &type);
+  static std::shared_ptr<Media::ResultSet>
+  queryPhoto(const NativeRdb::RdbPredicates &queryArgs,
+             std::vector<std::string> &selectionArgs,
+             std::vector<std::string> &projection);
+  static std::shared_ptr<Media::ResultSet>
+  queryAlbum(const NativeRdb::RdbPredicates &queryArgs,
+             std::vector<std::string> &selectionArgs,
+             std::vector<std::string> &projection);
+  static bool checkPermission();
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_PHOTO_PLUGIN_ANDROID_JAVA_JNI_PHOTO_PLUGIN_JNI_H

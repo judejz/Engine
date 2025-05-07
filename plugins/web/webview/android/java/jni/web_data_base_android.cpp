@@ -19,25 +19,28 @@
 using namespace OHOS::NWebError;
 
 namespace OHOS::Plugin {
-bool WebDataBaseAndroid::ExistHttpAuthCredentials()
-{
-    return WebDataBaseJni::ExistHttpAuthCredentials();
+bool WebDataBaseAndroid::ExistHttpAuthCredentials() {
+  return WebDataBaseJni::ExistHttpAuthCredentials();
 }
 
-ErrCode WebDataBaseAndroid::DeleteHttpAuthCredentials()
-{
-    return WebDataBaseJni::DeleteHttpAuthCredentials();
+ErrCode WebDataBaseAndroid::DeleteHttpAuthCredentials() {
+  return WebDataBaseJni::DeleteHttpAuthCredentials();
 }
 
-ErrCode WebDataBaseAndroid::SaveHttpAuthCredentials(const std::string& host, const std::string& realm,
-    const std::string& username, const char* password)
-{
-    return WebDataBaseJni::SaveHttpAuthCredentials(host, realm, username, password);
+ErrCode WebDataBaseAndroid::SaveHttpAuthCredentials(const std::string &host,
+                                                    const std::string &realm,
+                                                    const std::string &username,
+                                                    const char *password) {
+  return WebDataBaseJni::SaveHttpAuthCredentials(host, realm, username,
+                                                 password);
 }
 
-ErrCode WebDataBaseAndroid::GetHttpAuthCredentials(const std::string& host, const std::string& realm,
-    std::string& username, char* password, uint32_t passwordSize)
-{
-    return WebDataBaseJni::GetHttpAuthCredentials(host, realm, username, password, passwordSize);
+ErrCode WebDataBaseAndroid::GetHttpAuthCredentials(const std::string &host,
+                                                   const std::string &realm,
+                                                   std::string &username,
+                                                   char *password,
+                                                   uint32_t passwordSize) {
+  return WebDataBaseJni::GetHttpAuthCredentials(host, realm, username, password,
+                                                passwordSize);
 }
-}
+} // namespace OHOS::Plugin

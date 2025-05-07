@@ -16,35 +16,35 @@
 #ifndef PLUGINS_REQUEST_IOS_NET_MONITOR_H
 #define PLUGINS_REQUEST_IOS_NET_MONITOR_H
 
+#include "constant.h"
 #include <mutex>
 #include <vector>
-#include "constant.h"
 
 namespace OHOS::Plugin::Request {
 class IosNetMonitorObserver {
 public:
-    IosNetMonitorObserver() = default;
-    virtual ~IosNetMonitorObserver() {}
+  IosNetMonitorObserver() = default;
+  virtual ~IosNetMonitorObserver() {}
 
 public:
-    virtual void NetworkStatusChanged(NetworkType netType) = 0;
+  virtual void NetworkStatusChanged(NetworkType netType) = 0;
 };
 
 class IosNetMonitor final {
 public:
-    static IosNetMonitor* SharedInstance();
-    ~IosNetMonitor();
-    void AddObserver(IosNetMonitorObserver *observer);
-    void RemoveObserver(IosNetMonitorObserver *observer);
-    void StartMonitoring();
+  static IosNetMonitor *SharedInstance();
+  ~IosNetMonitor();
+  void AddObserver(IosNetMonitorObserver *observer);
+  void RemoveObserver(IosNetMonitorObserver *observer);
+  void StartMonitoring();
 
 private:
-    IosNetMonitor() = default;
+  IosNetMonitor() = default;
 
 private:
-    std::vector<IosNetMonitorObserver*> observerList_;
-    NetworkType networkType_ = NETWORK_INVALID;
-    std::mutex mutex_;
+  std::vector<IosNetMonitorObserver *> observerList_;
+  NetworkType networkType_ = NETWORK_INVALID;
+  std::mutex mutex_;
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_IOS_NET_MONITOR_H

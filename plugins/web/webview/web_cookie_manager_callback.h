@@ -20,35 +20,28 @@
 #include "web_errors.h"
 
 namespace OHOS::Plugin {
-enum class TaskType {
-    NONE,
-    CONFIG_COOKIE,
-    FETCH_COOKIE,
-    CLEAR_ALL_COOKIES
-};
+enum class TaskType { NONE, CONFIG_COOKIE, FETCH_COOKIE, CLEAR_ALL_COOKIES };
 
 struct AsyncWorkCookieData {
-    explicit AsyncWorkCookieData(napi_env napiEnv);
-    virtual ~AsyncWorkCookieData();
-    napi_env env = nullptr;
-    napi_async_work asyncWork = nullptr;
-    napi_deferred deferred = nullptr;
-    napi_ref callback = nullptr;
+  explicit AsyncWorkCookieData(napi_env napiEnv);
+  virtual ~AsyncWorkCookieData();
+  napi_env env = nullptr;
+  napi_async_work asyncWork = nullptr;
+  napi_deferred deferred = nullptr;
+  napi_ref callback = nullptr;
 };
 
 struct AsyncCookieManagerResultCallbackInfo : public AsyncWorkCookieData {
 public:
-    AsyncCookieManagerResultCallbackInfo(napi_env env, int32_t id) : AsyncWorkCookieData(env), uniqueId_(id) {}
-    std::string result;
-    TaskType taskType = TaskType::NONE;
-    int32_t GetUniqueId() const
-    {
-        return uniqueId_;
-    }
+  AsyncCookieManagerResultCallbackInfo(napi_env env, int32_t id)
+      : AsyncWorkCookieData(env), uniqueId_(id) {}
+  std::string result;
+  TaskType taskType = TaskType::NONE;
+  int32_t GetUniqueId() const { return uniqueId_; }
 
 private:
-    int32_t uniqueId_;
+  int32_t uniqueId_;
 };
-}
+} // namespace OHOS::Plugin
 
 #endif // PLUGIN_WEB_WEBVIEW_WEBVIEW_COOKIE_MANAGER_CALLBACK_H

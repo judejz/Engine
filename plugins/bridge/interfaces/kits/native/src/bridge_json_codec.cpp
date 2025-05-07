@@ -26,70 +26,74 @@ namespace OHOS::Plugin::Bridge {
  * Message response returns values in a uniform format:
  * { "result":value, "errorCode":errorCode }
  */
-static constexpr const char* MESSAGE_RESPONSE_RESULT = "result";
-static constexpr const char* MESSAGE_RESPONSE_ERROR_CODE = "errorCode";
-static constexpr const char* MESSAGE_RESPONSE_ERROR_MESSAGE = "errorMessage";
+static constexpr const char *MESSAGE_RESPONSE_RESULT = "result";
+static constexpr const char *MESSAGE_RESPONSE_ERROR_CODE = "errorCode";
+static constexpr const char *MESSAGE_RESPONSE_ERROR_MESSAGE = "errorMessage";
 
-const BridgeJsonCodec& BridgeJsonCodec::GetInstance()
-{
-    static BridgeJsonCodec sInstance;
-    return sInstance;
+const BridgeJsonCodec &BridgeJsonCodec::GetInstance() {
+  static BridgeJsonCodec sInstance;
+  return sInstance;
 }
 
-std::unique_ptr<DecodeValue> BridgeJsonCodec::EncodeInner(const NapiRawValue& data) const
-{
-    if (data.argc > -1) {
-        auto parameter = std::make_unique<DecodeValue>();
-        NAPIUtils::NapiValuesToJsonString(data.env, data.argc, data.argValue, parameter->value);
-        return std::move(parameter);
-    }
-
-    Json json {};
-    if (data.value != nullptr) {
-        json[MESSAGE_RESPONSE_RESULT] = NAPIUtils::PlatformParams(data.env, data.value);
-    } else if (data.isForError) {
-        json[MESSAGE_RESPONSE_RESULT] = 0;
-    } else {
-        json[MESSAGE_RESPONSE_RESULT] = "";
-    }
-
-    if (data.errorCode != -1) {
-        json[MESSAGE_RESPONSE_ERROR_CODE] = data.errorCode;
-    }
-
-    if (!data.errorMessage.empty()) {
-        json[MESSAGE_RESPONSE_ERROR_MESSAGE] = data.errorMessage;
-    }
-
+std::unique_ptr<DecodeValue>
+BridgeJsonCodec::EncodeInner(const NapiRawValue &data) const {
+  if (data.argc > -1) {
     auto parameter = std::make_unique<DecodeValue>();
-    parameter->value = json.dump();
-
+    NAPIUtils::NapiValuesToJsonString(data.env, data.argc, data.argValue,
+                                      parameter->value);
     return std::move(parameter);
+  }
+
+  Json json{};
+  if (data.value != nullptr) {
+    json[MESSAGE_RESPONSE_RESULT] =
+        NAPIUtils::PlatformParams(data.env, data.value);
+  } else if (data.isForError) {
+    json[MESSAGE_RESPONSE_RESULT] = 0;
+  } else {
+    json[MESSAGE_RESPONSE_RESULT] = "";
+  }
+
+  if (data.errorCode != -1) {
+    json[MESSAGE_RESPONSE_ERROR_CODE] = data.errorCode;
+  }
+
+  if (!data.errorMessage.empty()) {
+    json[MESSAGE_RESPONSE_ERROR_MESSAGE] = data.errorMessage;
+  }
+
+  auto parameter = std::make_unique<DecodeValue>();
+  parameter->value = json.dump();
+
+  return std::move(parameter);
 }
 
-std::unique_ptr<NapiRawValue> BridgeJsonCodec::DecodeInner(const DecodeValue& decodeValue) const
-{
-    auto rawValue = std::make_unique<NapiRawValue>();
+std::unique_ptr<NapiRawValue>
+BridgeJsonCodec::DecodeInner(const DecodeValue &decodeValue) const {
+  auto rawValue = std::make_unique<NapiRawValue>();
 
-    auto jsonObject = Json::parse(decodeValue.value, nullptr, false);
+  auto jsonObject = Json::parse(decodeValue.value, nullptr, false);
 
-    auto it = jsonObject.find(MESSAGE_RESPONSE_ERROR_CODE);
-    if (it != jsonObject.end()) {
-        rawValue->errorCode = NAPIUtils::NAPI_GetErrorCodeFromJson(jsonObject.at(MESSAGE_RESPONSE_ERROR_CODE));
-    }
+  auto it = jsonObject.find(MESSAGE_RESPONSE_ERROR_CODE);
+  if (it != jsonObject.end()) {
+    rawValue->errorCode = NAPIUtils::NAPI_GetErrorCodeFromJson(
+        jsonObject.at(MESSAGE_RESPONSE_ERROR_CODE));
+  }
 
-    it = jsonObject.find(MESSAGE_RESPONSE_RESULT);
-    Json resultJson;
-    rawValue->value = NAPIUtils::NAPI_GetParams(decodeValue.env, resultJson);
-    if (it != jsonObject.end()) {
-        rawValue->value = NAPIUtils::NAPI_GetParams(decodeValue.env, jsonObject.at(MESSAGE_RESPONSE_RESULT));
-    }
+  it = jsonObject.find(MESSAGE_RESPONSE_RESULT);
+  Json resultJson;
+  rawValue->value = NAPIUtils::NAPI_GetParams(decodeValue.env, resultJson);
+  if (it != jsonObject.end()) {
+    rawValue->value = NAPIUtils::NAPI_GetParams(
+        decodeValue.env, jsonObject.at(MESSAGE_RESPONSE_RESULT));
+  }
 
-    it = jsonObject.find(MESSAGE_RESPONSE_ERROR_MESSAGE);
-    if (it != jsonObject.end()) {
-        rawValue->errorMessage = jsonObject.at(MESSAGE_RESPONSE_ERROR_MESSAGE).get<std::string>();
-    }
+  it = jsonObject.find(MESSAGE_RESPONSE_ERROR_MESSAGE);
+  if (it != jsonObject.end()) {
+    rawValue->errorMessage =
+        jsonObject.at(MESSAGE_RESPONSE_ERROR_MESSAGE).get<std::string>();
+  }
 
-    return std::move(rawValue);
+  return std::move(rawValue);
 }
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge

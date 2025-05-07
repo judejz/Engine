@@ -29,38 +29,36 @@ EXTERN_C_START
 /*
  * The module initialization.
  */
-static napi_value Init(napi_env env, napi_value exports)
-{
-    LOGD("init zip js app control start");
-    FlushTypeInit(env, exports);
-    CompressLevelInit(env, exports);
-    CompressStrategyInit(env, exports);
-    MemLevelInit(env, exports);
-    ZlibInit(env, exports);
+static napi_value Init(napi_env env, napi_value exports) {
+  LOGD("init zip js app control start");
+  FlushTypeInit(env, exports);
+  CompressLevelInit(env, exports);
+  CompressStrategyInit(env, exports);
+  MemLevelInit(env, exports);
+  ZlibInit(env, exports);
 
-    LOGD("init zip js app control success.");
-    return exports;
+  LOGD("init zip js app control success.");
+  return exports;
 }
 EXTERN_C_END
 
 /*
  * The module definition.
  */
-static napi_module _module = { .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = nullptr,
-    .nm_register_func = Init,
-    .nm_modname = "zlib",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 } };
+static napi_module _module = {.nm_version = 1,
+                              .nm_flags = 0,
+                              .nm_filename = nullptr,
+                              .nm_register_func = Init,
+                              .nm_modname = "zlib",
+                              .nm_priv = ((void *)0),
+                              .reserved = {0}};
 
 /*
  * The module registration.
  */
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    LOGD("RegisterModule");
-    napi_module_register(&_module);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  LOGD("RegisterModule");
+  napi_module_register(&_module);
 }
 } // namespace LIBZIP
 } // namespace AppExecFwk

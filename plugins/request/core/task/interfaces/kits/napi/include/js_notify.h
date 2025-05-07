@@ -26,21 +26,24 @@
 #include "napi/native_api.h"
 
 namespace OHOS::Plugin::Request {
-class JsNotify : public TaskNotifyInterface, public std::enable_shared_from_this<JsNotify> {
+class JsNotify : public TaskNotifyInterface,
+                 public std::enable_shared_from_this<JsNotify> {
 public:
-    explicit JsNotify(napi_env env, napi_value cb, Version version, Action action);
-    virtual ~JsNotify();
-    void OnCallback(const std::string &params) override;
-    napi_ref GetRef() const;
+  explicit JsNotify(napi_env env, napi_value cb, Version version,
+                    Action action);
+  virtual ~JsNotify();
+  void OnCallback(const std::string &params) override;
+  napi_ref GetRef() const;
 
 protected:
-    virtual void HandleCallback(napi_env env, napi_value cb, const std::string &param) = 0;
+  virtual void HandleCallback(napi_env env, napi_value cb,
+                              const std::string &param) = 0;
 
 protected:
-    napi_env env_ = nullptr;
-    Version version_ = Version::UNKNOWN;
-    Action action_ = Action::ANY;
-    std::shared_ptr<JsRefHolder> callback_ = nullptr;
+  napi_env env_ = nullptr;
+  Version version_ = Version::UNKNOWN;
+  Action action_ = Action::ANY;
+  std::shared_ptr<JsRefHolder> callback_ = nullptr;
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_JS_NOTIFY_H

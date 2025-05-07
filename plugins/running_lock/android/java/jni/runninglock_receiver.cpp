@@ -23,28 +23,29 @@
 
 namespace OHOS {
 namespace Plugin {
-void RunningLockReceiver::ReceiveCallBack(RunningLockAsyncCallbackInfo *ptr)
-{
-    LOGI("RunningLockReceiver::ReceiveCallBack ptr->env[%p] ptr->callbackRef[%p] ", ptr->env, ptr->callbackRef);
-    PluginUtilsInner::RunTaskOnJS([ptr]() {
-        AsyncCallbackInfo *pptr =
-            new (std::nothrow) AsyncCallbackInfo {.env = ptr->env, .asyncWork = nullptr};
-        pptr->callback[0] = ptr->callbackRef;
-        pptr->deferred = ptr->deferred;
-        pptr->jsdata = CreateInstanceForRunningLock(ptr->env, ptr);
-        if (pptr->jsdata) {
-            pptr->status = 0;
-        } else {
-            pptr->status = -1;
-        }
-        if (pptr->callback[0] == nullptr) {
-            LOGI("PluginUtilsNApi::EmitPromiseWork called.");
-            PluginUtilsNApi::EmitPromiseWork(pptr);
-        } else {
-            LOGI("PluginUtilsNApi::EmitAsyncCallbackWork called.");
-            PluginUtilsNApi::EmitAsyncCallbackWork(pptr);
-        }
-    });
+void RunningLockReceiver::ReceiveCallBack(RunningLockAsyncCallbackInfo *ptr) {
+  LOGI(
+      "RunningLockReceiver::ReceiveCallBack ptr->env[%p] ptr->callbackRef[%p] ",
+      ptr->env, ptr->callbackRef);
+  PluginUtilsInner::RunTaskOnJS([ptr]() {
+    AsyncCallbackInfo *pptr = new (std::nothrow)
+        AsyncCallbackInfo{.env = ptr->env, .asyncWork = nullptr};
+    pptr->callback[0] = ptr->callbackRef;
+    pptr->deferred = ptr->deferred;
+    pptr->jsdata = CreateInstanceForRunningLock(ptr->env, ptr);
+    if (pptr->jsdata) {
+      pptr->status = 0;
+    } else {
+      pptr->status = -1;
+    }
+    if (pptr->callback[0] == nullptr) {
+      LOGI("PluginUtilsNApi::EmitPromiseWork called.");
+      PluginUtilsNApi::EmitPromiseWork(pptr);
+    } else {
+      LOGI("PluginUtilsNApi::EmitAsyncCallbackWork called.");
+      PluginUtilsNApi::EmitAsyncCallbackWork(pptr);
+    }
+  });
 }
-}  // namespace Plugin
-}  // namespace OHOS
+} // namespace Plugin
+} // namespace OHOS

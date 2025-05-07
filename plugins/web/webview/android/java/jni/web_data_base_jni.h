@@ -23,20 +23,25 @@
 namespace OHOS::Plugin {
 class WebDataBaseJni final {
 public:
-    WebDataBaseJni() = delete;
-    ~WebDataBaseJni() = delete;
-    static bool Register(void* env);
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    static bool ExistHttpAuthCredentials();
-    static ErrCode DeleteHttpAuthCredentials();
-    static ErrCode SaveHttpAuthCredentials(const std::string& host, const std::string& realm,
-        const std::string& username, const char* password);
-    static ErrCode GetHttpAuthCredentials(const std::string& host, const std::string& realm, std::string& username,
-        char* password, uint32_t passwordSize);
+  WebDataBaseJni() = delete;
+  ~WebDataBaseJni() = delete;
+  static bool Register(void *env);
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  static bool ExistHttpAuthCredentials();
+  static ErrCode DeleteHttpAuthCredentials();
+  static ErrCode SaveHttpAuthCredentials(const std::string &host,
+                                         const std::string &realm,
+                                         const std::string &username,
+                                         const char *password);
+  static ErrCode GetHttpAuthCredentials(const std::string &host,
+                                        const std::string &realm,
+                                        std::string &username, char *password,
+                                        uint32_t passwordSize);
+
 private:
-    static std::string GetName(JNIEnv* env, jclass cls, jobject jobj);
-    static std::string GetPassword(JNIEnv* env, jclass cls, jobject jobj);
+  static std::string GetName(JNIEnv *env, jclass cls, jobject jobj);
+  static std::string GetPassword(JNIEnv *env, jclass cls, jobject jobj);
 };
-}
+} // namespace OHOS::Plugin
 
 #endif

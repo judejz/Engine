@@ -23,11 +23,11 @@ namespace OHOS::Plugin {
 
 class DocumentFilePickerImpl final : public DocumentFilePicker {
 public:
-    DocumentFilePickerImpl() = default;
-    virtual ~DocumentFilePickerImpl() {};
+  DocumentFilePickerImpl() = default;
+  virtual ~DocumentFilePickerImpl(){};
 
-    napi_value select(napi_env env, DocumentSelectOptions&) override;
-    napi_value save(napi_env env, DocumentSaveOptions&) override;
+  napi_value select(napi_env env, DocumentSelectOptions &) override;
+  napi_value save(napi_env env, DocumentSaveOptions &) override;
 };
 } // namespace OHOS::Plugin
 #endif // NATIVE_DOCUMENT_VIEW_PICKER_IMPL_H

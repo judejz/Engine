@@ -16,16 +16,16 @@
 #ifndef PLUGINS_REQUEST_UTILS_H
 #define PLUGINS_REQUEST_UTILS_H
 
-#include <string>
 #include "constant.h"
+#include <string>
 
 namespace OHOS::Plugin::Request {
 class RequestUtils {
 public:
-    static std::string GetVersionText(Version version);
-    static std::string GetEventType(int64_t taskId, const std::string &type);
-    static bool GetTaskId(const std::string &eventType, int64_t &taskId);
-    static uint64_t GetTimeNow();
+  static std::string GetVersionText(Version version);
+  static std::string GetEventType(int64_t taskId, const std::string &type);
+  static bool GetTaskId(const std::string &eventType, int64_t &taskId);
+  static uint64_t GetTimeNow();
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_UTILS_H

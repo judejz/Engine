@@ -16,35 +16,37 @@
 #ifndef PLUGINS_ABILITY_ACCESS_CONTROL_PLUGIN_H
 #define PLUGINS_ABILITY_ACCESS_CONTROL_PLUGIN_H
 
+#include "plugin_utils.h"
 #include <map>
 #include <memory>
 #include <string>
 #include <vector>
-#include "plugin_utils.h"
 
 namespace OHOS::Plugin {
 typedef enum {
-    JS_OK = 0,
-    JS_ERROR_PARAM_INVALID = 12100001,
-    JS_ERROR_INNER = 12100009
+  JS_OK = 0,
+  JS_ERROR_PARAM_INVALID = 12100001,
+  JS_ERROR_INNER = 12100009
 } JsErrorCode;
 
 typedef enum TypePermissionState {
-    PERMISSION_DENIED = -1,
-    PERMISSION_GRANTED = 0,
+  PERMISSION_DENIED = -1,
+  PERMISSION_GRANTED = 0,
 } PermissionState;
 
 using RequestPermissionCallback =
-    std::function<void(void*, const std::vector<std::string>& permissions, const std::vector<int> grantResults)>;
+    std::function<void(void *, const std::vector<std::string> &permissions,
+                       const std::vector<int> grantResults)>;
 class AbilityAccessCtrl {
 public:
-    AbilityAccessCtrl() = default;
-    virtual ~AbilityAccessCtrl() = default;
+  AbilityAccessCtrl() = default;
+  virtual ~AbilityAccessCtrl() = default;
 
-    static std::unique_ptr<AbilityAccessCtrl> Create();
-    virtual bool CheckPermission(const std::string& permission) = 0;
-    virtual void RequestPermissions(
-        const std::vector<std::string>& permissions, RequestPermissionCallback callback, void* data) = 0;
+  static std::unique_ptr<AbilityAccessCtrl> Create();
+  virtual bool CheckPermission(const std::string &permission) = 0;
+  virtual void RequestPermissions(const std::vector<std::string> &permissions,
+                                  RequestPermissionCallback callback,
+                                  void *data) = 0;
 };
 } // namespace OHOS::Plugin
 

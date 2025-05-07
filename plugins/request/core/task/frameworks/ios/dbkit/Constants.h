@@ -13,44 +13,39 @@
  * limitations under the License.
  */
 
-
 #ifndef Constants_h
 #define Constants_h
 
 typedef NS_ENUM(int, TaskAction) {
-    ActionDownload = 0,
-    ActionUpload = 1,
+  ActionDownload = 0,
+  ActionUpload = 1,
 };
 
-typedef NS_ENUM(int, TaskVersion) {
-    API9 = 0,
-    API10 = 1,
-    UNKNOWN
-};
+typedef NS_ENUM(int, TaskVersion) { API9 = 0, API10 = 1, UNKNOWN };
 
 typedef NS_ENUM(int, TaskMode) {
-    ModeBackground = 0,
-    ModeForeground = 1,
+  ModeBackground = 0,
+  ModeForeground = 1,
 };
 
 typedef NS_ENUM(int, TaskFaults) {
-    FaultsOthers = 0xFF,
-    FaultsDisconnected = 0x00,
-    FaultsTimeout = 0x10,
-    FaultsProtocol = 0x20,
-    FaultsFsio = 0x40,
+  FaultsOthers = 0xFF,
+  FaultsDisconnected = 0x00,
+  FaultsTimeout = 0x10,
+  FaultsProtocol = 0x20,
+  FaultsFsio = 0x40,
 };
 
 typedef NS_ENUM(int, TaskProgressState) {
-    StateInitialized = 0x00,
-    StateWarning = 0x10,
-    StateRuning = 0x20,
-    StateRetrying = 0x21,
-    StatePaused = 0x30,
-    StateStoped = 0x31,
-    StateCompleted = 0x40,
-    StateFailed = 0x41,
-    StateRemoved = 0x50,
+  StateInitialized = 0x00,
+  StateWarning = 0x10,
+  StateRuning = 0x20,
+  StateRetrying = 0x21,
+  StatePaused = 0x30,
+  StateStoped = 0x31,
+  StateCompleted = 0x40,
+  StateFailed = 0x41,
+  StateRemoved = 0x50,
 };
 
 #endif /* Constants_h */

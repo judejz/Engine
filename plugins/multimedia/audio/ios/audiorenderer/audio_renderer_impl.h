@@ -38,20 +38,30 @@
 - (int32_t)setVolume:(float)volume;
 - (float)getMinStreamVolume;
 - (float)getMaxStreamVolume;
-- (int32_t)getCurrentOutputDevices:(OHOS::AudioStandard::DeviceInfo &)deviceInfo;
+- (int32_t)getCurrentOutputDevices:
+    (OHOS::AudioStandard::DeviceInfo &)deviceInfo;
 - (int32_t)setVolumeWithRamp:(float)volume rampTime:(int32_t)duration;
 - (void)setInterruptMode:(OHOS::AudioStandard::InterruptMode)mode;
 - (OHOS::AudioStandard::InterruptMode)getInterruptMode;
-- (void)initWithSampleRate:(const OHOS::AudioStandard::AudioRendererOptions &)rendererOptions;
-- (int32_t)getRendererInfo:(OHOS::AudioStandard::AudioRendererInfo &)rendererInfo;
+- (void)initWithSampleRate:
+    (const OHOS::AudioStandard::AudioRendererOptions &)rendererOptions;
+- (int32_t)getRendererInfo:
+    (OHOS::AudioStandard::AudioRendererInfo &)rendererInfo;
 - (int32_t)getStreamInfo:(OHOS::AudioStandard::AudioStreamInfo &)streamInfo;
-- (int32_t)setRendererCallback:(const std::shared_ptr<OHOS::AudioStandard::AudioRendererCallback> &)callback;
-- (int32_t)setRendererWriteCallback:(const std::shared_ptr<OHOS::AudioStandard::AudioRendererWriteCallback> &)callback;
+- (int32_t)setRendererCallback:
+    (const std::shared_ptr<OHOS::AudioStandard::AudioRendererCallback> &)
+        callback;
+- (int32_t)setRendererWriteCallback:
+    (const std::shared_ptr<OHOS::AudioStandard::AudioRendererWriteCallback> &)
+        callback;
 - (int32_t)setRendererDeviceChangeCallback:
-    (const std::shared_ptr<OHOS::AudioStandard::AudioRendererDeviceChangeCallback> &)callback;
+    (const std::shared_ptr<
+        OHOS::AudioStandard::AudioRendererDeviceChangeCallback> &)callback;
 - (int32_t)destroyRendererDeviceChangeCallback;
 - (int32_t)setRendererDeviceChangeWithInfoCallback:
-    (const std::shared_ptr<OHOS::AudioStandard::AudioRendererOutputDeviceChangeCallback> &)callback;
+    (const std::shared_ptr<
+        OHOS::AudioStandard::AudioRendererOutputDeviceChangeCallback> &)
+        callback;
 - (int32_t)destroyRendererDeviceChangeWithInfoCallback;
 - (const int32_t)enqueue:(const OHOS::AudioStandard::BufferDesc &)bufDesc;
 - (const int32_t)getBufferDesc:(OHOS::AudioStandard::BufferDesc &)bufDesc;

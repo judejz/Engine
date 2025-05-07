@@ -18,35 +18,35 @@
 
 namespace OHOS {
 namespace NotificationNapi {
-bool AnsEnumUtil::ContentTypeJSToC(const ContentType &inType, NotificationContent::Type &outType)
-{
-    switch (inType) {
-        case ContentType::NOTIFICATION_CONTENT_BASIC_TEXT:
-            outType = NotificationContent::Type::BASIC_TEXT;
-            break;
-        case ContentType::NOTIFICATION_CONTENT_LONG_TEXT:
-            outType = NotificationContent::Type::LONG_TEXT;
-            break;
-        case ContentType::NOTIFICATION_CONTENT_MULTILINE:
-            outType = NotificationContent::Type::MULTILINE;
-            break;
-        case ContentType::NOTIFICATION_CONTENT_PICTURE:
-            outType = NotificationContent::Type::PICTURE;
-            break;
-        case ContentType::NOTIFICATION_CONTENT_CONVERSATION:
-            outType = NotificationContent::Type::CONVERSATION;
-            break;
-        case ContentType::NOTIFICATION_CONTENT_LOCAL_LIVE_VIEW:
-            outType = NotificationContent::Type::LOCAL_LIVE_VIEW;
-            break;
-        case ContentType::NOTIFICATION_CONTENT_LIVE_VIEW:
-            outType = NotificationContent::Type::LIVE_VIEW;
-            break;
-        default:
-            LOGE("ContentType %{public}d is an invalid value", inType);
-            return false;
-    }
-    return true;
+bool AnsEnumUtil::ContentTypeJSToC(const ContentType &inType,
+                                   NotificationContent::Type &outType) {
+  switch (inType) {
+  case ContentType::NOTIFICATION_CONTENT_BASIC_TEXT:
+    outType = NotificationContent::Type::BASIC_TEXT;
+    break;
+  case ContentType::NOTIFICATION_CONTENT_LONG_TEXT:
+    outType = NotificationContent::Type::LONG_TEXT;
+    break;
+  case ContentType::NOTIFICATION_CONTENT_MULTILINE:
+    outType = NotificationContent::Type::MULTILINE;
+    break;
+  case ContentType::NOTIFICATION_CONTENT_PICTURE:
+    outType = NotificationContent::Type::PICTURE;
+    break;
+  case ContentType::NOTIFICATION_CONTENT_CONVERSATION:
+    outType = NotificationContent::Type::CONVERSATION;
+    break;
+  case ContentType::NOTIFICATION_CONTENT_LOCAL_LIVE_VIEW:
+    outType = NotificationContent::Type::LOCAL_LIVE_VIEW;
+    break;
+  case ContentType::NOTIFICATION_CONTENT_LIVE_VIEW:
+    outType = NotificationContent::Type::LIVE_VIEW;
+    break;
+  default:
+    LOGE("ContentType %{public}d is an invalid value", inType);
+    return false;
+  }
+  return true;
 }
-}
-}
+} // namespace NotificationNapi
+} // namespace OHOS

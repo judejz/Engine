@@ -25,42 +25,40 @@
 namespace OHOS::Plugin {
 class WebMessagePort {
 public:
-    WebMessagePort(int32_t webId, const std::string& portHandle) : webId_(webId), portHandle_(portHandle) {}
-    virtual ~WebMessagePort() = default;
-    int32_t GetWebId() const
-    {
-        return webId_;
-    }
+  WebMessagePort(int32_t webId, const std::string &portHandle)
+      : webId_(webId), portHandle_(portHandle) {}
+  virtual ~WebMessagePort() = default;
+  int32_t GetWebId() const { return webId_; }
 
-    const std::string& GetPortHandle() const
-    {
-        return portHandle_;
-    }
+  const std::string &GetPortHandle() const { return portHandle_; }
 
-    void SetWebMessageCallback(const std::shared_ptr<NapiJsCallBackParm>& callback)
-    {
-        if (callback) {
-            webMessageCallback_ = callback;
-        }
+  void
+  SetWebMessageCallback(const std::shared_ptr<NapiJsCallBackParm> &callback) {
+    if (callback) {
+      webMessageCallback_ = callback;
     }
+  }
 
-    const std::shared_ptr<NapiJsCallBackParm>& GetWebMessageCallback() const
-    {
-        return webMessageCallback_;
-    }
+  const std::shared_ptr<NapiJsCallBackParm> &GetWebMessageCallback() const {
+    return webMessageCallback_;
+  }
 
-    virtual void ClosePort() = 0;
-    virtual ErrCode PostMessageEvent(const std::string& webMessage) = 0;
-    virtual ErrCode OnMessageEvent() = 0;
-    static void InsertPort(const WebMessagePort* webMessagePort);
-    static void ErasePort(const WebMessagePort* webMessagePort);
-    static void OnMessage(int32_t webId, const std::string& portHandle, const std::string& result);
+  virtual void ClosePort() = 0;
+  virtual ErrCode PostMessageEvent(const std::string &webMessage) = 0;
+  virtual ErrCode OnMessageEvent() = 0;
+  static void InsertPort(const WebMessagePort *webMessagePort);
+  static void ErasePort(const WebMessagePort *webMessagePort);
+  static void OnMessage(int32_t webId, const std::string &portHandle,
+                        const std::string &result);
+
 private:
-    static void UvJsCallbackThreadWorker(uv_work_t* work, int status);
-    int32_t webId_;
-    std::string portHandle_;
-    std::shared_ptr<NapiJsCallBackParm> webMessageCallback_;
-    static thread_local std::map<int32_t, std::map<std::string, const WebMessagePort*>> webMessagePortArray_;
+  static void UvJsCallbackThreadWorker(uv_work_t *work, int status);
+  int32_t webId_;
+  std::string portHandle_;
+  std::shared_ptr<NapiJsCallBackParm> webMessageCallback_;
+  static thread_local std::map<int32_t,
+                               std::map<std::string, const WebMessagePort *>>
+      webMessagePortArray_;
 };
 } // namespace OHOS::Plugin
 

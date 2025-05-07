@@ -21,23 +21,24 @@
 namespace OHOS {
 namespace Plugin {
 void CommonEventManager::PublishCommonEvent(
-    const std::string& event, const std::string& commonEventPublishData, AsyncCallbackInfo* ptr)
-{
-    LOGI("Called, event is %{public}s.", event.c_str());
-    CommonEvent::GetInstance().PublishCommonEvent(event, commonEventPublishData, ptr);
+    const std::string &event, const std::string &commonEventPublishData,
+    AsyncCallbackInfo *ptr) {
+  LOGI("Called, event is %{public}s.", event.c_str());
+  CommonEvent::GetInstance().PublishCommonEvent(event, commonEventPublishData,
+                                                ptr);
 }
 
-void CommonEventManager::SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber)
-{
-    LOGI("Called.");
-    CommonEvent::GetInstance().SubscribeCommonEvent(subscriber);
+void CommonEventManager::SubscribeCommonEvent(
+    const std::shared_ptr<CommonEventSubscriber> &subscriber) {
+  LOGI("Called.");
+  CommonEvent::GetInstance().SubscribeCommonEvent(subscriber);
 }
 
 void CommonEventManager::UnSubscribeCommonEvent(
-    const std::shared_ptr<CommonEventSubscriber>& subscriber, AsyncCallbackInfo* ptr)
-{
-    LOGI("Called.");
-    CommonEvent::GetInstance().UnSubscribeCommonEvent(subscriber, ptr);
+    const std::shared_ptr<CommonEventSubscriber> &subscriber,
+    AsyncCallbackInfo *ptr) {
+  LOGI("Called.");
+  CommonEvent::GetInstance().UnSubscribeCommonEvent(subscriber, ptr);
 }
 } // namespace Plugin
 } // namespace OHOS

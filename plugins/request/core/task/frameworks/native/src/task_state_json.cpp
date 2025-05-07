@@ -21,23 +21,22 @@ const std::string JSON_PATH = "path";
 const std::string JSON_RESPONSE_CODE = "responseCode";
 const std::string JSON_MESSAGE = "message";
 
-void to_json(Json &json, const TaskState &taskState)
-{
-    json = Json({{JSON_PATH, taskState.path},
-                {JSON_RESPONSE_CODE, taskState.responseCode},
-                {JSON_MESSAGE, taskState.message}});
+void to_json(Json &json, const TaskState &taskState) {
+  json = Json({{JSON_PATH, taskState.path},
+               {JSON_RESPONSE_CODE, taskState.responseCode},
+               {JSON_MESSAGE, taskState.message}});
 }
 
-void from_json(const Json &json, TaskState &taskState)
-{
-    if (json.find(JSON_PATH) != json.end() && json[JSON_PATH].is_string()) {
-        json.at(JSON_PATH).get_to(taskState.path);
-    }
-    if (json.find(JSON_RESPONSE_CODE) != json.end() && json[JSON_RESPONSE_CODE].is_number()) {
-        json.at(JSON_RESPONSE_CODE).get_to(taskState.responseCode);
-    }
-    if (json.find(JSON_MESSAGE) != json.end() && json[JSON_MESSAGE].is_string()) {
-        json.at(JSON_MESSAGE).get_to(taskState.message);
-    }
+void from_json(const Json &json, TaskState &taskState) {
+  if (json.find(JSON_PATH) != json.end() && json[JSON_PATH].is_string()) {
+    json.at(JSON_PATH).get_to(taskState.path);
+  }
+  if (json.find(JSON_RESPONSE_CODE) != json.end() &&
+      json[JSON_RESPONSE_CODE].is_number()) {
+    json.at(JSON_RESPONSE_CODE).get_to(taskState.responseCode);
+  }
+  if (json.find(JSON_MESSAGE) != json.end() && json[JSON_MESSAGE].is_string()) {
+    json.at(JSON_MESSAGE).get_to(taskState.message);
+  }
 }
 } // namespace OHOS::Plugin::Request

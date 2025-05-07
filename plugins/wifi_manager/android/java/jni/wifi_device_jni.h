@@ -27,24 +27,25 @@
 namespace OHOS::Plugin {
 class WiFiDeviceJni final {
 public:
-    WiFiDeviceJni() = default;
-    ~WiFiDeviceJni() = default;
+  WiFiDeviceJni() = default;
+  ~WiFiDeviceJni() = default;
 
-    static WiFiDeviceJni& GetInstance();
-    static bool Register(void* env);
-    void RegisterWiFiManager();
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    static void NativeReceiveCallback(JNIEnv* env, jobject jobj, jstring key, jint code);
-    // Called by C++
-    ErrCode GetLinkedInfo(WifiLinkedInfo& info);
-    ErrCode IsWifiActive(bool& bActive);
-    ErrCode IsConnected(bool& isConnected);
-    ErrCode On(const std::string& key);
-    ErrCode Off(const std::string& key);
+  static WiFiDeviceJni &GetInstance();
+  static bool Register(void *env);
+  void RegisterWiFiManager();
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  static void NativeReceiveCallback(JNIEnv *env, jobject jobj, jstring key,
+                                    jint code);
+  // Called by C++
+  ErrCode GetLinkedInfo(WifiLinkedInfo &info);
+  ErrCode IsWifiActive(bool &bActive);
+  ErrCode IsConnected(bool &isConnected);
+  ErrCode On(const std::string &key);
+  ErrCode Off(const std::string &key);
 
 private:
-    void JavaWifiLinkedInfoToOh(const std::string& event, WifiLinkedInfo& info);
+  void JavaWifiLinkedInfoToOh(const std::string &event, WifiLinkedInfo &info);
 };
 } // namespace OHOS::Plugin
 

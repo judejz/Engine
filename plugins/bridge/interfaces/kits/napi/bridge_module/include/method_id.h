@@ -22,14 +22,14 @@
 namespace OHOS::Plugin::Bridge {
 class MethodID final {
 public:
-    MethodID() = default;
-    ~MethodID() = default;
-    static std::string MakeMethodNameID(const std::string& methodName);
-    static std::string FetchMethodName(const std::string& methodNameWithID);
+  MethodID() = default;
+  ~MethodID() = default;
+  static std::string MakeMethodNameID(const std::string &methodName);
+  static std::string FetchMethodName(const std::string &methodNameWithID);
 
 private:
-    static std::atomic<uint32_t> id_;
-    static uint32_t GetNextID(void);
+  static std::atomic<uint32_t> id_;
+  static uint32_t GetNextID(void);
 };
 } // namespace OHOS::Plugin::Bridge
 #endif

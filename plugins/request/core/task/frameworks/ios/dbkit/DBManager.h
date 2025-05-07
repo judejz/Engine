@@ -16,9 +16,9 @@
 #ifndef PLUGINS_REQUEST_IOS_DBMANAGER_H
 #define PLUGINS_REQUEST_IOS_DBMANAGER_H
 
-#import <Foundation/Foundation.h>
-#import "IosTaskInfo.h"
 #import "IosTaskFilter.h"
+#import "IosTaskInfo.h"
+#import <Foundation/Foundation.h>
 
 NS_ASSUME_NONNULL_BEGIN
 

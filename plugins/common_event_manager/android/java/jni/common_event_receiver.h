@@ -25,7 +25,8 @@ namespace OHOS {
 namespace Plugin {
 class CommonEventReceiver {
 public:
-    static void ReceiveCommonEvent(std::string key, std::string action, std::string json);
+  static void ReceiveCommonEvent(std::string key, std::string action,
+                                 std::string json);
 };
 } // namespace Plugin
 } // namespace OHOS

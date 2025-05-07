@@ -25,43 +25,44 @@
 namespace OHOS::NetStack::Http {
 class LRUCache {
 public:
-    LRUCache();
+  LRUCache();
 
-    explicit LRUCache(size_t capacity);
+  explicit LRUCache(size_t capacity);
 
-    std::unordered_map<std::string, std::string> Get(const std::string &key);
+  std::unordered_map<std::string, std::string> Get(const std::string &key);
 
-    void Put(const std::string &key, const std::unordered_map<std::string, std::string> &value);
+  void Put(const std::string &key,
+           const std::unordered_map<std::string, std::string> &value);
 
-    void MergeOtherCache(const LRUCache &other);
+  void MergeOtherCache(const LRUCache &other);
 
-    std::string WriteCacheToJsonValue();
+  std::string WriteCacheToJsonValue();
 
-    void ReadCacheFromJsonValue(const std::string root);
+  void ReadCacheFromJsonValue(const std::string root);
 
-    void Clear();
+  void Clear();
 
 private:
-    struct Node {
-        std::string key;
-        std::unordered_map<std::string, std::string> value;
+  struct Node {
+    std::string key;
+    std::unordered_map<std::string, std::string> value;
 
-        Node() = delete;
+    Node() = delete;
 
-        Node(std::string key, std::unordered_map<std::string, std::string> value);
-    };
+    Node(std::string key, std::unordered_map<std::string, std::string> value);
+  };
 
-    void AddNode(const Node &node);
+  void AddNode(const Node &node);
 
-    void MoveNodeToHead(const std::list<Node>::iterator &it);
+  void MoveNodeToHead(const std::list<Node>::iterator &it);
 
-    void EraseTailNode();
+  void EraseTailNode();
 
-    std::mutex mutex_;
-    std::unordered_map<std::string, std::list<Node>::iterator> cache_;
-    std::list<Node> nodeList_;
-    size_t capacity_;
-    size_t size_;
+  std::mutex mutex_;
+  std::unordered_map<std::string, std::list<Node>::iterator> cache_;
+  std::list<Node> nodeList_;
+  size_t capacity_;
+  size_t size_;
 };
 } // namespace OHOS::NetStack::Http
 #endif /* COMMUNICATIONNETSTACK_LRU_CACHE_IOS_H */

@@ -15,10 +15,10 @@
 
 #include "photo_album_column.h"
 
-#include <string>
+#include "log.h"
 #include "media_column.h"
 #include "medialibrary_type_const.h"
-#include "log.h"
+#include <string>
 
 namespace OHOS::Media {
 using namespace std;
@@ -58,22 +58,34 @@ const string PhotoAlbumColumns::ALBUM_LOCAL_IDENTIFIER = "localIdentifier";
 
 // default fetch columns
 const set<string> PhotoAlbumColumns::DEFAULT_FETCH_COLUMNS = {
-    ALBUM_ID, ALBUM_NAME, ALBUM_COUNT, ALBUM_DATE_MODIFIED,
+    ALBUM_ID,
+    ALBUM_NAME,
+    ALBUM_COUNT,
+    ALBUM_DATE_MODIFIED,
 };
 
 const string PhotoAlbumColumns::ALBUM_URI_PREFIX = "file://media/PhotoAlbum/";
-const string PhotoAlbumColumns::DEFAULT_PHOTO_ALBUM_URI = "file://media/PhotoAlbum";
-const string PhotoAlbumColumns::HIDDEN_ALBUM_URI_PREFIX = "file://media/HiddenAlbum/";
-const string PhotoAlbumColumns::DEFAULT_HIDDEN_ALBUM_URI = "file://media/HiddenAlbum";
-const string PhotoAlbumColumns::ANALYSIS_ALBUM_URI_PREFIX = "file://media/AnalysisAlbum/";
+const string PhotoAlbumColumns::DEFAULT_PHOTO_ALBUM_URI =
+    "file://media/PhotoAlbum";
+const string PhotoAlbumColumns::HIDDEN_ALBUM_URI_PREFIX =
+    "file://media/HiddenAlbum/";
+const string PhotoAlbumColumns::DEFAULT_HIDDEN_ALBUM_URI =
+    "file://media/HiddenAlbum";
+const string PhotoAlbumColumns::ANALYSIS_ALBUM_URI_PREFIX =
+    "file://media/AnalysisAlbum/";
 
-bool PhotoAlbumColumns::IsPhotoAlbumColumn(const string &columnName)
-{
-    static const set<string> PHOTO_ALBUM_COLUMNS = {
-        PhotoAlbumColumns::ALBUM_ID, PhotoAlbumColumns::ALBUM_TYPE, PhotoAlbumColumns::ALBUM_SUBTYPE,
-        PhotoAlbumColumns::ALBUM_NAME, PhotoAlbumColumns::ALBUM_COVER_URI, PhotoAlbumColumns::ALBUM_COUNT,
-        PhotoAlbumColumns::ALBUM_RELATIVE_PATH, CONTAINS_HIDDEN, HIDDEN_COUNT, HIDDEN_COVER
-    };
-    return PHOTO_ALBUM_COLUMNS.find(columnName) != PHOTO_ALBUM_COLUMNS.end();
+bool PhotoAlbumColumns::IsPhotoAlbumColumn(const string &columnName) {
+  static const set<string> PHOTO_ALBUM_COLUMNS = {
+      PhotoAlbumColumns::ALBUM_ID,
+      PhotoAlbumColumns::ALBUM_TYPE,
+      PhotoAlbumColumns::ALBUM_SUBTYPE,
+      PhotoAlbumColumns::ALBUM_NAME,
+      PhotoAlbumColumns::ALBUM_COVER_URI,
+      PhotoAlbumColumns::ALBUM_COUNT,
+      PhotoAlbumColumns::ALBUM_RELATIVE_PATH,
+      CONTAINS_HIDDEN,
+      HIDDEN_COUNT,
+      HIDDEN_COVER};
+  return PHOTO_ALBUM_COLUMNS.find(columnName) != PHOTO_ALBUM_COLUMNS.end();
 }
 } // namespace OHOS::Media

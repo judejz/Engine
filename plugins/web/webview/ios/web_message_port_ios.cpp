@@ -21,25 +21,21 @@ using namespace OHOS::NWebError;
 
 namespace OHOS::Plugin {
 WebMessagePortIOS::WebMessagePortIOS(int32_t webId,
-    const std::string& portHandle) : WebMessagePort(webId, portHandle) {}
+                                     const std::string &portHandle)
+    : WebMessagePort(webId, portHandle) {}
 
-void WebMessagePortIOS::ClosePort()
-{
-    closePortOC(GetWebId());
+void WebMessagePortIOS::ClosePort() { closePortOC(GetWebId()); }
+
+ErrCode WebMessagePortIOS::PostMessageEvent(const std::string &webMessage) {
+  bool result = postMessageEventOC(GetWebId(), webMessage);
+  if (!result) {
+    return CAN_NOT_POST_MESSAGE;
+  }
+  return NO_ERROR;
 }
 
-ErrCode WebMessagePortIOS::PostMessageEvent(const std::string& webMessage)
-{
-    bool result = postMessageEventOC(GetWebId(), webMessage);
-    if (!result) {
-        return CAN_NOT_POST_MESSAGE;
-    }
-    return NO_ERROR;
-}
-
-ErrCode WebMessagePortIOS::OnMessageEvent()
-{
-    onMessageEventOC(GetWebId(), GetPortHandle(), WebMessagePort::OnMessage);
-    return NO_ERROR;
+ErrCode WebMessagePortIOS::OnMessageEvent() {
+  onMessageEventOC(GetWebId(), GetPortHandle(), WebMessagePort::OnMessage);
+  return NO_ERROR;
 }
 } // namespace OHOS::Plugin

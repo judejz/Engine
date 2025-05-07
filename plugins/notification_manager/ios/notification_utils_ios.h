@@ -15,9 +15,8 @@
 #ifndef notification_utils_ios_h
 #define notification_utils_ios_h
 
-
-#import <Foundation/Foundation.h>
 #import "UserNotifications/UserNotifications.h"
+#import <Foundation/Foundation.h>
 
 #include "ans_inner_errors.h"
 #include "notification_request.h"
@@ -34,7 +33,8 @@ using NotificationRequest = OHOS::Notification::NotificationRequest;
  */
 + (instancetype)shareManager;
 
-- (void)PublishNotification:(const NotificationRequest*)request WithCallback:(void(^)(int32_t errorCode))callback;
+- (void)PublishNotification:(const NotificationRequest *)request
+               WithCallback:(void (^)(int32_t errorCode))callback;
 
 - (ErrorCode)CancelNotification:(int32_t)notificationId;
 
@@ -42,9 +42,11 @@ using NotificationRequest = OHOS::Notification::NotificationRequest;
 
 - (ErrorCode)SetBadgeNumber:(int32_t)badgeNumber;
 
-- (void)RequestEnableNotificationWithCallback:(void(^)(int32_t errorCode))callback;
+- (void)RequestEnableNotificationWithCallback:
+    (void (^)(int32_t errorCode))callback;
 
-- (void)IsAllowedNotifySelfWithCallback:(void(^)(int32_t errorCode, bool isEnabled))callback;
+- (void)IsAllowedNotifySelfWithCallback:(void (^)(int32_t errorCode,
+                                                  bool isEnabled))callback;
 
 @end
 

@@ -30,18 +30,19 @@
 #endif
 
 enum class LogLevel : uint32_t {
-    Debug = 0,
-    Info,
-    Warn,
-    Error,
-    Fatal,
+  Debug = 0,
+  Info,
+  Warn,
+  Error,
+  Fatal,
 };
 
-LOG_EXPORT void LogPrint(LogLevel level, const char* fmt, ...);
-LOG_EXPORT void LogPrint(LogLevel level, const char* fmt, va_list args);
+LOG_EXPORT void LogPrint(LogLevel level, const char *fmt, ...);
+LOG_EXPORT void LogPrint(LogLevel level, const char *fmt, va_list args);
 
-#define LOG_PRINT(Level, fmt, ...) \
-    LogPrint(LogLevel::Level, "[%-20s(%s)] " fmt, __FILENAME__, __FUNCTION__, ##__VA_ARGS__)
+#define LOG_PRINT(Level, fmt, ...)                                             \
+  LogPrint(LogLevel::Level, "[%-20s(%s)] " fmt, __FILENAME__, __FUNCTION__,    \
+           ##__VA_ARGS__)
 
 #define LOGF(fmt, ...) LOG_PRINT(Fatal, fmt, ##__VA_ARGS__)
 #define LOGE(fmt, ...) LOG_PRINT(Error, fmt, ##__VA_ARGS__)

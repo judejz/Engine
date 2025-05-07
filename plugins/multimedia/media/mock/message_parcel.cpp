@@ -16,11 +16,7 @@
 #include "mock/message_parcel.h"
 
 namespace OHOS {
-MessageParcel::MessageParcel()
-{
-}
+MessageParcel::MessageParcel() {}
 
-MessageParcel::~MessageParcel()
-{
-}
+MessageParcel::~MessageParcel() {}
 } // namespace OHOS

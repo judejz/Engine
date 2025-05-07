@@ -17,16 +17,18 @@
 #define PLUGINS_REQUEST_PAUSE_NOTIFY_H
 
 #include "js_notify.h"
-#include <string>
 #include <map>
+#include <string>
 
 namespace OHOS::Plugin::Request {
 class PauseNotify : public JsNotify {
 public:
-    explicit PauseNotify(napi_env env, napi_value cb, Version version, Action action);
-    virtual ~PauseNotify() = default;
+  explicit PauseNotify(napi_env env, napi_value cb, Version version,
+                       Action action);
+  virtual ~PauseNotify() = default;
 
-    void HandleCallback(napi_env env, napi_value cb, const std::string &param) override;
+  void HandleCallback(napi_env env, napi_value cb,
+                      const std::string &param) override;
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_PAUSE_NOTIFY_H

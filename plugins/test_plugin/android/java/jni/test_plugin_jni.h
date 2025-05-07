@@ -23,13 +23,13 @@ namespace OHOS::Plugin {
 
 class TestPluginJni final {
 public:
-    TestPluginJni() = delete;
-    ~TestPluginJni() = delete;
-    static bool Register(void* env);
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    // Called by C++
-    static void Hello();
+  TestPluginJni() = delete;
+  ~TestPluginJni() = delete;
+  static bool Register(void *env);
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  // Called by C++
+  static void Hello();
 };
 
 } // namespace OHOS::Plugin

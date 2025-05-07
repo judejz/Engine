@@ -27,32 +27,32 @@ using TextureRefreshEvent = std::function<void(uint32_t, uint64_t)>;
 using PlatformViewReadyEvent = std::function<void()>;
 
 class PlatformViewInterface : public virtual AceType {
-    DECLARE_ACE_TYPE(NG::PlatformViewInterface, AceType)
+  DECLARE_ACE_TYPE(NG::PlatformViewInterface, AceType)
 
 public:
-    PlatformViewInterface() = default;
-    ~PlatformViewInterface() override = default;
+  PlatformViewInterface() = default;
+  ~PlatformViewInterface() override = default;
 
-    static RefPtr<PlatformViewInterface> Create();
+  static RefPtr<PlatformViewInterface> Create();
 
-    virtual void InitPlatformView() {}
-    virtual void UpdatePlatformViewLayout(const NG::SizeF& drawSize, const NG::OffsetF& offset) {}
-    virtual void HandleTouchDown(const NG::OffsetF& offset) {}
-    virtual void HandleTouchUp(const NG::OffsetF& offset) {}
-    virtual void HandleTouchMove(const NG::OffsetF& offset) {}
-    virtual void HandleTouchCancel(const NG::OffsetF& offset) {}
+  virtual void InitPlatformView() {}
+  virtual void UpdatePlatformViewLayout(const NG::SizeF &drawSize,
+                                        const NG::OffsetF &offset) {}
+  virtual void HandleTouchDown(const NG::OffsetF &offset) {}
+  virtual void HandleTouchUp(const NG::OffsetF &offset) {}
+  virtual void HandleTouchMove(const NG::OffsetF &offset) {}
+  virtual void HandleTouchCancel(const NG::OffsetF &offset) {}
 
-    virtual void SetRenderSurface(const RefPtr<RenderSurface>& renderSurface) {}
-    virtual void RegisterTextureEvent(TextureRefreshEvent&& textureRefreshEvent) {}
-    virtual void RegisterPlatformViewReadyEvent(PlatformViewReadyEvent&& platformViewReadyEvent) {}
-    virtual int32_t SetSurface()
-    {
-        return -1;
-    }
-    virtual void Dispose() {}
+  virtual void SetRenderSurface(const RefPtr<RenderSurface> &renderSurface) {}
+  virtual void RegisterTextureEvent(TextureRefreshEvent &&textureRefreshEvent) {
+  }
+  virtual void RegisterPlatformViewReadyEvent(
+      PlatformViewReadyEvent &&platformViewReadyEvent) {}
+  virtual int32_t SetSurface() { return -1; }
+  virtual void Dispose() {}
+
 protected:
-
-    ACE_DISALLOW_COPY_AND_MOVE(PlatformViewInterface);
+  ACE_DISALLOW_COPY_AND_MOVE(PlatformViewInterface);
 };
 } // namespace OHOS::Ace::NG
 

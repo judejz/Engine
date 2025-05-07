@@ -24,12 +24,13 @@ namespace Global {
 namespace I18n {
 class I18nNormalizer {
 public:
-    I18nNormalizer(I18nNormalizerMode mode, I18nErrorCode &errorCode);
-    ~I18nNormalizer();
-    std::string Normalize(const char *text, int32_t length, I18nErrorCode &errorCode);
+  I18nNormalizer(I18nNormalizerMode mode, I18nErrorCode &errorCode);
+  ~I18nNormalizer();
+  std::string Normalize(const char *text, int32_t length,
+                        I18nErrorCode &errorCode);
 
 private:
-    const icu::Normalizer2 *normalizer = nullptr;
+  const icu::Normalizer2 *normalizer = nullptr;
 };
 } // namespace I18n
 } // namespace Global

@@ -16,51 +16,52 @@
 #ifndef PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORM_VIEW_PLATFORM_VIEW_IMPL_H
 #define PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORM_VIEW_PLATFORM_VIEW_IMPL_H
 
-#include "platform_view_interface.h"
-#include "resource/platform_view_delegate.h"
 #include "base/memory/referenced.h"
 #include "base/utils/noncopyable.h"
+#include "platform_view_interface.h"
+#include "resource/platform_view_delegate.h"
 
 #include "core/components_ng/render/ext_surface_callback_interface.h"
 
 namespace OHOS::Ace::NG {
-class PlatformViewImpl : public PlatformViewInterface, public ExtSurfaceCallbackInterface {
-    DECLARE_ACE_TYPE(PlatformViewImpl, NG::PlatformViewInterface)
+class PlatformViewImpl : public PlatformViewInterface,
+                         public ExtSurfaceCallbackInterface {
+  DECLARE_ACE_TYPE(PlatformViewImpl, NG::PlatformViewInterface)
 public:
-    PlatformViewImpl() = default;
-    explicit PlatformViewImpl(const std::string& id)
-        : id_(id)
-    {}
-    ~PlatformViewImpl() override;
+  PlatformViewImpl() = default;
+  explicit PlatformViewImpl(const std::string &id) : id_(id) {}
+  ~PlatformViewImpl() override;
 
-    void InitPlatformView() override;
+  void InitPlatformView() override;
 
-    void UpdatePlatformViewLayout(const NG::SizeF& drawSize, const NG::OffsetF& offset) override;
-    void HandleTouchDown(const NG::OffsetF& offset) override;
-    void HandleTouchUp(const NG::OffsetF& offset) override;
-    void HandleTouchMove(const NG::OffsetF& offset) override;
-    void HandleTouchCancel(const NG::OffsetF& offset) override;
+  void UpdatePlatformViewLayout(const NG::SizeF &drawSize,
+                                const NG::OffsetF &offset) override;
+  void HandleTouchDown(const NG::OffsetF &offset) override;
+  void HandleTouchUp(const NG::OffsetF &offset) override;
+  void HandleTouchMove(const NG::OffsetF &offset) override;
+  void HandleTouchCancel(const NG::OffsetF &offset) override;
 
-    void ProcessSurfaceCreate() override;
-    void ProcessSurfaceChange(int32_t width, int32_t height) override {}
-    void ProcessSurfaceDestroy() override {}
-    void ProcessTextureRefresh(int32_t instanceId, int64_t textureId) override;
-    void RegisterTextureEvent(TextureRefreshEvent&& textureRefreshEvent) override;
-    void RegisterPlatformViewReadyEvent(PlatformViewReadyEvent&& platformViewReadyEvent) override;
-    void SetRenderSurface(const RefPtr<RenderSurface>& renderSurface) override;
+  void ProcessSurfaceCreate() override;
+  void ProcessSurfaceChange(int32_t width, int32_t height) override {}
+  void ProcessSurfaceDestroy() override {}
+  void ProcessTextureRefresh(int32_t instanceId, int64_t textureId) override;
+  void RegisterTextureEvent(TextureRefreshEvent &&textureRefreshEvent) override;
+  void RegisterPlatformViewReadyEvent(
+      PlatformViewReadyEvent &&platformViewReadyEvent) override;
+  void SetRenderSurface(const RefPtr<RenderSurface> &renderSurface) override;
 
-    int32_t SetSurface() override;
-    void Dispose() override;
+  int32_t SetSurface() override;
+  void Dispose() override;
 
 private:
-    std::string id_;
-    WeakPtr<RenderSurface> renderSurface_;
-    RefPtr<PlatformViewDelegate> platformViewDelegate_;
+  std::string id_;
+  WeakPtr<RenderSurface> renderSurface_;
+  RefPtr<PlatformViewDelegate> platformViewDelegate_;
 
-    TextureRefreshEvent textureRefreshCallback_;
-    PlatformViewReadyEvent platformViewReadyCallback_;
+  TextureRefreshEvent textureRefreshCallback_;
+  PlatformViewReadyEvent platformViewReadyCallback_;
 
-    ACE_DISALLOW_COPY_AND_MOVE(PlatformViewImpl);
+  ACE_DISALLOW_COPY_AND_MOVE(PlatformViewImpl);
 };
 } // namespace OHOS::Ace::NG
 

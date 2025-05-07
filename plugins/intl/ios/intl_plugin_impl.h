@@ -20,13 +20,13 @@
 namespace OHOS::Plugin {
 class INTLPluginImpl final : public INTL {
 public:
-    INTLPluginImpl() = default;
-    ~INTLPluginImpl() override = default;
+  INTLPluginImpl() = default;
+  ~INTLPluginImpl() override = default;
 
-    bool Is24HourClock() override;
-    std::string GetSystemLocale() override;
-    std::string GetSystemTimezone() override;
-    std::string GetDeviceType() override;
+  bool Is24HourClock() override;
+  std::string GetSystemLocale() override;
+  std::string GetSystemTimezone() override;
+  std::string GetDeviceType() override;
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_INTL_PLUGIN_IOS_INTL_PLUGIN_IMPL_H

@@ -28,47 +28,48 @@ namespace OHOS {
 namespace Global {
 namespace I18n {
 enum CalendarType {
-    BUDDHIST,
-    CHINESE,
-    COPTIC,
-    ETHIOPIC,
-    HEBREW,
-    GREGORY,
-    INDIAN,
-    ISLAMIC_CIVIL,
-    ISLAMIC_TBLA,
-    ISLAMIC_UMALQURA,
-    JAPANESE,
-    PERSIAN,
-    UNDEFINED
+  BUDDHIST,
+  CHINESE,
+  COPTIC,
+  ETHIOPIC,
+  HEBREW,
+  GREGORY,
+  INDIAN,
+  ISLAMIC_CIVIL,
+  ISLAMIC_TBLA,
+  ISLAMIC_UMALQURA,
+  JAPANESE,
+  PERSIAN,
+  UNDEFINED
 };
 
 class I18nCalendar {
 public:
-    explicit I18nCalendar(std::string localeTag);
-    I18nCalendar(std::string localeTag, CalendarType type);
-    virtual ~I18nCalendar();
-    void SetTime(double value);
-    void Set(int32_t year, int32_t month, int32_t date);
-    void Set(UCalendarDateFields field, int32_t value);
-    std::string GetTimeZone(void);
-    void SetTimeZone(std::string timezoneId);
-    int32_t Get(UCalendarDateFields field) const;
-    void Add(UCalendarDateFields field, int32_t amount);
-    void SetMinimalDaysInFirstWeek(int32_t value);
-    void SetFirstDayOfWeek(int32_t value);
-    UDate GetTimeInMillis(void);
-    int32_t GetMinimalDaysInFirstWeek(void);
-    int32_t GetFirstDayOfWeek(void);
-    bool IsWeekend(int64_t date, UErrorCode &status);
-    bool IsWeekend(void);
-    std::string GetDisplayName(std::string &displayLocaleTag);
-    int32_t CompareDays(UDate date);
+  explicit I18nCalendar(std::string localeTag);
+  I18nCalendar(std::string localeTag, CalendarType type);
+  virtual ~I18nCalendar();
+  void SetTime(double value);
+  void Set(int32_t year, int32_t month, int32_t date);
+  void Set(UCalendarDateFields field, int32_t value);
+  std::string GetTimeZone(void);
+  void SetTimeZone(std::string timezoneId);
+  int32_t Get(UCalendarDateFields field) const;
+  void Add(UCalendarDateFields field, int32_t amount);
+  void SetMinimalDaysInFirstWeek(int32_t value);
+  void SetFirstDayOfWeek(int32_t value);
+  UDate GetTimeInMillis(void);
+  int32_t GetMinimalDaysInFirstWeek(void);
+  int32_t GetFirstDayOfWeek(void);
+  bool IsWeekend(int64_t date, UErrorCode &status);
+  bool IsWeekend(void);
+  std::string GetDisplayName(std::string &displayLocaleTag);
+  int32_t CompareDays(UDate date);
 
 private:
-    icu::Calendar *calendar_;
-    void InitCalendar(const icu::Locale &locale, CalendarType type);
-    void InitCalendar2(const icu::Locale &locale, CalendarType type, UErrorCode &status);
+  icu::Calendar *calendar_;
+  void InitCalendar(const icu::Locale &locale, CalendarType type);
+  void InitCalendar2(const icu::Locale &locale, CalendarType type,
+                     UErrorCode &status);
 };
 } // namespace I18n
 } // namespace Global

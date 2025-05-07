@@ -32,7 +32,8 @@ namespace LIBZIP {
  * @param env The environment that the Node-API call is invoked under.
  * @param exports An empty object via the exports parameter as a convenience.
  *
- * @return The return value from Init is treated as the exports object for the module.
+ * @return The return value from Init is treated as the exports object for the
+ * module.
  */
 napi_value FlushTypeInit(napi_env env, napi_value exports);
 /**
@@ -41,7 +42,8 @@ napi_value FlushTypeInit(napi_env env, napi_value exports);
  * @param env The environment that the Node-API call is invoked under.
  * @param exports An empty object via the exports parameter as a convenience.
  *
- * @return The return value from Init is treated as the exports object for the module.
+ * @return The return value from Init is treated as the exports object for the
+ * module.
  */
 napi_value CompressLevelInit(napi_env env, napi_value exports);
 
@@ -51,7 +53,8 @@ napi_value CompressLevelInit(napi_env env, napi_value exports);
  * @param env The environment that the Node-API call is invoked under.
  * @param exports An empty object via the exports parameter as a convenience.
  *
- * @return The return value from Init is treated as the exports object for the module.
+ * @return The return value from Init is treated as the exports object for the
+ * module.
  */
 napi_value CompressStrategyInit(napi_env env, napi_value exports);
 
@@ -61,7 +64,8 @@ napi_value CompressStrategyInit(napi_env env, napi_value exports);
  * @param env The environment that the Node-API call is invoked under.
  * @param exports An empty object via the exports parameter as a convenience.
  *
- * @return The return value from Init is treated as the exports object for the module.
+ * @return The return value from Init is treated as the exports object for the
+ * module.
  */
 napi_value MemLevelInit(napi_env env, napi_value exports);
 
@@ -71,11 +75,13 @@ napi_value MemLevelInit(napi_env env, napi_value exports);
  * @param env The environment that the Node-API call is invoked under.
  * @param exports An empty object via the exports parameter as a convenience.
  *
- * @return The return value from Init is treated as the exports object for the module.
+ * @return The return value from Init is treated as the exports object for the
+ * module.
  */
 napi_value ZlibInit(napi_env env, napi_value exports);
 
-bool InitParam(CallZipUnzipParam& param, napi_env env, NapiArg& args, bool isZipFile);
+bool InitParam(CallZipUnzipParam &param, napi_env env, NapiArg &args,
+               bool isZipFile);
 
 napi_value CompressFile(napi_env env, napi_callback_info info);
 napi_value DecompressFile(napi_env env, napi_callback_info info);

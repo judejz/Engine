@@ -19,33 +19,34 @@
 #include "task_info_json.h"
 
 namespace OHOS::Plugin::Request {
-RemoveNotify::RemoveNotify(napi_env env, napi_value cb, Version version, Action action)
-    : JsNotify(env, cb, version, action)
-{
-}
+RemoveNotify::RemoveNotify(napi_env env, napi_value cb, Version version,
+                           Action action)
+    : JsNotify(env, cb, version, action) {}
 
-void RemoveNotify::HandleCallback(napi_env env, napi_value cb, const std::string& param)
-{
-    REQUEST_HILOGE("RemoveNotify::HandleCallback start");
-    auto infoJson = nlohmann::json::parse(param.c_str(), nullptr, false);
-    if (infoJson.is_null() || infoJson.is_discarded()) {
-        REQUEST_HILOGE("invalid json of task info");
-        return;
+void RemoveNotify::HandleCallback(napi_env env, napi_value cb,
+                                  const std::string &param) {
+  REQUEST_HILOGE("RemoveNotify::HandleCallback start");
+  auto infoJson = nlohmann::json::parse(param.c_str(), nullptr, false);
+  if (infoJson.is_null() || infoJson.is_discarded()) {
+    REQUEST_HILOGE("invalid json of task info");
+    return;
+  }
+  auto info = infoJson.get<TaskInfo>();
+  napi_value callbackResult = nullptr;
+  napi_value callbackValues[NapiUtils::TWO_ARG] = {0};
+  if (version_ == Version::API9) {
+    if (action_ == Action::UPLOAD) {
+      REQUEST_HILOGE("RemoveNotify can't remove upload");
+      return;
     }
-    auto info = infoJson.get<TaskInfo>();
-    napi_value callbackResult = nullptr;
-    napi_value callbackValues[NapiUtils::TWO_ARG] = { 0 };
-    if (version_ == Version::API9) {
-        if (action_ == Action::UPLOAD) {
-            REQUEST_HILOGE("RemoveNotify can't remove upload");
-            return;
-        }
-        napi_call_function(env, nullptr, cb, NapiUtils::NO_ARG, callbackValues, &callbackResult);
-    } else {
-        auto jsProgress = NapiUtils::Convert2JSValue(env, info.progress);
-        callbackValues[NapiUtils::FIRST_ARGV] = jsProgress;
-        napi_call_function(env, nullptr, cb, NapiUtils::ONE_ARG, callbackValues, &callbackResult);
-    }
-    REQUEST_HILOGI("RemoveNotify::HandleCallback end");
+    napi_call_function(env, nullptr, cb, NapiUtils::NO_ARG, callbackValues,
+                       &callbackResult);
+  } else {
+    auto jsProgress = NapiUtils::Convert2JSValue(env, info.progress);
+    callbackValues[NapiUtils::FIRST_ARGV] = jsProgress;
+    napi_call_function(env, nullptr, cb, NapiUtils::ONE_ARG, callbackValues,
+                       &callbackResult);
+  }
+  REQUEST_HILOGI("RemoveNotify::HandleCallback end");
 }
-}
+} // namespace OHOS::Plugin::Request

@@ -21,19 +21,19 @@
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 struct PickerCallBack {
-    bool ready = false;
-    bool isOrigin;
-    int32_t resultCode;
-    std::vector<std::string> uris;
+  bool ready = false;
+  bool isOrigin;
+  int32_t resultCode;
+  std::vector<std::string> uris;
 };
 
 class PhotoPickerCallback {
 public:
-    EXPORT PhotoPickerCallback();
-    EXPORT ~PhotoPickerCallback();
-    static std::shared_ptr<PickerCallBack> pickerCallBack;
+  EXPORT PhotoPickerCallback();
+  EXPORT ~PhotoPickerCallback();
+  static std::shared_ptr<PickerCallBack> pickerCallBack;
 };
 } // namespace Media
 } // namespace OHOS

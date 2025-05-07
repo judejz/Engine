@@ -22,15 +22,15 @@
 namespace OHOS::Plugin::Request {
 class JsRefHolder {
 public:
-    explicit JsRefHolder(napi_env env, napi_ref ref);
-    ~JsRefHolder();
-    bool IsValid() const;
-    napi_ref Get();
-    napi_ref Get() const;
+  explicit JsRefHolder(napi_env env, napi_ref ref);
+  ~JsRefHolder();
+  bool IsValid() const;
+  napi_ref Get();
+  napi_ref Get() const;
 
 private:
-    napi_env env_ {nullptr};
-    napi_ref ref_ {nullptr};
+  napi_env env_{nullptr};
+  napi_ref ref_{nullptr};
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_JS_REF_HOLDER_H

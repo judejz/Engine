@@ -21,28 +21,27 @@
 
 namespace OHOS {
 namespace Plugin {
-std::unique_ptr<CommonEventInterface> CommonEventInterface::Create()
-{
-    return std::make_unique<CommonEventImpl>();
+std::unique_ptr<CommonEventInterface> CommonEventInterface::Create() {
+  return std::make_unique<CommonEventImpl>();
 }
 
 void CommonEventImpl::PublishCommonEvent(
-    const std::string& event, const std::string& commonEventPublishData, AsyncCallbackInfo* ptr)
-{
-    LOGI("Called.");
-    BroadcastJni::GetInstance().SendBroadcast(event, commonEventPublishData, ptr);
+    const std::string &event, const std::string &commonEventPublishData,
+    AsyncCallbackInfo *ptr) {
+  LOGI("Called.");
+  BroadcastJni::GetInstance().SendBroadcast(event, commonEventPublishData, ptr);
 }
 
-void CommonEventImpl::SubscribeCommonEvent(const std::string& key, const std::vector<std::string>& events)
-{
-    LOGI("Called.");
-    BroadcastJni::GetInstance().RegisterBroadcast(key, events);
+void CommonEventImpl::SubscribeCommonEvent(
+    const std::string &key, const std::vector<std::string> &events) {
+  LOGI("Called.");
+  BroadcastJni::GetInstance().RegisterBroadcast(key, events);
 }
 
-void CommonEventImpl::UnSubscribeCommonEvent(const std::string& key, AsyncCallbackInfo* ptr)
-{
-    LOGI("Called.");
-    BroadcastJni::GetInstance().UnRegisterBroadcast(key, ptr);
+void CommonEventImpl::UnSubscribeCommonEvent(const std::string &key,
+                                             AsyncCallbackInfo *ptr) {
+  LOGI("Called.");
+  BroadcastJni::GetInstance().UnRegisterBroadcast(key, ptr);
 }
 } // namespace Plugin
 } // namespace OHOS

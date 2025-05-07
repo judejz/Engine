@@ -26,22 +26,23 @@ namespace Global {
 namespace I18n {
 class I18nBreakIterator {
 public:
-    explicit I18nBreakIterator(std::string lcoaleTag);
-    virtual ~I18nBreakIterator();
-    int32_t Current();
-    int32_t First();
-    int32_t Last();
-    int32_t Next(int32_t number);
-    int32_t Next();
-    int32_t Previous();
-    int32_t Following(int32_t offset);
-    void SetText(const char* text);
-    void GetText(std::string &str);
-    bool IsBoundary(int32_t offset);
+  explicit I18nBreakIterator(std::string lcoaleTag);
+  virtual ~I18nBreakIterator();
+  int32_t Current();
+  int32_t First();
+  int32_t Last();
+  int32_t Next(int32_t number);
+  int32_t Next();
+  int32_t Previous();
+  int32_t Following(int32_t offset);
+  void SetText(const char *text);
+  void GetText(std::string &str);
+  bool IsBoundary(int32_t offset);
+
 private:
-    icu::BreakIterator *iter = nullptr;
-    icu::UnicodeString ftext = "";
-    static constexpr int32_t OFF_BOUND = -1;
+  icu::BreakIterator *iter = nullptr;
+  icu::UnicodeString ftext = "";
+  static constexpr int32_t OFF_BOUND = -1;
 };
 } // namespace I18n
 } // namespace Global

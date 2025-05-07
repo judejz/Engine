@@ -27,7 +27,7 @@ namespace {
 const char TEST_PLUGIN_CLASS_NAME[] = "ohos/ace/plugin/testplugin/TestPlugin";
 
 static const JNINativeMethod METHODS[] = {
-    { "nativeInit", "()V", reinterpret_cast<void*>(TestPluginJni::NativeInit) },
+    {"nativeInit", "()V", reinterpret_cast<void *>(TestPluginJni::NativeInit)},
 };
 
 const char METHOD_HELLO[] = "hello";
@@ -35,54 +35,52 @@ const char METHOD_HELLO[] = "hello";
 const char SIGNATURE_HELLO[] = "()V";
 
 struct {
-    jmethodID hello;
-    jobject globalRef;
+  jmethodID hello;
+  jobject globalRef;
 } g_pluginClass;
 
 } // namespace
 
-bool TestPluginJni::Register(void* env)
-{
-    LOGI("TestPlugin JNI: Register");
-    auto* jniEnv = static_cast<JNIEnv*>(env);
-    CHECK_NULL_RETURN(jniEnv, false);
-    jclass cls = jniEnv->FindClass(TEST_PLUGIN_CLASS_NAME);
-    CHECK_NULL_RETURN(cls, false);
-    bool ret = jniEnv->RegisterNatives(cls, METHODS, sizeof(METHODS) / sizeof(METHODS[0])) == 0;
-    jniEnv->DeleteLocalRef(cls);
-    if (!ret) {
-        LOGE("TestPlugin JNI: RegisterNatives fail.");
-        return false;
-    }
-    return true;
+bool TestPluginJni::Register(void *env) {
+  LOGI("TestPlugin JNI: Register");
+  auto *jniEnv = static_cast<JNIEnv *>(env);
+  CHECK_NULL_RETURN(jniEnv, false);
+  jclass cls = jniEnv->FindClass(TEST_PLUGIN_CLASS_NAME);
+  CHECK_NULL_RETURN(cls, false);
+  bool ret = jniEnv->RegisterNatives(cls, METHODS,
+                                     sizeof(METHODS) / sizeof(METHODS[0])) == 0;
+  jniEnv->DeleteLocalRef(cls);
+  if (!ret) {
+    LOGE("TestPlugin JNI: RegisterNatives fail.");
+    return false;
+  }
+  return true;
 }
 
-void TestPluginJni::NativeInit(JNIEnv* env, jobject jobj)
-{
-    LOGI("TestPlugin JNI: NativeInit");
-    CHECK_NULL_VOID(env);
-    g_pluginClass.globalRef = env->NewGlobalRef(jobj);
-    CHECK_NULL_VOID(g_pluginClass.globalRef);
-    jclass cls = env->GetObjectClass(jobj);
-    CHECK_NULL_VOID(cls);
-    g_pluginClass.hello = env->GetMethodID(cls, METHOD_HELLO, SIGNATURE_HELLO);
-    CHECK_NULL_VOID(g_pluginClass.hello);
-    env->DeleteLocalRef(cls);
+void TestPluginJni::NativeInit(JNIEnv *env, jobject jobj) {
+  LOGI("TestPlugin JNI: NativeInit");
+  CHECK_NULL_VOID(env);
+  g_pluginClass.globalRef = env->NewGlobalRef(jobj);
+  CHECK_NULL_VOID(g_pluginClass.globalRef);
+  jclass cls = env->GetObjectClass(jobj);
+  CHECK_NULL_VOID(cls);
+  g_pluginClass.hello = env->GetMethodID(cls, METHOD_HELLO, SIGNATURE_HELLO);
+  CHECK_NULL_VOID(g_pluginClass.hello);
+  env->DeleteLocalRef(cls);
 }
 
-void TestPluginJni::Hello()
-{
-    LOGI("TestPlugin JNI: Hello");
-    auto env = ARKUI_X_Plugin_GetJniEnv();
-    CHECK_NULL_VOID(env);
-    CHECK_NULL_VOID(g_pluginClass.globalRef);
-    CHECK_NULL_VOID(g_pluginClass.hello);
-    env->CallVoidMethod(g_pluginClass.globalRef, g_pluginClass.hello);
-    if (env->ExceptionCheck()) {
-        LOGE("Battery JNI: call Hello failed");
-        env->ExceptionDescribe();
-        env->ExceptionClear();
-    }
+void TestPluginJni::Hello() {
+  LOGI("TestPlugin JNI: Hello");
+  auto env = ARKUI_X_Plugin_GetJniEnv();
+  CHECK_NULL_VOID(env);
+  CHECK_NULL_VOID(g_pluginClass.globalRef);
+  CHECK_NULL_VOID(g_pluginClass.hello);
+  env->CallVoidMethod(g_pluginClass.globalRef, g_pluginClass.hello);
+  if (env->ExceptionCheck()) {
+    LOGE("Battery JNI: call Hello failed");
+    env->ExceptionDescribe();
+    env->ExceptionClear();
+  }
 }
 
 } // namespace OHOS::Plugin

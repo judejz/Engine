@@ -26,7 +26,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (BOOL)registeSubscriber:(id)key events:(id)events;
 
-- (BOOL)removeSubscriber:(id)key callbackInfo:(void*)ptr;
+- (BOOL)removeSubscriber:(id)key callbackInfo:(void *)ptr;
 
 @end
 

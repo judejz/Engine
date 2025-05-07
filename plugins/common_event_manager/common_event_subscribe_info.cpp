@@ -16,94 +16,83 @@
 #include "common_event_subscribe_info.h"
 namespace OHOS {
 namespace Plugin {
-CommonEventSubscribeInfo::CommonEventSubscribeInfo() : userId_(-1), priority_(-1)
-{
-    publisherPermission_.clear();
-    publisherDeviceId_.clear();
-    events_.clear();
+CommonEventSubscribeInfo::CommonEventSubscribeInfo()
+    : userId_(-1), priority_(-1) {
+  publisherPermission_.clear();
+  publisherDeviceId_.clear();
+  events_.clear();
 }
 
-CommonEventSubscribeInfo::CommonEventSubscribeInfo(const std::vector<std::string>& events) : userId_(-1), priority_(-1)
-{
-    publisherDeviceId_.clear();
-    publisherDeviceId_.clear();
-    for (auto it = events.begin(); it != events.end(); it++) {
-        events_.push_back(*it);
-    }
+CommonEventSubscribeInfo::CommonEventSubscribeInfo(
+    const std::vector<std::string> &events)
+    : userId_(-1), priority_(-1) {
+  publisherDeviceId_.clear();
+  publisherDeviceId_.clear();
+  for (auto it = events.begin(); it != events.end(); it++) {
+    events_.push_back(*it);
+  }
 }
 
-CommonEventSubscribeInfo::CommonEventSubscribeInfo(const CommonEventSubscribeInfo& commonEventSubscribeInfo)
-{
-    publisherPermission_ = commonEventSubscribeInfo.GetPublisherPermission();
-    publisherDeviceId_ = commonEventSubscribeInfo.GetPPublisherDeviceId();
-    std::vector<std::string> events = commonEventSubscribeInfo.GetEvents();
-    for (auto it = events.begin(); it != events.end(); it++) {
-        events_.push_back(*it);
-    }
-    userId_ = commonEventSubscribeInfo.GetUserId();
-    priority_ = commonEventSubscribeInfo.GetPriority();
+CommonEventSubscribeInfo::CommonEventSubscribeInfo(
+    const CommonEventSubscribeInfo &commonEventSubscribeInfo) {
+  publisherPermission_ = commonEventSubscribeInfo.GetPublisherPermission();
+  publisherDeviceId_ = commonEventSubscribeInfo.GetPPublisherDeviceId();
+  std::vector<std::string> events = commonEventSubscribeInfo.GetEvents();
+  for (auto it = events.begin(); it != events.end(); it++) {
+    events_.push_back(*it);
+  }
+  userId_ = commonEventSubscribeInfo.GetUserId();
+  priority_ = commonEventSubscribeInfo.GetPriority();
 }
 
-CommonEventSubscribeInfo& CommonEventSubscribeInfo::operator=(const CommonEventSubscribeInfo& commonEventSubscribeInfo)
-{
-    this->events_ = commonEventSubscribeInfo.GetEvents();
-    this->publisherPermission_ = commonEventSubscribeInfo.GetPublisherPermission();
-    this->publisherDeviceId_ = commonEventSubscribeInfo.GetPPublisherDeviceId();
-    this->userId_ = commonEventSubscribeInfo.GetUserId();
-    this->priority_ = commonEventSubscribeInfo.GetPriority();
-    return *this;
+CommonEventSubscribeInfo &CommonEventSubscribeInfo::operator=(
+    const CommonEventSubscribeInfo &commonEventSubscribeInfo) {
+  this->events_ = commonEventSubscribeInfo.GetEvents();
+  this->publisherPermission_ =
+      commonEventSubscribeInfo.GetPublisherPermission();
+  this->publisherDeviceId_ = commonEventSubscribeInfo.GetPPublisherDeviceId();
+  this->userId_ = commonEventSubscribeInfo.GetUserId();
+  this->priority_ = commonEventSubscribeInfo.GetPriority();
+  return *this;
 }
 
 CommonEventSubscribeInfo::~CommonEventSubscribeInfo() {}
 
-void CommonEventSubscribeInfo::SetEvents(const std::vector<std::string>& events)
-{
-    events_.assign(events.begin(), events.end());
+void CommonEventSubscribeInfo::SetEvents(
+    const std::vector<std::string> &events) {
+  events_.assign(events.begin(), events.end());
 }
 
-std::vector<std::string> CommonEventSubscribeInfo::GetEvents() const
-{
-    return events_;
+std::vector<std::string> CommonEventSubscribeInfo::GetEvents() const {
+  return events_;
 }
 
-void CommonEventSubscribeInfo::SetPublisherPermission(const std::string& publisherPermission)
-{
-    publisherPermission_ = publisherPermission;
+void CommonEventSubscribeInfo::SetPublisherPermission(
+    const std::string &publisherPermission) {
+  publisherPermission_ = publisherPermission;
 }
 
-std::string CommonEventSubscribeInfo::GetPublisherPermission() const
-{
-    return publisherPermission_;
+std::string CommonEventSubscribeInfo::GetPublisherPermission() const {
+  return publisherPermission_;
 }
 
-void CommonEventSubscribeInfo::SetPublisherDeviceId(const std::string& publisherDeviceId)
-{
-    publisherDeviceId_ = publisherDeviceId;
+void CommonEventSubscribeInfo::SetPublisherDeviceId(
+    const std::string &publisherDeviceId) {
+  publisherDeviceId_ = publisherDeviceId;
 }
 
-std::string CommonEventSubscribeInfo::GetPPublisherDeviceId() const
-{
-    return publisherDeviceId_;
+std::string CommonEventSubscribeInfo::GetPPublisherDeviceId() const {
+  return publisherDeviceId_;
 }
 
-void CommonEventSubscribeInfo::SetUserId(int32_t userId)
-{
-    userId_ = userId;
+void CommonEventSubscribeInfo::SetUserId(int32_t userId) { userId_ = userId; }
+
+int32_t CommonEventSubscribeInfo::GetUserId() const { return userId_; }
+
+void CommonEventSubscribeInfo::SetPriority(int32_t priority) {
+  priority_ = priority;
 }
 
-int32_t CommonEventSubscribeInfo::GetUserId() const
-{
-    return userId_;
-}
-
-void CommonEventSubscribeInfo::SetPriority(int32_t priority)
-{
-    priority_ = priority;
-}
-
-int32_t CommonEventSubscribeInfo::GetPriority() const
-{
-    return priority_;
-}
+int32_t CommonEventSubscribeInfo::GetPriority() const { return priority_; }
 } // namespace Plugin
 } // namespace OHOS
